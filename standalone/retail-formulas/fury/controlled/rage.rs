@@ -434,8 +434,7 @@ impl RagePlan {
             overflow: 0.,
             refunded: 0.,
             rampages: 0,
-            parts: [Ms::MAX; 4],
-            whirl: [Ms::MAX; 6],
+            pending: Default::default(),
             spins: 0,
             queued: None,
             execute: execute::State::default(),
@@ -460,8 +459,9 @@ pub struct Fighter<'a> {
     pub rotation: Rotation<'a>,
     rng: Stream,
     swings: [Ms; 2],
-    parts: [Ms; 4],
-    whirl: [Ms; 6],
+    // A 750ms GCD can overlap the last two Rampage hits at 900ms.
+    // At most six new impacts and two from the preceding cast.
+    pending: retail_combat::pending::Pending<usize, 8>,
     pub spins: usize,
     queued: Option<Action>,
     pub execute: execute::State,
@@ -780,8 +780,8 @@ impl Actor for Fighter<'_> {
                             1.
                         };
                         self.gain(p.whirlwind_gain * bonus);
-                        for (time, part) in self.whirl.iter_mut().zip(&p.whirlwind) {
-                            *time = now + part.delay;
+                        for (i, part) in p.whirlwind.iter().enumerate() {
+                            self.pending.schedule(now + part.delay, p.parts.len() + i)?;
                         }
                     }
                     Some(Action::Rampage) => {
@@ -789,7 +789,7 @@ impl Actor for Fighter<'_> {
                         self.rampages += 1;
                         rampage = true;
                         for (i, part) in p.parts.iter().enumerate() {
-                            self.parts[i] = now + part.delay;
+                            self.pending.schedule(now + part.delay, i)?;
                         }
                     }
                     Some(Action::Strike(skill, _)) => {
@@ -955,67 +955,61 @@ impl Actor for Fighter<'_> {
         if special {
             self.rotation.gcd = now + gcd + self.rng.delay(5, 1, 0, 50);
         }
-        let hits = self
-            .parts
-            .iter_mut()
-            .zip(&p.parts)
-            .chain(self.whirl.iter_mut().zip(&p.whirlwind));
-        for (i, (time, part)) in hits.enumerate() {
-            if *time == now {
-                if i == 0
-                    && b.hack_chance > 0.
-                    && self.hack_ready <= now
-                    && self.rng.roll(b.hack_chance)
-                {
-                    // SimC resets both aliases, each refunding one charge.
-                    self.rotation.rb.refund(2);
-                    self.hack_ready = now + b.hack_icd;
-                    self.hack_until = now + b.hack_duration;
-                }
-                let factor =
-                    (1. + crit) * (1. + p.mastery * self.rotation.enraged(now)) * target_factor;
-                if i == 3 {
-                    if let Some(f) = &mut self.speed.frenzy {
-                        f.schedule(now + self.rng.delay(30, 5, 1, 100))?;
-                    }
-                    if let Some(plan) = &p.slayer {
-                        if let Some((base, trigger)) =
-                            self.slayer.attempt(plan, now, &mut self.rng)?
-                        {
-                            if trigger {
-                                self.execute.trigger(p.execute.as_ref().unwrap(), now);
-                            }
-                            out.emit(Event {
-                                source: 0,
-                                target,
-                                kind: Kind::Damage,
-                                spell: 445579,
-                                amount: base * factor,
-                            })?;
-                        }
-                    }
-                }
-                let amount = part.base
-                    * (1. + crit)
-                    * (1. + p.mastery * self.rotation.enraged(now))
-                    * target_factor;
-                out.emit(Event {
-                    source: 0,
-                    target,
-                    kind: Kind::Damage,
-                    spell: part.id,
-                    amount,
-                })?;
-                *time = Ms::MAX;
+        while let Some(i) = self.pending.pop_due(now)? {
+            let part = if i < p.parts.len() {
+                &p.parts[i]
+            } else {
+                &p.whirlwind[i - p.parts.len()]
+            };
+            if i == 0
+                && b.hack_chance > 0.
+                && self.hack_ready <= now
+                && self.rng.roll(b.hack_chance)
+            {
+                // SimC resets both aliases, each refunding one charge.
+                self.rotation.rb.refund(2);
+                self.hack_ready = now + b.hack_icd;
+                self.hack_until = now + b.hack_duration;
             }
+            let factor =
+                (1. + crit) * (1. + p.mastery * self.rotation.enraged(now)) * target_factor;
+            if i == 3 {
+                if let Some(f) = &mut self.speed.frenzy {
+                    f.schedule(now + self.rng.delay(30, 5, 1, 100))?;
+                }
+                if let Some(plan) = &p.slayer {
+                    if let Some((base, trigger)) = self.slayer.attempt(plan, now, &mut self.rng)? {
+                        if trigger {
+                            self.execute.trigger(p.execute.as_ref().unwrap(), now);
+                        }
+                        out.emit(Event {
+                            source: 0,
+                            target,
+                            kind: Kind::Damage,
+                            spell: 445579,
+                            amount: base * factor,
+                        })?;
+                    }
+                }
+            }
+            let amount = part.base
+                * (1. + crit)
+                * (1. + p.mastery * self.rotation.enraged(now))
+                * target_factor;
+            out.emit(Event {
+                source: 0,
+                target,
+                kind: Kind::Damage,
+                spell: part.id,
+                amount,
+            })?;
         }
         let next = self
-            .parts
-            .iter()
-            .chain(&self.whirl)
-            .chain(&self.swings)
-            .copied()
-            .fold(self.rotation.gcd, Ms::min);
+            .rotation
+            .gcd
+            .min(self.swings[0])
+            .min(self.swings[1])
+            .min(self.pending.next_event().unwrap_or(Ms::MAX));
         let next = self
             .odyn
             .as_ref()
@@ -1125,4 +1119,58 @@ fn shared_timer_matches_simc_trace() {
         assert!(seen.iter().all(|n| *n > 0));
     }
     assert_eq!(total, 46);
+}
+
+#[test]
+fn consecutive_rampages_keep_the_first_cast_tail() {
+    use retail_combat::{Encounter, Phase};
+    struct Trace(Vec<(Ms, u32)>);
+    impl Sink for Trace {
+        fn record(&mut self, now: Ms, e: Event) {
+            if [184707, 184709, 201364, 201363].contains(&e.spell) {
+                self.0.push((now, e.spell));
+            }
+        }
+    }
+    let mut stats = CombatStats::probe();
+    stats.haste = 1.;
+    let plan = RagePlan::prepare(
+        stats,
+        868.,
+        [Weapon {
+            speed_ms: 3600,
+            average: 335.5,
+        }; 2],
+    )
+    .unwrap();
+    let mut actor = plan.start(12, 0);
+    // Previous Rampage began 750 ms before the next GCD.
+    for i in [2, 3] {
+        actor
+            .pending
+            .schedule(plan.parts[i].delay - 750, i)
+            .unwrap();
+    }
+    actor.rage = 100.;
+    let mut trace = Trace(vec![]);
+    Encounter::new(vec![Phase {
+        duration: 901,
+        enemies: vec![1],
+        moving: false,
+        in_melee: true,
+    }])
+    .unwrap()
+    .run(&mut actor, &mut trace)
+    .unwrap();
+    assert_eq!(
+        trace.0,
+        [
+            (0, 184707),
+            (150, 201364),
+            (150, 201363),
+            (300, 184709),
+            (900, 201364),
+            (900, 201363)
+        ]
+    );
 }
