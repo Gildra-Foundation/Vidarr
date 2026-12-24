@@ -1,0 +1,77 @@
+[
+  {
+    "meta": {
+      "build": "aim3",
+      "ratings": [
+        295,
+        630,
+        630,
+        910,
+        230
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAAMDMA",
+      "seed": 212000000,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000000,
+      "dps": 16339.380496316073,
+      "se": 3.913619198936948
+    }
+  },
+  {
+    "meta": {
+      "build": "aim_mid",
+      "ratings": [
+        295,
+        600,
+        730,
+        810,
+        260
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGYA",
+      "seed": 212000001,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000001,
+      "dps": 14724.075588890835,
+      "se": 3.495371962799202
+    }
+  },
+  {
+    "meta": {
+      "build": "unstable",
+      "ratings": [
+        295,
+        560,
+        670,
+        930,
+        240
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYmtZMA",
+      "seed": 212000002,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000002,
+      "dps": 16151.467550060195,
+      "se": 3.5031085736826095
+    }
+  }
+]
