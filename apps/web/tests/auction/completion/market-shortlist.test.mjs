@@ -243,8 +243,16 @@ test('two available workers cover the same receipts without simulating the uncha
     return simulate(selected,...args);
   };
   context.simulate.concurrency=async()=>2;
-  const quote=async()=>({prices,fetchedAt:new Date().toISOString(),sourceUpdatedAt:new Date().toISOString()});
+  const requested=new Set();
+  const quote=async(_,ids)=>{
+    ids.forEach(id=>requested.add(id));
+    return {prices,fetchedAt:new Date().toISOString(),sourceUpdatedAt:new Date().toISOString()};
+  };
   const {candidates}=await screenMarket(context,options,baseline,[],new AbortController().signal,quote);
+  assert.ok(requested.size>0);
+  assert.deepEqual(candidates.stage.commodityCoverage,{
+    requested:requested.size,missing:[...requested].filter(id=>!prices[id]?.ladder.length).length
+  });
   assert.equal(peak,2);
   assert.equal(active,0);
   assert.equal(calls,screen.length-1);

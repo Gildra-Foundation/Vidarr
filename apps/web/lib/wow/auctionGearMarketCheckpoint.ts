@@ -54,7 +54,7 @@ export async function openMarketPage(context: AuctionGearContext, options: Aucti
   let changed = false;
   const quote: typeof exactCommodityPrices = async (region,ids,request) => {
     const result = await fetchPrices(region,ids,request);
-    assertFreshMarket({sourceUpdatedAt:result.sourceUpdatedAt});
+    assertFreshMarket({sourceUpdatedAt:result.sourceUpdatedAt ?? ""});
     for (const id of ids) {
       // Absence and depth matter just as much as the first available price.
       const digest = createHash("sha256").update(JSON.stringify(result.prices[id]?.ladder ?? [])).digest("hex");

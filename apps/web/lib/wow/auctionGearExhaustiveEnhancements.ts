@@ -1,3 +1,4 @@
+import { commodityQuoteCoverage } from "./auctionGearCost";
 import { gearNumbers, gearReceiptRank } from "./auctionGearCore";
 import "server-only";
 import { cappedJewelryLevel } from "./auctionRingRatings";
@@ -500,7 +501,8 @@ export async function advanceAuctionGearExhaustiveEnhancements(input: Input): Pr
     // Public labels follow objective order after every loadout and precision comparison.
     const ranked = fresh.map((row, index) => ({ ...row, label: index ? `exhaustive:alternative-${index}` : "exhaustive" }));
     const reasons = [...state.reasons];
-    return { state, result: { traversal: "exhaustive", includesOwnedEquipment:true, equipmentChecked: state.equipmentChecked, complete,
+    return { state, result: { traversal: "exhaustive", includesOwnedEquipment:true,
+      ...(complete ? { commodityCoverage:commodityQuoteCoverage(state.stage) } : {}), equipmentChecked: state.equipmentChecked, complete,
       status: !complete ? "pending" : fresh.length ? "ready" : state.unavailable ? "unavailable" : "no_affordable_configuration",
       ...(verifiedObjectives ? { verifiedObjectives } : {}), ...(verifiedValueKey ? { verifiedValueKey } : {}), ...(finalistRecheck ? { finalistRecheck } : {}), searchLimited: true, reasons, recommendations: ranked, catalogRevision: auctionEnhancementCatalogInfo.revision } };
   };

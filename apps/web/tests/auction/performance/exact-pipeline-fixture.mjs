@@ -1,3 +1,4 @@
+import { commodityQuoteCoverage } from "../../../lib/wow/auctionGearCost.ts";
 import { gearNumbers, gearReceiptRank } from '../../../lib/wow/auctionGearCore.ts';
 import assert from 'node:assert/strict';
 import { readFile, mkdtemp, rm } from 'node:fs/promises';
@@ -75,6 +76,7 @@ export async function exactPipeline({ ref, items=3, onPublication, onWrite, onEn
   const quote=async(_region,ids)=>({prices:Object.fromEntries(ids.filter(id=>stockedConsumables.has(id)).map(id=>[String(id),{ladder:[[10,100]]}])),
     sourceUpdatedAt:fixture.state.market.sourceUpdatedAt,fetchedAt:fixture.state.market.fetchedAt});
   const exact=evaluate(sources.auctionGearExhaustiveEnhancements,{...globals,cappedJewelryLevel,auctionSocketedRingCurve,bareJewelrySuffixIdentity,hasLevel90NeckGemRatings,auctionMissiveComparison,observeAuctionEquipment,createAuctionGearEnhancedLoadoutIterator,enhancedFinalistOptionKey,compareAuctionEnhancementValue,trackValuePrecision,compareGearSimulationResults,
+    commodityQuoteCoverage,
     evaluateAuctionEnhancementStage:input=>measure('stage',()=>evaluateAuctionEnhancementStage({...input,quote})),
     auctionEnhancementCatalogInfo,exactCommodityPrices:quote,assertFreshMarket,auctionGearSlots:slots.auctionGearSlots});
   const requests=[], publications=[];

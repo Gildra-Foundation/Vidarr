@@ -72,3 +72,14 @@ test('exhaustive partial pruning and final procurement agree at the exact budget
  assert.equal(tighter.complete,true);assert.equal(calls.length,4);
  assert(calls.every(config=>config.totalCopper<=104));
 });
+
+test("commodity quote coverage counts requested IDs once and never infers stock from another lane",async()=>{
+ const { commodityQuoteCoverage } = await import("../../../lib/wow/auctionGearCost.ts");
+ const lane={quotedItemIds:[1,2,3],quotes:{prices:{1:{ladder:[[1,1]]},2:{ladder:[]},4:{ladder:[[2,1]]}}}};
+ const other={quotedItemIds:[2,4],quotes:{prices:{2:{ladder:[[3,1]]},4:{ladder:[[2,1]]}}}};
+ assert.equal(commodityQuoteCoverage({}),undefined);
+ assert.deepEqual(commodityQuoteCoverage(lane),{requested:3,missing:2});
+ assert.deepEqual(commodityQuoteCoverage(lane,other),{requested:4,missing:2});
+ assert.deepEqual(commodityQuoteCoverage(other,lane),{requested:4,missing:2});
+ assert.deepEqual(commodityQuoteCoverage(other),{requested:2,missing:0});
+});

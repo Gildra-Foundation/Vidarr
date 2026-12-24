@@ -92,3 +92,22 @@ export function createExactCommodityPriceCache(prices: ExactCommodityPrices) {
     },
   };
 }
+
+/** One count per requested consumable, across both preview lanes. A missing
+ * ladder is a pricing gap, not proof that the region has no stock. Exact
+ * quantities still need their own quote at the time of purchase. */
+export function commodityQuoteCoverage(...states: readonly {
+  quotedItemIds?: readonly number[];
+  quotes?: { prices: ExactCommodityPrices };
+}[]) {
+  const requested = new Set<number>(), missing = new Set<number>();
+  for (const { quotedItemIds, quotes } of states) {
+    if (!quotes) continue;
+    for (const id of quotedItemIds ?? []) {
+      requested.add(id);
+      // A quote from another lane cannot retroactively price this search.
+      if (!quotes.prices[id]?.ladder.length) missing.add(id);
+    }
+  }
+  return requested.size ? { requested: requested.size, missing: missing.size } : undefined;
+}

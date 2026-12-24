@@ -22,6 +22,11 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
     {t("У модели SimC есть ограничения для этого расчёта. Указанная погрешность DPS учитывает только разброс между боями.",
        "The SimC model has limitations for this calculation. The DPS margin covers only variation between fights.")}
   </p>;
+  const quotes = assembly.enhancementOptimization?.commodityCoverage;
+  const priceNotice = quotes?.missing ? <p className={styles.note} data-auction-missing-quotes>
+    {t(`При подборе не удалось получить цены для ${quotes.missing} из ${quotes.requested} запрошенных расходников.`,
+       `Prices were missing for ${quotes.missing} of ${quotes.requested} requested consumables.`)}
+  </p> : null;
   const candidates = useMemo(() => auctionGearResults(assembly), [assembly]);
   const recommended = recommendedAuctionGearResult(candidates, assembly.objective ?? "dps");
   const comparison = useMemo(() => auctionGearLoadoutComparison(candidates), [candidates]);
@@ -45,6 +50,7 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
               "No verified DPS gain among the options checked. Keep your current loadout.");
     return <>
       <p role="status" className={tools.status}>{notice}</p>
+      {priceNotice}
       {assembly.comparison?.simcModelWarningV1 || tied.some(row => row.comparison.simcModelWarningV1) ? modelNotice : null}
       {tied.length ? <section className={styles.loadoutComparison} data-auction-tied-upgrades>
         <p className={styles.note}>{t("По возрастанию цены на момент проверки. Базовый DPS", "Sorted by price at verification. Equipped DPS")} {numeric.format(tied[0].comparison.baselineDps)}</p>
@@ -138,6 +144,7 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
       ? t("Рекомендация по проверенным вариантам. Можно продолжить поиск.", "Recommended from the options checked. You can keep searching.")
       : t("Проверена часть вариантов. Можно продолжить поиск.", "Only some options have been checked. You can keep searching.")}</p> : null}
     {complete && limitedEnhancements && selected.kind === "enhanced" ? <p className={styles.note}>{t("Камни и чары выбраны из проверенных сочетаний.", "Gems and enchants were selected from the combinations checked.")}</p> : null}
+    {priceNotice}
     {assembly.dataComplete === false ? <p className={styles.note}>{t("Часть предметов не удалось оценить.", "Some items could not be evaluated.")}</p> : null}
     {stage?.traversal === "preview" ? <p className={styles.note}>{t("Камни и чары уже проверены для промежуточного комплекта. Поиск по аукциону продолжается.", "Gems and enchants have been tested for a provisional loadout. The auction search continues.")}</p> : null}
     {assembly.marketFinalized ? <p className={styles.note}>{t(

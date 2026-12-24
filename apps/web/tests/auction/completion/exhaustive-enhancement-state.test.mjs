@@ -1,3 +1,4 @@
+import { commodityQuoteCoverage } from "../../../lib/wow/auctionGearCost.ts";
 import { gearNumbers, gearReceiptRank } from '../../../lib/wow/auctionGearCore.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -30,6 +31,7 @@ function fixture() {
   const advance=vm.runInNewContext(code+';advanceAuctionGearExhaustiveEnhancements',{
     gearNumbers,gearReceiptRank,createHash,cappedJewelryLevel,bareJewelrySuffixIdentity,auctionMissiveComparison,observeAuctionEquipment,createAuctionGearEnhancedLoadoutIterator,enhancedFinalistOptionKey,compareAuctionEnhancementValue,trackValuePrecision,assertFreshMarket,structuredClone,compareGearSimulationResults,
     auctionGearSlots:['HEAD'],auctionEnhancementCatalogInfo:{revision:'synthetic-state-v1'},exactCommodityPrices:quote,
+    commodityQuoteCoverage,
     evaluateAuctionEnhancementStage:async input=>{
       const options=input.finalists[0].options,key=options.map(o=>o.id).join()||'baseline';
       h.stageCalls.push(key);if (!input.simulateConfiguration) h.screenCalls.push(key);h.slice++;h.lastGloveRule=input.omitNeutralGloveEnchants;

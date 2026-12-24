@@ -1,3 +1,4 @@
+import { commodityQuoteCoverage } from "./auctionGearCost";
 import { openMarketPage, type MarketContinuation } from "./auctionGearMarketCheckpoint";
 import { marketSeeds, newMarketCursor } from "./auctionGearMarketSeeds";
 import { assertFreshMarket } from "./auctionMarket";
@@ -91,6 +92,7 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
   reasons.delete("market_preview_timeout");
   for (const row of session?.page.best ?? []) shortlist?.offer(row.configuration,()=>row,row.simulation);
   const state: AuctionEnhancementStageState = session?.initial ?? {checkpoints:{}};
+  const lanes = [state];
   async function preview(selected: AuctionGearOption[], deadline: number,
     localState = state, jobSignal = signal) {
     signal.throwIfAborted();
@@ -192,6 +194,7 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     }
     const capacity = options.length > 1 ? await context.simulate.concurrency?.(signal) : 1;
     const second = {checkpoints:{},quotedItemIds:state.quotedItemIds,quotes:state.quotes};
+    if (capacity === 2) lanes.push(second);
     const jobs = capacity === 2 ? [lane(state),lane(second)] : [lane(state)];
     try { await Promise.all(jobs); }
     catch (error) {
@@ -240,7 +243,7 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     rows.splice(0,rows.length,...retained.values());
   }
   const candidates = {market,profile,validUntil:0,
-    stage:{...stage,recommendations:rows}};
+    stage:{...stage,commodityCoverage:commodityQuoteCoverage(...lanes),recommendations:rows}};
   return {candidates, reasons};
 }
 
