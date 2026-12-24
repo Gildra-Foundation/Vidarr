@@ -1,15 +1,17 @@
 //! Level 90 controls. --talents keeps the Human weapon probe.
 //! --profile-stats imports race and talents, taking two extra columns for
-//! nonweapon strength and base armor. Neither flag imports item effects.
+//! nonweapon strength and base armor. --plate-stats also takes eight plate IDs.
+//! Non-tier item effects must be excluded before constructing these inputs.
 use retail_combat::{batch, trials::estimate, Encounter, Phase};
 use retail_formulas::fury::controlled::{
-    rage::{RagePlan, SlayerTalents, Weapon},
+    rage::{PlateSlots, RagePlan, SlayerTalents, Weapon},
     ProbeRace,
 };
 use std::io::{self, BufRead};
 
 fn prepare(
     row: &[f64; 14],
+    plate: Option<[u32; 8]>,
     race: ProbeRace,
     entries: &[(u32, u8)],
     talents: Option<&SlayerTalents>,
@@ -40,6 +42,9 @@ fn prepare(
         },
     ];
     if let Some(tree) = talents {
+        if let Some(ids) = plate {
+            return tree.prepare_with_plate(stats, ap, weapons, armor, PlateSlots(ids));
+        }
         return tree.prepare_with_armor(stats, ap, weapons, armor);
     }
     let build = if native {
@@ -84,7 +89,8 @@ fn main() {
         210
     };
     assert!((1..=3600).contains(&seconds));
-    let expanded = args.next_if(|arg| arg == "--profile-stats").is_some();
+    let plate = args.next_if(|arg| arg == "--plate-stats").is_some();
+    let expanded = plate || args.next_if(|arg| arg == "--profile-stats").is_some();
     let mut race = ProbeRace::Human;
     let talents = if expanded || args.next_if(|arg| arg == "--talents").is_some() {
         assert!(native, "Talent imports require --native and a duration");
@@ -114,7 +120,7 @@ fn main() {
         in_melee: true,
     }])
     .unwrap();
-    let rows: Vec<[f64; 14]> = io::stdin()
+    let rows: Vec<([f64; 14], Option<[u32; 8]>)> = io::stdin()
         .lock()
         .lines()
         .map(|line| {
@@ -126,12 +132,32 @@ fn main() {
             if !expanded {
                 values.extend([0., 0.]);
             }
-            values.try_into().unwrap()
+            let ids = plate.then(|| {
+                values
+                    .split_off(14)
+                    .into_iter()
+                    .map(|n| {
+                        assert!(n > 0. && n <= u32::MAX as f64 && n.fract() == 0.);
+                        n as u32
+                    })
+                    .collect::<Vec<_>>()
+                    .try_into()
+                    .expect("Expected eight plate IDs")
+            });
+            (values.try_into().unwrap(), ids)
         })
         .collect();
     let scores = batch::evaluate(&rows, workers, |row| {
-        let plan = prepare(row, race, &entries, talents.as_ref(), execute, native)
-            .map_err(|_| retail_combat::Error::Unsupported)?;
+        let plan = prepare(
+            &row.0,
+            row.1,
+            race,
+            &entries,
+            talents.as_ref(),
+            execute,
+            native,
+        )
+        .map_err(|_| retail_combat::Error::Unsupported)?;
         estimate(trials, |trial| fight.dps(&mut plan.start(seed, trial)))
     })
     .unwrap();
