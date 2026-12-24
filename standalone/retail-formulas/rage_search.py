@@ -17,6 +17,7 @@ from demise_reference import EXTRA, actions as demise_actions
 from rage_reference import sources, profile_args
 from unhinged_reference import talents as native_talents, NODES
 from frenzy_reference import options as frenzy_options
+from bleed_reference import options as bleed_options
 from rating_search import NAMES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -132,7 +133,23 @@ FRENZY_GRID = Grid(
     True,
     120,
 )
+BLEED_GRID = Grid(
+    "bleed_search.json",
+    tuple(
+        (hand, *ratings)
+        for hand in (0, 1)
+        for group in [(55, 240, 415, 590), (90, 225, 430, 555), (130, 195, 455, 520)]
+        for ratings in permutations(group)
+    ),
+    1190229,
+    1000000,
+    FRENZY_GRID.entries + (112268, 112272, 136449, 112271, 112270, 136451),
+    True,
+    True,
+    120,
+)
 GRIDS = {
+    ("bleeds",): BLEED_GRID,
     ("frenzy",): FRENZY_GRID,
     ("native",): NATIVE_GRID,
     ("demise",): DEMISE_GRID,
@@ -187,7 +204,9 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
 def simulate(sim, i, n, seed, grid=BASE_GRID):
     main, *ratings = grid.rows[i]
     args = [f"gear_{key}_rating={v}" for key, v in zip(NAMES, ratings, strict=True)]
-    if grid.native:
+    if grid is BLEED_GRID:
+        args.extend(bleed_options(7))
+    elif grid.native:
         args.extend(frenzy_options(3) if grid is FRENZY_GRID else native_talents(7))
     elif grid is DEMISE_GRID:
         args.extend(demise_actions(15))
@@ -225,8 +244,10 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
         for j, slot in ((main, "main_hand"), (1 - main, "off_hand"))
     ):
         raise ValueError("Mismatched SimC inputs")
-    if grid is FRENZY_GRID:
+    if grid in (FRENZY_GRID, BLEED_GRID):
         active = {b["name"] for b in p["buffs"] if b["uptime"] > 0}
+        if grid is BLEED_GRID and "bloodborne" not in active:
+            raise ValueError("Missing Bloodborne")
         if (
             not {"frenzy", "enrage", "violent_euphoria"} <= active
             or p["collected_data"]["buffed_stats"]["resources"]["rage"] != 130
@@ -242,6 +263,11 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
             for s in sources(p["stats"])
             if s.get("num_executes", {}).get("mean", 0) > 0
         }
+        if (
+            grid is BLEED_GRID
+            and not {"deep_wounds", "gushing_wound", "bloodbath_dot"} <= used
+        ):
+            raise ValueError("Missing bleed actions")
         if (
             grid.native
             and not {"charge_impact", "bloodbath_bladestorm_unhinged"} <= used

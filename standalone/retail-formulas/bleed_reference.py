@@ -7,19 +7,22 @@ from frenzy_reference import surge_options
 from rage_reference import reference
 
 
-def measure(case):
-    mask, seconds, rating = case
+def options(mask):
     suffix = "".join(
         "/" + name + ":1"
         for i, name in enumerate(("cold_steel_hot_blood", "bloodborne", "deep_wounds"))
         if mask & (1 << i)
     )
-    opts = [
+    return [
         s + suffix if s.startswith("spec_talents=") else s for s in surge_options(7)
     ]
+
+
+def measure(case):
+    mask, seconds, rating = case
     data = reference(
         (seconds, rating),
-        extra=opts,
+        extra=options(mask),
         seed_offset=1480000 + mask * 10000,
         native=True,
         demise=True,

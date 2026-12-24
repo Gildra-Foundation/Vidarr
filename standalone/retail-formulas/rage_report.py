@@ -132,7 +132,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "grid",
         nargs="?",
-        choices=("charges", "execute", "storm", "demise", "native", "frenzy"),
+        choices=("charges", "execute", "storm", "demise", "native", "frenzy", "bleeds"),
     )
     parser.add_argument("--replay-model", action="store_true")
     args = parser.parse_args()
