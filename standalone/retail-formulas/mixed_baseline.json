@@ -273,5 +273,30 @@
       "dps": 29381.317115774196,
       "se": 7.530788649114246
     }
+  },
+  {
+    "meta": {
+      "build": "stargazer",
+      "ratings": [
+        295,
+        450,
+        950,
+        720,
+        280
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMIWAyMYDAAAAAAAAMjZMziZMzMmBjpZMYstMzMzMzMzMLMzygZAAAjZmxAAbbwAsxMbzYA",
+      "seed": 212000011,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000011,
+      "dps": 29096.90888308436,
+      "se": 7.633118223756763
+    }
   }
 ]
