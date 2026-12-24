@@ -5,6 +5,9 @@ use retail_formulas::fury::controlled::{
 };
 
 pub fn slayer(row: &[f64], extra: &[(u32, u8)]) -> (Encounter, RagePlan) {
+    control(row, extra, false)
+}
+pub fn control(row: &[f64], extra: &[(u32, u8)], native: bool) -> (Encounter, RagePlan) {
     let mask = row[0] as u8;
     let entries: Vec<_> = [112259, 112255, 112276, 112300, 112279, 112301]
         .into_iter()
@@ -21,7 +24,12 @@ pub fn slayer(row: &[f64], extra: &[(u32, u8)]) -> (Encounter, RagePlan) {
         stats.mastery_points = 8. + rating / 46.;
         stats.versatility = rating / 5400.;
     }
-    let model = RagePlan::execute_control(
+    let prepare = if native {
+        RagePlan::default_control
+    } else {
+        RagePlan::execute_control
+    };
+    let model = prepare(
         stats,
         868.,
         [Weapon {

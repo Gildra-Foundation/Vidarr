@@ -61,6 +61,7 @@ impl Part {
 
 pub mod execute;
 mod odyn;
+mod opening;
 mod slayer;
 mod storm;
 
@@ -162,6 +163,7 @@ impl BlowPlan {
 }
 
 pub struct RagePlan {
+    charge: Option<opening::Charge>,
     slayer_control: bool,
     execute: Option<execute::Plan>,
     odyn: Option<odyn::Plan>,
@@ -267,6 +269,7 @@ impl RagePlan {
         });
         Ok(Self {
             priority: priority()?,
+            charge: None,
             slayer_control: false,
             execute: None,
             odyn: None,
@@ -330,6 +333,25 @@ impl RagePlan {
         plan.slayer = slayer::Plan::prepare(&build, stats, plan.common.direct_factor)?;
         plan.storm = storm::Plan::prepare(&build, stats, plan.common.direct_factor)?;
         plan.slayer_control(true)
+    }
+
+    /// Native opening for the stationary Human Slayer weapon probe.
+    pub fn default_control(
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        entries: &[(u32, u8)],
+    ) -> Result<Self, crate::Error> {
+        let mut plan = Self::execute_control(stats, ap, weapons, entries)?;
+        if plan.slayer.is_none() {
+            return Err(crate::Error::Hero);
+        }
+        let stance = opening::stance()?;
+        for hand in &mut plan.hands {
+            hand.damage *= stance;
+        }
+        plan.charge = Some(opening::Charge::prepare(stats, plan.common.direct_factor)?);
+        Ok(plan)
     }
 
     /// Reorder only the actions of tests/rage.simc by the Live Slayer list.
@@ -432,6 +454,10 @@ fn observe_expiry(r: &mut Rotation<'_>, rng: &mut Stream) -> Ms {
 }
 
 impl Fighter<'_> {
+    pub fn bolt_in_flight(&self) -> bool {
+        self.storm.bolt_in_flight()
+    }
+
     pub fn imminent_ms(&self) -> Ms {
         self.slayer.imminent_ms
     }
@@ -514,6 +540,14 @@ impl Actor for Fighter<'_> {
                     };
                     self.gain(h.gain * bonus);
                 }
+            }
+        }
+        // The first main-hand swing precedes Charge. Recklessness and
+        // the first GCD follow its impact without advancing fight time.
+        if now == 0 {
+            if let Some(charge) = &p.charge {
+                emit(100, charge.damage)?;
+                self.gain(charge.rage);
             }
         }
         let damage_factor = |empowered: bool| {

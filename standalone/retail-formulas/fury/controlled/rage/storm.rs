@@ -74,6 +74,9 @@ pub(super) struct State {
 }
 
 impl State {
+    pub fn bolt_in_flight(&self) -> bool {
+        self.projectile.is_some()
+    }
     pub fn active(&self) -> bool {
         self.pulses
             .as_ref()
