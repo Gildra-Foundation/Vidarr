@@ -192,3 +192,27 @@ test("equipped gear in the unresolved set has its own reason",async()=>{
   assert.deepEqual(result.stage.reasons,["equipped_unresolved"]);
   assert.deepEqual(result.stage.recommendations,[]);
 });
+
+test('close improvements stay separate from winners and require every price to survive refresh',async()=>{
+  const current=interactive(async(_items,_signal,changes,mode)=>sim(changes?1100:1000,mode==='confirm'?2000:750));
+  const request=saved();
+  request.stage.recommendations[1].configuration.consumables[0].itemId=8;
+  const tie=await refineEnhancementLeaders(request,current,[],signal,true);
+  assert.equal(tie.stage.comparablePurchases.length,2);
+  assert.equal(tie.validUntil,0);
+  const quote=async()=>({prices:{7:{ladder:[[40,2]]},8:{ladder:[[15,2]]}},
+    sourceUpdatedAt:new Date().toISOString(),fetchedAt:new Date().toISOString()});
+  const refreshed=await refreshEnhancementLeaders(tie,current,[],signal,quote);
+  assert.deepEqual(refreshed.stage.recommendations,[]);
+  assert.deepEqual(refreshed.stage.comparablePurchases.map(r=>r.configuration.totalCopper),[30,80]);
+  const sold=async()=>({...await quote(),prices:{7:{ladder:[[40,2]]}}});
+  assert.equal(await refreshEnhancementLeaders(tie,current,[],signal,sold),undefined);
+});
+
+test('a runner-up overlapping equipped DPS is not presented as an independent upgrade',async()=>{
+  const values=[1000,1007,1004,1000,1007,1004];
+  const current=interactive(async(_items,_signal,_changes,mode)=>sim(values.shift(),mode==='confirm'?2000:750));
+  const result=await refineEnhancementLeaders(saved(),current,[],signal,true);
+  assert.deepEqual(result.stage.recommendations,[]);
+  assert.equal(result.stage.comparablePurchases,undefined);
+});

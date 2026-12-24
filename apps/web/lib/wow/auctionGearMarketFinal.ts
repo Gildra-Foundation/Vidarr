@@ -192,16 +192,18 @@ export async function finalizeMarket(context: AuctionGearContext, options: Aucti
   const {stage} = candidates;
   const precise = stage.recommendations.length ? await refineEnhancementLeaders(candidates,context,options,signal,true) : undefined;
   for (const reason of precise?.stage.reasons ?? []) reasons.add(reason);
-  const fresh = precise?.stage.recommendations.length ? await refreshEnhancementLeaders(precise,context,options,signal) : undefined;
+  const refresh = precise && (precise.stage.recommendations.length || precise.stage.comparablePurchases?.length);
+  const fresh = precise && refresh ? await refreshEnhancementLeaders(precise,context,options,signal) : undefined;
   signal.throwIfAborted();
   if (candidates.market !== context.market.id || candidates.profile !== context.profileFingerprint)
     throw new Error("search_expired");
   assertFreshMarket(context.market);
   const recommendations = fresh?.stage.recommendations ?? [];
-  if (precise?.stage.recommendations.length && !recommendations.length) reasons.add("purchase_quote_changed");
+  const comparablePurchases = fresh?.stage.comparablePurchases;
+  if (refresh && !recommendations.length && !comparablePurchases?.length) reasons.add("purchase_quote_changed");
   for (const row of recommendations) {
     row.purchases = row.purchases.map(p=>({...p,currentItem:context.currentBySlot.get(p.slotType)}));
   }
   return {...stage,complete:false,searchLimited:true,traversal:undefined,reasons:[...reasons],
-    status:recommendations.length ? "ready" : "unavailable",recommendations};
+    status:recommendations.length ? "ready" : "unavailable",recommendations,comparablePurchases};
 }

@@ -45,7 +45,8 @@ export async function refreshEnhancementLeaders(saved: AuctionEnhancementLeaders
   signal.throwIfAborted();
   if (saved.market !== context.market.id || saved.profile !== context.profileFingerprint) return;
   const byId = new Map(options.map(o => [o.id, o]));
-  let rows = saved.stage.recommendations.filter(row => {
+  const alternatives = saved.stage.comparablePurchases;
+  let rows = (alternatives ?? saved.stage.recommendations).filter(row => {
     const selected = row.optionIds.map(id => byId.get(id));
     return selected.every((o): o is AuctionGearOption => Boolean(o)) &&
       row.purchases.length === selected.length && selected.every((option, index) => {
@@ -81,6 +82,13 @@ export async function refreshEnhancementLeaders(saved: AuctionEnhancementLeaders
     });
   }
   if (!rows.length) return;
+  if (alternatives) {
+    // Removing a missing receipt must never turn a tie into a certified win.
+    if (rows.length !== alternatives.length || rows.length < 2) return;
+    rows.sort((a,b)=>a.configuration.totalCopper! - b.configuration.totalCopper! ||
+      a.configuration.key.localeCompare(b.configuration.key));
+    return {...saved,validUntil,stage:{...saved.stage,recommendations:[],comparablePurchases:rows}};
+  }
   return {...saved, validUntil, stage:{...saved.stage,recommendations:winners(rows,context.input.objective ?? "dps")}};
 }
 
@@ -119,17 +127,26 @@ export async function refineEnhancementLeaders(saved: AuctionEnhancementLeaders,
     return { rows: rows.filter(row => close(row.simulation)), equipped: close(baseline) };
   };
   let remaining = contenders(top,first.baseline);
+  let control = first.baseline;
   if (remaining.rows.length && (remaining.equipped || remaining.rows.length > 1)) {
     const confirmation = await measureLeaders({...saved,stage:{...saved.stage,recommendations:remaining.rows}},
       context, options, signal, "confirm", check);
     check();
     if (confirmation.rows.length !== remaining.rows.length) throw new Error("invalid_simulation_result");
-    remaining = contenders(ranked(confirmation.rows),confirmation.baseline);
+    control = confirmation.baseline;
+    remaining = contenders(ranked(confirmation.rows),control);
   }
   if (!remaining.rows.length) return;
   if (remaining.equipped || remaining.rows.length !== 1) {
     const reason = remaining.equipped ? "equipped_unresolved" : "purchase_unresolved";
-    return {...saved, stage:{...saved.stage, recommendations:[], reasons:[...(saved.stage.reasons ?? []), reason]}};
+    // A close runner-up can still overlap the equipped baseline. Test each
+    // displayed gain with the same simultaneous threshold as the decision.
+    const improved = remaining.equipped ? [] : remaining.rows.filter(row=>
+      row.simulation.iterations === 2000 && row.comparison.uncertainty.significant &&
+      row.simulation.dps-control.dps > 3.6*Math.hypot(row.simulation.dpsError,control.dpsError));
+    return {...saved, validUntil:0, stage:{...saved.stage, recommendations:[],
+      comparablePurchases:improved.length>=2 ? improved : undefined,
+      reasons:[...(saved.stage.reasons ?? []), reason]}};
   }
   const recommendations = winners(remaining.rows,objective);
   return recommendations.length ? {...saved,stage:{...saved.stage,recommendations}} : undefined;

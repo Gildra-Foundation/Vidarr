@@ -39,6 +39,9 @@ export type AuctionEnhancedRecommendation = { label: string; configuration: Pric
   purchases: AuctionGearPurchase[]; consumableNames: Record<string, string>;
   enhancementNames?: { gems: Record<string, string>; enchants: Record<string, string> } };
 export type AuctionEnhancementStageResult = { complete: boolean; status: 'pending' | 'ready' | 'unavailable' | 'no_affordable_configuration';
+  /** Independently improved against equipped, unresolved against one another.
+   * Never eligible for automatic selection or shopping actions. */
+  comparablePurchases?: AuctionEnhancedRecommendation[];
   marketProgress?: { positions: string; processed: string; evaluated: number; pending: number };
   traversal?: 'exhaustive' | 'preview'; includesOwnedEquipment?: true; equipmentChecked?: number;
   verifiedValueKey?: string;
