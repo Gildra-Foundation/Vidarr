@@ -11,15 +11,16 @@ const market=JSON.parse(readFileSync(fixture('mixed_lots')));
 const execute=promisify(execFile);
 const [binary,profiles,...names]=process.argv.slice(2);
 for(const id of names){
-  const owned=id.startsWith('owned:');
+  const depth=id.startsWith('depth:');
+  const owned=depth||id.startsWith('owned:');
   const name=owned?id.slice(6):id;
   const tier=['mage','rogue','hunter'].includes(name);
-  const prefix=owned?'owned_':tier?'tier_':'mixed_';
+  const prefix=depth?'depth_':owned?'owned_':tier?'tier_':'mixed_';
   if(!tier&&!['fury','arms','frost'].includes(name)) throw new Error('unknown_fixture');
   const raw=readFileSync(fixture(prefix+name));
   const data=JSON.parse(raw);
   const input=mixedInput(data.market??market,data,undefined,owned?ownedRings(data):undefined);
-  const screened=await screenMixed(input,tier||owned?6:12);
+  const screened=await screenMixed(input,depth?17:tier||owned?6:12);
   const {finalists,pages}=screened;
   const started=performance.now();
   const {stage,...result}=await confirmMixed(input,screened,async(i,n,signal)=>{
