@@ -149,11 +149,17 @@ fn main() {
         if expanded {
             race = ProbeRace::from_profile(&text).expect("Unsupported race, spec or level");
         }
-        Some(if mid2 {
-            SlayerTalents::with_mid2_runes(&text).expect("Unsupported MID2 runes or talents")
-        } else {
-            SlayerTalents::from_profile(&text).expect("Unsupported Slayer build")
-        })
+        let Some(retail_formulas::roster::Build::Slayer {
+            talents,
+            mid2: uses_runes,
+        }) = retail_formulas::roster::get(72)
+            .expect("missing spec")
+            .prepare(&text)
+        else {
+            panic!("Unsupported Slayer build")
+        };
+        assert_eq!(mid2, uses_runes, "Unexpected Omnium selection");
+        Some(talents)
     } else {
         None
     };

@@ -30,11 +30,9 @@ fn main() -> Result<(), String> {
         eprintln!("Archive padding delta (bits): {}", build.padding_delta);
     }
     if gaps {
-        let coverage = match id {
-            72 => retail_formulas::fury::controlled::rage::SlayerTalents::coverage(&build),
-            254 => retail_formulas::marks::Sentinel::coverage(&build),
-            _ => return Err("No node audit for this specialization".into()),
-        };
+        let coverage = retail_formulas::roster::get(id)
+            .map_err(|_| "Unknown specialization")?
+            .coverage(&build);
         println!("status\ttree\tentry\trank\tname");
         for id in coverage.missing {
             let t = retail_formulas::talent(id).ok_or("Unknown required entry")?;

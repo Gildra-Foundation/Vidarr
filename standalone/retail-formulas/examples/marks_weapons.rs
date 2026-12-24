@@ -4,7 +4,7 @@ mod damage;
 use damage::Sources;
 use retail_combat::{Encounter, Phase};
 use retail_formulas::{
-    marks::{batch, Accessories, ArmorEffects, Plan, Race, Sentinel},
+    marks::{batch, Accessories, ArmorEffects, Plan, Race},
     mid2::VenomSources,
     ratings::Ratings,
 };
@@ -25,8 +25,12 @@ fn main() -> Result<(), String> {
     let mut args = std::env::args().skip(1);
     let code = args.next().ok_or("missing build")?;
     let runes = args.next().ok_or("missing runes")?;
-    let build = Sentinel::from_simc_profile(&format!("talents={code}\nomnium_talents={runes}"))
-        .map_err(|_| "invalid build")?;
+    let Some(retail_formulas::roster::Build::Sentinel(build)) = retail_formulas::roster::get(254)
+        .map_err(|_| "missing spec")?
+        .prepare(&format!("talents={code}\nomnium_talents={runes}"))
+    else {
+        return Err("invalid build".into());
+    };
     let n = args
         .next()
         .and_then(|x| x.parse::<u64>().ok())
