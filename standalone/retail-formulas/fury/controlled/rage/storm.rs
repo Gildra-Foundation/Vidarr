@@ -26,7 +26,9 @@ impl Plan {
         direct: f64,
     ) -> Result<Option<Self>, crate::Error> {
         if build.entry(112284).is_none() {
-            if [117417, 117383, 112198, 136074]
+            // Unrelenting Onslaught also drives Overwhelmed on Execute
+            // independently of the Bladestorm action.
+            if [117383, 112198, 136074]
                 .iter()
                 .any(|&id| build.entry(id).is_some())
             {
