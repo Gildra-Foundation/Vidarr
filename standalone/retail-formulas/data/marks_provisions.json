@@ -1,0 +1,40 @@
+{
+  "revision": "18428cd",
+  "fields": [
+    "agility",
+    "crit_rating",
+    "haste_rating",
+    "mastery_rating",
+    "versatility_rating"
+  ],
+  "effects": {
+    "main_hand:thalassian_phoenix_oil_2": [
+      0,
+      16,
+      16,
+      0,
+      0
+    ],
+    "flask_of_the_shattered_sun_2": [
+      0,
+      165,
+      0,
+      0,
+      0
+    ],
+    "silvermoon_parade": [
+      50,
+      0,
+      0,
+      0,
+      0
+    ],
+    "void_touched": [
+      25,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
