@@ -1,0 +1,70 @@
+import hashlib
+import json
+from math import hypot
+import unittest
+
+from .audit import audit
+from .final import Sample
+from .ring_lots import ROOT, encode
+from .ring_oracle import check_screen, enumerate_pairs
+
+
+class Rings(unittest.TestCase):
+    def setUp(self):
+        self.market = json.loads((ROOT / "ring_lots.json").read_bytes())
+
+    def test_domain(self):
+        pairs, counts = enumerate_pairs(self.market, [1, 2])
+        self.assertEqual(len(pairs), 15)
+        self.assertEqual(counts, dict(bid_only=1, over_budget=1, affordable=5))
+        self.assertEqual(pairs[101, 103], 120000)
+        self.assertNotIn((101, 102), pairs)
+        self.assertNotIn((103, 104), pairs)
+        self.assertFalse(any(105 in pair for pair in pairs))
+        self.market["auctions"][0]["buyout"] = 80000
+        refreshed, _ = enumerate_pairs(self.market, [1, 2])
+        self.assertIn((105, 0), refreshed)
+        self.assertNotIn((101, 0), refreshed)
+
+    def test_reject_unsupported(self):
+        offer = dict(itemId=268252, contextId=0, modifiers=[], bonusIds=[])
+        for change in (
+            dict(contextId=1),
+            dict(modifiers=[dict(type=9, value=90)]),
+            dict(itemId=1),
+        ):
+            with self.assertRaises(ValueError):
+                encode({**offer, **change})
+
+    def verify_run(self, market, row, n, seed):
+        self.assertEqual(
+            row["market_sha256"],
+            hashlib.sha256(json.dumps(market, sort_keys=True).encode()).hexdigest(),
+        )
+        screen = row["screen"]
+        check_screen(market, row["catalog"], screen, row["assembly"])
+        for i, entry in enumerate(screen):
+            score = entry["sample"]
+            self.assertEqual((score["n"], score["seed"]), (n, seed + i))
+            Sample.from_simc(n, score["dps"], score["se"])
+            self.assertEqual(entry["receipt"]["budgetCopper"], market["budgetCopper"])
+        order = sorted(range(len(screen)), key=lambda i: -screen[i]["sample"]["dps"])
+        final = row["final"]
+        self.assertEqual(order[:5], final["shortlist"])
+        audit(final, (n,), seed + len(screen))
+        self.assertEqual(screen[0]["receipt"]["result"]["purchases"], [])
+        if "0" in final["scores"]:
+            baseline = Sample(**final["scores"]["0"])
+            self.assertIsNone(row["baseline_sample"])
+        else:
+            extra = row["baseline_sample"]
+            self.assertEqual((extra["seed"], extra["n"]), (seed + len(screen) + 5, n))
+            baseline = Sample.from_simc(n, extra["dps"], extra["se"])
+        leader = Sample(**final["scores"][str(final["winner"])])
+        gain = leader.dps - baseline.dps
+        self.assertEqual(row["baseline_dps"], baseline.dps)
+        self.assertAlmostEqual(row["delta_pct"], 100 * gain / baseline.dps)
+        confirmed = final["resolved"] and gain > final["z"] * hypot(
+            leader.se, baseline.se
+        )
+        self.assertEqual(row["chosen"], final["winner"] if confirmed else 0)
