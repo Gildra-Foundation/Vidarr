@@ -79,6 +79,27 @@ impl Pool {
         self.available -= 1;
         Ok(())
     }
+    /// Apply a flat cooldown reduction after advance(now). Excess progress
+    /// rolls into the next recharge, but cannot be banked at full capacity.
+    pub fn reduce(&mut self, amount: Ms) -> Result<(), Error> {
+        let Some(next) = self.next else { return Ok(()) };
+        let remaining = next - self.now;
+        if amount < remaining {
+            self.next = Some(next - amount);
+            return Ok(());
+        }
+        let excess = amount - remaining;
+        let extra = excess / self.interval;
+        let missing = self.capacity - self.available;
+        if extra >= u64::from(missing - 1) {
+            self.refund(missing);
+        } else {
+            let delay = self.interval - excess % self.interval;
+            self.next = Some(self.now.checked_add(delay).ok_or(Error::Duration)?);
+            self.available += 1 + extra as u16;
+        }
+        Ok(())
+    }
     /// Returning one charge to an empty two-charge pool keeps its existing timer.
     pub fn refund(&mut self, count: u16) {
         self.available = self.available.saturating_add(count).min(self.capacity);
@@ -153,5 +174,26 @@ fn rate_change_does_not_restart_the_pool() {
     assert_eq!(p.available(), 2);
     assert_eq!(p.next_recharge(), Some(1449));
     p.advance(1449).unwrap();
+    assert_eq!(p.available(), 3);
+}
+
+#[test]
+fn flat_reduction_carries_over_across_charges() {
+    let mut p = Pool::new(3, 10000).unwrap();
+    p.reduce(Ms::MAX).unwrap();
+    for _ in 0..3 {
+        p.spend().unwrap();
+    }
+    p.advance(6500).unwrap();
+    p.reduce(2000).unwrap();
+    assert_eq!(p.next_recharge(), Some(8000));
+    p.reduce(12000).unwrap();
+    assert_eq!(p.available(), 2);
+    assert_eq!(p.next_recharge(), Some(16000));
+    p.reduce(9500).unwrap();
+    assert_eq!(p.available(), 3);
+    assert_eq!(p.next_recharge(), None);
+    p.spend().unwrap();
+    p.reduce(Ms::MAX).unwrap();
     assert_eq!(p.available(), 3);
 }
