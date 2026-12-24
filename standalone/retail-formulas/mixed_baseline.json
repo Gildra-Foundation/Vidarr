@@ -223,5 +223,30 @@
       "dps": 24081.797316929278,
       "se": 6.154499186126585
     }
+  },
+  {
+    "meta": {
+      "build": "mid2_class",
+      "ratings": [
+        295,
+        735,
+        665,
+        815,
+        185
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAmxMmZxMmZGzgx0MGM2WmZmZmZmZmFmZZwMAAgxMzYAAbwAsxMbzYA",
+      "seed": 212000009,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000009,
+      "dps": 27929.140181021798,
+      "se": 6.863285535297368
+    }
   }
 ]
