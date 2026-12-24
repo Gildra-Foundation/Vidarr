@@ -223,12 +223,17 @@ fn sentinel_audit_tracks_the_combat_parser() {
     let build = decode_simc(254, code).unwrap();
     let gaps = Sentinel::coverage(&build);
     assert!(gaps.missing.is_empty());
-    assert!(gaps.unsupported.contains(&135713)); // Kill Shot
-    for entry in [137058, 137057, 137056, 137378, 137377, 137635] {
+    assert!(gaps.unsupported.contains(&128376)); // Volley
+    for entry in [
+        137058, 137057, 137056, 137378, 137377, 137635, 135713, 128397,
+    ] {
         assert!(!gaps.unsupported.contains(&entry));
     }
     assert!(Sentinel::decode(code).is_err());
-    for line in include_str!("explosive_trace.txt").lines() {
+    for line in include_str!("explosive_trace.txt")
+        .lines()
+        .chain(include_str!("kill_trace.txt").lines())
+    {
         let code = line.split_whitespace().next().unwrap();
         let gaps = Sentinel::coverage(&decode_simc(254, code).unwrap());
         assert!(gaps.missing.is_empty() && gaps.unsupported.is_empty());
