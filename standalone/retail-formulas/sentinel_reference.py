@@ -24,8 +24,7 @@ def case(i):
                 if build in m.FIRE
                 or build in m.QUIVER
                 or build in m.AIM
-                or build in m.EXPLOSIVE
-                or build in m.KILL
+                or build in m.WITH_EXPLOSIVE
                 else 5000
             ),
             build=build,
@@ -38,12 +37,9 @@ if __name__ == "__main__":
     w.writerow(
         "build ilevel agility weapon_sum crit haste mastery versatility seed n auto arcane steady aimed".split()
         + (["rapid", "unload"] if EXTRA else ["rapid"] if RAPID else [])
-        + (
-            ["explosive"]
-            if all(b in m.EXPLOSIVE or b in m.KILL for b in BUILDS)
-            else []
-        )
-        + (["kill", "kill_unload"] if all(b in m.KILL for b in BUILDS) else [])
+        + (["explosive"] if all(b in m.WITH_EXPLOSIVE for b in BUILDS) else [])
+        + (["kill", "kill_unload"] if all(b in m.EXECUTE for b in BUILDS) else [])
+        + (["volley"] if all(b in m.VOLLEY for b in BUILDS) else [])
         + ["dps", "se"]
     )
     with ThreadPoolExecutor(4) as pool:

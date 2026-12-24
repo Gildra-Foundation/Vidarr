@@ -16,8 +16,8 @@ from marks_batch import (
     FIRE,
     QUIVER,
     AIM,
-    EXPLOSIVE,
-    KILL,
+    WITH_EXPLOSIVE,
+    EXECUTE,
     controls,
 )
 from marks_reference import HIT, SPEND
@@ -42,7 +42,7 @@ def trace(sim, build, haste, yards, seconds):
         doc = json.loads(report.read_text())
     p = doc["sim"]["players"][0]
     hits = HIT.findall(log)
-    if build in EXPLOSIVE or build in KILL:
+    if build in WITH_EXPLOSIVE:
         hits.extend(
             re.findall(
                 r"^([0-9.]+) Player 'Marks' Action 'explosive_shot' \((212431)\) ticks .*? on Enemy 'Fluffy_Pillow' for ([0-9.]+) fire damage \((hit|crit)\)$",
@@ -74,8 +74,8 @@ def trace(sim, build, haste, yards, seconds):
         if (
             float(cost) not in (16, 35)
             and not (build in LOCK and float(cost) == 0)
-            and not ((build in EXPLOSIVE or build in KILL) and float(cost) == 20)
-            and not (build in KILL and float(cost) in (4, 10))
+            and not ((build in WITH_EXPLOSIVE) and float(cost) == 20)
+            and not (build in EXECUTE and float(cost) in (4, 10))
             and not (build in TENSILE and float(cost) == 14)
         ):
             raise ValueError(cost)
@@ -111,7 +111,7 @@ def trace(sim, build, haste, yards, seconds):
         if not procs.issubset(autos):
             raise ValueError("Proc without auto impact")
         outcomes = ["".join("1" if t in procs else "0" for t in autos)]
-    if build in ("surging", "resets", *FIRE, *QUIVER, *AIM, *EXPLOSIVE, *KILL):
+    if build in ("surging", "resets", *FIRE, *QUIVER, *AIM, *WITH_EXPLOSIVE):
         releases = re.findall(
             r"^([0-9.]+) Player 'Marks' performs Action 'aimed_shot' \(19434\)",
             log,
@@ -161,7 +161,7 @@ def trace(sim, build, haste, yards, seconds):
 if __name__ == "__main__":
     for build in controls(sys.argv)[0]:
         cases = [(1050, 40, 120), (145, 5, 45), (845, 28, 90), (1870, 35, 180)]
-        if build in ("calling", "resets", *FIRE, *QUIVER, *AIM, *EXPLOSIVE, *KILL):
+        if build in ("calling", "resets", *FIRE, *QUIVER, *AIM, *WITH_EXPLOSIVE):
             cases.extend([(1050, 40, 300), (700, 25, 300)])
         for case in cases:
             trace(sys.argv[1], build, *case)

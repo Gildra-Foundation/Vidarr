@@ -17,8 +17,7 @@ class MarksSearch(unittest.TestCase):
                     "precise",
                     "aim_mid",
                     "aim_base",
-                    *m.marks_batch.EXPLOSIVE,
-                    *m.marks_batch.KILL,
+                    *m.marks_batch.WITH_EXPLOSIVE,
                 ),
             )
         with self.assertRaises(ValueError):
@@ -105,6 +104,7 @@ class MarksSearch(unittest.TestCase):
                 ["--aim"],
                 ["--explosive"],
                 ["--kill"],
+                ["--volley"],
             )
         ]
         names = [b for group, _ in groups for b in group]

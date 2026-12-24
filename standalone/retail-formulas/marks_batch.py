@@ -45,6 +45,10 @@ PASSIVES = {
     ),
 }
 MODS = {k: v[1] for k, v in PASSIVES.items()}
+VOLLEY = {
+    "volley": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYYxwYGzAMLDGAAAADAAAAzsNjB",
+    "salvo": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYYZGGzYGgZZwAAAAYAAAAYmtZMA",
+}
 KILL = {
     "kill": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAADAAAAzsNjB",
     "quick": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGzYGgZZwAAAAYAAAAYmtZMA",
@@ -84,8 +88,10 @@ CALLING = (
         "calling": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA"
     }
 )
+EXECUTE = KILL | VOLLEY
+WITH_EXPLOSIVE = EXPLOSIVE | EXECUTE
 TENSILE = (
-    KILL
+    EXECUTE
     | EXPLOSIVE
     | AIM
     | CALLING
@@ -120,6 +126,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--volley": (VOLLEY, 240000000),
         "--kill": (KILL, 230000000),
         "--explosive": (EXPLOSIVE, 210000000),
         "--aim": (AIM, 180000000),
@@ -150,6 +157,12 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in VOLLEY:
+        args = profile("quick")
+        args[-2] += "/volley:1"
+        if build == "salvo":
+            args[-2] += "/salvo:1"
+        return args
     if build in KILL:
         args = profile("unstable")
         args[-2] += "/kill_shot:1"
@@ -276,7 +289,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
             if "num_tick_results" in s
         }
         expected_ticks = {"rapid_fire"}
-        if build in EXPLOSIVE or build in KILL:
+        if build in WITH_EXPLOSIVE:
             expected.add("explosive_shot")
             expected_ticks.add("explosive_shot")
         if set(ticks) != expected_ticks:
@@ -284,7 +297,9 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         shots.update(ticks)
     if build in ("unload", "both", *LOCK):
         expected.add("arcane_shot_unload")
-    if build in KILL:
+    if build in VOLLEY:
+        expected.add("volley")
+    if build in EXECUTE:
         for name in ("kill_shot", "kill_shot_unload"):
             expected.add(name)
             shots.setdefault(name, 0)
@@ -303,8 +318,9 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         *([shots["aimed_shot"]] if build else []),
         *([shots["rapid_fire"]] if build in CHANNELS else []),
         *([shots.get("arcane_shot_unload", 0)] if build in (EXTRA | LOCK) else []),
-        *([shots["explosive_shot"]] if build in EXPLOSIVE or build in KILL else []),
-        *([shots["kill_shot"], shots["kill_shot_unload"]] if build in KILL else []),
+        *([shots["explosive_shot"]] if build in WITH_EXPLOSIVE else []),
+        *([shots["kill_shot"], shots["kill_shot_unload"]] if build in EXECUTE else []),
+        *([shots["volley"]] if build in VOLLEY else []),
         d["mean"],
         d["mean_std_dev"],
     )
