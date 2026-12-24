@@ -9,19 +9,31 @@ import (
 	"time"
 )
 
+// Limit the number of callers even when go test -parallel exceeds the
+// worker capacity. These tests cover item resolution, not overload rejection.
+func variantProbeSlots(n int) func(*testing.T) {
+	slots := make(chan struct{}, n)
+	return func(t *testing.T) {
+		t.Parallel()
+		slots <- struct{}{}
+		t.Cleanup(func() { <-slots })
+	}
+}
+
 func TestAuctionArmoryVariantMatrix(t *testing.T) {
 	binary := os.Getenv("GILDRA_ROTATION_SIMC")
 	if binary == "" {
 		t.Skip("requires native SimC with item metadata")
 	}
 	e := SimCEngine{binary: binary, iterations: 100, timeout: 30 * time.Second, limit: make(chan struct{}, 4)}
+	admit := variantProbeSlots(cap(e.limit))
 	for spec, ref := range supportedSpecs {
 		if ref.Role == "heal" && healerDamageModels[spec].actor == "" {
 			continue
 		}
 		spec := spec
 		t.Run(spec, func(t *testing.T) {
-			t.Parallel()
+			admit(t)
 			req := GearVariantRequest{Spec: spec, CharacterLevel: 90, Variants: []GearVariantInput{
 				{Key: "ring", Change: GearChange{Slot: "finger1", ItemID: 159459, BonusIDs: []int{12854, 13750}}},
 				{Key: "ring2", Change: GearChange{Slot: "finger2", ItemID: 249920}},
@@ -48,10 +60,11 @@ func TestAuctionDonorVariants(t *testing.T) {
 		t.Skip("requires native SimC with item metadata")
 	}
 	e := SimCEngine{binary: binary, iterations: 100, timeout: 60 * time.Second, limit: make(chan struct{}, 3)}
+	admit := variantProbeSlots(cap(e.limit))
 	for _, row := range auctionArmoryControls(t) {
 		row := row
 		t.Run(row.Spec, func(t *testing.T) {
-			t.Parallel()
+			admit(t)
 			var items []struct {
 				Slot  struct{ Type string }
 				Item  struct{ ID int }
