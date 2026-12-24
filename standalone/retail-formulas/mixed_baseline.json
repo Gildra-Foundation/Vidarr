@@ -348,5 +348,30 @@
       "dps": 31888.687595759635,
       "se": 8.685199371812724
     }
+  },
+  {
+    "meta": {
+      "build": "radiant_edge",
+      "ratings": [
+        295,
+        655,
+        895,
+        670,
+        180
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMjZWMjZmxMYMNjBjtlZmZmZmZmZhZWGMDAAYMzMGAzYbDGgNmZbGD",
+      "seed": 212000014,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000014,
+      "dps": 35454.24202164897,
+      "se": 9.44229886812564
+    }
   }
 ]
