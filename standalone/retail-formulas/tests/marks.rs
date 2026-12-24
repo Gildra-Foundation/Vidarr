@@ -1230,3 +1230,11 @@ fn volley_ranks_second_bullet_and_forced_mark() {
     // 40% bonus guaranteed instead of a 30% roll at the channel start.
     assert!((first_rapid.unwrap() - 1.4 / 1.12).abs() < 1e-10);
 }
+
+#[test]
+fn stock_sentinel_matches_controlled_build() {
+    use retail_formulas::marks::Sentinel;
+    let stock = Sentinel::from_simc_profile(include_str!("marks_mid2_stock.simc")).unwrap();
+    let control = Sentinel::from_simc_profile("talents=C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMjZWMjZmxMYMNjBjtlZmZmZmZmZhZWGMDAAYMzMGAzYbDGgNmZbGD\nomnium_talents=136822:1/136819:1/136817:1/136818:1/136814:1").unwrap();
+    assert_eq!(stock, control);
+}
