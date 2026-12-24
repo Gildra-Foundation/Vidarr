@@ -2,6 +2,8 @@ use std::{env, path::Path, process::Command};
 fn main() {
     println!("cargo:rerun-if-changed=data");
     println!("cargo:rerun-if-changed=compile.py");
+    println!("cargo:rerun-if-changed=specialization_data.py");
+    println!("cargo:rerun-if-changed=apl.tsv");
     println!("cargo:rerun-if-changed=stock_compile.py");
     println!("cargo:rerun-if-changed=stock_items.py");
     println!("cargo:rerun-if-changed=rating_data.py");
