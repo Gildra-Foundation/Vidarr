@@ -41,11 +41,12 @@ def gear_for(pair):
     return armor
 
 
-def actor(sim, bow, n, seed, pair=RINGS[0]):
+def actor(sim, bow, n, seed, pair=RINGS[0], enchant=0):
     armor = gear_for(pair)
+    weapon = bow["item"] + (f",enchant_id={enchant}" if enchant else "")
     a = w.native(
         sim,
-        [*(f"{k}={v}" for k, v in armor.items()), "main_hand=" + bow["item"]],
+        [*(f"{k}={v}" for k, v in armor.items()), "main_hand=" + weapon],
         n,
         seed,
     )
@@ -54,7 +55,10 @@ def actor(sim, bow, n, seed, pair=RINGS[0]):
     # 268249 retains native spell 1305830 even with no ring enchant.
     if not pair[0]:
         effects.remove("finger1")
-    if set(gear) != set(armor) | {"main_hand"} or w.weapon(gear["main_hand"]) != bow:
+    if (
+        set(gear) != set(armor) | {"main_hand"}
+        or w.weapon(gear["main_hand"], enchant) != bow
+    ):
         raise ValueError("Unexpected weapon or slot")
     for slot, item in armor.items():
         g = gear[slot]
@@ -79,16 +83,26 @@ def extract(a):
     )
 
 
-def sample(sim, cache, k, n, seed):
+def sample(sim, cache, k, n, seed, enchant=0):
     index, pair = GRID[k]
     bow = cache["bows"][index]
-    a = actor(sim, bow, n, seed, pair)
+    a = actor(sim, bow, n, seed, pair, enchant)
     if any(
         row["stats"] != cache["rest"][slot]["stats"]
         for slot, row in extract(a)["rest"].items()
     ):
         raise ValueError("Changed static armor")
     d = w.breakdown(a, bow, n, seed, True)
+    insight = [b for b in a["buffs"] if b.get("spell") == 1241759]
+    if len(insight) != int(bool(enchant)):
+        raise ValueError("Unexpected Genius Insight")
+    if enchant:
+        buff = insight[0]
+        d.update(
+            enchant=enchant,
+            mastery_grants=buff["start_count"] + buff["refresh_count"],
+            mastery_uptime=buff["uptime"],
+        )
     (lining,) = [b for b in a["buffs"] if b.get("spell") == 1229746]
     return dict(
         **d,

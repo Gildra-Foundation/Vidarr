@@ -105,7 +105,15 @@ def stats(item):
     return list(map(int, values))
 
 
-def weapon(item):
+def weapon(item, enchant=0):
+    if enchant not in (0, 8040, 8041):
+        raise ValueError("Unsupported bow enchant")
+    encoded = item["encoded_item"]
+    if enchant:
+        suffix = f",enchant_id={enchant}"
+        if not encoded.endswith(suffix):
+            raise ValueError("Unexpected bow enchant")
+        encoded = encoded.removesuffix(suffix)
     bow = item["gildra_weapon"]
     venom = item["id"] == BOWS[0]
     if (
@@ -113,13 +121,13 @@ def weapon(item):
         or item["item_class"] != 2
         or item["item_subclass"] != 2
         or bow["speedSeconds"] != 3
-        or item["gildra_no_item_effects"] == venom
-        or "enchant_id=" in item["encoded_item"]
+        or item["gildra_no_item_effects"] == (venom or bool(enchant))
+        or "enchant_id=" in encoded
         or item["set_id"]
     ):
         raise ValueError(item["encoded_item"])
     return dict(
-        item=item["encoded_item"],
+        item=encoded,
         id=item["id"],
         stats=stats(item),
         weapon_sum=int(bow["minDamage"] + bow["maxDamage"]),
