@@ -26,7 +26,7 @@ impl Actor for Trace<'_> {
         let before = self.0.spends();
         let next = self.0.step(now, w, out)?;
         if self.0.spends() != before {
-            self.1.push((now, 0, self.0.focus()));
+            self.1.push((now, 0, self.0.last_spend_balance()));
         }
         Ok(next)
     }
@@ -217,7 +217,10 @@ fn sentinel_native() {
 #[test]
 fn sentinel_trace() {
     let mut cases = 0;
-    for line in include_str!("sentinel_trace.txt").lines() {
+    for line in include_str!("sentinel_trace.txt")
+        .lines()
+        .chain(include_str!("rapid_trace.txt").lines())
+    {
         let mut fields = line.split_whitespace();
         let build = retail_formulas::marks::Sentinel::decode(fields.next().unwrap()).unwrap();
         let haste = fields.next().unwrap().parse().unwrap();
@@ -265,5 +268,70 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 8);
+    assert_eq!(cases, 16);
+}
+
+#[test]
+fn rapid_fire_default_latency() {
+    use retail_combat::trials::estimate;
+    use retail_formulas::marks::Sentinel;
+    let fight = Encounter::new(vec![phase(120000)]).unwrap();
+    let mut cases = 0;
+    let mut good = true;
+    for row in include_str!("rapid.csv").lines().skip(1) {
+        let (build, values) = row.split_once(',').unwrap();
+        let code = match build {
+            "rapid" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAAAA",
+            "take_aim" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8AAA",
+            _ => panic!(),
+        };
+        let v: Vec<f64> = values.split(',').map(|x| x.parse().unwrap()).collect();
+        let plan = Plan::sentinel_bow(
+            v[1] as u32,
+            v[2] as u32,
+            Ratings::secondary(v[3..7].try_into().unwrap()),
+            40.,
+            Sentinel::decode(code).unwrap(),
+        )
+        .unwrap();
+        let mut hits = Hits::default();
+        let mut counts = [0.; 5];
+        let result = estimate(5000, |trial| {
+            hits.0.clear();
+            fight.run(
+                &mut plan.start(7).with_channel_lag(80500000, trial),
+                &mut hits,
+            )?;
+            let mut damage = 0.;
+            for &(_, id, amount) in &hits.0 {
+                counts[match id {
+                    75 => 0,
+                    185358 => 1,
+                    56641 => 2,
+                    19434 => 3,
+                    257045 => 4,
+                    _ => panic!(),
+                }] += 1.;
+                damage += amount;
+            }
+            Ok(damage / 120.)
+        })
+        .unwrap();
+        let error = 100. * (result.mean / v[14] - 1.);
+        let delta: Vec<_> = counts
+            .iter()
+            .zip(&v[9..14])
+            .map(|(x, y)| x / 5000. - y)
+            .collect();
+        println!(
+            "{} {:.4} {:.4} {:.4}% deltas {:.4?}",
+            v[7], result.mean, v[14], error, delta
+        );
+        good &= delta.iter().all(|x| x.abs() < 0.10)
+            && error.abs() <= 0.5
+            && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
+        cases += 1;
+    }
+    assert_eq!(cases, 12);
+    assert!(good);
 }

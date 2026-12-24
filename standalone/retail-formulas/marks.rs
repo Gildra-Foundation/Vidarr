@@ -1,12 +1,24 @@
 //! Controlled Marksmanship and the supported subset of native Sentinel ST.
 //! No pet, equipment procs or queue latency.
 use crate::Lifetime;
-use retail_combat::charges::Pool;
+use retail_combat::{charges::Pool, periodic::PulseTrain, trials::Stream};
+
+struct Rapid {
+    tick: Shot,
+    interval: Ms,
+    count: u32,
+    cooldown: Ms,
+    gain: f64,
+    reduction: Ms,
+}
+
 const AIMED: u32 = 19434;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Sentinel {
     critical: bool,
+    rapid: bool,
+    take_aim: bool,
 }
 
 impl Sentinel {
@@ -19,7 +31,12 @@ impl Sentinel {
             .map(|x| (x.talent().entry, x.rank()))
             .collect();
         let critical = entries.contains(&(128375, 1));
-        entries.retain(|e| *e != (128375, 1));
+        let rapid = entries.contains(&(128383, 1));
+        let take_aim = entries.contains(&(137058, 1));
+        if (take_aim && !rapid) || (rapid && !critical) {
+            return Err(Error::Unsupported);
+        }
+        entries.retain(|e| !matches!(e, (128375 | 128383 | 137058, 1)));
         entries.sort_unstable();
         if entries
             != [
@@ -32,7 +49,11 @@ impl Sentinel {
         {
             return Err(Error::Unsupported);
         }
-        Ok(Self { critical })
+        Ok(Self {
+            critical,
+            rapid,
+            take_aim,
+        })
     }
 }
 
@@ -68,6 +89,7 @@ struct Shot {
 }
 
 pub struct Plan {
+    rapid: Option<Rapid>,
     aimed: Option<Aimed>,
     auto: Shot,
     swing: Ms,
@@ -201,7 +223,47 @@ impl Plan {
         } else {
             None
         };
+        let rapid = if let Some(build) = build.filter(|b| b.rapid) {
+            let channel = get(257044)?;
+            let period = channel
+                .effects
+                .iter()
+                .find(|e| e.index == 2)
+                .ok_or(Error::Unavailable)?
+                .period;
+            let tick = get(257045)?;
+            let count = value(257044, 1, Op::Flat)?;
+            if !(2.0..=u32::MAX as f64).contains(&count) || count.fract() != 0. {
+                return Err(Error::Unavailable);
+            }
+            let (factor, reduction) = if build.take_aim {
+                (
+                    value(1273132, 1, Op::Multiplier)?,
+                    (1000. * value(1273132, 2, Op::Seconds)?).round() as Ms,
+                )
+            } else {
+                (1., 0)
+            };
+            Some(Rapid {
+                tick: Shot {
+                    spell: tick.id,
+                    amount: value(tick.id, 1, Op::Damage)? * factor * multiplier * 0.70,
+                    travel: (yards * 1000. / tick.yards_per_second.ok_or(Error::Unavailable)?)
+                        as Ms,
+                    gcd: ((channel.timing.gcd_ms.ok_or(Error::Unavailable)? as f64 / haste) as Ms)
+                        .max(750),
+                },
+                interval: (period * 1000. / haste).round() as Ms,
+                count: count as u32,
+                cooldown: channel.timing.cooldown_ms.ok_or(Error::Unavailable)?,
+                gain: value(263585, 1, Op::Resource)?,
+                reduction,
+            })
+        } else {
+            None
+        };
         Ok(Self {
+            rapid,
             aimed,
             auto,
             swing: (3000. / haste).round() as Ms,
@@ -228,6 +290,11 @@ impl Plan {
             mark_until: 0,
             pending: Pending::default(),
             spends: 0,
+            last_balance: 100.,
+            first_auto: true,
+            rapid_ready: 0,
+            channel: None,
+            lag: None,
         }
     }
 }
@@ -243,8 +310,13 @@ pub struct Marks<'a> {
     pool: Option<Pool>,
     precise_until: Ms,
     mark_until: Ms,
-    pending: Pending<Shot, 4>,
+    pending: Pending<Shot, 12>,
     spends: usize,
+    last_balance: f64,
+    first_auto: bool,
+    rapid_ready: Ms,
+    channel: Option<PulseTrain>,
+    lag: Option<Stream>,
 }
 
 impl Marks<'_> {
@@ -252,6 +324,14 @@ impl Marks<'_> {
     pub fn with_auto_shot(mut self) -> Self {
         self.next_auto = Some(100);
         self
+    }
+    /// Default SimC channel latency. Omit only for zero-lag trace controls.
+    pub fn with_channel_lag(mut self, seed: u64, trial: u64) -> Self {
+        self.lag = Some(Stream::new(seed, trial));
+        self
+    }
+    pub fn last_spend_balance(&self) -> f64 {
+        self.last_balance
     }
     pub fn spends(&self) -> usize {
         self.spends
@@ -295,8 +375,13 @@ impl Actor for Marks<'_> {
             })?;
         }
         if self.next_auto == Some(now) {
-            self.pending.schedule(after(p.auto.travel)?, p.auto)?;
-            self.next_auto = Some(after(p.swing)?);
+            // SimC reschedules interrupted swings. The opening shot keeps
+            // retrying at 100 ms until it has actually executed once.
+            if self.channel.is_none() {
+                self.pending.schedule(after(p.auto.travel)?, p.auto)?;
+                self.first_auto = false;
+            }
+            self.next_auto = Some(after(if self.first_auto { 100 } else { p.swing })?);
         }
         if let Some(pool) = &mut self.pool {
             pool.advance(now)?;
@@ -316,6 +401,7 @@ impl Actor for Marks<'_> {
                     self.pool.as_mut().ok_or(Error::Unavailable)?.spend()?;
                     self.focus -= a.cost;
                     self.spends += 1;
+                    self.last_balance = self.focus;
                     self.precise_until = after(a.precise_duration)?;
                     let mut shot = a.shot;
                     if now < self.mark_until {
@@ -326,11 +412,41 @@ impl Actor for Marks<'_> {
             };
             self.pending.schedule(after(shot.travel)?, shot)?;
         }
+        if let Some(r) = &p.rapid {
+            if self.ready == now && self.rapid_ready.saturating_sub(now) <= 250 {
+                if now < self.rapid_ready {
+                    self.ready = self.rapid_ready;
+                } else {
+                    self.channel = Some(PulseTrain::new(now, r.interval, r.count)?);
+                    self.rapid_ready = after(r.cooldown)?;
+                    let duration = r.interval * (r.count - 1) as Ms;
+                    let lag = self
+                        .lag
+                        .as_mut()
+                        .map_or(0, |rng| rng.delay(250, 62, 0, Ms::MAX));
+                    self.ready = after(duration.max(r.tick.gcd) + lag)?;
+                }
+            }
+            if let Some(channel) = &mut self.channel {
+                if channel.consume(now)? {
+                    self.focus = (self.focus + r.gain).min(100.);
+                    self.pending.schedule(after(r.tick.travel)?, r.tick)?;
+                    self.pool
+                        .as_mut()
+                        .ok_or(Error::Unavailable)?
+                        .reduce(r.reduction)?;
+                    if channel.next_tick().is_none() {
+                        self.channel = None;
+                    }
+                }
+            }
+        }
         if self.ready == now {
             if (p.aimed.is_none() || now < self.precise_until) && self.focus >= p.cost {
                 self.precise_until = 0;
                 self.focus -= p.cost;
                 self.spends += 1;
+                self.last_balance = self.focus;
                 self.pending.schedule(after(p.arcane.travel)?, p.arcane)?;
                 self.ready = after(p.arcane.gcd)?;
             } else {
@@ -358,6 +474,7 @@ impl Actor for Marks<'_> {
             self.next_auto,
             self.casting.map(|(t, _)| t),
             self.pending.next_event(),
+            self.channel.as_ref().and_then(PulseTrain::next_tick),
         ]
         .into_iter()
         .flatten()
