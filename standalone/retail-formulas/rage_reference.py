@@ -145,6 +145,10 @@ def reference(
             "alnsight",
             "alnscorned_essence",
             "heart_of_ancient_hunger",
+            "halazzis_rite",
+            "janalais_rite",
+            "akilzons_rite",
+            "nalorakks_rite",
         ):
             b = next((b for b in p["buffs"] if b["name"] == name), {})
             result[name] = b.get("uptime", 0)
