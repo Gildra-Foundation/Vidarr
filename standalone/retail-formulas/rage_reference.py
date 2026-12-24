@@ -266,6 +266,13 @@ def reference(
         )
     if demise:
         if "bladestorm" not in by_name:
+            rampage_reap = by_name.get("reap_the_storm_rampage")
+            result.update(
+                rampage_reap=damage("reap_the_storm_rampage") if rampage_reap else 0,
+                rampage_reaps=(
+                    rampage_reap["num_executes"]["mean"] if rampage_reap else 0
+                ),
+            )
             slayer = by_name["slayers_strike"]
             result.update(
                 slayer=damage("slayers_strike"),

@@ -47,6 +47,8 @@ def measure(i, trials=3000):
                 "executes",
                 "executioner",
                 "imminent",
+                "rampage_reap",
+                "rampage_reaps",
             )
         }
     )
