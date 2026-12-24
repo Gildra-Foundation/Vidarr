@@ -182,5 +182,6 @@ pub mod pending;
 pub mod periodic;
 pub mod prd;
 pub mod rppm;
+pub mod scenario;
 pub mod stacks;
 pub mod trials;

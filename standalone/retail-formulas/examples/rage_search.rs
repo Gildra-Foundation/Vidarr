@@ -91,6 +91,25 @@ fn main() {
         210
     };
     assert!((1..=3600).contains(&seconds));
+    let fight = if args.next_if(|arg| arg == "--phases").is_some() {
+        let path = args.next().expect("Expected phase schedule");
+        let text = std::fs::read_to_string(path).expect("Cannot read phase schedule");
+        let schedule = retail_combat::scenario::parse(&text).expect("Invalid phase schedule");
+        assert_eq!(
+            schedule.duration(),
+            seconds * 1000,
+            "Schedule duration mismatch"
+        );
+        schedule
+    } else {
+        Encounter::new(vec![Phase {
+            duration: seconds * 1000,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap()
+    };
     let mid2 = args.next_if(|a| a == "--mid2").is_some();
     let trinkets = args.next_if(|arg| arg == "--trinket-effects").is_some();
     let weapons = mid2 || trinkets || args.next_if(|arg| arg == "--weapon-effects").is_some();
@@ -124,13 +143,6 @@ fn main() {
         .collect::<Result<_, _>>()
         .unwrap();
     retail_formulas::select(72, &entries).expect("Incompatible talent entries");
-    let fight = Encounter::new(vec![Phase {
-        duration: seconds * 1000,
-        enemies: vec![1],
-        moving: false,
-        in_melee: true,
-    }])
-    .unwrap();
     let rows: Vec<([f64; 14], Option<([u32; 8], EquipmentEffects)>)> = io::stdin()
         .lock()
         .lines()
