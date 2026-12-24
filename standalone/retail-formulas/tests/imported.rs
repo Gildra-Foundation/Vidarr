@@ -23,6 +23,10 @@ fn specialization(profile: &str) -> Vec<(u32, u8)> {
 
 #[test]
 fn incomplete_real_builds_fail_closed() {
+    assert_eq!(
+        specialization(MID2),
+        specialization(include_str!("../../fury-poc/inputs/MID1.simc"))
+    );
     for text in [
         MID2,
         include_str!("../../fury-poc/inputs/MID1.simc"),
