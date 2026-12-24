@@ -17,6 +17,10 @@ impl Stream {
         debug_assert!((0.0..=1.0).contains(&chance));
         self.uniform() < chance
     }
+    /// Exponential waiting time, truncated to whole milliseconds.
+    pub fn exponential(&mut self, mean: Ms) -> Ms {
+        (-(1. - self.uniform()).ln() * mean as f64) as Ms
+    }
     pub fn delay(&mut self, mean: Ms, sd: Ms, min: Ms, max: Ms) -> Ms {
         assert!(min <= mean && mean <= max && sd > 0 && min < max);
         loop {
@@ -121,4 +125,13 @@ fn estimate_rejects_bad_trials_and_uses_sample_variance() {
         estimate(3, |_| Err(crate::Error::Unsupported)),
         Err(crate::Error::Unsupported)
     );
+}
+
+#[test]
+fn exponential_waits_have_expected_tail() {
+    let mut stream = Stream::new(4, 17);
+    let tail = (0..100_000)
+        .filter(|_| stream.exponential(150) >= 300)
+        .count();
+    assert!((tail as f64 / 100_000. - (-2_f64).exp()).abs() < 0.005);
 }
