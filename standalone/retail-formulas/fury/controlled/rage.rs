@@ -222,9 +222,30 @@ impl SlayerTalents {
             .filter(|&k| {
                 // Defensive, healing and movement effects have no outgoing
                 // damage on this stationary, incoming-damage-free encounter.
-                let inactive = matches!(k, 114644 | 112263 | 112264 | 117392 | 117410);
+                let inactive = matches!(
+                    k,
+                    112183
+                        | 112188
+                        | 112190
+                        | 112206
+                        | 112208
+                        | 112210
+                        | 112217
+                        | 112219
+                        | 112238
+                        | 112249
+                        | 112253
+                        | 134225
+                        | 136627
+                        | 136626
+                        | 114644
+                        | 112263
+                        | 112264
+                        | 117392
+                        | 117410
+                );
                 !inactive
-                    && !matches!(k, 112224 | 134031)
+                    && !matches!(k, 112224 | 134031 | 137472)
                     && !Self::REQUIRED.contains(&k)
                     && !super::CONTROL_RANKS.iter().any(|&(id, _)| id == k)
                     && !RagePlan::supports_node(k, true)
@@ -481,7 +502,7 @@ impl RagePlan {
         plan.bleeds = bleeds::Plan::prepare(build, stats)?;
         plan.slayer = slayer::Plan::prepare(build, stats, plan.common.direct_factor)?;
         plan.storm = storm::Plan::prepare(build, stats, plan.common.direct_factor)?;
-        if [136076, 112275, 112267, 136449, 112224, 134031]
+        if [136076, 112275, 112267, 136449, 112224, 134031, 137472]
             .iter()
             .any(|&id| build.entry(id).is_some())
         {
@@ -814,6 +835,9 @@ impl Actor for Fighter<'_> {
                 now,
                 active,
                 (p.common.crit + bonus).min(1.),
+                p.speed
+                    .as_ref()
+                    .map_or(1., |s| s.clocks[self.speed.index].multiplier),
                 &mut |id, amount| emit(id, amount * factor),
             )?;
         }
@@ -1193,6 +1217,15 @@ impl Actor for Fighter<'_> {
             } else {
                 &p.whirlwind[i - p.parts.len()]
             };
+            if i == p.parts.len() {
+                self.bleeds.rend(
+                    &p.bleeds,
+                    now,
+                    p.speed
+                        .as_ref()
+                        .map_or(1., |s| s.clocks[self.speed.index].multiplier),
+                )?;
+            }
             if i == 0
                 && b.hack_chance > 0.
                 && self.hack_ready <= now

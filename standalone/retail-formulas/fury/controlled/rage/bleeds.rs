@@ -6,6 +6,7 @@ use retail_combat::periodic::{Refresh, RefreshedTicks};
 struct Wound {
     damage: Bleed,
     timer: RefreshedTicks,
+    interval: Ms,
 }
 impl Wound {
     fn new(id: u32, policy: Refresh, stats: CombatStats) -> Result<Self, crate::Error> {
@@ -19,12 +20,16 @@ impl Wound {
             .period;
         let timer = RefreshedTicks::new(policy, (interval * 1000.) as Ms, duration(id))
             .map_err(|_| crate::Error::Entry)?;
-        Ok(Self { damage, timer })
+        Ok(Self {
+            damage,
+            timer,
+            interval: (interval * 1000.) as Ms,
+        })
     }
 }
 #[derive(Default)]
 pub(super) struct Plan {
-    wounds: [Option<Wound>; 2],
+    wounds: [Option<Wound>; 3],
     icd: Ms,
     gain: f64,
     buff: Ms,
@@ -40,6 +45,9 @@ impl Plan {
         }
         if build.entry(136451).is_some() {
             p.wounds[1] = Some(Wound::new(262115, Refresh::Rolling, stats)?);
+        }
+        if build.entry(137472).is_some() {
+            p.wounds[2] = Some(Wound::new(388539, Refresh::Pandemic, stats)?);
         }
         if build.entry(112270).is_some() {
             p.buff = duration(1265406);
@@ -59,7 +67,7 @@ impl Plan {
     }
 }
 pub(super) struct State {
-    timers: [Option<RefreshedTicks>; 2],
+    timers: [Option<RefreshedTicks>; 3],
     ready: Ms,
     until: Ms,
 }
@@ -78,6 +86,13 @@ impl State {
         }
         Ok(())
     }
+    pub fn rend(&mut self, plan: &Plan, now: Ms, haste: f64) -> Result<(), Error> {
+        if let Some(t) = &mut self.timers[2] {
+            t.set_cadence((plan.wounds[2].as_ref().unwrap().interval as f64 * haste) as Ms)?;
+            t.apply(now)?;
+        }
+        Ok(())
+    }
     pub fn factor(&self, p: &Plan, now: Ms) -> f64 {
         if now < self.until {
             1. + p.bonus
@@ -91,11 +106,15 @@ impl State {
         now: Ms,
         active: f64,
         crit: f64,
+        haste: f64,
         emit: &mut impl FnMut(u32, f64) -> Result<(), Error>,
     ) -> Result<(), Error> {
         let factor = self.factor(p, now);
-        for (i, id) in [385042, 262115].into_iter().enumerate() {
+        for (i, id) in [385042, 262115, 388539].into_iter().enumerate() {
             if let Some(t) = &mut self.timers[i] {
+                if i == 2 {
+                    t.set_cadence((p.wounds[i].as_ref().unwrap().interval as f64 * haste) as Ms)?;
+                }
                 if let Some(weight) = t.consume(now)? {
                     emit(
                         id,

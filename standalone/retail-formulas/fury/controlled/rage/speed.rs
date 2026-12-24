@@ -8,7 +8,7 @@ use retail_combat::{
 };
 
 pub(super) struct Clock {
-    multiplier: f64,
+    pub multiplier: f64,
     pub swings: [[Ms; 2]; 4],
     pub gcd: Ms,
     bt: Ms,
