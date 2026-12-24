@@ -76,3 +76,38 @@ class MarksSearch(unittest.TestCase):
         audit(run, limits, 700, split=True)
         with self.assertRaises(ValueError):
             audit(run, m.LIMITS, 700, split=True)
+
+    def test_control_selection(self):
+        import marks_batch as batch
+
+        groups = [
+            batch.controls(args)
+            for args in (
+                [],
+                ["--rapid"],
+                ["--extra"],
+                ["--lock"],
+                ["--trueshot"],
+                ["--tensile"],
+            )
+        ]
+        names = [b for group, _ in groups for b in group]
+        self.assertCountEqual(names, batch.BUILDS.keys())
+        for name in names:
+            self.assertEqual(
+                any("tensile_bowstring:1" in s for s in profile(name)),
+                name == "tensile",
+            )
+        with self.assertRaises(ValueError):
+            batch.controls(["--trueshot", "--tensile"])
+
+    def test_paired_variance(self):
+        import sentinel_pairs as pairs
+
+        equal = pairs.compare([1, 2, 4], [2, 3, 5])
+        self.assertEqual(equal["paired_se"], 0)
+        self.assertEqual(equal["difference"], -1)
+        self.assertGreater(equal["independent_se"], 0)
+        self.assertAlmostEqual(pairs.compare([1, 2, 3], [3, 2, 1])["variance_ratio"], 2)
+        with self.assertRaises(ValueError):
+            pairs.compare([1, 2, 3], [1, 2])
