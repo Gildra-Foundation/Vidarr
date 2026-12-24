@@ -26,10 +26,6 @@ impl Scale {
     }
 }
 
-pub(super) fn power(build: &Fury) -> f64 {
-    1. + build.raw(134033, 6) / 100.
-}
-
 pub(super) struct Plan {
     rule: StackRule,
     scales: Vec<Scale>,
@@ -70,7 +66,7 @@ impl Plan {
         let rule =
             StackRule::new(cap, super::super::duration(buff.id)).map_err(|_| Error::Entry)?;
         let strength = buff.effects().next().ok_or(Error::Entry)?.raw() / 100.;
-        let power = power(build);
+        let power = build.power_factor();
         let scales = (0..=cap)
             .map(|n| {
                 let delta = (ap * (1. + strength * n as f64)).round() - ap;

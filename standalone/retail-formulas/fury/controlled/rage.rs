@@ -312,16 +312,13 @@ impl SlayerTalents {
         {
             return Err(crate::Error::Stats);
         }
-        // Live applies Reinforced Plates in the generic effect parser
-        // and again in warrior_t::composite_armor_multiplier.
-        let plates = 1. + self.0.raw(112235, 2) / 100.;
-        let extra = armor * plates * plates * self.0.raw(112233, 2) / 100.;
+        let (_, extra) = self.0.armor_terms(armor);
         let strength = if extra == 0. {
             ap
         } else {
             (ap + extra).round()
         };
-        let power = berserk::power(&self.0);
+        let power = self.0.power_factor();
         let hand = |base: f64| {
             let value = base + (strength - ap);
             if power == 1. {
@@ -437,7 +434,7 @@ impl RagePlan {
         // The Fury-specific War Machine effect precedes rounding and
         // Recklessness. No targets die before the end of this encounter.
         let war_machine = 1. + build.raw(112185, 3) / 100.;
-        let power = berserk::power(build);
+        let power = build.power_factor();
         let white_ap = if power == 1. {
             ap
         } else {
