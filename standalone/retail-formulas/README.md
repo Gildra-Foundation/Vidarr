@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[Unhinged и Opportunist](UNHINGED.md) · [Ярость и временная скорость](RESOURCES.md) · [Проверка 144 вариантов со штатным началом](NATIVE_SEARCH.md) · [Bladestorm на двух волнах](BLADE.md)
+
 [Импорт билдов](LOADOUT.md) · [Новые эффекты Slayer](DEMISE.md) · [Поиск на 144 комплектах](DEMISE_SEARCH.md) · [Штатное начало боя](OPENING.md) · [Bladestorm по нескольким целям](BLADE.md)
 
 [Стартовые таланты 40 специализаций](GRANTS.md) · [Ротация Slayer с Bladestorm](STORM.md) · [192 варианта оружия и рейтингов](STORM_SEARCH.md) · [Распараллеливание финала](SPLIT.md)
