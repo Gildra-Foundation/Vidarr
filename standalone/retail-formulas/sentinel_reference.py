@@ -5,19 +5,9 @@ import csv
 import sys
 import marks_batch as m
 
-RAPID = "--rapid" in sys.argv
-TS = "--trueshot" in sys.argv
-LOCK = "--lock" in sys.argv or TS
-EXTRA = "--extra" in sys.argv or LOCK
-BUILDS = (
-    m.TRUESHOT
-    if TS
-    else (
-        (m.LOCK.keys() - m.TRUESHOT.keys())
-        if LOCK
-        else m.EXTRA if EXTRA else m.RAPID if RAPID else m.SENTINEL
-    )
-)
+BUILDS, SEED = m.controls(sys.argv)
+RAPID = all(b in m.CHANNELS for b in BUILDS)
+EXTRA = all(b in m.EXTRA or b in m.LOCK for b in BUILDS)
 
 
 def case(i):
@@ -28,16 +18,7 @@ def case(i):
             sys.argv[1],
             287,
             m.RATINGS[i % len(m.RATINGS)],
-            (
-                101000000
-                if TS
-                else (
-                    97000000
-                    if LOCK
-                    else 87000000 if EXTRA else 80000000 if RAPID else 74000000
-                )
-            )
-            + i,
+            SEED + i,
             5000,
             build=build,
         ),

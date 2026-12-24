@@ -7,16 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from marks_batch import (
-    profile,
-    SENTINEL,
-    RAPID,
-    CHANNELS,
-    BUILDS,
-    EXTRA,
-    LOCK,
-    TRUESHOT,
-)
+from marks_batch import profile, CHANNELS, BUILDS, LOCK, TENSILE, controls
 from marks_reference import HIT, SPEND
 
 
@@ -57,7 +48,11 @@ def trace(sim, build, haste, yards, seconds):
     # Aimed Shot completion and instant Arcane Shot may share a timestamp.
     balances = {}
     for t, cost, focus in SPEND.findall(log):
-        if float(cost) not in (16, 35) and not (build in LOCK and float(cost) == 0):
+        if (
+            float(cost) not in (16, 35)
+            and not (build in LOCK and float(cost) == 0)
+            and not (build in TENSILE and float(cost) == 14)
+        ):
             raise ValueError(cost)
         balances[int(Decimal(t) * 1000)] = focus
     events.extend((t, "f" + f) for t, f in balances.items())
@@ -84,18 +79,6 @@ def trace(sim, build, haste, yards, seconds):
 
 
 if __name__ == "__main__":
-    for build in (
-        TRUESHOT
-        if "--trueshot" in sys.argv
-        else (
-            (LOCK.keys() - TRUESHOT.keys())
-            if "--lock" in sys.argv
-            else (
-                EXTRA
-                if "--extra" in sys.argv
-                else RAPID if "--rapid" in sys.argv else SENTINEL
-            )
-        )
-    ):
+    for build in controls(sys.argv)[0]:
         for case in [(1050, 40, 120), (145, 5, 45), (845, 28, 90), (1870, 35, 180)]:
             trace(sys.argv[1], build, *case)

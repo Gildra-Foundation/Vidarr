@@ -18,7 +18,10 @@ RATINGS = [
 N = 5000
 
 
-TRUESHOT = {
+TENSILE = {
+    "tensile": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMghhhBYADAAAAAAAA8ADA"
+}
+TRUESHOT = TENSILE | {
     "trueshot": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMgBMMADYAAAAAAAAgHYAA"
 }
 LOCK = TRUESHOT | {
@@ -41,6 +44,20 @@ SENTINEL = {
 
 CHANNELS = RAPID | EXTRA | LOCK
 BUILDS = SENTINEL | CHANNELS
+
+
+def controls(args):
+    groups = {
+        "--tensile": (TENSILE, 105000000),
+        "--trueshot": ({"trueshot": TRUESHOT["trueshot"]}, 101000000),
+        "--lock": ({"lock": LOCK["lock"]}, 97000000),
+        "--extra": (EXTRA, 87000000),
+        "--rapid": (RAPID, 80000000),
+    }
+    selected = [v for flag, v in groups.items() if flag in args]
+    if len(selected) > 1:
+        raise ValueError("Choose one control group")
+    return selected[0] if selected else (SENTINEL, 74000000)
 
 
 def profile(build):
@@ -68,6 +85,8 @@ def profile(build):
             spec += "/lock_and_load:1"
         if build in TRUESHOT:
             spec += "/trueshot:1"
+        if build in TENSILE:
+            spec += "/tensile_bowstring:1"
     return [
         s
         for s in Path("tests/marks.simc").read_text().splitlines()

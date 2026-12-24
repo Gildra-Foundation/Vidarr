@@ -41,7 +41,9 @@ def budgets(build):
 def grid(build):
     if build is None:
         return GRID
-    if build in marks_batch.TRUESHOT:
+    if build in marks_batch.TENSILE:
+        sets = [(1010, 730, 470, 190), (960, 830, 360, 250)]
+    elif build in marks_batch.TRUESHOT:
         sets = [(1040, 740, 410, 210), (970, 810, 380, 240)]
     elif build in marks_batch.LOCK:
         sets = [(990, 690, 460, 260), (1070, 770, 330, 230)]
@@ -66,6 +68,7 @@ def seed_for(mode, build):
         "both": 20000000,
         "lock": 26000000,
         "trueshot": 30000000,
+        "tensile": 34000000,
     }[build]
     return SEEDS[mode] + offset
 
