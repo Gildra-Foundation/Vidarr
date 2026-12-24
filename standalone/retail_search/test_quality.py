@@ -91,3 +91,45 @@ class SlotGains(TestCase):
                 slot_gains(a, b, broken, 0)
         with self.assertRaises(ValueError):
             slot_gains(a, b, rows, 2)
+
+
+class RetentionTests(TestCase):
+    def cohort(self, hits, misses, ties):
+        from dataclasses import replace
+
+        a = sample("model", {0: 100, 1: 110})
+        b = sample("reference", {0: 100, 1: 110})
+        row = measure(a, b, 0)
+        return list(
+            enumerate(
+                [row] * hits
+                + [replace(row, retained=False)] * misses
+                + [replace(row, retained=None)] * ties
+            )
+        )
+
+    def test_exact_conditional_interval(self):
+        from .quality import retention
+
+        data = self.cohort(2, 1, 4)
+        self.assertIsNone(retention(data).interval95)
+        r = retention(data, independent=True)
+        self.assertEqual((r.hits, r.misses, r.ties, r.resolved), (2, 1, 4, 3))
+        self.assertAlmostEqual(r.interval95[0], 0.094299324)
+        self.assertAlmostEqual(r.interval95[1], 0.975 ** (1 / 3))
+        self.assertIsNone(retention(self.cohort(0, 0, 3), independent=True).interval95)
+        with self.assertRaises(ValueError):
+            retention(data + data)
+        with self.assertRaises(ValueError):
+            retention([])
+
+    def test_no_misses_does_not_establish_target_from_small_samples(self):
+        from .quality import retention
+
+        for n in (3, 367, 368):
+            low, high = retention(self.cohort(n, 0, 0), independent=True).interval95
+            self.assertEqual(low >= 0.99, n >= 368)
+            self.assertEqual(high, 1.0)
+        self.assertEqual(
+            retention(self.cohort(0, 5, 0), independent=True).interval95[0], 0.0
+        )

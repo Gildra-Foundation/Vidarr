@@ -145,3 +145,68 @@ def slot_gains(model, reference, rows, axis):
         for i, j in combinations(group, 2)
     ]
     return len(errors), Errors.absolute(errors)
+
+
+@dataclass(frozen=True)
+class Retention:
+    hits: int
+    misses: int
+    ties: int
+    interval95: tuple[float, float] | None
+
+    @property
+    def resolved(self):
+        return self.hits + self.misses
+
+
+def retention(searches, *, independent=False):
+    """One (search ID, Quality) per search within a spec/scenario.
+
+    Only independent draws from a common population qualify for a binomial
+    interval. It describes retention conditional on a resolved reference.
+    """
+    seen = set()
+    hits = misses = ties = 0
+    for key, result in searches:
+        if key in seen:
+            raise ValueError("Repeated search")
+        seen.add(key)
+        if result.retained is None:
+            ties += 1
+        elif result.retained is True:
+            hits += 1
+        elif result.retained is False:
+            misses += 1
+        else:
+            raise ValueError("Unexpected winner outcome")
+    if not seen:
+        raise ValueError("Empty cohort")
+    bounds = None
+    if independent and hits + misses:
+        bounds = (_lower95(hits, misses), 1.0 - _lower95(misses, hits))
+    return Retention(hits, misses, ties, bounds)
+
+
+def _lower95(hits, misses):
+    """Lower endpoint of the two-sided exact Clopper-Pearson interval."""
+    from math import exp, fsum, lgamma, log, log1p
+
+    if hits == 0:
+        return 0.0
+    if misses == 0:
+        return 0.025 ** (1 / hits)
+    n = hits + misses
+    # Invert P(X >= hits) = .025. Use the shorter tail in log space.
+    upper = hits > misses
+    indices = range(hits, n + 1) if upper else range(hits)
+    coeff = [lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1) for k in indices]
+    lo, hi = 0.0, 1.0
+    for _ in range(52):
+        p = (lo + hi) / 2
+        a, b = log(p), log1p(-p)
+        tail = fsum(exp(c + k * a + (n - k) * b) for k, c in zip(indices, coeff))
+        if tail < 0.025 if upper else tail > 0.975:
+            lo = p
+        else:
+            hi = p
+    return lo
