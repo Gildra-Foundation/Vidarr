@@ -109,7 +109,7 @@ export async function evaluateAuctionEnhancementStage(input: {
   simulationOwnedBatch?: boolean;
   additionalSearchReasons?: readonly string[];
   simulateConfiguration?: (options: AuctionGearOption[], configuration: PricedEnhancementConfiguration, signal: AbortSignal) => Promise<GearPlanSimulation>;
-  onMeasured?: (configuration: PricedEnhancementConfiguration, describe: () => AuctionEnhancedRecommendation) => void;
+  onMeasured?: (configuration: PricedEnhancementConfiguration, describe: () => AuctionEnhancedRecommendation, simulation: GearPlanSimulation) => void;
   onPriceDependencies?: (itemIds: number[]) => void;
   priorSimulations?: EnhancementCheckpoint["cache"];
 }): Promise<AuctionEnhancementStageResult> {
@@ -405,7 +405,7 @@ export async function evaluateAuctionEnhancementStage(input: {
         return host && purchasedJewelryGemEffect(host, input.engine, id, enchantId, input.nativePlayerLevel);
       } : undefined,
       onMeasured: input.onMeasured && ((configuration: PricedEnhancementConfiguration, simulation: GearPlanSimulation) =>
-        input.onMeasured!(configuration, () => describe({ configuration, simulation }))),
+        input.onMeasured!(configuration, () => describe({ configuration, simulation }), simulation)),
       onCheckpoint:(checkpoint:EnhancementCheckpoint)=>{input.state.checkpoints[identity]=checkpoint;},
       simulate:(config:PricedEnhancementConfiguration,signal:AbortSignal)=>input.simulateConfiguration ? input.simulateConfiguration(finalist.options,config,signal) : input.simulate(customizedAuctionGearOptions(finalist.options,config),signal,ownedAuctionGearChanges(config))};
     let optimized: Awaited<ReturnType<typeof optimizeAuctionGearEnhancements>>;

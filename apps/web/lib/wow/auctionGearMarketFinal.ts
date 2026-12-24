@@ -27,6 +27,31 @@ export function marketArmorSeeds(context: AuctionGearContext, options: AuctionGe
   return [picked.subarray(1,mid),picked.subarray(mid+1)].map(set=>Array.from(set,i=>ordered[i]));
 }
 
+type MarketRow = AuctionEnhancementStageResult["recommendations"][number];
+
+// Keep the strongest distinct receipts even when several share a gear seed.
+// The unchanged baseline gets its own independent measurement during refinement.
+export function marketDpsShortlist() {
+  const best: MarketRow[] = [];
+  const compare = (a: MarketRow, b: MarketRow) => b.simulation.dps - a.simulation.dps ||
+    a.configuration.totalCopper! - b.configuration.totalCopper! ||
+    a.configuration.key.localeCompare(b.configuration.key);
+  function offer(config: MarketRow["configuration"], describe: () => MarketRow, simulation: GearPlanSimulation) {
+    if (config.status !== "priced" || config.totalCopper === null || !Number.isFinite(simulation.dps) ||
+        (!config.itemsCopper && !config.ownedChanges?.length)) return;
+    const index = best.findIndex(row => row.configuration.key === config.key);
+    if (index >= 0) {
+      if (best[index].configuration.totalCopper! <= config.totalCopper) return;
+      best.splice(index, 1);
+    }
+    if (best.length === 5 && simulation.dps < best[4].simulation.dps) return;
+    best.push(describe());
+    best.sort(compare);
+    if (best.length > 5) best.pop();
+  }
+  return {offer, best};
+}
+
 export async function finalizeMarket(context: AuctionGearContext, options: AuctionGearOption[],
   baseline: GearPlanSimulation, leaders: string[][], signal: AbortSignal): Promise<AuctionEnhancementStageResult> {
   if (!context.coverage.discoveryComplete) throw new Error("search_not_ready");
@@ -39,13 +64,14 @@ export async function finalizeMarket(context: AuctionGearContext, options: Aucti
     unique.set(JSON.stringify(ids.slice().sort()), selected);
   }
   const rows: AuctionEnhancementStageResult["recommendations"] = [];
+  const shortlist = context.input.objective === "value" ? undefined : marketDpsShortlist();
   const reasons = new Set<string>();
   let stage: AuctionEnhancementStageResult | undefined;
   for (const selected of unique.values()) {
     signal.throwIfAborted();
     const deadline = Date.now() + 9000;
     stage = await evaluateAuctionEnhancementStage({
-      preview:true,includeObjectiveAlternatives:true,finalists:[{label:"leader",options:selected}],
+      preview:true,onMeasured:shortlist?.offer,includeObjectiveAlternatives:true,finalists:[{label:"leader",options:selected}],
       weightContext:{spec:context.specSlug,equipped:context.currentBySlot},
       nativePlayerLevel:context.character.level,selectedSlots:context.input.selectedSlots,
       equipment:context.armory.equipment,loadout:context.loadout,specId:context.specId,level:context.character.level,
@@ -59,6 +85,17 @@ export async function finalizeMarket(context: AuctionGearContext, options: Aucti
     rows.push(...stage.recommendations.filter(r => r.configuration.status === "priced").slice(0,2));
   }
   if (!stage) throw new Error("search_not_ready");
+  if (shortlist) {
+    const retained = new Map<string, MarketRow>();
+    for (const row of [...shortlist.best, ...rows]) {
+      try { assertFreshMarket({sourceUpdatedAt:row.configuration.sourceUpdatedAt ?? ""}); }
+      catch { reasons.add("market_unverified"); continue; }
+      const existing = retained.get(row.configuration.key);
+      if (!existing || row.configuration.totalCopper! < existing.configuration.totalCopper!)
+        retained.set(row.configuration.key, row);
+    }
+    rows.splice(0,rows.length,...retained.values());
+  }
   const candidates = {market,profile,validUntil:0,
     stage:{...stage,recommendations:rows}};
   const precise = rows.length ? await refineEnhancementLeaders(candidates,context,options,signal,true) : undefined;
