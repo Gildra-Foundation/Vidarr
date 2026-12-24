@@ -52,3 +52,35 @@ class Mixed(TestCase):
         ), ThreadPoolExecutor(5) as pool:
             with self.assertRaisesRegex(ValueError, "Invalid report"):
                 self.adapter.paired_batches(self.keys, 250, 10, 8, pool)
+
+
+class BaselineSensitivity(TestCase):
+    def test_reference_only_and_matching_inputs(self):
+        import mixed_baseline as b
+
+        meta = b.setup("aim_mid")
+        model = dict(
+            method="model",
+            grid=x.grid("aim_mid"),
+            scores={i: dict(dps=100) for i in range(96)},
+        )
+        reference = dict(
+            method="reference",
+            grid=x.grid("aim_mid"),
+            scores={i: dict(dps=100) for i in range(96)},
+        )
+        row = dict(meta=meta, sample=dict(dps=125, se=1, n=b.N, seed=meta["seed"]))
+        _, _, _, before, after = b.compare(row, model, reference)
+        self.assertEqual(before, 0)
+        self.assertAlmostEqual(after, 20)
+        self.assertEqual(reference["scores"][0]["dps"], 100)
+        self.assertEqual(
+            [n for n, _ in b.contrasts(model, reference).values()], [96, 144, 144, 48]
+        )
+        with self.assertRaises(ValueError):
+            b.compare(row, reference, model)
+        with self.assertRaises(ValueError):
+            b.compare(row, model, dict(reference, grid=x.grid("aim3")))
+        row["sample"]["seed"] += 1
+        with self.assertRaises(ValueError):
+            b.compare(row, model, reference)
