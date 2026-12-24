@@ -123,5 +123,55 @@
       "dps": 18020.524086473717,
       "se": 4.3964642992749114
     }
+  },
+  {
+    "meta": {
+      "build": "volley",
+      "ratings": [
+        295,
+        590,
+        690,
+        860,
+        260
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYYxwYGzAMLDGAAAADAAAAzsNjB",
+      "seed": 212000005,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000005,
+      "dps": 18603.12422039443,
+      "se": 4.36705038079375
+    }
+  },
+  {
+    "meta": {
+      "build": "salvo",
+      "ratings": [
+        295,
+        640,
+        580,
+        930,
+        250
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYYZGGzYGgZZwAAAAYAAAAYmtZMA",
+      "seed": 212000006,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000006,
+      "dps": 19567.3595508887,
+      "se": 4.406085962170033
+    }
   }
 ]
