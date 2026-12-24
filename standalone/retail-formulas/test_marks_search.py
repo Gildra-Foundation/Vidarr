@@ -166,3 +166,25 @@ class MarksSearch(unittest.TestCase):
         data[-1]["blocks"][0].pop()
         with self.assertRaises(ValueError):
             list(g.report(data))
+
+    def test_group_gain_uses_middle_baseline(self):
+        import sentinel_swaps as swaps
+        import sentinel_groups as g
+
+        groups = list(g.experiments())
+        data = [
+            dict(
+                **exp,
+                seconds=1,
+                n=g.SIZE,
+                blocks=[
+                    [100 + i % 2, 101 + i % 2, 102 + i % 2, 103 + i % 2, 104 + i % 2]
+                    for i in range(g.BLOCKS)
+                ]
+            )
+            for exp in groups
+        ]
+        model = [[100.5, 101.5, 102.5, 103.5, 105.525] for exp in groups]
+        for row in swaps.compare(data, model):
+            self.assertAlmostEqual(row["mean_gain"], 0.25)
+            self.assertEqual(row["model_leader"], 4)
