@@ -313,14 +313,12 @@ impl SlayerTalents {
             return Err(crate::Error::Stats);
         }
         let (_, extra) = self.0.armor_terms(armor);
-        let strength = if extra == 0. {
-            ap
-        } else {
-            (ap + extra).round()
-        };
+        // Preserve fractional armor contributions until all strength
+        // multipliers have been applied, including each Berserk stack.
+        let strength = ap + extra;
         let power = self.0.power_factor();
         let hand = |base: f64| {
-            let value = base + (strength - ap);
+            let value = base + (strength.floor() - ap);
             if power == 1. {
                 value
             } else {
@@ -435,11 +433,7 @@ impl RagePlan {
         // Recklessness. No targets die before the end of this encounter.
         let war_machine = 1. + build.raw(112185, 3) / 100.;
         let power = build.power_factor();
-        let white_ap = if power == 1. {
-            ap
-        } else {
-            (ap * power).round()
-        };
+        let white_ap = (ap.floor() * power).round();
         let hands = std::array::from_fn(|i| {
             let hand = if i == 0 { 1. } else { 0.5 };
             let w = weapons[i];

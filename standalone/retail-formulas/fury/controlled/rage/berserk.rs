@@ -69,14 +69,16 @@ impl Plan {
         let power = build.power_factor();
         let scales = (0..=cap)
             .map(|n| {
-                let delta = (ap * (1. + strength * n as f64)).round() - ap;
+                // player_t::get_attribute floors after applying the stack
+                // multiplier. Only the subsequent attack power step rounds.
+                let delta = (ap * (1. + strength * n as f64)).floor() - ap.floor();
                 if power != 1. {
                     // Undo rounding of the integer hand AP before recomputing
                     // each stack. White swings scale weapon damage separately.
                     let hand =
                         |base: f64| (((base / power).round() + delta) * power).round() / base;
-                    let white = (ap * power).round();
-                    let gain = ((ap + delta) * power).round() - white;
+                    let white = (ap.floor() * power).round();
+                    let gain = ((ap.floor() + delta) * power).round() - white;
                     return Scale {
                         main: hand(stats.main_ap),
                         off: hand(stats.off_ap),
@@ -89,7 +91,7 @@ impl Plan {
                     main: 1. + delta / stats.main_ap,
                     off: 1. + delta / stats.off_ap,
                     swings: weapons
-                        .map(|w| 1. + delta / (ap + w.average * 6000. / w.speed_ms as f64)),
+                        .map(|w| 1. + delta / (ap.floor() + w.average * 6000. / w.speed_ms as f64)),
                 }
             })
             .collect();
@@ -177,4 +179,41 @@ fn validate_progression_and_replay_opening() {
     assert!((scale.main * 1427. - 1531.).abs() < 1e-8);
     assert!((scale.swings[1] * (335.5 + 868. * 0.6) - (335.5 + 972. * 0.6)).abs() < 1e-8);
     assert_eq!(state.advance(&b, t + 8000).unwrap().main, 1.);
+}
+
+#[test]
+fn mixed_weapons_use_floored_strength_before_weapon_ap() {
+    let stats = CombatStats {
+        main_ap: 1439.,
+        off_ap: 1494.,
+        ..CombatStats::probe()
+    };
+    let mut common = super::super::Plan::reckless_abandon(stats).unwrap();
+    let build = Fury::new(&[(137004, 1), (137003, 2), (137002, 1)]).unwrap();
+    let plan = Plan::prepare(
+        &build,
+        stats,
+        880.,
+        [
+            Weapon {
+                speed_ms: 3600,
+                average: 335.5,
+            },
+            Weapon {
+                speed_ms: 3600,
+                average: 368.5,
+            },
+        ],
+        &mut common,
+    )
+    .unwrap()
+    .unwrap();
+    // SimC 18428cd direct amount trace with 249277 and 251117.
+    for (n, expected) in [1439., 1465., 1491., 1518., 1544., 1570., 1597.]
+        .into_iter()
+        .enumerate()
+    {
+        assert!((plan.scales[n].main * 1439. - expected).abs() < 1e-8);
+        assert!((plan.scales[n].off * 1494. - expected - 55.).abs() < 1e-8);
+    }
 }
