@@ -136,6 +136,11 @@ const canonical = (value: unknown): unknown => {
   const objects = new WeakMap<object, unknown>(), orders = new Map<string, string[]>();
   const visit = (current: unknown): unknown => {
     if (!current || typeof current !== "object") return current;
+    // A price ladder can contain thousands of [unit, quantity] leaves.
+    // Copy numeric pairs directly instead of indexing each in the object cache.
+    if (Array.isArray(current) && current.length === 2 &&
+        typeof current[0] === "number" && typeof current[1] === "number")
+      return [current[0],current[1]];
     if (isCatalogChoice(current)) return current;
     const previous = objects.get(current);
     if (previous !== undefined) return previous;

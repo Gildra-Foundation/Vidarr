@@ -77,3 +77,17 @@ test("Catalog encoding keeps every byte of legacy keys and never retains mutable
     mutate();const updated=check();assert.notEqual(updated,previous);previous=updated;
   }
 });
+
+test("numeric price ladders match canonical checkpoint bytes after mutations", () => {
+  const ladder = Array.from({length: 1000}, (_,i) => [i+1, 2]);
+  const input = {
+    resolutions: [{ verified: true, gemChoices: { "0": [] } }],
+    prices: { 1: { ladder }, 2: { ladder: [ladder[500], [1, { z: 2, a: 3 }], [1,,3]] } },
+  };
+  const expected = () => createHash("sha256").update(JSON.stringify(before.canonical(input))).digest("hex");
+  const first = after.hash(input);
+  assert.equal(first, expected());
+  ladder[500][1]++;
+  assert.notEqual(after.hash(input), first);
+  assert.equal(after.hash(input), expected());
+});
