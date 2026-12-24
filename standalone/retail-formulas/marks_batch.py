@@ -45,6 +45,13 @@ PASSIVES = {
     ),
 }
 MODS = {k: v[1] for k, v in PASSIVES.items()}
+AIM = {
+    "aim2a": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAAcBDMA",
+    "aim2b": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAA8BDMA",
+    "aim3": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAAMDMA",
+    "aim_mid": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGYA",
+    "aim_base": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMGMAAAAAAAAwMwA",
+}
 QUIVER = {
     "quiver": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYYwwsMYAAAAAAAAgHYgB",
     "quiver_fire": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYMDGmlBDAAAAAAAA8ADMA",
@@ -59,7 +66,8 @@ RESETS = {
     "resets": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmlBDAAAAAAAA8ADMA",
 }
 CALLING = (
-    QUIVER
+    {b: AIM[b] for b in ("aim2a", "aim2b", "aim3")}
+    | QUIVER
     | FIRE
     | RESETS
     | MODS
@@ -67,9 +75,13 @@ CALLING = (
         "calling": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA"
     }
 )
-TENSILE = CALLING | {
-    "tensile": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMghhhBYADAAAAAAAA8ADA"
-}
+TENSILE = (
+    AIM
+    | CALLING
+    | {
+        "tensile": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMghhhBYADAAAAAAAA8ADA"
+    }
+)
 TRUESHOT = TENSILE | {
     "trueshot": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMgBMMADYAAAAAAAAgHYAA"
 }
@@ -97,6 +109,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--aim": (AIM, 180000000),
         "--quiver": (QUIVER, 170000000),
         "--fire": (FIRE, 150000000),
         "--resets": (RESETS, 136000000),
@@ -125,7 +138,9 @@ def profile(build):
     if build not in BUILDS:
         raise ValueError(build)
     spec = "aimed_shot:1/precise_shots:1" + (
-        "/critical_precision:1" if build != "precise" else ""
+        "/critical_precision:1"
+        if build not in ("precise", "aim_mid", "aim_base")
+        else ""
     )
     if build in CHANNELS:
         spec += "/rapid_fire:1"
@@ -141,6 +156,18 @@ def profile(build):
             spec += "/trueshot:1"
         if build in TENSILE:
             spec += "/tensile_bowstring:1"
+        if build in AIM:
+            if build in ("aim_mid", "aim_base"):
+                spec += "/128380:1/137506:1"
+                if build == "aim_mid":
+                    spec += "/128710:1"
+            else:
+                spec += "/" + PASSIVES["passives"][0]
+            spec += "/128717:1/focus_fire:1/137057:" + (
+                "1" if build == "aim2a" else "2"
+            )
+            if build not in ("aim2a", "aim2b"):
+                spec += "/137056:1"
         if build in CALLING:
             spec += "/calling_the_shots:1"
         if build in RESETS or build in FIRE or build in QUIVER:

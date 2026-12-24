@@ -11,7 +11,8 @@ class MarksSearch(unittest.TestCase):
             self.assertFalse(any(x.startswith("actions") for x in args))
             self.assertIn("hero_talents=sentinel:1", args)
             self.assertEqual(
-                any("critical_precision:1" in x for x in args), build != "precise"
+                any("critical_precision:1" in x for x in args),
+                build not in ("precise", "aim_mid", "aim_base"),
             )
         with self.assertRaises(ValueError):
             profile("unknown")
@@ -94,6 +95,7 @@ class MarksSearch(unittest.TestCase):
                 ["--resets"],
                 ["--fire"],
                 ["--quiver"],
+                ["--aim"],
             )
         ]
         names = [b for group, _ in groups for b in group]
