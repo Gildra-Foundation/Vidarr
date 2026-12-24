@@ -109,7 +109,7 @@ fn series_matches_timing_and_mean_direct_damage() {
         println!("{spec} {haste} {} {error:.5}%", total / 40.);
         assert!(error.abs() <= 0.5);
     }
-    assert_eq!(cases.len(), 8);
+    assert_eq!(cases.len(), 16);
 }
 
 #[test]
@@ -146,4 +146,20 @@ fn movement_and_target_identity() {
     );
     assert!(run(vec![phase(1800, false, &[1]), phase(1000, false, &[])]).is_empty());
     assert!(run(vec![phase(2416, false, &[1])]).is_empty());
+}
+
+#[test]
+fn overlapping_bolts_expire_together_on_target_loss() {
+    // At 2964 ms two casts have finished. Neither projectile has landed.
+    let mut log = Log::default();
+    Encounter::new(vec![
+        phase(2970, false, &[1]),
+        phase(1800, true, &[2]),
+        phase(3000, false, &[2]),
+    ])
+    .unwrap()
+    .run(&mut Series::control(265, 1561, 7).unwrap(), &mut log)
+    .unwrap();
+    assert_eq!(log.0.len(), 1);
+    assert_eq!((log.0[0].0, log.0[0].1.target), (7752, 2));
 }

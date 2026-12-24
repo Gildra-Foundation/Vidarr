@@ -5,6 +5,7 @@ use crate::{
     Value,
 };
 use retail_combat::Ms;
+use std::collections::VecDeque;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Snapshot {
@@ -129,6 +130,8 @@ impl Direct {
         let (id, aura, indices): (u32, u32, &[u16]) = match spec {
             63 => (133, 137019, &[1]),
             258 => (8092, 137033, &[1, 12, 13]),
+            265 => (686, 137043, &[6]),
+            266 => (686, 137044, &[1, 5]),
             _ => return Err(Error::Spec),
         };
         if !roster::get(spec)?.anchors.contains(&id) || !(1..=40).contains(&yards) {
@@ -166,12 +169,13 @@ impl Direct {
                     (gain.raw() + passive(aura, 6, id, Op::Flat)?) / gain.effect.divisor,
                 )
             }
-            (133, None) => (0, 0.),
+            (133 | 686, None) => (0, 0.),
             _ => return Err(Error::Entry),
         };
         let flight = match (id, ability.yards_per_second) {
             // sc_mage.cpp fireball_t caps ordinary Fireball travel (no Frostfire Bolt).
             (133, Some(v)) if v > 0. => ((f64::from(yards) * 1000. / v) as Ms).min(750),
+            (686, Some(v)) if v > 0. => (f64::from(yards) * 1000. / v) as Ms,
             (8092, None) => 0,
             _ => return Err(Error::Entry),
         };
@@ -206,7 +210,7 @@ pub struct Series {
     source: Unit,
     ready: Ms,
     casting: Option<(Ms, Unit)>,
-    missile: Option<(Ms, Unit)>,
+    missiles: VecDeque<(Ms, Unit)>,
     executes: u32,
 }
 
@@ -227,16 +231,12 @@ impl Series {
             },
             30,
         )?;
-        // A single outstanding projectile is sufficient for these spells.
-        if cast.cast <= cast.flight {
-            return Err(Error::Stats);
-        }
         Ok(Self {
             cast,
             source,
             ready: 0,
             casting: None,
-            missile: None,
+            missiles: VecDeque::new(),
             executes: 0,
         })
     }
@@ -280,17 +280,15 @@ impl Actor for Series {
                 self.casting = None;
                 self.ready = self.ready.max(after(self.cast.cooldown)?);
                 self.executes = self.executes.checked_add(1).ok_or(CombatError::Duration)?;
-                if self.missile.is_some() {
-                    return Err(CombatError::Unavailable);
-                }
-                self.missile = Some((after(self.cast.flight)?, t));
+                // Flight time is constant for this series, so arrival order is FIFO.
+                self.missiles.push_back((after(self.cast.flight)?, t));
             }
         }
-        if let Some((impact, t)) = self.missile {
+        if let Some(&(impact, t)) = self.missiles.front() {
             if target != Some(t) {
-                self.missile = None;
+                self.missiles.clear();
             } else if now == impact {
-                self.missile = None;
+                self.missiles.pop_front();
                 out.emit(Event {
                     source: self.source,
                     target: t,
@@ -300,7 +298,7 @@ impl Actor for Series {
                 })?;
             }
         }
-        let mut wake = self.missile.map(|x| x.0);
+        let mut wake = self.missiles.front().map(|x| x.0);
         if let Some(t) = target.filter(|_| !w.phase.moving) {
             if self.casting.is_none() && self.ready <= now {
                 self.casting = Some((after(self.cast.cast)?, t));
