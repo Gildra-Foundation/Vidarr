@@ -124,6 +124,7 @@ def reference(
         result.update(
             strength=pre["attribute"]["strength"],
             armor=pre["stats"]["armor"],
+            tier_crit=buffs.get("fury_mid2_4pc_crit", 0),
             ratings=tuple(
                 pre["stats"].get(k + "_rating", 0)
                 for k in ("crit", "haste", "mastery", "versatility")
