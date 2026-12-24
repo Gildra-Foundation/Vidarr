@@ -1504,6 +1504,12 @@ impl Actor for Fighter<'_> {
                 }
             }
         }
+        // The action pass already ran. A late haste proc can truncate the
+        // final millisecond of a queued cooldown (MID1, seed 7700782,
+        // trial 8418). Wake on the next tick without moving the cooldown.
+        if self.queued.is_some() && self.rotation.gcd <= now {
+            self.rotation.gcd = now + 1;
+        }
         let next = self
             .rotation
             .gcd
