@@ -1,0 +1,173 @@
+{
+  "65": {
+    "name": "PALADIN_HOLY",
+    "options": [
+      "paladin=control",
+      "spec=holy",
+      "level=90",
+      "role=spell",
+      "race=dwarf",
+      "threads=1",
+      "iterations=11",
+      "seed=404",
+      "fixed_time=1",
+      "max_time=120",
+      "vary_combat_length=0",
+      "fight_style=Patchwerk"
+    ],
+    "status": "rejected",
+    "exit_code": 40,
+    "diagnostic": "Trivial: control is using an unsupported spec.\nTrivial: Holy Paladin for Player 'control' is not currently supported.\nError: Initialization error: No active players in sim!"
+  },
+  "256": {
+    "name": "PRIEST_DISCIPLINE",
+    "options": [
+      "priest=control",
+      "spec=discipline",
+      "level=90",
+      "role=spell",
+      "race=dwarf",
+      "threads=1",
+      "iterations=11",
+      "seed=404",
+      "fixed_time=1",
+      "max_time=120",
+      "vary_combat_length=0",
+      "fight_style=Patchwerk"
+    ],
+    "status": "rejected",
+    "exit_code": 40,
+    "diagnostic": "Trivial: Healing Priest specializations for Player 'control' are not currently supported.\nError: Initialization error: No active players in sim!"
+  },
+  "257": {
+    "name": "PRIEST_HOLY",
+    "options": [
+      "priest=control",
+      "spec=holy",
+      "level=90",
+      "role=spell",
+      "race=dwarf",
+      "threads=1",
+      "iterations=11",
+      "seed=404",
+      "fixed_time=1",
+      "max_time=120",
+      "vary_combat_length=0",
+      "fight_style=Patchwerk"
+    ],
+    "status": "rejected",
+    "exit_code": 40,
+    "diagnostic": "Trivial: Healing Priest specializations for Player 'control' are not currently supported.\nError: Initialization error: No active players in sim!"
+  },
+  "264": {
+    "name": "SHAMAN_RESTORATION",
+    "options": [
+      "shaman=control",
+      "spec=restoration",
+      "level=90",
+      "role=spell",
+      "race=dwarf",
+      "threads=1",
+      "iterations=11",
+      "seed=404",
+      "fixed_time=1",
+      "max_time=120",
+      "vary_combat_length=0",
+      "fight_style=Patchwerk"
+    ],
+    "status": "positive_control",
+    "sample": {
+      "n": 10,
+      "seed": 404,
+      "dps": 6316.149970810302,
+      "se": 36.22679365208466
+    }
+  },
+  "270": {
+    "name": "MONK_MISTWEAVER",
+    "options": [
+      "monk=control",
+      "spec=mistweaver",
+      "level=90",
+      "role=spell",
+      "race=dwarf",
+      "threads=1",
+      "iterations=11",
+      "seed=404",
+      "fixed_time=1",
+      "max_time=120",
+      "vary_combat_length=0",
+      "fight_style=Patchwerk"
+    ],
+    "status": "rejected",
+    "exit_code": 40,
+    "diagnostic": "Trivial: Buff 'touch_of_death_ww' (0) initialized with max_stack < 1 (0). Setting max_stack to 1.\nTrivial: Mistweaver Monk for Player 'control' is not currently supported.\nError: Initialization error: No active players in sim!"
+  },
+  "105": {
+    "name": "DRUID_RESTORATION",
+    "options": [
+      "druid=control",
+      "spec=restoration",
+      "level=90",
+      "role=spell",
+      "race=dwarf",
+      "threads=1",
+      "iterations=11",
+      "seed=404",
+      "fixed_time=1",
+      "max_time=120",
+      "vary_combat_length=0",
+      "fight_style=Patchwerk"
+    ],
+    "status": "positive_control",
+    "sample": {
+      "n": 10,
+      "seed": 404,
+      "dps": 1337.4503649280762,
+      "se": 6.177921667098478
+    }
+  },
+  "1468": {
+    "name": "EVOKER_PRESERVATION",
+    "options": [
+      "evoker=control",
+      "spec=preservation",
+      "level=90",
+      "role=spell",
+      "race=dracthyr",
+      "threads=1",
+      "iterations=11",
+      "seed=404",
+      "fixed_time=1",
+      "max_time=120",
+      "vary_combat_length=0",
+      "fight_style=Patchwerk"
+    ],
+    "status": "invalid_report",
+    "diagnostic": "'dps'"
+  },
+  "1473": {
+    "name": "EVOKER_AUGMENTATION",
+    "options": [
+      "evoker=control",
+      "spec=augmentation",
+      "level=90",
+      "role=spell",
+      "race=dracthyr",
+      "threads=1",
+      "iterations=11",
+      "seed=404",
+      "fixed_time=1",
+      "max_time=120",
+      "vary_combat_length=0",
+      "fight_style=Patchwerk"
+    ],
+    "status": "positive_control",
+    "sample": {
+      "n": 10,
+      "seed": 404,
+      "dps": 1289.8802910288832,
+      "se": 7.879481063463548
+    }
+  }
+}
