@@ -27,7 +27,22 @@ def check_report(data, spec, overrides, n, seed, duration):
         or not options["fixed_time"]
     ):
         raise ValueError("SimC build or encounter mismatch")
-    (actor,) = sim["players"]
+    players = sim["players"]
+    if spec == 1473:
+        # SimC automatically adds allied actors to Augmentation reports.
+        # This metric is personal DPS, never the sum of the simulated party.
+        players = [
+            p
+            for p in players
+            if not (
+                p["specialization"] == "Unknown"
+                and p.get("race") == "none"
+                and p.get("talents") == ""
+            )
+        ]
+    if len(players) != 1:
+        raise ValueError("Expected a single player after excluding synthetic allies")
+    actor = players[0]
     if actor["level"] != MANIFEST["level"]:
         raise ValueError("Unexpected player level")
     name = MANIFEST["specs"][str(spec)][1].replace("_", "")

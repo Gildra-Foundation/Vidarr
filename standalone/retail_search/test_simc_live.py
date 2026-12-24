@@ -40,6 +40,17 @@ class Report(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.read(253)
 
+    def test_augmentation_personal_damage(self):
+        ally = dict(specialization="Unknown", race="none", talents="")
+        self.data["sim"]["players"].insert(0, ally)
+        with self.assertRaises(ValueError):
+            self.read()
+        self.actor["specialization"] = "Augmentation Evoker"
+        self.assertEqual(self.read(1473)["dps"], 40000)
+        self.data["sim"]["players"].append(self.actor)
+        with self.assertRaises(ValueError):
+            self.read(1473)
+
     def test_drift(self):
         for key, value in dict(
             seed=6,
