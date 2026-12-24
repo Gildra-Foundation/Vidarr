@@ -67,7 +67,7 @@ mod bleeds;
 pub mod execute;
 mod odyn;
 mod plate;
-pub use plate::{PlateEffects, PlateSlots};
+pub use plate::{EquipmentEffects, PlateSlots};
 mod opening;
 mod opportunity;
 mod slayer;

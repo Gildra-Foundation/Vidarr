@@ -132,7 +132,7 @@ impl SlayerTalents {
             weapons,
             armor,
             slots,
-            PlateEffects {
+            EquipmentEffects {
                 voidclaw_level: Some(level),
                 ..Default::default()
             },
@@ -145,9 +145,11 @@ impl SlayerTalents {
         weapons: [Weapon; 2],
         armor: f64,
         slots: PlateSlots,
-        effects: PlateEffects,
+        effects: EquipmentEffects,
     ) -> Result<RagePlan, Error> {
         let ids = slots.0;
+        let mut stats = stats;
+        stats.critical = stats.critical.with_rings(effects.ring_enchants)?;
         let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
         if let Some(level) = effects.arcanoweave_level {
             let (id, cached, rate, duration, primary) = crate::ARCANOWEAVE;
@@ -184,7 +186,8 @@ impl SlayerTalents {
 
 /// Optional on-use/equip effects must be explicitly decoded from the item.
 #[derive(Clone, Copy, Default)]
-pub struct PlateEffects {
+pub struct EquipmentEffects {
+    pub ring_enchants: [Option<u32>; 2],
     pub voidclaw_level: Option<u32>,
     pub arcanoweave_level: Option<u32>,
 }

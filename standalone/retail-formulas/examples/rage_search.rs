@@ -2,17 +2,18 @@
 //! --profile-stats imports race and talents, taking two extra columns for
 //! nonweapon strength and base armor. --plate-stats also takes eight plate IDs.
 //! --plate-effects appends the checked Arcanoweave and Voidclaw levels (0 if absent).
+//! --gear-effects adds the two ring enchantment IDs (0 if absent).
 //! The importer must reject all other item effects.
 use retail_combat::{batch, trials::estimate, Encounter, Phase};
 use retail_formulas::fury::controlled::{
-    rage::{PlateEffects, PlateSlots, RagePlan, SlayerTalents, Weapon},
+    rage::{EquipmentEffects, PlateSlots, RagePlan, SlayerTalents, Weapon},
     ProbeRace,
 };
 use std::io::{self, BufRead};
 
 fn prepare(
     row: &[f64; 14],
-    plate: Option<([u32; 8], PlateEffects)>,
+    plate: Option<([u32; 8], EquipmentEffects)>,
     race: ProbeRace,
     entries: &[(u32, u8)],
     talents: Option<&SlayerTalents>,
@@ -90,7 +91,8 @@ fn main() {
         210
     };
     assert!((1..=3600).contains(&seconds));
-    let equipped = args.next_if(|arg| arg == "--plate-effects").is_some();
+    let rings = args.next_if(|arg| arg == "--gear-effects").is_some();
+    let equipped = rings || args.next_if(|arg| arg == "--plate-effects").is_some();
     let plate = equipped || args.next_if(|arg| arg == "--plate-stats").is_some();
     let expanded = plate || args.next_if(|arg| arg == "--profile-stats").is_some();
     let mut race = ProbeRace::Human;
@@ -122,7 +124,7 @@ fn main() {
         in_melee: true,
     }])
     .unwrap();
-    let rows: Vec<([f64; 14], Option<([u32; 8], PlateEffects)>)> = io::stdin()
+    let rows: Vec<([f64; 14], Option<([u32; 8], EquipmentEffects)>)> = io::stdin()
         .lock()
         .lines()
         .map(|line| {
@@ -135,12 +137,17 @@ fn main() {
                 values.extend([0., 0.]);
             }
             let ids = plate.then(|| {
-                let mut effects = PlateEffects::default();
+                let mut effects = EquipmentEffects::default();
                 if equipped {
                     let level = |n: f64| {
                         assert!(n >= 0. && n <= u32::MAX as f64 && n.fract() == 0.);
                         (n > 0.).then_some(n as u32)
                     };
+                    if rings {
+                        assert_eq!(values.len(), 26);
+                        effects.ring_enchants = [level(values[24]), level(values[25])];
+                        values.truncate(24);
+                    }
                     assert_eq!(values.len(), 24);
                     effects.voidclaw_level = level(values.pop().unwrap());
                     effects.arcanoweave_level = level(values.pop().unwrap());
