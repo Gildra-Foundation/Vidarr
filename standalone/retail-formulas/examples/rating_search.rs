@@ -24,17 +24,9 @@ fn main() {
         })
         .collect();
     let scores = batch::evaluate(&inputs, workers, |&raw| {
-        if raw.iter().any(|&v| v > 600) {
-            return Err("probe supports low ratings only");
-        }
-        let [c, h, m, v] = raw.map(|x| (f64::from(x) * 1.02).round());
-        let stats = CombatStats {
-            crit: 0.05 + c / 4600.,
-            haste: h / 4400.,
-            mastery_points: 8. + m / 46.,
-            versatility: v / 5400.,
-            ..CombatStats::probe()
-        };
+        let stats = CombatStats::probe()
+            .human_ratings(raw.map(f64::from))
+            .map_err(|_| "invalid ratings")?;
         let plan = Plan::reckless_abandon(stats).map_err(|_| "invalid build")?;
         encounter
             .dps(&mut plan.start())

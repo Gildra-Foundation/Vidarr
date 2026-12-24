@@ -15,11 +15,7 @@ pub fn control(row: &[f64], extra: &[(u32, u8)], native: bool) -> (Encounter, Ra
         .collect();
     let mut stats = CombatStats::probe();
     if row[2] > 0. {
-        let rating = row[2] * 1.02;
-        stats.crit = 0.05 + rating / 4600.;
-        stats.haste = rating / 4400.;
-        stats.mastery_points = 8. + rating / 46.;
-        stats.versatility = rating / 5400.;
+        stats = stats.human_ratings([row[2]; 4]).unwrap();
     }
     let prepare = if native {
         RagePlan::default_control

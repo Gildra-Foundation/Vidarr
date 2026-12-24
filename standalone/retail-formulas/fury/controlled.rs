@@ -15,6 +15,17 @@ pub struct CombatStats {
     pub armor_reduction: f64,
 }
 impl CombatStats {
+    /// Replace the probe's secondary stats from total ratings, including
+    /// The Human Spirit. The unmodified Fury baseline is 5% crit and 8 mastery.
+    pub fn human_ratings(mut self, raw: [f64; 4]) -> Result<Self, crate::Error> {
+        let b = crate::ratings::Ratings::secondary(raw).human()?;
+        self.crit = 0.05 + b.crit;
+        self.haste = b.haste;
+        self.mastery_points = 8. + b.mastery_points;
+        self.versatility = b.damage_versatility;
+        Ok(self)
+    }
+
     pub fn probe() -> Self {
         Self {
             main_ap: 1427.,

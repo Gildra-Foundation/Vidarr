@@ -1,4 +1,4 @@
-//! Human level 90, weapon-only tests/rage.simc, secondary ratings below DR.
+//! Human level 90, weapon-only tests/rage.simc, total secondary ratings before racial modifiers.
 use retail_combat::{batch, trials::estimate, Encounter, Phase};
 use retail_formulas::fury::controlled::{
     rage::{RagePlan, Weapon},
@@ -14,22 +14,18 @@ fn prepare(
 ) -> Result<RagePlan, retail_formulas::Error> {
     let [crit, haste, mastery, vers, mstr, mdps, ms, mavg, ostr, odps, os, oavg] = *row;
     if row.iter().any(|x| !x.is_finite() || *x < 0.)
-        || row[..4].iter().any(|x| *x > 600. || x.fract() != 0.)
+        || row[..4].iter().any(|x| x.fract() != 0.)
         || [ms, os].iter().any(|x| x.fract() != 0.)
     {
         return Err(retail_formulas::Error::Stats);
     }
     let ap = 620. + mstr + ostr;
-    let rating = |x: f64| (x * 1.02).round();
     let stats = CombatStats {
         main_ap: ap + (6. * mdps).floor(),
         off_ap: ap + (6. * odps).floor(),
-        crit: 0.05 + rating(crit) / 4600.,
-        haste: rating(haste) / 4400.,
-        mastery_points: 8. + rating(mastery) / 46.,
-        versatility: rating(vers) / 5400.,
-        armor_reduction: 0.30,
-    };
+        ..CombatStats::probe()
+    }
+    .human_ratings([crit, haste, mastery, vers])?;
     let build = if native {
         RagePlan::default_control
     } else if execute {
