@@ -60,7 +60,7 @@ def inspect(binary, path, spec, rings, variants):
     return dict(loadout=loadout, metadata=metadata)
 
 
-def run(binary, path, spec, market, n, seed):
+def run(binary, path, spec, market, n, seed, *, limits=None):
     started = perf_counter()
     cls, name = MANIFEST["specs"][str(spec)]
     if path.stem.split("_", 1)[1].upper() != name:
@@ -131,11 +131,13 @@ def run(binary, path, spec, market, n, seed):
     def sample(i, count, trial_seed):
         return measure(binary, path, spec, screens[i]["gear"], count, trial_seed)
 
-    final = verify(order[:5], sample, (n,), seed + len(screens))
-    audit(final, (n,), seed + len(screens))
     base = next(
         i for i, row in enumerate(screens) if not row["receipt"]["result"]["purchases"]
     )
+    policy = {} if limits is None else {"baseline": base}
+    budgets = (n,) if limits is None else limits
+    final = verify(order[:5], sample, budgets, seed + len(screens), **policy)
+    audit(final, budgets, seed + len(screens), **policy)
     extra = None
     if base in final["scores"]:
         baseline = Sample(**final["scores"][base])
@@ -150,6 +152,7 @@ def run(binary, path, spec, market, n, seed):
         else base
     )
     return dict(
+        **({"limits": limits} if limits is not None else {}),
         profile=path.name,
         baseline_sample=extra,
         baseline_dps=baseline.dps,
@@ -177,6 +180,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--samples", type=int, default=50)
     parser.add_argument("--seed", type=int)
+    parser.add_argument("--limits", type=int, nargs="+")
     args = parser.parse_args()
     market = json.loads((ROOT / "ring_lots.json").read_bytes())
     report = run(
@@ -186,6 +190,7 @@ if __name__ == "__main__":
         market,
         args.samples,
         args.seed if args.seed is not None else 410000000 + args.spec * 1000,
+        limits=args.limits,
     )
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(

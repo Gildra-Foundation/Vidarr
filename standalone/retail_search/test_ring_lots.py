@@ -51,7 +51,10 @@ class Rings(unittest.TestCase):
         order = sorted(range(len(screen)), key=lambda i: -screen[i]["sample"]["dps"])
         final = row["final"]
         self.assertEqual(order[:5], final["shortlist"])
-        audit(final, (n,), seed + len(screen))
+        if "limits" in row:
+            audit(final, row["limits"], seed + len(screen), baseline=0)
+        else:
+            audit(final, (n,), seed + len(screen))
         self.assertEqual(screen[0]["receipt"]["result"]["purchases"], [])
         if "0" in final["scores"]:
             baseline = Sample(**final["scores"]["0"])
@@ -131,3 +134,14 @@ class Rings(unittest.TestCase):
             (lot["auctionId"], lot["slotType"], result["totalCopper"]),
             (101, "FINGER_1", 70000),
         )
+
+    def test_adaptive_frost(self):
+        adaptive = json.loads((ROOT / "ring_frost_adaptive.json").read_bytes())
+        fixed = json.loads((ROOT / "ring_frost_refine.json").read_bytes())
+        self.verify_run(self.market, adaptive, 100, 440000000)
+        self.assertEqual(adaptive["sha256"], fixed["sha256"])
+        self.assertEqual(
+            adaptive["screen"][adaptive["chosen"]]["receipt"],
+            fixed["screen"][fixed["chosen"]]["receipt"],
+        )
+        self.assertLess(adaptive["final"]["fights"], fixed["final"]["fights"])
