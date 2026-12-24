@@ -93,8 +93,11 @@ HERO = {
     "dont_look_back": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACAZgNAAAAAAAAwMmxMLmxMzYGMmmxgx2yMzMzMzMzswMLDmBAAMmZGDAYDGgNmZbGD",
     "hero_seven": "C4PAAAAAAAAAAAAAAAAAAAAAAAYgZQsAkZwGAAAAAAAAYGzYmFzYmZMDGTzYwYbZmZmZmZmZWYmlBzAAAGzMjBA22gBYjZ2mxA",
 }
-FINISH = BASE_FINISH | HERO
-BLEEDS = ("master", "both_procs", "mid2_class", *HERO)
+STARS = {
+    "stargazer": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMIWAyMYDAAAAAAAAMjZMziZMzMmBjpZMYstMzMzMzMzMLMzygZAAAjZmxAAbbwAsxMbzYA"
+}
+FINISH = BASE_FINISH | HERO | STARS
+BLEEDS = ("master", "both_procs", "mid2_class", *HERO, *STARS)
 
 VOLUME = {
     "small1": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZegZAmlBDAAAgBAAAgZ2mxA",
@@ -190,6 +193,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--stars": (STARS, 287000000),
         "--hero-seven": (HERO, 282000000),
         "--mid2-class": ({"mid2_class": FINISH["mid2_class"]}, 280000000),
         "--finish": (
@@ -229,6 +233,11 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in STARS:
+        return [
+            s + "/stargazer:1" if s.startswith("hero_talents=") else s
+            for s in profile("hero_seven")
+        ]
     if build in HERO:
         args = profile("mid2_class")
         choices = list(HERO)[:-1] if build == "hero_seven" else [build]

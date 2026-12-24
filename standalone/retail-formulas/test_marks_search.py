@@ -112,6 +112,7 @@ class MarksSearch(unittest.TestCase):
                 ["--finish"],
                 ["--mid2-class"],
                 ["--hero-seven"],
+                ["--stars"],
             )
         ]
         names = [b for group, _ in groups for b in group]

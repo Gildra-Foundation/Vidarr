@@ -126,6 +126,14 @@ def cases():
 
 
 if __name__ == "__main__":
+    if "--stars" in sys.argv:
+        rows = [("stargazer", "", r, 288000000 + i) for i, r in enumerate(m.RATINGS)]
+    elif "--hero-seven" in sys.argv:
+        rows = hero_cases()
+    elif "--class" in sys.argv:
+        rows = class_cases()
+    else:
+        rows = cases()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(
         (
@@ -143,16 +151,6 @@ if __name__ == "__main__":
         )
     )
     with ThreadPoolExecutor(4) as pool:
-        for row in pool.map(
-            sample,
-            [
-                (sys.argv[1], *case)
-                for case in (
-                    hero_cases()
-                    if "--hero-seven" in sys.argv
-                    else class_cases() if "--class" in sys.argv else cases()
-                )
-            ],
-        ):
+        for row in pool.map(sample, [(sys.argv[1], *case) for case in rows]):
             writer.writerow(row)
             sys.stdout.flush()

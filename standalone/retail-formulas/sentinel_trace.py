@@ -73,6 +73,13 @@ def trace(sim, build, haste, yards, seconds):
     ):
         raise ValueError("Invalid trace")
     events = []
+    if build == "stargazer":
+        for t, count in re.findall(
+            r"^([0-9.]+) Player 'Marks' gains Buff 'stargazer' \(1253750\) \(stacks=(\d+)\)",
+            log,
+            re.M,
+        ):
+            events.append((int(Decimal(t) * 1000), "g" + count))
     if build in FINISH:
         for t, stacks in re.findall(
             r"^([0-9.]+) Player 'Marks' gains Buff 'bullseye' \(204090\) \(stacks=(\d+)\)",
