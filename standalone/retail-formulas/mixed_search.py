@@ -3,7 +3,10 @@
 from itertools import product
 import json
 from pathlib import Path
-import sys
+import argparse
+from paired_iterations import ByHaste
+from retail_search import paired
+from retail_search.audit import audit
 from time import perf_counter
 import marks_search as m
 from retail_search.search import screen
@@ -80,7 +83,102 @@ def rank(sim, build, method):
     )
 
 
-if __name__ == "__main__":
+def load_screen(build, method):
+    r = json.loads(path(build, method, "screen").read_text())
+    rows = grid(build)
+    scores = {int(k): x for k, x in r["scores"].items()}
+    if (
+        r["method"] != method
+        or r["grid"] != rows
+        or r["bows"] != json.loads(m.CACHE.read_text())
+        or r["talents"] != m.BUILDS[build]
+        or list(scores) != list(range(len(rows)))
+        or not 0 < r["screen_seconds"] < float("inf")
+        or sorted(scores, key=lambda k: -scores[k]["dps"])[:5] != r["shortlist"]
+    ):
+        raise ValueError("Invalid screen")
+    if method == "reference":
+        if any(
+            (v["seed"], v["n"]) != (seed(build, method) + k, m.N)
+            for k, v in scores.items()
+        ):
+            raise ValueError("Unexpected SimC sample")
+    elif list(scores.values()) != predict(build, scores):
+        raise ValueError("Rust scores changed")
+    r["scores"] = scores
+    return r
+
+
+def finish(build, method, sim=None):
+    r = load_screen(build, method)
+    adapter = ByHaste(
+        sim, build, r["grid"], r["bows"], r["shortlist"], LOOKS[-1] // BLOCK
+    )
+    first = seed(build, method) + len(r["grid"])
+    file = path(build, method, "final")
+    if sim:
+        final = paired.verify(r["shortlist"], adapter, LOOKS, first, BLOCK)
+        file.write_text(
+            json.dumps(
+                dict(final=final, processes=adapter.jobs), indent=2, allow_nan=False
+            )
+            + "\n"
+        )
+    data = json.loads(file.read_text())
+    f = data["final"]
+    if f["shortlist"] != r["shortlist"]:
+        raise ValueError("Wrong finalists")
+    audit(f, LOOKS, first, paired_block=BLOCK)
+    expected = []
+    active = r["shortlist"]
+    prev = 0
+    for stage in f["rounds"]:
+        stop = stage["limit"] // BLOCK
+        expected.extend(adapter.plan(active, BLOCK, first + prev, stop - prev))
+        prev = stop
+        active = stage["remaining"]
+    extra = 0
+    for actual, job in zip(data["processes"], expected, strict=True):
+        if "retry" in actual:
+            if len(job["keys"]) < 2:
+                raise ValueError("Unexpected retry")
+            job["retry"] = adapter.backup(job)
+            extra += len(job["keys"]) * job["blocks"] * BLOCK
+        if actual != job:
+            raise ValueError("Incorrect job")
+    return dict(
+        **r, final=f, total_seconds=r["screen_seconds"] + f["seconds"], discarded=extra
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("sim", nargs="?")
+    parser.add_argument("--stage", choices=["screen", "final", "both"], default="both")
+    args = parser.parse_args()
     for build in BASES:
+        results = []
         for method in ("reference", "model"):
-            rank(sys.argv[1], build, method)
+            if args.sim and args.stage != "final":
+                rank(args.sim, build, method)
+            if args.stage != "screen":
+                r = finish(build, method, args.sim)
+                results.append(r)
+                f = r["final"]
+                print(
+                    build,
+                    method,
+                    r["screen_seconds"],
+                    r["total_seconds"],
+                    f["shortlist"],
+                    f["remaining"],
+                    f["fights"],
+                    r["discarded"],
+                    flush=True,
+                )
+        if results:
+            print(m.measure(results[1], results[0], 0), flush=True)
+
+
+if __name__ == "__main__":
+    main()
