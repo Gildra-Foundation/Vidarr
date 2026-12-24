@@ -220,6 +220,7 @@ fn sentinel_trace() {
     for line in include_str!("sentinel_trace.txt")
         .lines()
         .chain(include_str!("rapid_trace.txt").lines())
+        .chain(include_str!("tensile_trace.txt").lines())
         .chain(include_str!("trueshot_trace.txt").lines())
         .chain(include_str!("lock_trace.txt").lines())
         .chain(include_str!("unload_trace.txt").lines())
@@ -282,7 +283,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 36);
+    assert_eq!(cases, 40);
 }
 
 #[test]
@@ -295,6 +296,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("tensile.csv").lines().skip(1))
         .chain(include_str!("trueshot.csv").lines().skip(1))
         .chain(include_str!("lock.csv").lines().skip(1))
         .chain(include_str!("unload.csv").lines().skip(1))
@@ -303,6 +305,7 @@ fn rapid_fire_default_latency() {
         let code = match build {
             "no_scope" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8ADA",
             "unload" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHAA",
+            "tensile" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMghhhBYADAAAAAAAA8ADA",
             "trueshot" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMgBMMADYAAAAAAAAgHYAA",
             "lock" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYADAAAAAAAA8ADA",
             "both" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHYAA",
@@ -361,7 +364,7 @@ fn rapid_fire_default_latency() {
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 42);
+    assert_eq!(cases, 48);
     assert!(good);
 }
 
@@ -385,7 +388,12 @@ fn shared_trajectories_preserve_single_candidate_results() {
     let ts =
         Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMgBMMADYAAAAAAAAgHYAA")
             .unwrap();
+    let tensile =
+        Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMghhhBYADAAAAAAAA8ADA")
+            .unwrap();
     let inputs = [
+        (tensile, 40., 930., 420),
+        (tensile, 40., 930., 260),
         (ts, 40., 930., 420),
         (ts, 40., 930., 260),
         (lock, 40., 930., 420),

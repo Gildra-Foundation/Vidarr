@@ -27,6 +27,7 @@ pub struct Sentinel {
     unload: bool,
     lock: bool,
     trueshot: bool,
+    tensile: bool,
 }
 
 impl Sentinel {
@@ -49,6 +50,10 @@ impl Sentinel {
         let unload = entries.contains(&(128609, 1));
         let lock = entries.contains(&(132193, 1));
         let trueshot = entries.contains(&(128367, 1));
+        let tensile = entries.contains(&(128388, 1));
+        if tensile && !trueshot {
+            return Err(Error::Unsupported);
+        }
         if trueshot && !lock {
             return Err(Error::Unsupported);
         }
@@ -65,7 +70,7 @@ impl Sentinel {
             !matches!(
                 e,
                 (
-                    128375 | 128383 | 137058 | 137375 | 128609 | 132193 | 128367,
+                    128375 | 128383 | 137058 | 137375 | 128609 | 132193 | 128367 | 128388,
                     1
                 )
             )
@@ -90,14 +95,19 @@ impl Sentinel {
             unload,
             lock,
             trueshot,
+            tensile,
         })
     }
 }
 
-struct Aimed {
-    shot: Shot,
+#[derive(Clone, Copy)]
+struct Preparation {
     cost: f64,
     cast: Ms,
+}
+struct Aimed {
+    shot: Shot,
+    preparation: [Preparation; 2],
     charges: Pool,
     reduction: Ms,
     precise_duration: Ms,
@@ -266,11 +276,22 @@ impl Plan {
             cost *= value(260242, 3, Op::Multiplier)?;
             // Each empowered impact supplies one independent mark opportunity.
             // With this talent set the mark never changes the next action.
+            let cast = aimed.timing.cast_ms.ok_or(Error::Unavailable)? as f64 / haste;
+            let normal = Preparation {
+                cost: amount,
+                cast: cast.round() as Ms,
+            };
+            let boosted = if build.tensile {
+                Preparation {
+                    cast: (cast * (1. - value(471366, 1, Op::Fraction)?)).round() as Ms,
+                    cost: amount * (1. - value(471366, 2, Op::Fraction)?),
+                }
+            } else {
+                normal
+            };
             Some(Aimed {
                 shot: shot(AIMED, 0.70)?,
-                cost: amount,
-                cast: (aimed.timing.cast_ms.ok_or(Error::Unavailable)? as f64 / haste).round()
-                    as Ms,
+                preparation: [normal, boosted],
                 charges: Pool::new(charges.count, (charges.recharge_ms as f64 / haste) as Ms)?,
                 reduction: (value(STEADY, 2, Op::Seconds)? * 1000.).round() as Ms,
                 precise_duration: duration(260242)?,
@@ -364,6 +385,8 @@ impl Plan {
             ready: 0,
             casting: self.aimed.as_ref().map(|_| (0, Cast::Aimed)),
             next_auto: self.aimed.as_ref().map(|_| 100),
+            queued_aimed: false,
+            charge_guard: 0,
             pool: self.aimed.as_ref().map(|a| a.charges.clone()),
             precise_until: 0,
             mark: mark::Mark::default(),
@@ -394,6 +417,8 @@ pub struct Marks<'a> {
     updated: Ms,
     ready: Ms,
     casting: Option<(Ms, Cast)>,
+    queued_aimed: bool,
+    charge_guard: Ms,
     pool: Option<Pool>,
     precise_until: Ms,
     mark: mark::Mark,
@@ -435,10 +460,14 @@ impl<'a> Marks<'a> {
     fn aimed_shot(&mut self, now: Ms, instant: bool) -> Result<Shot, Error> {
         let a = self.plan.aimed.as_ref().ok_or(Error::Unavailable)?;
         self.pool.as_mut().ok_or(Error::Unavailable)?.spend()?;
+        self.charge_guard = 1;
         if instant {
             self.lock_until = 0;
         } else {
-            self.focus -= a.cost;
+            // A hard cast keeps its start-time duration, but pays the price
+            // in effect at release, even if Trueshot has expired.
+            self.focus =
+                (self.focus - a.preparation[usize::from(self.ts_end.is_some())].cost).max(0.);
         }
         // SimC also records a zero-cost resource event for the instant shot.
         self.spends += 1;
@@ -497,6 +526,13 @@ impl Actor for Marks<'_> {
         }
         if self.ts_end == Some(now) {
             self.set_trueshot(now, p.trueshot.as_ref().ok_or(Error::Unavailable)?, false)?;
+            if self.queued_aimed {
+                self.ready = self
+                    .pool
+                    .as_ref()
+                    .and_then(Pool::next_recharge)
+                    .unwrap_or(now);
+            }
         }
         while let Some(hit) = self.pending.pop_due(now)? {
             if let Some(a) = &p.aimed {
@@ -519,6 +555,9 @@ impl Actor for Marks<'_> {
                                     self.pool.as_mut().ok_or(Error::Unavailable)?.refund(1);
                                 }
                                 self.lock_until = after(duration)?;
+                                if self.queued_aimed {
+                                    self.ready = now;
+                                }
                             }
                         }
                     }
@@ -556,6 +595,21 @@ impl Actor for Marks<'_> {
                 Cast::Aimed => self.aimed_shot(now, false)?,
             };
             self.pending.schedule(after(shot.travel)?, shot)?;
+        }
+        // A queued action is not yet a cast. A charge reset may release it
+        // immediately, whereas a proc during a hard cast is saved.
+        if self.queued_aimed && self.ready == now {
+            self.queued_aimed = false;
+            let a = p.aimed.as_ref().ok_or(Error::Unavailable)?;
+            let prep = a.preparation[usize::from(self.ts_end.is_some())];
+            if self.lock_until > now {
+                let shot = self.aimed_shot(now, true)?;
+                self.pending.schedule(after(shot.travel)?, shot)?;
+                self.ready = after(shot.gcd)?;
+            } else if self.focus >= prep.cost {
+                self.casting = Some((after(prep.cast)?, Cast::Aimed));
+                self.ready = after(prep.cast.max(a.shot.gcd))?;
+            }
         }
         // The precombat Aimed Shot is released before the first Trueshot.
         if self.ready == now && self.ts_ready.saturating_sub(now) <= 250 {
@@ -635,20 +689,32 @@ impl Actor for Marks<'_> {
                 // cooldown_t::start sets ready one millisecond after an
                 // empty pool recharges. A queued cast occupies that delay.
                 let queued = match (&p.aimed, &self.pool) {
-                    (Some(a), Some(pool)) if self.focus >= a.cost => {
+                    (Some(a), Some(pool)) => {
+                        let current = a.preparation[usize::from(self.ts_end.is_some())];
                         let wait = if pool.available() > 0 {
                             0
                         } else {
-                            pool.next_recharge().ok_or(Error::Unavailable)? - now + 1
+                            pool.next_recharge().ok_or(Error::Unavailable)? - now
+                                + self.charge_guard
                         };
-                        (wait <= 250).then_some((Cast::Aimed, a.cast, a.shot.gcd, wait))
+                        (wait <= 250 && self.focus >= current.cost).then_some((
+                            Cast::Aimed,
+                            current.cast,
+                            a.shot.gcd,
+                            wait,
+                        ))
                     }
                     _ => None,
                 };
                 let (kind, cast, gcd, wait) =
                     queued.unwrap_or((Cast::Steady, p.cast, p.steady.gcd, 0));
-                self.casting = Some((after(wait + cast)?, kind));
-                self.ready = after(wait + cast.max(gcd))?;
+                if wait > 0 {
+                    self.queued_aimed = true;
+                    self.ready = after(wait)?;
+                } else {
+                    self.casting = Some((after(cast)?, kind));
+                    self.ready = after(cast.max(gcd))?;
+                }
             }
         }
         Ok([

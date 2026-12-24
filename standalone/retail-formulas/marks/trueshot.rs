@@ -79,6 +79,9 @@ impl Marks<'_> {
                 t.normal_interval
             },
         )?;
+        // SimC adjust_remaining_duration writes ready from the recharge
+        // event itself, dropping the 1 ms guard set by cooldown_t::start.
+        self.charge_guard = 0;
         self.rapid_ready = change(t.rapid)?.cooldown(now, self.rapid_ready)?;
         if active {
             self.ts_end = Some(now.checked_add(t.duration).ok_or(Error::Duration)?);
