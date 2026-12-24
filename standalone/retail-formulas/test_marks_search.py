@@ -9,7 +9,9 @@ class MarksSearch(unittest.TestCase):
         for build in m.BUILDS:
             args = profile(build)
             self.assertFalse(any(x.startswith("actions") for x in args))
-            self.assertIn("hero_talents=sentinel:1", args)
+            self.assertTrue(
+                any(x.split("/")[0] == "hero_talents=sentinel:1" for x in args)
+            )
             self.assertEqual(
                 any("critical_precision:1" in x for x in args),
                 build
@@ -109,6 +111,7 @@ class MarksSearch(unittest.TestCase):
                 ["--volume"],
                 ["--finish"],
                 ["--mid2-class"],
+                ["--hero-seven"],
             )
         ]
         names = [b for group, _ in groups for b in group]

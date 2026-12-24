@@ -77,13 +77,25 @@ MID2_CLASS = (
 )
 
 
-FINISH = {
+BASE_FINISH = {
     "bullseye": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZmZBzygZAAAAGAAAAmZbGD",
     "master": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMzMzMzYBzygZAAAAGAAAAmZbGD",
     "both_procs": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMzMzMzMLYWGMDAAAwAAAAwMbzYA",
     "mid2_class": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAmxMmZxMmZGzgx0MGM2WmZmZmZmZmFmZZwMAAgxMzYAAbwAsxMbzYA",
 }
-BLEEDS = ("master", "both_procs", "mid2_class")
+HERO = {
+    "lunar_calling": "C4PAAAAAAAAAAAAAAAAAAAAAAAYAQAIgNAAAAAAAAwMmxMLmxMzYGMmmxgx2yMzMzMzMzswMLDmBAAMmZGDAYDGgNmZbGD",
+    "arcane_talons": "C4PAAAAAAAAAAAAAAAAAAAAAAAAMQAIgNAAAAAAAAwMmxMLmxMzYGMmmxgx2yMzMzMzMzswMLDmBAAMmZGDAYDGgNmZbGD",
+    "cant_miss_wont_miss": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACAxgNAAAAAAAAwMmxMLmxMzYGMmmxgx2yMzMzMzMzswMLDmBAAMmZGDAYDGgNmZbGD",
+    "invigorating_pulse": "C4PAAAAAAAAAAAAAAAAAAAAAAAAYQAIgNAAAAAAAAwMmxMLmxMzYGMmmxgx2yMzMzMzMzswMLDmBAAMmZGDAYDGgNmZbGD",
+    "stalk_and_strike": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAmxMmZxMmZGzgx0MGM2WmZmZmZmZmFmZZwMAAgxMzYAgtNYA2YmtZMA",
+    "conditioning": "C4PAAAAAAAAAAAAAAAAAAAAAAAAAiFgA2AAAAAAAAAzYGzsYGzMjZwYaGDGbLzMzMzMzMzCzsMYGAAwYmZMAgNYA2YmtZMA",
+    "dont_look_back": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACAZgNAAAAAAAAwMmxMLmxMzYGMmmxgx2yMzMzMzMzswMLDmBAAMmZGDAYDGgNmZbGD",
+    "hero_seven": "C4PAAAAAAAAAAAAAAAAAAAAAAAYgZQsAkZwGAAAAAAAAYGzYmFzYmZMDGTzYwYbZmZmZmZmZWYmlBzAAAGzMjBA22gBYjZ2mxA",
+}
+FINISH = BASE_FINISH | HERO
+BLEEDS = ("master", "both_procs", "mid2_class", *HERO)
+
 VOLUME = {
     "small1": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZegZAmlBDAAAgBAAAgZ2mxA",
     "small2": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZAmlBDAAAgBAAAgZ2mxA",
@@ -178,8 +190,12 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
-        "--mid2-class": ({"mid2_class": FINISH["mid2_class"]},280000000),
-        "--finish": ({k: v for k, v in FINISH.items() if k != "mid2_class"}, 270000000),
+        "--hero-seven": (HERO, 282000000),
+        "--mid2-class": ({"mid2_class": FINISH["mid2_class"]}, 280000000),
+        "--finish": (
+            {k: v for k, v in BASE_FINISH.items() if k != "mid2_class"},
+            270000000,
+        ),
         "--volume": (VOLUME, 260000000),
         "--vision": (VISION, 250000000),
         "--volley": (VOLLEY, 240000000),
@@ -213,6 +229,13 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in HERO:
+        args = profile("mid2_class")
+        choices = list(HERO)[:-1] if build == "hero_seven" else [build]
+        args[args.index("hero_talents=sentinel:1")] += "".join(
+            "/" + name + ":1" for name in choices
+        )
+        return args
     if build == "mid2_class":
         return profile("both_procs") + ["class_talents=" + MID2_CLASS]
     if build in FINISH:

@@ -59,6 +59,8 @@ def sample(args):
         or not gear["gildra_no_item_effects"]
     ):
         raise ValueError(seed)
+    if not cls and p["talents"] != m.BUILDS[build]:
+        raise ValueError("Unexpected talent string")
     sums = dict.fromkeys(SOURCES, 0.0)
     for s in p["stats"]:
         if "portion_aps" in s:
@@ -109,6 +111,12 @@ def class_cases():
         yield "both_procs", m.MID2_CLASS, r, 278000100 + i
 
 
+def hero_cases():
+    for i, build in enumerate(m.HERO):
+        for j, r in enumerate(m.RATINGS if build == "hero_seven" else m.RATINGS[:1]):
+            yield build, "", r, 283000000 + 100 * i + j
+
+
 def cases():
     for i, build in enumerate(("tenacious", "bullseye", "master", "both_procs")):
         for j, r in enumerate(
@@ -139,7 +147,11 @@ if __name__ == "__main__":
             sample,
             [
                 (sys.argv[1], *case)
-                for case in (class_cases() if "--class" in sys.argv else cases())
+                for case in (
+                    hero_cases()
+                    if "--hero-seven" in sys.argv
+                    else class_cases() if "--class" in sys.argv else cases()
+                )
             ],
         ):
             writer.writerow(row)
