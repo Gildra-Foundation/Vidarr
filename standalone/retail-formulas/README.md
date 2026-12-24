@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[Латы и бонусы двух сезонов Fury](PLATE.md)
+
 [Импорт талантов Slayer в бой](IMPORTED.md) · [Rampaging Berserker](BERSERK.md) · [Независимый поиск на 192 комплектах](BERSERK_SEARCH.md)
 
 [Кровотечения Fury](BLEEDS.md) · [Двухэтапный отбор 144 вариантов](BLEED_SEARCH.md) · [Critical Thinking и Executioner’s Wrath](WRATH.md)
