@@ -39,14 +39,14 @@ def finalists(grid):
     )
 
 
-def compare(ids, run, grid):
+def compare(ids, run, seed):
     if not 0 < run["seconds"] < float("inf") or len(run["scores"]) != len(ids):
         raise ValueError("Invalid run")
     samples = {}
     for i, score in zip(ids, run["scores"], strict=True):
         if (score["id"], score["seed"], score["n"]) != (
             i,
-            8140000 + grid.offset + i,
+            seed + i,
             N,
         ):
             raise ValueError("Mismatched tie samples")
@@ -80,6 +80,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--demise", action="store_true")
     mode.add_argument("--berserk", action="store_true")
+    mode.add_argument("--plate", action="store_true")
     mode.add_argument("--mid1", action="store_true")
     mode.add_argument("--bleeds", action="store_true")
     mode.add_argument("--frenzy", action="store_true")
@@ -90,7 +91,17 @@ if __name__ == "__main__":
     parser.add_argument("simc", nargs="?")
     args = parser.parse_args()
     grid = EXECUTE_GRID if args.execute else CHARGE_GRID
-    if args.mid1:
+    if args.plate:
+        from plate_search import OUTPUT, sample
+
+        data = json.loads(OUTPUT.read_text())
+        ids = sorted(
+            set(data["hybrid"]["final"]["remaining"]).union(
+                data["full"]["final"]["remaining"]
+            )
+        )
+        path = Path("plate_ties.json")
+    elif args.mid1:
         grid = MID1_GRID
         ids = finalists(grid)
         path = Path("mid1_ties.json")
@@ -119,20 +130,21 @@ if __name__ == "__main__":
     else:
         ids = finalists(grid)
         path = Path("execute_ties.json" if grid.execute else "charge_ties.json")
+    seed = 11700000 if args.plate else 8140000 + grid.offset
     if len(ids) < 2:
         raise SystemExit("No tie")
     if args.simc:
 
         def collect(i):
-            return dict(
-                id=i, **simulate(args.simc, i, N, 8140000 + grid.offset + i, grid)
-            )
+            if args.plate:
+                return dict(id=i, **sample(args.simc, i, N, seed + i))
+            return dict(id=i, **simulate(args.simc, i, N, seed + i, grid))
 
         start = perf_counter()
         with ThreadPoolExecutor(max_workers=5) as pool:
             scores = list(pool.map(collect, ids))
         run = dict(scores=scores, seconds=perf_counter() - start)
-        compare(ids, run, grid)
+        compare(ids, run, seed)
         path.write_text(json.dumps(run, indent=2, allow_nan=False) + "\n")
     else:
-        compare(ids, json.loads(path.read_text()), grid)
+        compare(ids, json.loads(path.read_text()), seed)
