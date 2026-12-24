@@ -3,7 +3,59 @@
 use crate::{enchants::Proc, MID2 as M};
 use retail_combat::{trials::Stream, Error, Ms};
 use std::collections::VecDeque;
+/// Level 344 sources of 1307906 on the MID2 Hunter. Jewelry scales
+/// separately, but all contributors share a single 1307910 rating change.
+#[derive(Clone, Copy)]
+pub struct VenomSources {
+    pub armor_and_weapon: u8,
+    pub necklace: bool,
+}
+impl VenomSources {
+    pub fn ratings(self) -> Result<(i32, i32), Error> {
+        if self.armor_and_weapon > 2 || (self.armor_and_weapon == 0 && !self.necklace) {
+            return Err(Error::Unsupported);
+        }
+        let weight = f64::from(self.armor_and_weapon) + if self.necklace { M.jewelry } else { 0. };
+        Ok(((M.crit_value * weight) as i32, (M.penalty * weight) as i32))
+    }
+}
+impl From<u8> for VenomSources {
+    fn from(armor_and_weapon: u8) -> Self {
+        Self {
+            armor_and_weapon,
+            necklace: false,
+        }
+    }
+}
+
+#[test]
+fn shared_critical_strike_uses_jewelry_scaling_before_truncation() {
+    let with_neck = |armor_and_weapon| {
+        VenomSources {
+            armor_and_weapon,
+            necklace: true,
+        }
+        .ratings()
+    };
+    assert_eq!(with_neck(0).unwrap(), (550, -91));
+    assert_eq!(with_neck(1).unwrap(), (927, -154));
+    assert_eq!(with_neck(2).unwrap(), (1305, -217));
+    assert!(with_neck(3).is_err());
+    assert!(VenomSources::from(0).ratings().is_err());
+    assert_eq!(
+        VenomSources::from(1).ratings().unwrap(),
+        (M.leg_up, M.leg_down)
+    );
+    assert_eq!(
+        VenomSources::from(2).ratings().unwrap(),
+        (M.double_up, M.double_down)
+    );
+}
+
 pub struct Rule {
+    pub crit_value: f64,
+    pub penalty: f64,
+    pub jewelry: f64,
     pub leg_up: i32,
     pub leg_down: i32,
     pub double_up: i32,

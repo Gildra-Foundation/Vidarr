@@ -619,7 +619,8 @@ def mid2_effects(sim, dbc):
         or rate(legs) != rate(neck)
     ):
         raise ValueError("Check Venomcursed rules")
-    leg_up, leg_down = map(int, scaled(legs))
+    crit_value, penalty = scaled(legs)
+    leg_up, leg_down = int(crit_value), int(penalty)
     double_up, double_down = [int(2 * x) for x in scaled(legs)]
     neck_up, neck_down = [int(x * jewelry) for x in scaled(neck)]
     coeff = scaled(spell(1288183, 289))
@@ -633,6 +634,9 @@ def mid2_effects(sim, dbc):
         raise ValueError("Omnium changed")
     return dict(
         revision=REVISION,
+        crit_value=crit_value,
+        penalty=penalty,
+        jewelry=jewelry,
         leg_up=leg_up,
         leg_down=leg_down,
         double_up=double_up,
