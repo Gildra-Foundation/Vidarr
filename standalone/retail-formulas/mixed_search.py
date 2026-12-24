@@ -16,6 +16,9 @@ BASES = {
     "tensile": (670, 510, 960, 260),
     "calling": (460, 750, 970, 220),
     "passives": (575, 620, 945, 260),
+    "focused": (630, 560, 980, 230),
+    "surging": (530, 710, 920, 240),
+    "resets": (570, 680, 900, 250),
 }
 BLOCK = 250
 LOOKS = (2000, 5000, 10000, 20000, 40000)
@@ -37,6 +40,9 @@ def seed(build, method):
         "tensile": 118000000,
         "calling": 119000000,
         "passives": 135000000,
+        "focused": 137000000,
+        "surging": 138000000,
+        "resets": 139000000,
     }[build] + ("reference", "model").index(method) * 100000
 
 

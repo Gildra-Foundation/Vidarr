@@ -91,6 +91,7 @@ class MarksSearch(unittest.TestCase):
                 ["--tensile"],
                 ["--calling"],
                 ["--passives"],
+                ["--resets"],
             )
         ]
         names = [b for group, _ in groups for b in group]

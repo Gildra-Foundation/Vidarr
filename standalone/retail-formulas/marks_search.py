@@ -72,6 +72,7 @@ def seed_for(mode, build):
         "trueshot": 30000000,
         "tensile": 34000000,
         "calling": 39000000,
+        **{name: 69000000 + i * 2000000 for i, name in enumerate(marks_batch.RESETS)},
         **{name: 49000000 + i * 2000000 for i, name in enumerate(marks_batch.MODS)},
     }[build]
     return SEEDS[mode] + offset
