@@ -14,6 +14,7 @@ export type MarketPage = {
   cursor: MarketCursor;
   needsExpansion?: boolean;
   expanding?: boolean;
+  sampleLeaders?: Row[];
   partial: Record<string, Checkpoints>;
   primary: Record<string, AuctionEnhancementStageResult>;
   prices: Record<string,string>;
@@ -70,7 +71,7 @@ export async function openMarketPage(context: AuctionGearContext, options: Aucti
     }
     let fresh = ids.every(id=>prices[id] === old.prices[id]);
     const primaryRows = Object.values(old.primary).flatMap(stage=>stage.recommendations);
-    for (const row of [...old.best,...primaryRows]) {
+    for (const row of [...old.best,...(old.sampleLeaders ?? []),...primaryRows]) {
       try { assertFreshMarket({sourceUpdatedAt:row.configuration.sourceUpdatedAt ?? ""}); }
       catch { fresh = false; }
     }

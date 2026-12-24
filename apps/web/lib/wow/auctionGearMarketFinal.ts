@@ -206,6 +206,7 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     if (session && more && !pendingEnhancements && !cursor.pending.length && cursor.next === cursor.count) {
       // Only transition after every equipment assignment had its first
       // opportunity. The same snapshot, prices and five best receipts survive.
+      session.page.sampleLeaders = shortlist.best.slice();
       session.page.expanding = true;
       delete session.page.needsExpansion;
       session.page.primary = {};
@@ -221,7 +222,14 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
         ...(pendingEnhancements || more ? {pendingEnhancements:pendingEnhancements || 1} : {})}};
     }
     const retained = new Map<string, MarketRow>();
-    for (const row of [...shortlist.best, ...rows]) {
+    // Keep at most five prior challengers within two combined standard
+    // errors. This only schedules checks, never declares scores equivalent.
+    // The global top five stay first and always go to independent refinement.
+    const leader = shortlist.best[0]?.simulation;
+    const challengers = leader && pass === "expand" ? session?.page.sampleLeaders?.filter(({simulation})=>
+      simulation.engine === leader.engine && simulation.iterations === leader.iterations &&
+      leader.dps - simulation.dps <= 2 * Math.hypot(leader.dpsError,simulation.dpsError)) : undefined;
+    for (const row of [...shortlist.best, ...rows, ...(challengers ?? [])]) {
       if (!row.optionIds.length && !row.configuration.ownedChanges?.length) continue;
       try { assertFreshMarket({sourceUpdatedAt:row.configuration.sourceUpdatedAt ?? ""}); }
       catch { reasons.add("market_unverified"); continue; }
