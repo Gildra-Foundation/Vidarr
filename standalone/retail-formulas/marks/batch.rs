@@ -77,7 +77,7 @@ pub fn score(
         let mut boosted = damage;
         if let Some(t) = &plan.trueshot {
             for (i, d) in boosted.iter_mut().enumerate() {
-                *d *= t.crit[usize::from(i == 1)];
+                *d *= t.crit[if i == 0 { 2 } else { usize::from(i == 1) }];
             }
         }
         let damage = [damage, boosted];

@@ -305,6 +305,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("passives.csv").lines().skip(1))
         .chain(include_str!("calling.csv").lines().skip(1))
         .chain(include_str!("tensile.csv").lines().skip(1))
         .chain(include_str!("trueshot.csv").lines().skip(1))
@@ -315,6 +316,16 @@ fn rapid_fire_default_latency() {
         let code = match build {
             "no_scope" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8ADA",
             "unload" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHAA",
+            "obsidian" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMssYYYYAGwAAAAAAAAAPwAA",
+            "eagle" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBG",
+            "avian" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMLwAAAAAAAAAPwAA",
+            "unmatched1" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMPghFGGGGgBMAAAAAAAAwDMA"
+            }
+            "unmatched2" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhFGGGGgBMAAAAAAAAwDMA",
+            "passives" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsADAAAAAAAA8ADMA"
+            }
             "calling" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA",
             "tensile" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMghhhBYADAAAAAAAA8ADA",
             "trueshot" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMgBMMADYAAAAAAAAgHYAA",
@@ -375,7 +386,7 @@ fn rapid_fire_default_latency() {
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 54);
+    assert_eq!(cases, 90);
     assert!(good);
 }
 
@@ -405,7 +416,13 @@ fn shared_trajectories_preserve_single_candidate_results() {
     let calling =
         Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA")
             .unwrap();
+    let passives = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsADAAAAAAAA8ADMA",
+    )
+    .unwrap();
     let inputs = [
+        (passives, 40., 930., 420),
+        (passives, 40., 930., 260),
         (calling, 40., 930., 420),
         (calling, 40., 930., 260),
         (tensile, 40., 930., 420),

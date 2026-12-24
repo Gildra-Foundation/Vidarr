@@ -10,11 +10,17 @@ pub(super) struct Trueshot {
     pub aimed: f64,
     pub normal_interval: Ms,
     pub fast_interval: Ms,
-    pub crit: [f64; 2],
+    pub crit: [f64; 3],
 }
 
 impl Trueshot {
-    pub fn new(haste: f64, crit: f64, extra: f64, adjustment_ms: f64) -> Result<Self, Error> {
+    pub fn new(
+        haste: f64,
+        crit: f64,
+        extra: f64,
+        auto_crit: f64,
+        adjustment_ms: f64,
+    ) -> Result<Self, Error> {
         let data = spell(ID).ok_or(Error::Unavailable)?;
         let Some(Lifetime::Finite(duration)) = data.timing.duration else {
             return Err(Error::Unavailable);
@@ -56,7 +62,7 @@ impl Trueshot {
             aimed,
             normal_interval: base as Ms,
             fast_interval: (base * aimed) as Ms,
-            crit: [factor(crit), factor(crit + extra)],
+            crit: [factor(crit), factor(crit + extra), factor(crit + auto_crit)],
         })
     }
 }
@@ -110,7 +116,11 @@ impl Marks<'_> {
             if self.plan.batch {
                 shot.spell |= batch::BOOSTED;
             } else {
-                shot.amount *= t.crit[usize::from(shot.rolls_mark)];
+                shot.amount *= t.crit[if shot.spell == 75 {
+                    2
+                } else {
+                    usize::from(shot.rolls_mark)
+                }];
             }
         }
         shot
@@ -120,7 +130,7 @@ impl Marks<'_> {
 #[test]
 fn live_recharge_and_crit_caps() {
     // At 1050 haste the first Aimed Shot starts its cooldown before Trueshot.
-    let t = Trueshot::new(1. / 0.8042405410345458, 0.2, 0.75, 0.).unwrap();
+    let t = Trueshot::new(1. / 0.8042405410345458, 0.2, 0.75, 0., 0.).unwrap();
     assert_eq!((t.duration, t.cooldown), (15000, 120000));
     assert_eq!((t.normal_interval, t.fast_interval), (12063, 8616));
     assert_eq!((500. * t.aimed) as Ms, 357);

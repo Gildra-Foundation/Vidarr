@@ -2,6 +2,7 @@
 //! No pet, equipment procs or queue latency.
 pub mod batch;
 mod mark;
+mod passives;
 mod trueshot;
 use crate::Lifetime;
 use retail_combat::{charges::Pool, periodic::PulseTrain, trials::Stream};
@@ -29,6 +30,7 @@ pub struct Sentinel {
     trueshot: bool,
     tensile: bool,
     calling: bool,
+    passives: passives::Passives,
 }
 
 impl Sentinel {
@@ -53,6 +55,7 @@ impl Sentinel {
         let trueshot = entries.contains(&(128367, 1));
         let tensile = entries.contains(&(128388, 1));
         let calling = entries.contains(&(128379, 1));
+        let passives = passives::Passives::take(&mut entries);
         if calling && !tensile {
             return Err(Error::Unsupported);
         }
@@ -102,6 +105,7 @@ impl Sentinel {
             trueshot,
             tensile,
             calling,
+            passives,
         })
     }
 }
@@ -214,17 +218,23 @@ impl Plan {
             }
         };
         let haste = 1. + bonus.haste;
+        let modifiers = build.map(|b| b.passives).unwrap_or_default().modifiers()?;
         let common = (1. + bonus.damage_versatility) * (1. + (0.10 + bonus.crit).min(1.));
         let multiplier = common * (1. + value(193468, 2, Op::Mastery)?);
         // A three-second bow contributes AP * 3 / 6 plus mean weapon damage.
         // Sniper Training only multiplies foreground shots.
-        let auto = Shot {
+        let mut auto = Shot {
             spell: 75,
             rolls_mark: false,
             amount: stats.effective_ap * 0.5 * value(75, 1, Op::WeaponFraction)? * common * 0.70,
             travel: (yards * 1000. / get(75)?.yards_per_second.ok_or(Error::Unavailable)?) as Ms,
             gcd: 0,
         };
+        if modifiers.auto_crit != 0. || modifiers.auto_damage != 1. {
+            let crit = 0.10 + bonus.crit;
+            auto.amount *= modifiers.auto_damage * (1. + (crit + modifiers.auto_crit).min(1.))
+                / (1. + crit.min(1.));
+        }
         let shot = |id, mitigation: f64| -> Result<Shot, Error> {
             let s = get(id)?;
             Ok(Shot {
@@ -277,7 +287,8 @@ impl Plan {
             } else {
                 0.
             };
-            arcane.amount *= value(260242, 1, Op::Multiplier)? * (1. + (crit + extra).min(1.))
+            arcane.amount *= (value(260242, 1, Op::Multiplier)? + modifiers.precise)
+                * (1. + (crit + extra).min(1.))
                 / (1. + crit.min(1.));
             cost *= value(260242, 3, Op::Multiplier)?;
             // Each empowered impact supplies one independent mark opportunity.
@@ -296,7 +307,7 @@ impl Plan {
                 normal
             };
             Some(Aimed {
-                shot: shot(AIMED, 0.70)?,
+                shot: shot(AIMED, 0.70 * modifiers.aimed)?,
                 preparation: [normal, boosted],
                 charges: Pool::new(charges.count, (charges.recharge_ms as f64 / haste) as Ms)?,
                 reduction: (value(STEADY, 2, Op::Seconds)? * 1000.).round() as Ms,
@@ -308,7 +319,7 @@ impl Plan {
                 },
                 mark_duration: duration(1253601)?,
                 mark_chance: value(1219616, 1, Op::Fraction)?,
-                mark_bonus: value(1253601, 1, Op::Multiplier)? - 1.,
+                mark_bonus: value(1253601, 1, Op::Multiplier)? - 1. + modifiers.mark,
             })
         } else {
             None
@@ -338,7 +349,11 @@ impl Plan {
                 tick: Shot {
                     spell: tick.id,
                     rolls_mark: false,
-                    amount: value(tick.id, 1, Op::Damage)? * factor * multiplier * 0.70,
+                    amount: value(tick.id, 1, Op::Damage)?
+                        * factor
+                        * multiplier
+                        * 0.70
+                        * modifiers.rapid,
                     travel: (yards * 1000. / tick.yards_per_second.ok_or(Error::Unavailable)?)
                         as Ms,
                     gcd: ((channel.timing.gcd_ms.ok_or(Error::Unavailable)? as f64 / haste) as Ms)
@@ -363,6 +378,7 @@ impl Plan {
                     haste,
                     0.10 + bonus.crit,
                     value(1277572, 1, Op::Flat)? / 100.,
+                    modifiers.auto_crit,
                     if build.is_some_and(|b| b.calling) {
                         value(260404, 1, Op::Flat)?
                     } else {
