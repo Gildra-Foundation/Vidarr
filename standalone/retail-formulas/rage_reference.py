@@ -80,6 +80,15 @@ def reference(
 
     by_name = {s["name"]: s for s in sources(p["stats"])}
 
+    # SimC omits a foreground action when only its Unhinged variant fired.
+    if unhinged:
+        for name in ("bloodthirst", "bloodbath"):
+            if name not in by_name and name + "_bladestorm_unhinged" in by_name:
+                by_name[name] = {
+                    "num_executes": {"mean": 0.0},
+                    "actual_amount": {"mean": 0.0},
+                }
+
     def damage(*names):
         return sum(by_name[name]["actual_amount"]["mean"] for name in names) / seconds
 
@@ -189,6 +198,8 @@ def reference(
             frenzy=buffs.get("frenzy", 0.0), surge=buffs.get("surge_of_adrenaline", 0.0)
         )
         result.update(euphoria=buffs["violent_euphoria"])
+        if "berserk" in buffs:
+            result.update(berserk=buffs["berserk"], reck=buffs["recklessness"])
     if resources:
         gains = {g["name"]: g["rage"] for g in p["gains"] if "rage" in g}
         result.update(
