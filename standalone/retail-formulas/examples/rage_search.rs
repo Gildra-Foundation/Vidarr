@@ -91,7 +91,8 @@ fn main() {
         210
     };
     assert!((1..=3600).contains(&seconds));
-    let rings = args.next_if(|arg| arg == "--gear-effects").is_some();
+    let weapons = args.next_if(|arg| arg == "--weapon-effects").is_some();
+    let rings = weapons || args.next_if(|arg| arg == "--gear-effects").is_some();
     let equipped = rings || args.next_if(|arg| arg == "--plate-effects").is_some();
     let plate = equipped || args.next_if(|arg| arg == "--plate-stats").is_some();
     let expanded = plate || args.next_if(|arg| arg == "--profile-stats").is_some();
@@ -143,6 +144,16 @@ fn main() {
                         assert!(n >= 0. && n <= u32::MAX as f64 && n.fract() == 0.);
                         (n > 0.).then_some(n as u32)
                     };
+                    if weapons {
+                        assert_eq!(values.len(), 29);
+                        effects.weapon_enchants = [level(values[26]), level(values[27])];
+                        effects.hunt = match level(values[28]) {
+                            None => None,
+                            Some(1245054) => Some(retail_formulas::enchants::Hunt::Raid),
+                            _ => panic!("Unsupported weapon effect"),
+                        };
+                        values.truncate(26);
+                    }
                     if rings {
                         assert_eq!(values.len(), 26);
                         effects.ring_enchants = [level(values[24]), level(values[25])];

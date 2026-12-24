@@ -1,0 +1,43 @@
+{
+  "revision": "18428cd",
+  "hands": {
+    "main_hand": {
+      "id": 249277,
+      "strength": 124.0,
+      "ratings": [
+        65.0,
+        16.0,
+        116.0,
+        0.0
+      ],
+      "armor": 0.0,
+      "weapon": [
+        124.0,
+        93.32467651367188,
+        3600,
+        335.5
+      ],
+      "level": 289,
+      "encoded": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+    },
+    "off_hand": {
+      "id": 237847,
+      "strength": 119.0,
+      "ratings": [
+        16.0,
+        97.0,
+        81.0,
+        0.0
+      ],
+      "armor": 0.0,
+      "weapon": [
+        119.0,
+        89.91050720214844,
+        3600,
+        323.5
+      ],
+      "level": 285,
+      "encoded": "blood_knights_impetus,id=237847,bonus_id=8793/8960/12066/12693/13622/9627,enchant_id=7983"
+    }
+  }
+}

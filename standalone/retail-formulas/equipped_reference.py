@@ -21,7 +21,7 @@ FIELDS = {
 SLOTS = "head shoulders chest wrists hands waist legs feet back neck finger1 finger2 trinket1 trinket2 main_hand off_hand".split()
 
 
-def collect(sim, profile):
+def snapshot(sim, profile):
     path = Path("../fury-poc/inputs") / (profile + ".simc")
     with tempfile.TemporaryDirectory() as root:
         output = Path(root) / "snapshot.json"
@@ -52,6 +52,11 @@ def collect(sim, profile):
         or set(p["gear"]) != set(SLOTS)
     ):
         raise ValueError(profile)
+    return p
+
+
+def collect(sim, profile):
+    p = snapshot(sim, profile)
     rows = []
     for slot in SLOTS:
         g = p["gear"][slot]
