@@ -39,7 +39,7 @@ import { equippedAuctionReferences } from "./auctionItemReference";
 import { auctionVariantKey, validAuctionWeapon } from "./auctionItemVariant";
 import { schedulePlannerItemIcons } from "./gearPlannerMedia";
 import { resolveAuctionVariants } from "./auctionVariantResolver";
-import { auctionGearMechanicalCache, auctionGearMechanicalKey, equivalentBootEnchants, projectUnreadArmor, purchasedJewelryScoreChanges } from "./auctionGearMechanicalCache";
+import { type SavedFinalScore, auctionGearMechanicalCache, auctionGearMechanicalKey, equivalentBootEnchants, projectUnreadArmor, purchasedJewelryScoreChanges } from "./auctionGearMechanicalCache";
 import { getAuctionEquippedPresentation } from "./auctionGearEquipment";
 import { auctionGearSlots, parseAuctionGearSlots, type AuctionGearSlot } from "./auctionGearSelection";
 import { currentGearSeason, lookupGearEntities, prefetchAuctionDetails } from "./gearCandidateRepository";
@@ -1120,6 +1120,7 @@ export function snapshotAuctionGearContext(context: AuctionGearContext) {
     encounter: context.encounter, coverage: context.coverage, searchLimited: context.searchLimited,
     publicMarket: context.publicMarket, profileFingerprint: context.profileFingerprint,
     scenario: context.scenario, marketChange: context.marketChange,
+    finalScores: context.simulate?.savedFinalScores?.(),
   };
 }
 
@@ -1165,15 +1166,16 @@ export function restoreAuctionGearContext(data: ReturnType<typeof snapshotAuctio
   });
   const simulate = createAuctionSimulator({ armory: data.armory, loadout: data.loadout,
     specId: data.specId, specSlug: data.specSlug, scenario: data.input.scenario, encounter: data.encounter,
-    market: data.market, engine: () => discovery.engine, freshMetadata: false });
-  return { ...data, discovery, coverage, searchLimited: !coverage.discoveryComplete || !coverage.dataComplete,
+    market: data.market, engine: () => discovery.engine, freshMetadata: false, finalScores: data.finalScores });
+  const {finalScores: _restoredScores, ...context} = data;
+  return { ...context, discovery, coverage, searchLimited: !coverage.discoveryComplete || !coverage.dataComplete,
     options: auctionGearDiscoveryOptions(discovery), discoveryContext, simulate, engineVerificationRequired: true };
 }
 
-function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, encounter, market, engine, owner, freshMetadata = true }: {
+function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, encounter, market, engine, owner, freshMetadata = true, finalScores }: {
   armory: BattleNetSimulationSnapshot; loadout: GearLoadoutItem[]; specId: number; specSlug: string;
   scenario: GearSimulationScenario; encounter: Omit<AuctionGearEncounter,"scenario">;
-  market: Pick<AuctionSnapshot, "sourceUpdatedAt">; engine: () => string; owner?: string; freshMetadata?: boolean;
+  market: Pick<AuctionSnapshot, "sourceUpdatedAt">; engine: () => string; owner?: string; freshMetadata?: boolean; finalScores?: readonly SavedFinalScore[];
 }) {
   // Discovery in a fresh context obtains current native metadata over HTTP.
   // Restored metadata is historical: one real native result must validate it.
@@ -1238,7 +1240,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
   const fingerprint = auctionGearProfileFingerprint(armory);
   const metrics = metricsFor(armory);
   const transport = createAuctionNativeTransport(metrics, owner);
-  const scoreCache = auctionGearMechanicalCache.scoped(owner);
+  const scoreCache = auctionGearMechanicalCache.scoped(owner, freshMetadata ? undefined : finalScores);
   const pending = new Set<{ engine: string; cacheKey: string; equivalentKey?: string; armorKey?: string; signal: AbortSignal; result: Promise<GearPlanSimulation> }>();
   const prepareScore = (selections: AuctionGearOption[], ownedChanges?: readonly OwnedAuctionGearChange[], mode?: "finalist" | "certified-candidate" | "quick-probe" | "confirm", physicalScore = false, furyLeechEngine?: string) => {
     const prepared = prepareGearLoadout({ selections, equipment: armory.equipment, loadout, specId });
@@ -1282,7 +1284,8 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
     // breaking. Only the physical simulation cache can share this extra proof.
     const { prepared, verifiedEngine, scoreChanges, request, cacheKey } = prepareScore(selections, ownedChanges, mode, true, furyLeechEngine);
     const equipment = ownedChanges?.length ? applyOwnedAuctionGearChanges(prepared.equipment, ownedChanges) : prepared.equipment;
-    const exact = verified ? scoreCache.get(cacheKey, verifiedEngine) : undefined;
+    const iterations = mode === "confirm" ? 2000 : mode === "finalist" ? 750 : mode === "quick-probe" ? 32 : 100;
+    const exact = verified ? scoreCache.get(cacheKey, verifiedEngine, iterations) : undefined;
     let equivalentKey: string | undefined;
     // A bare substitution can span different socket or suffix programs only
     // while all the purchased items are bare. Keep the native precision in
@@ -1309,13 +1312,13 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
       }
     }
     if (exact && equivalentKey) scoreCache.set(equivalentKey, exact);
-    const cached = exact ?? (verified && equivalentKey ? scoreCache.get(equivalentKey, verifiedEngine) : undefined);
+    const cached = exact ?? (verified && equivalentKey ? scoreCache.get(equivalentKey, verifiedEngine, iterations) : undefined);
     if (cached) { metrics.cacheHit(); return cached; }
     const armorScore = () => {
       if (verified && mode === "finalist" && ownedChanges?.length) {
         for (const mask of observedArmorMasks) {
           const key = armorScoreKey(selections, ownedChanges, mask, cacheKey);
-          const measured = key && scoreCache.get(key, verifiedEngine);
+          const measured = key && scoreCache.get(key, verifiedEngine, iterations);
           if (measured) return measured;
         }
       }
@@ -1412,7 +1415,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
     metrics.simulation();
     return nativeGearSimulationMeasurement(await transport.submit({ base, changes, calibrate: true, signal }));
   };
-  return Object.defineProperties(Object.assign(simulate, { calibrateLeader, finalistKey, concurrency: transport.concurrency, batchSize: 0, ownedBatch: false, quickProbe: false }), {
+  return Object.defineProperties(Object.assign(simulate, { calibrateLeader, finalistKey, savedFinalScores: scoreCache.snapshot, concurrency: transport.concurrency, batchSize: 0, ownedBatch: false, quickProbe: false }), {
     batchSize: { get: () => transport.batchSize },
     ownedBatch: { get: () => transport.ownedBatch },
     quickProbe: { get: () => transport.quickProbe },

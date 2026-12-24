@@ -25,7 +25,7 @@ function option(itemId, slotType = 'WRIST') {
     variants: [{ key: 'base', bonusIds: [] }] }, variantKey: 'base' };
 }
 
-function fixture({ owner, clock = Date, signals = AbortSignal, cache = createAuctionGearMechanicalCache(), freshMetadata = true, ownedBatch = false, armorProbe = false, workerEngine = engine, metadataEngine = workerEngine, profile = {},
+function fixture({ owner, finalScores, clock = Date, signals = AbortSignal, cache = createAuctionGearMechanicalCache(), freshMetadata = true, ownedBatch = false, armorProbe = false, workerEngine = engine, metadataEngine = workerEngine, profile = {},
   equipment = {equipped_items:[{item:{id:10},slot:{type:'HEAD'}}]} } = {}) {
   const state = { capacity: '2', batch: '25', ownedBatch, mixedSlots:false, requests: [], active: 0, peak: 0 };
   const fetch = async (url, request) => {
@@ -36,7 +36,7 @@ function fixture({ owner, clock = Date, signals = AbortSignal, cache = createAuc
     const ids = rows.map(row => row.gearChanges?.[0]?.itemId ?? row.ownedChanges?.[0].gems[0]?.itemId
       ?? row.ownedChanges?.[0].enchantId ?? base.armory.equipment.equipped_items[0]?.sockets?.[1]?.item?.id
       ?? base.armory.equipment.equipped_items[0]?.enchantments?.find(entry=>entry.enchantment_slot?.id===0)?.enchantment_id ?? 1);
-    const results = ids.map(id => ({ dps: id, dpsMean: id + 0.25, dpsError: 0.12, confidence: 95, iterations: base.precision === 'auction-finalist' ? 750 : 100, engine: workerEngine }));
+    const results = ids.map(id => ({ dps: id, dpsMean: id + 0.25, dpsError: 0.12, confidence: 95, iterations: base.precision === 'auction-finalist' ? 750 : base.precision === 'auction-confirm' ? 2000 : 100, engine: workerEngine }));
     state.active++;
     state.peak = Math.max(state.active, state.peak);
     try {
@@ -54,7 +54,7 @@ function fixture({ owner, clock = Date, signals = AbortSignal, cache = createAuc
     assertFreshMarket, equivalentBootEnchants, projectUnreadArmor, ignoresItemContext, auctionAppliedStatsKey, auctionGearMechanicalKey, purchasedJewelryScoreChanges, auctionGearMechanicalCache: cache, applyOwnedAuctionGearChanges,
     auctionGearProfileFingerprint, metricsFor: () => diagnostics });
   const armory = { profile, specializations: {}, activeTalentLoadout: 'fixture', equipment };
-  const run = create({ owner, armory, freshMetadata, specSlug: 'fury-warrior', specId: 72, scenario: 'single-target', loadout: [], market: { sourceUpdatedAt: new Date().toISOString() },
+  const run = create({ owner, finalScores, armory, freshMetadata, specSlug: 'fury-warrior', specId: 72, scenario: 'single-target', loadout: [], market: { sourceUpdatedAt: new Date().toISOString() },
     encounter: {fightLengthSeconds: 120, targets: 1}, engine: () => metadataEngine });
   async function finishFrom(start) {
     for (let i = start; i < state.requests.length; i++) { state.requests[i].finish(); await tick(); }
@@ -1247,4 +1247,82 @@ test('pinned private scores span one hourly refresh without sliding expiry or gr
   for(const key of ["a","b","c","d"])a.set(key,score);
   assert.equal(a.get("a",engine),undefined);
   assert.equal(a.get("b",engine)?.dps,800);
+});
+
+test('private finalist snapshots require a fresh native measurement after worker restart',async()=>{
+  const workerEngine='SimulationCraft 1210-01 · 18428cd';
+  async function measure(f,item,mode){
+    const start=f.state.requests.length;
+    const promise=f.run([option(item)],signal(),[],mode);
+    await tick();
+    await f.finishFrom(start);
+    return promise;
+  }
+  const original=fixture({owner:'private',workerEngine});
+  await measure(original,101);
+  for(const mode of ['finalist','confirm'])for(let i=101;i<=105;i++)await measure(original,i,mode);
+  const finalScores=structuredClone(original.run.savedFinalScores());
+  assert.equal(finalScores.length,10);
+  assert.ok(finalScores.every(row=>[750,2000].includes(row.simulation.iterations)));
+  const restored=fixture({freshMetadata:false,workerEngine,finalScores});
+  await restored.run.concurrency(signal());
+  const first=restored.run([option(101)],signal(),[],'finalist');
+  await tick();
+  assert.equal(restored.state.requests.length,1,'health metadata does not validate restored scores');
+  restored.state.requests[0].finish();
+  await first;
+  for(const mode of ['finalist','confirm'])for(let i=101;i<=105;i++){
+    const result=await measure(restored,i,mode);
+    assert.equal(result.dps,i+.25);
+    assert.equal(result.iterations,mode==='finalist'?750:2000);
+  }
+  assert.equal(restored.state.requests.length,1);
+  await measure(restored,101);
+  await measure(restored,106,'confirm');
+  assert.equal(restored.state.requests.length,3,'screen precision and unseen gear still run');
+  const changed=fixture({freshMetadata:false,workerEngine,finalScores,profile:{level:77}});
+  await measure(changed,102);
+  await measure(changed,102,'finalist');
+  assert.equal(changed.state.requests.length,2);
+  const newer=fixture({freshMetadata:false,workerEngine:workerEngine+' replacement',finalScores});
+  await measure(newer,102);
+  await measure(newer,102,'confirm');
+  assert.equal(newer.state.requests.length,2);
+});
+
+test('saved score scope is bounded, validates precision and cannot extend TTL or expose receipts',()=>{
+  let t=1000;
+  const engine='SimulationCraft 1210-01 · 18428cd';
+  const score={dps:800,dpsError:1,confidence:95,engine,iterations:750,secret:'never persist'};
+  const key=i=>i.toString(16).padStart(64,'0');
+  const cache=createAuctionGearMechanicalCache(()=>t);
+  const original=cache.scoped('a');
+  for(let i=0;i<80;i++)original.set(key(i),score);
+  original.set('bad-key',score);
+  original.set(key(81),{...score,iterations:100});
+  original.set(key(82),{...score,engine:'SimulationCraft other'});
+  const saved=original.snapshot();
+  assert.equal(saved.length,64);
+  assert.ok(!JSON.stringify(saved).includes('never persist'));
+  const other=cache.scoped('b',saved);
+  assert.equal(other.get(key(79),engine),undefined);
+  t+=600000;
+  const local=cache.scoped(undefined,saved);
+  assert.equal(local.get(key(79),engine,750).dps,800);
+  assert.equal(local.get(key(79),engine,100),undefined);
+  assert.equal(local.get(key(1),engine),undefined);
+  assert.equal(cache.scoped().get(key(79),engine),undefined);
+  assert.equal(local.snapshot().at(-1).expiresAt,saved.at(-1).expiresAt);
+  const bad=[null,{...saved[0],expiresAt:t+1e8},{...saved[0],simulation:{...score,dps:NaN}},
+    {...saved[1],simulation:{...score,iterations:2000}},{...saved[2],simulation:{...score,confidence:99}}];
+  assert.deepEqual(cache.scoped(undefined,bad).snapshot(),[]);
+  assert.deepEqual(cache.scoped(undefined,saved.concat(saved)).snapshot(),[]);
+  saved.at(-1).simulation.dps=1;
+  assert.equal(local.get(key(79),engine).dps,800);
+  t+=300000;
+  assert.equal(local.get(key(79),engine),undefined);
+  assert.deepEqual(local.snapshot(),[]);
+  assert.deepEqual(cache.scoped(undefined,saved).snapshot(),[]);
+  cache.clear();
+  assert.deepEqual(original.snapshot(),[]);
 });

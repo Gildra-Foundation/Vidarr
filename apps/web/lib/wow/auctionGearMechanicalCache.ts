@@ -13,6 +13,19 @@ const ttlMs = 15 * 60_000;
 // and stock checks have their own freshness contract outside this LRU.
 const privateScoreTtlMs = 90 * 60_000;
 const maximum = 4096;
+const savedFinalLimit = 64;
+const pinnedEngine = "SimulationCraft 1210-01 · 18428cd";
+export type SavedFinalScore = { key: string; expiresAt: number; simulation: GearPlanSimulation };
+
+function finalScore(key: string, value: GearPlanSimulation): GearPlanSimulation | undefined {
+  if (typeof key !== "string" || !value || value.engine !== pinnedEngine ||
+      !Number.isFinite(value.dps) || value.dps < 0 || !Number.isFinite(value.dpsError) || value.dpsError < 0 ||
+      value.confidence !== 95) return;
+  if (value.iterations === 750 ? !/^[0-9a-f]{64}$/.test(key) :
+      value.iterations !== 2000 || !/^confirm2000:[0-9a-f]{64}$/.test(key)) return;
+  const { engine, iterations, confidence, dps, dpsError } = value;
+  return { engine, iterations, confidence, dps, dpsError };
+}
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical);
   if (!value || typeof value !== "object") return value;
@@ -561,7 +574,7 @@ export function createAuctionGearMechanicalCache(now = Date.now, capacity = maxi
           !Number.isFinite(simulation.dpsError) || simulation.dpsError < 0 || simulation.confidence !== 95 ||
           !Number.isSafeInteger(simulation.iterations) || simulation.iterations <= 0) return;
       const id = `${simulation.engine}:${key}`;
-      const pinned = key.startsWith("owner:") && simulation.engine === "SimulationCraft 1210-01 · 18428cd" &&
+      const pinned = key.startsWith("owner:") && simulation.engine === pinnedEngine &&
         [32,100,750].includes(simulation.iterations);
       const ttl = lifetime ?? (pinned ? privateScoreTtlMs : ttlMs);
       entries.delete(id); entries.set(id, { expiresAt: now() + ttl, simulation: { ...simulation } });
@@ -569,11 +582,54 @@ export function createAuctionGearMechanicalCache(now = Date.now, capacity = maxi
     },
     // Keep a single bounded LRU. A context without verified ownership
     // (including a restored checkpoint) may only reuse its own measurements.
-    scoped(owner?: string) {
+    scoped(owner?: string, restored?: readonly SavedFinalScore[]) {
       const prefix = owner ? "owner:" + createHash("sha256").update(owner).digest("hex") + ":" : "local:" + (++anonymous) + ":";
+      // Only track keys used by this search. The shared LRU remains the
+      // authority for eviction. No candidates, prices or worker payloads
+      // are serialized. Restoring never populates another owner's scope.
+      const tracked = new Map<string, number>();
+      function track(key: string, engine: string, renewed = false) {
+        const entry = entries.get(engine + ":" + prefix + key);
+        if (!entry || !finalScore(key,entry.simulation)) return;
+        const expiry = Math.min(entry.expiresAt, (renewed ? undefined : tracked.get(key)) ?? now() + ttlMs);
+        tracked.delete(key);
+        tracked.set(key,expiry);
+        if (tracked.size > savedFinalLimit) tracked.delete(tracked.keys().next().value!);
+      }
+      if (!owner && Array.isArray(restored) && restored.length <= savedFinalLimit) {
+        const time = now();
+        for (const row of restored) {
+          if (!row || !Number.isSafeInteger(row.expiresAt) || row.expiresAt <= time || row.expiresAt > time + ttlMs) continue;
+          const simulation = finalScore(row.key,row.simulation);
+          if (!simulation) continue;
+          const expiresAt = Math.min(row.expiresAt,time + (lifetime ?? ttlMs));
+          entries.set(simulation.engine + ":" + prefix + row.key,{expiresAt,simulation});
+          tracked.set(row.key,expiresAt);
+        }
+        while (entries.size > capacity) entries.delete(entries.keys().next().value!);
+      }
       return {
-        get: (key: string, engine: string) => this.get(prefix + key, engine),
-        set: (key: string, result: GearPlanSimulation) => this.set(prefix + key, result),
+        get: (key: string, engine: string, iterations?: number) => {
+          const result = this.get(prefix + key,engine);
+          if (iterations !== undefined && result?.iterations !== iterations) return;
+          if (result && result.iterations >= 750) track(key,engine);
+          return result;
+        },
+        set: (key: string, result: GearPlanSimulation) => {
+          this.set(prefix + key,result);
+          if (result.iterations >= 750) track(key,result.engine,true);
+        },
+        snapshot(): SavedFinalScore[] {
+          const saved: SavedFinalScore[] = [];
+          const time = now();
+          for (const [key,expiry] of tracked) {
+            const entry = entries.get(pinnedEngine + ":" + prefix + key);
+            if (!entry || expiry <= time || entry.expiresAt <= time) continue;
+            const simulation = finalScore(key,entry.simulation);
+            if (simulation) saved.push({key,expiresAt:Math.min(expiry,entry.expiresAt),simulation});
+          }
+          return saved;
+        },
       };
     },
     clear() { entries.clear(); },
