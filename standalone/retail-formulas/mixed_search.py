@@ -18,6 +18,8 @@ BASES = {
     "passives": (575, 620, 945, 260),
     "focused": (630, 560, 980, 230),
     "surging": (530, 710, 920, 240),
+    "fire": (520, 640, 970, 270),
+    "fire_aim": (590, 720, 840, 250),
     "resets": (570, 680, 900, 250),
 }
 BLOCK = 250
@@ -43,6 +45,8 @@ def seed(build, method):
         "focused": 137000000,
         "surging": 138000000,
         "resets": 139000000,
+        "fire": 151000000,
+        "fire_aim": 152000000,
     }[build] + ("reference", "model").index(method) * 100000
 
 
