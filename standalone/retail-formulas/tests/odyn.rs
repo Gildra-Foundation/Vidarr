@@ -44,7 +44,7 @@ fn odyn_rotations() {
         count += 1;
         let row: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
         let mask = row[0] as u8;
-        let (fight, model) = support::slayer(&row, &[(136735, 1)]);
+        let (fight, model) = support::control(&row, &[(136735, 1)], false);
         let mut log = Log::default();
         let mut rage = 0.;
         let trials = 10000;

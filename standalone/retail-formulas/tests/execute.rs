@@ -25,7 +25,7 @@ fn execute_rotations() {
     for line in include_str!("execute.csv").lines().skip(1) {
         let row: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
         let mask = row[0] as u8;
-        let (fight, model) = support::slayer(&row, &[]);
+        let (fight, model) = support::control(&row, &[], false);
         let duration = (row[1] * 1000.) as u64;
         let mut log = Log::default();
         let (mut casts, mut spent, mut uptime, mut procs, mut rage) = (0, 0., 0, 0, 0.);

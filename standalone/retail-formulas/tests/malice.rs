@@ -20,7 +20,7 @@ fn totals(malice: bool) -> BTreeMap<u32, f64> {
     if malice {
         entries.push((117398, 1));
     }
-    let (fight, model) = support::slayer(&[63., 210., 0.], &entries);
+    let (fight, model) = support::control(&[63., 210., 0.], &entries, false);
     let mut log = Log::default();
     for trial in 0..64 {
         fight

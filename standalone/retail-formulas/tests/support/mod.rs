@@ -4,9 +4,6 @@ use retail_formulas::fury::controlled::{
     CombatStats,
 };
 
-pub fn slayer(row: &[f64], extra: &[(u32, u8)]) -> (Encounter, RagePlan) {
-    control(row, extra, false)
-}
 pub fn control(row: &[f64], extra: &[(u32, u8)], native: bool) -> (Encounter, RagePlan) {
     let mask = row[0] as u8;
     let entries: Vec<_> = [112259, 112255, 112276, 112300, 112279, 112301]

@@ -85,11 +85,7 @@ fn check(csv: &str, demise: bool, native: bool, seed: u64) {
                 extra.push((id, 1));
             }
         }
-        let (fight, model) = if native {
-            support::control(&row, &extra, true)
-        } else {
-            support::slayer(&row, &extra)
-        };
+        let (fight, model) = support::control(&row, &extra, native);
         let mut log = Log::default();
         let mut pending = 0;
         let mut imminent = 0;
