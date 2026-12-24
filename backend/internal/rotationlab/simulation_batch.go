@@ -96,7 +96,7 @@ func (e *SimCEngine) SimulateBatch(ctx context.Context, b simulationBatch) ([]ba
 	if err := b.validate(); err != nil {
 		return nil, fmt.Errorf("%w: %v", errInvalidSimulationBatch, err)
 	}
-	if supportedSpecs[b.Base.Spec].Role == "heal" && !restorationDamage(b.Base) {
+	if supportedSpecs[b.Base.Spec].Role == "heal" && !healerAuctionDamage(b.Base) {
 		return nil, fmt.Errorf("%w: healer rotations require a dedicated HPS and triage model", ErrUnsupportedCombatModel)
 	}
 	owned := len(b.Candidates[0].OwnedChanges) > 0
@@ -224,6 +224,12 @@ func parseSimulationBatchBudgets(input SimulationInput, payload []byte, count, e
 	}
 	measurements := make([]batchMeasurement, count)
 	engine := nativeEngineLabel(report.Version, report.GitRevision)
+	if healerDamageModels[input.Spec].limited() {
+		if report.Version != "1210-01" || !auditedItemRevision(report.GitRevision) {
+			return nil, errors.New("unverified experimental personal DPS engine")
+		}
+		warning = true
+	}
 	confidence := int(math.Round(sim.Options.Confidence * 100))
 	if confidence < 1 || confidence > 99 {
 		return nil, errors.New("invalid SimulationCraft confidence")

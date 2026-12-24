@@ -12,10 +12,29 @@ func isAuctionMeasurement(input SimulationInput) bool {
 		(input.Precision == auctionQuickProbePrecision || input.Precision == auctionCandidatePrecision || input.Precision == auctionFinalistPrecision || input.Precision == auctionConfirmPrecision)
 }
 
+type healerDamageModel struct {
+	actor              string
+	experimentalPriest bool
+	blizzardAPL        bool
+}
+
+func (m healerDamageModel) limited() bool { return m.experimentalPriest || m.blizzardAPL }
+
+// Holy Priest's default APL references divine_star, which cannot be
+// created on Live 18428cd. Preservation's default list is empty.
+var healerDamageModels = map[string]healerDamageModel{
+	"restoration-druid":   {actor: "Restoration Druid"},
+	"restoration-shaman":  {actor: "Restoration Shaman"},
+	"discipline-priest":   {actor: "Discipline Priest", experimentalPriest: true},
+	"holy-priest":         {actor: "Holy Priest", experimentalPriest: true, blizzardAPL: true},
+	"preservation-evoker": {actor: "Preservation Evoker", blizzardAPL: true},
+}
+
 // Only the personal damage component of these native APLs has been
 // checked. Never opt a healing or rotation request into this path.
-func restorationDamage(input SimulationInput) bool {
-	return (input.Spec == "restoration-druid" || input.Spec == "restoration-shaman") &&
+func healerAuctionDamage(input SimulationInput) bool {
+	_, ok := healerDamageModels[input.Spec]
+	return ok &&
 		isAuctionMeasurement(input) && input.ActionListMode == ActionListModeNative &&
 		input.Armory != nil && input.CombatPolicy == nil && input.tankProfile == ""
 }
@@ -60,7 +79,15 @@ func measurementResult(input SimulationInput, m batchMeasurement, weights *aucti
 	if input.CombatPolicy != nil {
 		source, notice = "user-priority-model", "SimulationCraft measured the character gear with the selected combat policy."
 	}
-	if restorationDamage(input) || input.Spec == "augmentation-evoker" || (supportedSpecs[input.Spec].Role == "tank" && tank == nil) {
+	if model := healerDamageModels[input.Spec]; model.limited() {
+		if model.blizzardAPL {
+			source, notice = "simulationcraft-blizzard-apl", "SimulationCraft used the Blizzard action list. Item activations and multi-target attacks may be missing."
+		}
+		if model.experimentalPriest {
+			notice += " SimulationCraft support for this specialization is experimental."
+		}
+	}
+	if healerAuctionDamage(input) || input.Spec == "augmentation-evoker" || (supportedSpecs[input.Spec].Role == "tank" && tank == nil) {
 		notice += " Personal DPS only. Healing, mitigation and damage contributed to allies are not ranked."
 	}
 	return SimulationResult{

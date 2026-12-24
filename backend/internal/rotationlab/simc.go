@@ -147,7 +147,7 @@ func (e *SimCEngine) Simulate(ctx context.Context, input SimulationInput) (Simul
 	if err := ValidateInput(input); err != nil {
 		return SimulationResult{}, err
 	}
-	if supportedSpecs[input.Spec].Role == "heal" && !restorationDamage(input) {
+	if supportedSpecs[input.Spec].Role == "heal" && !healerAuctionDamage(input) {
 		return SimulationResult{}, fmt.Errorf("%w: healer rotations require a dedicated HPS and triage model", ErrUnsupportedCombatModel)
 	}
 	if err := e.acquire(ctx); err != nil {
@@ -836,8 +836,15 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 			args = append(args, "actions+=/"+action)
 		}
 	}
-	if restorationDamage(input) {
+	if healerAuctionDamage(input) {
 		args = append(args, "role=spell")
+		model := healerDamageModels[input.Spec]
+		if model.experimentalPriest {
+			args = append(args, "allow_experimental_specializations=1")
+		}
+		if model.blizzardAPL {
+			args = append(args, "use_blizzard_action_list=1")
+		}
 	}
 	if input.tankProfile != "" {
 		args = append(args, "role=tank", "enemy=GearTest", "buff_uptime_timeline=0", "buff_stack_uptime_timeline=0")
