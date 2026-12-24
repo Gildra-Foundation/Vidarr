@@ -80,38 +80,6 @@ def sample(args):
     )
 
 
-MID2_CLASS = (
-    "precision_strikes:1/"
-    "rejuvenating_wind:1/"
-    "serrated_tips:2/"
-    "unnatural_causes:1/"
-    "specialized_arsenal:1/"
-    "lone_survivor:1/"
-    "tar_trap:1/"
-    "disruptive_rounds:1/"
-    "trigger_finger:2/"
-    "natural_mending:2/"
-    "counter_shot:1/"
-    "pathfinding:1/"
-    "padded_armor:1/"
-    "keen_eyesight:2/"
-    "posthaste:1/"
-    "born_to_be_wild:2/"
-    "misdirection:1/"
-    "hunters_avoidance:1/"
-    "improved_aspect_of_the_turtle:1/"
-    "intimidation:1/"
-    "scouts_instincts:1/"
-    "improved_aspect_of_the_cheetah:1/"
-    "catlike_reflexes:1/"
-    "touch_of_grass:2/"
-    "binding_shot:1/"
-    "horsehair_tether:1/"
-    "combat_experience:1/"
-    "guardians_hide:1"
-)
-
-
 def class_cases():
     for i, talent in enumerate(
         (
@@ -138,7 +106,7 @@ def class_cases():
             (0, 0, 0, 0),
         )
     ):
-        yield "both_procs", MID2_CLASS, r, 278000100 + i
+        yield "both_procs", m.MID2_CLASS, r, 278000100 + i
 
 
 def cases():

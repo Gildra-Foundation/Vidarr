@@ -45,12 +45,45 @@ PASSIVES = {
     ),
 }
 MODS = {k: v[1] for k, v in PASSIVES.items()}
+MID2_CLASS = (
+    "precision_strikes:1/"
+    "rejuvenating_wind:1/"
+    "serrated_tips:2/"
+    "unnatural_causes:1/"
+    "specialized_arsenal:1/"
+    "lone_survivor:1/"
+    "tar_trap:1/"
+    "disruptive_rounds:1/"
+    "trigger_finger:2/"
+    "natural_mending:2/"
+    "counter_shot:1/"
+    "pathfinding:1/"
+    "padded_armor:1/"
+    "keen_eyesight:2/"
+    "posthaste:1/"
+    "born_to_be_wild:2/"
+    "misdirection:1/"
+    "hunters_avoidance:1/"
+    "improved_aspect_of_the_turtle:1/"
+    "intimidation:1/"
+    "scouts_instincts:1/"
+    "improved_aspect_of_the_cheetah:1/"
+    "catlike_reflexes:1/"
+    "touch_of_grass:2/"
+    "binding_shot:1/"
+    "horsehair_tether:1/"
+    "combat_experience:1/"
+    "guardians_hide:1"
+)
+
+
 FINISH = {
     "bullseye": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZmZBzygZAAAAGAAAAmZbGD",
     "master": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMzMzMzYBzygZAAAAGAAAAmZbGD",
     "both_procs": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMzMzMzMLYWGMDAAAwAAAAwMbzYA",
+    "mid2_class": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAmxMmZxMmZGzgx0MGM2WmZmZmZmZmFmZZwMAAgxMzYAAbwAsxMbzYA",
 }
-BLEEDS = ("master", "both_procs")
+BLEEDS = ("master", "both_procs", "mid2_class")
 VOLUME = {
     "small1": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZegZAmlBDAAAgBAAAgZ2mxA",
     "small2": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZAmlBDAAAgBAAAgZ2mxA",
@@ -145,7 +178,8 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
-        "--finish": (FINISH, 270000000),
+        "--mid2-class": ({"mid2_class": FINISH["mid2_class"]},280000000),
+        "--finish": ({k: v for k, v in FINISH.items() if k != "mid2_class"}, 270000000),
         "--volume": (VOLUME, 260000000),
         "--vision": (VISION, 250000000),
         "--volley": (VOLLEY, 240000000),
@@ -179,6 +213,8 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build == "mid2_class":
+        return profile("both_procs") + ["class_talents=" + MID2_CLASS]
     if build in FINISH:
         args = profile("tenacious")
         if build in BLEEDS:
