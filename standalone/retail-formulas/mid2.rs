@@ -96,6 +96,7 @@ impl Armor {
 pub struct Rune {
     clock: Proc,
     stacks: VecDeque<Ms>,
+    applied: u32,
     adds: VecDeque<Ms>,
     rng: Stream,
     next_tick: Ms,
@@ -108,13 +109,14 @@ impl Rune {
         self.stacks.len()
     }
     pub(crate) fn grants(&self) -> u32 {
-        self.clock.starts + self.clock.refreshes
+        self.applied
     }
     pub(crate) fn new(seed: u64, trial: u64) -> Self {
         Self {
             clock: Proc::for_trigger(seed, trial, 1279599),
             rng: Stream::new(seed ^ 1287771, trial),
             stacks: Default::default(),
+            applied: 0,
             adds: Default::default(),
             next_tick: Ms::MAX,
             end: 0,
@@ -135,6 +137,7 @@ impl Rune {
             self.adds.pop_front();
             if self.stacks.len() < M.cap {
                 self.stacks.push_back(now + M.rune_duration);
+                self.applied += 1;
             }
         }
         if self.next_tick != now {
@@ -178,9 +181,12 @@ fn separate_stat_axes() {
     assert_eq!(delta(2, 6 * 5 + 3), 256.);
     let mut r = Rune::new(1, 1);
     r.adds.extend([329, 4558]);
+    assert_eq!(r.grants(), 0);
     r.advance(329);
+    assert_eq!(r.grants(), 1);
     r.advance(4558);
     assert_eq!(r.stacks.len(), 2);
     r.advance(10329);
+    assert_eq!(r.grants(), 2);
     assert_eq!(r.stacks.len(), 1);
 }
