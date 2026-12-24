@@ -422,6 +422,7 @@ impl Plan {
             (get(STEADY)?.timing.cast_ms.ok_or(Error::Unavailable)? as f64 / haste).round() as Ms;
         let mut arcane = shot(ARCANE, 1.)?;
         let plain = Shot {
+            spell: batch::PLAIN_ARCANE,
             rolls_mark: false,
             ..arcane
         };

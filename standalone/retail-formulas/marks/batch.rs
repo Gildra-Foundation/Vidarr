@@ -8,15 +8,15 @@ use retail_combat::{
 };
 use std::{collections::BTreeMap, num::NonZeroUsize};
 
-// Private marker for the crit snapshot carried by a missile.
-const PLAIN_KILL: u32 = 1 << 30;
-const PLAIN_ARCANE: u32 = PLAIN_KILL | ARCANE;
-pub(super) const BOOSTED: u32 = 1 << 31;
+// Private aliases below the first supported spell ID.
+const PLAIN_KILL: u32 = 1;
+pub(super) const PLAIN_ARCANE: u32 = 2;
 
 #[derive(Clone)]
 struct Candidate {
     index: usize,
-    damage: [[f64; 10]; 2],
+    damage: [f64; 10],
+    crit: [[f64; 3]; 4],
     finish: Option<finish::Finish>,
     total: f64,
     stats: Accumulator,
@@ -54,8 +54,8 @@ impl Sink for Apply<'_> {
         // Preserve the single-candidate multiplication and summation order,
         // including the mark multiplier captured at launch.
         for (c, b) in self.candidates.iter_mut().zip(&mut self.bleeds) {
-            let mut amount =
-                c.damage[usize::from(event.spell & BOOSTED != 0)][index] * event.amount;
+            let mut amount = c.damage[index] * event.amount;
+            amount *= c.crit[finish::state(event.spell)][finish::kind(event.spell)];
             if let Some(p) = &c.finish {
                 if let Some(bleed) = b {
                     if bleed
@@ -108,13 +108,7 @@ pub fn score(
             plan.kill.as_ref().map_or(0., |k| k.shots[1].amount),
             plan.volley.as_ref().map_or(0., |v| v.tick.amount),
         ];
-        let mut boosted = damage;
-        if let Some(t) = &plan.trueshot {
-            for (i, d) in boosted.iter_mut().enumerate() {
-                *d *= t.crit[if i == 0 { 2 } else { usize::from(i == 1) }];
-            }
-        }
-        let damage = [damage, boosted];
+        let crit = plan.trueshot.as_ref().map_or([[1.; 3]; 4], |t| t.crit);
         plan.batch = true;
         // Replace base damage with a unit coefficient for the shared event sink.
         plan.auto.amount = 1.;
@@ -151,6 +145,7 @@ pub fn score(
         group.candidates.push(Candidate {
             index,
             damage,
+            crit,
             finish,
             total: 0.,
             stats: Accumulator::default(),

@@ -38,8 +38,8 @@ pub(super) struct Trueshot {
     pub aimed: f64,
     pub normal_interval: Ms,
     pub fast_interval: Ms,
-    pub crit: [f64; 3],
-    pub crit_state: [(f64, f64); 2],
+    pub crit: [[f64; 3]; 4],
+    pub crit_state: [(f64, f64); 4],
 }
 
 impl Trueshot {
@@ -91,10 +91,27 @@ impl Trueshot {
         };
         let chance = bonus(3, Op::CritChance)? + vision_bonus(1)?;
         let damage = bonus(4, Op::Multiplier)? + vision_bonus(2)?;
-        let factor = |c: f64, b: f64| {
-            (1. + (c + chance).min(1.) * damage * b * critical.bonus(chance))
-                / (1. + c.min(1.) * b * critical.bonus(0.))
-        };
+        // A missile rolls its result at release but action_t::impact computes
+        // the bonus using the current Trueshot and Penetrating Shots values.
+        let crit_state = std::array::from_fn(|state| {
+            let extra = if state & 1 != 0 { chance } else { 0. };
+            let bonus = if state & 2 != 0 {
+                damage * critical.bonus(chance)
+            } else {
+                critical.bonus(0.)
+            };
+            (extra, bonus)
+        });
+        let factors = crit_state.map(|(delta, bonus)| {
+            let factor = |c: f64, b: f64| {
+                (1. + (c + delta).min(1.) * bonus * b) / (1. + c.min(1.) * b * critical.bonus(0.))
+            };
+            [
+                factor(crit, crit_bonus),
+                factor(crit + extra, crit_bonus),
+                factor(crit + auto_crit, 1.),
+            ]
+        });
         let aimed = rate(752442)?;
         let base = spell(AIMED)
             .and_then(|s| s.timing.charges)
@@ -112,15 +129,8 @@ impl Trueshot {
             aimed,
             normal_interval: base as Ms,
             fast_interval: (base * aimed) as Ms,
-            crit_state: [
-                (0., critical.bonus(0.)),
-                (chance, damage * critical.bonus(chance)),
-            ],
-            crit: [
-                factor(crit, crit_bonus),
-                factor(crit + extra, crit_bonus),
-                factor(crit + auto_crit, 1.),
-            ],
+            crit_state,
+            crit: factors,
         })
     }
 }
@@ -165,28 +175,10 @@ impl Marks<'_> {
     }
 
     pub(super) fn snapshot(&self, mut shot: Shot) -> Shot {
-        if let Some(t) = self
-            .plan
-            .trueshot
-            .as_ref()
-            .filter(|_| self.ts_end.is_some())
-        {
-            if self.plan.batch {
-                shot.spell |= batch::BOOSTED;
-            } else {
-                shot.amount *= t.crit[if shot.spell == 75 {
-                    2
-                } else {
-                    usize::from(shot.rolls_mark)
-                }];
-            }
+        if self.ts_end.is_some() {
+            shot.spell |= finish::LAUNCH;
         }
-        if self.plan.finish.is_some() {
-            shot.spell |= self.bullseye.header();
-            if self.ts_end.is_some() {
-                shot.spell |= batch::BOOSTED;
-            }
-        }
+        shot.spell |= self.bullseye.header();
         shot
     }
 }
@@ -204,13 +196,15 @@ fn live_recharge_and_crit_caps() {
         0.,
     )
     .unwrap();
+    assert!((t.crit[1][0] - 1.3 / 1.2).abs() < 1e-12);
+    assert!((t.crit[2][0] - 1.24 / 1.2).abs() < 1e-12);
     assert_eq!((t.duration, t.cooldown), (15000, 120000));
     assert_eq!((t.normal_interval, t.fast_interval), (12063, 8616));
     assert_eq!((500. * t.aimed) as Ms, 357);
     assert_eq!((2000. * t.aimed) as Ms, 1428);
     assert_eq!((16000. * t.rapid) as Ms, 10000);
-    assert!((t.crit[0] - 1.36 / 1.2).abs() < 1e-12);
-    assert!((t.crit[1] - 2.2 / 1.95).abs() < 1e-12);
+    assert!((t.crit[3][0] - 1.36 / 1.2).abs() < 1e-12);
+    assert!((t.crit[3][1] - 2.2 / 1.95).abs() < 1e-12);
     assert_eq!(
         Change::new(t.rapid, 1.).unwrap().cooldown(15000, 20702),
         Ok(24123)

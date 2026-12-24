@@ -387,6 +387,22 @@ fn sentinel_trace() {
             }
             assert_eq!(multipliers.next(), None);
         }
+        // Live 18428cd: launched at 19.981 with Trueshot (crit 0.3715217).
+        // Stargazer reaches three stacks at 20.011, Trueshot ends at 20.546.
+        // At 20.552 the critical hit is 22243.163195 from 9816.059548 raw.
+        if !stars.is_empty() && haste == 1050. && seconds == 120 {
+            let actual = hits
+                .0
+                .iter()
+                .find(|x| x.0 == 20552 && x.1 == 185358)
+                .unwrap()
+                .2;
+            let expected = 9816.059548 + 0.3715217 * (22243.163195 - 9816.059548);
+            assert!(
+                (actual - expected).abs() < 0.001,
+                "Arcane Shot crossing Trueshot: {actual} vs {expected}"
+            );
+        }
         for &(t, n) in &stars {
             assert_eq!(
                 trace.4.iter().rev().find(|x| x.0 <= t).map(|x| x.1),

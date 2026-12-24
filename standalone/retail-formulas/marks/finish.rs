@@ -4,7 +4,19 @@ use super::*;
 pub const BLEED: u32 = 269576;
 // Private event headers only, stripped before publishing individual hits.
 // All current source spell IDs fit in bits 0..17. Bits 18..24 hold
-// Stargazer, 25..29 Bullseye, 30 plain Unload and 31 Trueshot.
+// Stargazer, 25..29 Bullseye, 30 Trueshot at release, 31 at impact.
+pub(super) const LAUNCH: u32 = 1 << 30;
+const IMPACT: u32 = 1 << 31;
+pub(super) fn state(id: u32) -> usize {
+    (id >> 30) as usize
+}
+pub(super) fn kind(id: u32) -> usize {
+    match base(id) {
+        75 => 2,
+        ARCANE => 1,
+        _ => 0,
+    }
+}
 const STAR_SHIFT: u32 = 18;
 const STAR_MASK: u32 = 127 << STAR_SHIFT;
 pub(super) fn star_header(n: u16) -> u32 {
@@ -13,7 +25,7 @@ pub(super) fn star_header(n: u16) -> u32 {
 const STACK_SHIFT: u32 = 25;
 const STACK_MASK: u32 = 31 << STACK_SHIFT;
 pub(super) fn base(id: u32) -> u32 {
-    id & !(STAR_MASK | STACK_MASK | batch::BOOSTED)
+    id & !(STAR_MASK | STACK_MASK | LAUNCH | IMPACT)
 }
 
 #[derive(Default)]
@@ -50,7 +62,7 @@ pub(super) struct Finish {
     buff: Option<Buff>,
     pub stars: Option<StackRule>,
     pub bleed: Option<Residual>,
-    scales: Box<[[[Scale; 32]; 2]; 2]>,
+    scales: Box<[[[Scale; 32]; 2]; 4]>,
 }
 
 impl Finish {
@@ -165,7 +177,7 @@ impl Finish {
         };
         // These controls do not select Critical Precision. The only separate
         // chance is for auto shots, which do not trigger either proc.
-        let mut scales = Box::new([[[Scale::default(); 32]; 2]; 2]);
+        let mut scales = Box::new([[[Scale::default(); 32]; 2]; 4]);
         for (i, rows) in scales.iter_mut().enumerate() {
             let (extra, multiplier) = t.crit_state[i];
             for (j, row) in rows.iter_mut().enumerate() {
@@ -199,8 +211,8 @@ impl Finish {
         bleed: Option<&mut Bleed>,
     ) -> Result<f64, Error> {
         let auto = base(id) == 75;
-        let s = self.scales[usize::from(id & batch::BOOSTED != 0)][usize::from(auto)]
-            [((id & STACK_MASK) >> STACK_SHIFT) as usize];
+        let s =
+            self.scales[state(id)][usize::from(auto)][((id & STACK_MASK) >> STACK_SHIFT) as usize];
         let n = if auto {
             0.
         } else {
@@ -375,6 +387,14 @@ impl<'a> Marks<'a> {
         mut event: Event,
         out: &mut Output<'_, S>,
     ) -> Result<(), Error> {
+        if self.ts_end.is_some() {
+            event.spell |= IMPACT;
+        }
+        if !self.plan.batch {
+            if let Some(t) = &self.plan.trueshot {
+                event.amount *= t.crit[state(event.spell)][kind(event.spell)];
+            }
+        }
         if let Some(p) = &self.plan.finish {
             self.bullseye.hit(now, w, event.spell, p)?;
             event.spell |= star_header(self.stargazer_stacks());
@@ -385,8 +405,13 @@ impl<'a> Marks<'a> {
                     None
                 };
                 event.amount = p.resolve(event.spell, event.amount, now, bleed)?;
-                event.spell = base(event.spell);
             }
+        }
+        if !self.plan.batch {
+            event.spell = match base(event.spell) {
+                batch::PLAIN_ARCANE => ARCANE,
+                id => id,
+            };
         }
         out.emit(event)
     }
