@@ -1,4 +1,4 @@
-//! Single target, no tier bonus. sc_warrior.cpp:5299-5396.
+//! Single target. sc_warrior.cpp:5299-5396.
 use super::super::Bleed;
 use super::{spell, CombatStats, Ms, Part};
 use retail_combat::periodic::ExtendedTicks;
@@ -7,6 +7,7 @@ pub(super) struct Plan {
     pub hits: [Part; 4],
     pub gain: f64,
     pub cooldown: Ms,
+    pub rampage_reduction: Ms,
     pub bleed: Bleed,
 }
 
@@ -20,6 +21,7 @@ impl Plan {
         Ok(Self {
             hits,
             gain: gain.value / gain.divisor,
+            rampage_reduction: 0,
             cooldown: spell.timing.cooldown_ms.unwrap(),
             bleed,
         })

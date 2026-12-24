@@ -24,6 +24,14 @@ pub struct Precombat {
     pub damage_versatility: f64,
 }
 
+pub(super) fn plate_factor(full: bool) -> f64 {
+    if full {
+        1. + raw(86110, 1) / 100.
+    } else {
+        1.
+    }
+}
+
 impl Fury {
     /// The two unbuffed level 90 controls have no racial rating multiplier.
     /// Attack power here is the displayed value before adding weapon DPS.
@@ -58,11 +66,7 @@ impl Fury {
         }
         let bonuses = Ratings::secondary(totals.ratings).convert([1.; 4])?;
         let (armor, extra) = self.armor_terms(totals.armor + totals.bonus_armor);
-        let plate = if full_plate {
-            1. + raw(86110, 1) / 100.
-        } else {
-            1.
-        };
+        let plate = plate_factor(full_plate);
         let strength = ((f64::from(base.strength) + totals.strength + extra) * plate).floor();
         let attack_power = (strength * self.power_factor()).floor();
         if !armor.is_finite() || !attack_power.is_finite() {

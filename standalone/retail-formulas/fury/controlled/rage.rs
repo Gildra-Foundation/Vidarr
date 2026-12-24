@@ -66,6 +66,8 @@ mod berserk;
 mod bleeds;
 pub mod execute;
 mod odyn;
+mod plate;
+pub use plate::PlateSlots;
 mod opening;
 mod opportunity;
 mod slayer;
@@ -298,10 +300,21 @@ impl SlayerTalents {
     /// the supplied strength but exclude armor conversion and class buffs.
     pub fn prepare_with_armor(
         &self,
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        armor: f64,
+    ) -> Result<RagePlan, crate::Error> {
+        self.prepare_stats(stats, ap, weapons, armor, false)
+    }
+
+    fn prepare_stats(
+        &self,
         mut stats: CombatStats,
         ap: f64,
         weapons: [Weapon; 2],
         armor: f64,
+        full_plate: bool,
     ) -> Result<RagePlan, crate::Error> {
         if !armor.is_finite()
             || armor < 0.
@@ -315,7 +328,7 @@ impl SlayerTalents {
         let (_, extra) = self.0.armor_terms(armor);
         // Preserve fractional armor contributions until all strength
         // multipliers have been applied, including each Berserk stack.
-        let strength = ap + extra;
+        let strength = (ap + extra) * super::super::equipped::plate_factor(full_plate);
         let power = self.0.power_factor();
         let hand = |base: f64| {
             let value = base + (strength.floor() - ap);
@@ -1147,6 +1160,9 @@ impl Actor for Fighter<'_> {
         }
         let mut emit = |id, amount| emit(id, amount * target_factor);
         if let (Some(plan), Some(state)) = (&p.odyn, &mut self.odyn) {
+            if rampage && state.ready > now {
+                state.ready = state.ready.saturating_sub(plan.rampage_reduction).max(now);
+            }
             if state.ticks.consume(now)? {
                 emit(
                     plan.hits[0].id,
