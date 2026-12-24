@@ -186,6 +186,8 @@ impl Plan {
             reck_ms: 0,
             expected_crits: [0.; 7],
             bt: 0,
+            bt_interval: self.bt_cd,
+            rb_guard: true,
             rb: retail_combat::charges::Pool::new(self.rb_capacity, self.rb_cd).unwrap(),
             rb_factor: 1.,
             rb_critical: 1.,
@@ -208,6 +210,8 @@ pub struct Rotation<'a> {
     /// StrikePlan::IDS order, then Bloodbath bleed.
     pub expected_crits: [f64; 7],
     bt: Ms,
+    bt_interval: Ms,
+    rb_guard: bool,
     rb: retail_combat::charges::Pool,
     rb_factor: f64,
     rb_critical: f64,
@@ -224,7 +228,7 @@ impl Rotation<'_> {
             0
         } else {
             // SimC queues the next cast one millisecond after a multi-charge event.
-            self.rb.next_recharge().unwrap() + u64::from(self.plan.rb_capacity > 1)
+            self.rb.next_recharge().unwrap() + u64::from(self.rb_guard && self.plan.rb_capacity > 1)
         }
     }
     fn after_bloodthirst(&mut self, now: Ms, chance: f64) {
@@ -353,7 +357,7 @@ impl Rotation<'_> {
                 }
                 self.after_bloodthirst(now, chance);
                 if background.is_none() {
-                    self.bt = now + p.bt_cd;
+                    self.bt = now + self.bt_interval;
                     self.casts[0] += 1;
                 }
             } else {
@@ -361,6 +365,7 @@ impl Rotation<'_> {
                 hit(main, crit)?;
                 hit(main + 1, crit)?;
                 self.rb.spend()?;
+                self.rb_guard = true;
                 self.casts[1] += 1;
             }
         }

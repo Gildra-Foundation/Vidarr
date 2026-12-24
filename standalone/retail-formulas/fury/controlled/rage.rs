@@ -60,6 +60,7 @@ impl Part {
 }
 
 mod blade;
+mod euphoria;
 pub use blade::BladeCast;
 pub mod execute;
 mod odyn;
@@ -176,6 +177,7 @@ pub struct RagePlan {
     execute: Option<execute::Plan>,
     odyn: Option<odyn::Plan>,
     storm: Option<storm::Plan>,
+    euphoria: Option<euphoria::Plan>,
     slayer: Option<slayer::Plan>,
     blows: BlowPlan,
     priority: crate::apl::Policy<Action>,
@@ -220,7 +222,7 @@ impl RagePlan {
             match id {
                 112259 | 112255 | 112276 | 112245 | 112216 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
-                | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074
+                | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076
                     if slayer =>
                 {
                     ()
@@ -285,6 +287,7 @@ impl RagePlan {
             execute: None,
             odyn: None,
             storm: None,
+            euphoria: None,
             slayer: None,
             blows,
             common,
@@ -356,6 +359,12 @@ impl RagePlan {
         }
         plan.slayer = slayer::Plan::prepare(&build, stats, plan.common.direct_factor)?;
         plan.storm = storm::Plan::prepare(&build, stats, plan.common.direct_factor)?;
+        if build.entry(136076).is_some() {
+            if plan.storm.is_none() {
+                return Err(crate::Error::Entry);
+            }
+            plan.euphoria = Some(euphoria::Plan::prepare(stats, weapons, &build)?);
+        }
         plan.slayer_control(true)
     }
 
@@ -428,6 +437,8 @@ impl RagePlan {
             execute: execute::State::default(),
             odyn: self.odyn.as_ref().map(odyn::Plan::start),
             storm: storm::State::default(),
+            euphoria_end: Ms::MAX,
+            euphoria_ms: 0,
             slayer: slayer::State::default(),
             blows: [0; 2],
             unhinged: [0; 2],
@@ -451,6 +462,8 @@ pub struct Fighter<'a> {
     pub execute: execute::State,
     odyn: Option<odyn::State>,
     storm: storm::State,
+    euphoria_end: Ms,
+    pub euphoria_ms: Ms,
     slayer: slayer::State,
     pub rage: f64,
     pub gained: f64,
@@ -526,6 +539,13 @@ impl Fighter<'_> {
             self.gain(gain * if empowered { p.swing_bonus } else { 1. });
             if !self.storm.active() {
                 self.slayer.end_storm();
+                if let Some(buff) = &p.euphoria {
+                    if self.euphoria_end == Ms::MAX {
+                        self.set_euphoria(now, true)?;
+                    } else {
+                        self.euphoria_end = now + buff.duration;
+                    }
+                }
             }
         }
         Ok(())
@@ -552,6 +572,9 @@ impl Actor for Fighter<'_> {
         let target = self.rotation.target(w)?;
         let p = self.plan;
         self.rotation.rb.advance(now)?;
+        if self.euphoria_end == now {
+            self.set_euphoria(now, false)?;
+        }
         let active = self.rotation.enraged(now);
         let mut emit = |spell, amount| {
             out.emit(Event {
@@ -564,7 +587,11 @@ impl Actor for Fighter<'_> {
         };
         for (i, h) in p.hands.iter().enumerate() {
             if self.swings[i] == now {
-                self.swings[i] += h.interval;
+                self.swings[i] += if self.euphoria_end != Ms::MAX {
+                    p.euphoria.as_ref().unwrap().swings[i]
+                } else {
+                    h.interval
+                };
                 // A single white attack table has mutually exclusive crit and miss.
                 if !self.rng.roll(0.19) {
                     let crit = (p.common.crit / 0.81).min(1.);
@@ -632,6 +659,8 @@ impl Actor for Fighter<'_> {
         // Finish a due pulse before deciding which actions are locked.
         let empowered = now < self.rotation.reck_until;
         self.storm_hits(now, empowered, damage_factor(empowered), &mut emit)?;
+        let fast = p.euphoria.as_ref().filter(|_| self.euphoria_end != Ms::MAX);
+        let gcd = fast.map_or(p.common.gcd, |buff| buff.gcd);
         let ready = now >= self.rotation.gcd;
         let mut strike = None;
         let mut rampage = false;
@@ -661,7 +690,7 @@ impl Actor for Fighter<'_> {
                 };
                 let mut slots = [
                     remains as f64 / 1000.,
-                    p.common.gcd as f64 / 1000.,
+                    gcd as f64 / 1000.,
                     f64::from(now < r.reck_until),
                     self.rage,
                     f64::from(self.storm.ready <= now),
@@ -811,8 +840,9 @@ impl Actor for Fighter<'_> {
             }
         }
         if let Some(exec) = &p.execute {
+            let clock = fast.map_or(exec, |buff| &buff.execute);
             if executing {
-                self.execute.cast(exec, now, &mut self.rage);
+                self.execute.cast(clock, now, &mut self.rage);
                 self.gain(exec.gain * if empowered { p.swing_bonus } else { 1. });
                 let (expected, execution_bonus) =
                     p.slayer.as_ref().map_or((1. + crit, 1.), |plan| {
@@ -826,7 +856,7 @@ impl Actor for Fighter<'_> {
                 }
             }
             if special {
-                self.execute.special(exec, now, &mut self.rng)?;
+                self.execute.special(clock, now, &mut self.rng)?;
             }
         }
         if let Some(plan) = &p.slayer {
@@ -912,7 +942,7 @@ impl Actor for Fighter<'_> {
             self.rotation.states.push((now + p.common.enrage, 1.));
         }
         if special {
-            self.rotation.gcd = now + p.common.gcd + self.rng.delay(5, 1, 0, 50);
+            self.rotation.gcd = now + gcd + self.rng.delay(5, 1, 0, 50);
         }
         let hits = self
             .parts
@@ -977,8 +1007,13 @@ impl Actor for Fighter<'_> {
             .as_ref()
             .and_then(|o| o.ticks.next_tick())
             .map_or(next, |t| t.min(next));
-        let event = self.rotation.finish(now, w, self.storm.next(next))?;
+        let event = self
+            .rotation
+            .finish(now, w, self.storm.next(next.min(self.euphoria_end)))?;
         let until = event.unwrap_or(w.end).min(w.end);
+        if fast.is_some() {
+            self.euphoria_ms += until - now;
+        }
         self.execute.finish(now, until);
         self.opportunity.finish(now, until);
         self.slayer.finish(now, until);

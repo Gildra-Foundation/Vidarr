@@ -38,6 +38,7 @@ def reference(
     trials=10000,
     unhinged=False,
     resources=False,
+    euphoria=False,
 ):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
@@ -183,6 +184,8 @@ def reference(
             regular_bt=by_name["bloodthirst"]["num_executes"]["mean"],
             regular_bb=by_name["bloodbath"]["num_executes"]["mean"],
         )
+    if euphoria:
+        result.update(euphoria=buffs["violent_euphoria"])
     if resources:
         gains = {g["name"]: g["rage"] for g in p["gains"] if "rage" in g}
         result.update(

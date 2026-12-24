@@ -1,0 +1,71 @@
+mod support;
+use retail_combat::{Event, Ms, Sink};
+
+#[derive(Default)]
+struct Log {
+    total: f64,
+    auto: f64,
+}
+impl Sink for Log {
+    fn record(&mut self, _: Ms, event: Event) {
+        self.total += event.amount;
+        if event.spell == 0 {
+            self.auto += event.amount;
+        }
+    }
+}
+
+#[test]
+fn post_bladestorm_haste() {
+    let extra: Vec<_> = [
+        136735, 112198, 112284, 117417, 117383, 117381, 117407, 117385, 117406, 136074, 123770,
+        117398, 136076,
+    ]
+    .into_iter()
+    .map(|id| (id, 1))
+    .collect();
+    let mut cases = 0;
+    let mut failed = Vec::new();
+    for line in include_str!("euphoria.csv").lines().skip(1) {
+        let v: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
+        let (fight, plan) = support::control(&v, &extra, true);
+        let mut log = Log::default();
+        let mut sums = [0.; 5];
+        let trials = 10000;
+        for i in 0..trials {
+            let mut a = plan.start(1970057, i);
+            fight.run(&mut a, &mut log).unwrap();
+            let metrics = [
+                a.gained,
+                a.rampages as f64,
+                a.euphoria_ms as f64 / (v[1] * 10.),
+                a.rotation.casts[0] as f64,
+                a.rotation.casts[1] as f64,
+            ];
+            for (s, m) in sums.iter_mut().zip(metrics) {
+                *s += m;
+            }
+        }
+        let n = trials as f64;
+        let dps = 100. * (log.total / n / v[1] / v[4] - 1.);
+        let auto = 100. * (log.auto / n / v[1] / v[8] - 1.);
+        let reference = [v[6], v[7], v[9], v[10] + v[11], v[12] + v[13]];
+        let deltas: [f64; 5] = std::array::from_fn(|i| sums[i] / n - reference[i]);
+        println!(
+            "{}s +{} DPS {dps:+.4}% auto {auto:+.4}% {deltas:.4?}",
+            v[1], v[2]
+        );
+        if !(dps.abs() <= 0.5
+            && auto.abs() <= 1.
+            && deltas
+                .into_iter()
+                .zip([10., 0.15, 0.25, 0.2, 0.35])
+                .all(|(x, t)| x.abs() <= t))
+        {
+            failed.push(cases);
+        }
+        cases += 1;
+    }
+    assert_eq!(cases, 4);
+    assert!(failed.is_empty(), "{failed:?}");
+}
