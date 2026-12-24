@@ -156,7 +156,16 @@ impl Bleed {
     }
 }
 
+#[derive(Default)]
+struct Jade {
+    extension: Ms,
+    extensions: u8,
+    crit: f64,
+    stacks: u8,
+}
+
 struct Abandon {
+    jade: Jade,
     cooldown: Ms,
     duration: Ms,
     bonus_crit: f64,
@@ -255,6 +264,7 @@ impl Plan {
         let mut plan = Self::from_talents(stats, build)?;
         let bleed = Bleed::prepare(113344, stats)?;
         plan.abandon = Some(Abandon {
+            jade: Jade::default(),
             cooldown: spell(1719).unwrap().timing.cooldown_ms.unwrap(),
             duration: duration(1719),
             bonus_crit: super::raw(1719, 4) / 100.,
@@ -275,6 +285,9 @@ impl Plan {
             plan: self,
             reck_ready: if self.abandon.is_some() { 0 } else { Ms::MAX },
             reck_until: 0,
+            jade_extensions: 0,
+            jade_stacks: 0,
+            jade_ms: 0,
             target: None,
             fresh_meat: self.fresh_meat,
             sampled_crit: None,
@@ -303,6 +316,9 @@ pub struct Rotation<'a> {
     fresh_meat: bool,
     reck_ready: Ms,
     reck_until: Ms,
+    jade_extensions: u8,
+    jade_stacks: u8,
+    pub jade_ms: Ms,
     sampled_crit: Option<bool>,
     bleed_factor: f64,
     dot: Option<retail_combat::periodic::ExtendedTicks>,
@@ -377,6 +393,17 @@ impl Rotation<'_> {
             let rec = p.abandon.as_ref().unwrap();
             self.reck_ready = now + rec.cooldown;
             self.reck_until = now + rec.duration;
+            self.jade_extensions = 0;
+            self.jade_stacks = 0;
+        }
+    }
+    // The Jade buff disappears with Recklessness. Its global crit
+    // bonus also reaches auto attacks, unlike Recklessness effect 4.
+    fn jade_crit(&self, now: Ms) -> f64 {
+        if self.jade_stacks > 0 && now < self.reck_until {
+            f64::from(self.jade_stacks) * self.plan.abandon.as_ref().unwrap().jade.crit
+        } else {
+            0.
         }
     }
     fn enraged(&self, now: Ms) -> f64 {
@@ -418,7 +445,7 @@ impl Rotation<'_> {
         let p = self.plan;
         let empowered = now < self.reck_until;
         let extra = if empowered {
-            p.abandon.as_ref().unwrap().bonus_crit
+            p.abandon.as_ref().unwrap().bonus_crit + self.jade_crit(now)
         } else {
             0.
         };
@@ -467,6 +494,10 @@ impl Rotation<'_> {
                     .take()
                     .map_or(chance, |v| u8::from(v) as f64);
                 self.after_bloodthirst(now, observed);
+                if empowered {
+                    let cap = p.abandon.as_ref().unwrap().jade.stacks;
+                    self.jade_stacks = self.jade_stacks.saturating_add(1).min(cap);
+                }
                 if background.is_none() {
                     self.bt = now + self.bt_interval;
                     self.casts[0] += 1;
@@ -476,6 +507,13 @@ impl Rotation<'_> {
                 let chance = (p.rb_crit + extra).min(1.);
                 hit(main, chance)?;
                 hit(main + 1, chance)?;
+                if empowered {
+                    let jade = &p.abandon.as_ref().unwrap().jade;
+                    if self.jade_extensions < jade.extensions {
+                        self.reck_until += jade.extension;
+                        self.jade_extensions += 1;
+                    }
+                }
                 self.rb.spend()?;
                 self.rb_guard = true;
                 self.casts[1] += 1;
@@ -490,7 +528,11 @@ impl Rotation<'_> {
             .and_then(|d| d.next_tick())
             .map_or(action, |t| t.min(action));
         let end = next.min(w.end);
-        self.reck_ms += self.reck_until.min(end).saturating_sub(now);
+        let uptime = self.reck_until.min(end).saturating_sub(now);
+        self.reck_ms += uptime;
+        if self.jade_stacks > 0 {
+            self.jade_ms += uptime;
+        }
         self.enrage_ms += self
             .states
             .iter()

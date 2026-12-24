@@ -862,7 +862,9 @@ impl Actor for Fighter<'_> {
                 // A single white attack table has mutually exclusive crit and miss.
                 let guaranteed = p.focus && active > 0.;
                 if guaranteed || !self.rng.roll(0.19) {
-                    let crit = (p.common.crit / if guaranteed { 1. } else { 0.81 }).min(1.);
+                    let crit = ((p.common.crit + self.rotation.jade_crit(now))
+                        / if guaranteed { 1. } else { 0.81 })
+                    .min(1.);
                     let factor = if self.speed.surge_active {
                         p.speed.as_ref().unwrap().surge.as_ref().unwrap().damage
                     } else {
@@ -904,7 +906,7 @@ impl Actor for Fighter<'_> {
         self.rotation.bleed_factor = self.bleeds.factor(&p.bleeds, now);
         if self.bleeds.next() == now {
             let bonus = if now < self.rotation.reck_until {
-                p.common.abandon.as_ref().unwrap().bonus_crit
+                p.common.abandon.as_ref().unwrap().bonus_crit + self.rotation.jade_crit(now)
             } else {
                 0.
             };
@@ -960,9 +962,10 @@ impl Actor for Fighter<'_> {
         } else {
             active
         };
+        let jade_crit = self.rotation.jade_crit(now);
         let damage_factor = |empowered: bool| {
             let bonus = if empowered {
-                p.common.abandon.as_ref().unwrap().bonus_crit
+                p.common.abandon.as_ref().unwrap().bonus_crit + jade_crit
             } else {
                 0.
             };
@@ -1137,7 +1140,7 @@ impl Actor for Fighter<'_> {
             strike.is_some() || rampage || spin || executing || odyn_cast || blade || bolt;
         let crit = (p.common.crit
             + if empowered {
-                p.common.abandon.as_ref().unwrap().bonus_crit
+                p.common.abandon.as_ref().unwrap().bonus_crit + jade_crit
             } else {
                 0.
             })

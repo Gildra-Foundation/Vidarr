@@ -135,7 +135,7 @@ impl Fighter<'_> {
             let common = &self.plan.common;
             let chance = common.bt_crit
                 + if empowered {
-                    common.abandon.as_ref().unwrap().bonus_crit
+                    common.abandon.as_ref().unwrap().bonus_crit + self.rotation.jade_crit(now)
                 } else {
                     0.
                 };

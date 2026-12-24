@@ -25,13 +25,11 @@ impl SlayerTalents {
         {
             return Err(Error::Entry);
         }
-        // MID2 has different triggers and is not interchangeable with MID1.
-        if tier::find(72, 2).ok_or(Error::Entry)?.pieces(&ids) >= 2 {
-            return Err(Error::Entry);
-        }
+        let jade = tier::find(72, 2).ok_or(Error::Entry)?.active(&ids)?;
         let bonuses = tier::find(72, 1).ok_or(Error::Entry)?.active(&ids)?;
         let mut plan = self.prepare_stats(stats, ap, weapons, armor, true)?;
         plan.apply_tier(bonuses)?;
+        plan.apply_jade(jade)?;
         Ok(plan)
     }
 }
@@ -45,6 +43,39 @@ fn multiplier(bonus: &'static Spell, id: u32, periodic: bool) -> Result<f64, Err
 }
 
 impl RagePlan {
+    fn apply_jade(&mut self, bonuses: [Option<&'static Spell>; 2]) -> Result<(), Error> {
+        let Some(two) = bonuses[0] else {
+            return Ok(());
+        };
+        let rules = &mut self.common.abandon.as_mut().ok_or(Error::Entry)?.jade;
+        let value = |bonus: &'static Spell, index: u16| {
+            bonus
+                .effects()
+                .find(|e| e.effect.index == index)
+                .map(|e| e.raw())
+                .ok_or(Error::Entry)
+        };
+        rules.extension = value(two, 2)? as u64;
+        rules.extensions = value(two, 3)? as u8;
+        if let Some(four) = bonuses[1] {
+            rules.crit = value(four, 2)? / 100.;
+            rules.stacks = value(four, 3)? as u8;
+        }
+        for (i, (id, row)) in crate::fury::StrikePlan::IDS
+            .into_iter()
+            .zip(&mut self.common.strikes.damage)
+            .enumerate()
+        {
+            let bonus = if i < 2 { bonuses[1] } else { Some(two) };
+            if let Some(b) = bonus {
+                let factor = multiplier(b, id, false)?;
+                for amount in row {
+                    *amount *= factor;
+                }
+            }
+        }
+        Ok(())
+    }
     fn apply_tier(&mut self, bonuses: [Option<&'static Spell>; 2]) -> Result<(), Error> {
         if let Some(two) = bonuses[0] {
             for part in &mut self.parts {
