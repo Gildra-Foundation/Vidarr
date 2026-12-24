@@ -110,3 +110,38 @@ fn native_slayer_procs() {
     assert_eq!(cases, 10);
     assert!(failures.is_empty(), "{failures:?}");
 }
+
+#[test]
+fn opportunist_only_modifies_blow_damage_on_paired_paths() {
+    let mut entries: Vec<_> = [
+        136735, 112198, 112284, 117417, 117383, 117381, 117407, 117385, 117406,
+    ]
+    .into_iter()
+    .map(|id| (id, 1))
+    .collect();
+    let row = [63., 210., 550.];
+    let (fight, base) = support::control(&row, &entries, true);
+    entries.push((123770, 1));
+    let (_, enabled) = support::control(&row, &entries, true);
+    let mut changed = 0;
+    for i in 0..128 {
+        let mut a = base.start(1491007, i);
+        let mut b = enabled.start(1491007, i);
+        let (mut original, mut buffed) = (Log::default(), Log::default());
+        fight.run(&mut a, &mut original).unwrap();
+        fight.run(&mut b, &mut buffed).unwrap();
+        assert_eq!(a.rotation.casts, b.rotation.casts);
+        assert_eq!(
+            (a.rage, a.gained, a.rampages),
+            (b.rage, b.gained, b.rampages)
+        );
+        assert_eq!(original.baths, buffed.baths);
+        let delta = buffed.parts[2] - original.parts[2];
+        assert!(delta >= 0.);
+        changed += usize::from(delta > 0.);
+        assert!((buffed.total - original.total - delta).abs() < 1e-7);
+        buffed.parts[2] = original.parts[2];
+        assert_eq!(buffed.parts, original.parts);
+    }
+    assert!(changed > 0);
+}
