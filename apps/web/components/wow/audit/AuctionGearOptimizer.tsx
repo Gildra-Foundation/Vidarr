@@ -1004,9 +1004,17 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
       <UpgradeOverview request={request} snapshot={snapshot} selected={selectedSlots} disabled ru={ru} onChange={setSelectedSlots} /></> : <form className={styles.form} onSubmit={event => { event.preventDefault(); void startSearch(); }} onInvalidCapture={event => {
       revealSettingsField(event.target as HTMLElement);
     }}>
-      {scope === "personal" && <p className={tools.status} data-auction-personal-dps>{t(
+      {scope !== "damage" && <p className={tools.status} data-auction-personal-dps>{t(
         "Подбор сравнивает только личный DPS. Лечение, выживаемость и усиление союзников не оцениваются.",
         "Only personal DPS is compared. Healing, survivability and bonuses to allies are excluded."
+      )}</p>}
+      {scope === "experimental-priest" && <p role="status" className={tools.status} data-auction-limited-apl>{t(
+        "SimC использует экспериментальную модель жреца. Считайте результат предварительным.",
+        "SimC uses an experimental priest model. Treat these results as provisional."
+      )}</p>}
+      {scope === "blizzard" && <p role="status" className={tools.status} data-auction-limited-apl>{t(
+        "Экспериментальный расчёт по ротации Blizzard. Она может пропускать активацию предметов и атаки по нескольким целям.",
+        "Experimental estimate using the Blizzard rotation. It may skip item activations and multi-target attacks."
       )}</p>}
       <fieldset className={styles.slotFieldset} disabled={formLocked} data-auction-build-modes>
         <legend className={tools.srOnly} id="auction-build-mode-label">{t("Режим подбора", "Selection mode")}</legend>

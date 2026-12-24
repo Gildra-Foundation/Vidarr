@@ -13,14 +13,16 @@ test("the market exposes only verified Armory damage roles", () => {
     "protection-paladin", "protection-warrior", "restoration-druid", "restoration-shaman",
     "vengeance-demon-hunter",
   ]);
+  assert.deepEqual(slugs("experimental-priest"), ["discipline-priest"]);
+  assert.deepEqual(slugs("blizzard"), ["holy-priest", "preservation-evoker"]);
   assert.deepEqual(slugs(null), [
-    "discipline-priest", "holy-paladin", "holy-priest", "mistweaver-monk", "preservation-evoker",
+    "holy-paladin", "mistweaver-monk",
   ]);
   assert.equal(auctionDamageScope(undefined), null);
   assert.equal(auctionDamageScope({specId: 9999, role: "tank"}), null);
 });
 
-test("the snapshot runner admits the same 35 roles as the form", async () => {
+test("the snapshot runner admits the same 38 roles as the form", async () => {
   const { runner, signal, progress } = await harness();
   for (const theme of talentSpecThemes) {
     const load = combatPolicy => runner.createAuctionGearContextFromSnapshot(
@@ -34,7 +36,7 @@ test("the snapshot runner admits the same 35 roles as the form", async () => {
     }
     const context = await load();
     assert.equal(context.specSlug, theme.slug);
-    if (scope === "personal") {
+    if (scope !== "damage") {
       await assert.rejects(load({ spec: theme.slug }), /damage_specialization_required/);
     }
   }

@@ -19,8 +19,8 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
   const { numeric, signed } = auctionFormats[locale];
   const money = (value: number | null) => value === null ? t("Неизвестна", "Unknown") : formatGold(value, locale);
   const modelNotice = <p role="status" className={tools.status} data-auction-model-warning>
-    {t("SimC отметил ограничения модели в этом расчёте. Указанная погрешность DPS учитывает только разброс между боями.",
-       "SimC flagged model limitations in this calculation. The DPS margin covers only variation between fights.")}
+    {t("У модели SimC есть ограничения для этого расчёта. Указанная погрешность DPS учитывает только разброс между боями.",
+       "The SimC model has limitations for this calculation. The DPS margin covers only variation between fights.")}
   </p>;
   const candidates = useMemo(() => auctionGearResults(assembly), [assembly]);
   const recommended = recommendedAuctionGearResult(candidates, assembly.objective ?? "dps");

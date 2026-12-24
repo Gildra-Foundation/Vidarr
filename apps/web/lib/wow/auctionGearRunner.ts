@@ -93,7 +93,7 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
   if (!theme || (input.combatPolicy && input.combatPolicy.spec!==theme.slug)) throw new Error("specialization_unresolved");
   if (conflictsWithRetailBuild(input.combatPolicy, armory.activeTalentLoadout)) throw new Error("character_snapshot_changed");
   const scope = auctionDamageScope(theme);
-  if (!scope || (scope === "personal" && input.combatPolicy)) throw new Error("damage_specialization_required");
+  if (!scope || (scope !== "damage" && input.combatPolicy)) throw new Error("damage_specialization_required");
   const selectedSlots = parseAuctionGearSlots(input.selectedSlots ?? [...auctionGearSlots]);
   check();
   const raw = armory.equipment.equipped_items as Array<{
