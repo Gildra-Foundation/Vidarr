@@ -195,6 +195,7 @@ pub struct RefreshedTicks {
     interval: Ms,
     duration: Ms,
     full: Option<Ms>,
+    scheduled: Ms,
     end: Ms,
     weight: f64,
 }
@@ -208,6 +209,7 @@ impl RefreshedTicks {
             interval,
             duration,
             full: None,
+            scheduled: interval,
             end: 0,
             weight: 1.,
         })
@@ -236,10 +238,20 @@ impl RefreshedTicks {
                 }
             }
         } else {
-            self.full = Some(now + self.interval);
+            self.scheduled = self.interval;
+            self.full = Some(now.checked_add(self.interval).ok_or(Error::Duration)?);
             self.weight = 1.;
         }
         self.end = end;
+        Ok(())
+    }
+    /// Change the cadence for the next unscheduled pandemic tick.
+    /// A refresh keeps the pending tick and its original partial weight.
+    pub fn set_cadence(&mut self, interval: Ms) -> Result<(), Error> {
+        if interval == 0 || !matches!(self.policy, Refresh::Pandemic) {
+            return Err(Error::Duration);
+        }
+        self.interval = interval;
         Ok(())
     }
     pub fn consume(&mut self, now: Ms) -> Result<Option<f64>, Error> {
@@ -253,13 +265,15 @@ impl RefreshedTicks {
             return Ok(None);
         }
         let full = self.full.unwrap();
+        let scheduled = self.scheduled;
+        self.scheduled = self.interval;
         self.full = if now == self.end {
             None
         } else {
             Some(now.checked_add(self.interval).ok_or(Error::Duration)?)
         };
         Ok(Some(
-            self.weight * ((self.interval - (full - now)) as f64 / self.interval as f64),
+            self.weight * ((scheduled - (full - now)) as f64 / scheduled as f64),
         ))
     }
 }
@@ -295,4 +309,18 @@ fn pandemic_refresh_during_final_partial_interval() {
     }
     assert_eq!(dot.consume(14800), Ok(Some(0.4)));
     assert_eq!(dot.next_tick(), None);
+}
+
+#[test]
+fn pandemic_haste_changes_only_unscheduled_ticks() {
+    let mut t = RefreshedTicks::new(Refresh::Pandemic, 3000, 6000).unwrap();
+    assert_eq!(t.set_cadence(0), Err(Error::Duration));
+    t.apply(0).unwrap();
+    t.set_cadence(2000).unwrap();
+    assert_eq!(t.consume(3000), Ok(Some(1.)));
+    assert_eq!(t.next_tick(), Some(5000));
+    assert_eq!(t.consume(5000), Ok(Some(1.)));
+    t.set_cadence(500).unwrap();
+    assert_eq!(t.consume(6000), Ok(Some(0.5)));
+    assert_eq!(t.next_tick(), None);
 }
