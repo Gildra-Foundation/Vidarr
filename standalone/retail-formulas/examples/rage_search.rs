@@ -1,17 +1,18 @@
 //! Level 90 controls. --talents keeps the Human weapon probe.
 //! --profile-stats imports race and talents, taking two extra columns for
 //! nonweapon strength and base armor. --plate-stats also takes eight plate IDs.
-//! Non-tier item effects must be excluded before constructing these inputs.
+//! --plate-effects appends the checked Arcanoweave and Voidclaw levels (0 if absent).
+//! The importer must reject all other item effects.
 use retail_combat::{batch, trials::estimate, Encounter, Phase};
 use retail_formulas::fury::controlled::{
-    rage::{PlateSlots, RagePlan, SlayerTalents, Weapon},
+    rage::{PlateEffects, PlateSlots, RagePlan, SlayerTalents, Weapon},
     ProbeRace,
 };
 use std::io::{self, BufRead};
 
 fn prepare(
     row: &[f64; 14],
-    plate: Option<[u32; 8]>,
+    plate: Option<([u32; 8], PlateEffects)>,
     race: ProbeRace,
     entries: &[(u32, u8)],
     talents: Option<&SlayerTalents>,
@@ -42,8 +43,8 @@ fn prepare(
         },
     ];
     if let Some(tree) = talents {
-        if let Some(ids) = plate {
-            return tree.prepare_with_plate(stats, ap, weapons, armor, PlateSlots(ids));
+        if let Some((ids, effects)) = plate {
+            return tree.prepare_with_effects(stats, ap, weapons, armor, PlateSlots(ids), effects);
         }
         return tree.prepare_with_armor(stats, ap, weapons, armor);
     }
@@ -89,7 +90,8 @@ fn main() {
         210
     };
     assert!((1..=3600).contains(&seconds));
-    let plate = args.next_if(|arg| arg == "--plate-stats").is_some();
+    let equipped = args.next_if(|arg| arg == "--plate-effects").is_some();
+    let plate = equipped || args.next_if(|arg| arg == "--plate-stats").is_some();
     let expanded = plate || args.next_if(|arg| arg == "--profile-stats").is_some();
     let mut race = ProbeRace::Human;
     let talents = if expanded || args.next_if(|arg| arg == "--talents").is_some() {
@@ -120,7 +122,7 @@ fn main() {
         in_melee: true,
     }])
     .unwrap();
-    let rows: Vec<([f64; 14], Option<[u32; 8]>)> = io::stdin()
+    let rows: Vec<([f64; 14], Option<([u32; 8], PlateEffects)>)> = io::stdin()
         .lock()
         .lines()
         .map(|line| {
@@ -133,7 +135,17 @@ fn main() {
                 values.extend([0., 0.]);
             }
             let ids = plate.then(|| {
-                values
+                let mut effects = PlateEffects::default();
+                if equipped {
+                    let level = |n: f64| {
+                        assert!(n >= 0. && n <= u32::MAX as f64 && n.fract() == 0.);
+                        (n > 0.).then_some(n as u32)
+                    };
+                    assert_eq!(values.len(), 24);
+                    effects.voidclaw_level = level(values.pop().unwrap());
+                    effects.arcanoweave_level = level(values.pop().unwrap());
+                }
+                let keys = values
                     .split_off(14)
                     .into_iter()
                     .map(|n| {
@@ -142,7 +154,8 @@ fn main() {
                     })
                     .collect::<Vec<_>>()
                     .try_into()
-                    .expect("Expected eight plate IDs")
+                    .expect("Expected eight plate IDs");
+                (keys, effects)
             });
             (values.try_into().unwrap(), ids)
         })
