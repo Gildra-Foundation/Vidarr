@@ -154,6 +154,7 @@ def reference(case, *, extra=(), seed_offset=0, demise=False, native=False):
         result.update(
             charge=damage("charge_impact"),
             charges=by_name["charge_impact"]["num_executes"]["mean"],
+            bolt_hits=by_name["storm_bolt"]["num_direct_results"]["mean"],
         )
     return result
 
