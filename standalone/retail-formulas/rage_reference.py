@@ -196,6 +196,8 @@ def reference(
             overflow=sum(g["overflow"] for g in gains.values()),
             refunds=gains.get("frothing_berserker", {}).get("actual", 0.0),
         )
+    for key in ("gushing_wound", "deep_wounds", "bloodbath_dot"):
+        result[key] = damage(key) if key in by_name else 0.0
     return result
 
 
