@@ -17,6 +17,7 @@ class Report(unittest.TestCase):
         )
         self.actor = dict(
             level=90,
+            valid_fight_style=True,
             specialization="Blood Death Knight",
             gear=dict(finger1=dict(encoded_item="ring,id=5,gem_id=240890")),
             collected_data=dict(dps=dict(count=10, mean=40000, mean_std_dev=500)),
@@ -129,3 +130,26 @@ class Report(unittest.TestCase):
         sim["raid_events"][0]["cooldown"] = 10
         with self.assertRaises(ValueError):
             self.read()
+
+    def test_invalid_fight_style_and_route(self):
+        from .encounters import PRESETS
+
+        self.actor["valid_fight_style"] = False
+        with self.assertRaises(ValueError):
+            self.read()
+        route = PRESETS["route"]
+        sim = self.data["sim"]
+        self.options.update(fight_style="DungeonRoute", max_time=2700, fixed_time=False)
+        sim["statistics"] = dict(simulation_length=dict(min=12, max=26))
+        sim["raid_events"] = [
+            dict(name=f"Pull_{i}", type="pull", cooldown=delay, saved_duration=10)
+            for i, delay in enumerate((1, 4), 1)
+        ]
+        route.check(sim)
+        sim["statistics"]["simulation_length"]["max"] = 5400
+        with self.assertRaises(ValueError):
+            route.check(sim)
+        sim["statistics"]["simulation_length"]["max"] = 26
+        sim["raid_events"].pop()
+        with self.assertRaises(ValueError):
+            route.check(sim)

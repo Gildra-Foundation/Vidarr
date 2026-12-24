@@ -25,9 +25,6 @@ def check_report(
         or options["iterations"] != n + 1
         or options["threads"] != 1
         or options["vary_combat_length"] != 0
-        or options["fight_style"] != "Patchwerk"
-        or options["max_time"] != duration
-        or not options["fixed_time"]
     ):
         raise ValueError("SimC build or encounter mismatch")
     players = sim["players"]
@@ -46,7 +43,14 @@ def check_report(
     if len(players) != 1:
         raise ValueError("Expected a single player after excluding synthetic allies")
     actor = players[0]
-    encounter.check(sim, tank=actor.get("role") == "tank")
+    # Augmentation may have an automatically generated tank ally.
+    encounter.check(
+        sim,
+        duration=duration,
+        tank=any(p.get("role") == "tank" for p in sim["players"]),
+    )
+    if actor.get("valid_fight_style") is not True:
+        raise ValueError("SimC does not validate this fight style for the actor")
     if actor["level"] != MANIFEST["level"]:
         raise ValueError("Unexpected player level")
     name = MANIFEST["specs"][str(spec)][1].replace("_", "")
@@ -73,10 +77,9 @@ def simulate_report(
                 profile,
                 *(f"{slot}={value}" for slot, value in overrides.items()),
                 "threads=1",
-                "fixed_time=1",
+                *encounter.timing(duration),
                 "vary_combat_length=0",
                 *encounter.arguments(),
-                f"max_time={duration}",
                 f"iterations={n + 1}",
                 f"seed={seed}",
                 f"json2={report}",
