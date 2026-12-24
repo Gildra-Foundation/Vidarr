@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[Каркас всех 40 специализаций · роли, ресурсы, способности и готовность](ROSTER.md)
+
 [Экипировка 40 специализаций · импорт предметов и 100 замен ожерелья](STOCK.md)
 
 [«Стрельба» · четыре расходника и стоимость подбора при 400, 1200 и 6000 боях](PROVISIONS.md)
@@ -130,3 +132,24 @@ git diff --exit-code -- data coverage.tsv spells.tsv talents.tsv
 В [библиотеке](lib.rs) передаются эффективная сила атаки конкретного удара, сила заклинаний и очки искусности. Damage и Heal вычисляют базовое значение до модификаторов боя, периодический эффект даёт один тик. Mastery возвращает только вклад очков в долях. Flat сохраняет единицы исходного эффекта. Для 583 вспомогательных эффектов [анализатор](units.py) сопоставил имя таланта внутри класса с прямым чтением percent или time_value. Это эвристика, для проверки сохранены файл и строка. Условия срабатывания из неё не выводятся.
 
 [Тесты](tests/effects.rs) показывают выбор ранга и применение активного бонуса к Revenge. В [Fury](fury.rs) отдельно реализованы условные вклады Cruelty, Fresh Meat, Deft Experience, Improved Raging Blow и Wrath and Fury по sc_warrior.cpp. Вызывающая сторона отслеживает цели, состояние бафа и события. Глобальные ауры, броня, крит, кулдауны, выбор действий и интегрирование по времени в общий расчёт пока не входят.
+
+## Реестр специализаций
+
+[Статус всех 40 специализаций](ROSTER.md) создаётся из data/specializations.tsv и закреплённых данных. Ресурсы указаны для начальной модели. Пассивные стаки и условия смены формы требуют отдельных обработчиков. При сборке specialization_data.py проверяет идентификаторы двух опорных заклинаний и связывает каждое название действия с возможными заклинаниями книги и дерева. Например, у Fireball один кандидат, а у Fire Blast несколько. Совпадение имени не выбирает заклинание за боевой модуль.
+
+`roster::get(id)` даёт доступ к экипировке, узлам со spell ID, действиям, ресурсам и подготовке талантов. Список приоритетов отсутствует у Holy Paladin, Discipline и Holy Priest, Restoration Shaman, Mistweaver и Preservation. У остальных 34 импортированы строки приоритетов. Они требуют реализации действий и проверки условий.
+
+`retail_search.roster.search_profile` принимает профиль, набор кандидатов, адаптеры и внешний симулятор. Адаптеры slayer, slayer_mid2 и sentinel должны проверять предметы, сценарий и поддерживаемые механики. Если адаптера нет, дерево отклонено или адаптер возвращает ошибку Unsupported, весь отбор передаётся симулятору. Сбой самого симулятора остаётся ошибкой. Этот интерфейс относится к standalone, не к веб-интерфейсу.
+
+```sh
+cargo build --release --offline --example roster --example loadout --example marks_weapons --example rage_search
+target/release/examples/roster > ROSTER.md
+target/release/examples/roster --actions 63
+target/release/examples/roster --route 254 < tests/marks_mid2_stock.simc
+target/release/examples/loadout --simc-archive --gaps 63 /path/to/source/profiles/MID2/MID2_Mage_Fire.simc
+cargo test --release --offline --test roster
+python3 -m unittest test_roster
+python3 roster_check.py
+```
+
+Для нового прогона проверки маршрута выполнить `python3 roster_check.py /path/to/simc /path/to/source/profiles/MID2/MID2_Mage_Fire.simc`. Малый бюджет проверяет передачу шести комплектов и обязательный финал, не точность выбора.
