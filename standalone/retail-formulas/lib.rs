@@ -201,6 +201,14 @@ impl Bound {
             Err(Error::Overflow)
         }
     }
+    /// Additive crit probability for explicit spell targets, after rank scaling.
+    pub fn critical_chance_delta(&self, target: u32) -> Option<f64> {
+        let e = self.effect;
+        (e.op == Op::Flat
+            && e.title.ends_with("Spell Critical Chance (7)")
+            && e.targets.contains(&target))
+        .then(|| self.base / 100.)
+    }
     /// Bonus damage only. A 20% modifier turns a 2x critical into 2.2x.
     pub fn critical_bonus_factor(&self, target: u32) -> Option<f64> {
         let e = self.effect;
@@ -347,3 +355,33 @@ fn starter_index_agrees_with_eligible_rows_in_all_specs() {
 }
 
 pub mod fury;
+
+/// Compile one modifier for a group only if every attack has the same value.
+/// Reject absent effects and changed targeting instead of borrowing the first hit.
+pub(crate) fn shared_modifier<T: PartialEq>(
+    ids: &[u32],
+    modifier: impl Fn(&'static Spell) -> Option<T>,
+) -> Result<T, Error> {
+    let mut values = ids.iter().map(|&id| spell(id).and_then(&modifier));
+    let first = values.next().flatten().ok_or(Error::Entry)?;
+    if values.all(|v| v.as_ref() == Some(&first)) {
+        Ok(first)
+    } else {
+        Err(Error::Entry)
+    }
+}
+
+#[test]
+fn shared_modifiers_require_consistent_coverage() {
+    let ids = [96103, 85384, 335098, 335100];
+    let crit = |s: &Spell| {
+        spell(383297)
+            .unwrap()
+            .effects()
+            .find_map(|e| e.critical_chance_delta(s.id))
+    };
+    assert_eq!(shared_modifier(&ids, crit), Ok(0.05));
+    assert!(shared_modifier(&[96103, 23881], crit).is_err());
+    assert!(shared_modifier(&ids, |s| Some(s.id)).is_err());
+    assert!(shared_modifier(&[], crit).is_err());
+}

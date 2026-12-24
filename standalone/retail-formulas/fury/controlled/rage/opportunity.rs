@@ -2,6 +2,8 @@
 //! during a buffed attack cannot refresh it (sc_warrior.cpp:4992,5160).
 use super::{spell, Ms};
 
+pub(super) const BLOW_IDS: [u32; 4] = [96103, 85384, 335098, 335100];
+
 pub(super) struct Plan {
     pub direct: f64,
     pub critical: f64,
@@ -10,25 +12,14 @@ pub(super) struct Plan {
 impl Plan {
     pub fn prepare() -> Result<Self, crate::Error> {
         let buff = spell(456120).ok_or(crate::Error::Entry)?;
-        let mut factors = None;
-        for id in [96103, 85384, 335098, 335100] {
-            let target = spell(id).ok_or(crate::Error::Entry)?;
-            let direct = buff
-                .effects()
-                .find_map(|e| e.amount_factor(target, false))
-                .ok_or(crate::Error::Entry)?;
-            let critical = buff
-                .effects()
-                .find_map(|e| e.critical_bonus_factor(id))
-                .ok_or(crate::Error::Entry)?;
-            if factors
-                .replace((direct, critical))
-                .is_some_and(|pair| pair != (direct, critical))
-            {
-                return Err(crate::Error::Entry);
-            }
-        }
-        let (direct, critical) = factors.unwrap();
+        let (direct, critical) = crate::shared_modifier(&BLOW_IDS, |target| {
+            Some((
+                buff.effects()
+                    .find_map(|e| e.amount_factor(target, false))?,
+                buff.effects()
+                    .find_map(|e| e.critical_bonus_factor(target.id))?,
+            ))
+        })?;
         Ok(Self {
             direct,
             critical,
