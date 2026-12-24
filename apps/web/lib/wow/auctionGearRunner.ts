@@ -1232,9 +1232,17 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
   const transport = createAuctionNativeTransport(metrics, owner);
   const scoreCache = auctionGearMechanicalCache.scoped(owner);
   const pending = new Set<{ engine: string; cacheKey: string; equivalentKey?: string; armorKey?: string; signal: AbortSignal; result: Promise<GearPlanSimulation> }>();
-  const prepareScore = (selections: AuctionGearOption[], ownedChanges?: readonly OwnedAuctionGearChange[], mode?: "finalist" | "certified-candidate" | "quick-probe", physicalScore = false, furyLeechEngine?: string) => {
+  const prepareScore = (selections: AuctionGearOption[], ownedChanges?: readonly OwnedAuctionGearChange[], mode?: "finalist" | "certified-candidate" | "quick-probe" | "confirm", physicalScore = false, furyLeechEngine?: string) => {
     const prepared = prepareGearLoadout({ selections, equipment: armory.equipment, loadout, specId });
     const verifiedEngine = engine() || measuredEngine;
+    // Confirmation uses a separate deterministic stream. Keep the physical
+    // edits intact and share only identical requests at this precision.
+    if (mode === "confirm") {
+      const request = { spec: specSlug, scenario, ...encounter, removedSlots: prepared.removedSlots,
+        ownedChanges, gearChanges: prepared.changes };
+      return { prepared, verifiedEngine, scoreChanges: prepared.changes, request,
+        cacheKey: "confirm2000:" + auctionGearMechanicalKey(fingerprint, request) };
+    }
     const jewelryScore = !encounter.combatPolicy && mode && mode !== "quick-probe" && selections.length
       ? purchasedJewelryScoreChanges(prepared.changes, selections, verifiedEngine, ownedChanges, wornRings, mode === "finalist" ? mode : undefined) : undefined;
     const scoreChanges = jewelryScore?.changes ?? prepared.changes;
@@ -1259,7 +1267,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
     const key = projected ? finalistKey(selections, projected) : bareArmor.size ? physicalKey : undefined;
     return key && `armor:${mask}:${key}`;
   };
-  const simulate = async (selections: AuctionGearOption[], simSignal: AbortSignal, ownedChanges?: readonly OwnedAuctionGearChange[], mode?: "finalist" | "certified-candidate" | "quick-probe", furyLeechEngine?: string): Promise<GearPlanSimulation> => {
+  const simulate = async (selections: AuctionGearOption[], simSignal: AbortSignal, ownedChanges?: readonly OwnedAuctionGearChange[], mode?: "finalist" | "certified-candidate" | "quick-probe" | "confirm", furyLeechEngine?: string): Promise<GearPlanSimulation> => {
     assertFreshMarket(market);
     simSignal.throwIfAborted();
     // Receipts keep their existing identity for checkpoint ranking and tie
@@ -1271,7 +1279,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
     // A bare substitution can span different socket or suffix programs only
     // while all the purchased items are bare. Keep the native precision in
     // the cache key so each independent measurement still runs once.
-    const barePurchase = mode && mode !== "quick-probe" && selections.length > 0 && !ownedChanges?.length &&
+    const barePurchase = mode && mode !== "confirm" && mode !== "quick-probe" && selections.length > 0 && !ownedChanges?.length &&
       selections.every(option => !option.customization);
     if (!encounter.combatPolicy && barePurchase) {
       const proof = auctionAppliedStatsKey(selections, verifiedEngine, true);
@@ -1334,15 +1342,15 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
     const measurement = metrics.measure("simulation", async () => {
       const base = { spec: specSlug, scenario, ...encounter, actionListMode: encounter.combatPolicy ? "gear-policy" : "native", talentLoadout: armory.activeTalentLoadout,
         armory: { profile: armory.profile, specializations: armory.specializations, equipment },
-        precision: mode === "finalist" ? "auction-finalist" : mode === "quick-probe" ? "auction-quick-32" : "auction-candidate" };
-      const ownedBatch = transport.ownedBatch && ownedChanges?.length
+        precision: mode === "confirm" ? "auction-confirm" : mode === "finalist" ? "auction-finalist" : mode === "quick-probe" ? "auction-quick-32" : "auction-candidate" };
+      const ownedBatch = mode !== "confirm" && transport.ownedBatch && ownedChanges?.length
         ? { base: { ...base, armory: { ...base.armory, equipment: prepared.equipment } }, changes: ownedChanges }
         : undefined;
       // A mixed-slot worker starts each profileset from the original armory.
       // Owned edits and off-hand removal still require their own base and slot set.
       const batchEquipment = ownedBatch ? prepared.equipment : equipment;
       const mixed = transport.mixedSlots && batchEquipment === armory.equipment && !ownedChanges?.length && base.precision !== "auction-finalist";
-      const group = transport.batchSize && (prepared.changes.length || ownedBatch)
+      const group = mode !== "confirm" && transport.batchSize && (prepared.changes.length || ownedBatch)
         ? JSON.stringify([base.precision, batchEquipment === armory.equipment ? null : batchEquipment,
           mixed ? "mixed" : prepared.changes.map(change => change.slot).sort(),
           ownedBatch?.changes.map(change => [change.slotType, change.itemId]).sort()])
@@ -1351,7 +1359,7 @@ function createAuctionSimulator({ armory, loadout, specId, specSlug, scenario, e
         calibrate: !selections.length && !ownedChanges?.length && base.precision === "auction-candidate", signal: simSignal});
       simSignal.throwIfAborted();
       const simulation = nativeGearSimulationMeasurement(result);
-      if (mode === "quick-probe" && simulation.iterations !== 32 || mode === "finalist" && simulation.iterations !== 750) throw new Error("invalid_simulation_result");
+      if (mode === "confirm" && simulation.iterations !== 2000 || mode === "quick-probe" && simulation.iterations !== 32 || mode === "finalist" && simulation.iterations !== 750) throw new Error("invalid_simulation_result");
       const catalogEngine = engine();
       if ((catalogEngine && simulation.engine !== catalogEngine) ||
           (measuredEngine && simulation.engine !== measuredEngine) ||
@@ -1518,7 +1526,7 @@ function createAuctionNativeTransport(metrics: ReturnType<typeof metricsFor>, ow
       };
     }
     const finalist = first.base.precision === "auction-finalist";
-    const singleTimeout = finalist ? requestDeadlineMs : 50_000;
+    const singleTimeout = finalist || first.base.precision === "auction-confirm" ? requestDeadlineMs : 50_000;
     const deadline = AbortSignal.timeout(batch ? Math.min(requestDeadlineMs, jobs.length * singleTimeout) : singleTimeout);
     const started = Date.now();
     const slotKey = (job: AuctionNativeJob) => job.changes.map(change => change.slot).sort().join(",");

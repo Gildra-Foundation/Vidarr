@@ -507,3 +507,19 @@ test("only an attested current engine shares pending Fury fights on an originall
     assert.equal(calls(),expectedCalls);
   }
 });
+
+test("confirmation reuses only the same physical loadout at 2000 iterations", async () => {
+  const seen = [];
+  const {run} = simulator((i, request) => {
+    seen.push(request.precision);
+    return {...wires[i], iterations: request.precision === "auction-confirm" ? 2000 : 750};
+  });
+  const signal = new AbortController().signal;
+  for (const mode of ["finalist", "confirm", "confirm", "finalist"])
+    assert.equal((await run([option], signal, [], mode)).iterations, mode === "confirm" ? 2000 : 750);
+  await run([], signal, [], "confirm");
+  await assert.rejects(run([option], AbortSignal.abort(), [], "confirm"));
+  assert.deepEqual(seen, ["auction-finalist", "auction-confirm", "auction-confirm"]);
+  const bad = simulator(i => wires[i]);
+  await assert.rejects(bad.run([], signal, [], "confirm"), /invalid_simulation_result/);
+});
