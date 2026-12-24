@@ -23,6 +23,7 @@ export type AuctionGearSearchEntry = {
   metadataRebuildRequired?: boolean;
   /** Refresh raw market exactly once; later bootstrap turns keep their cursor. */
   metadataMarketRefreshRequired?: boolean;
+  marketPage?: import("./auctionGearMarketCheckpoint").MarketPage;
   enhancementState?: AuctionEnhancementStageState;
   enhancementLeaders?: import("./auctionEnhancementLeaders").AuctionEnhancementLeaders;
   enhancementPreview?: { leader: string; calibration?: GearPlanSimulation | null; stage: AuctionEnhancementStageState; retryAt: number;
@@ -124,6 +125,7 @@ function storedEntry(entry: AuctionGearSearchEntry): StoredEntry {
     nextSearchPhase: entry.nextSearchPhase, nextAssemblyPhase: entry.nextAssemblyPhase,
     metadataRebuildRequired: entry.metadataRebuildRequired,
     metadataMarketRefreshRequired: entry.metadataMarketRefreshRequired,
+    marketPage: entry.marketPage,
     enhancementState: entry.enhancementState, enhancementPreview: entry.enhancementPreview,
     enhancementLeaders: entry.enhancementLeaders,
     exhaustiveEnhancementState: entry.exhaustiveEnhancementState,

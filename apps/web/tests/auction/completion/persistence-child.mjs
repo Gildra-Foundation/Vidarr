@@ -55,11 +55,14 @@ function result(entry) {
     engine: baseline.engine, searchLimited: true, optionsConsidered: 2, market: entry.context.publicMarket,
     profileFingerprint: entry.context.profileFingerprint, scenario: "single-target", coverage: entry.context.coverage };
 }
+const marketPage = {identity:"test-snapshot",cursor:{next:"18446744073709551618",count:"20000000000000000000",
+  pending:["18446744073709551616"]},best:[],prices:{},reasons:[],partial:{},evaluated:17};
 async function seedEntry() {
   const entry = store.createAuctionGearSearch(owner, context());
   entry.knownOptionIds = new Set(["synthetic-one", "synthetic-two"]);
   entry.excludedOptionIds = ["synthetic-two"];
   entry.allowedKey = "synthetic-allowed-key";
+  entry.marketPage=structuredClone(marketPage);
   entry.retainedBaseline = baseline;
   entry.retainedSimulationCache = { "synthetic-effect": { ...baseline, dps: 1050 } };
   entry.retainedIncumbents = [{ effects: ["synthetic-effect"], simulation: { ...baseline, dps: 1050 } }];
@@ -95,6 +98,7 @@ if (mode === "seed-completed" || mode === "seed-interrupted") {
 } else if (mode === "read-completed") {
   const entry = store.getAuctionGearSearch(owner, input.searchId);
   assert(entry, "A saved search must survive a process restart");
+  assert.deepEqual(entry.marketPage,marketPage);
   assert.equal(entry.context.input.enhancementMode, requestedEnhancementMode);
   assert.equal(jobs.auctionGearFormIntent(entry.context.input, scope).enhancementMode, requestedEnhancementMode);
   assert.equal(typeof store.saveAuctionGearSearch, "function", "Search checkpoints must have an explicit durable save boundary");

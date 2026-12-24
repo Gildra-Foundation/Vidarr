@@ -1,3 +1,4 @@
+import { openMarketPage, type MarketContinuation } from "./auctionGearMarketCheckpoint";
 import { marketSeeds, newMarketCursor } from "./auctionGearMarketSeeds";
 import { assertFreshMarket } from "./auctionMarket";
 import type { AuctionGearContext } from "./auctionGearRunner";
@@ -55,7 +56,7 @@ export function marketDpsShortlist() {
 
 export async function screenMarket(context: AuctionGearContext, options: AuctionGearOption[],
   baseline: GearPlanSimulation, leaders: string[][], signal: AbortSignal,
-  quote?: Parameters<typeof evaluateAuctionEnhancementStage>[0]["quote"]) {
+  quote?: Parameters<typeof evaluateAuctionEnhancementStage>[0]["quote"], continuation?: MarketContinuation) {
   if (!context.coverage.discoveryComplete) throw new Error("search_not_ready");
   const market = context.market.id, profile = context.profileFingerprint;
   const byId = new Map(options.map(o => [o.id,o]));
@@ -67,8 +68,12 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
   }
   const rows: AuctionEnhancementStageResult["recommendations"] = [];
   const shortlist = context.input.objective === "value" ? undefined : marketDpsShortlist();
-  const reasons = new Set<string>();
-  const state: AuctionEnhancementStageState = {checkpoints:{}};
+  const session = continuation && shortlist
+    ? await openMarketPage(context,options,baseline,signal,continuation,quote) : undefined;
+  const reasons = new Set<string>(session?.page.reasons);
+  reasons.delete("market_preview_timeout");
+  for (const row of session?.page.best ?? []) shortlist?.offer(row.configuration,()=>row,row.simulation);
+  const state: AuctionEnhancementStageState = session?.initial ?? {checkpoints:{}};
   async function preview(selected: AuctionGearOption[], deadline: number, primary: boolean,
     localState = state, jobSignal = signal) {
     signal.throwIfAborted();
@@ -83,7 +88,8 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
       objective:context.input.objective ?? "dps",baseline,
       simulate:(picks,sig,owned)=>!picks.length && !owned?.length
         ? Promise.resolve(baseline) : context.simulate(picks,sig,owned),
-      state:localState,quote,signal:jobSignal,shouldYield:()=>Date.now() >= deadline,
+      state:localState,quote:session?.quote ?? quote,signal:jobSignal,
+      shouldYield:()=>Date.now() >= deadline || (!primary && !!continuation?.shouldYield?.()),
     });
     for (const reason of stage.reasons) reasons.add(reason);
     if (!stage.complete) reasons.add("market_preview_timeout");
@@ -93,10 +99,12 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
   let stage: AuctionEnhancementStageResult | undefined;
   // Spend unused time from the unchanged equipment preview on additional
   // purchases. Preserve the same combined deadline for these two steps.
+  const completed = new Set<string>();
   let spare = 0;
-  for (const selected of unique.values()) {
+  for (const [key,selected] of unique) {
     const until = Date.now()+9000;
     stage = await preview(selected,until,true);
+    if (stage.complete) completed.add(key);
     if (!selected.length) spare = Math.max(0,until-Date.now());
   }
   if (!stage) throw new Error("search_not_ready");
@@ -104,7 +112,10 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     const deadline = Date.now()+9000+spare;
     const cancel = new AbortController();
     const jobSignal = AbortSignal.any([signal,cancel.signal]);
-    const seeds = marketSeeds(context,options,jobSignal,()=>Date.now()>=deadline,newMarketCursor());
+    const cursor = session?.page.cursor ?? newMarketCursor();
+    const seeds = marketSeeds(context,options,jobSignal,
+      ()=>Date.now()>=deadline || !!continuation?.shouldYield?.(),cursor);
+    let evaluated = session?.page.evaluated ?? 0;
     // Async generators serialize next(). Only independent simulations run
     // concurrently. Checkpoints and quote updates are local to each lane.
     async function lane(local: AuctionEnhancementStageState) {
@@ -114,11 +125,22 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
           if (next.value === "yielded") reasons.add("market_preview_timeout");
           return;
         }
-        if (!unique.has(JSON.stringify(next.value.options.map(o=>o.id).sort()))) {
-          const result = await preview(next.value.options,deadline,false,local,jobSignal);
-          if (!result.complete) return;
+        const {options:selected,position,commit} = next.value;
+        if (!completed.has(JSON.stringify(selected.map(o=>o.id).sort()))) {
+          local.checkpoints = session?.page.partial[position] ?? {};
+          const result = await preview(selected,deadline,false,local,jobSignal);
+          if (!result.complete) {
+            if (session) session.page.partial[position] = local.checkpoints;
+            return;
+          }
         }
-        next.value.commit();
+        commit();
+        evaluated++;
+        if (session) {
+          delete session.page.partial[position];
+          session.page.evaluated = evaluated;
+          session.save(shortlist!.best,reasons);
+        }
       }
     }
     const capacity = options.length > 1 ? await context.simulate.concurrency?.(signal) : 1;
@@ -129,6 +151,13 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
       cancel.abort();
       await Promise.allSettled(jobs);
       throw error;
+    } finally {
+      session?.save(shortlist.best,reasons,true);
+    }
+    if (cursor.count) {
+      stage.marketProgress = {positions:String(BigInt(cursor.count)-1n),
+        processed:String(BigInt(cursor.next)-1n-BigInt(cursor.pending.length)),evaluated,
+        pending:cursor.pending.length};
     }
     const retained = new Map<string, MarketRow>();
     for (const row of [...shortlist.best, ...rows]) {
@@ -147,8 +176,9 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
 }
 
 export async function finalizeMarket(context: AuctionGearContext, options: AuctionGearOption[],
-  baseline: GearPlanSimulation, leaders: string[][], signal: AbortSignal): Promise<AuctionEnhancementStageResult> {
-  const {candidates,reasons} = await screenMarket(context,options,baseline,leaders,signal);
+  baseline: GearPlanSimulation, leaders: string[][], signal: AbortSignal,
+  continuation?: MarketContinuation): Promise<AuctionEnhancementStageResult> {
+  const {candidates,reasons} = await screenMarket(context,options,baseline,leaders,signal,undefined,continuation);
   const {stage} = candidates;
   const precise = stage.recommendations.length ? await refineEnhancementLeaders(candidates,context,options,signal,true) : undefined;
   for (const reason of precise?.stage.reasons ?? []) reasons.add(reason);

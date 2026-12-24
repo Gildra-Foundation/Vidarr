@@ -247,3 +247,62 @@ test('a failed supplementary lane cancels its sibling before returning',async()=
   assert.equal(calls,2);
   assert.ok(cancelled);
 });
+
+test('resume a partially enhanced receipt without replaying measured purchases',async()=>{
+  for(const spec of ['frost','fury']){
+    const {context,options,baseline,prices,screen,seen,lookup}=marketInput(spec);
+    const simulate=context.simulate;
+    let calls=0,page;
+    context.simulate=async(...args)=>{calls++;return simulate(...args);};
+    const timestamp=new Date().toISOString();
+    const quote=async()=>({prices,sourceUpdatedAt:timestamp,fetchedAt:timestamp});
+    const save=value=>{page=JSON.parse(JSON.stringify(value??null));};
+    const run=limit=>screenMarket(context,options,baseline,[],new AbortController().signal,quote,
+      {previous:page,save,shouldYield:()=>calls>=limit});
+    const first=await run(2);
+    assert.ok(first.reasons.has('market_preview_timeout'));
+    assert.equal(page.cursor.pending.length,1);
+    assert.equal(Object.keys(page.partial).length,1);
+    const partial=await run(10);
+    assert.ok(partial.reasons.has('market_preview_timeout'));
+    assert.equal(calls,10);
+    const {candidates,reasons}=await run(Infinity);
+    assert.ok(!reasons.has('market_preview_timeout'));
+    assert.equal(seen.size,screen.length);
+    assert.equal(calls,screen.length-1);
+    const progress=candidates.stage.marketProgress;
+    assert.equal(progress.processed,progress.positions);
+    assert.equal(progress.pending,0);
+    const order=candidates.stage.recommendations.slice(0,5).map(r=>lookup.get(key(r.purchases,r.configuration.slots)));
+    assert.deepEqual(order,screen.map((_,i)=>i).slice(1).sort((a,b)=>screen[b].sample.dps-screen[a].sample.dps).slice(0,5));
+  }
+});
+
+test('restart a saved market page when stock, pricing, profile or encounter changes',async()=>{
+  const {context,options,baseline,prices}=marketInput('frost');
+  const timestamp=new Date().toISOString();
+  const quote=async()=>({prices,sourceUpdatedAt:timestamp,fetchedAt:timestamp});
+  let previous;
+  await screenMarket(context,options,baseline,[],new AbortController().signal,quote,{save:value=>{previous=value;}});
+  assert.equal(previous.cursor.next,previous.cursor.count);
+  for(const change of [
+    (ctx,offers)=>{offers[0].costCopper++;},
+    (ctx,offers)=>{offers.pop();},
+    (ctx,offers)=>{offers[1].quantity++;},
+    ctx=>{ctx.encounter.targets++;},
+    ctx=>{ctx.input.budgetCopper++;},
+    ctx=>{ctx.profileFingerprint='other';},
+    ctx=>{ctx.market.id='new';},
+    ()=>{prices[240900].ladder[0][1]++;},
+  ]){
+    const copy={...context,encounter:{...context.encounter},input:{...context.input},market:{...context.market}};
+    const offers=structuredClone(options);
+    change(copy,offers);
+    const saves=[];
+    await screenMarket(copy,offers,baseline,[],new AbortController().signal,quote,
+      {previous,save:value=>saves.push(value),shouldYield:()=>true});
+    assert.equal(saves[0],undefined);
+    assert.equal(saves.at(-1).cursor.next,'1');
+    assert.equal(saves.at(-1).best.length,0);
+  }
+});

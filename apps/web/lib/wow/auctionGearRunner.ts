@@ -219,6 +219,7 @@ function invalidateAuctionCursors(entry: AuctionGearSearchEntry) {
   retainAuctionSimulations(entry);
   retainAuctionIncumbents(entry);
   entry.searchCheckpoint = undefined;
+  entry.marketPage = undefined;
   entry.assemblyCheckpoint = undefined;
   // The same leader can survive another discovery batch. Validate its
   // selected lots before reuse; a new marketplace invalidates its quote.
@@ -499,6 +500,7 @@ export async function verifyAuctionGearSearch(entry: AuctionGearSearchEntry, tok
   }
   if (market.id !== context.market.id || Object.values(changes).some(count => count > 0)) {
     entry.enhancementLeaders = undefined;
+    entry.marketPage = undefined;
     entry.enhancementPreview = undefined;
   }
   context.market.id = market.id;
@@ -795,7 +797,13 @@ export async function assembleAuctionGearSearch(entry: AuctionGearSearchEntry, s
       const leaders = [checkpoint.bestConfirmed ?? checkpoint.best, checkpoint.bestValueConfirmed]
         .flatMap(row => row ? [row.optionIds] : []);
       const final = await diagnostics.measureStage("enhancements", () =>
-        finalizeMarket(context,available,checkpoint.baseline,leaders,signal));
+        finalizeMarket(context,available,checkpoint.baseline,leaders,signal,{
+          previous: entry.marketPage,
+          save(page) {
+            entry.marketPage = page;
+            scheduleAuctionGearSearchSave(entry);
+          },
+        }));
       signal.throwIfAborted();
       published = {...published,marketFinalized:true,exhaustiveComplete:false,searchLimited:true,enhancementOptimization:final};
       entry.latestAssemblyResult = published;
