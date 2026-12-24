@@ -176,6 +176,7 @@ if __name__ == "__main__":
     parser.add_argument("spec", type=int)
     parser.add_argument("output", type=Path)
     parser.add_argument("--samples", type=int, default=50)
+    parser.add_argument("--seed", type=int)
     args = parser.parse_args()
     market = json.loads((ROOT / "ring_lots.json").read_bytes())
     report = run(
@@ -184,7 +185,7 @@ if __name__ == "__main__":
         args.spec,
         market,
         args.samples,
-        410000000 + args.spec * 1000,
+        args.seed if args.seed is not None else 410000000 + args.spec * 1000,
     )
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(
