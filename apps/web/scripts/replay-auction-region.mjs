@@ -13,9 +13,9 @@ import { auctionVariantKey, auctionVariantChange } from "../lib/wow/auctionItemV
 import { prepareEversong } from "./replay-auction-eversong.mjs";
 import { endpoint } from "./capture-auction-market.mjs";
 
-export const archive = fileURLToPath(
-  new URL("../tests/auction/completion/fixtures/eu-20261224/", import.meta.url),
-);
+export const archive =
+  process.env.GILDRA_REGION_ARCHIVE ||
+  fileURLToPath(new URL("../tests/auction/completion/fixtures/eu-20261224/", import.meta.url));
 export function readMarket(dir = archive) {
   const manifest = JSON.parse(readFileSync(join(dir, "manifest.json")));
   const { region, files } = manifest;

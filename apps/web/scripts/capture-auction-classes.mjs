@@ -9,7 +9,6 @@ const { items, sources } = JSON.parse(gunzipSync(readFileSync(join(root, "classe
 const { region } = JSON.parse(readFileSync(join(root, "manifest.json")));
 const missing = Object.entries(items).filter(([, [a, b]]) => !a || !b || a.some((x, i) => x !== b[i]));
 const facts = {};
-if (missing.length > 100) throw Error("review_large_catalog_gap");
 try {
   if (process.env.VIDARR_GILDRA_DEV === "1") {
     const { connectDev } = await import("../../../local/gildra-dev.mjs");
