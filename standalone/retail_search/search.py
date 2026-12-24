@@ -25,6 +25,30 @@ def search(
 ):
     start = perf_counter()
     keys = list(keys)
+    method, scores, shortlist = screen(
+        keys, score, simulate, seed=seed, reference_n=reference_n, workers=workers
+    )
+    screen_end = perf_counter()
+    if paired_block is None:
+        final = verify(shortlist, simulate, budgets, seed + len(keys), split=split)
+    else:
+        if split:
+            raise ValueError("Cannot split paired blocks")
+        final = paired.verify(
+            shortlist, simulate, budgets, seed + len(keys), paired_block
+        )
+    return dict(
+        method=method,
+        scores=scores,
+        screen_seconds=screen_end - start,
+        final=final,
+        total_seconds=perf_counter() - start,
+    )
+
+
+def screen(keys, score, simulate, *, seed, reference_n, workers):
+    """Rank candidates only. A simulator final is still required."""
+    keys = list(keys)
     if not keys or len(set(keys)) != len(keys):
         raise ValueError("Invalid candidate set")
     try:
@@ -65,19 +89,4 @@ def search(
         ):
             raise ValueError("Invalid candidate estimate")
     shortlist = sorted(keys, key=lambda k: -scores[k]["dps"])[:5]
-    screen_end = perf_counter()
-    if paired_block is None:
-        final = verify(shortlist, simulate, budgets, seed + len(keys), split=split)
-    else:
-        if split:
-            raise ValueError("Cannot split paired blocks")
-        final = paired.verify(
-            shortlist, simulate, budgets, seed + len(keys), paired_block
-        )
-    return dict(
-        method=method,
-        scores=scores,
-        screen_seconds=screen_end - start,
-        final=final,
-        total_seconds=perf_counter() - start,
-    )
+    return method, scores, shortlist
