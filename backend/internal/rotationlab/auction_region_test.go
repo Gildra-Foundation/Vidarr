@@ -47,34 +47,7 @@ func measureRegion(t *testing.T, diamonds bool) {
 		output = "region.gems.json"
 	} else {
 		add("equipped", 0, actor)
-		var gear struct {
-			Items []json.RawMessage `json:"equipped_items"`
-		}
-		if err := json.Unmarshal(fixture.Equipment, &gear); err != nil {
-			t.Fatal(err)
-		}
-		keep := gear.Items[:0]
-		for _, item := range gear.Items {
-			var v struct{ Slot struct{ Type string } }
-			if err := json.Unmarshal(item, &v); err != nil {
-				t.Fatal(err)
-			}
-			if v.Slot.Type != "NECK" {
-				keep = append(keep, item)
-			}
-		}
-		if len(keep) != len(gear.Items)-1 {
-			t.Fatal("missing neck")
-		}
-		gear.Items = keep
-		empty := actor
-		snapshot := *actor.Armory
-		empty.Armory = &snapshot
-		raw, err := json.Marshal(gear)
-		if err != nil {
-			t.Fatal(err)
-		}
-		empty.Armory.Equipment = raw
+		empty := emptyNeckInput(t, fixture, actor)
 		add("empty", 0, empty)
 	}
 	for start := 0; start < len(fixture.Variants); start += maxVariantBatchSize {
@@ -206,6 +179,108 @@ func TestRegionOwned(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err = os.WriteFile(filepath.Join(dir, "region.owned.json"), data, 0600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func emptyNeckInput(t *testing.T, fixture eversongInput, actor SimulationInput) SimulationInput {
+	t.Helper()
+	var gear struct {
+		Items []json.RawMessage `json:"equipped_items"`
+	}
+	if err := json.Unmarshal(fixture.Equipment, &gear); err != nil {
+		t.Fatal(err)
+	}
+	keep := gear.Items[:0]
+	for _, item := range gear.Items {
+		var v struct{ Slot struct{ Type string } }
+		if err := json.Unmarshal(item, &v); err != nil {
+			t.Fatal(err)
+		}
+		if v.Slot.Type != "NECK" {
+			keep = append(keep, item)
+		}
+	}
+	if len(keep) != len(gear.Items)-1 {
+		t.Fatal("missing neck")
+	}
+	gear.Items = keep
+	empty := actor
+	snapshot := *actor.Armory
+	empty.Armory = &snapshot
+	raw, err := json.Marshal(gear)
+	if err != nil {
+		t.Fatal(err)
+	}
+	empty.Armory.Equipment = raw
+
+	return empty
+}
+
+func TestRegionConfirmation(t *testing.T) {
+	binary, dir := os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_REGION_REPLAY")
+	if binary == "" || dir == "" {
+		t.Skip("requires prepared regional finalists and native SimC")
+	}
+	fixture, actor := readEversongInput(t, dir, "region")
+	engine := SimCEngine{binary: binary, auctionBinary: binary, iterations: 100, timeout: 180 * time.Second, limit: make(chan struct{}, 5)}
+	raw, err := os.ReadFile(filepath.Join(dir, "finalists.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var keys []string
+	if json.Unmarshal(raw, &keys) != nil || len(keys) == 0 {
+		t.Fatal("missing finalist list")
+	}
+	configs := map[string]SimulationInput{"empty/0": emptyNeckInput(t, fixture, actor), "equipped/0": actor}
+	for _, gem := range []int{240971, 240983} {
+		configs["equipped/"+strconv.Itoa(gem)] = ownedGemInput(t, actor, gem)
+	}
+	for _, v := range fixture.Variants {
+		for _, gem := range []int{0, 240971, 240983} {
+			change := v.Change
+			if gem > 0 {
+				change.GemIDs = []int{gem}
+			}
+			in := actor
+			in.GearChanges = []GearChange{change}
+			configs[v.Key+"/"+strconv.Itoa(gem)] = in
+		}
+	}
+	scores := make([]batchMeasurement, len(keys))
+	t.Run("confirm", func(t *testing.T) {
+		for i, key := range keys {
+			i, key := i, key
+			t.Run(key, func(t *testing.T) {
+				t.Parallel()
+				input, ok := configs[key]
+				if !ok {
+					t.Fatal("unknown configuration")
+				}
+				input.Precision = auctionConfirmPrecision
+				score, err := engine.Simulate(context.Background(), input)
+				if err != nil {
+					t.Fatal(err)
+				}
+				scores[i] = eversongMeasurement(score)
+			})
+		}
+	})
+	if t.Failed() {
+		return
+	}
+	out := struct {
+		SHA256 string                      `json:"sha256"`
+		Scores map[string]batchMeasurement `json:"scores"`
+	}{fixture.SHA256, map[string]batchMeasurement{}}
+	for i, key := range keys {
+		out.Scores[key] = scores[i]
+	}
+	data, err := json.Marshal(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(dir, "region.confirm.json"), data, 0600); err != nil {
 		t.Fatal(err)
 	}
 }
