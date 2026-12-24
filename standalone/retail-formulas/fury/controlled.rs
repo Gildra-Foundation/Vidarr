@@ -195,6 +195,8 @@ impl Plan {
             reck_until: 0,
             target: None,
             fresh_meat: self.fresh_meat,
+            sampled_crit: None,
+            bleed_factor: 1.,
             dot: self.abandon.as_ref().map(|a| a.bleed.ticks.clone()),
             enrage_ms: 0.,
             reck_ms: 0,
@@ -219,6 +221,8 @@ pub struct Rotation<'a> {
     fresh_meat: bool,
     reck_ready: Ms,
     reck_until: Ms,
+    sampled_crit: Option<bool>,
+    bleed_factor: f64,
     dot: Option<retail_combat::periodic::ExtendedTicks>,
     pub enrage_ms: f64,
     pub reck_ms: Ms,
@@ -342,7 +346,7 @@ impl Rotation<'_> {
             if dot.consume(now)? {
                 let bleed = &p.abandon.as_ref().unwrap().bleed;
                 // Bleeds bypass armor and do not inherit Spite or Cruelty.
-                emit(113344, bleed.amount(enraged, crit))?;
+                emit(113344, self.bleed_factor * bleed.amount(enraged, crit))?;
                 self.expected_crits[6] += crit;
             }
         }
@@ -376,7 +380,11 @@ impl Rotation<'_> {
                 if empowered {
                     self.dot.as_mut().unwrap().apply(now)?;
                 }
-                self.after_bloodthirst(now, chance);
+                let observed = self
+                    .sampled_crit
+                    .take()
+                    .map_or(chance, |v| u8::from(v) as f64);
+                self.after_bloodthirst(now, observed);
                 if background.is_none() {
                     self.bt = now + self.bt_interval;
                     self.casts[0] += 1;

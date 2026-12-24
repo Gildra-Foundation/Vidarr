@@ -62,6 +62,7 @@ impl Part {
 mod blade;
 mod speed;
 pub use blade::BladeCast;
+mod bleeds;
 pub mod execute;
 mod odyn;
 mod opening;
@@ -176,6 +177,7 @@ pub struct RagePlan {
     slayer_control: bool,
     focus: bool,
     execute: Option<execute::Plan>,
+    bleeds: bleeds::Plan,
     odyn: Option<odyn::Plan>,
     storm: Option<storm::Plan>,
     speed: Option<speed::Plan>,
@@ -224,7 +226,7 @@ impl RagePlan {
                 112259 | 112255 | 112276 | 112245 | 112216 | 112268 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
                 | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076
-                | 112275 | 112267 | 112272 | 136449
+                | 112275 | 112267 | 112272 | 136449 | 112270 | 112271 | 136451
                     if slayer =>
                 {
                     ()
@@ -292,6 +294,7 @@ impl RagePlan {
             slayer_control: false,
             focus: build.entry(112272).is_some(),
             execute: None,
+            bleeds: bleeds::Plan::default(),
             odyn: None,
             storm: None,
             speed: None,
@@ -364,6 +367,7 @@ impl RagePlan {
         if build.entry(136735).is_some() {
             plan.odyn = Some(odyn::Plan::prepare(stats, plan.common.direct_factor)?);
         }
+        plan.bleeds = bleeds::Plan::prepare(&build, stats)?;
         plan.slayer = slayer::Plan::prepare(&build, stats, plan.common.direct_factor)?;
         plan.storm = storm::Plan::prepare(&build, stats, plan.common.direct_factor)?;
         if [136076, 112275, 112267, 136449]
@@ -444,6 +448,7 @@ impl RagePlan {
             spins: 0,
             queued: None,
             execute: execute::State::default(),
+            bleeds: self.bleeds.start(),
             odyn: self.odyn.as_ref().map(odyn::Plan::start),
             storm: storm::State::default(),
             speed: speed::State::new(self.speed.as_ref()),
@@ -472,6 +477,7 @@ pub struct Fighter<'a> {
     pub spins: usize,
     queued: Option<Action>,
     pub execute: execute::State,
+    bleeds: bleeds::State,
     odyn: Option<odyn::State>,
     storm: storm::State,
     speed: speed::State,
@@ -638,6 +644,25 @@ impl Actor for Fighter<'_> {
                 self.gain(charge.rage);
             }
         }
+        self.rotation.bleed_factor = self.bleeds.factor(&p.bleeds, now);
+        if self.bleeds.next() == now {
+            let bonus = if now < self.rotation.reck_until {
+                p.common.abandon.as_ref().unwrap().bonus_crit
+            } else {
+                0.
+            };
+            let factor = p
+                .slayer
+                .as_ref()
+                .map_or(1., |plan| self.slayer.target(plan, now));
+            self.bleeds.tick(
+                &p.bleeds,
+                now,
+                active,
+                (p.common.crit + bonus).min(1.),
+                &mut |id, amount| emit(id, amount * factor),
+            )?;
+        }
         // Odd Bladestorm ticks perform a background attack before the
         // main hand. Tick zero has no attack. Recompute Enrage for the
         // sweep and any simultaneous action after the background attack.
@@ -661,6 +686,7 @@ impl Actor for Fighter<'_> {
                     )?;
                 }
             }
+            self.blood_hit(now, empowered)?;
             self.rotation.impacts(
                 now,
                 Some(StrikeFamily::Bloodthirst),
@@ -857,7 +883,10 @@ impl Actor for Fighter<'_> {
         let mut emit = |id, amount| emit(id, amount * target_factor);
         if let (Some(plan), Some(state)) = (&p.odyn, &mut self.odyn) {
             if state.ticks.consume(now)? {
-                emit(plan.hits[0].id, plan.bleed.amount(active, crit))?;
+                emit(
+                    plan.hits[0].id,
+                    self.rotation.bleed_factor * plan.bleed.amount(active, crit),
+                )?;
             }
             if odyn_cast {
                 state.ready = now + plan.cooldown;
@@ -872,6 +901,7 @@ impl Actor for Fighter<'_> {
         if let Some(exec) = &p.execute {
             let clock = fast.map_or(exec.clock, |buff| buff.execute);
             if executing {
+                self.bleeds.execute(now)?;
                 self.execute.cast(exec, clock, now, &mut self.rage);
                 self.gain(exec.gain * if empowered { p.swing_bonus } else { 1. });
                 let (expected, execution_bonus) =
@@ -928,6 +958,9 @@ impl Actor for Fighter<'_> {
                 self.rotation.rb_factor *= plan.direct;
                 self.rotation.rb_critical = plan.critical;
             }
+        }
+        if matches!(strike, Some(StrikeFamily::Bloodthirst)) {
+            self.blood_hit(now, empowered)?;
         }
         self.rotation
             .resolve(now, target, out, strike, target_factor)?;
@@ -1041,9 +1074,12 @@ impl Actor for Fighter<'_> {
             .as_ref()
             .and_then(|o| o.ticks.next_tick())
             .map_or(next, |t| t.min(next));
-        let event = self
-            .rotation
-            .finish(now, w, self.storm.next(next.min(self.speed.next())))?;
+        let event = self.rotation.finish(
+            now,
+            w,
+            self.storm
+                .next(next.min(self.speed.next()).min(self.bleeds.next())),
+        )?;
         let until = event.unwrap_or(w.end).min(w.end);
         if self.speed.frenzy.as_ref().is_some_and(|s| s.active() > 0) {
             self.frenzy_ms += until - now;
