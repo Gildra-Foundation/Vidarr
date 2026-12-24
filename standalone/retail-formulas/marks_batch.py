@@ -45,6 +45,13 @@ PASSIVES = {
     ),
 }
 MODS = {k: v[1] for k, v in PASSIVES.items()}
+VOLUME = {
+    "small1": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZegZAmlBDAAAgBAAAgZ2mxA",
+    "small2": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZAmlBDAAAgBAAAgZ2mxA",
+    "volume": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZAmlBzAAAAMAAAAMz2MG",
+    "frenzy": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZGwsMYGAAAgBAAAgZ2mxA",
+    "tenacious": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZGLYWGMDAAAwAAAAwMbzYA",
+}
 VISION = {
     "vision": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMDjZMDwsMYAAAAMAAAAMz2MG",
     "bullet": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzYMjZAmlBDAAAgBAAAgZ2mxA",
@@ -93,7 +100,7 @@ CALLING = (
         "calling": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA"
     }
 )
-WITH_VOLLEY = VOLLEY | VISION
+WITH_VOLLEY = VOLLEY | VISION | VOLUME
 EXECUTE = KILL | WITH_VOLLEY
 WITH_EXPLOSIVE = EXPLOSIVE | EXECUTE
 TENSILE = (
@@ -132,6 +139,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--volume": (VOLUME, 260000000),
         "--vision": (VISION, 250000000),
         "--volley": (VOLLEY, 240000000),
         "--kill": (KILL, 230000000),
@@ -164,6 +172,16 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in VOLUME:
+        args = profile("pierce")
+        args[-2] += f"/small_game_hunter:{1 if build=='small1' else 2}"
+        if build not in ("small1", "small2"):
+            args[-2] += "/accuracy_by_volume:1"
+        if build in ("frenzy", "tenacious"):
+            args[-2] += "/feathered_frenzy:1"
+        if build == "tenacious":
+            args[-2] += "/tenacious:1"
+        return args
     if build in VISION:
         args = profile("salvo")
         args[-2] += "/unerring_vision:1"
