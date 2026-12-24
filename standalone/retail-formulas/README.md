@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[Кровотечения Fury](BLEEDS.md) · [Двухэтапный отбор 144 вариантов](BLEED_SEARCH.md) · [Critical Thinking и Executioner’s Wrath](WRATH.md)
+
 [Общие рейтинги и кривые](RATING_CURVES.md) · [Frenzy и Frenzied Enrage](FRENZY.md) · [Подбор на 120 секундах](FRENZY_SEARCH.md) · [Автоатаки и высокие рейтинги](SURGE.md)
 
 [Unhinged и Opportunist](UNHINGED.md) · [Ярость и временная скорость](RESOURCES.md) · [Проверка 144 вариантов со штатным началом](NATIVE_SEARCH.md) · [Bladestorm на двух волнах](BLADE.md)
