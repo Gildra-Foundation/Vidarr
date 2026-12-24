@@ -4,7 +4,25 @@ use super::*;
 use crate::{enchants::Proc, MID2};
 use retail_combat::haste::Change;
 
+/// Only rings may vary within a group. Tier thresholds are added after
+/// construction, so batch::score includes them separately in its key.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(super) struct RingGroup {
+    build: Sentinel,
+    race: u8,
+    yards: u64,
+    agility: u32,
+    weapon_sum: u32,
+    ratings: [u64; 7],
+    sources: (u8, bool),
+    mail: bool,
+    linings: u8,
+    colors: u8,
+}
+
 pub(super) struct Effect {
+    pub group: RingGroup,
+    pub ring_bonus: f64,
     pub active: Plan,
     // Insight changes AP only. Both variants reuse the same critical
     // transitions and mastery factors for projectiles already in flight.
@@ -121,7 +139,34 @@ impl Plan {
             Some(Box::new([prepare(agi, ratings)?, prepare(agi, raised)?]))
         };
         let crossing = [Cross::new(&plan, &active)?, Cross::new(&active, &plan)?];
+        let group = RingGroup {
+            build,
+            race: race as u8,
+            yards: yards.to_bits(),
+            agility,
+            weapon_sum,
+            ratings: [
+                ratings.crit,
+                ratings.haste,
+                ratings.mastery,
+                ratings.versatility,
+                ratings.leech,
+                ratings.speed,
+                ratings.avoidance,
+            ]
+            .map(f64::to_bits),
+            sources: (sources.armor_and_weapon, sources.necklace),
+            mail: armor.full_mail,
+            linings: armor.linings_331,
+            colors: armor.diamond_colors,
+        };
+        let ring_bonus = crate::critical::CriticalDamage::default()
+            .with_rings(armor.rings)
+            .map_err(|_| Error::Unsupported)?
+            .bonus();
         plan.venom = Some(Box::new(Effect {
+            group,
+            ring_bonus,
             active,
             crossing,
             insight,
@@ -361,6 +406,68 @@ mod tests {
         assert!(a.pool.as_ref().unwrap().next_recharge().unwrap() > before);
         assert!((1. / a.plan.haste - 0.9172284691039929).abs() < 1e-12);
     }
+    #[test]
+    fn ring_interpolation_preserves_each_trial_distribution_and_tier_boundary() {
+        let fight = Encounter::new(vec![Phase {
+            duration: 120000,
+            moving: false,
+            in_melee: false,
+            enemies: vec![1],
+        }])
+        .unwrap();
+        let make = |rings, count, linings| {
+            Plan::equipped_bow(
+                1718,
+                934,
+                Ratings::secondary([1083., 349., 1484., 123.]),
+                40.,
+                build(),
+                Race::Dwarf,
+                crate::mid2::VenomSources {
+                    armor_and_weapon: 2,
+                    necklace: true,
+                },
+                ArmorEffects {
+                    full_mail: true,
+                    rings,
+                    diamond_colors: 4,
+                    linings_331: linings,
+                },
+            )
+            .unwrap()
+            .with_mid2_set(&crate::tier::find(254, 2).unwrap().items[..count])
+            .unwrap()
+        };
+        let high = Some(7967);
+        let low = Some(7966);
+        let plans = vec![
+            make([low, high], 5, 2),
+            make([high; 2], 2, 2),
+            make([high; 2], 5, 2),
+            make([None; 2], 5, 2),
+            make([high, None], 5, 2),
+            make([low; 2], 5, 2),
+            make([low, None], 5, 2),
+            make([high; 2], 5, 0),
+        ];
+        let direct: Vec<_> = plans
+            .iter()
+            .map(|plan| {
+                estimate(100, |trial| {
+                    fight.dps(&mut plan.start(7).with_channel_lag(938, trial))
+                })
+                .unwrap()
+            })
+            .collect();
+        let shared = batch::score(&fight, plans, 4.try_into().unwrap(), 100, 938).unwrap();
+        assert_eq!(direct.len(), shared.len());
+        for (x, y) in direct.into_iter().zip(shared) {
+            assert_eq!(x.count, y.count);
+            assert!((x.mean / y.mean - 1.).abs() < 1e-10);
+            assert!((x.se / y.se - 1.).abs() < 1e-10);
+        }
+    }
+
     #[test]
     fn same_static_ratings_do_not_merge_proc_and_plain_timelines() {
         let fight = Encounter::new(vec![Phase {

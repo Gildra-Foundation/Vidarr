@@ -96,6 +96,55 @@ impl Sink for Apply<'_> {
     }
 }
 
+struct RingVariant {
+    index: usize,
+    bonus: f64,
+    plan: Plan,
+}
+
+// With fixed crit chance, a ring multiplier changes neither proc rolls nor
+// event times. Direct hits and residual deposits are affine in the multiplier.
+// Interpolate per trial, not after computing the standard errors.
+fn ring_scores(
+    rows: &[RingVariant],
+    fight: &Encounter,
+    count: u64,
+    seed: u64,
+) -> Result<Vec<(usize, Estimate)>, Error> {
+    let lo = rows.first().ok_or(Error::Unsupported)?;
+    let hi = rows.last().ok_or(Error::Unsupported)?;
+    let span = hi.bonus - lo.bonus;
+    let mut scores: Vec<_> = rows
+        .iter()
+        .map(|r| {
+            let weight = if span == 0. {
+                0.
+            } else {
+                (r.bonus - lo.bonus) / span
+            };
+            (weight, Accumulator::default())
+        })
+        .collect();
+    for trial in 0..count {
+        let run =
+            |row: &RingVariant| fight.dps(&mut row.plan.start(7).with_channel_lag(seed, trial));
+        let a = run(lo)?;
+        let b = if span == 0. { a } else { run(hi)? };
+        for (weight, stats) in &mut scores {
+            let value = if *weight == 1. {
+                b
+            } else {
+                a + *weight * (b - a)
+            };
+            stats.push(value)?;
+        }
+    }
+    rows.iter()
+        .zip(scores)
+        .map(|(r, (_, s))| Ok((r.index, s.finish()?)))
+        .collect()
+}
+
 /// All plans must be checked channel builds. Every group is local to this call.
 /// Revisit the key before allowing effects that feed damage back into timing.
 pub fn score(
@@ -108,17 +157,24 @@ pub fn score(
     if count < 2 {
         return Err(Error::TrialCount);
     }
-    // Rating procs change the cast timeline. Run those plans independently
-    // alongside the groups that can safely share a trajectory.
+    // Rating procs require their own trajectories for each distinct loadout.
     enum Job {
         Shared(Group),
-        Independent(usize, Plan),
+        Rings(Vec<RingVariant>),
     }
     let mut jobs = Vec::new();
     let mut groups = BTreeMap::new();
+    let mut rings = BTreeMap::new();
     for (index, mut plan) in plans.into_iter().enumerate() {
-        if plan.venom.is_some() {
-            jobs.push(Job::Independent(index, plan));
+        if let Some(v) = &plan.venom {
+            rings
+                .entry((v.group, plan.set_reduction))
+                .or_insert_with(Vec::new)
+                .push(RingVariant {
+                    index,
+                    bonus: v.ring_bonus,
+                    plan,
+                });
             continue;
         }
         let rapid = plan.rapid.as_mut().ok_or(Error::Unsupported)?;
@@ -191,15 +247,14 @@ pub fn score(
         });
     }
     let duration = fight.duration() as f64 / 1000.;
+    for mut rows in rings.into_values() {
+        rows.sort_by(|a, b| a.bonus.total_cmp(&b.bonus));
+        jobs.push(Job::Rings(rows));
+    }
     jobs.extend(groups.into_values().map(Job::Shared));
     let scores = batch::evaluate(&jobs, workers, |job| {
         let group = match job {
-            Job::Independent(index, plan) => {
-                let estimate = retail_combat::trials::estimate(count, |trial| {
-                    fight.dps(&mut plan.start(7).with_channel_lag(seed, trial))
-                })?;
-                return Ok(vec![(*index, estimate)]);
-            }
+            Job::Rings(rows) => return ring_scores(rows, fight, count, seed),
             Job::Shared(group) => group,
         };
         let mut candidates = group.candidates.clone();
