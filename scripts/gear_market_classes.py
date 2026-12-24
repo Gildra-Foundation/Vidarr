@@ -8,6 +8,29 @@ import sys
 from pathlib import Path
 
 
+def public_rows(sql):
+    return subprocess.run(
+        [
+            "docker",
+            "exec",
+            "-i",
+            "gildra-postgres-1",
+            "psql",
+            "-XqAt",
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-U",
+            "gildra",
+            "-d",
+            "gildra",
+        ],
+        input=sql,
+        text=True,
+        capture_output=True,
+        check=True,
+    ).stdout.splitlines()
+
+
 def main(root):
     manifest = json.loads((root / "manifest.json").read_text())
     ids = set()
@@ -41,26 +64,7 @@ def main(root):
     ORDER BY i.row_id,b.version;
     COMMIT;
     """
-    lines = subprocess.run(
-        [
-            "docker",
-            "exec",
-            "-i",
-            "gildra-postgres-1",
-            "psql",
-            "-XqAt",
-            "-v",
-            "ON_ERROR_STOP=1",
-            "-U",
-            "gildra",
-            "-d",
-            "gildra",
-        ],
-        input=sql,
-        text=True,
-        capture_output=True,
-        check=True,
-    ).stdout.splitlines()
+    lines = public_rows(sql)
     facts = {sku: [None, None] for sku in sorted(ids)}
     for line in lines:
         sku, version, *fields = json.loads(line)
