@@ -328,3 +328,15 @@ fn marksman_cooldown_and_mark_units() {
     );
     check(first(1219616), Op::Fraction, 0.30);
 }
+
+#[test]
+fn rapid_fire_tick_inputs() {
+    check(first(257044), Op::Flat, 7.);
+    assert_eq!(spell(257044).unwrap().effects[1].period, 0.333);
+    check(first(263585), Op::Resource, 3.);
+    check(
+        spell(1273132).unwrap().effects().nth(1).unwrap(),
+        Op::Seconds,
+        0.5,
+    );
+}

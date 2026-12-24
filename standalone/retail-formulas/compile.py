@@ -37,6 +37,11 @@ def passive_scale(s, e):
 
 
 def classify(s, e):
+    # rapid_fire_t counts the initial shot and reads Take Aim in milliseconds.
+    if (s["id"], e["index"]) == (257044, 1):
+        return "Flat"
+    if (s["id"], e["index"]) == (1273132, 2):
+        return "Seconds"
     # sc_hunter.cpp steady_shot_t::execute and hunter_t::trigger_eagles_mark
     if (s["id"], e["index"]) == (56641, 2):
         return "Seconds"
