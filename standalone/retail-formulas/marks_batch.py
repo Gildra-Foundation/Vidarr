@@ -45,6 +45,11 @@ PASSIVES = {
     ),
 }
 MODS = {k: v[1] for k, v in PASSIVES.items()}
+VISION = {
+    "vision": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMDjZMDwsMYAAAAMAAAAMz2MG",
+    "bullet": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzYMjZAmlBDAAAgBAAAgZ2mxA",
+    "pierce": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZMDwsMYAAAAMAAAAMz2MG",
+}
 VOLLEY = {
     "volley": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYYxwYGzAMLDGAAAADAAAAzsNjB",
     "salvo": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYYZGGzYGgZZwAAAAYAAAAYmtZMA",
@@ -88,7 +93,8 @@ CALLING = (
         "calling": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA"
     }
 )
-EXECUTE = KILL | VOLLEY
+WITH_VOLLEY = VOLLEY | VISION
+EXECUTE = KILL | WITH_VOLLEY
 WITH_EXPLOSIVE = EXPLOSIVE | EXECUTE
 TENSILE = (
     EXECUTE
@@ -126,6 +132,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--vision": (VISION, 250000000),
         "--volley": (VOLLEY, 240000000),
         "--kill": (KILL, 230000000),
         "--explosive": (EXPLOSIVE, 210000000),
@@ -157,6 +164,14 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in VISION:
+        args = profile("salvo")
+        args[-2] += "/unerring_vision:1"
+        if build != "vision":
+            args[-2] += "/bulletstorm:1"
+        if build == "pierce":
+            args[-2] += "/penetrating_shots:1"
+        return args
     if build in VOLLEY:
         args = profile("quick")
         args[-2] += "/volley:1"
@@ -297,7 +312,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         shots.update(ticks)
     if build in ("unload", "both", *LOCK):
         expected.add("arcane_shot_unload")
-    if build in VOLLEY:
+    if build in WITH_VOLLEY:
         expected.add("volley")
     if build in EXECUTE:
         for name in ("kill_shot", "kill_shot_unload"):
@@ -320,7 +335,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         *([shots.get("arcane_shot_unload", 0)] if build in (EXTRA | LOCK) else []),
         *([shots["explosive_shot"]] if build in WITH_EXPLOSIVE else []),
         *([shots["kill_shot"], shots["kill_shot_unload"]] if build in EXECUTE else []),
-        *([shots["volley"]] if build in VOLLEY else []),
+        *([shots["volley"]] if build in WITH_VOLLEY else []),
         d["mean"],
         d["mean_std_dev"],
     )

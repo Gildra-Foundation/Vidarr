@@ -39,7 +39,7 @@ if __name__ == "__main__":
         + (["rapid", "unload"] if EXTRA else ["rapid"] if RAPID else [])
         + (["explosive"] if all(b in m.WITH_EXPLOSIVE for b in BUILDS) else [])
         + (["kill", "kill_unload"] if all(b in m.EXECUTE for b in BUILDS) else [])
-        + (["volley"] if all(b in m.VOLLEY for b in BUILDS) else [])
+        + (["volley"] if all(b in m.WITH_VOLLEY for b in BUILDS) else [])
         + ["dps", "se"]
     )
     with ThreadPoolExecutor(4) as pool:

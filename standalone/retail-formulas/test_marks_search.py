@@ -105,6 +105,7 @@ class MarksSearch(unittest.TestCase):
                 ["--explosive"],
                 ["--kill"],
                 ["--volley"],
+                ["--vision"],
             )
         ]
         names = [b for group, _ in groups for b in group]
