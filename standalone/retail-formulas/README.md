@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[Общие рейтинги и кривые](RATING_CURVES.md) · [Frenzy и Frenzied Enrage](FRENZY.md) · [Подбор на 120 секундах](FRENZY_SEARCH.md) · [Автоатаки и высокие рейтинги](SURGE.md)
+
 [Unhinged и Opportunist](UNHINGED.md) · [Ярость и временная скорость](RESOURCES.md) · [Проверка 144 вариантов со штатным началом](NATIVE_SEARCH.md) · [Bladestorm на двух волнах](BLADE.md)
 
 [Импорт билдов](LOADOUT.md) · [Новые эффекты Slayer](DEMISE.md) · [Поиск на 144 комплектах](DEMISE_SEARCH.md) · [Штатное начало боя](OPENING.md) · [Bladestorm по нескольким целям](BLADE.md)
