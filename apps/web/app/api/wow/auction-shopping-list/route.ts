@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import { getAuctionGearSearch } from "@/lib/wow/auctionGearSearchStore";
 import { auctionGearResults } from "@/lib/wow/auctionGearResult";
 import { buildAuctionShoppingRows } from "@/lib/wow/auctionShoppingList";
-import { checkAuctionShoppingRows, remainingShoppingCost } from "@/lib/wow/auctionShoppingCheck";
+import { checkAuctionShoppingRows, shoppingBudget, validShoppingReceipt } from "@/lib/wow/auctionShoppingCheck";
 import { getBattleNetCharacterBySlug } from "@/lib/wow/battleNetCharacters";
 import { getCharacterAuctionMarket } from "@/lib/wow/auctionMarketProvider";
 import { auctionVariantKey } from "@/lib/wow/auctionItemVariant";
@@ -46,8 +46,11 @@ export async function POST(request: Request) {
   const owner = createHash("sha256").update(`battle-net:${token}`).digest("hex");
   const entry = getAuctionGearSearch(owner, body.searchId as string);
   if (!entry?.latestAssemblyResult) return reply({ error: "search_not_found" }, 404);
-  const result = auctionGearResults(entry.latestAssemblyResult).find(result => result.key === body.recommendationKey);
+  const assembly = entry.latestAssemblyResult;
+  const result = auctionGearResults(assembly).find(result => result.key === body.recommendationKey);
   if (!result?.significant) return reply({ error: "recommendation_not_found" }, 404);
+  const budget = assembly.budgetCopper;
+  if (!validShoppingReceipt(result, budget)) return reply({ error: "recommendation_not_found" }, 409);
   const rows = buildAuctionShoppingRows(result.purchases, result.enhancement?.configuration.consumables, result.enhancement?.consumableNames);
   const purchasedKeys = body.purchasedKeys as string[];
   if (purchasedKeys.some(key => !rows.some(row => row.key === key))) return reply({ error: "invalid_plan_request" }, 400);
@@ -63,9 +66,17 @@ export async function POST(request: Request) {
     const ids = [...new Set(rows.filter(row => row.kind !== "item" && !purchasedKeys.includes(row.key)).map(row => row.itemId))];
     const commodities = ids.length ? await exactCommodityPrices(character.region, ids, { refresh: true, signal }) : null;
     if (commodities) assertFreshMarket({ sourceUpdatedAt: commodities.sourceUpdatedAt ?? "" });
-    const lotIds = new Set(rows.filter(row => row.kind === "item").map(row => row.auctionId));
-    const checked = checkAuctionShoppingRows(rows, purchasedKeys, market.offers.filter(offer => lotIds.has(offer.auctionId)).map(offer => ({ ...offer, variantKey: auctionVariantKey(offer) })), commodities?.prices ?? {});
-    return reply({ rows: checked, remainingCopper: remainingShoppingCost(checked),
+    // A concurrent continuation may have replaced the recommendation
+    // while this request was waiting for realm or commodity prices.
+    if (entry.latestAssemblyResult !== assembly) return reply({ error: "recommendation_not_found" }, 409);
+    assertFreshMarket(market);
+    const lotIds = new Set(rows.flatMap(row => row.kind === "item" ? [row.auctionId!] : []));
+    const index = market.byAuctionId;
+    const offers = index ? Array.from(lotIds).flatMap(id => index.get(id) ?? []) :
+      market.offers.filter(offer => lotIds.has(offer.auctionId));
+    const checked = checkAuctionShoppingRows(rows, purchasedKeys,
+      offers.map(offer => ({ ...offer, variantKey: auctionVariantKey(offer) })), commodities?.prices ?? {});
+    return reply({ rows: checked, ...shoppingBudget(checked, budget, result.totalCopper !== null),
       checkedAt: new Date().toISOString(), sourceUpdatedAt: market.sourceUpdatedAt,
       commoditySourceUpdatedAt: commodities?.sourceUpdatedAt ?? null });
   } catch { return reply({ error: "shopping_market_unavailable" }, 503); }

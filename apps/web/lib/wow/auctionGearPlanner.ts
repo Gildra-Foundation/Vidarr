@@ -16,7 +16,9 @@ import type {
 } from "./auctionGearTypes";
 export type * from "./auctionGearTypes";
 
-export function auctionPlanCost(options: AuctionGearOption[]) {
+type BillableOption = Pick<AuctionGearOption, "auctionId" | "costCopper" | "quantity" | "variantKey"> &
+  { candidate: Pick<AuctionGearOption["candidate"], "itemId" | "slotType"> };
+export function auctionPlanCost(options: readonly BillableOption[]) {
   const slots = symbols<string>(), variants = symbols<string>();
   const input = new Float64Array(6 * options.length);
   let i = 0;

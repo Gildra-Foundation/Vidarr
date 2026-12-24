@@ -33,3 +33,18 @@ assert.notEqual(buildAuctionShoppingRows([{ ...item, variantKey: "other" }])[0].
 assert.notEqual(buildAuctionShoppingRows([{ ...item, quantity: 1 }])[0].key, rows[0].key);
 assert.equal(remainingShoppingCost([{ currentCopper: Number.MAX_SAFE_INTEGER }, { currentCopper: 1 }]), null);
 console.log("Auction shopping exact variants, stacks, partial purchase, price depth and freshness checks passed");
+
+const { shoppingBudget, validShoppingReceipt } = await import("../lib/wow/auctionShoppingCheck.ts");
+const slots=[{...item,slotType:"FINGER_1"},{...item,slotType:"FINGER_2"}];
+const gem={itemId:456,kind:"gem",quantity:3,quotedCopper:400};
+const receipt=(consumables,totalCopper)=>({purchases:slots,itemsCopper:1000,totalCopper,enhancement:{configuration:{consumables}}});
+assert.equal(validShoppingReceipt(receipt([gem],1400),1400),true);
+assert.equal(validShoppingReceipt(receipt([gem],1400),1399),false);
+assert.equal(validShoppingReceipt(receipt([gem],1399),1400),false);
+assert.equal(validShoppingReceipt(receipt([gem,gem],1800),1800),false);
+assert.equal(validShoppingReceipt(receipt([{...gem,quotedCopper:null}],1400),1400),false);
+assert.equal(validShoppingReceipt(receipt([{...gem,quantity:0}],1400),1400),false);
+assert.equal(shoppingBudget(checkAuctionShoppingRows(rows,[],[offer],prices),1400,true).budgetStatus,"within");
+assert.equal(shoppingBudget(checkAuctionShoppingRows(rows,[],[offer],prices),1399,true).budgetStatus,"over");
+assert.equal(shoppingBudget(checkAuctionShoppingRows(rows,[],[],prices),1400,true).budgetStatus,"unknown");
+assert.equal(shoppingBudget(checkAuctionShoppingRows(rows,[rows[0].key],[],prices),1400,true).budgetStatus,"unknown");
