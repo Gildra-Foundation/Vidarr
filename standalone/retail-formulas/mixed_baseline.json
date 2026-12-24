@@ -173,5 +173,30 @@
       "dps": 19567.3595508887,
       "se": 4.406085962170033
     }
+  },
+  {
+    "meta": {
+      "build": "pierce",
+      "ratings": [
+        295,
+        575,
+        770,
+        835,
+        220
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZMDwsMYAAAAMAAAAMz2MG",
+      "seed": 212000007,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000007,
+      "dps": 20959.614995628934,
+      "se": 5.0870934738455045
+    }
   }
 ]
