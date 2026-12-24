@@ -952,3 +952,57 @@ test('the shortlist checks an inexpensive standalone scroll alongside the peak g
   assert.equal(result.checkpoint.bestDpsConfirmed.configuration.totalCopper,51);
   assert.equal(result.checkpoint.bestValueConfirmed.configuration.totalCopper,1);
 });
+
+test('market passes partition the full product beyond 4096 with a bounded resume cache',async()=>{
+  const keys=new Set();
+  let pages=0,maxCache=0,maxBytes=0,large=false;
+  const {input,calls}=fixture({exhaustive:false,preview:true,choices:gems(64),sockets:2,
+    limits:{simulations:12},onLargeMarket:()=>{large=true;},
+    onMeasured:config=>{
+      const key=config.slots[0].gemIds.join(',');
+      assert(!keys.has(key),'duplicate '+key);
+      keys.add(key);
+    }});
+  const started=performance.now();
+  for(const marketPass of ['sample','expand']){
+    let result;
+    do{
+      const checkpoint=result&&JSON.parse(JSON.stringify(result.checkpoint));
+      result=await optimizeAuctionGearEnhancements({...input,marketPass,checkpoint});
+      maxCache=Math.max(maxCache,Object.keys(result.checkpoint.cache).length);
+      maxBytes=Math.max(maxBytes,Buffer.byteLength(JSON.stringify(result.checkpoint)));
+      assert(!result.reasons.includes('configuration_limit'));
+      assert(++pages<50);
+    }while(!result.complete);
+    if(marketPass==='sample'){
+      assert.ok(large);
+      assert.ok(calls.length>0&&calls.length<=12);
+      assert.ok(!keys.has('8014,8014'));
+    }else{
+      assert.equal(result.checkpoint.exactNextConfiguration,'4225');
+      assert.equal(result.checkpoint.bestDpsConfirmed.simulation.dps,1500);
+    }
+  }
+  assert.equal(calls.length,65**2);
+  assert.equal(keys.size,calls.length);
+  assert.ok(keys.has('8014,8014'));
+  assert.ok(maxCache<=256);
+  console.log({pages,maxCache,maxBytes,ms:performance.now()-started,peakKiB:process.resourceUsage().maxRSS});
+});
+
+test('market expansion resumes beyond 64 bits and rejects changed gear or price depth',async()=>{
+  const {input}=fixture({exhaustive:false,preview:true,marketPass:'expand',slots:4,sockets:6,
+    choices:gems(7),limits:{simulations:12,configurations:3},onMeasured:()=>{}});
+  const first=await optimizeAuctionGearEnhancements(input);
+  const position=(1n<<70n)+57n;
+  const checkpoint={...first.checkpoint,exactNextConfiguration:String(position)};
+  const result=await optimizeAuctionGearEnhancements({...input,checkpoint});
+  assert.equal(result.checkpoint.exactNextConfiguration,String(position+3n));
+  const prices=structuredClone(input.prices);
+  prices.prices[8001].ladder=[[1,1],[2,999]];
+  for(const change of [{prices},{simulationIdentity:'other profile'},{marketPass:'sample'}]){
+    await assert.rejects(optimizeAuctionGearEnhancements({...input,checkpoint,...change}),/enhancement_checkpoint_changed/);
+  }
+  await assert.rejects(optimizeAuctionGearEnhancements({...input,checkpoint:{...checkpoint,
+    exactNextConfiguration:String(8n**24n+1n)}}),/invalid_enhancement_checkpoint/);
+});

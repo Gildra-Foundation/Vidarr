@@ -87,7 +87,8 @@ export type EnhancementOptimizerInput = { slots: readonly EnhancementSlot[]; cat
   prices: { prices: ExactCommodityPrices; sourceUpdatedAt: string | null }; itemsCopper: number; budgetCopper: number;
   simulationIdentity: string; signal: AbortSignal;
   preview?: boolean;
-  walkSmallMarkets?: boolean;
+  marketPass?: "single" | "sample" | "expand";
+  onLargeMarket?: () => void;
   estimateRatings?: (net: number[]) => number | undefined;
   simulationCache?: Record<string, GearPlanSimulation>;
   /** Enumerate every supported priced configuration, including partial and bare. */
@@ -531,13 +532,47 @@ function jewelryReceiptSwaps(axes: Choice[][], slots: readonly EnhancementSlot[]
   return table[0] ? table : undefined;
 }
 
+function enhancementSeeds(axes: Choice[][], indices: number[], preview: boolean,
+  cost: (id: number, quantity: number) => number | null) {
+  const rows: number[] = [];
+  for (const axis of axes) {
+    rows.push(axis.length);
+    for (const {enhancement:e,retained} of axis) {
+      rows.push(!e ? -2 : retained ? -1 : preview ? cost(e.consumableItemId,1) ?? 0 : 0);
+    }
+  }
+  const seedRows = gearNumbers(34,new Float64Array(rows),[Number(preview),...indices],40*axes.length);
+  const seeds: number[][] = [];
+  for(let i=0;i<seedRows.length;i+=axes.length) seeds.push(Array.from(seedRows.subarray(i,i+axes.length)));
+  return seeds;
+}
+
+// Recompute the same bounded prefix in both passes. Indices always refer
+// to the complete priced axes, including empty and retained choices.
+function marketSamples(axes: Choice[][], order: number[][] | undefined,
+  cost: (id: number, quantity: number) => number | null) {
+  const start = axes.map((_,i)=>order?.[i][0] ?? 0);
+  const original = axes.map(axis=>axis.findIndex(c=>c.retained || !c.enhancement));
+  const distinct = new Map<string,number[]>();
+  for (const indices of [start,original,...enhancementSeeds(axes,start,true,cost)]) {
+    distinct.set(indices.join(","),indices);
+    if (distinct.size === 12) break;
+  }
+  return distinct;
+}
+
 /** Exact configuration evaluation, no additive stat/DPS approximation. Run once per equipment finalist.
  * Checkpoint is invalidated by market/rules/character changes; simulation cache identity includes exact installed configuration.
  */
 export async function optimizeAuctionGearEnhancements(input: EnhancementOptimizerInput): Promise<EnhancementOptimizerResult> {
   const { catalog, character, signal } = input;
+  const expand = input.marketPass === "expand";
   const exact = input.exhaustive === true;
+  // Expansion shares the durable cursor and bounded cache with exhaustive
+  // jobs. Keep the same unpruned axes and ranking policy as the first pass.
+  const stream = exact || expand;
   const preview = !exact && input.preview === true;
+  const splitMarket = input.marketPass === "sample" || expand;
   // A resumed ordinal must use exactly the same choices per socket and enchant.
   const pricedAxes = exact && (input.checkpoint ? input.checkpoint.pricedAxes : "within_budget");
   const remainingCopper = input.budgetCopper - input.itemsCopper;
@@ -604,9 +639,9 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   }
   // Count before heuristic pruning. Keep every affordable axis when the
   // whole product fits one bounded pass, including retained and bare slots.
-  const walkSmall = preview && input.walkSmallMarkets &&
+  const walkSmall = preview && !!input.marketPass &&
     axes.reduce((count, axis) => count * axis.length, 1) <= 128;
-  if (preview && !walkSmall) {
+  if (preview && !walkSmall && !splitMarket) {
     const shortlist = enhancementShortlist(axes, slots, input.estimateRatings, commodityPrices.cost, remainingCopper);
     for (const [i, axis] of shortlist.entries()) axes[i] = axis;
   }
@@ -674,7 +709,8 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     ...(conditional?.size ? { conditionalRingGems: [...conditional].map(([choice, guard]) =>
       [choice.slot, choice.socket, choice.enhancement!.simulationId, guard.axis, [...guard.enchants]]) } : {}),
     ...(walkSmall ? { smallMarket:1 } : {}),
-    prices:exact || input.walkSmallMarkets ? input.prices.prices : input.prices,
+    ...(input.marketPass ? {marketPass:input.marketPass} : {}),
+    prices:exact || input.marketPass ? input.prices.prices : input.prices,
     ...(input.valuePrecision ? {valuePrecision:1} : {}), budget:input.budgetCopper, items:input.itemsCopper, objective:input.objective ?? "dps", baselineDps, baseline, identity:input.simulationIdentity, axes });
   if (input.checkpoint && (input.checkpoint.version !== 1 || input.checkpoint.inputKey !== inputKey)) throw new Error("enhancement_checkpoint_changed");
   const checkpoint: EnhancementCheckpoint = input.checkpoint ? structuredClone(input.checkpoint) : {
@@ -692,10 +728,10 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     ...(pairedPrice ? {pairedRingPrices:true} : {}),
     ...(pairedNeck ? {pairedNeckPrices:true} : {}),
     ...(ringNeckGuards?.size ? {ringNeckPricePairs:true} : {}),
-    ...(exact ? {exactNextConfiguration:"0", pricedAxes:compact ?? "within_budget"} : {}),
+    ...(stream ? {exactNextConfiguration:"0", pricedAxes:compact ?? "within_budget"} : {}),
   };
   if (!Number.isSafeInteger(checkpoint.nextConfiguration) || checkpoint.nextConfiguration < 0) throw new Error("invalid_enhancement_checkpoint");
-  if (exact && (typeof checkpoint.exactNextConfiguration !== "string" || checkpoint.exactNextConfiguration.length > 512 ||
+  if (stream && (typeof checkpoint.exactNextConfiguration !== "string" || checkpoint.exactNextConfiguration.length > 512 ||
     !/^(0|[1-9][0-9]*)$/.test(checkpoint.exactNextConfiguration))) throw new Error("invalid_enhancement_checkpoint");
   checkpoint.totalSimulations ??= 0;
   checkpoint.traversalSteps ??= 0;
@@ -726,25 +762,29 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
   const clearRetained = () => { delete checkpoint.valuePrecision; finalists.length = 0; confirmed = bestValueConfirmed = bestDpsConfirmed = bestMeasuredDps = secondMeasuredDps = thirdMeasuredDps = undefined;
     checkpoint.finalists=[];checkpoint.confirmed=checkpoint.bestValueConfirmed=checkpoint.bestDpsConfirmed=checkpoint.bestMeasuredDps=checkpoint.secondMeasuredDps=checkpoint.thirdMeasuredDps=undefined;
     // Fresh quotes may reuse native measurements, but must rebuild all price-certified leaders.
-    if(exact) { checkpoint.exactNextConfiguration="0"; delete checkpoint.ringPricePruning; delete checkpoint.jewelryTiePruning; }
+    if(stream) { checkpoint.exactNextConfiguration="0"; delete checkpoint.ringPricePruning; delete checkpoint.jewelryTiePruning; }
   };
   if (!marketVerified) clearRetained();
-  else if (exact || input.walkSmallMarkets) for (const retained of [...finalists,checkpoint.valuePrecision?.lower,checkpoint.valuePrecision?.upper,confirmed,bestValueConfirmed,bestDpsConfirmed,bestMeasuredDps,secondMeasuredDps,thirdMeasuredDps]) {
+  else if (exact || input.marketPass) for (const retained of [...finalists,checkpoint.valuePrecision?.lower,checkpoint.valuePrecision?.upper,confirmed,bestValueConfirmed,bestDpsConfirmed,bestMeasuredDps,secondMeasuredDps,thirdMeasuredDps]) {
     if(retained) retained.configuration.sourceUpdatedAt=input.prices.sourceUpdatedAt;
   }
-  if (exact && !marketVerified) return {checkpoint,complete:true,searchLimited:true,catalogComplete:catalog.complete,visited,simulations,reasons:[...reasons],configurations,finalists:[]};
+  if (stream && !marketVerified) return {checkpoint,complete:true,searchLimited:true,catalogComplete:catalog.complete,visited,simulations,reasons:[...reasons],configurations,finalists:[]};
   if (resolutions.some(r=>!r.verified) || reasons.has("socket_compatibility_unverified")) return {checkpoint,complete:true,searchLimited:true,catalogComplete:catalog.complete,visited,simulations,reasons:[...reasons],configurations,finalists:[]};
   if (hasUnaffordableChoice) reasons.add("over_budget");
   const completeRules = resolutions.every(r => r.verified && !r.coverageGaps?.length);
   if (!exact && !preview && !completeRules) return {checkpoint,complete:true,searchLimited:true,catalogComplete:false,visited,simulations,reasons:[...reasons],configurations,finalists:[]};
   const widths = axes.map(axis=>axis.length);
   const domain = gearDomain(widths);
-  const total = BigInt(domain.count);
-  const position = () => BigInt(exact ? checkpoint.exactNextConfiguration! : checkpoint.nextConfiguration);
-  const moveTo = (next: bigint) => { if(exact) checkpoint.exactNextConfiguration=next.toString(); else checkpoint.nextConfiguration=Number(next); };
+  const samples = splitMarket && !walkSmall ? marketSamples(axes,order,commodityPrices.cost) : undefined;
+  if (samples && !expand) input.onLargeMarket?.();
+  const prefix = samples && !expand ? [...samples.values()] : undefined;
+  // The first pass already walked the entire product for small gear sets.
+  const total = expand && walkSmall ? 0n : prefix ? BigInt(prefix.length) : BigInt(domain.count);
+  const position = () => BigInt(stream ? checkpoint.exactNextConfiguration! : checkpoint.nextConfiguration);
+  const moveTo = (next: bigint) => { if(stream) checkpoint.exactNextConfiguration=next.toString(); else checkpoint.nextConfiguration=Number(next); };
   const countStep = () => { checkpoint.traversalSteps=Math.min(Number.MAX_SAFE_INTEGER,checkpoint.traversalSteps!+1);visited++; };
-  if (exact && position() > total) throw new Error("invalid_enhancement_checkpoint");
-  const hasSeed = () => !exact && checkpoint.nextSeed! < (checkpoint.seedSelections?.length ?? 0);
+  if ((stream || prefix) && position() > total) throw new Error("invalid_enhancement_checkpoint");
+  const hasSeed = () => !stream && checkpoint.nextSeed! < (checkpoint.seedSelections?.length ?? 0);
   // Main traversal and lookahead use exactly the same compatibility, ladder
   // pricing and positional configuration construction. Lookahead has no cursor
   // or ranking effects and cannot certify a configuration out of order.
@@ -864,6 +904,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     return { valid: true, config };
   };
   const indicesAt = (at: bigint) => {
+    if (prefix) return prefix[Number(at)];
     const indices = domain.position(String(at),true);
     return order ? indices.map((choice,digit)=>order[digit][choice]) : indices;
   };
@@ -948,7 +989,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     checkpoint.confirmed=confirmed;checkpoint.bestValueConfirmed=bestValueConfirmed;checkpoint.bestDpsConfirmed=bestDpsConfirmed;
     if (exact) { checkpoint.bestMeasuredDps = bestMeasuredDps; checkpoint.secondMeasuredDps = secondMeasuredDps; checkpoint.thirdMeasuredDps = thirdMeasuredDps; }
     checkpoint.finalists=finalists;checkpoint.reasons=[...reasons];
-    if(exact) {
+    if(stream) {
       const pinned=new Set([...finalists,checkpoint.valuePrecision?.lower,checkpoint.valuePrecision?.upper,confirmed,bestValueConfirmed,bestDpsConfirmed,bestMeasuredDps,secondMeasuredDps,thirdMeasuredDps]
         .flatMap(row=>row?[row.configuration.key]:[]));
       const recent=Object.keys(checkpoint.cache).filter(key=>!pinned.has(key)).slice(-Math.max(0,256-pinned.size));
@@ -963,11 +1004,11 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     : undefined;
   let prefetchedThrough: bigint | undefined;
   const previewLimit = walkSmall ? 128 : 12;
-  let simulationLimit = walkSmall ? previewLimit : bounds.simulations;
+  let simulationLimit = expand ? bounds.configurations : walkSmall ? previewLimit : bounds.simulations;
   const measuredHere = new Set<string>();
   while ((hasSeed() || position() < total) && visited < bounds.configurations && (simulations < simulationLimit || prefetchedThrough !== undefined && position() <= prefetchedThrough) &&
-    (exact || checkpoint.totalSimulations < previewLimit && checkpoint.traversalSteps < 4096)) {
-    if(exact && visited && visited%32===0) await new Promise<void>(resolve=>setImmediate(resolve));
+    (stream || checkpoint.totalSimulations < previewLimit && checkpoint.traversalSteps < 4096)) {
+    if(stream && visited && visited%32===0) await new Promise<void>(resolve=>setImmediate(resolve));
     if (signal.aborted && exact && simulations) {
       saveCheckpoint(); input.onCheckpoint?.(structuredClone(checkpoint));
     }
@@ -985,12 +1026,13 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       if (fromSeed) checkpoint.nextSeed!++; else moveTo(position()+1n);
       countStep();
     };
-    if (!exact && !Number.isSafeInteger(checkpoint.nextConfiguration + 1)) { reasons.add("configuration_limit"); checkpoint.traversalSteps = 4096; break; }
+    if (!stream && !Number.isSafeInteger(checkpoint.nextConfiguration + 1)) { reasons.add("configuration_limit"); checkpoint.traversalSteps = 4096; break; }
+    if (expand && samples?.has(indices.join(","))) { advance(); continue; }
     const prepared: ReturnType<typeof prepare> = cached?.receipt ?? prepareReceipt(indices,reasons);
     if (prepared.valid !== true) {
-      if (fromSeed) { advance(); continue; }
+      if (fromSeed || prefix) { advance(); continue; }
       const next = domain.skipLowDigits(position(),prepared.pruneAxis);
-      if (!exact && next > BigInt(Number.MAX_SAFE_INTEGER)) { reasons.add("configuration_limit"); checkpoint.traversalSteps = 4096; break; }
+      if (!stream && next > BigInt(Number.MAX_SAFE_INTEGER)) { reasons.add("configuration_limit"); checkpoint.traversalSteps = 4096; break; }
       if (prepared.ringPriceProof || prepared.armorPriceProof || prepared.jewelryTieProof) {
         const key = prepared.jewelryTieProof ? "jewelryTiePruning" : prepared.armorPriceProof ? "armorPricePruning" : "ringPricePruning";
         const counts = checkpoint[key] ??= { branches: "0", configurations: "0" };
@@ -1003,7 +1045,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     const { fullyEnhanced, status } = config;
     // Construct cheaper controls with the same legality, installed effects,
     // canonical receipt and volume pricing as the original recommendation.
-    if (preview && !exact && status === "priced" && config.consumables.length) {
+    if (preview && status === "priced" && config.consumables.length) {
       const controls = new Map<string, PricedEnhancementConfiguration>();
       for (const keep of [null, "gem", "enchant"]) {
         const reduced = axes.map((axis,i) => axis[indices[i]].enhancement?.kind === keep
@@ -1106,18 +1148,9 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
         }
       } else { simulation = measurement(simulation); if(!measuredHere.delete(config.key))input.onCacheHit?.(); }
       try { assertFreshMarket({sourceUpdatedAt:input.prices.sourceUpdatedAt ?? ""}, input.now); }
-      catch { config.status = "market_unverified"; marketVerified=false;clearRetained();reasons.add("market_unverified"); if(!exact)advance();break; }
-      if (!exact && !walkSmall && !checkpoint.seedSelections) {
-        const rows: number[] = [];
-        for (const axis of axes) {
-          rows.push(axis.length);
-          for (const {enhancement:e,retained} of axis) {
-            rows.push(!e ? -2 : retained ? -1 : preview ? commodityPrices.cost(e.consumableItemId,1) ?? 0 : 0);
-          }
-        }
-        const seedRows = gearNumbers(34,new Float64Array(rows),[Number(preview),...indices],40*axes.length);
-        const seeds: number[][] = [];
-        for(let i=0;i<seedRows.length;i+=axes.length) seeds.push(Array.from(seedRows.subarray(i,i+axes.length)));
+      catch { config.status = "market_unverified"; marketVerified=false;clearRetained();reasons.add("market_unverified"); if(!stream)advance();break; }
+      if (!stream && !walkSmall && !prefix && !checkpoint.seedSelections) {
+        const seeds = enhancementSeeds(axes,indices,preview,commodityPrices.cost);
         checkpoint.seedSelections = seeds; checkpoint.nextSeed = 0;
       }
       if (finalists.some(f=>f.simulation.engine !== simulation.engine)) throw new Error("simulation_version_changed");
@@ -1137,10 +1170,10 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     advance();
   }
   const exhaustive = !hasSeed() && position() >= total;
-  const capped = !exact && !exhaustive && (checkpoint.totalSimulations >= previewLimit || checkpoint.traversalSteps >= 4096);
+  const capped = !stream && !exhaustive && (checkpoint.totalSimulations >= previewLimit || checkpoint.traversalSteps >= 4096);
   if (capped) reasons.add("configuration_limit");
   saveCheckpoint();
-  return {checkpoint,complete:exhaustive || capped || exact&&!marketVerified,
+  return {checkpoint,complete:exhaustive || capped || stream&&!marketVerified,
     searchLimited:preview || !exhaustive || !catalog.complete || exact&&(reasons.has("price_unknown_or_insufficient_quantity")||reasons.has("profession_unverified_or_insufficient")),
     catalogComplete:catalog.complete,visited,simulations,reasons:[...reasons],configurations,finalists};
 }
