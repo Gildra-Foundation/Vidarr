@@ -29,23 +29,38 @@ def load_cache():
         or tuple(x["id"] for x in cache["bows"]) != w.BOWS
     ):
         raise ValueError("Stale bow control")
+    for item in [*cache["rest"].values(), *cache["bows"]]:
+        if len(item["stats"]) != len(w.FIELDS) or any(
+            type(x) is not int or x < 0 for x in item["stats"]
+        ):
+            raise ValueError("Invalid cached stats")
+    if tier_ids(cache, 5) != [271492, 271490, 271495, 271493, 271491]:
+        raise ValueError("Wrong set items")
+    w.venom_sources(cache, cache["bows"][0], 5)
     for item in cache["bows"]:
+        bonus = "bonus_id=13708," if item["id"] == 268207 else ""
         if (
             item["driver"] != (1307906 if item["id"] == 268207 else 0)
-            or not item["item"].endswith(",ilevel=344")
-            or f',id={item["id"]},' not in item["item"]
-            or (item["id"] == 268207 and ",bonus_id=13708," not in item["item"])
-            or any(type(v) != int or v < 0 for v in w.totals(cache, item))
+            or not re.fullmatch(
+                rf'[a-z0-9_]+,id={item["id"]},{bonus}ilevel=344', item["item"]
+            )
+            or type(item["weapon_sum"]) is not int
+            or item["weapon_sum"] <= 0
         ):
             raise ValueError("Unexpected weapon")
     return cache
 
 
 def tier_ids(cache, pieces):
-    ids = [
-        int(re.search(r",id=(\d+),", v)[1])
-        for v in w.tier_items(cache, pieces).values()
-    ]
+    ids = []
+    for item in w.tier_items(cache, pieces).values():
+        match = re.fullmatch(
+            r"[a-z0-9_]+,id=(\d+),bonus_id=[0-9/]+,ilevel=\d+,redirected_base_stats=\d+",
+            item,
+        )
+        if not match:
+            raise ValueError("Invalid tier item")
+        ids.append(int(match[1]))
     if len(set(ids)) != pieces:
         raise ValueError("Duplicate tier item")
     return ids
@@ -126,14 +141,20 @@ def run(sim, cache, method, pieces):
 
 
 def replay(data, cache, pieces=0):
+    data = data.copy()
     if data["cache"] != cache or data.get("pieces", 0) != pieces:
         raise ValueError("Different equipment")
     for method, seed in streams(pieces).items():
         r = data[method]
+        if list(r["scores"]) != list(map(str, range(len(w.BOWS)))):
+            raise ValueError("Invalid candidate order")
         scores = {int(k): v for k, v in r["scores"].items()}
         if (
             r["method"] != method
-            or list(scores) != list(range(len(w.BOWS)))
+            or any(
+                not 0 < row["dps"] < float("inf") or not 0 <= row["se"] < float("inf")
+                for row in scores.values()
+            )
             or sorted(scores, key=lambda k: -scores[k]["dps"])[:5]
             != r["final"]["shortlist"]
             or not 0 < r["screen_seconds"] < r["total_seconds"]
@@ -148,7 +169,7 @@ def replay(data, cache, pieces=0):
             cache, list(scores), TRIALS, seed - 1, pieces=pieces
         ):
             raise ValueError("Model changed")
-        r["scores"] = scores
+        data[method] = dict(r, scores=scores)
         audit(r["final"], BUDGETS, seed + len(scores))
         print(
             method,
