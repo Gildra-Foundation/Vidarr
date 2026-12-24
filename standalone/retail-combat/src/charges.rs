@@ -1,4 +1,4 @@
-//! Sequential recharge at a fixed rate. All aliases of a spell share one pool.
+//! Sequential recharge with dynamic haste. All aliases of a spell share one pool.
 //! Calling advance at an event boundary processes due completions first.
 use crate::{Error, Ms};
 
@@ -43,6 +43,19 @@ impl Pool {
         }
         self.now = now;
         Ok(())
+    }
+    /// Advance to the change first. Preserve partial progress using the
+    /// exact rate ratio, then use the new interval for subsequent charges.
+    pub fn retime(&mut self, change: crate::haste::Change, interval: Ms) -> Result<(), Error> {
+        if interval == 0 {
+            return Err(Error::Duration);
+        }
+        if let Some(t) = self.next {
+            let due = change.cooldown(self.now, t)?;
+            self.next = Some(due);
+        }
+        self.interval = interval;
+        self.advance(self.now)
     }
     pub fn available(&self) -> u16 {
         self.available
@@ -118,4 +131,27 @@ mod tests {
         assert!(Pool::new(0, 100).is_err());
         assert!(Pool::new(1, 0).is_err());
     }
+}
+
+#[test]
+fn rate_change_does_not_restart_the_pool() {
+    let mut p = Pool::new(3, 1000).unwrap();
+    for _ in 0..3 {
+        p.spend().unwrap();
+    }
+    p.advance(400).unwrap();
+    p.retime(crate::haste::Change::new(1., 0.5).unwrap(), 500)
+        .unwrap();
+    assert_eq!(p.next_recharge(), Some(700));
+    assert_eq!(p.fractional(), 0.4);
+    p.advance(700).unwrap();
+    assert_eq!(p.available(), 1);
+    assert_eq!(p.next_recharge(), Some(1200));
+    p.advance(1199).unwrap();
+    p.retime(crate::haste::Change::new(0.5, 0.25).unwrap(), 250)
+        .unwrap();
+    assert_eq!(p.available(), 2);
+    assert_eq!(p.next_recharge(), Some(1449));
+    p.advance(1449).unwrap();
+    assert_eq!(p.available(), 3);
 }
