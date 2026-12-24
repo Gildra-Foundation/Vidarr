@@ -73,5 +73,55 @@
       "dps": 16151.467550060195,
       "se": 3.5031085736826095
     }
+  },
+  {
+    "meta": {
+      "build": "kill",
+      "ratings": [
+        295,
+        540,
+        730,
+        900,
+        230
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAADAAAAzsNjB",
+      "seed": 212000003,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000003,
+      "dps": 16662.30242300135,
+      "se": 3.7708024247452414
+    }
+  },
+  {
+    "meta": {
+      "build": "quick",
+      "ratings": [
+        295,
+        620,
+        620,
+        890,
+        270
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGzYGgZZwAAAAYAAAAYmtZMA",
+      "seed": 212000004,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000004,
+      "dps": 18020.524086473717,
+      "se": 4.3964642992749114
+    }
   }
 ]
