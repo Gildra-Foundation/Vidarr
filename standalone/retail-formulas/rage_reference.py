@@ -40,6 +40,7 @@ def reference(
     resources=False,
     euphoria=False,
     export_talents=False,
+    equipped=False,
 ):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
@@ -52,6 +53,12 @@ def reference(
         ]
     )
     profile = profile_args(native, extra)
+    if equipped:
+        if rating or not native:
+            raise ValueError(
+                "Equipped controls require natural item ratings and native actions"
+            )
+        profile = [s for s in profile if not s.startswith("gear_")]
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "fight.json"
         subprocess.run(
@@ -112,6 +119,18 @@ def reference(
         dot=damage("bloodbath_dot"),
     )
 
+    if equipped:
+        pre = p["collected_data"]["buffed_stats"]
+        result.update(
+            strength=pre["attribute"]["strength"],
+            armor=pre["stats"]["armor"],
+            ratings=tuple(
+                pre["stats"].get(k + "_rating", 0)
+                for k in ("crit", "haste", "mastery", "versatility")
+            ),
+        )
+        if "voidclaw" in by_name or "arcanoweave_insight" in buffs:
+            raise ValueError("Unexpected item proc")
     if export_talents:
         pre = p["collected_data"]["buffed_stats"]
         result.update(
