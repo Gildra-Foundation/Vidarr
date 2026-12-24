@@ -1,3 +1,4 @@
+import { auctionDamageScope } from "./auctionDamage";
 import { conflictsWithRetailBuild } from "./gear/retailTalents";
 import {saveReplay} from "./gear/rotationReplay";
 import {auctionGearResults,recommendedAuctionGearResult} from "./auctionGearResult";
@@ -91,7 +92,8 @@ export async function createAuctionGearContextFromSnapshot(input: AuctionGearRun
   const theme = talentSpecThemes.find(t => t.classId === character.playableClass.id && t.specId === armory.activeSpecializationId);
   if (!theme || (input.combatPolicy && input.combatPolicy.spec!==theme.slug)) throw new Error("specialization_unresolved");
   if (conflictsWithRetailBuild(input.combatPolicy, armory.activeTalentLoadout)) throw new Error("character_snapshot_changed");
-  if (!["melee", "ranged"].includes(theme.role)) throw new Error("damage_specialization_required");
+  const scope = auctionDamageScope(theme);
+  if (!scope || (scope === "personal" && input.combatPolicy)) throw new Error("damage_specialization_required");
   const selectedSlots = parseAuctionGearSlots(input.selectedSlots ?? [...auctionGearSlots]);
   check();
   const raw = armory.equipment.equipped_items as Array<{

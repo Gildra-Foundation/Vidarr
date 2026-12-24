@@ -1,3 +1,4 @@
+import { auctionDamageScope } from "../lib/wow/auctionDamage.ts";
 import { conflictsWithRetailBuild } from "../lib/wow/gear/retailTalents.ts";
 import { saveReplay } from "../lib/wow/gear/rotationReplay.ts";
 import { auctionGearResults, recommendedAuctionGearResult } from "../lib/wow/auctionGearResult.ts";
@@ -81,7 +82,7 @@ const discovery = new vm.Script(strip(discoverySource) + "\n;({createAuctionGear
 const runnerSource = await readFile(new URL("../lib/wow/auctionGearRunner.ts", import.meta.url), "utf8");
 const runner = new vm.Script(strip(runnerSource) + "\n;({startAuctionGearSearchFromSnapshot,continueAuctionGearSearch,verifyAuctionGearSearch,assembleAuctionGearSearch,selectedAuctionGearAssemblyOptions,snapshotAuctionGearContext,restoreAuctionGearContext})")
   .runInNewContext({ conflictsWithRetailBuild, saveReplay, auctionGearResults, recommendedAuctionGearResult, snapshotLoadout, gearPolicyCompiler, parseAuctionGearEnhancementMode, auctionEnhancementCatalogInfo, createAuctionGearDiagnostics, logAuctionGearDiagnostics, parseAuctionGearEncounter, parseAuctionGearCompareScenarios, evaluateAuctionGearScenarios, createHash, Date, Map, Set, Object, Number, JSON, AbortSignal, process, ...planner, ...searchStore, ...discovery, auctionGearProfileFingerprint, nativeGearSimulationMeasurement, validAuctionWeapon, auctionGearMechanicalCache, auctionGearMechanicalKey, resolveAuctionVariants, auctionGearVariantSelectionKey,
-    talentSpecThemes: [{ classId: 1, specId: 72, role: "melee", slug: "fury-warrior" }],
+    auctionDamageScope, talentSpecThemes: [{ classId: 1, specId: 72, role: "melee", slug: "fury-warrior" }],
     getCharacterAuctionMarket: async () => { contextStarts.push("market"); if (contextGate) await contextGate; return fixture.market; },
     getBattleNetSimulationSnapshot: async () => armory,
     getAuctionEquippedPresentation: async () => { contextStarts.push("presentation"); if (contextGate) await contextGate; return new Map(); },

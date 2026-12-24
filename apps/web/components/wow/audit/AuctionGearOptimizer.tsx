@@ -17,6 +17,7 @@ import { auctionGearMarketExpiry, auctionGearPricesAreFresh } from "@/lib/wow/au
 import { auctionGearVariantSelectionKey } from "@/lib/wow/auctionGearExclusions";
 import { auctionGearCoverageReasons } from "@/lib/wow/auctionGearCoverage";
 import { getAuctionGearRecommendationGroups, getAuctionGearRecommendations, type AuctionGearRecommendationGroup } from "@/lib/wow/auctionGearRecommendations";
+import { auctionDamageScope } from "@/lib/wow/auctionDamage";
 import { getTalentSpecTheme } from "@/lib/talentSpecThemes";
 import { AuctionClientError, auctionClientCacheKey, auctionClientDelay, auctionClientJobUrl, auctionClientRequestUrl, clearAcknowledgedAuctionClientCache, fetchAuctionClientResult, fetchAuctionClientUpdate,
   forgetAuctionClientJob, forgetAuctionClientRequest, hasPendingAuctionClientJob, readAuctionClientCache, parseAuctionClientFormIntent, releasePriorAuctionClientJob, rememberAuctionClientJob, rememberAuctionClientRequest,
@@ -126,11 +127,12 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
   const cacheKey = auctionClientCacheKey({ characterSlug, locale }, specializationSlug);
   const objectivePreferenceKey = `${cacheKey}:${snapshotKey}:objective`;
   const theme = getTalentSpecTheme(specializationSlug);
-  const supported = theme && ["melee", "ranged"].includes(theme.role);
+  const scope = auctionDamageScope(theme);
+  const supported = scope !== null;
   const running = transport?.status === "starting" || transport?.status === "queued" || transport?.status === "running";
   const invalidRotation = combatPolicy?.rules.length===0 || !!missingGenerator(combatPolicy) || incompatibleTalents(combatPolicy,undefined,snapshot?.unavailableRotationButtons);
   const formLocked = initializing || running || Boolean(cancellation || discovered?.activeJob || ownerLookupFailed);
-  useAuctionCalibration(retailEndpoint, initializing ? undefined : supported && !formLocked && !search && !assembly
+  useAuctionCalibration(retailEndpoint, initializing ? undefined : scope === "damage" && !formLocked && !search && !assembly
     ? invalidRotation?null:retailCalibration(snapshot,locale,{scenario, fightLengthSeconds, targets,combatPolicy}) : null);
   useEffect(() => {
     if (!formLocked && editFocusRequested.current) {
@@ -195,7 +197,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     market_stale: t("Цены аукциона устарели. Повторите расчёт после обновления цен.", "Auction prices are out of date. Retry after the prices update."),
     market_timestamp_unverified: t("Не удалось подтвердить время обновления аукциона.", "The auction update time could not be verified."),
     equipment_constraints_unverified: t("Не хватает данных о надетых вещах.", "Data about your equipped items is incomplete."),
-    damage_specialization_required: t("Сравнение DPS доступно для специализаций, наносящих урон.", "DPS comparisons are available for damage specializations."),
+    damage_specialization_required: t("Для этой специализации пока нет проверенного расчёта личного DPS.", "Personal DPS scoring has not yet been verified for this specialization."),
     plan_already_running: t("Предыдущий расчёт ещё выполняется.", "Your previous calculation is still running."),
     plan_rate_limited: t("Слишком много запусков. Подождите минуту и продолжите расчёт.", "Too many searches. Wait a minute and continue."),
     plan_waiting_for_quota: t("Ждём очереди…", "Waiting in queue…"),
@@ -1002,6 +1004,10 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
       <UpgradeOverview request={request} snapshot={snapshot} selected={selectedSlots} disabled ru={ru} onChange={setSelectedSlots} /></> : <form className={styles.form} onSubmit={event => { event.preventDefault(); void startSearch(); }} onInvalidCapture={event => {
       revealSettingsField(event.target as HTMLElement);
     }}>
+      {scope === "personal" && <p className={tools.status} data-auction-personal-dps>{t(
+        "Подбор сравнивает только личный DPS. Лечение, выживаемость и усиление союзников не оцениваются.",
+        "Only personal DPS is compared. Healing, survivability and bonuses to allies are excluded."
+      )}</p>}
       <fieldset className={styles.slotFieldset} disabled={formLocked} data-auction-build-modes>
         <legend className={tools.srOnly} id="auction-build-mode-label">{t("Режим подбора", "Selection mode")}</legend>
         <AtlasSegmented className={styles.buildModeControl} aria-labelledby="auction-build-mode-label" aria-describedby={buildMode === "quick" ? undefined : "auction-build-mode-help"} value={buildMode} disabled={formLocked} options={[
@@ -1073,7 +1079,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           setSelectedSlots(next);
           invalidate({ selectedSlots: next });
         }} />
-      {supportedPolicy("retail",specializationSlug)&&<CombatEditor unavailable={snapshot?.unavailableRotationButtons} spec={specializationSlug} edition="retail" character={characterSlug} signedIn ru={ru} locked={formLocked}
+      {scope === "damage" && supportedPolicy("retail",specializationSlug)&&<CombatEditor unavailable={snapshot?.unavailableRotationButtons} spec={specializationSlug} edition="retail" character={characterSlug} signedIn ru={ru} locked={formLocked}
         combatPolicy={combatPolicy} encounter={{scenario:scenario as AuctionGearEncounter["scenario"],fightLengthSeconds,targets}}
         onChange={next=>{
           setCombatPolicy(next.combatPolicy);
@@ -1101,7 +1107,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     </form>}
     {feedback("search")}
     {!search ? feedback("assembly") : null}
-    {supportedPolicy("retail",specializationSlug)&&<CombatComparison slotName={slotName} edition="retail" ru={ru} result={assembly&&!running&&!assemblyStale?{
+    {scope === "damage" && supportedPolicy("retail",specializationSlug)&&<CombatComparison slotName={slotName} edition="retail" ru={ru} result={assembly&&!running&&!assemblyStale?{
       jobId:assembly.replayId,scope:JSON.stringify([assembly.profileFingerprint,assembly.engine,assembly.budgetCopper,assembly.selectedSlots,assembly.objective,assembly.enhancementMode,
         [...excluded].sort(),[...excludedVariantKeys].sort()]),market:assembly.market.snapshotId,
       policy:assembly.combatPolicy,encounter:parseAuctionGearEncounter({...assembly,combatPolicy:undefined}),
