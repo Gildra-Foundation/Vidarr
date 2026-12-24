@@ -14,7 +14,7 @@ MOVEMENT = "raid_events+=/movement,first=10,cooldown=30,distance=2.8"
 CASES = [("MID1", 2), ("MID1", 19), ("MID2", 0), ("MID2", 17)]
 
 
-def simulate(case, trials=3000, seed_offset=29000000):
+def arguments(case):
     profile, i = case
     batch = g.PROFILES[profile]
     gem, *hands = g.rows(profile)[i]
@@ -27,7 +27,12 @@ def simulate(case, trials=3000, seed_offset=29000000):
         )
     else:
         args = batch.options(batch.ROWS.index(tuple(hands)))
-    args = [g.amethyst.replace(v, gem) for v in args]
+    return [g.amethyst.replace(v, gem) for v in args]
+
+
+def simulate(case, trials=3000, seed_offset=29000000):
+    profile, i = case
+    args = arguments(case)
     d = reference(
         (150, 0),
         extra=[*args, MOVEMENT],

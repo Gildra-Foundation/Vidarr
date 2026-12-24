@@ -1,0 +1,15 @@
+10.100 Player Probe movement towards target, direction=towards speed=8.330000 distance_covered=0.833000 to_go=23.167000 duration=0.100000
+10.200 Player Probe movement towards target, direction=towards speed=8.330000 distance_covered=0.833000 to_go=22.334000 duration=0.100000
+10.300 Player Probe movement towards target, direction=towards speed=8.330000 distance_covered=0.833000 to_go=21.501000 duration=0.100000
+10.400 Player Probe movement towards target, direction=towards speed=8.330000 distance_covered=0.833000 to_go=20.668000 duration=0.100000
+10.500 Player Probe movement towards target, direction=towards speed=8.330000 distance_covered=0.833000 to_go=19.835000 duration=0.100000
+10.569 Player 'Probe' performs Action 'charge' (100) (67.80000000000004)
+10.600 Player Probe movement towards target, direction=towards speed=42.630000 distance_covered=4.263000 to_go=15.572000 duration=0.100000
+10.700 Player Probe movement towards target, direction=towards speed=42.630000 distance_covered=4.263000 to_go=11.309000 duration=0.100000
+10.726 Player 'Probe' Action 'auto_attack_mh' (0) is canceled
+10.759 Player 'Probe' Action 'auto_attack_oh' (0) is canceled
+10.800 Player Probe movement towards target, direction=towards speed=42.630000 distance_covered=4.263000 to_go=7.046000 duration=0.100000
+10.826 Player 'Probe' Action 'bloodbath_dot' (113344) ticks (3 of 4) on Enemy 'Fluffy_Pillow' for 29535.528047 physical damage (crit)
+10.900 Player Probe movement towards target, direction=towards speed=42.630000 distance_covered=4.263000 to_go=2.783000 duration=0.100000
+10.992 Player 'Probe' performs Action 'auto_attack_mh' (0) (97.80000000000004)
+11.013 Player 'Probe' performs Action 'auto_attack_oh' (0) (59.200000000000045)
