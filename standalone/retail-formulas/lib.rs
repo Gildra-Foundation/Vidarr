@@ -2,6 +2,7 @@
 pub mod apl;
 pub mod loadout;
 pub mod ratings;
+pub mod stock;
 pub mod tier;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Op {
