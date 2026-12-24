@@ -351,6 +351,7 @@ pub struct RagePlan {
     rite: Option<plate::RiteProfile>,
     heart: Option<[Vec<f64>; 2]>,
     gaze: Option<Vec<Vec<berserk::Scale>>>,
+    zuljan: Option<crate::zuljan::Loadout>,
     glove: Option<plate::Glove>,
     lining: Option<plate::Lining>,
     charge: Option<opening::Charge>,
@@ -500,6 +501,7 @@ impl RagePlan {
             heart: None,
             gaze: None,
             glove: None,
+            zuljan: None,
             lining: None,
             priority: priority()?,
             charge: None,
@@ -697,9 +699,15 @@ impl RagePlan {
                 .gaze
                 .as_ref()
                 .map(|_| crate::trinkets::Gaze::new(seed, trial)),
+            ritual: self
+                .rite
+                .as_ref()
+                .filter(|r| r.ritual)
+                .map(|_| crate::enchants::Ritual::new(seed, trial)),
             rite: self
                 .rite
                 .as_ref()
+                .filter(|r| r.amount > 0.)
                 .map(|_| crate::enchants::Rite::new(seed, trial)),
             hunt_proc: self.hunt.map(|h| h.start(seed, trial)),
             mastery_proc: self
@@ -714,6 +722,7 @@ impl RagePlan {
                 .lining
                 .as_ref()
                 .map(|_| plate::Insight::new(seed, trial)),
+            zuljan: self.zuljan.map(|z| z.start(seed, trial)),
             glove_timer: Default::default(),
             glove_rng: Stream::new(seed ^ 0x564f4944434c4157, trial),
             swings,
@@ -756,10 +765,12 @@ pub struct Fighter<'a> {
     insight: Option<plate::Insight>,
     pub heart: Option<crate::trinkets::Heart>,
     pub gaze: Option<crate::trinkets::Gaze>,
+    pub ritual: Option<crate::enchants::Ritual>,
     pub rite: Option<crate::enchants::Rite>,
     pub hunt_proc: Option<(bool, crate::enchants::Proc)>,
     pub mastery_proc: Option<crate::enchants::Proc>,
     pub haste_proc: Option<crate::enchants::Proc>,
+    pub zuljan: Option<crate::zuljan::State>,
     glove_timer: retail_combat::rppm::RealPpm,
     glove_rng: Stream,
     swings: [Ms; 2],
@@ -891,12 +902,14 @@ impl Actor for Fighter<'_> {
         let p = self.plan;
         let mut mask = usize::from(self.mastery_proc.as_ref().is_some_and(|s| now < s.end));
         let mut vers = 1.;
-        if let (Some(rule), Some(rite)) = (&p.rite, &self.rite) {
-            mask |= usize::from(now < rite.ends[2]);
-            self.rotation.temporary_crit = if now < rite.ends[0] { rule.crit } else { 0. };
-            if now < rite.ends[3] {
-                vers = rule.vers;
-            }
+        if let Some(rule) = &p.rite {
+            let flags = |i: usize| {
+                usize::from(self.rite.as_ref().is_some_and(|r| now < r.ends[i]))
+                    + 2 * usize::from(self.ritual.as_ref().is_some_and(|r| now < r.ends[i]))
+            };
+            mask |= flags(2);
+            self.rotation.temporary_crit = rule.crit[flags(0)];
+            vers = rule.vers[flags(3)];
         }
         if let Some((mastery, hunt)) = &self.hunt_proc {
             if now < hunt.end {
@@ -930,10 +943,11 @@ impl Actor for Fighter<'_> {
                 .frenzy
                 .as_ref()
                 .is_some_and(|s| s.next_application() == Some(now));
-        let mut eligible = (p.lining.is_some() || p.hunt.is_some() || p.gaze.is_some())
-            && (self.bleeds.next() == now
-                || self.rotation.dot.as_ref().and_then(|d| d.next_tick()) == Some(now)
-                || stack_event);
+        let mut eligible =
+            (self.ritual.is_some() || p.lining.is_some() || p.hunt.is_some() || p.gaze.is_some())
+                && (self.bleeds.next() == now
+                    || self.rotation.dot.as_ref().and_then(|d| d.next_tick()) == Some(now)
+                    || stack_event);
         let mut weapon_event = stack_event
             || self.pending.next_event() == Some(now)
             || (self.storm.active() && self.storm.next(Ms::MAX) == now);
@@ -960,6 +974,22 @@ impl Actor for Fighter<'_> {
             }
             _ => berserk::Scale::BASE,
         };
+        let mut item_hit = false;
+        if let Some(z) = &mut self.zuljan {
+            let mul = vers
+                * common
+                    .critical
+                    .expected((base_crit + self.rotation.jade_crit(now)).min(1.));
+            item_hit = z.resolve(now, mul, |spell, amount| {
+                out.emit(Event {
+                    source: 0,
+                    target,
+                    kind: Kind::Damage,
+                    spell,
+                    amount,
+                })
+            })?;
+        }
         let mut emit = |spell, amount| {
             out.emit(Event {
                 source: 0,
@@ -1536,6 +1566,17 @@ impl Actor for Fighter<'_> {
         // A single chance per driver per timestamp. Direct attacks and
         // new auras are eligible, white swings and periodic ticks alone are not.
         let direct = weapon_event || special || background.is_some();
+        if let Some(z) = &mut self.zuljan {
+            if landed || direct {
+                let haste = 1. / p.speed.as_ref().unwrap().clocks[self.speed.index].multiplier;
+                let mul = vers
+                    * common
+                        .critical
+                        .expected((base_crit + self.rotation.jade_crit(now)).min(1.));
+                z.attack(now, haste, w.linear_boss_percent(now), mul)?;
+            }
+        }
+        weapon_event |= item_hit;
         if self.mastery_proc.is_some()
             || self.haste_proc.is_some()
             || self.hunt_proc.is_some()
@@ -1551,7 +1592,11 @@ impl Actor for Fighter<'_> {
                 || (self.speed.euphoria_end != before.2 && self.speed.euphoria_end != Ms::MAX);
             if weapon_event {
                 if let (Some(rule), Some(rite)) = (&p.rite, &mut self.rite) {
-                    if rite.attempt(now, rule.ratings, rule.amount)? {
+                    let ratings = self
+                        .ritual
+                        .as_ref()
+                        .map_or(rule.ratings, |r| r.ratings(now, rule.ratings));
+                    if rite.attempt(now, ratings, rule.amount)? {
                         self.speed.enchant_end = rite.ends[1];
                         self.update_speed(now)?;
                     }
@@ -1565,6 +1610,12 @@ impl Actor for Fighter<'_> {
                         self.update_speed(now)?;
                     }
                 }
+            }
+        }
+        if let Some(ritual) = &mut self.ritual {
+            if (eligible || landed || direct || item_hit) && ritual.attempt(now)? {
+                self.speed.ritual_end = ritual.ends[1];
+                self.update_speed(now)?;
             }
         }
         // The action pass already ran. A late haste proc can truncate the
@@ -1584,6 +1635,7 @@ impl Actor for Fighter<'_> {
             .as_ref()
             .and_then(|o| o.ticks.next_tick())
             .map_or(next, |t| t.min(next));
+        let next = self.zuljan.as_ref().map_or(next, |z| next.min(z.next()));
         let next = self.berserk.as_ref().map_or(next, |b| next.min(b.next()));
         let event = self.rotation.finish(
             now,

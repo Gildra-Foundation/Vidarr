@@ -108,6 +108,8 @@ fn plate() {
 
 #[derive(Clone, Copy, Default)]
 struct Setup {
+    venom: bool,
+    guillotine: bool,
     trinkets: u8,
     hunt: Option<Hunt>,
     jade: bool,
@@ -127,6 +129,8 @@ fn prepare(
     expected: &[f64],
 ) -> RagePlan {
     let Setup {
+        venom,
+        guillotine,
         trinkets,
         hunt,
         jade,
@@ -140,6 +144,13 @@ fn prepare(
     if hunt.is_some() {
         ratings = [81., 113., 197., 0.];
         strength = 124. + 119.;
+    }
+    if venom {
+        ratings = [180., 131., 160., 0.];
+        strength = 207. + 183.;
+    }
+    if guillotine {
+        strength += 197.;
     }
     let mut armor = 0.;
     if trinkets & 1 != 0 {
@@ -191,12 +202,20 @@ fn prepare(
         dps[1] = 89.91050720214844;
         weapons[1].average = 323.5;
     }
+    if venom {
+        dps = [155.79563903808594, 138.02268981933594];
+        weapons[0].average = 560.5;
+        weapons[1].average = 496.5;
+    }
     if reverse {
         dps.reverse();
         weapons.reverse();
     }
     let (stats, ap) = race.stats(strength, ratings, dps).unwrap();
     let effects = EquipmentEffects {
+        ritual_level: venom.then_some(331),
+        venomfang_level: venom.then_some(344),
+        guillotine_level: guillotine.then_some(344),
         trinkets: [
             (trinkets & 1 != 0).then_some((249343, 289)),
             (trinkets & 2 != 0).then_some((249342, 289)),
@@ -494,7 +513,7 @@ fn lining() {
 #[derive(Default)]
 struct RingLog {
     total: f64,
-    parts: [f64; 7],
+    parts: [f64; 11],
 }
 impl Sink for RingLog {
     fn record(&mut self, _: Ms, e: Event) {
@@ -507,6 +526,10 @@ impl Sink for RingLog {
             280849 => 4,
             163558 => 5,
             253797 => 6,
+            1306604 => 7,
+            1306624 => 8,
+            1306635 => 9,
+            1306639 => 10,
             _ => return,
         };
         self.parts[part] += e.amount;
@@ -974,4 +997,91 @@ fn rite() {
         / 4.;
     println!("max {max:.5} gain {gains:.5} uptime {uptime:.4} parts {parts:.4}");
     assert!(max <= 0.5 && gains <= 0.2 && uptime <= 1. && parts < 2.);
+}
+
+#[test]
+fn zuljan() {
+    let profile = include_str!("../../fury-poc/inputs/MID2.simc");
+    let race = ProbeRace::from_profile(profile).unwrap();
+    let text = profile
+        .lines()
+        .filter(|s| !s.starts_with("omnium_talents="))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let tree = SlayerTalents::from_profile(&text).unwrap();
+    let mut totals = Vec::new();
+    let mut ratios = Vec::new();
+    let mut max = 0_f64;
+    let mut parts = 0_f64;
+    let mut counts = 0_f64;
+    for (i, row) in include_str!("zuljan.csv").lines().skip(1).enumerate() {
+        let v: Vec<f64> = row.split(',').map(|x| x.parse().unwrap()).collect();
+        let plan = prepare(
+            &tree,
+            race,
+            Setup {
+                jade: true,
+                venom: v[0] > 0.,
+                guillotine: v[1] > 0.,
+                rings: Some([7967; 2]),
+                enchants: [(v[3] > 0.).then_some(v[3] as u32); 2],
+                ..Default::default()
+            },
+            4,
+            v[2] > 0.,
+            0,
+            &v[4..8],
+        );
+        let fight = Encounter::new(vec![Phase {
+            duration: (v[8] * 1000.) as u64,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap();
+        let mut log = RingLog::default();
+        let n = 10000;
+        let mut sums = [0.; 3];
+        for t in 0..n {
+            let mut a = plan.start(7700787, t);
+            fight.run(&mut a, &mut log).unwrap();
+            for (x, count) in sums.iter_mut().zip(a.zuljan.unwrap().counts) {
+                *x += count as f64;
+            }
+        }
+        let sec = n as f64 * v[8];
+        let dps = log.total / sec;
+        let err = 100. * (dps / v[10] - 1.);
+        assert!(err.is_finite());
+        max = max.max(err.abs());
+        let diff = std::array::from_fn::<_, 3, _>(|k| {
+            sums[k] / n as f64 - [v[20] + v[21], v[22], v[23]][k]
+        });
+        for x in diff {
+            counts = counts.max(x.abs());
+        }
+        let components = std::array::from_fn::<_, 8, _>(|k| {
+            let amount = log.parts[[0, 1, 2, 3, 7, 8, 9, 10][k]] / sec;
+            if v[12 + k] == 0. {
+                assert_eq!(amount, 0.);
+                0.
+            } else {
+                100. * (amount / v[12 + k] - 1.)
+            }
+        });
+        for x in components {
+            assert!(x.is_finite());
+            parts = parts.max(x.abs());
+        }
+        println!("{i} dps {dps:.3} err {err:.5} counts {diff:.3?} parts {components:.3?}");
+        totals.push(dps);
+        ratios.push(v[10]);
+    }
+    assert_eq!(totals.len(), 6);
+    let gains = (3..6)
+        .map(|i| 100. * (totals[i] / totals[2] - ratios[i] / ratios[2]).abs())
+        .sum::<f64>()
+        / 3.;
+    println!("max {max:.5} gain {gains:.5} counts {counts:.4} parts {parts:.4}");
+    assert!(max <= 0.5 && gains <= 0.2 && counts <= 0.5 && parts < 2.);
 }

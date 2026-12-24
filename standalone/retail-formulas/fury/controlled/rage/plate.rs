@@ -151,18 +151,53 @@ impl SlayerTalents {
         let mut stats = stats;
         stats.critical = stats.critical.with_rings(effects.ring_enchants)?;
         let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
-        let rite = crate::RITE.amount(effects.weapon_enchants)?;
-        let rules = if let Some(amount) = rite {
-            // Hunt and Heart alter highest-stat selection, so do not silently
-            // model a mixed loadout with the static rating vector.
-            if effects.hunt.is_some() || effects.trinkets.iter().any(Option::is_some) {
+        if effects.venomfang_level.is_some() || effects.guillotine_level.is_some() {
+            if [effects.venomfang_level, effects.guillotine_level]
+                .into_iter()
+                .flatten()
+                .any(|level| level != crate::ZULJAN.level)
+                || plan.speed.is_none()
+                || (effects.guillotine_level.is_some()
+                    && effects.trinkets.iter().all(Option::is_some))
+            {
                 return Err(Error::Entry);
+            }
+            plan.zuljan = Some(crate::zuljan::Loadout {
+                weapon: effects.venomfang_level.is_some(),
+                accessory: effects.guillotine_level.is_some(),
+                mitigation: 1. - stats.armor_reduction,
+                versatility: 1. + stats.versatility,
+            });
+        }
+        let rite = crate::RITE.amount(effects.weapon_enchants)?;
+        let ritual = effects.ritual_level.is_some();
+        let rules = if rite.is_some() || ritual {
+            if effects.hunt.is_some()
+                || effects.trinkets.iter().any(Option::is_some)
+                || effects.ritual_level.is_some_and(|l| l != 331)
+                || (rite.is_none() && effects.weapon_enchants.iter().any(Option::is_some))
+            {
+                return Err(Error::Entry);
+            }
+            let amount = rite.unwrap_or(0.);
+            let mut crit = [0.; 4];
+            let mut vers = [1.; 4];
+            for mask in 1..=3 {
+                let add = if mask & 1 != 0 { amount } else { 0. }
+                    + if mask & 2 != 0 {
+                        crate::RITUAL.rating
+                    } else {
+                        0.
+                    };
+                crit[mask] = boost(stats, 0, add)?.crit - stats.crit;
+                vers[mask] = (1. + boost(stats, 3, add)?.versatility) / (1. + stats.versatility);
             }
             plan.rite = Some(RiteProfile {
                 ratings: stats.rating_source.ok_or(Error::Stats)?.0,
                 amount,
-                crit: boost(stats, 0, amount)?.crit - stats.crit,
-                vers: (1. + boost(stats, 3, amount)?.versatility) / (1. + stats.versatility),
+                crit,
+                vers,
+                ritual,
             });
             crate::enchants::Pair::default()
         } else {
@@ -178,7 +213,12 @@ impl SlayerTalents {
                 };
                 active = boost(active, 2, amount)?;
             }
-            if mask >= 2 {
+            if mask >= 2 && ritual {
+                if mask > 3 {
+                    continue;
+                }
+                active = boost(active, 2, crate::RITUAL.rating)?;
+            } else if mask >= 2 {
                 if effects.hunt.is_none() {
                     continue;
                 }
@@ -196,13 +236,28 @@ impl SlayerTalents {
                 odyn: bonus.odyn,
             }));
         }
-        if let Some(amount) = rite.or_else(|| rules.haste.map(|r| r.rating)) {
+        let haste = rite.or_else(|| rules.haste.map(|r| r.rating));
+        for mask in 1..=3 {
+            if (mask & 1 != 0 && haste.is_none()) || (mask & 2 != 0 && !ritual) {
+                continue;
+            }
+            let amount = if mask & 1 != 0 { haste.unwrap() } else { 0. }
+                + if mask & 2 != 0 {
+                    crate::RITUAL.rating
+                } else {
+                    0.
+                };
             let mut faster = boost(stats, 1, amount)?;
             if self.0.entry(112224).is_some() {
                 faster.haste = (1. + faster.haste) * (1. + self.0.raw(112224, 1) / 100.) - 1.;
             }
             let speed = plan.speed.as_mut().ok_or(Error::Entry)?;
-            speed.enchant_offset = speed.clocks.len();
+            if mask == 1 {
+                speed.enchant_offset = speed.clocks.len();
+            }
+            if mask == 2 {
+                speed.ritual_offset = speed.clocks.len();
+            }
             speed
                 .clocks
                 .extend(super::speed::Plan::prepare(faster, weapons, &self.0)?.clocks);
@@ -277,6 +332,9 @@ impl SlayerTalents {
 /// Optional on-use/equip effects must be explicitly decoded from the item.
 #[derive(Clone, Copy, Default)]
 pub struct EquipmentEffects {
+    pub ritual_level: Option<u32>,
+    pub venomfang_level: Option<u32>,
+    pub guillotine_level: Option<u32>,
     pub trinkets: [Option<(u32, u32)>; 2],
     pub ring_enchants: [Option<u32>; 2],
     pub hunt: Option<crate::enchants::Hunt>,
@@ -355,6 +413,7 @@ fn boost(stats: CombatStats, index: usize, amount: f64) -> Result<CombatStats, E
 pub(super) struct RiteProfile {
     pub ratings: [f64; 4],
     pub amount: f64,
-    pub crit: f64,
-    pub vers: f64,
+    pub crit: [f64; 4],
+    pub vers: [f64; 4],
+    pub ritual: bool,
 }
