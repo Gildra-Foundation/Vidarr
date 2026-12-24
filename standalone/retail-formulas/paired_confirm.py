@@ -30,7 +30,7 @@ def layout(build):
 
 
 def run(sim, meta):
-    build = next(b for b in p.BASES if p.m.BUILDS[b] == meta["talents"])
+    build = next(b for b in p.m.BUILDS if p.m.BUILDS[b] == meta["talents"])
     sample = p.m.sampler(sim, build, meta["grid"], meta["bows"])
 
     def job(args):

@@ -15,6 +15,7 @@ BASES = {
     "lock": (550, 610, 1000, 240),
     "tensile": (670, 510, 960, 260),
     "calling": (460, 750, 970, 220),
+    "passives": (575, 620, 945, 260),
 }
 BLOCK = 250
 LOOKS = (2000, 5000, 10000, 20000, 40000)
@@ -31,11 +32,12 @@ def grid(build):
 
 
 def seed(build, method):
-    return (
-        117000000
-        + list(BASES).index(build) * 1000000
-        + ("reference", "model").index(method) * 100000
-    )
+    return {
+        "lock": 117000000,
+        "tensile": 118000000,
+        "calling": 119000000,
+        "passives": 135000000,
+    }[build] + ("reference", "model").index(method) * 100000
 
 
 def predict(build, keys):
@@ -155,8 +157,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("sim", nargs="?")
     parser.add_argument("--stage", choices=["screen", "final", "both"], default="both")
+    parser.add_argument("--build", choices=BASES)
     args = parser.parse_args()
-    for build in BASES:
+    for build in ([args.build] if args.build else BASES):
         results = []
         for method in ("reference", "model"):
             if args.sim and args.stage != "final":
