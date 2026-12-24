@@ -54,3 +54,30 @@ class Registry(unittest.TestCase):
             self.assertEqual(run["method"], "reference")
             self.assertEqual(len(run["scores"]), 8)
             self.assertEqual(len(run["final"]["rounds"][0]["batches"]), 5)
+
+    def test_supported_builder_scores_once_and_verifies_five(self):
+        import marks_consumable_grid as g
+
+        profile = g.c.PROFILE.read_text()
+        cache = g.m.load()
+        calls = []
+
+        def score(text, keys):
+            self.assertEqual(profile, text)
+            calls.append(keys)
+            return g.score(cache, keys, 12, 1200)
+
+        run = search_profile(
+            254,
+            profile,
+            range(8),
+            {"sentinel": score},
+            lambda k, n, s: dict(dps=100 + k, se=1, n=n, seed=s),
+            seed=100,
+            budgets=(100,),
+            reference_n=20,
+            workers=2,
+        )
+        self.assertEqual(calls, [list(range(8))])
+        self.assertEqual(run["method"], "model")
+        self.assertEqual(len(run["final"]["rounds"][0]["batches"]), 5)
