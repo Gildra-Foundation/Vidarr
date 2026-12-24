@@ -1,0 +1,429 @@
+{
+  "sha256": "3a5387b772e6bed9e276674824f01d02f19a651cf4397c601d75e9f3317adfa1",
+  "scores": {
+    "06869394af94489a329d695a8a1c5c3b42701fef2ff8f56b68370198a564901a": {
+      "dps": 175794,
+      "dpsMean": 175794.0702934138,
+      "dpsError": 225.83118822622575,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "15add2b55347a8d13297d59afa2085bdbf052ec5114c85cd903fe2f512a1c466": {
+      "dps": 176469,
+      "dpsMean": 176468.64424891068,
+      "dpsError": 228.37172355587802,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "17c7117b75a39b8642df76454b022b374256d91187062499da138ccd84a445c8": {
+      "dps": 175527,
+      "dpsMean": 175526.84166336598,
+      "dpsError": 241.59821364856364,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "1b7fd66cc3c8203723f47c5f97899e76f57157fb86bd85c4a5e5f415779bb1bb": {
+      "dps": 175809,
+      "dpsMean": 175809.44782196518,
+      "dpsError": 230.60305348609245,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "26f34744cc06bed1ef3a81367a97f2432f2a74d84895a28fe1d84f9ba806b266": {
+      "dps": 175283,
+      "dpsMean": 175283.123240128,
+      "dpsError": 233.45588227116707,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "2aa7ef33b74947ac98bf82882ca9393ff15249aeac49a7c47763ab2b892a2bfe": {
+      "dps": 175576,
+      "dpsMean": 175576.0170689239,
+      "dpsError": 222.94057912661148,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "2e76286cb45d7afe95068b583954404b60c59ce8a710f5aa5de2ca224bbc3a09": {
+      "dps": 176125,
+      "dpsMean": 176124.68544550217,
+      "dpsError": 237.350160019677,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "2e80bd5846eb8026952d96088cc54d8d1ef4d8c494cfc59882c60a43f2f051d9": {
+      "dps": 176243,
+      "dpsMean": 176242.64238523805,
+      "dpsError": 237.88080913357987,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "3255eb65cbf8c042d80e2501c17f88f7fa77e2e7a4d05a9ca50ea28407ec4527": {
+      "dps": 175473,
+      "dpsMean": 175473.4599553587,
+      "dpsError": 227.97104500773418,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "35fe6628acfd6ec8debf085cc12126693594e2c32b34d7b1ff971745eacc5a29": {
+      "dps": 176310,
+      "dpsMean": 176310.2639074157,
+      "dpsError": 238.39158590523326,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "40d397006b77d1102db6daa21b53314755ba1c9bf664000866cd2f0c43a3de6c": {
+      "dps": 175720,
+      "dpsMean": 175719.61900135863,
+      "dpsError": 234.00700363714452,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "4a1becfd0f4ec59d2469fdc93dbd9fbc3220f3a298709ef0801542a3501cf539": {
+      "dps": 175330,
+      "dpsMean": 175329.9377233103,
+      "dpsError": 239.8308139551043,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "4dfef8739e95ca1faea6302121d284636a079e96df16396763eea8b4a0414ad3": {
+      "dps": 175974,
+      "dpsMean": 175973.5297945297,
+      "dpsError": 238.4306756781165,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "4f1f5f2f3d6e864b570ad08ea9b24025780b54495894b7db179977e0c1f4dead": {
+      "dps": 175328,
+      "dpsMean": 175327.73540418508,
+      "dpsError": 233.54412331136555,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "5022e710b67af83d4ef6dc43d4811e1b2ba756869b0d28dbc9d9741a4bbf0c7c": {
+      "dps": 175838,
+      "dpsMean": 175837.52260822596,
+      "dpsError": 235.08474409175244,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "528b88973d9ec84adae569193d3ff9e028eb309ffa135667181f70184e9da095": {
+      "dps": 176140,
+      "dpsMean": 176139.90318626174,
+      "dpsError": 237.3639150619052,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "557400af41e940afd4096388ad114318d3bcb782b4e013c05d0ff3a4fb539eec": {
+      "dps": 176060,
+      "dpsMean": 176059.6442593618,
+      "dpsError": 238.55065974136457,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "5b9ecc56f3e9a462033a774f437d6426b9e3ccc935181f72c7ba6f88090f9ac8": {
+      "dps": 175628,
+      "dpsMean": 175627.81740814896,
+      "dpsError": 230.3149063010297,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "6004e116ef6fdfbccbe70a9dec024643f21fb78ff3c74e895c5342c407ac6f2d": {
+      "dps": 175912,
+      "dpsMean": 175912.4609868098,
+      "dpsError": 228.43784059238584,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "6025b35cf86e8eb206da6f30dcf12312e92f32859120273a2646644c9466d5a9": {
+      "dps": 175772,
+      "dpsMean": 175771.83285005047,
+      "dpsError": 239.74418320325802,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "646983d489cd8a65e88ea39edc1b49abcb8448a633706f501f0150c0a19e297b": {
+      "dps": 175904,
+      "dpsMean": 175904.3332018743,
+      "dpsError": 233.55177230407875,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "6ff334254aa03a96172d60c71489d0eb0db4b5308e90fff14249f00f2f6151cc": {
+      "dps": 176193,
+      "dpsMean": 176192.62388080615,
+      "dpsError": 231.93275622489438,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "70645dfbc9a9e2e8be4a65428833624b9373e4c8edcd590a880c86ba95cc3f0b": {
+      "dps": 175850,
+      "dpsMean": 175849.53641268954,
+      "dpsError": 225.9168122820554,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "74a6acb00dc4ca6c05d58516d6744dae568146219670c7611615ae9aa9e2d6c0": {
+      "dps": 176199,
+      "dpsMean": 176198.83743862706,
+      "dpsError": 237.84863267255133,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "761a305568d0efc910a1dbb4866651aa70a718505c0503c4634117cba5736ffd": {
+      "dps": 176033,
+      "dpsMean": 176033.32732205585,
+      "dpsError": 238.53819746598973,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "7854159fa58149ac9b82e06d53031f7b419fd35b38c6d60c055ee6fc3ff929ad": {
+      "dps": 176156,
+      "dpsMean": 176155.63191880225,
+      "dpsError": 238.94791159239756,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "7873903522c4f550f6a42a78b0970ceff1a4220805a1047453d4fc0260789c7c": {
+      "dps": 175269,
+      "dpsMean": 175268.90059364663,
+      "dpsError": 233.46575280018723,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "7b93c0ddab262679ac04a7848e1d67c54117e31ba5a41401ac01634b2a4d8f34": {
+      "dps": 175673,
+      "dpsMean": 175672.68371290216,
+      "dpsError": 229.1377491509089,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "86d9ff1818572df5457325b9048f94c7251fd1b0d21620d7f29dcf4d263ab283": {
+      "dps": 175928,
+      "dpsMean": 175928.4150448625,
+      "dpsError": 238.40932780040944,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "8c34775b6d0ae56def4166766cdde224833644fe19955174634faf2cfd919c29": {
+      "dps": 175431,
+      "dpsMean": 175430.5438652248,
+      "dpsError": 233.65222868182386,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "8d214a005a379489a3730780855adab39e29974a828ec49781e4998d4f811388": {
+      "dps": 176234,
+      "dpsMean": 176234.24214716692,
+      "dpsError": 231.96018084145786,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "905662bb036b0b3ae1d1b12e5ed76e6befe857ca5bc8b2085f5a03a9f7e55281": {
+      "dps": 175744,
+      "dpsMean": 175744.2928755559,
+      "dpsError": 225.78882377896343,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "92843717c4dd567317d5e963a785b6897dbacbf06d073e1b28f8575c22b28879": {
+      "dps": 175239,
+      "dpsMean": 175239.4831883777,
+      "dpsError": 233.42656754459793,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "929d85f0831c1c575bcd53de5513f6c32c3ecdbc9d3f223213bf7f89c7368d97": {
+      "dps": 175954,
+      "dpsMean": 175954.01813883212,
+      "dpsError": 228.46942201700574,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "972a78170ff0912ab1dcf3c49cec377824825c8af2ce1493dfc9c4493e3434ae": {
+      "dps": 175879,
+      "dpsMean": 175878.57323977354,
+      "dpsError": 225.94153461011504,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "9fdcb4fb38a52fb2864e7e9af4afb0a00fa8238595744e33d8558330c4d9072e": {
+      "dps": 175894,
+      "dpsMean": 175893.50505446325,
+      "dpsError": 233.17345568550078,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "a014386cee93313fa029bccf90b52ec544000702160eae11e5adedebe546965a": {
+      "dps": 175687,
+      "dpsMean": 175687.30132005346,
+      "dpsError": 229.14633093878334,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "a092e25d6055f30953bd8a2c2ab645f7e096c898d9ac94e18a9aae42192c18a3": {
+      "dps": 176040,
+      "dpsMean": 176040.36780921248,
+      "dpsError": 225.05303212780387,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "aad38ef5f0334a680018c0b6a8498a4eef6e477f3cafc812fe99c4b64795da47": {
+      "dps": 176076,
+      "dpsMean": 176075.5362456736,
+      "dpsError": 232.08026193041894,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "ac2d0d8b01b84eb9049a1f4ddd8947f12fbf218cde019fa712e3342ddef96a31": {
+      "dps": 175812,
+      "dpsMean": 175811.76995035977,
+      "dpsError": 239.7666178422015,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "afd2440f59ca6b576fc1ea08dda22ad94acf423e3097766474e468aec62882c0": {
+      "dps": 175591,
+      "dpsMean": 175590.60413251034,
+      "dpsError": 222.95060340638935,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "b0954b8261d2b1a2f6bd5888d9814a86cecce5e3cb3ff81f302575787943058a": {
+      "dps": 176295,
+      "dpsMean": 176295.09916873492,
+      "dpsError": 238.37921798373955,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "babd060834a4735a886685ec7e838dc15a45de61da410a15932afdfb75a3fc0e": {
+      "dps": 176052,
+      "dpsMean": 176052.1553090097,
+      "dpsError": 232.19108642230725,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "c3825f39d87683aa56a5b9af076b7b620e39ba97146aec3b3aa561c2358b4f17": {
+      "dps": 175343,
+      "dpsMean": 175342.52672718576,
+      "dpsError": 233.55418873646676,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "cfd72ff104219af09b7c13695d53d73430306457a0d8748ccf77c348cab2b780": {
+      "dps": 175921,
+      "dpsMean": 175920.94407617085,
+      "dpsError": 233.56670850092274,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "d2d31b0efa7834ba211f0b2e7a25b28e8ba4a135fd1e16e389b52e49f2035ebc": {
+      "dps": 176012,
+      "dpsMean": 176012.22404052192,
+      "dpsError": 232.16622087561134,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "dd4f82846a0bce43cf61931575cfa2be98fd56634769ca233c1d0c144b98fa8c": {
+      "dps": 176121,
+      "dpsMean": 176121.16620249767,
+      "dpsError": 232.11154487452322,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "e181a1a3f3afa85a2b97ae6eeefc8542a204f34b718951074186fb89e505be03": {
+      "dps": 175855,
+      "dpsMean": 175855.20425013368,
+      "dpsError": 230.63816502244262,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "e5ae29e27261593dea951dfd741302600befb06aa72832196d3c3ba53052e3a5": {
+      "dps": 175368,
+      "dpsMean": 175367.98342404034,
+      "dpsError": 233.5712983555768,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "f92eedb942bb9971c01b4aa82b685be36e1f0db32273e7c4ecadcaf374ef7394": {
+      "dps": 175833,
+      "dpsMean": 175832.69543736445,
+      "dpsError": 225.90239964605522,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "faf61da6b91abf990f8bef4e661a8345c561a66159093132b80f474f613d394a": {
+      "dps": 176038,
+      "dpsMean": 176037.93780068916,
+      "dpsError": 235.6446573309363,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "fc3c4045ddf589d9845b6adecc8188060321abea24739413e48050c07db0402b": {
+      "dps": 176028,
+      "dpsMean": 176028.1307810917,
+      "dpsError": 223.98616804533984,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "fd425d12958c082b6e7144ac39dc3a1c5c6e70e7992e5bbe51d3227034d41f80": {
+      "dps": 175910,
+      "dpsMean": 175910.11130153638,
+      "dpsError": 233.18450572410003,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    }
+  }
+}
