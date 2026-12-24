@@ -1,15 +1,18 @@
-"""Reconstruct trusted tier gear from the original profile before confirmation."""
+"""Reconstruct trusted gear from the original profile before confirmation."""
 
 import json
 from pathlib import Path
 import sys
-from .tier import scenario
+from . import tier, owned
 from .mixed import ROOT, evaluate
 
 
 def score(binary, profiles, name, i, n):
-    profile, seed, expected = scenario(profiles, name)
-    data = json.loads((ROOT / f"tier_{name}.json").read_bytes())
+    experiment, name = name.split(":") if ":" in name else ("tier", name)
+    profile, seed, expected = {"tier": tier, "owned": owned}[experiment].scenario(
+        profiles, name
+    )
+    data = json.loads((ROOT / f"{experiment}_{name}.json").read_bytes())
     if n not in (750, 2000) or not 0 <= i < len(expected["rows"]):
         raise ValueError("Invalid confirmation")
     row = expected["rows"][i]

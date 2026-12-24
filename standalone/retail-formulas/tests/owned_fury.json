@@ -1,0 +1,705 @@
+{
+  "spec": 72,
+  "classId": 1,
+  "specSlug": "fury",
+  "selectedSlots": [
+    "FINGER_1",
+    "FINGER_2"
+  ],
+  "profile": "MID2_Warrior_Fury.simc",
+  "sha256": "e872cca507063e3d63b84e522688b4ad44b2f7f7664e50e3f5553cf3f858088c",
+  "market": {
+    "budgetCopper": 100000,
+    "auctions": [
+      {
+        "id": 601,
+        "item": {
+          "id": 268252,
+          "bonus_lists": [
+            13750,
+            13848
+          ]
+        },
+        "quantity": 1,
+        "buyout": 70000
+      }
+    ],
+    "regional": {
+      "auctions": [
+        {
+          "id": 701,
+          "item": {
+            "id": 240900
+          },
+          "quantity": 1,
+          "unit_price": 9000
+        },
+        {
+          "id": 702,
+          "item": {
+            "id": 243957
+          },
+          "quantity": 1,
+          "unit_price": 11000
+        },
+        {
+          "id": 703,
+          "item": {
+            "id": 240900
+          },
+          "quantity": 1,
+          "unit_price": 5000
+        },
+        {
+          "id": 704,
+          "item": {
+            "id": 243957
+          },
+          "quantity": 1,
+          "unit_price": 7000
+        }
+      ]
+    }
+  },
+  "build": "12.1.0.69587",
+  "revision": "18428cd",
+  "workers": 6,
+  "rows": [
+    {
+      "gear": {
+        "finger1": "ritual_binders_ring,id=159459,bonus_id=12854/13750,gem_id=240900,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750"
+      },
+      "purchases": {},
+      "cost": 0,
+      "quantities": {},
+      "screen": {
+        "n": 100,
+        "seed": 640100000,
+        "dps": 271948.8287776792,
+        "se": 1033.1115878015644
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500000,
+        "dps": 271991.0441155801,
+        "se": 263.1883683462657
+      }
+    },
+    {
+      "gear": {
+        "finger1": "ritual_binders_ring,id=159459,bonus_id=12854/13750,gem_id=240900,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,enchant_id=7967"
+      },
+      "purchases": {},
+      "cost": 7000,
+      "quantities": {
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100001,
+        "dps": 276655.19646989263,
+        "se": 991.4424227448077
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500001,
+        "dps": 275335.24916711927,
+        "se": 263.2041818764534
+      }
+    },
+    {
+      "gear": {
+        "finger1": "ritual_binders_ring,id=159459,bonus_id=12854/13750,gem_id=240900,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,gem_id=240900"
+      },
+      "purchases": {},
+      "cost": 5000,
+      "quantities": {
+        "240900": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100002,
+        "dps": 273343.37226246874,
+        "se": 990.9347306796849
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500002,
+        "dps": 272779.85156266554,
+        "se": 247.62645725414714
+      }
+    },
+    {
+      "gear": {
+        "finger1": "ritual_binders_ring,id=159459,bonus_id=12854/13750,gem_id=240900,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,gem_id=240900,enchant_id=7967"
+      },
+      "purchases": {},
+      "cost": 12000,
+      "quantities": {
+        "240900": 1,
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100003,
+        "dps": 276842.4196827591,
+        "se": 951.537483652058
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500003,
+        "dps": 276732.7768847348,
+        "se": 252.03602879330683
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 70000,
+      "quantities": {},
+      "screen": {
+        "n": 100,
+        "seed": 640100004,
+        "dps": 262991.69717141375,
+        "se": 922.5620346469626
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500004,
+        "dps": 262888.8234128518,
+        "se": 244.97343018102572
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,enchant_id=7967"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 77000,
+      "quantities": {
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100005,
+        "dps": 267282.1176849044,
+        "se": 819.7221344107442
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500005,
+        "dps": 267268.5147755302,
+        "se": 248.04373587979399
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 77000,
+      "quantities": {
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100006,
+        "dps": 268670.75967091153,
+        "se": 885.823196885544
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500006,
+        "dps": 267106.84237465163,
+        "se": 244.63082197034143
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,enchant_id=7967"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 88000,
+      "quantities": {
+        "243957": 2
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100007,
+        "dps": 272200.9535012609,
+        "se": 1013.0561786668848
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500007,
+        "dps": 270854.20176657353,
+        "se": 248.12583027157712
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,gem_id=240900"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 75000,
+      "quantities": {
+        "240900": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100008,
+        "dps": 264756.91172172694,
+        "se": 869.1862183047087
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500008,
+        "dps": 264062.71579054155,
+        "se": 241.07400005221817
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,gem_id=240900,enchant_id=7967"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 82000,
+      "quantities": {
+        "240900": 1,
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100009,
+        "dps": 269087.3278732673,
+        "se": 901.6266725542333
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500009,
+        "dps": 268684.07107474725,
+        "se": 239.3936818319219
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,gem_id=240900"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 82000,
+      "quantities": {
+        "240900": 1,
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100010,
+        "dps": 267904.74480033835,
+        "se": 959.1086460612015
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500010,
+        "dps": 268632.2220308921,
+        "se": 246.14692192796434
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,gem_id=240900,enchant_id=7967"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 93000,
+      "quantities": {
+        "240900": 1,
+        "243957": 2
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100011,
+        "dps": 272117.29155788926,
+        "se": 953.4458130097439
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500011,
+        "dps": 272471.8806978034,
+        "se": 247.38283807655395
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,gem_id=240900",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 75000,
+      "quantities": {
+        "240900": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100012,
+        "dps": 264935.20925781527,
+        "se": 1015.3884551393231
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500012,
+        "dps": 264389.1965864299,
+        "se": 241.49462643931196
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,gem_id=240900",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,enchant_id=7967"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 82000,
+      "quantities": {
+        "240900": 1,
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100013,
+        "dps": 268473.31316052115,
+        "se": 950.847026303613
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500013,
+        "dps": 267830.1800676075,
+        "se": 238.57978142881686
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,gem_id=240900,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 82000,
+      "quantities": {
+        "240900": 1,
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100014,
+        "dps": 269845.19290606474,
+        "se": 856.2836857210293
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500014,
+        "dps": 268124.98992123106,
+        "se": 245.1832165785205
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,gem_id=240900,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,enchant_id=7967"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 93000,
+      "quantities": {
+        "240900": 1,
+        "243957": 2
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100015,
+        "dps": 272119.52985273785,
+        "se": 948.3988458371128
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500015,
+        "dps": 272690.787770091,
+        "se": 249.7816830349342
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,gem_id=240900",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,gem_id=240900"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 84000,
+      "quantities": {
+        "240900": 2
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100016,
+        "dps": 265094.23011610215,
+        "se": 1000.4419139523097
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500016,
+        "dps": 265721.9112398917,
+        "se": 233.0102193721982
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,gem_id=240900",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,gem_id=240900,enchant_id=7967"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 91000,
+      "quantities": {
+        "240900": 2,
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100017,
+        "dps": 270280.26867837796,
+        "se": 985.1975332016397
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500017,
+        "dps": 269335.43012167845,
+        "se": 249.59655377974678
+      }
+    },
+    {
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,gem_id=240900,enchant_id=7967",
+        "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750,gem_id=240900"
+      },
+      "purchases": {
+        "FINGER_1": 601
+      },
+      "cost": 91000,
+      "quantities": {
+        "240900": 2,
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100018,
+        "dps": 271298.00397353235,
+        "se": 852.3608647994741
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500018,
+        "dps": 269457.93751222664,
+        "se": 243.29923493772935
+      }
+    },
+    {
+      "gear": {
+        "finger1": "ritual_binders_ring,id=159459,bonus_id=12854/13750,gem_id=240900,enchant_id=7967",
+        "finger2": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848"
+      },
+      "purchases": {
+        "FINGER_2": 601
+      },
+      "cost": 70000,
+      "quantities": {},
+      "screen": {
+        "n": 100,
+        "seed": 640100019,
+        "dps": 266910.94892721815,
+        "se": 935.050618818221
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500019,
+        "dps": 267651.6651607353,
+        "se": 249.16598627123054
+      }
+    },
+    {
+      "gear": {
+        "finger1": "ritual_binders_ring,id=159459,bonus_id=12854/13750,gem_id=240900,enchant_id=7967",
+        "finger2": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,enchant_id=7967"
+      },
+      "purchases": {
+        "FINGER_2": 601
+      },
+      "cost": 77000,
+      "quantities": {
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100020,
+        "dps": 273181.23903882975,
+        "se": 951.8281086143314
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500020,
+        "dps": 271698.8745808776,
+        "se": 245.35663599758465
+      }
+    },
+    {
+      "gear": {
+        "finger1": "ritual_binders_ring,id=159459,bonus_id=12854/13750,gem_id=240900,enchant_id=7967",
+        "finger2": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,gem_id=240900"
+      },
+      "purchases": {
+        "FINGER_2": 601
+      },
+      "cost": 75000,
+      "quantities": {
+        "240900": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100021,
+        "dps": 267959.74528212624,
+        "se": 863.8898574010752
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500021,
+        "dps": 269223.03466055315,
+        "se": 255.98510166432428
+      }
+    },
+    {
+      "gear": {
+        "finger1": "ritual_binders_ring,id=159459,bonus_id=12854/13750,gem_id=240900,enchant_id=7967",
+        "finger2": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848,gem_id=240900,enchant_id=7967"
+      },
+      "purchases": {
+        "FINGER_2": 601
+      },
+      "cost": 82000,
+      "quantities": {
+        "240900": 1,
+        "243957": 1
+      },
+      "screen": {
+        "n": 100,
+        "seed": 640100022,
+        "dps": 272015.4183919847,
+        "se": 981.3636502970949
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 641500022,
+        "dps": 273207.93794443086,
+        "se": 257.443746197183
+      }
+    }
+  ],
+  "loadout": {
+    "FINGER_1": {
+      "id": 159459,
+      "name": "ritual_binders_ring",
+      "inventory_type": 11,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        7,
+        0,
+        0
+      ],
+      "encoded_item": "ritual_binders_ring,id=159459,bonus_id=12854/13750,gem_id=240900,enchant_id=7967",
+      "set_id": 0
+    },
+    "FINGER_2": {
+      "id": 252258,
+      "name": "sickening_signet_of_atroxus",
+      "inventory_type": 11,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        7,
+        0,
+        0
+      ],
+      "encoded_item": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13750",
+      "set_id": 0
+    }
+  },
+  "screen_seconds": 3.641195456497371,
+  "catalog": {
+    "268252": {
+      "id": 268252,
+      "name": "apex_brutes_claw_ring",
+      "inventory_type": 11,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        7,
+        0,
+        0
+      ],
+      "encoded_item": "apex_brutes_claw_ring,id=268252,bonus_id=13750/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": false
+    }
+  },
+  "max_child_rss_kib": 135684,
+  "reference_seconds": 39.95946516096592
+}

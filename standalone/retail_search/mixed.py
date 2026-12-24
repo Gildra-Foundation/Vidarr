@@ -155,7 +155,11 @@ def measure(binary, profile, result, seed, name, slots, fields):
                         or item["required_level"] > 90
                     ):
                         raise ValueError(item["encoded_item"])
-                    if not rows[i]["gem"]:
+                    if (
+                        not rows[i].get("gem")
+                        and ",gem_id=" not in item["encoded_item"]
+                        and ",enchant_id=" not in item["encoded_item"]
+                    ):
                         detail = {
                             k: item[k]
                             for k in FIELDS + ["set_id", "gildra_no_item_effects"]

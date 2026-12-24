@@ -15,7 +15,7 @@ const mixedSlots=['FEET','WAIST','TRINKET_1','TRINKET_2','MAIN_HAND','OFF_HAND']
 const key=(purchases,gem)=>JSON.stringify([Object.entries(purchases).sort(),gem]);
 const fields=item=>({inventoryType:item.inventory_type,itemSubclassId:item.item_subclass,itemId:item.id});
 
-export function mixedInput(market,data,cache) {
+export function mixedInput(market,data,cache,instances) {
   const selectedSlots=data.selectedSlots??mixedSlots;
   const {offers,intake}=parseAuctionSnapshotRows(market);
   const {catalog,spec:specId,rows}=data;
@@ -47,12 +47,14 @@ export function mixedInput(market,data,cache) {
   const marketTime=new Date().toISOString();
   const prices=Object.fromEntries(summarizeAuctions(parseAuctionListings(market.regional,'commodities')));
   const quote=async()=>({prices,fetchedAt:new Date().toISOString(),sourceUpdatedAt:marketTime});
-  const lookup=new Map(rows.map((row,i)=>[key(row.purchases,row.gem),i]));
-  assert.equal(lookup.size,rows.length);
+  const lookup=instances?null:new Map(rows.map((row,i)=>[key(row.purchases,row.gem),i]));
+  if(lookup) assert.equal(lookup.size,rows.length);
   const seen=new Set([0]);
   const reuse={hits:0,misses:0};
   const measurement=score=>({engine,iterations:score.n,confidence:95,dps:score.dps,dpsError:score.se});
-  function locate(picks){
+  function locate(picks,owned){
+    if(instances) return instances.locate(picks,owned,loadout);
+    assert.ok(!owned?.length);
     const changes=Object.fromEntries(picks.map(o=>[o.candidate.slotType,o.auctionId]));
     const gems=picks.flatMap(o=>o.customization?.gemIds??[]).filter(Boolean);
     assert.ok(gems.length<=1 && picks.every(o=>!o.customization?.enchantId));
@@ -64,12 +66,11 @@ export function mixedInput(market,data,cache) {
   }
   const context={coverage:{discoveryComplete:true},market:{id:'fixture',sourceUpdatedAt:marketTime},
     profileFingerprint:data.sha256,specId,specSlug:data.specSlug??({72:'fury',71:'arms',251:'frost'})[specId],
-    loadout,currentBySlot,armory:{equipment:{equipped_items:[]}},character:{level:90,region:'eu'},
+    loadout,currentBySlot,armory:{equipment:instances?.equipment??{equipped_items:[]}},character:{level:90,region:'eu'},
     input:{scenario:'single-target',selectedSlots,budgetCopper:market.budgetCopper},
     encounter:{fightLengthSeconds:120,targets:1},simulate:async(picks,signal,owned)=>{
       signal.throwIfAborted();
-      assert.ok(!owned?.length);
-      const i=locate(picks);
+      const i=locate(picks,owned);
       assert.ok(!seen.has(i),'repeated measurement of row '+i);
       seen.add(i);
       if(!cache) return measurement(rows[i].screen);
@@ -91,7 +92,7 @@ export function mixedInput(market,data,cache) {
   context.simulate.concurrency=async()=>2;
   const index=row=>{
     const gem=row.configuration.slots.flatMap(slot=>slot.gemIds).find(Boolean)??0;
-    const i=lookup.get(key(Object.fromEntries(row.purchases.map(p=>[p.slotType,p.auctionId])),gem));
+    const i=instances?instances.index(row,options,loadout):lookup.get(key(Object.fromEntries(row.purchases.map(p=>[p.slotType,p.auctionId])),gem));
     const {itemsCopper,totalCopper}=row.configuration;
     assert.equal(totalCopper,rows[i].cost);
     const receipt={budgetCopper:market.budgetCopper,result:{purchases:row.purchases,itemsCopper,totalCopper,enhancement:row}};
@@ -112,7 +113,7 @@ export async function screenMixed(input,limit=Infinity,previous){
       save:p=>{page=structuredClone(p);},shouldYield:()=>seen.size>=target});
     const progress=result.candidates.stage.marketProgress;
     pages.push({...progress,seen:seen.size});
-    if(progress.processed===progress.positions) break;
+    if(progress.processed===progress.positions&&!progress.pendingEnhancements) break;
     assert.ok(pages.length<100);
   }while(true);
   return {...result,page,pages,finalists:result.candidates.stage.recommendations.map(index)};
@@ -123,9 +124,8 @@ export async function confirmMixed(input,screened,evaluate){
   const signal=new AbortController().signal;
   const runs=[];
   context.simulate=async(picks,signal,owned,mode)=>{
-    assert.ok(!owned?.length);
     assert.ok(['finalist','confirm'].includes(mode));
-    const i=locate(picks);
+    const i=locate(picks,owned);
     const n=mode==='confirm'?2000:750;
     const score=await evaluate(i,n,signal);
     assert.equal(score.n,n);
