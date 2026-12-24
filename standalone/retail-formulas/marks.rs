@@ -348,6 +348,13 @@ pub struct Plan {
     max_focus: f64,
 }
 
+/// Only races verified against the level-90 Marksmanship controls.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Race {
+    Human,
+    Dwarf,
+}
+
 impl Plan {
     /// Level 90 human, three-second bow, no other primary stats or buffs.
     /// Ratings are totals before The Human Spirit. Boss mitigation is 30%.
@@ -357,7 +364,7 @@ impl Plan {
         ratings: Ratings,
         yards: f64,
     ) -> Result<Self, Error> {
-        Self::prepare(agility, min_plus_max, ratings, yards, None)
+        Self::prepare(agility, min_plus_max, ratings, yards, None, Race::Human)
     }
 
     pub fn sentinel_bow(
@@ -367,7 +374,19 @@ impl Plan {
         yards: f64,
         build: Sentinel,
     ) -> Result<Self, Error> {
-        Self::prepare(agility, min_plus_max, ratings, yards, Some(build))
+        Self::sentinel_bow_for(agility, min_plus_max, ratings, yards, build, Race::Human)
+    }
+
+    /// Equipment agility excludes base attributes. Ratings precede racial effects.
+    pub fn sentinel_bow_for(
+        agility: u32,
+        min_plus_max: u32,
+        ratings: Ratings,
+        yards: f64,
+        build: Sentinel,
+        race: Race,
+    ) -> Result<Self, Error> {
+        Self::prepare(agility, min_plus_max, ratings, yards, Some(build), race)
     }
 
     fn prepare(
@@ -376,19 +395,31 @@ impl Plan {
         ratings: Ratings,
         yards: f64,
         build: Option<Sentinel>,
+        race: Race,
     ) -> Result<Self, Error> {
         if !(1.0..=40.).contains(&yards) || min_plus_max == 0 {
             return Err(Error::Unsupported);
         }
         let hero = build.map(|b| b.hero).unwrap_or_default().effects()?;
         let class = build.map(|b| b.class).unwrap_or_default().factors()?;
-        let mut multipliers = [1. + crate::HUMAN_PERCENT / 100.; 4];
+        use crate::critical::CriticalDamage;
+        let (race_id, rating, damage) = match race {
+            Race::Human => (
+                1,
+                1. + crate::HUMAN_PERCENT / 100.,
+                CriticalDamage::default(),
+            ),
+            Race::Dwarf => (3, 1., CriticalDamage::mountain()),
+        };
+        let base =
+            crate::ratings::Attributes::base(254, race_id).map_err(|_| Error::Unavailable)?;
+        let mut multipliers = [rating; 4];
         multipliers[0] *= class.rating;
         let bonus = ratings
             .convert(multipliers)
             .map_err(|_| Error::InvalidAmount)?;
         let stats = Stats {
-            effective_ap: ((620. + f64::from(agility)) * class.agility).floor()
+            effective_ap: ((f64::from(base.agility) + f64::from(agility)) * class.agility).floor()
                 + f64::from(min_plus_max),
             mastery_points: 8. + bonus.mastery_points,
             ..Stats::default()
@@ -407,7 +438,7 @@ impl Plan {
         let haste = (1. + bonus.haste) * class.haste;
         let modifiers = build.map(|b| b.passives).unwrap_or_default().modifiers()?;
         let crit = 0.10 + bonus.crit + class.crit;
-        let critical = trueshot::Critical::new(crit, build.is_some_and(|b| b.pierce))?;
+        let critical = trueshot::Critical::new(crit, build.is_some_and(|b| b.pierce), damage)?;
         let common = (1. + bonus.damage_versatility) * (1. + crit.min(1.) * critical.bonus(0.));
         let extra = if build.is_some_and(|b| b.critical) {
             value(1277572, 1, Op::Flat)? / 100.

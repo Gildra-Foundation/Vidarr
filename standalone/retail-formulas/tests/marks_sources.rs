@@ -1,6 +1,6 @@
 use retail_combat::{Encounter, Event, Ms, Phase, Sink};
 use retail_formulas::{
-    marks::{Plan, Sentinel},
+    marks::{Plan, Race, Sentinel},
     ratings::Ratings,
 };
 
@@ -143,6 +143,47 @@ fn chakram_sources() {
 
 #[test]
 fn omnium_sources() {
+    check_runes(&[include_str!("marks_omnium.csv")], Race::Human, 307000000)
+}
+
+#[test]
+fn dwarf_omnium_sources() {
+    check_runes(
+        &[
+            include_str!("marks_dwarf.csv"),
+            include_str!("marks_dwarf_repeat.csv"),
+        ],
+        Race::Dwarf,
+        311000000,
+    )
+}
+
+fn check_runes(samples: &[&str], race: Race, first: u64) {
+    // Each stream has 16k fights per row. Check DPS and individual sources
+    // on every stream, then compare event rates over all fights at that point.
+    let mut differences = [[0.; 2]; 6];
+    for (stream, data) in samples.iter().enumerate() {
+        for (row, base) in data.lines().zip(samples[0].lines()) {
+            assert!(row.split(',').take(7).eq(base.split(',').take(7)));
+        }
+        let rates = rune_stream(data, race, first + stream as u64 * 2000000);
+        for (diff, rate) in differences.iter_mut().zip(rates) {
+            for j in 0..2 {
+                diff[j] += rate[j] / samples.len() as f64;
+            }
+        }
+    }
+    for (i, [grants, hits]) in differences.into_iter().enumerate() {
+        eprintln!("{race:?} {i} grants {grants:.5} fire {hits:.5}");
+        assert!(
+            grants.abs() < 0.1 && hits.abs() < 0.12,
+            "{race:?} {i} grants {grants} fire {hits}"
+        );
+    }
+}
+
+fn rune_stream(data: &str, race: Race, first: u64) -> [[f64; 2]; 6] {
+    let mut rates = [[0.; 2]; 6];
     let fight = Encounter::new(vec![Phase {
         duration: 120000,
         moving: false,
@@ -150,13 +191,12 @@ fn omnium_sources() {
         enemies: vec![1],
     }])
     .unwrap();
-    let data = include_str!("marks_omnium.csv");
     assert_eq!(data.lines().count(), 7);
     let mut ok = true;
-    for line in data.lines().skip(1) {
+    for (i, line) in data.lines().skip(1).enumerate() {
         let row: Vec<_> = line.split(',').collect();
         let value = |i: usize| row[i].parse::<f64>().unwrap();
-        let plan = Plan::sentinel_bow(
+        let plan = Plan::sentinel_bow_for(
             row[1].parse().unwrap(),
             row[2].parse().unwrap(),
             Ratings::secondary([3, 4, 5, 6].map(value)),
@@ -166,9 +206,11 @@ fn omnium_sources() {
                 row[0]
             ))
             .unwrap(),
+            race,
         )
         .unwrap();
         let seed = row[7].parse::<u64>().unwrap();
+        assert_eq!(seed, first + i as u64);
         let n = row[8].parse::<u64>().unwrap();
         assert_eq!(n, 16000);
         let mut sources = Sources::default();
@@ -194,8 +236,11 @@ fn omnium_sources() {
             value(27)
         );
         ok &= pct.abs() <= 0.5;
-        ok &= (grants as f64 / n as f64 - value(26)).abs() < 0.1;
-        ok &= (hits as f64 / n as f64 - value(27)).abs() < 0.12;
+        rates[i] = [
+            grants as f64 / n as f64 - value(26),
+            hits as f64 / n as f64 - value(27),
+        ];
     }
     assert!(ok);
+    rates
 }

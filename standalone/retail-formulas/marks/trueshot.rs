@@ -8,9 +8,14 @@ const ID: u32 = 288613;
 pub(super) struct Critical {
     chance: f64,
     penetrating: f64,
+    base_bonus: f64,
 }
 impl Critical {
-    pub fn new(chance: f64, pierce: bool) -> Result<Self, Error> {
+    pub fn new(
+        chance: f64,
+        pierce: bool,
+        damage: crate::critical::CriticalDamage,
+    ) -> Result<Self, Error> {
         let penetrating = if pierce {
             spell(459783)
                 .ok_or(Error::Unavailable)?
@@ -25,10 +30,11 @@ impl Critical {
         Ok(Self {
             chance,
             penetrating,
+            base_bonus: damage.bonus(),
         })
     }
     pub fn bonus(&self, buff: f64) -> f64 {
-        1. + 2. * self.penetrating * (self.chance + buff)
+        self.base_bonus + (1. + self.base_bonus) * self.penetrating * (self.chance + buff)
     }
 }
 pub(super) struct Trueshot {
@@ -192,7 +198,7 @@ fn live_recharge_and_crit_caps() {
     // At 1050 haste the first Aimed Shot starts its cooldown before Trueshot.
     let t = Trueshot::new(
         1. / 0.8042405410345458,
-        Critical::new(0.2, false).unwrap(),
+        Critical::new(0.2, false, Default::default()).unwrap(),
         false,
         0.75,
         0.,
