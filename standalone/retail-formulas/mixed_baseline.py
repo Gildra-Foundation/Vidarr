@@ -22,6 +22,7 @@ BUILDS = (
     "salvo",
     "pierce",
     "both_procs",
+    "mid2_class",
 )
 N = 40000
 
