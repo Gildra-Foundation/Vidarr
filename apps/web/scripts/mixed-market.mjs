@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {parseAuctionSnapshotRows} from '../lib/wow/auctionMarket.ts';
 import {auctionVariantKey} from '../lib/wow/auctionItemVariant.ts';
 import {equipmentCompatibility} from '../lib/wow/gearCompatibility.ts';
+import {auctionGearMechanicalKey} from '../lib/wow/auctionGearMechanicalCache.ts';
 import {prepareGearLoadout} from '../lib/wow/gearSimulation.ts';
 import {parseAuctionListings} from '../lib/wow/auctionBrowser.ts';
 import {summarizeAuctions} from '../lib/wow/auctionMarketSummary.ts';
@@ -14,7 +15,7 @@ const selectedSlots=['FEET','WAIST','TRINKET_1','TRINKET_2','MAIN_HAND','OFF_HAN
 const key=(purchases,gem)=>JSON.stringify([Object.entries(purchases).sort(),gem]);
 const fields=item=>({inventoryType:item.inventory_type,itemSubclassId:item.item_subclass,itemId:item.id});
 
-export function mixedInput(market,data) {
+export function mixedInput(market,data,cache) {
   const {offers,intake}=parseAuctionSnapshotRows(market);
   const {catalog,spec:specId,rows}=data;
   const engine='SimulationCraft fixture · '+data.revision;
@@ -48,6 +49,7 @@ export function mixedInput(market,data) {
   const lookup=new Map(rows.map((row,i)=>[key(row.purchases,row.gem),i]));
   assert.equal(lookup.size,rows.length);
   const seen=new Set([0]);
+  const reuse={hits:0,misses:0};
   const measurement=score=>({engine,iterations:score.n,confidence:95,dps:score.dps,dpsError:score.se});
   function locate(picks){
     const changes=Object.fromEntries(picks.map(o=>[o.candidate.slotType,o.auctionId]));
@@ -69,7 +71,21 @@ export function mixedInput(market,data) {
       const i=locate(picks);
       assert.ok(!seen.has(i),'repeated measurement of row '+i);
       seen.add(i);
-      return measurement(rows[i].screen);
+      if(!cache) return measurement(rows[i].screen);
+      const {changes,removedSlots}=prepareGearLoadout({selections:picks,equipment:context.armory.equipment,loadout,specId});
+      const scoreKey=auctionGearMechanicalKey(context.profileFingerprint,{
+        spec:context.specSlug,scenario:context.input.scenario,...context.encounter,removedSlots,ownedChanges:owned,
+      },{changes,options:picks,engine,playerLevel:90});
+      const hit=cache.get(scoreKey,engine);
+      if(hit){
+        reuse.hits++;
+        assert.deepEqual(hit,measurement(rows[i].screen));
+        return hit;
+      }
+      reuse.misses++;
+      const score=measurement(rows[i].screen);
+      cache.set(scoreKey,score);
+      return score;
     }};
   context.simulate.concurrency=async()=>2;
   const index=row=>{
@@ -81,13 +97,13 @@ export function mixedInput(market,data) {
     assert.ok(replayReceipt(receipt,market,market.regional).exact);
     return i;
   };
-  return {context,options,baseline:measurement(rows[0].screen),seen,quote,index,locate,measurement,intake};
+  return {context,options,baseline:measurement(rows[0].screen),seen,quote,index,locate,measurement,intake,reuse};
 }
 
-export async function screenMixed(input,limit=Infinity){
+export async function screenMixed(input,limit=Infinity,previous){
   const {context,options,baseline,seen,quote,index}=input;
   const signal=new AbortController().signal;
-  let page,result;
+  let page=previous,result;
   const pages=[];
   do {
     const target=seen.size+limit;
@@ -98,7 +114,7 @@ export async function screenMixed(input,limit=Infinity){
     if(progress.processed===progress.positions) break;
     assert.ok(pages.length<100);
   }while(true);
-  return {...result,pages,finalists:result.candidates.stage.recommendations.map(index)};
+  return {...result,page,pages,finalists:result.candidates.stage.recommendations.map(index)};
 }
 
 export async function confirmMixed(input,screened,evaluate){

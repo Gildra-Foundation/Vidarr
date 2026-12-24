@@ -44,3 +44,35 @@ for(const spec of ['fury','arms','frost']) test('mixed market from auction lots 
   assert.deepEqual(costs,costs.slice().sort((a,b)=>a-b));
   console.log({spec,alternatives:result.alternatives,costs});
 });
+
+import {createAuctionGearMechanicalCache} from '../../../lib/wow/auctionGearMechanicalCache.ts';
+
+for(const spec of ['fury','arms','frost']) test('refresh sold boots, depleted gems and changed weapon price for '+spec,async()=>{
+  const market=JSON.parse(read('lots')),data=JSON.parse(read(spec));
+  const cache=createAuctionGearMechanicalCache().scoped('mixed-fixture');
+  const original=mixedInput(market,data,cache);
+  const initial=await screenMixed(original);
+  assert.equal(original.reuse.misses,data.rows.length-1);
+  // Only remove stock or increase prices, so the new domain is contained
+  // in the measured domain. Auction 306 has the identical boots variant.
+  market.auctions=market.auctions.filter(l=>l.id!==302);
+  market.auctions.find(l=>l.id===301).buyout+=5000;
+  market.regional.auctions=[];
+  const repriced=[];
+  for(const row of data.rows){
+    if(row.gem) continue;
+    const purchases={...row.purchases};
+    if(purchases.FEET===302) purchases.FEET=306;
+    const cost=Object.values(purchases).reduce((s,id)=>s+market.auctions.find(l=>l.id===id).buyout,0);
+    if(cost<=market.budgetCopper) repriced.push({...row,purchases,cost});
+  }
+  const input=mixedInput(market,{...data,rows:repriced},cache);
+  const updated=await screenMixed(input,12,initial.page);
+  assert.notEqual(initial.page.identity,updated.page.identity);
+  assert.equal(input.seen.size,repriced.length);
+  assert.equal(input.reuse.misses,0);
+  assert.equal(input.reuse.hits,repriced.length-1);
+  const expected=repriced.map((r,i)=>i).slice(1).sort((a,b)=>repriced[b].screen.dps-repriced[a].screen.dps).slice(0,5);
+  assert.deepEqual(updated.finalists.slice(0,5),expected);
+  console.log({spec,remaining:repriced.length,...input.reuse});
+});
