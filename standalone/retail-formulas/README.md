@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[Поиск 216 вариантов с проками экипировки](EFFECT_SEARCH.md)
+
 [Латы и бонусы двух сезонов Fury](PLATE.md) · [Подбор 192 комплектов с четырьмя предметами MID1](PLATE_SEARCH.md)
 
 [Импорт талантов Slayer в бой](IMPORTED.md) · [Rampaging Berserker](BERSERK.md) · [Независимый поиск на 192 комплектах](BERSERK_SEARCH.md)
