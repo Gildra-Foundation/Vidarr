@@ -42,7 +42,7 @@ def actions(t, execute=False, storm=False, odyn=False):
     return args
 
 
-def scenario(n, t, waves, execute=False, storm=False, odyn=False):
+def scenario(n, t, waves, execute=False, storm=False, odyn=False, first=10):
     args = actions(t, execute, storm, odyn)
     if t == 4:
         args.append("class_talents=storm_of_blood:1")
@@ -54,7 +54,7 @@ def scenario(n, t, waves, execute=False, storm=False, odyn=False):
         "actions+=/run_action_list,name=slayer_aoe,if=active_enemies>1",
         *priorities(True, execute, odyn, storm)[2:],
         *args[3:],
-        f"raid_events=/adds,count={n-1},first=10,cooldown=30,cooldown_stddev=0,duration=15,duration_stddev=0,health=1000000000",
+        f"raid_events=/adds,count={n-1},first={first},cooldown=30,cooldown_stddev=0,duration=15,duration_stddev=0,health=1000000000",
     ]
 
 

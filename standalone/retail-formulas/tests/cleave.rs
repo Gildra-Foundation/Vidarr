@@ -5,14 +5,18 @@ use retail_formulas::fury::controlled::{
 };
 
 #[derive(Default)]
-struct Log([f64; 12], bool, [usize; 4]);
-impl Sink for Log {
-    fn record(&mut self, now: Ms, e: Event) {
-        if self.1 && e.target != 1 {
-            let wave = (e.target - 2) / 32;
-            let start = 10000 + 30000 * u64::from(wave);
+struct Log([f64; 12], Option<Ms>, [usize; 4]);
+impl Log {
+    fn check_target(&self, now: Ms, target: u32) {
+        if let Some(first) = self.1.filter(|_| target != 1) {
+            let start = first + 30000 * u64::from((target - 2) / 32);
             assert!((start..start + 15000).contains(&now));
         }
+    }
+}
+impl Sink for Log {
+    fn record(&mut self, now: Ms, e: Event) {
+        self.check_target(now, e.target);
         let idx = match e.spell {
             0 => 0,
             23881 | 335096 => 1,
@@ -112,7 +116,7 @@ fn check(data: &str, waves: bool) {
         rows += 1;
         let p = plan(talent);
         let fight = encounter(targets, waves);
-        let mut log = Log([0.; 12], waves, [0; 4]);
+        let mut log = Log([0.; 12], waves.then_some(10000), [0; 4]);
         let mut casts = [0.; 4];
         let trials = 5000;
         for i in 0..trials {
@@ -148,15 +152,19 @@ fn check(data: &str, waves: bool) {
 }
 
 fn encounter(targets: u32, waves: bool) -> Encounter {
-    let phases = if waves {
-        let mut phases = vec![phase(1, 10000)];
+    schedule(targets, waves.then_some(10000))
+}
+
+fn schedule(targets: u32, first: Option<Ms>) -> Encounter {
+    let phases = if let Some(start) = first {
+        let mut phases = vec![phase(1, start)];
         for wave in 0..3 {
             let mut pack = phase(targets, 15000);
             for id in &mut pack.enemies[1..] {
                 *id += wave * 32;
             }
             phases.push(pack);
-            phases.push(phase(1, if wave == 2 { 5000 } else { 15000 }));
+            phases.push(phase(1, if wave == 2 { 15000 - start } else { 15000 }));
         }
         phases
     } else {
@@ -209,7 +217,7 @@ fn live_execute_groups_and_waves() {
         )
         .unwrap();
         let fight = encounter(n, waves);
-        let mut log = Log([0.; 12], waves, [0; 4]);
+        let mut log = Log([0.; 12], waves.then_some(10000), [0; 4]);
         let mut stats = [0.; 6];
         let trials = 5000;
         for j in 0..trials {
@@ -322,7 +330,7 @@ fn check_hero(data: &str, repeat: bool) {
         )
         .unwrap();
         let fight = encounter(n, waves);
-        let mut log = Log([0.; 12], waves, [0; 4]);
+        let mut log = Log([0.; 12], waves.then_some(10000), [0; 4]);
 
         let mut casts = 0;
         let mut uptime = [0u64; 2];
@@ -368,5 +376,171 @@ fn check_hero(data: &str, repeat: bool) {
     }
     println!("hero maxima {max:?}");
     assert_eq!(count, if repeat { 2 } else { 30 });
+    assert!(max[0] <= 0.5 && max[1..].iter().all(|&x| x < 2.));
+}
+
+#[derive(Default)]
+struct Cooldowns {
+    rest: Log,
+    damage: [f64; 5],
+    hits: [usize; 3],
+    casts: usize,
+    last: Option<Ms>,
+}
+
+impl Sink for Cooldowns {
+    fn record(&mut self, now: Ms, e: Event) {
+        let i = match e.spell {
+            50622 => {
+                if self.last.is_none_or(|t| now - t > 1000) {
+                    self.casts += 1;
+                }
+                self.last = Some(now);
+                0
+            }
+            95738 => {
+                assert_eq!(self.last, Some(now));
+                1
+            }
+            107570 => {
+                assert_eq!(e.target, 1);
+                2
+            }
+            385060 | 385062 => 3,
+            385061 => 4,
+            _ => return self.rest.record(now, e),
+        };
+        self.rest.check_target(now, e.target);
+        if i < 3 {
+            self.hits[i] += 1;
+        }
+        self.damage[i] += e.amount;
+    }
+}
+
+#[test]
+fn live_slayer_cooldowns() {
+    check_cooldowns(include_str!("cleave_storm.csv"), false);
+}
+
+#[test]
+fn live_early_waves() {
+    check_cooldowns(include_str!("cleave_early.csv"), true);
+}
+
+fn check_cooldowns(data: &str, early: bool) {
+    let mut max = [0_f64; 13];
+    let mut count = 0;
+    for (row, line) in data.lines().skip(1).enumerate() {
+        let i = if early { row + 20 } else { row };
+        let (reference, model, trials) = if early {
+            (53793090, 54000000, 10000)
+        } else if i >= 12 {
+            (55793090, 56000000, if i == 17 { 80000 } else { 20000 })
+        } else {
+            (51793090, 52000000, 5000)
+        };
+        let v: Vec<f64> = line.split(',').map(|x| x.parse().unwrap()).collect();
+        assert_eq!(v.len(), 23);
+        let waves = i >= 12;
+        let n = [2, 5, 9, 24][i % 4];
+        let t = i / 4 % 3;
+        assert_eq!(
+            v[..4],
+            [f64::from(waves), t as f64, n as f64, (reference + i) as f64]
+        );
+        let mut ranks = vec![
+            (112298, 1),
+            (112300, 1),
+            (112279, 1),
+            (112301, 1),
+            (136451, 1),
+            (137472, 1),
+            (117411, 1),
+            (117381, 1),
+            (117385, 1),
+            (117406, 1),
+            (117407, 1),
+            (117417, 1),
+            (117383, 1),
+            (112284, 1),
+            (112198, 1),
+        ];
+        if t >= 1 {
+            ranks.push((136735, 1));
+        }
+        if t == 2 {
+            ranks.push((136074, 1));
+        }
+        let p = RagePlan::cleave_execute_control(
+            CombatStats::probe(),
+            868.,
+            [Weapon {
+                speed_ms: 3600,
+                average: 335.5,
+            }; 2],
+            &ranks,
+        )
+        .unwrap();
+        let first = waves.then_some(if early { 3000 } else { 10000 });
+        let fight = schedule(n, first);
+        let mut log = Cooldowns::default();
+        log.rest.1 = first;
+
+        let mut rage = 0.;
+        let mut background = 0;
+        for j in 0..trials {
+            log.last = None;
+            let mut a = p.start(model + i as u64, j);
+            fight.run(&mut a, &mut log).unwrap();
+            rage += a.gained;
+            background += a.unhinged.iter().sum::<usize>();
+        }
+        assert_eq!(log.hits[0], log.hits[1]);
+        let d = log.rest.0;
+        let total = log.damage.iter().sum::<f64>() + d.iter().sum::<f64>();
+        let sums = [
+            total,
+            log.damage[0],
+            log.damage[1],
+            log.damage[2],
+            d[10],
+            d[5],
+            d[6],
+            d[9],
+            d[4],
+            log.damage[3],
+            log.damage[4],
+            d[1],
+            d[11],
+        ];
+        let mut errors = [0.; 13];
+        for (k, col) in [4, 6, 7, 8, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+            .into_iter()
+            .enumerate()
+        {
+            if v[col] == 0. {
+                assert_eq!(sums[k], 0.);
+                continue;
+            }
+            errors[k] = 100. * (sums[k] / (90. * trials as f64 * v[col]) - 1.);
+            assert!(errors[k].is_finite());
+            max[k] = max[k].max(errors[k].abs());
+        }
+        let timing = std::array::from_fn::<_, 5, _>(|k| {
+            [
+                log.casts as f64,
+                log.hits[0] as f64,
+                log.hits[2] as f64,
+                rage,
+                background as f64,
+            ][k] / trials as f64
+                - v[[9, 10, 11, 12, 22][k]]
+        });
+        println!("storm {i} {errors:.3?} {timing:.4?}");
+        count += 1;
+    }
+    println!("storm maxima {max:?}");
+    assert_eq!(count, if early { 4 } else { 24 });
     assert!(max[0] <= 0.5 && max[1..].iter().all(|&x| x < 2.));
 }

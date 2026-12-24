@@ -9,9 +9,9 @@ from rage_reference import reference
 CASES = [(waves, t, n) for waves in (0, 1) for t in range(3) for n in (2, 5, 9, 24)]
 
 
-def measure(i, trials=3000):
+def measure(i, trials=3000, first=10, seed=51000000):
     waves, t, n = CASES[i]
-    args = scenario(n, 4, waves, execute=True, storm=True, odyn=t > 0)
+    args = scenario(n, 4, waves, execute=True, storm=True, odyn=t > 0, first=first)
     args[
         0
     ] += "/improved_execute:1/massacre:1/sudden_death:1/deep_wounds:1/bladestorm:1"
@@ -24,7 +24,7 @@ def measure(i, trials=3000):
     d = reference(
         (90, 0),
         extra=[*args, hero],
-        seed_offset=51000000 + i,
+        seed_offset=seed + i,
         trials=trials,
         demise=True,
         unhinged=True,
@@ -66,7 +66,21 @@ def measure(i, trials=3000):
 
 if __name__ == "__main__":
     with ThreadPoolExecutor(4) as pool:
-        rows = list(pool.map(measure, range(len(CASES))))
+        if sys.argv[2:] == ["--early"]:
+            rows = list(
+                pool.map(lambda i: measure(i, 6000, 3, 53000000), range(20, 24))
+            )
+        else:
+            rows = list(
+                pool.map(
+                    lambda i: (
+                        measure(i)
+                        if i < 12
+                        else measure(i, 48000 if i == 17 else 12000, 10, 55000000)
+                    ),
+                    range(len(CASES)),
+                )
+            )
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
