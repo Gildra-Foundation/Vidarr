@@ -17,6 +17,7 @@ SPELLS = {
     258: ("priest", "shadow", "mind_blast", 8092),
     265: ("warlock", "affliction", "shadow_bolt", 686),
     266: ("warlock", "demonology", "shadow_bolt", 686),
+    64: ("mage", "frost", "frostbolt", 116),
 }
 CASES = [(spec, h) for spec in SPELLS for h in (0, 800, 1561, 2000)]
 
@@ -32,6 +33,7 @@ def measure(sim, i):
         "spec=" + tree,
         "gear_intellect=2600",
         "gear_crit_rating=800",
+        f"gear_mastery_rating={800 if spec == 64 else 0}",
         f"gear_haste_rating={h}",
         "gear_versatility_rating=123",
         "temporary_enchant=disabled",
