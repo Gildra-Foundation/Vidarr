@@ -26,7 +26,7 @@ func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationIn
 		if err != nil {
 			return SimulationResult{}, err
 		}
-		measurements, err := parseSimulationBatch(payload, 1, e.iterationBudget(input))
+		measurements, err := parseSimulationBatch(input, payload, 1, e.iterationBudget(input))
 		if err != nil {
 			return SimulationResult{}, err
 		}

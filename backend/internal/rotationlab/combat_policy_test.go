@@ -124,7 +124,7 @@ func TestGearPolicySimC(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		rows, err := parseSimulationBatch(payload, 1, 100)
+		rows, err := parseSimulationBatch(i, payload, 1, 100)
 		if err != nil || rows[0].DPSMean != data.DPS.Mean {
 			t.Fatalf("auction measurement mismatch %v %v", rows, err)
 		}

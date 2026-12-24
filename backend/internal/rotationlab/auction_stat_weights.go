@@ -94,7 +94,7 @@ func (e *SimCEngine) weightedBaseline(ctx context.Context, input SimulationInput
 	if err != nil {
 		return batchMeasurement{}, nil
 	}
-	values, err := parseSimulationBatchBudgets(payload, len(rows), probeBudget, primaryBudget)
+	values, err := parseSimulationBatchBudgets(input, payload, len(rows), probeBudget, primaryBudget)
 	if err != nil {
 		return batchMeasurement{}, nil
 	}

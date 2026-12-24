@@ -136,7 +136,7 @@ func (e *SimCEngine) runPreparedBatch(ctx context.Context, b simulationBatch, re
 	if err != nil {
 		return nil, err
 	}
-	rows, err := parseSimulationBatchBudgets(payload, len(b.Candidates), candidateIterations, primaryIterations)
+	rows, err := parseSimulationBatchBudgets(input, payload, len(b.Candidates), candidateIterations, primaryIterations)
 	if err == nil && b.MixedSlots {
 		if !strings.HasSuffix(rows[0].Engine, " · 18428cd") {
 			return nil, errUnsupportedMixedSlots
@@ -149,11 +149,11 @@ func (e *SimCEngine) runPreparedBatch(ctx context.Context, b simulationBatch, re
 	return rows, err
 }
 
-func parseSimulationBatch(payload []byte, count, expectedIterations int) ([]batchMeasurement, error) {
-	return parseSimulationBatchBudgets(payload, count, expectedIterations, expectedIterations)
+func parseSimulationBatch(input SimulationInput, payload []byte, count, expectedIterations int) ([]batchMeasurement, error) {
+	return parseSimulationBatchBudgets(input, payload, count, expectedIterations, expectedIterations)
 }
 
-func parseSimulationBatchBudgets(payload []byte, count, expectedIterations, primaryIterations int) ([]batchMeasurement, error) {
+func parseSimulationBatchBudgets(input SimulationInput, payload []byte, count, expectedIterations, primaryIterations int) ([]batchMeasurement, error) {
 	if count < 1 || count > maxSimulationBatch+1 || expectedIterations < 2 || primaryIterations < 2 {
 		return nil, errors.New("invalid SimulationCraft measurement count")
 	}
@@ -163,7 +163,9 @@ func parseSimulationBatchBudgets(payload []byte, count, expectedIterations, prim
 		Version     string `json:"version"`
 		GitRevision string `json:"git_revision"`
 		Sim         struct {
+			Events  []auctionRaidEvent `json:"raid_events"`
 			Options struct {
+				auctionEncounterOptions
 				Confidence float64 `json:"confidence"`
 				Iterations int     `json:"iterations"`
 			} `json:"options"`
@@ -193,6 +195,9 @@ func parseSimulationBatchBudgets(payload []byte, count, expectedIterations, prim
 		return nil, fmt.Errorf("decode SimulationCraft batch report: %w", err)
 	}
 	sim := report.Sim
+	if !sim.Options.matches(input, sim.Events) {
+		return nil, errors.New("SimulationCraft auction encounter mismatch")
+	}
 	if report.Version == "" || report.GitRevision == "" || len(sim.Players) != 1 || len(sim.Profilesets.Results) != count-1 ||
 		sim.Options.Iterations != primaryIterations || sim.Options.Confidence <= 0 || sim.Options.Confidence >= 1 ||
 		(count > 1 && sim.Profilesets.Metric != "Damage per Second") {

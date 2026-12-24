@@ -747,6 +747,10 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 		details = 0
 	}
 	fullStates := details
+	if p := input.CombatPolicy; isAuctionMeasurement(input) && p != nil && (p.MovementYards != nil || p.InvulnerableSeconds != nil) {
+		// JSON2 omits raid_events in compact mode. Keep action snapshots off.
+		details = 1
+	}
 	if input.tankProfile != "" {
 		// Tank validation reads per-fight rates, enemy hits and stagger totals.
 		// It does not consume action snapshots or buff timeline charts.

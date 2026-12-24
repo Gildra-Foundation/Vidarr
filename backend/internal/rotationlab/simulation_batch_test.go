@@ -13,7 +13,7 @@ import (
 )
 
 const batchReportFixture = `{"version":"1210-01","git_revision":"18428cd3902","sim":{
-    "options":{"iterations":100,"confidence":0.95},
+    "options":{"desired_targets":1,"max_time":120,"fixed_time":true,"vary_combat_length":0,"fight_style":"Patchwerk","iterations":100,"confidence":0.95},
     "players":[{"collected_data":{"dps":{"mean":4321.87654,"mean_std_dev":0.78,"count":99}}}],
     "profilesets":{"metric":"Damage per Second","results":[
         {"name":"c2","mean":8765.4321,"mean_stddev":1.23,"iterations":100},
@@ -151,14 +151,14 @@ func TestSimulationBatchRejectsIncompleteNativeOutput(t *testing.T) {
 		{`"mean":1234.56789`, `"mean":0`},
 	} {
 		report := strings.Replace(batchReportFixture, bad.from, bad.to, 1)
-		if rows, err := parseSimulationBatch([]byte(report), 3, 100); err == nil || rows != nil {
+		if rows, err := parseSimulationBatch(nativeGearInput(t), []byte(report), 3, 100); err == nil || rows != nil {
 			t.Errorf("accepted %v", bad)
 		}
 	}
-	if _, err := parseSimulationBatch([]byte(batchReportFixture), 4, 100); err == nil {
+	if _, err := parseSimulationBatch(nativeGearInput(t), []byte(batchReportFixture), 4, 100); err == nil {
 		t.Fatal("missing row accepted")
 	}
-	if _, err := parseSimulationBatch([]byte(batchReportFixture), 3, 750); err == nil {
+	if _, err := parseSimulationBatch(nativeGearInput(t), []byte(batchReportFixture), 3, 750); err == nil {
 		t.Fatal("wrong precision accepted")
 	}
 }

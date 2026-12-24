@@ -112,7 +112,7 @@ func measureTiming(t *testing.T, e *SimCEngine, i SimulationInput) (dps, count f
 	if err != nil {
 		t.Fatal(err)
 	}
-	measurements, err := parseSimulationBatch(payload, 1, 100)
+	measurements, err := parseSimulationBatch(thin, payload, 1, 100)
 	if err != nil || measurements[0].DPSMean != data.DPS.Mean {
 		t.Fatalf("auction measurement mismatch %s %v", i.Spec, err)
 	}

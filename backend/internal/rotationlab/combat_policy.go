@@ -185,7 +185,7 @@ func (p *CombatPolicy) compile() ([]string, error) {
 		if distance != 14 && distance != 28 && distance != 42 {
 			return nil, errCombatPolicy
 		}
-		args = append(args, "raid_events=movement,first=10,cooldown=900,direction=away,distance="+strconv.Itoa(distance))
+		args = append(args, "raid_events=movement,name=away_"+strconv.Itoa(distance)+",first=10,cooldown=900,direction=away,distance="+strconv.Itoa(distance))
 	}
 	ref := supportedSpecs[p.Spec]
 	switch p.Spec {
