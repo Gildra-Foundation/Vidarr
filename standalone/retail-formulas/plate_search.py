@@ -200,6 +200,8 @@ def encode(items, i, grid=CONTROL):
         **items,
         **{slot: items[str(key)] for slot, key in zip(grid.slots, keys, strict=True)},
     }
+    if any(gear[k]["id"] != key for k, key in zip(grid.slots, keys, strict=True)):
+        raise ValueError("Cache identity mismatch")
     armor = [gear[k] for k in (*PLATE, *SLOTS)]
     effects = []
     if grid.effects:
@@ -210,6 +212,11 @@ def encode(items, i, grid=CONTROL):
             289 if keys[1] == 151332 else 0,
         ]:
             raise ValueError("Unrecognized gear effects")
+    return encode_gear(gear, main, armor, effects)
+
+
+def encode_gear(items, main, armor, effects):
+    """Common batch input. Armor includes the non-weapon slots selected by the importer."""
     hands = [items["main_hand"], items["off_hand"]]
     if main:
         hands.reverse()
@@ -224,7 +231,7 @@ def encode(items, i, grid=CONTROL):
                     *hands[1]["weapon"],
                     sum(g["strength"] for g in armor),
                     sum(g["armor"] for g in armor),
-                    *(gear[k]["id"] for k in PLATE),
+                    *(items[k]["id"] for k in PLATE),
                     *effects,
                 ],
             )
