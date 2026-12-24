@@ -408,7 +408,7 @@ export async function evaluateAuctionEnhancementStage(input: {
         input.onMeasured!(configuration, () => describe({ configuration, simulation }))),
       onCheckpoint:(checkpoint:EnhancementCheckpoint)=>{input.state.checkpoints[identity]=checkpoint;},
       simulate:(config:PricedEnhancementConfiguration,signal:AbortSignal)=>input.simulateConfiguration ? input.simulateConfiguration(finalist.options,config,signal) : input.simulate(customizedAuctionGearOptions(finalist.options,config),signal,ownedAuctionGearChanges(config))};
-    let optimized;
+    let optimized: Awaited<ReturnType<typeof optimizeAuctionGearEnhancements>>;
     try { optimized=await optimizeAuctionGearEnhancements(args); }
     catch(error){if(!(error instanceof Error)||error.message!=='enhancement_checkpoint_changed')throw error;
       optimized=await optimizeAuctionGearEnhancements({...args,checkpoint:undefined});}

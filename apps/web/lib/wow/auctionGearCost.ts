@@ -23,7 +23,7 @@ export function auctionGearCostBreakdown(options: AuctionGearOption[], requested
   }
   const totals = gearNumbers(83,rows,[itemsCopper,budgetCopper],1+2*requested.length);
   if (totals[0] < 0) throw new Error(totals[0] === -1 ? "invalid_enhancement_request" : "invalid_commodity_quantity");
-  const enhancements = [];
+  const enhancements: Array<{ itemId: number; quantity: number; quotedCopper: number | null; compatibility: "unverified" }> = [];
   for (let i=1;i<totals.length;i+=2) {
     const itemId = totals[i], quantity = totals[i+1];
     enhancements.push({ itemId, quantity,
