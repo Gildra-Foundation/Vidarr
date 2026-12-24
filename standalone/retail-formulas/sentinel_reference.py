@@ -6,7 +6,8 @@ import sys
 import marks_batch as m
 
 RAPID = "--rapid" in sys.argv
-BUILDS = m.RAPID if RAPID else m.SENTINEL
+EXTRA = "--extra" in sys.argv
+BUILDS = m.EXTRA if EXTRA else m.RAPID if RAPID else m.SENTINEL
 
 
 def case(i):
@@ -17,7 +18,7 @@ def case(i):
             sys.argv[1],
             287,
             m.RATINGS[i % len(m.RATINGS)],
-            (80000000 if RAPID else 74000000) + i,
+            (87000000 if EXTRA else 80000000 if RAPID else 74000000) + i,
             5000,
             build=build,
         ),
@@ -28,7 +29,7 @@ if __name__ == "__main__":
     w = csv.writer(sys.stdout, lineterminator="\n")
     w.writerow(
         "build ilevel agility weapon_sum crit haste mastery versatility seed n auto arcane steady aimed".split()
-        + (["rapid"] if RAPID else [])
+        + (["rapid", "unload"] if EXTRA else ["rapid"] if RAPID else [])
         + ["dps", "se"]
     )
     with ThreadPoolExecutor(4) as pool:

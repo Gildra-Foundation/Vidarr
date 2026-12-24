@@ -18,6 +18,11 @@ RATINGS = [
 N = 5000
 
 
+EXTRA = {
+    "no_scope": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8ADA",
+    "unload": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHAA",
+    "both": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHYAA",
+}
 RAPID = {
     "rapid": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAAAA",
     "take_aim": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8AAA",
@@ -28,6 +33,10 @@ SENTINEL = {
 }
 
 
+CHANNELS = RAPID | EXTRA
+BUILDS = SENTINEL | CHANNELS
+
+
 def profile(build):
     if build is None:
         return [
@@ -36,15 +45,19 @@ def profile(build):
             "actions+=/arcane_shot",
             "actions+=/steady_shot",
         ]
-    if build not in SENTINEL and build not in RAPID:
+    if build not in BUILDS:
         raise ValueError(build)
     spec = "aimed_shot:1/precise_shots:1" + (
         "/critical_precision:1" if build != "precise" else ""
     )
-    if build in RAPID:
+    if build in CHANNELS:
         spec += "/rapid_fire:1"
-        if build == "take_aim":
+        if build == "take_aim" or build in EXTRA:
             spec += "/137058:1"
+        if build in ("no_scope", "both"):
+            spec += "/no_scope:1"
+        if build in ("unload", "both"):
+            spec += "/unload:1"
     return [
         s
         for s in Path("tests/marks.simc").read_text().splitlines()
@@ -96,10 +109,10 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
     }
     expected = {"auto_shot", "arcane_shot", "steady_shot"}
     if build:
-        if p["talents"] != (SENTINEL | RAPID)[build]:
+        if p["talents"] != BUILDS[build]:
             raise ValueError("Unexpected talents")
         expected.add("aimed_shot")
-    if build in RAPID:
+    if build in CHANNELS:
         expected.add("rapid_fire")
         ticks = {
             s["name"]: s["num_tick_results"]["mean"]
@@ -109,6 +122,8 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
         if set(ticks) != {"rapid_fire"}:
             raise ValueError(ticks)
         shots.update(ticks)
+    if build in ("unload", "both"):
+        expected.add("arcane_shot_unload")
     if set(shots) != expected:
         raise ValueError(shots)
     return (
@@ -122,7 +137,8 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
         shots["arcane_shot"],
         shots["steady_shot"],
         *([shots["aimed_shot"]] if build else []),
-        *([shots["rapid_fire"]] if build in RAPID else []),
+        *([shots["rapid_fire"]] if build in CHANNELS else []),
+        *([shots.get("arcane_shot_unload", 0)] if build in EXTRA else []),
         d["mean"],
         d["mean_std_dev"],
     )
