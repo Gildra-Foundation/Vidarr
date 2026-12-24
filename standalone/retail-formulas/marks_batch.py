@@ -109,7 +109,10 @@ CHAKRAM = {
     "moonlight_chakram": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMjZWMjZmxMYMNjBjtlZmZmZmZmZhZWGMDAAYMzMGAGbbwAsxMbzYA",
     "radiant_edge": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMjZWMjZmxMYMNjBjtlZmZmZmZmZhZWGMDAAYMzMGAzYbDGgNmZbGD",
 }
-WITH_ARMAMENTS = ARMAMENTS | CHAKRAM
+RUNES = "136822:1/136819:1/136817:1/136818:1/136814:1"
+OMNIUM = {"omnium": CHAKRAM["radiant_edge"]}
+WITH_CHAKRAM = CHAKRAM | OMNIUM
+WITH_ARMAMENTS = ARMAMENTS | WITH_CHAKRAM
 WITH_STORM = STORM | WITH_ARMAMENTS
 WITH_MOON = MOON | WITH_STORM
 WITH_STARS = STARS | WITH_MOON
@@ -216,6 +219,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--omnium": (OMNIUM, 308000000),
         "--chakram": (CHAKRAM, 303000000),
         "--armaments": (ARMAMENTS, 299000000),
         "--storm": (STORM, 295000000),
@@ -260,6 +264,8 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in OMNIUM:
+        return profile("radiant_edge") + ["omnium_talents=" + RUNES]
     if build in CHAKRAM:
         extra = "/moonlight_chakram:1" + (
             "/radiant_edge:1" if build == "radiant_edge" else ""
@@ -481,7 +487,12 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
             shots.setdefault(name, 0)
     if build in WITH_STORM:
         expected.add("lunar_storm")
-    if build in CHAKRAM:
+    if build in OMNIUM:
+        expected.add("rune_of_unleashed_fire")
+        (fire,) = [s for s in p["stats"] if s["id"] == 1286970]
+        if not any(c["id"] == 1287663 for c in fire["children"]):
+            raise ValueError("Missing Lingering")
+    if build in WITH_CHAKRAM:
         (child,) = [
             c
             for s in p["stats"]
@@ -516,7 +527,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         ),
         *([shots["lunar_storm"]] if build in WITH_STORM else []),
         *([shots["sanctified_armaments"]] if build in WITH_ARMAMENTS else []),
-        *([shots["moonlight_chakram_damage"]] if build in CHAKRAM else []),
+        *([shots["moonlight_chakram_damage"]] if build in WITH_CHAKRAM else []),
         d["mean"],
         d["mean_std_dev"],
     )

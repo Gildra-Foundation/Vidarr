@@ -8,9 +8,10 @@ use std::io::{self, BufRead};
 
 fn main() -> Result<(), String> {
     let mut args = std::env::args().skip(1);
-    let build = args
-        .next()
-        .map(|s| Sentinel::decode(&s))
+    let code = args.next();
+    let mut build = code
+        .as_ref()
+        .map(|s| Sentinel::decode(s))
         .transpose()
         .map_err(|_| "unsupported Sentinel build")?;
     let sampling = if build.is_some_and(Sentinel::channels) {
@@ -26,6 +27,23 @@ fn main() -> Result<(), String> {
     } else {
         None
     };
+    if let Some(extra) = args.next() {
+        let runes = extra
+            .strip_prefix("omnium_talents=")
+            .ok_or("unexpected option")?;
+        if runes.is_empty()
+            || !runes
+                .bytes()
+                .all(|c| c.is_ascii_digit() || matches!(c, b'/' | b':'))
+        {
+            return Err("invalid rune selection".into());
+        }
+        let talents = code.ok_or("missing build")?;
+        build = Some(
+            Sentinel::from_simc_profile(&format!("talents={talents}\n{extra}"))
+                .map_err(|_| "unsupported rune selection")?,
+        );
+    }
     if args.next().is_some() {
         return Err("unexpected option".into());
     }

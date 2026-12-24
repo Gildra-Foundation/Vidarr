@@ -13,7 +13,11 @@ from retail_search.search import search
 from retail_search.audit import audit
 from retail_search.quality import measure
 
-BUILDS = marks_batch.BUILDS
+# A talent string alone cannot distinguish the two Radiant Edge controls.
+BUILDS = marks_batch.BUILDS | {
+    b: dict(talents=code, omnium_talents=marks_batch.RUNES)
+    for b, code in marks_batch.OMNIUM.items()
+}
 LEVELS = (275, 281, 292, 295)
 GRID = [(l, *r) for l in LEVELS for r in permutations((1050, 700, 400, 250))]
 CACHE = Path("tests/marks_bows.json")
@@ -105,8 +109,13 @@ def predict_rows(rows, build, seed):
     out = subprocess.check_output(
         [
             "target/release/examples/marks_search",
-            *([BUILDS[build]] if build else []),
+            *([marks_batch.BUILDS[build]] if build else []),
             *([str(trials), str(seed)] if sampled else []),
+            *(
+                ["omnium_talents=" + marks_batch.RUNES]
+                if build in marks_batch.OMNIUM
+                else []
+            ),
         ],
         input="\n".join(lines) + "\n",
         text=True,

@@ -10,7 +10,7 @@ from pathlib import Path
 import marks_batch as m
 from marks_sources import RATINGS, SOURCES, N
 
-RUNES = "136822:1/136819:1/136817:1/136818:1/136814:1"
+RUNES = m.RUNES
 NAMES = (
     *SOURCES,
     "lunar_storm",

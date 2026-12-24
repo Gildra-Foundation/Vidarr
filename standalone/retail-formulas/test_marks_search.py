@@ -86,6 +86,25 @@ class MarksSearch(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit(run, m.LIMITS, 700, split=True)
 
+    def test_runes_survive_search_and_confirmation(self):
+        import paired_confirm
+
+        key = m.BUILDS["omnium"]
+        runes = "omnium_talents=" + m.marks_batch.RUNES
+        self.assertEqual(profile("omnium"), profile("radiant_edge") + [runes])
+        self.assertEqual(key["talents"], m.BUILDS["radiant_edge"])
+        self.assertEqual(key["omnium_talents"], m.marks_batch.RUNES)
+        self.assertEqual(
+            [b for b, v in paired_confirm.p.m.BUILDS.items() if v == key], ["omnium"]
+        )
+        with patch.object(
+            m.subprocess, "check_output", return_value="200 1 6000\n"
+        ) as call:
+            m.predict_rows([[295, 580, 840, 760, 220]], "omnium", 310099999)
+        self.assertEqual(
+            call.call_args.args[0][1:], [key["talents"], "6000", "310099999", runes]
+        )
+
     def test_control_selection(self):
         import marks_batch as batch
 
@@ -117,6 +136,7 @@ class MarksSearch(unittest.TestCase):
                 ["--storm"],
                 ["--armaments"],
                 ["--chakram"],
+                ["--omnium"],
             )
         ]
         names = [b for group, _ in groups for b in group]
