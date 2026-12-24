@@ -122,13 +122,14 @@ impl State {
     pub(super) fn eligible(&self, p: &Plan, now: Ms, health: f64, rage: f64) -> bool {
         (self.up(now) || health <= p.threshold) && rage >= p.minimum && self.ready <= now + 250
     }
-    pub(super) fn cast(&mut self, p: &Plan, clock: Clock, now: Ms, rage: &mut f64) {
+    pub(super) fn cast(&mut self, p: &Plan, clock: Clock, now: Ms, rage: &mut f64) -> f64 {
         let cost = rage.min(p.maximum);
         *rage -= cost;
         self.spent += cost;
         self.casts += 1;
         self.wrath_until = now + p.wrath_duration;
         self.ready = now + clock.cooldown;
+        cost
     }
     pub(super) fn trigger(&mut self, p: &Plan, now: Ms) {
         self.procs += 1;

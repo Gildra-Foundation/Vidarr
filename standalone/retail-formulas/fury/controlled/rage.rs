@@ -277,6 +277,7 @@ pub struct RagePlan {
     pub capacity: f64,
     refund_chance: f64,
     refund_pct: f64,
+    reck_ms_per_rage: f64,
     initial: f64,
     gain: [f64; 2],
     swing_bonus: f64,
@@ -321,7 +322,7 @@ impl RagePlan {
             112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
             | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076 | 112275
             | 112267 | 112272 | 136449 | 112270 | 112271 | 136451 | 112296 | 136453 | 137004
-            | 137003 | 137002 | 136075 => slayer,
+            | 137003 | 137002 | 136075 | 112185 | 134032 => slayer,
             _ => false,
         }
     }
@@ -349,6 +350,9 @@ impl RagePlan {
         let raw = super::super::raw;
         let mastery = spell(76856).unwrap().effects[2].sp * stats.mastery_points / 100.;
         let auto = 1. + raw(137050, 5) / 100.;
+        // The Fury-specific War Machine effect precedes rounding and
+        // Recklessness. No targets die before the end of this encounter.
+        let war_machine = 1. + build.raw(112185, 3) / 100.;
         let hands = std::array::from_fn(|i| {
             let hand = if i == 0 { 1. } else { 0.5 };
             let w = weapons[i];
@@ -356,7 +360,9 @@ impl RagePlan {
             Hand {
                 interval: (w.speed_ms as f64 / (1. + stats.haste)) as Ms,
                 damage: (w.average + ap * seconds / 6.) * auto * common.direct_factor * hand,
-                gain: (seconds * 1.75 * (1. + raw(137050, 6) / 100.) * hand * 10.).round() / 10.,
+                gain: (seconds * 1.75 * (1. + raw(137050, 6) / 100.) * hand * war_machine * 10.)
+                    .round()
+                    / 10.,
             }
         });
         let ramp = spell(184367).unwrap();
@@ -410,6 +416,11 @@ impl RagePlan {
                 0.
             },
             refund_pct: build.raw(112216, 2),
+            reck_ms_per_rage: if build.entry(134032).is_some() {
+                1000. / build.raw(134032, 3)
+            } else {
+                0.
+            },
             gain,
             initial: raw(396749, 1) / spell(1719).unwrap().effects[2].divisor,
             swing_bonus: 1. + raw(1719, 1) / 100.,
@@ -538,6 +549,14 @@ impl RagePlan {
         .map_err(|_| crate::Error::Entry)?;
         self.slayer_control = true;
         Ok(self)
+    }
+
+    // Anger Management uses actual spending before Frothing refunds.
+    fn spend_rage(&self, r: &mut Rotation<'_>, now: Ms, amount: f64) {
+        if self.reck_ms_per_rage > 0. && r.reck_ready > now && amount > 0. {
+            let reduction = (amount * self.reck_ms_per_rage) as Ms;
+            r.reck_ready = r.reck_ready.saturating_sub(reduction).max(now);
+        }
     }
 
     pub fn start(&self, seed: u64, trial: u64) -> Fighter<'_> {
@@ -964,6 +983,7 @@ impl Actor for Fighter<'_> {
                     }
                     Some(Action::Rampage) => {
                         self.rage -= cost;
+                        p.spend_rage(r, now, cost);
                         self.rampages += 1;
                         rampage = true;
                         for (i, part) in p.parts.iter().enumerate() {
@@ -1040,7 +1060,8 @@ impl Actor for Fighter<'_> {
             let clock = fast.map_or(exec.clock, |buff| buff.execute);
             if executing {
                 self.bleeds.execute(now)?;
-                self.execute.cast(exec, clock, now, &mut self.rage);
+                let spent = self.execute.cast(exec, clock, now, &mut self.rage);
+                p.spend_rage(&mut self.rotation, now, spent);
                 self.gain(exec.gain * if empowered { p.swing_bonus } else { 1. });
                 let (expected, execution_bonus) =
                     p.slayer.as_ref().map_or((1. + crit, 1.), |plan| {
