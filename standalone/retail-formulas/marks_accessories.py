@@ -84,7 +84,7 @@ def repeat(sim, cache):
     REPEAT.write_text(json.dumps(rows, indent=2, allow_nan=False) + "\n")
 
 
-def compare(actual, reference, count, seed, trials=w.N):
+def compare(actual, reference, count, seed, trials=w.N, ids=w.BOWS):
     a.check_mastery(actual, reference, 8041)
     for x, y in zip(actual, reference, strict=True):
         if y["trinkets"] != count:
@@ -106,7 +106,7 @@ def compare(actual, reference, count, seed, trials=w.N):
                     or abs(x[field] - y[field]) > 0.5
                 ):
                     raise ValueError((field, y["id"]))
-    return m.compare(actual, reference, seed, w.NAMES + EXTRA[:count], trials)
+    return m.compare(actual, reference, seed, w.NAMES + EXTRA[:count], trials, ids)
 
 
 if __name__ == "__main__":

@@ -105,7 +105,7 @@ def rust(cache, keys, n, seed, *, sources=False, pieces=0, neck=False):
     return score_lines(lines, n, seed, sources)
 
 
-def score_lines(lines, n, seed, sources, extras=()):
+def score_lines(lines, n, seed, sources, extras=(), talents=None):
     flags = {
         (): [],
         ("guillotine",): ["--guillotine"],
@@ -114,7 +114,7 @@ def score_lines(lines, n, seed, sources, extras=()):
     output = subprocess.check_output(
         [
             "target/release/examples/marks_weapons",
-            w.m.BUILDS["omnium"],
+            talents or w.m.BUILDS["omnium"],
             w.m.RUNES,
             str(n),
             str(seed),
@@ -251,10 +251,10 @@ def compare(actual, reference, pieces=0, neck=False):
     return compare_controls(actual, reference, w.SEED + w.control_offset(pieces, neck))
 
 
-def compare_controls(actual, reference, seed, names=w.NAMES, trials=w.N):
+def compare_controls(actual, reference, seed, names=w.NAMES, trials=w.N, ids=w.BOWS):
     errors = []
     gains = []
-    for i, (a, b, ident) in enumerate(zip(actual, reference, w.BOWS, strict=True)):
+    for i, (a, b, ident) in enumerate(zip(actual, reference, ids, strict=True)):
         if (b["id"], b["n"], b["seed"]) != (
             ident,
             trials,

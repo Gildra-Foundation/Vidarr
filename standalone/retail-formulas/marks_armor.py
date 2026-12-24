@@ -167,7 +167,9 @@ def rust(cache, keys, n, seed, sources=False):
     return score_gear(cache, [(i, 0) for i in keys], n, seed, sources)
 
 
-def score_gear(cache, variants, n, seed, sources=False, extras=None, names=()):
+def score_gear(
+    cache, variants, n, seed, sources=False, extras=None, names=(), talents=None
+):
     lines = []
     tier, colors, linings = effects(cache)
     if extras:
@@ -188,7 +190,7 @@ def score_gear(cache, variants, n, seed, sources=False, extras=None, names=()):
             *tier,
         ]
         lines.append(" ".join(map(str, values)))
-    return z.score_lines(lines, n, seed, sources, names)
+    return z.score_lines(lines, n, seed, sources, names, talents)
 
 
 def effects(cache):
@@ -236,8 +238,8 @@ def effects(cache):
     return tier, len(gems - {240967}), 2
 
 
-def compare(actual, reference, seed=SEED, names=w.NAMES, trials=w.N):
-    result = z.compare_controls(actual, reference, seed, names, trials)
+def compare(actual, reference, seed=SEED, names=w.NAMES, trials=w.N, ids=w.BOWS):
+    result = z.compare_controls(actual, reference, seed, names, trials, ids)
     for a, b in zip(actual, reference, strict=True):
         if (
             not all(
