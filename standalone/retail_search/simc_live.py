@@ -58,7 +58,7 @@ def check_report(data, spec, overrides, n, seed, duration):
     return dict(n=n, seed=seed, dps=dps["mean"], se=dps["mean_std_dev"])
 
 
-def measure(binary, profile, spec, overrides, n, seed, *, duration=120):
+def simulate_report(binary, profile, overrides, n, seed, *, duration=120):
     with tempfile.TemporaryDirectory() as work:
         report = Path(work) / "result.json"
         process = subprocess.run(
@@ -81,6 +81,9 @@ def measure(binary, profile, spec, overrides, n, seed, *, duration=120):
         )
         if process.returncode:
             raise RuntimeError((process.stderr or process.stdout)[-500:])
-        return check_report(
-            json.loads(report.read_bytes()), spec, overrides, n, seed, duration
-        )
+        return json.loads(report.read_bytes())
+
+
+def measure(binary, profile, spec, overrides, n, seed, *, duration=120):
+    data = simulate_report(binary, profile, overrides, n, seed, duration=duration)
+    return check_report(data, spec, overrides, n, seed, duration)
