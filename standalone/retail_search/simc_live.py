@@ -4,13 +4,16 @@ from pathlib import Path
 import json
 import subprocess
 import tempfile
+from .encounters import PRESETS
 
 MANIFEST = json.loads(
     (Path(__file__).parents[1] / "retail-formulas/data/manifest.json").read_text()
 )
 
 
-def check_report(data, spec, overrides, n, seed, duration):
+def check_report(
+    data, spec, overrides, n, seed, duration, *, encounter=PRESETS["single"]
+):
     sim = data["sim"]
     options = sim["options"]
     dbc = options["dbc"]
@@ -43,6 +46,7 @@ def check_report(data, spec, overrides, n, seed, duration):
     if len(players) != 1:
         raise ValueError("Expected a single player after excluding synthetic allies")
     actor = players[0]
+    encounter.check(sim, tank=actor.get("role") == "tank")
     if actor["level"] != MANIFEST["level"]:
         raise ValueError("Unexpected player level")
     name = MANIFEST["specs"][str(spec)][1].replace("_", "")
@@ -58,7 +62,9 @@ def check_report(data, spec, overrides, n, seed, duration):
     return dict(n=n, seed=seed, dps=dps["mean"], se=dps["mean_std_dev"])
 
 
-def simulate_report(binary, profile, overrides, n, seed, *, duration=120):
+def simulate_report(
+    binary, profile, overrides, n, seed, *, duration=120, encounter=PRESETS["single"]
+):
     with tempfile.TemporaryDirectory() as work:
         report = Path(work) / "result.json"
         process = subprocess.run(
@@ -69,7 +75,7 @@ def simulate_report(binary, profile, overrides, n, seed, *, duration=120):
                 "threads=1",
                 "fixed_time=1",
                 "vary_combat_length=0",
-                "fight_style=Patchwerk",
+                *encounter.arguments(),
                 f"max_time={duration}",
                 f"iterations={n + 1}",
                 f"seed={seed}",
@@ -84,6 +90,18 @@ def simulate_report(binary, profile, overrides, n, seed, *, duration=120):
         return json.loads(report.read_bytes())
 
 
-def measure(binary, profile, spec, overrides, n, seed, *, duration=120):
-    data = simulate_report(binary, profile, overrides, n, seed, duration=duration)
-    return check_report(data, spec, overrides, n, seed, duration)
+def measure(
+    binary,
+    profile,
+    spec,
+    overrides,
+    n,
+    seed,
+    *,
+    duration=120,
+    encounter=PRESETS["single"],
+):
+    data = simulate_report(
+        binary, profile, overrides, n, seed, duration=duration, encounter=encounter
+    )
+    return check_report(data, spec, overrides, n, seed, duration, encounter=encounter)

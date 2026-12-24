@@ -6,6 +6,7 @@ class Report(unittest.TestCase):
     def setUp(self):
         self.options = dict(
             threads=1,
+            desired_targets=1,
             vary_combat_length=0,
             seed=5,
             iterations=11,
@@ -22,7 +23,7 @@ class Report(unittest.TestCase):
         )
         self.data = dict(
             git_revision=MANIFEST["revision"],
-            sim=dict(options=self.options, players=[self.actor]),
+            sim=dict(targets=[{}], options=self.options, players=[self.actor]),
         )
 
     def read(self, spec=250):
@@ -68,5 +69,63 @@ class Report(unittest.TestCase):
                     self.read()
                 self.options[key] = original
         self.options["dbc"]["version_used"] = "PTR"
+        with self.assertRaises(ValueError):
+            self.read()
+
+    def test_scenario_identity(self):
+        from .encounters import PRESETS
+
+        sim = self.data["sim"]
+        self.options["desired_targets"] = 5
+        with self.assertRaises(ValueError):
+            self.read()
+        with self.assertRaises(ValueError):
+            PRESETS["aoe"].check(sim)
+        sim["targets"] = [{}] * 5
+        PRESETS["aoe"].check(sim)
+        sim["targets"] = [{}]
+        self.options["desired_targets"] = 1
+        for key, event in [
+            (
+                "waves",
+                dict(name="adds_4_0", type="adds", first=15, cooldown=40, duration=15),
+            ),
+            (
+                "movement",
+                dict(
+                    name="movement_0_14",
+                    type="movement_distance",
+                    first=10,
+                    cooldown=900,
+                ),
+            ),
+            (
+                "downtime",
+                dict(
+                    name="invulnerable_0_0",
+                    type="invulnerable",
+                    first=10,
+                    cooldown=900,
+                    duration=10,
+                ),
+            ),
+        ]:
+            with self.subTest(key=key):
+                encounter = PRESETS[key]
+                self.assertNotIn("fight_style=Patchwerk", encounter.arguments())
+                sim["raid_events"] = [event]
+                encounter.check(sim)
+                with self.assertRaises(ValueError):
+                    self.read()
+                for field in event:
+                    sim["raid_events"] = [dict(event, **{field: None})]
+                    with self.assertRaises(ValueError):
+                        encounter.check(sim)
+        sim["raid_events"] = [dict(name="tank_heal", type="heal", cooldown=5)]
+        with self.assertRaises(ValueError):
+            self.read()
+        self.actor["role"] = "tank"
+        self.read()
+        sim["raid_events"][0]["cooldown"] = 10
         with self.assertRaises(ValueError):
             self.read()
