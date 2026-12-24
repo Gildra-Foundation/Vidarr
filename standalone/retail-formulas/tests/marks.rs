@@ -15,7 +15,13 @@ impl Sink for Hits {
         self.0.push((time, event.spell, event.amount));
     }
 }
-struct Trace<'a>(Marks<'a>, Vec<(Ms, u32, f64)>, Vec<Ms>, Vec<(Ms, u16)>);
+struct Trace<'a>(
+    Marks<'a>,
+    Vec<(Ms, u32, f64)>,
+    Vec<Ms>,
+    Vec<(Ms, u16)>,
+    Vec<(Ms, u16)>,
+);
 impl Actor for Trace<'_> {
     fn step<S: Sink>(
         &mut self,
@@ -27,6 +33,10 @@ impl Actor for Trace<'_> {
         let before = self.0.spends();
         let before_stacks = self.0.bullseye_stacks();
         let next = self.0.step(now, w, out)?;
+        let stars = self.0.stargazer_stacks();
+        if self.4.last().map_or(0, |x| x.1) != stars {
+            self.4.push((now, stars));
+        }
         let stacks = self.0.bullseye_stacks();
         if stacks != 0 && stacks != before_stacks {
             self.3.push((now, stacks));
@@ -75,7 +85,7 @@ fn live_missiles_and_focus() {
             yards as f64,
         )
         .unwrap();
-        let mut trace = Trace(plan.start(7), vec![], vec![], vec![]);
+        let mut trace = Trace(plan.start(7), vec![], vec![], vec![], vec![]);
         let mut hits = Hits::default();
         let fight = Encounter::new(vec![phase(seconds as Ms * 1000)]).unwrap();
         fight.run(&mut trace, &mut hits).unwrap();
@@ -231,6 +241,7 @@ fn sentinel_trace() {
         .chain(include_str!("finish_trace.txt").lines())
         .chain(include_str!("marks_class_trace.txt").lines())
         .chain(include_str!("marks_hero_trace.txt").lines())
+        .chain(include_str!("marks_stars_trace.txt").lines())
         .chain(include_str!("volume_trace.txt").lines())
         .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volley_trace.txt").lines())
@@ -304,6 +315,9 @@ fn sentinel_trace() {
                 Some((time.parse::<Ms>().unwrap(), k.strip_prefix(prefix)?))
             })
         };
+        let stars = event('g')
+            .map(|(t, v)| (t, v.parse::<u16>().unwrap()))
+            .collect::<Vec<_>>();
         let deposits = event('d')
             .map(|(t, v)| (t, v.parse::<f64>().unwrap()))
             .collect::<Vec<_>>();
@@ -318,7 +332,7 @@ fn sentinel_trace() {
         } else {
             actor.replay_bleed(&deposits)
         };
-        let mut trace = Trace(actor, vec![], vec![], vec![]);
+        let mut trace = Trace(actor, vec![], vec![], vec![], vec![]);
         let mut hits = Hits::default();
         Encounter::new(vec![phase(seconds * 1000)])
             .unwrap()
@@ -373,6 +387,20 @@ fn sentinel_trace() {
             }
             assert_eq!(multipliers.next(), None);
         }
+        for &(t, n) in &stars {
+            assert_eq!(
+                trace.4.iter().rev().find(|x| x.0 <= t).map(|x| x.1),
+                Some(n),
+                "Stargazer {t} {haste}"
+            );
+        }
+        for &(t, n) in &trace.4 {
+            let expected = stars
+                .iter()
+                .filter(|(at, _)| *at <= t && at + 10000 > t)
+                .count();
+            assert_eq!(n as usize, expected, "Stargazer {t} {haste}");
+        }
         assert_eq!(trace.3, stacks, "stacks {code} {haste}");
         let ticks = hits.0.iter().filter(|x| x.1 == 269576).collect::<Vec<_>>();
         assert_eq!(ticks.len(), residual.len(), "bleed {code} {haste}");
@@ -389,7 +417,7 @@ fn sentinel_trace() {
         for item in fields {
             let (time, kind) = item.split_once('/').unwrap();
             let time = time.parse::<Ms>().unwrap();
-            if kind.starts_with(['b', 'd']) {
+            if kind.starts_with(['b', 'd', 'g']) {
                 continue;
             }
             if kind.starts_with('r') {
@@ -422,7 +450,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 276);
+    assert_eq!(cases, 282);
 }
 
 // Keep independent sample files as separate tests. This lets cargo run
@@ -776,7 +804,16 @@ fn shared_trajectories_preserve_single_candidate_results() {
             .unwrap(),
     )
     .unwrap();
+    let stars = Sentinel::decode(
+        include_str!("marks_stars_trace.txt")
+            .split_whitespace()
+            .next()
+            .unwrap(),
+    )
+    .unwrap();
     let inputs = [
+        (stars, 40., 930., 420),
+        (stars, 40., 930., 260),
         (hero, 40., 930., 420),
         (hero, 40., 930., 260),
         (class, 40., 930., 420),
@@ -889,7 +926,7 @@ fn explosive_refresh_on_either_side_of_first_tick() {
         let crit = 0.1 + ratings.human().unwrap().crit;
         let plan = Plan::sentinel_bow(135, 608, ratings, 40., build).unwrap();
         let mut hits = Hits::default();
-        let mut trace = Trace(plan.start(7), vec![], vec![], vec![]);
+        let mut trace = Trace(plan.start(7), vec![], vec![], vec![], vec![]);
         Encounter::new(vec![phase(7000)])
             .unwrap()
             .run(&mut trace, &mut hits)
@@ -923,7 +960,7 @@ fn salvo_refresh_and_volley_pulses_use_live_crit_buffs() {
     let crit = 0.1 + ratings.human().unwrap().crit;
     let plan = Plan::sentinel_bow(135, 608, ratings, 40., build).unwrap();
     let mut hits = Hits::default();
-    let mut trace = Trace(plan.start(7), vec![], vec![], vec![]);
+    let mut trace = Trace(plan.start(7), vec![], vec![], vec![], vec![]);
     Encounter::new(vec![phase(9000)])
         .unwrap()
         .run(&mut trace, &mut hits)
@@ -973,7 +1010,7 @@ fn vision_crit_order_and_single_use_bulletstorm() {
         let build = retail_formulas::marks::Sentinel::decode(code).unwrap();
         let plan = Plan::sentinel_bow(135, 608, ratings, 40., build).unwrap();
         let mut hits = Hits::default();
-        let mut trace = Trace(plan.start(7), vec![], vec![], vec![]);
+        let mut trace = Trace(plan.start(7), vec![], vec![], vec![], vec![]);
         Encounter::new(vec![phase(20000)])
             .unwrap()
             .run(&mut trace, &mut hits)

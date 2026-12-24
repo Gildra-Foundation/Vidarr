@@ -3,10 +3,17 @@ use super::*;
 
 pub const BLEED: u32 = 269576;
 // Private event headers only, stripped before publishing individual hits.
+// All current source spell IDs fit in bits 0..17. Bits 18..24 hold
+// Stargazer, 25..29 Bullseye, 30 plain Unload and 31 Trueshot.
+const STAR_SHIFT: u32 = 18;
+const STAR_MASK: u32 = 127 << STAR_SHIFT;
+pub(super) fn star_header(n: u16) -> u32 {
+    u32::from(n) << STAR_SHIFT
+}
 const STACK_SHIFT: u32 = 25;
 const STACK_MASK: u32 = 31 << STACK_SHIFT;
 pub(super) fn base(id: u32) -> u32 {
-    id & !(STACK_MASK | batch::BOOSTED)
+    id & !(STAR_MASK | STACK_MASK | batch::BOOSTED)
 }
 
 #[derive(Default)]
@@ -34,11 +41,14 @@ struct Scale {
     chance: f64,
     factor: f64,
     deposit: f64,
+    star_factor: f64,
+    star_deposit: f64,
 }
 
 #[derive(Clone)]
 pub(super) struct Finish {
     buff: Option<Buff>,
+    pub stars: Option<StackRule>,
     pub bleed: Option<Residual>,
     scales: Box<[[[Scale; 32]; 2]; 2]>,
 }
@@ -56,6 +66,32 @@ impl Finish {
         let duration = |id| match get(id)?.timing.duration {
             Some(Lifetime::Finite(d)) => Ok(d),
             _ => Err(Error::Unavailable),
+        };
+        let mut star = 0.;
+        let stars = if build.hero.stars {
+            let aura = get(1253750)?;
+            let e = aura
+                .effects()
+                .find(|e| e.effect.index == 1)
+                .ok_or(Error::Unavailable)?;
+            let factor = e.critical_bonus_factor(AIMED).ok_or(Error::Unavailable)?;
+            for id in [ARCANE, STEADY, KILL, 257045, explosive::ID, volley::DAMAGE] {
+                if e.critical_bonus_factor(id) != Some(factor) {
+                    return Err(Error::Unavailable);
+                }
+            }
+            if e.critical_bonus_factor(75).is_some() {
+                return Err(Error::Unavailable);
+            }
+            star = factor - 1.;
+            Some(StackRule::new(
+                aura.max_stacks
+                    .filter(|&n| n <= 127)
+                    .ok_or(Error::Unavailable)?,
+                duration(aura.id)?,
+            )?)
+        } else {
+            None
         };
         let mut delta = 0.;
         let buff = if build.bullseye {
@@ -142,12 +178,15 @@ impl Finish {
                         chance,
                         factor: expected / (1. + c.min(1.) * b),
                         deposit: fraction * (1. + b) / expected,
+                        star_factor: chance * b * star / (1. + c.min(1.) * b),
+                        star_deposit: fraction * b * star / (1. + c.min(1.) * b),
                     };
                 }
             }
         }
         Ok(Self {
             buff,
+            stars,
             bleed,
             scales,
         })
@@ -162,13 +201,22 @@ impl Finish {
         let auto = base(id) == 75;
         let s = self.scales[usize::from(id & batch::BOOSTED != 0)][usize::from(auto)]
             [((id & STACK_MASK) >> STACK_SHIFT) as usize];
-        let adjusted = amount * s.factor;
+        let n = if auto {
+            0.
+        } else {
+            f64::from((id & STAR_MASK) >> STAR_SHIFT)
+        };
+        let adjusted = amount * (s.factor + n * s.star_factor);
         if let Some(b) = bleed.filter(|_| !auto) {
             if b.crit.roll(s.chance) {
                 let delay = b.delay.delay(30, 5, 1, Ms::MAX);
                 b.queue.schedule(
                     now.checked_add(delay).ok_or(Error::Duration)?,
-                    adjusted * s.deposit,
+                    if n == 0. {
+                        adjusted * s.deposit
+                    } else {
+                        amount * (s.factor * s.deposit + n * s.star_deposit)
+                    },
                 )?;
             }
         }
@@ -329,6 +377,7 @@ impl<'a> Marks<'a> {
     ) -> Result<(), Error> {
         if let Some(p) = &self.plan.finish {
             self.bullseye.hit(now, w, event.spell, p)?;
+            event.spell |= star_header(self.stargazer_stacks());
             if !self.plan.batch {
                 let bleed = if self.deposits.is_none() {
                     self.bleed.as_mut()

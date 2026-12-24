@@ -36,6 +36,7 @@ def trace(sim, build, haste, yards, seconds):
                 f"max_time={seconds}",
                 f"distance={yards}",
                 *(["channel_lag=0"] if build in CHANNELS else []),
+                *(["default_aura_delay_stddev=0"] if build == "stargazer" else []),
                 "debug=1",
                 f"json2={report}",
             ],

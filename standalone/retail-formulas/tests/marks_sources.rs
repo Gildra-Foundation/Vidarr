@@ -90,3 +90,8 @@ fn class_sources() {
 fn hero_sources() {
     compare(include_str!("marks_hero.csv"), 13)
 }
+
+#[test]
+fn stargazer_sources() {
+    compare(include_str!("marks_stars.csv"), 6)
+}

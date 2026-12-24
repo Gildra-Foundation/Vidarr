@@ -256,12 +256,9 @@ fn sentinel_audit_tracks_the_combat_parser() {
     let chosen = trees(&build);
     assert_eq!(chosen, trees(&decode_simc(254, class).unwrap()));
     assert!(chosen.keys().all(|entry| !gaps.unsupported.contains(entry)));
-    let hero = include_str!("marks_hero.csv")
-        .lines()
-        .find(|line| line.starts_with("hero_seven,"))
-        .unwrap()
-        .split(',')
-        .nth(2)
+    let hero = include_str!("marks_stars_trace.txt")
+        .split_whitespace()
+        .next()
         .unwrap();
     let hero_build = decode_simc(254, hero).unwrap();
     assert_eq!(chosen, trees(&hero_build));
@@ -279,7 +276,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
         .collect::<BTreeSet<_>>();
     assert_eq!(
         pending,
-        BTreeSet::from([117555, 117570, 117575, 117578, 136063, 136065])
+        BTreeSet::from([117570, 117575, 117578, 136063, 136065])
     );
     assert_eq!(pending, gaps.unsupported.iter().copied().collect());
     assert!(Sentinel::decode(both).is_ok());
@@ -293,6 +290,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
         .chain(include_str!("finish_trace.txt").lines())
         .chain(include_str!("marks_class_trace.txt").lines())
         .chain(include_str!("marks_hero_trace.txt").lines())
+        .chain(include_str!("marks_stars_trace.txt").lines())
     {
         let code = line.split_whitespace().next().unwrap();
         let gaps = Sentinel::coverage(&decode_simc(254, code).unwrap());

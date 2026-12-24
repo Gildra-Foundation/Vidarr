@@ -3,6 +3,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) struct Hero {
+    pub stars: bool,
     lunar: bool,
     talons: bool,
     pulse: bool,
@@ -26,6 +27,7 @@ impl Hero {
         let mut h = Self::default();
         entries.retain(|&(id, rank)| {
             match (id, rank) {
+                (117555, 1) => h.stars = true,
                 (117562, 1) => h.lunar = true,
                 (117567, 1) => h.talons = true,
                 (117568, 1) => h.pulse = true,

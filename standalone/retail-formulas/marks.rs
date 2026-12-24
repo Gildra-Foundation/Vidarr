@@ -13,6 +13,7 @@ use crate::Lifetime;
 use retail_combat::{
     charges::Pool,
     periodic::PulseTrain,
+    stacks::{StackRule, TimedStacks},
     trials::{ProcStream, Stream},
 };
 use trueshot::Trueshot;
@@ -154,7 +155,7 @@ impl Sentinel {
         )
     }
     fn checked(self) -> Result<Self, Error> {
-        if ((self.bullseye || self.master) && !self.frenzy)
+        if ((self.bullseye || self.master || self.hero.stars) && !self.frenzy)
             || (self.frenzy && !self.volume)
             || (self.volume && self.passives.small != 2)
             || (self.passives.small > 0 && !self.pierce)
@@ -633,7 +634,7 @@ impl Plan {
             None
         };
         let finish = build
-            .filter(|b| b.bullseye || b.master)
+            .filter(|b| b.bullseye || b.master || b.hero.stars)
             .map(|b| {
                 finish::Finish::new(
                     b,
@@ -743,6 +744,12 @@ impl Plan {
         Marks {
             plan: self,
             bullseye: finish::Bullseye::default(),
+            star_delay: None,
+            stars: self
+                .finish
+                .as_ref()
+                .and_then(|p| p.stars)
+                .map(StackRule::start),
             bleed: self.bleed(0, 0),
             deposits: None,
             source,
@@ -789,6 +796,8 @@ impl Plan {
 
 pub struct Marks<'a> {
     bullseye: finish::Bullseye,
+    stars: Option<TimedStacks>,
+    star_delay: Option<Stream>,
     bleed: Option<finish::Bleed>,
     deposits: Option<&'a [(Ms, f64)]>,
     next_auto: Option<Ms>,
@@ -861,6 +870,9 @@ impl<'a> Marks<'a> {
         self.lock_proc.rng = Stream::new(seed ^ 194595, trial);
         self.bleed = self.plan.bleed(seed, trial);
         self.lag = Some(Stream::new(seed, trial));
+        if self.stars.is_some() {
+            self.star_delay = Some(Stream::new(seed ^ 1253750, trial));
+        }
         self
     }
     fn channel_tick(&mut self, now: Ms, r: &Rapid) -> Result<(), Error> {
@@ -926,8 +938,18 @@ impl<'a> Marks<'a> {
         }
         Ok(())
     }
+    pub fn stargazer_stacks(&self) -> u16 {
+        self.stars.as_ref().map_or(0, TimedStacks::active)
+    }
     fn consume_precise(&mut self, now: Ms) -> Result<(), Error> {
         if now < self.precise_until {
+            if let Some(stacks) = &mut self.stars {
+                let delay = self
+                    .star_delay
+                    .as_mut()
+                    .map_or(30, |rng| rng.delay(30, 5, 1, Ms::MAX));
+                stacks.schedule(now.checked_add(delay).ok_or(Error::Duration)?)?;
+            }
             let reduction = self.plan.aimed.as_ref().ok_or(Error::Unavailable)?.focused;
             if reduction > 0 {
                 self.pool
@@ -1057,6 +1079,9 @@ impl Actor for Marks<'_> {
                     .and_then(Pool::next_recharge)
                     .unwrap_or(now);
             }
+        }
+        if let Some(stacks) = &mut self.stars {
+            stacks.advance(now)?;
         }
         self.settle(now, w.encounter_end, target, out)?;
         if let Some(ground) = &mut self.ground {
@@ -1275,12 +1300,12 @@ impl Actor for Marks<'_> {
         }
         if self.ready == now {
             if (p.aimed.is_none() || now < self.precise_until) && self.focus >= p.cost {
+                let shot = self.snapshot(p.arcane);
                 self.consume_precise(now)?;
                 self.focus -= p.cost;
                 self.spends += 1;
                 self.last_balance = self.focus;
-                self.pending
-                    .schedule(after(p.arcane.travel)?, self.snapshot(p.arcane))?;
+                self.pending.schedule(after(p.arcane.travel)?, shot)?;
                 self.ready = after(p.arcane.gcd)?;
             } else if now < self.lock_until {
                 // A proc gained during an earlier hard cast survives that cast.
@@ -1325,6 +1350,7 @@ impl Actor for Marks<'_> {
             self.next_auto,
             self.casting.map(|(t, _)| t),
             self.pending.next_event(),
+            self.stars.as_ref().and_then(TimedStacks::next_event),
             self.bleed.as_ref().and_then(finish::Bleed::next_event),
             self.deposits.and_then(|rows| rows.first().map(|x| x.0)),
             self.dot.as_ref().and_then(|d| d.next_tick()),

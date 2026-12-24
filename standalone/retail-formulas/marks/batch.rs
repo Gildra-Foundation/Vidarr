@@ -10,6 +10,7 @@ use std::{collections::BTreeMap, num::NonZeroUsize};
 
 // Private marker for the crit snapshot carried by a missile.
 const PLAIN_KILL: u32 = 1 << 30;
+const PLAIN_ARCANE: u32 = PLAIN_KILL | ARCANE;
 pub(super) const BOOSTED: u32 = 1 << 31;
 
 #[derive(Clone)]
@@ -40,7 +41,7 @@ impl Sink for Apply<'_> {
             (Kind::Damage, STEADY) => 2,
             (Kind::Damage, AIMED) => 3,
             (Kind::Damage, 257045) => 4,
-            (Kind::Damage, 1277548) => 5,
+            (Kind::Damage, PLAIN_ARCANE) => 5,
             (Kind::Damage, super::explosive::ID) => 6,
             (Kind::Damage, PLAIN_KILL) => 7,
             (Kind::Damage, super::KILL) => 8,
@@ -120,7 +121,7 @@ pub fn score(
         plan.arcane.amount = 1.;
         // Private sink only. Separate unbuffed Unload from enhanced Arcane
         // Shot because Critical Precision changes their ratio across gear.
-        plan.plain.spell = 1277548;
+        plan.plain.spell = PLAIN_ARCANE;
         plan.plain.amount = 1.;
         plan.steady.amount = 1.;
         aimed.shot.amount = 1.;
