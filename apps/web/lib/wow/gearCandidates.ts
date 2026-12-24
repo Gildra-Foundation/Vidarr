@@ -147,7 +147,7 @@ function variantsFor(entity: CatalogGearEntity): GearCandidateVariant[] {
   if (!Array.isArray(entries)) return [];
   return entries.flatMap((raw) => {
     const entry = object(raw);
-    if (!Array.isArray(entry.bonus_list_ids) || entry.bonus_list_ids.length > 20 || entry.bonus_list_ids.some(id => !Number.isSafeInteger(id) || Number(id) <= 0 || Number(id) > 1_000_000) || new Set(entry.bonus_list_ids).size !== entry.bonus_list_ids.length) return [];
+    if (!Array.isArray(entry.bonus_list_ids) || entry.bonus_list_ids.length > 20 || entry.bonus_list_ids.some(id => !Number.isSafeInteger(id) || Number(id) <= 0 || Number(id) > 1_000_000)) return [];
     const bonusIds = entry.bonus_list_ids as number[];
     const key = text(entry.key);
     const itemLevel = number(entry.item_level);

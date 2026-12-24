@@ -63,9 +63,10 @@ export function parseAuctionSnapshotRows(payload: unknown) {
     if (item.pet_species_id) { intake.battlePets++; continue; }
     if (row.buyout === undefined) { intake.bidOnly++; continue; }
     if (!positiveInteger(row.buyout) || ids.has(row.id)) throw new Error("invalid_market_response");
+    // Keep repeated native bonuses. The count is part of the variant identity.
     const bonusIds = item.bonus_lists ?? [];
     const modifiers = item.modifiers ?? [];
-    if (!Array.isArray(bonusIds) || bonusIds.some(id => !positiveInteger(id) || id > 1_000_000) || new Set(bonusIds).size !== bonusIds.length || !Array.isArray(modifiers)) throw new Error("invalid_market_response");
+    if (!Array.isArray(bonusIds) || bonusIds.some(id => !positiveInteger(id) || id > 1_000_000) || !Array.isArray(modifiers)) throw new Error("invalid_market_response");
     const normalized = modifiers.map((entry: unknown) => {
       if (!entry || typeof entry !== "object") throw new Error("invalid_market_response");
       const m = entry as {

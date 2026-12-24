@@ -24,7 +24,7 @@ export function parseAuctionItemReference(raw: unknown, itemId: number): Auction
   const requiredLevel = object(object(preview.requirements).level).value ?? item.required_level;
   const bonuses = preview.bonus_list ?? [];
   const contextId = preview.context ?? 0;
-  if (item.id !== itemId || object(preview.item).id !== itemId || !Number.isInteger(itemLevel) || Number(itemLevel) < 1 || Number(itemLevel) > 1000 || !Number.isInteger(requiredLevel) || Number(requiredLevel) < 0 || Number(requiredLevel) > 90 || !Number.isInteger(contextId) || Number(contextId) < 0 || Number(contextId) > 10000 || !Array.isArray(bonuses) || bonuses.length > 20 || bonuses.some(v => !Number.isSafeInteger(v) || Number(v) < 1 || Number(v) > 1000000) || new Set(bonuses).size !== bonuses.length) return null;
+  if (item.id !== itemId || object(preview.item).id !== itemId || !Number.isInteger(itemLevel) || Number(itemLevel) < 1 || Number(itemLevel) > 1000 || !Number.isInteger(requiredLevel) || Number(requiredLevel) < 0 || Number(requiredLevel) > 90 || !Number.isInteger(contextId) || Number(contextId) < 0 || Number(contextId) > 10000 || !Array.isArray(bonuses) || bonuses.length > 20 || bonuses.some(v => !Number.isSafeInteger(v) || Number(v) < 1 || Number(v) > 1000000)) return null;
   const modifiers = preview.modifiers ?? [];
   if (!Array.isArray(modifiers) || !supportedAuctionModifiers(modifiers)) return null;
   const craft = preview.modified_crafting_stat ?? [];
