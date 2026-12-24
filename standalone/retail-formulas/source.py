@@ -570,3 +570,71 @@ def ulatek(sim):
         rate=float(re.search(r"Real PPM\s+: ([\d.]+) \(Haste multiplier\)", use)[1]),
         velocity=float(re.search(r"Velocity\s+: ([\d.]+) yards/sec", hit)[1]),
     )
+
+
+def mid2_effects(sim, dbc):
+    def spell(key, level=344):
+        return item_spell(sim, key, level)
+
+    def duration(raw):
+        return 1000 * int(re.search(r"Duration\s+: (\d+) seconds", raw)[1])
+
+    def rate(raw):
+        return float(re.search(r"Real PPM\s+: ([\d.]+)$", raw, re.M)[1])
+
+    def scaled(raw):
+        return list(
+            map(float, re.findall(r"Scaled Value: (-?[\d.]+) \(coefficient=", raw))
+        )
+
+    def base(raw):
+        return list(map(float, re.findall(r"Base Value: (-?[\d.]+)", raw)))
+
+    def mult(name):
+        block = (
+            (dbc / "sc_scale_data.inc")
+            .read_text()
+            .split("__combat_ratings_mult_by_ilvl", 1)[1]
+            .split("// " + name + " Multiplier", 1)[1]
+            .split("}", 1)[0]
+            .split("{", 1)[1]
+        )
+        return float(re.sub(r"//[^\n]*", "", block).replace(",", " ").split()[343])
+
+    legs, neck = spell(1307906), spell(1317582)
+    jewelry = mult("Jewelry") / mult("Trinket")
+    l, n = spell(1307910), spell(1317581)
+    if (
+        any("Periodic Refresh Extends Duration" not in x for x in (l, n))
+        or duration(l) != duration(n)
+        or rate(legs) != rate(neck)
+    ):
+        raise ValueError("Check Venomcursed rules")
+    leg_up, leg_down = map(int, scaled(legs))
+    neck_up, neck_down = [int(x * jewelry) for x in scaled(neck)]
+    coeff = scaled(spell(1288183, 289))
+    fire, dot, mastery = map(spell, (1286970, 1287663, 1287771))
+    period = 1000 * int(re.search(r"cosmic every (\d+) seconds", dot)[1])
+    if "Asynchronous Aura" not in mastery or "Trigger Spell: 1288183" not in spell(
+        1279599
+    ):
+        raise ValueError("Omnium changed")
+    return dict(
+        revision=REVISION,
+        leg_up=leg_up,
+        leg_down=leg_down,
+        neck_up=neck_up,
+        neck_down=neck_down,
+        rate=rate(legs),
+        duration=duration(l),
+        diamond=base(spell(1258209, 90))[0] / 100,
+        lining=int(scaled(spell(1283697, 331))[0] * base(spell(1283697, 331))[1] / 100),
+        rune_rate=rate(spell(1279599)),
+        rune_duration=duration(mastery),
+        cap=int(re.search(r"Stacks\s+: (\d+) maximum", mastery)[1]),
+        mastery=int(coeff[2]) * base(mastery)[1] / 100,
+        fire=int(coeff[0]) * base(fire)[1] / 100 * (1 + base(spell(1279614))[0] / 100),
+        tick=int(coeff[0]) * base(dot)[1] / 100 * period / duration(dot),
+        dot=duration(dot),
+        period=period,
+    )

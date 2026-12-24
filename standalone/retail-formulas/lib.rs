@@ -359,6 +359,7 @@ fn starter_index_agrees_with_eligible_rows_in_all_specs() {
 pub mod critical;
 pub mod enchants;
 pub mod fury;
+pub mod mid2;
 pub mod trinkets;
 pub mod zuljan;
 

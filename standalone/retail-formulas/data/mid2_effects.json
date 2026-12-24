@@ -1,0 +1,19 @@
+{
+  "revision": "18428cd",
+  "leg_up": 377,
+  "leg_down": -62,
+  "neck_up": 433,
+  "neck_down": -73,
+  "rate": 2.0,
+  "duration": 12000,
+  "diamond": 0.0015,
+  "lining": 67,
+  "rune_rate": 9.0,
+  "rune_duration": 10000,
+  "cap": 20,
+  "mastery": 78.2,
+  "fire": 5490.74,
+  "tick": 343.17125,
+  "dot": 8000,
+  "period": 1000
+}

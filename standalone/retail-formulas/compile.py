@@ -211,6 +211,14 @@ def emit(out):
         print(s, file=out)
 
     emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
+    mid2 = json.loads((ROOT / "mid2_effects.json").read_text())
+    if mid2.pop("revision") != manifest["revision"]:
+        raise ValueError("Invalid MID2 revision")
+    line(
+        "pub const MID2:mid2::Rule=mid2::Rule{"
+        + ",".join(f"{key}:{value}" for key, value in mid2.items())
+        + "};"
+    )
     u = json.loads((ROOT / "ulatek.json").read_text())
     if u.pop("revision") != manifest["revision"] or min(u.values()) <= 0:
         raise ValueError("Invalid Ulatek data")

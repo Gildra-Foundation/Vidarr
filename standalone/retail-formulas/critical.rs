@@ -10,6 +10,14 @@ impl Default for CriticalDamage {
     }
 }
 impl CriticalDamage {
+    pub fn with_diamond(self, colors: u8) -> Result<Self, Error> {
+        if colors > 5 {
+            return Err(Error::Entry);
+        }
+        Ok(Self(
+            self.0 * (1. + f64::from(colors) * crate::MID2.diamond),
+        ))
+    }
     pub fn mountain() -> Self {
         Self(crate::MOUNTAIN_CRIT)
     }
