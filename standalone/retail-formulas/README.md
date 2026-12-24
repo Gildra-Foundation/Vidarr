@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[«Стрельба» · класс MID2, восемь талантов Sentinel и крит при попадании](HUNTER.md)
+
 [«Стрельба» · Bullseye, Master Marksman и проверка 96 комплектов](FINISH.md)
 
 [«Стрельба» · Small Game Hunter, Accuracy By Volume и Feathered Frenzy](VOLUME.md)
