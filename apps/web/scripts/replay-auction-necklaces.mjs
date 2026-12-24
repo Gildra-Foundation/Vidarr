@@ -7,6 +7,8 @@ import { archive, readMarket, prepareRegion, prepareReferences } from "./replay-
 import { auctionApplicationToken } from "../lib/wow/auctionBrowserData.ts";
 import { getAuctionItemReferences, nativeMatchesItemReference } from "../lib/wow/auctionItemReference.ts";
 import { auctionVariantKey } from "../lib/wow/auctionItemVariant.ts";
+import { normalizeGearCandidate } from "../lib/wow/gearCandidates.ts";
+import { variantEntity } from "../lib/wow/auctionGearDiscovery.ts";
 
 const read = (dir, name) => JSON.parse(readFileSync(join(dir, name + ".json")));
 const save = (dir, name, value) =>
@@ -43,9 +45,6 @@ async function capture(dir, region, ids) {
   save(dir, "neck.references", refs);
   console.log({ ids: ids.size, refs: refs.length });
 }
-
-import { normalizeGearCandidate } from "../lib/wow/gearCandidates.ts";
-import { variantEntity } from "../lib/wow/auctionGearDiscovery.ts";
 
 const context = {
   slotType: "NECK",
@@ -157,7 +156,8 @@ export function counts(lots) {
   return Object.fromEntries(Object.entries(Object.groupBy(lots, (x) => x.reason)).map(([k, v]) => [k, v.length]));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [dir = archive, mode = "audit"] = process.argv.slice(2);
+  const [dir, mode = "audit"] = process.argv.slice(2);
+  assert.ok(dir, "provide a replay output directory");
   const region = readMarket(),
     ids = necklaces(region);
   if (mode === "prepare") {

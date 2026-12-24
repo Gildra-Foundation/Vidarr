@@ -18,7 +18,7 @@ import { compareStreams, streamInputs } from "./replay-auction-socket-streams.mj
 const fixture = (name) => JSON.parse(readFileSync(join(archive, name + ".json")));
 const engine = "SimulationCraft 1210-01 · 18428cd";
 const gems = [240971, 240983];
-function measurements(raw) {
+export function measurements(raw) {
   assert.deepEqual(
     raw.map((d) => d.iterations),
     [100, 750],
@@ -29,7 +29,7 @@ function measurements(raw) {
     return m;
   });
 }
-function load(region) {
+export function loadRegionScores(region) {
   const refs = fixture("references"),
     proof = fixture("refs.scores");
   const prepared = prepareReferences(refs);
@@ -58,7 +58,7 @@ function load(region) {
   }
   for (const id of gems) scores.set("equipped/" + id, measurements(owned.scores[id]));
   assert.equal(scores.size, variants.size * 3 + 4);
-  return { variants, scores };
+  return { variants, scores, sha256: input.sha256, itemIds: new Set(base.variants.map((v) => v.itemId)) };
 }
 function receipt(option, gem, prices) {
   const purchases = option ? [auctionGearPurchase(option)] : [];
@@ -84,7 +84,16 @@ function receipt(option, gem, prices) {
     itemsCopper,
     totalCopper,
     consumables,
-    slots: option ? [{ slotType: "NECK", variantKey: option.variantKey, enchantId: 0, gemIds: [gem] }] : [],
+    slots: option
+      ? [
+          {
+            slotType: "NECK",
+            variantKey: option.variantKey,
+            enchantId: 0,
+            gemIds: gem ? [gem] : Array(option.candidate.variants[0].resolution.enhancements.socketCount).fill(0),
+          },
+        ]
+      : [],
     ownedChanges: !option && gem ? [{ slotType: "NECK", itemId: 273781, gems: [{ index: 0, itemId: gem }] }] : [],
   };
   return { purchases, itemsCopper, totalCopper, enhancement: { configuration } };
@@ -104,14 +113,16 @@ function rowsFor(market, prices, model) {
     rows.push({ option, configuration, result, cost, scores, gem, auction: option?.auctionId ?? 0 });
   }
   for (const lot of market.offers) {
-    if (![240948, 258911].includes(lot.itemId)) continue;
+    if (!model.itemIds.has(lot.itemId)) continue;
     const key = auctionVariantKey(lot),
       native = model.variants.get(key);
+    if (model.candidates && !model.candidates.has(key)) continue;
     const variant = resolvedAuctionVariant(lot, native, engine);
     assert.equal(native.itemClassId, 4);
     assert.equal(native.inventoryType, 2);
-    assert.ok(native.itemLevel >= 80 && native.requiredLevel <= 90 && native.metadataVersion === 3);
-    assert.deepEqual(native.enhancements.socketColors, [14, 0, 0]);
+    assert.ok(native.itemLevel > 0 && native.requiredLevel <= 90 && native.metadataVersion === 3);
+    const socket = native.itemLevel >= 80 && native.enhancements.socketCount > 0;
+    if (socket) assert.deepEqual(native.enhancements.socketColors, [14, 0, 0]);
     assert.equal(native.enhancements.requiredProfessionId, 0);
     const option = {
       id: String(lot.auctionId),
@@ -120,14 +131,15 @@ function rowsFor(market, prices, model) {
       quantity: lot.quantity,
       costCopper: lot.buyoutCopper,
       candidate: {
+        ...model.candidates?.get(key),
         slotType: "NECK",
         itemId: lot.itemId,
         itemClassId: 4,
-        constraints: { requiredLevel: native.requiredLevel },
+        constraints: model.candidates?.get(key)?.constraints ?? { requiredLevel: native.requiredLevel },
         variants: [variant],
       },
     };
-    for (const gem of [0, ...gems]) add(option, gem);
+    for (const gem of socket ? [0, ...gems] : [0]) add(option, gem);
   }
   for (const gem of gems) add(null, gem);
   return rows;
@@ -196,8 +208,13 @@ function rank(rows, mode, scores) {
   };
 }
 
-export function confirmRegion(region, summary, confirmation = fixture("region.confirm")) {
-  assert.equal(confirmation.sha256, prepareRegion(region).sha256);
+export function confirmRegion(
+  region,
+  summary,
+  confirmation = fixture("region.confirm"),
+  model = loadRegionScores(region),
+) {
+  assert.equal(confirmation.sha256, model.sha256);
   const keys = [
     ...new Set(summary.flatMap((r) => r.ranks.flatMap((row) => [row.mode + "/0", ...row.shortlist]))),
   ].sort();
@@ -209,7 +226,6 @@ export function confirmRegion(region, summary, confirmation = fixture("region.co
       return [key, m];
     }),
   );
-  const model = load(region);
   return summary.flatMap(({ realm, ranks }) => {
     const market = region.realms.get(realm);
     const rows = rowsFor(market, region.prices, model);
@@ -240,10 +256,13 @@ export function confirmRegion(region, summary, confirmation = fixture("region.co
 
 // Replay adaptive production refinement against the native measurements.
 // The all-five confirmation above is an independent diagnostic.
-export async function decisions(region, summary) {
-  const model = load(region),
-    confirmed = fixture("region.confirm");
-  assert.equal(confirmed.sha256, prepareRegion(region).sha256);
+export async function decisions(
+  region,
+  summary,
+  confirmed = fixture("region.confirm"),
+  model = loadRegionScores(region),
+) {
+  assert.equal(confirmed.sha256, model.sha256);
   const output = [];
   const now = Date.now;
   try {
@@ -303,8 +322,7 @@ export async function decisions(region, summary) {
   }
   return output;
 }
-export function replayRegion(region) {
-  const model = load(region);
+export function rankRegion(region, model) {
   const summary = [];
   for (const market of region.realms.values()) {
     const rows = rowsFor(market, region.prices, model);
@@ -314,6 +332,11 @@ export function replayRegion(region) {
       ranks: ["empty", "equipped"].map((mode) => rank(rows, mode, model.scores)),
     });
   }
+  return summary;
+}
+export function replayRegion(region) {
+  const model = loadRegionScores(region);
+  const summary = rankRegion(region, model);
   const domain = socketDomain("equipped"),
     streams = streamInputs(domain);
   for (const id of gems) assert.deepEqual(model.scores.get("equipped/" + id)[1], streams.original.get(id));
