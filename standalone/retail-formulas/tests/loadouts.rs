@@ -242,6 +242,20 @@ fn sentinel_audit_tracks_the_combat_parser() {
         .next()
         .unwrap();
     assert_eq!(ranks, selected(&decode_simc(254, both).unwrap()));
+    let class = include_str!("marks_class_trace.txt")
+        .split_whitespace()
+        .next()
+        .unwrap();
+    let trees = |b: &retail_formulas::loadout::Loadout| {
+        b.active
+            .iter()
+            .filter(|x| matches!(x.talent().tree, 1 | 2))
+            .map(|x| (x.talent().entry, x.rank()))
+            .collect::<BTreeMap<_, _>>()
+    };
+    let chosen = trees(&build);
+    assert_eq!(chosen, trees(&decode_simc(254, class).unwrap()));
+    assert!(chosen.keys().all(|entry| !gaps.unsupported.contains(entry)));
     assert!(Sentinel::decode(both).is_ok());
     assert!(Sentinel::decode(code).is_err());
     for line in include_str!("explosive_trace.txt")
@@ -251,6 +265,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
         .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volume_trace.txt").lines())
         .chain(include_str!("finish_trace.txt").lines())
+        .chain(include_str!("marks_class_trace.txt").lines())
     {
         let code = line.split_whitespace().next().unwrap();
         let gaps = Sentinel::coverage(&decode_simc(254, code).unwrap());

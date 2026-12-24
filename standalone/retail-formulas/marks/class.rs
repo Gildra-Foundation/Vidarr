@@ -121,3 +121,41 @@ impl Class {
         Ok(f)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn class_ranks_and_target_modifiers() {
+        for rank in [1, 2] {
+            let f = Class::take(&mut vec![
+                (126443, 1),
+                (126447, rank),
+                (126450, 1),
+                (126453, 1),
+                (126460, rank),
+                (126473, rank),
+                (136677, 1),
+            ])
+            .factors()
+            .unwrap();
+            assert_eq!(f.agility, 1.03);
+            assert_eq!(f.haste, 1. + 0.01 * f64::from(rank));
+            assert_eq!(f.rating, 1. + 0.02 * f64::from(rank));
+            assert_eq!(f.crit, 0.02 * f64::from(rank));
+            assert_eq!(f.auto, 1.25);
+            assert_eq!(f.aimed, 1.10);
+            let u = f.unnatural.unwrap();
+            assert_eq!(u.factor(20.), 1.10);
+            assert_eq!(u.factor(19.999), 1.10 * 1.0476);
+        }
+    }
+
+    #[test]
+    fn keep_unknown_entries_and_bad_ranks_for_the_coverage_report() {
+        let mut entries = vec![(126460, 3), (126443, 2), (135710, 3), (117555, 1)];
+        let before = entries.clone();
+        assert_eq!(Class::take(&mut entries), Class::default());
+        assert_eq!(entries, before);
+    }
+}
