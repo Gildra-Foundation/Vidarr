@@ -197,6 +197,10 @@ def sample(sim, cache, index, n, seed, pieces=0, neck=False):
             raise ValueError("Unexpected jewelry effect")
     if weapon(p["gear"]["main_hand"]) != bow:
         raise ValueError("Stale bow")
+    return breakdown(p, bow, n, seed, venom_sources(cache, bow, pieces) > 0)
+
+
+def breakdown(p, bow, n, seed, venom):
     d = p["collected_data"]["dps"]
     parts = dict.fromkeys(NAMES, 0.0)
     for s in p["stats"]:
@@ -208,7 +212,7 @@ def sample(sim, cache, index, n, seed, pieces=0, neck=False):
     if abs(sum(parts.values()) - d["mean"]) > 1e-6 or not all(parts.values()):
         raise ValueError(parts)
     buffs = [x for x in p["buffs"] if x.get("spell") == 1307910]
-    if len(buffs) != int(venom_sources(cache, bow, pieces) > 0):
+    if len(buffs) != int(venom):
         raise ValueError(("Unexpected Venomcursed effects", bow["id"], len(buffs)))
     return dict(
         id=bow["id"],

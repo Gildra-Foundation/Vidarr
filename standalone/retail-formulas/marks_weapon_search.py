@@ -89,6 +89,11 @@ def rust(cache, keys, n, seed, *, sources=False, pieces=0, neck=False):
                     [
                         w.venom_sources(cache, b, pieces),
                         int(neck),
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
                         b["weapon_sum"],
                         *w.totals(cache, b),
                         *tier_ids(cache, pieces),
@@ -96,6 +101,10 @@ def rust(cache, keys, n, seed, *, sources=False, pieces=0, neck=False):
                 )
             )
         )
+    return score_lines(lines, n, seed, sources)
+
+
+def score_lines(lines, n, seed, sources):
     output = subprocess.check_output(
         [
             "target/release/examples/marks_weapons",
@@ -111,10 +120,14 @@ def rust(cache, keys, n, seed, *, sources=False, pieces=0, neck=False):
     records = []
     for line in output.splitlines():
         if sources:
-            grants, uptime, *parts = map(float, line.split())
+            grants, uptime, lining_grants, lining_uptime, *parts = map(
+                float, line.split()
+            )
             records.append(
                 dict(
                     grants=grants,
+                    lining_grants=lining_grants,
+                    lining_uptime=lining_uptime,
                     uptime=uptime,
                     dps=sum(parts),
                     sources=dict(zip(w.NAMES, parts, strict=True)),
@@ -125,7 +138,7 @@ def rust(cache, keys, n, seed, *, sources=False, pieces=0, neck=False):
             if int(count) != n:
                 raise ValueError("Unexpected model count")
             records.append(dict(seed=seed, n=n, dps=float(dps), se=float(se)))
-    if len(records) != len(keys):
+    if len(records) != len(lines):
         raise ValueError("Missing candidate")
     return records
 
@@ -157,9 +170,21 @@ def replay(data, cache, pieces=0, neck=False, close=False):
         or data.get("pieces", 0) != pieces
     ):
         raise ValueError("Different equipment")
-    for method, seed in streams(pieces, neck, close).items():
+    keys = range(int(close), len(w.BOWS))
+    return audit_search(
+        data,
+        keys,
+        streams(pieces, neck, close),
+        lambda k: w.BOWS[k],
+        lambda keys, n, seed: rust(cache, keys, n, seed, pieces=pieces, neck=neck),
+    )
+
+
+def audit_search(data, keys, seeds, identifier, score):
+    data = data.copy()
+    for method, seed in seeds.items():
         r = data[method]
-        if list(r["scores"]) != list(map(str, range(int(close), len(w.BOWS)))):
+        if list(r["scores"]) != list(map(str, keys)):
             raise ValueError("Invalid candidate order")
         scores = {int(k): v for k, v in r["scores"].items()}
         if (
@@ -177,14 +202,12 @@ def replay(data, cache, pieces=0, neck=False, close=False):
         if method == "reference":
             for k, row in scores.items():
                 if (row["id"], row["seed"], row["n"]) != (
-                    w.BOWS[k],
-                    seed + k - int(close),
+                    identifier(k),
+                    seed + keys.index(k),
                     3000,
                 ):
                     raise ValueError("Wrong reference sample")
-        elif list(scores.values()) != rust(
-            cache, list(scores), TRIALS, seed - 1, pieces=pieces, neck=neck
-        ):
+        elif list(scores.values()) != score(list(scores), TRIALS, seed - 1):
             raise ValueError("Model changed")
         data[method] = dict(r, scores=scores)
         audit(r["final"], BUDGETS, seed + len(scores))
@@ -195,17 +218,21 @@ def replay(data, cache, pieces=0, neck=False, close=False):
             r["screen_seconds"],
             r["total_seconds"],
         )
-    return measure(data["model"], data["reference"], int(close))
+    return measure(data["model"], data["reference"], keys[0])
 
 
 def compare(actual, reference, pieces=0, neck=False):
+    return compare_controls(actual, reference, w.SEED + w.control_offset(pieces, neck))
+
+
+def compare_controls(actual, reference, seed):
     errors = []
     gains = []
     for i, (a, b, ident) in enumerate(zip(actual, reference, w.BOWS, strict=True)):
         if (b["id"], b["n"], b["seed"]) != (
             ident,
             w.N,
-            w.SEED + w.control_offset(pieces, neck) + i,
+            seed + i,
         ):
             raise ValueError("Wrong control")
         for row in (a, b):

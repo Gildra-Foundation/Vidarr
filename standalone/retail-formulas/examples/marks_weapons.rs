@@ -4,7 +4,7 @@ mod damage;
 use damage::Sources;
 use retail_combat::{Encounter, Phase};
 use retail_formulas::{
-    marks::{batch, Plan, Race, Sentinel},
+    marks::{batch, ArmorEffects, Plan, Race, Sentinel},
     mid2::VenomSources,
     ratings::Ratings,
 };
@@ -48,13 +48,27 @@ fn main() -> Result<(), String> {
             .map(str::parse)
             .collect::<Result<_, _>>()
             .map_err(|_| "invalid number")?;
-        let [sources, necklace, weapon, agi, c, h, m, v, ref items @ ..] = row[..] else {
+        let [sources, necklace, mail, ring1, ring2, colors, linings, weapon, agi, c, h, m, v, ref items @ ..] =
+            row[..]
+        else {
             return Err("invalid equipment".into());
         };
         let ratings = Ratings::secondary([c, h, m, v].map(f64::from));
+        let armor = ArmorEffects {
+            full_mail: match mail {
+                0 => false,
+                1 => true,
+                _ => return Err("invalid mail flag".into()),
+            },
+            rings: [ring1, ring2].map(|x| (x != 0).then_some(x)),
+            diamond_colors: colors.try_into().map_err(|_| "invalid diamond")?,
+            linings_331: linings.try_into().map_err(|_| "invalid lining count")?,
+        };
         let plan = match (sources, necklace) {
-            (0, 0) => Plan::sentinel_bow_for(agi, weapon, ratings, 40., build, Race::Dwarf),
-            (0..=2, 0..=1) => Plan::venomcursed_344(
+            (0, 0) if mail == 0 && [ring1, ring2, colors, linings] == [0; 4] => {
+                Plan::sentinel_bow_for(agi, weapon, ratings, 40., build, Race::Dwarf)
+            }
+            (0..=2, 0..=1) => Plan::equipped_bow(
                 agi,
                 weapon,
                 ratings,
@@ -65,6 +79,7 @@ fn main() -> Result<(), String> {
                     armor_and_weapon: sources as u8,
                     necklace: necklace == 1,
                 },
+                armor,
             ),
             _ => return Err("unsupported effect count".into()),
         };
@@ -78,6 +93,7 @@ fn main() -> Result<(), String> {
         let rows = retail_combat::batch::evaluate(&plans, workers, |plan| {
             let mut out = Sources::default();
             let (mut applications, mut uptime) = (0u64, 0u64);
+            let (mut grants, mut duration) = (0u64, 0u64);
             for trial in 0..n {
                 let mut actor = plan.start(7).with_channel_lag(seed, trial);
                 fight
@@ -86,11 +102,15 @@ fn main() -> Result<(), String> {
                 let (a, t) = actor.venom_counts(120000);
                 applications += u64::from(a);
                 uptime += t;
+                let (g, d) = actor.lining_counts(120000);
+                grants += u64::from(g);
+                duration += d;
             }
-            Ok::<_, String>((applications, uptime, out))
+            Ok::<_, String>((applications, uptime, grants, duration, out))
         })?;
-        for (a, t, out) in rows {
+        for (a, t, g, d, out) in rows {
             print!("{} {}", a as f64 / n as f64, t as f64 / (1200. * n as f64));
+            print!(" {} {}", g as f64 / n as f64, d as f64 / (1200. * n as f64));
             for x in out.0 {
                 print!(" {}", x / (120. * n as f64))
             }
