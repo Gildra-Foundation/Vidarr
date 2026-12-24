@@ -248,5 +248,30 @@
       "dps": 27929.140181021798,
       "se": 6.863285535297368
     }
+  },
+  {
+    "meta": {
+      "build": "hero_seven",
+      "ratings": [
+        295,
+        685,
+        765,
+        725,
+        225
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAYgZQsAkZwGAAAAAAAAYGzYmFzYmZMDGTzYwYbZmZmZmZmZWYmlBzAAAGzMjBA22gBYjZ2mxA",
+      "seed": 212000010,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000010,
+      "dps": 29381.317115774196,
+      "se": 7.530788649114246
+    }
   }
 ]
