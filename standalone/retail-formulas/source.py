@@ -359,3 +359,50 @@ def hunt_rating(sim, dbc):
         rating=round(float(coefficient) * budget * multiplier),
         mastery_share=races.count("HUMANOID") / len(races),
     )
+
+
+def mid1_trinkets(sim):
+    level = 289
+
+    def spell(key):
+        return item_spell(sim, key, level)
+
+    def duration(raw):
+        return int(re.search(r"Duration\s+: (\d+) seconds", raw)[1]) * 1000
+
+    def item(key, driver, buff):
+        raw = spell(driver)
+        value = float(
+            re.search(r"Scaled Value: ([\d.]+) .*Trigger Spell: " + str(buff), raw)[1]
+        )
+        rate = float(re.search(r"Real PPM\s+: ([\d.]+)$", raw, re.M)[1])
+        if "White Melee, Yellow Melee" not in raw or ("Periodic" in raw) != (
+            key == 249343
+        ):
+            raise ValueError(driver)
+        return dict(
+            id=key,
+            level=level,
+            driver=driver,
+            value=value,
+            rate=rate,
+            duration=duration(spell(buff)),
+        )
+
+    gaze = item(249343, 1256896, 1266686)
+    window = spell(1266686)
+    essence = spell(1266687)
+    if (
+        "Periodic Refresh Extends Duration" not in window
+        or "Rating: Crit " not in spell(1262753)
+    ):
+        raise ValueError("Check trinket rules")
+    gaze.update(
+        icd=round(
+            1000 * float(re.search(r"Internal Cooldown: ([\d.]+) seconds", window)[1])
+        ),
+        cap=int(re.search(r"Stacks\s+: (\d+) maximum", essence)[1]),
+        strength_duration=duration(essence),
+    )
+    heart = item(249342, 1251822, 1262753)
+    return dict(revision=REVISION, gaze=gaze, heart=heart)

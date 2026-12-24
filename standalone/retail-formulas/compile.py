@@ -211,6 +211,28 @@ def emit(out):
         print(s, file=out)
 
     emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
+    trinkets = json.loads((ROOT / "mid1_trinkets.json").read_text())
+    if trinkets["revision"] != manifest["revision"]:
+        raise ValueError("Mixed trinket data")
+    for name in ("heart", "gaze"):
+        item = trinkets[name]
+        if (
+            min(item["duration"], item["value"], item["rate"]) <= 0
+            or item["duration"] % 1000
+        ):
+            raise ValueError(item)
+        line(
+            "pub const "
+            + name.upper()
+            + ":trinkets::Rule=trinkets::Rule{{id:{id},level:{level},driver:{driver},rate:{rate},value:{value},duration:{duration}}};".format(
+                **item
+            )
+        )
+    line(
+        "pub const GAZE_ICD:u64={icd};pub const ESSENCE_DURATION:u64={strength_duration};pub const ESSENCE_CAP:usize={cap};".format(
+            **trinkets["gaze"]
+        )
+    )
     weapons = json.loads((ROOT / "weapon_ratings.json").read_text())
     if (weapons["revision"], weapons["level"]) != (
         manifest["revision"],

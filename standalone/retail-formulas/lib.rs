@@ -359,6 +359,7 @@ fn starter_index_agrees_with_eligible_rows_in_all_specs() {
 pub mod critical;
 pub mod enchants;
 pub mod fury;
+pub mod trinkets;
 
 /// Compile one modifier for a group only if every attack has the same value.
 /// Reject absent effects and changed targeting instead of borrowing the first hit.

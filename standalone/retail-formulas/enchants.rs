@@ -67,7 +67,7 @@ impl Proc {
     pub fn new(seed: u64, trial: u64, rule: RatingProc) -> Self {
         Self::for_trigger(seed, trial, rule.trigger)
     }
-    fn for_trigger(seed: u64, trial: u64, trigger: u32) -> Self {
+    pub(crate) fn for_trigger(seed: u64, trial: u64, trigger: u32) -> Self {
         Self {
             rng: Stream::new(seed ^ 0x454e434800000000 ^ u64::from(trigger), trial),
             timer: Default::default(),
@@ -83,7 +83,12 @@ impl Proc {
     pub fn hunt(&mut self, now: Ms) -> Result<bool, retail_combat::Error> {
         self.trigger(crate::HUNT.rate, crate::HUNT.duration, now)
     }
-    fn trigger(&mut self, rate: f64, duration: Ms, now: Ms) -> Result<bool, retail_combat::Error> {
+    pub(crate) fn trigger(
+        &mut self,
+        rate: f64,
+        duration: Ms,
+        now: Ms,
+    ) -> Result<bool, retail_combat::Error> {
         if !self
             .timer
             .attempt(now, rate, 0, true, |p| self.rng.roll(p))?

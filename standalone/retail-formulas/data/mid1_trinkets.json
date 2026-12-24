@@ -1,0 +1,22 @@
+{
+  "revision": "18428cd",
+  "gaze": {
+    "id": 249343,
+    "level": 289,
+    "driver": 1256896,
+    "value": 27.23422,
+    "rate": 2.0,
+    "duration": 12000,
+    "icd": 750,
+    "cap": 20,
+    "strength_duration": 12000
+  },
+  "heart": {
+    "id": 249342,
+    "level": 289,
+    "driver": 1251822,
+    "value": 757.185,
+    "rate": 2.0,
+    "duration": 12000
+  }
+}
