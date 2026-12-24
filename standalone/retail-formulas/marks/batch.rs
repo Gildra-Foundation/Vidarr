@@ -31,7 +31,7 @@ struct Apply<'a> {
     end: Ms,
     candidates: &'a mut [Candidate],
     unsupported: bool,
-    bleeds: Vec<Option<finish::Bleed>>,
+    residuals: Vec<Option<finish::Residuals>>,
 }
 impl Sink for Apply<'_> {
     fn record(&mut self, now: Ms, event: Event) {
@@ -54,13 +54,13 @@ impl Sink for Apply<'_> {
         };
         // Preserve the single-candidate multiplication and summation order,
         // including the mark multiplier captured at launch.
-        for (c, b) in self.candidates.iter_mut().zip(&mut self.bleeds) {
+        for (c, b) in self.candidates.iter_mut().zip(&mut self.residuals) {
             let mut amount = c.damage[index] * event.amount;
             amount *= c.crit[finish::state(event.spell)][finish::kind(event.spell)];
             if let Some(p) = &c.finish {
-                if let Some(bleed) = b {
-                    if bleed
-                        .drain(now, self.end, |x| {
+                if let Some(dots) = b {
+                    if dots
+                        .drain(now, self.end, |_, x| {
                             c.total += x;
                             Ok(())
                         })
@@ -164,24 +164,23 @@ pub fn score(
             end: fight.duration(),
             candidates: &mut candidates,
             unsupported: false,
-            bleeds: Vec::new(),
+            residuals: Vec::new(),
         };
         for trial in 0..count {
-            sink.bleeds.clear();
-            sink.bleeds.extend(sink.candidates.iter().map(|c| {
-                c.finish
-                    .as_ref()
-                    .and_then(|f| f.bleed)
-                    .map(|cfg| finish::Bleed::new(cfg, seed, trial))
-            }));
+            sink.residuals.clear();
+            sink.residuals.extend(
+                sink.candidates
+                    .iter()
+                    .map(|c| c.finish.as_ref().and_then(|f| f.residuals(seed, trial))),
+            );
             let mut actor = group.timeline.start(7).with_channel_lag(seed, trial);
             fight.run(&mut actor, &mut sink)?;
             if sink.unsupported {
                 return Err(Error::Unsupported);
             }
-            for (c, b) in sink.candidates.iter_mut().zip(&mut sink.bleeds) {
-                if let Some(bleed) = b {
-                    bleed.drain(fight.duration() - 1, fight.duration(), |x| {
+            for (c, b) in sink.candidates.iter_mut().zip(&mut sink.residuals) {
+                if let Some(dots) = b {
+                    dots.drain(fight.duration() - 1, fight.duration(), |_, x| {
                         c.total += x;
                         Ok(())
                     })?;

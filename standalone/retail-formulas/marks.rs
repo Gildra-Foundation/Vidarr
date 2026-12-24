@@ -646,7 +646,7 @@ impl Plan {
             None
         };
         let finish = build
-            .filter(|b| b.bullseye || b.master || b.hero.stars)
+            .filter(|b| b.bullseye || b.master || b.hero.stars || b.hero.armaments)
             .map(|b| {
                 finish::Finish::new(
                     b,
@@ -751,14 +751,11 @@ impl Plan {
         })
     }
 
-    fn bleed(&self, seed: u64, trial: u64) -> Option<finish::Bleed> {
+    fn residuals(&self, seed: u64, trial: u64) -> Option<finish::Residuals> {
         if self.batch {
             return None;
         }
-        self.finish
-            .as_ref()?
-            .bleed
-            .map(|cfg| finish::Bleed::new(cfg, seed, trial))
+        self.finish.as_ref()?.residuals(seed, trial)
     }
     pub fn start(&self, source: Unit) -> Marks<'_> {
         Marks {
@@ -770,7 +767,8 @@ impl Plan {
                 .as_ref()
                 .and_then(|p| p.stars)
                 .map(StackRule::start),
-            bleed: self.bleed(0, 0),
+            residuals: self.residuals(0, 0),
+            armament_deposits: None,
             deposits: None,
             source,
             focus: self.max_focus,
@@ -822,7 +820,8 @@ pub struct Marks<'a> {
     bullseye: finish::Bullseye,
     stars: Option<TimedStacks>,
     star_delay: Option<Stream>,
-    bleed: Option<finish::Bleed>,
+    residuals: Option<finish::Residuals>,
+    armament_deposits: Option<&'a [(Ms, f64)]>,
     deposits: Option<&'a [(Ms, f64)]>,
     next_auto: Option<Ms>,
     plan: &'a Plan,
@@ -897,7 +896,7 @@ impl<'a> Marks<'a> {
         self.quiver_proc.rng = Stream::new(seed ^ 473523, trial);
         self.surge_proc.rng = Stream::new(seed ^ 391559, trial);
         self.lock_proc.rng = Stream::new(seed ^ 194595, trial);
-        self.bleed = self.plan.bleed(seed, trial);
+        self.residuals = self.plan.residuals(seed, trial);
         self.lag = Some(Stream::new(seed, trial));
         if self.stars.is_some() {
             self.star_delay = Some(Stream::new(seed ^ 1253750, trial));
@@ -1444,7 +1443,11 @@ impl Actor for Marks<'_> {
             self.casting.map(|(t, _)| t),
             self.pending.next_event(),
             self.stars.as_ref().and_then(TimedStacks::next_event),
-            self.bleed.as_ref().and_then(finish::Bleed::next_event),
+            self.residuals
+                .as_ref()
+                .and_then(finish::Residuals::next_event),
+            self.armament_deposits
+                .and_then(|rows| rows.first().map(|x| x.0)),
             self.deposits.and_then(|rows| rows.first().map(|x| x.0)),
             self.dot.as_ref().and_then(|d| d.next_tick()),
             self.ground.as_ref().and_then(PulseTrain::next_tick),

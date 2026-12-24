@@ -5,7 +5,7 @@ use retail_formulas::{
 };
 
 #[derive(Default)]
-struct Sources([f64; 10]);
+struct Sources([f64; 11]);
 impl Sink for Sources {
     fn record(&mut self, _: Ms, e: Event) {
         let index = match e.spell {
@@ -19,6 +19,7 @@ impl Sink for Sources {
             260247 => 7,
             269576 => 8,
             1253733 => 9,
+            1253836 => 10,
             _ => panic!("unexpected source {}", e.spell),
         };
         self.0[index] += e.amount;
@@ -35,16 +36,23 @@ fn compare(data: &str, cases: usize) {
     }])
     .unwrap();
     let mut ok = true;
-    let count = if data
-        .lines()
-        .next()
-        .unwrap()
-        .ends_with(",lunar_storm,dps,se")
-    {
-        10
-    } else {
-        9
-    };
+    let names = [
+        "auto_shot",
+        "arcane_shot",
+        "steady_shot",
+        "aimed_shot",
+        "rapid_fire",
+        "explosive_shot",
+        "kill_shot",
+        "volley",
+        "master_marksman",
+        "lunar_storm",
+        "sanctified_armaments",
+    ];
+    let columns = data.lines().next().unwrap().split(',').collect::<Vec<_>>();
+    let count = columns.len() - 13;
+    assert_eq!(&columns[11..11 + count], &names[..count]);
+    assert_eq!(&columns[11 + count..], &["dps", "se"]);
     let dps = 11 + count;
     for line in data.lines().skip(1) {
         let row: Vec<_> = line.split(',').collect();
@@ -117,4 +125,9 @@ fn moon_sources() {
 #[test]
 fn storm_sources() {
     compare(include_str!("marks_storm.csv"), 6)
+}
+
+#[test]
+fn armaments_sources() {
+    compare(include_str!("marks_armaments.csv"), 6)
 }

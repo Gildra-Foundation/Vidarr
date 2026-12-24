@@ -2,6 +2,7 @@
 use super::*;
 
 pub const BLEED: u32 = 269576;
+const ARMAMENTS: u32 = 1253836;
 // Private event headers only, stripped before publishing individual hits.
 // All internal source keys fit in bits 0..17. Bits 18..24 hold
 // Stargazer, 25..29 Bullseye, 30 Trueshot at release, 31 at impact.
@@ -61,7 +62,8 @@ struct Scale {
 pub(super) struct Finish {
     buff: Option<Buff>,
     pub stars: Option<StackRule>,
-    pub bleed: Option<Residual>,
+    bleed: Option<Residual>,
+    armaments: Option<(Residual, f64)>,
     scales: Box<[[[Scale; 32]; 2]; 4]>,
 }
 
@@ -155,23 +157,18 @@ impl Finish {
                 .ok_or(Error::Unavailable)?
                 .value
                 / 100.;
-            let duration = duration(BLEED)?;
-            let interval = (get(BLEED)?
-                .effects
-                .iter()
-                .find(|e| e.index == 1)
+            Some(Residual::read(BLEED, unnatural)?)
+        } else {
+            None
+        };
+        let armaments = if build.hero.armaments {
+            let percent = get(1253831)?
+                .effects()
+                .find(|e| e.effect.index == 1 && e.effect.op == Op::Fraction)
                 .ok_or(Error::Unavailable)?
-                .period
-                * 1000.)
-                .round() as Ms;
-            if interval == 0 || duration == 0 || duration % interval != 0 {
-                return Err(Error::Duration);
-            }
-            Some(Residual {
-                unnatural,
-                interval,
-                ticks: u32::try_from(duration / interval).map_err(|_| Error::Duration)?,
-            })
+                .raw()
+                / 100.;
+            Some((Residual::read(ARMAMENTS, None)?, percent))
         } else {
             None
         };
@@ -200,7 +197,19 @@ impl Finish {
             buff,
             stars,
             bleed,
+            armaments,
             scales,
+        })
+    }
+    pub fn residuals(&self, seed: u64, trial: u64) -> Option<Residuals> {
+        if self.bleed.is_none() && self.armaments.is_none() {
+            return None;
+        }
+        Some(Residuals {
+            bleed: self.bleed.map(|cfg| Periodic::new(cfg, seed, trial, BLEED)),
+            armaments: self
+                .armaments
+                .map(|(cfg, _)| Periodic::new(cfg, seed, trial, ARMAMENTS)),
         })
     }
     pub fn resolve(
@@ -208,7 +217,7 @@ impl Finish {
         id: u32,
         amount: f64,
         now: Ms,
-        bleed: Option<&mut Bleed>,
+        residuals: Option<&mut Residuals>,
     ) -> Result<f64, Error> {
         let auto = base(id) == 75;
         let s =
@@ -219,7 +228,25 @@ impl Finish {
             f64::from((id & STAR_MASK) >> STAR_SHIFT)
         };
         let adjusted = amount * (s.factor + n * s.star_factor);
-        if let Some(b) = bleed.filter(|_| !auto && base(id) != storm::KEY) {
+        let Some(residuals) = residuals else {
+            return Ok(adjusted);
+        };
+        if base(id) == 257045 {
+            // Every Rapid Fire hit deposits damage. The refresh is linear in
+            // the hit amount, so the conditional expectation is sufficient.
+            if let (Some((_, fraction)), Some(dot)) = (self.armaments, &mut residuals.armaments) {
+                let delay = dot.delay.delay(30, 5, 1, Ms::MAX);
+                dot.queue.schedule(
+                    now.checked_add(delay).ok_or(Error::Duration)?,
+                    adjusted * fraction,
+                )?;
+            }
+        }
+        if let Some(b) = residuals
+            .bleed
+            .as_mut()
+            .filter(|_| !auto && base(id) != storm::KEY)
+        {
             if b.crit.roll(s.chance) {
                 let delay = b.delay.delay(30, 5, 1, Ms::MAX);
                 b.queue.schedule(
@@ -260,7 +287,70 @@ impl Bullseye {
     }
 }
 
-pub(super) struct Bleed {
+impl Residual {
+    fn read(id: u32, unnatural: Option<class::Unnatural>) -> Result<Self, Error> {
+        let data = spell(id).ok_or(Error::Unavailable)?;
+        let Some(Lifetime::Finite(duration)) = data.timing.duration else {
+            return Err(Error::Unavailable);
+        };
+        let interval = (data
+            .effects
+            .iter()
+            .find(|e| e.index == 1)
+            .ok_or(Error::Unavailable)?
+            .period
+            * 1000.)
+            .round() as Ms;
+        if interval == 0 || duration == 0 || duration % interval != 0 {
+            return Err(Error::Duration);
+        }
+        Ok(Self {
+            unnatural,
+            interval,
+            ticks: u32::try_from(duration / interval).map_err(|_| Error::Duration)?,
+        })
+    }
+}
+
+// Both the single-actor and batched paths settle the same ordered stream.
+// Never drain one effect to the end of the fight before the other one.
+pub(super) struct Residuals {
+    bleed: Option<Periodic>,
+    armaments: Option<Periodic>,
+}
+impl Residuals {
+    pub fn next_event(&self) -> Option<Ms> {
+        let a = self.bleed.as_ref().and_then(Periodic::next_event);
+        let b = self.armaments.as_ref().and_then(Periodic::next_event);
+        match (a, b) {
+            (Some(a), Some(b)) => Some(a.min(b)),
+            (a, b) => a.or(b),
+        }
+    }
+    pub fn drain(
+        &mut self,
+        through: Ms,
+        end: Ms,
+        mut emit: impl FnMut(u32, f64) -> Result<(), Error>,
+    ) -> Result<(), Error> {
+        if self.armaments.is_none() {
+            if let Some(dot) = &mut self.bleed {
+                dot.drain(through, end, |v| emit(BLEED, v))?;
+            }
+            return Ok(());
+        }
+        while let Some(t) = self.next_event().filter(|&t| t <= through) {
+            if let Some(dot) = &mut self.bleed {
+                dot.drain(t, end, |v| emit(BLEED, v))?;
+            }
+            if let Some(dot) = &mut self.armaments {
+                dot.drain(t, end, |v| emit(ARMAMENTS, v))?;
+            }
+        }
+        Ok(())
+    }
+}
+struct Periodic {
     config: Residual,
     queue: Pending<f64, 8>,
     crit: Stream,
@@ -269,13 +359,13 @@ pub(super) struct Bleed {
     remaining: u32,
     amount: f64,
 }
-impl Bleed {
-    pub fn new(config: Residual, seed: u64, trial: u64) -> Self {
+impl Periodic {
+    fn new(config: Residual, seed: u64, trial: u64, id: u32) -> Self {
         Self {
             config,
             queue: Pending::default(),
             crit: Stream::new(seed ^ 260309, trial),
-            delay: Stream::new(seed ^ BLEED as u64, trial),
+            delay: Stream::new(seed ^ u64::from(id), trial),
             next: None,
             remaining: 0,
             amount: 0.,
@@ -345,9 +435,11 @@ impl<'a> Marks<'a> {
                 && (explosive == 0 || explosive >= 15000))
     }
 
-    /// Trace diagnostic. Entries are delayed residual applications in time order.
-    pub fn replay_bleed(mut self, applications: &'a [(Ms, f64)]) -> Self {
-        self.deposits = Some(applications);
+    /// Trace diagnostic. Replace both generated application streams with
+    /// their delayed native amounts, including any empty series.
+    pub fn replay_residuals(mut self, bleed: &'a [(Ms, f64)], armaments: &'a [(Ms, f64)]) -> Self {
+        self.deposits = Some(bleed);
+        self.armament_deposits = Some(armaments);
         self
     }
     pub fn bullseye_stacks(&self) -> u16 {
@@ -361,19 +453,23 @@ impl<'a> Marks<'a> {
         out: &mut Output<'_, S>,
     ) -> Result<(), Error> {
         self.bullseye.expire(now);
-        if let Some(b) = &mut self.bleed {
-            b.drain(now, end, |amount| {
+        if let Some(b) = &mut self.residuals {
+            b.drain(now, end, |spell, amount| {
                 out.emit(Event {
                     source: self.source,
                     target,
                     kind: Kind::Damage,
-                    spell: BLEED,
+                    spell,
                     amount,
                 })
             })?;
-            if let Some(rows) = &mut self.deposits {
+            for (rows, dot) in [
+                (&mut self.deposits, &mut b.bleed),
+                (&mut self.armament_deposits, &mut b.armaments),
+            ] {
+                let Some(rows) = rows else { continue };
                 while let Some(&(t, amount)) = rows.first().filter(|x| x.0 == now) {
-                    b.apply(t, amount)?;
+                    dot.as_mut().ok_or(Error::Unavailable)?.apply(t, amount)?;
                     *rows = &rows[1..];
                 }
             }
@@ -399,12 +495,12 @@ impl<'a> Marks<'a> {
             self.bullseye.hit(now, w, event.spell, p)?;
             event.spell |= star_header(self.stargazer_stacks());
             if !self.plan.batch {
-                let bleed = if self.deposits.is_none() {
-                    self.bleed.as_mut()
+                let residuals = if self.deposits.is_none() && self.armament_deposits.is_none() {
+                    self.residuals.as_mut()
                 } else {
                     None
                 };
-                event.amount = p.resolve(event.spell, event.amount, now, bleed)?;
+                event.amount = p.resolve(event.spell, event.amount, now, residuals)?;
             }
         }
         if !self.plan.batch {
@@ -468,8 +564,61 @@ mod tests {
     }
 
     #[test]
+    fn interleaved_residuals_preserve_order_and_expire_independently() {
+        let mut r = Residuals {
+            bleed: Some(Periodic::new(
+                Residual::read(BLEED, None).unwrap(),
+                1,
+                0,
+                BLEED,
+            )),
+            armaments: Some(Periodic::new(
+                Residual::read(ARMAMENTS, None).unwrap(),
+                1,
+                0,
+                ARMAMENTS,
+            )),
+        };
+        r.bleed.as_mut().unwrap().queue.schedule(10, 30.).unwrap();
+        r.armaments
+            .as_mut()
+            .unwrap()
+            .queue
+            .schedule(10, 120.)
+            .unwrap();
+        let mut events = vec![];
+        r.drain(5009, 7000, |id, v| {
+            events.push((id, v));
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(
+            events,
+            [
+                (ARMAMENTS, 20.),
+                (BLEED, 10.),
+                (ARMAMENTS, 20.),
+                (ARMAMENTS, 20.),
+                (BLEED, 10.),
+                (ARMAMENTS, 20.)
+            ]
+        );
+        assert_eq!(r.next_event(), Some(5010));
+        r.drain(6010, 7000, |id, v| {
+            events.push((id, v));
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(
+            &events[6..],
+            &[(ARMAMENTS, 20.), (BLEED, 10.), (ARMAMENTS, 20.)]
+        );
+        assert_eq!(r.next_event(), None);
+    }
+
+    #[test]
     fn residual_ticks_before_simultaneous_refresh_and_keeps_cadence() {
-        let mut b = Bleed::new(
+        let mut b = Periodic::new(
             Residual {
                 unnatural: None,
                 ticks: 3,
@@ -477,6 +626,7 @@ mod tests {
             },
             1,
             0,
+            BLEED,
         );
         b.queue.schedule(30, 30.).unwrap();
         b.queue.schedule(2030, 60.).unwrap();

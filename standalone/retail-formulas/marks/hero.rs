@@ -6,6 +6,7 @@ pub(super) struct Hero {
     pub stars: bool,
     pub moon: bool,
     pub storm: bool,
+    pub armaments: bool,
     lunar: bool,
     talons: bool,
     pulse: bool,
@@ -30,6 +31,7 @@ impl Hero {
         entries.retain(|&(id, rank)| {
             match (id, rank) {
                 (117555, 1) => h.stars = true,
+                (117578, 1) => h.armaments = true,
                 (117575, 1) => h.storm = true,
                 (117570, 1) => h.moon = true,
                 (117562, 1) => h.lunar = true,

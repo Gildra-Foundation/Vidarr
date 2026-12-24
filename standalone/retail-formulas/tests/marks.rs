@@ -244,6 +244,7 @@ fn sentinel_trace() {
         .chain(include_str!("marks_stars_trace.txt").lines())
         .chain(include_str!("marks_moon_trace.txt").lines())
         .chain(include_str!("marks_storm_trace.txt").lines())
+        .chain(include_str!("marks_armaments_trace.txt").lines())
         .chain(include_str!("volume_trace.txt").lines())
         .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volley_trace.txt").lines())
@@ -326,6 +327,12 @@ fn sentinel_trace() {
         let stars = event('g')
             .map(|(t, v)| (t, v.parse::<u16>().unwrap()))
             .collect::<Vec<_>>();
+        let applications = event('h')
+            .map(|(t, v)| (t, v.parse::<f64>().unwrap()))
+            .collect::<Vec<_>>();
+        let armaments = event('u')
+            .map(|(t, v)| (t, v.parse::<f64>().unwrap()))
+            .collect::<Vec<_>>();
         let deposits = event('d')
             .map(|(t, v)| (t, v.parse::<f64>().unwrap()))
             .collect::<Vec<_>>();
@@ -335,10 +342,10 @@ fn sentinel_trace() {
         let residual = event('r')
             .map(|(t, v)| (t, v.parse::<f64>().unwrap()))
             .collect::<Vec<_>>();
-        let actor = if deposits.is_empty() {
+        let actor = if deposits.is_empty() && applications.is_empty() {
             actor
         } else {
-            actor.replay_bleed(&deposits)
+            actor.replay_residuals(&deposits, &applications)
         };
         let mut trace = Trace(actor, vec![], vec![], vec![], vec![]);
         let mut hits = Hits::default();
@@ -446,14 +453,20 @@ fn sentinel_trace() {
             assert_eq!(n as usize, expected, "Stargazer {t} {haste}");
         }
         assert_eq!(trace.3, stacks, "stacks {code} {haste}");
-        let ticks = hits.0.iter().filter(|x| x.1 == 269576).collect::<Vec<_>>();
-        assert_eq!(ticks.len(), residual.len(), "bleed {code} {haste}");
-        for (tick, (time, value)) in ticks.into_iter().zip(residual) {
-            assert_eq!(tick.0, time);
-            assert!(
-                (tick.2 - value).abs() < 0.0011,
-                "{time} {tick:?} vs {value}"
+        for (spell, reference) in [(269576, residual), (1253836, armaments)] {
+            let ticks = hits.0.iter().filter(|x| x.1 == spell).collect::<Vec<_>>();
+            assert_eq!(
+                ticks.len(),
+                reference.len(),
+                "residual {spell} {code} {haste}"
             );
+            for (tick, (time, value)) in ticks.into_iter().zip(reference) {
+                assert_eq!(tick.0, time);
+                assert!(
+                    (tick.2 - value).abs() < 0.0011,
+                    "{time} {tick:?} vs {value}"
+                );
+            }
         }
         let mut activations = vec![];
         let mut balances = vec![];
@@ -461,7 +474,11 @@ fn sentinel_trace() {
         for item in fields {
             let (time, kind) = item.split_once('/').unwrap();
             let time = time.parse::<Ms>().unwrap();
-            if kind.starts_with(['b', 'd', 'g', 'e']) {
+            if kind.starts_with(['b', 'd', 'g', 'e', 'h']) {
+                continue;
+            }
+            if kind.starts_with('u') {
+                impacts.push((time, 1253836));
                 continue;
             }
             if kind.starts_with('r') {
@@ -495,7 +512,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 294);
+    assert_eq!(cases, 300);
 }
 
 // Keep independent sample files as separate tests. This lets cargo run
@@ -870,7 +887,16 @@ fn shared_trajectories_preserve_single_candidate_results() {
             .unwrap(),
     )
     .unwrap();
+    let arms = Sentinel::decode(
+        include_str!("marks_armaments_trace.txt")
+            .split_whitespace()
+            .next()
+            .unwrap(),
+    )
+    .unwrap();
     let inputs = [
+        (arms, 40., 930., 420),
+        (arms, 40., 930., 260),
         (storm, 40., 930., 420),
         (storm, 40., 930., 260),
         (moon, 40., 930., 420),
