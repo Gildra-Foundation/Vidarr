@@ -206,6 +206,39 @@ impl SlayerTalents {
                 duration,
             });
         }
+        for key in effects.trinkets.into_iter().flatten() {
+            if key == (crate::HEART.id, crate::HEART.level) && plan.heart.is_none() {
+                // Keep crit independent from damage tables. The raw rating
+                // curve depends on whether Hunt already granted crit.
+                let mut deltas = [Vec::new(), Vec::new()];
+                for (i, row) in deltas.iter_mut().enumerate() {
+                    let base = boost(stats, 0, i as f64 * crate::HUNT.rating)?;
+                    for n in 0..=(crate::HEART.duration / 1000) as usize {
+                        row.push(boost(base, 0, crate::trinkets::Heart::crit(n))?.crit - base.crit);
+                    }
+                }
+                plan.heart = Some(deltas);
+            } else if key == (crate::GAZE.id, crate::GAZE.level) && plan.gaze.is_none() {
+                let curve = plan.berserk.as_ref().ok_or(Error::Entry)?;
+                let lining = if plan.lining.is_some() {
+                    crate::ARCANOWEAVE.4
+                } else {
+                    0.
+                };
+                let mut tables = Vec::new();
+                for stacks in 1..=crate::ESSENCE_CAP {
+                    for extra in [0., lining] {
+                        tables.push(curve.with_strength(
+                            (crate::trinkets::Gaze::strength(stacks) + extra)
+                                * crate::fury::equipped::plate_factor(true),
+                        ));
+                    }
+                }
+                plan.gaze = Some(tables);
+            } else {
+                return Err(Error::Entry);
+            }
+        }
         if let Some(level) = effects.voidclaw_level {
             let (id, cached_level, rate, damage) = crate::VOIDCLAW;
             if ids[4] != id || level != cached_level {
@@ -226,6 +259,7 @@ impl SlayerTalents {
 /// Optional on-use/equip effects must be explicitly decoded from the item.
 #[derive(Clone, Copy, Default)]
 pub struct EquipmentEffects {
+    pub trinkets: [Option<(u32, u32)>; 2],
     pub ring_enchants: [Option<u32>; 2],
     pub hunt: Option<crate::enchants::Hunt>,
     pub weapon_enchants: [Option<u32>; 2],
