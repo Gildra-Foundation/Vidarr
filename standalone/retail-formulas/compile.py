@@ -211,6 +211,14 @@ def emit(out):
         print(s, file=out)
 
     emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
+    u = json.loads((ROOT / "ulatek.json").read_text())
+    if u.pop("revision") != manifest["revision"] or min(u.values()) <= 0:
+        raise ValueError("Invalid Ulatek data")
+    line(
+        "pub const ULATEK:trinkets::UlatekRule=trinkets::UlatekRule{"
+        + ",".join(f"{key}:{value}" for key, value in u.items())
+        + "};"
+    )
     z = json.loads((ROOT / "zuljan.json").read_text())
     if z.pop("revision") != manifest["revision"] or min(z.values()) <= 0:
         raise ValueError("Invalid Zuljan data")

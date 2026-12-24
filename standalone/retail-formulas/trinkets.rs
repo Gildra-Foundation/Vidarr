@@ -148,3 +148,112 @@ fn strength_survives_the_trigger_window() {
     assert_eq!(g.stacks(12010), 4);
     assert_eq!(g.stacks(15010), 0);
 }
+
+use crate::ULATEK as U;
+use retail_combat::{rppm::RealPpm, trials::Stream};
+use std::collections::VecDeque;
+pub struct UlatekRule {
+    pub level: u32,
+    pub primary: f64,
+    pub damage: f64,
+    pub gain: f64,
+    pub cap: usize,
+    pub duration: Ms,
+    pub cooldown: Ms,
+    pub rate: f64,
+    pub velocity: f64,
+}
+impl UlatekRule {
+    pub fn strength(&self, n: usize) -> f64 {
+        self.primary.floor() + (self.gain * n as f64).floor()
+    }
+}
+pub struct Ulatek {
+    rng: Stream,
+    clock: RealPpm,
+    ready: Ms,
+    end: Ms,
+    stacks: usize,
+    shots: VecDeque<(Ms, f64)>,
+    pub uses: u32,
+    pub procs: u32,
+    pub uptime: Ms,
+    pub stacking: Ms,
+}
+impl Ulatek {
+    pub fn new(seed: u64, trial: u64) -> Self {
+        Self {
+            rng: Stream::new(seed ^ 1297761, trial),
+            clock: Default::default(),
+            ready: 0,
+            end: 0,
+            stacks: 0,
+            shots: Default::default(),
+            uses: 0,
+            procs: 0,
+            uptime: 0,
+            stacking: 0,
+        }
+    }
+    pub fn activate(&mut self, now: Ms) {
+        if now >= self.ready {
+            self.ready = now + U.cooldown;
+            self.end = now + U.duration;
+            self.uses += 1;
+            self.stacks = 0;
+        }
+    }
+    pub fn active(&self, now: Ms) -> Option<usize> {
+        (now < self.end).then_some(self.stacks)
+    }
+    pub fn attempt(
+        &mut self,
+        now: Ms,
+        haste: f64,
+        damage: f64,
+        distance: f64,
+    ) -> Result<(), Error> {
+        if now < self.end
+            && self
+                .clock
+                .attempt(now, U.rate * haste, 0, true, |p| self.rng.roll(p))?
+        {
+            self.procs += 1;
+            self.stacks = (self.stacks + 1).min(U.cap);
+            self.shots
+                .push_back((now + ((distance / U.velocity * 1000.) as Ms).max(1), damage));
+        }
+        Ok(())
+    }
+    pub fn next(&self) -> Ms {
+        self.shots.front().map_or(Ms::MAX, |s| s.0)
+    }
+    pub fn resolve(&mut self, now: Ms) -> Option<f64> {
+        if self.next() == now {
+            self.shots.pop_front().map(|s| s.1)
+        } else {
+            None
+        }
+    }
+    pub fn account(&mut self, now: Ms, until: Ms) {
+        let span = until.min(self.end).saturating_sub(now);
+        self.uptime += span;
+        if self.stacks > 0 {
+            self.stacking += span;
+        }
+    }
+}
+#[test]
+fn use_window_does_not_cancel_damage_in_flight() {
+    let mut u = Ulatek::new(1, 1);
+    u.activate(0);
+    u.attempt(19999, 100., 1000., 5.).unwrap();
+    assert_eq!(u.active(19999), Some(1));
+    assert_eq!(u.active(20000), None);
+    assert_eq!(u.resolve(20332), Some(1000.));
+    u.activate(89999);
+    assert_eq!(u.uses, 1);
+    u.activate(90000);
+    assert_eq!(u.active(90000), Some(0));
+    assert_eq!(U.strength(2), 586.);
+}

@@ -543,3 +543,30 @@ def ritual_stone(sim, mult):
         durations.add(int(re.search(r"Duration\s+: (\d+) seconds", buff)[1]) * 1000)
     (duration,) = durations
     return dict(trigger=1295897, rate=rate, duration=duration, rating=round(amount))
+
+
+def ulatek(sim):
+    level = 344
+    equip, use, hit, stack = [
+        item_spell(sim, k, level) for k in (1297760, 1297761, 1305374, 1305376)
+    ]
+    primary, damage, gain = map(
+        float, re.findall(r"Scaled Value: ([\d.]+) \(coefficient=", equip)
+    )
+    if (
+        "White Melee, Yellow Melee" not in use
+        or "School Damage (2): physical" not in hit
+    ):
+        raise ValueError("Check Ulatek")
+    return dict(
+        revision=REVISION,
+        level=level,
+        primary=primary,
+        damage=damage,
+        gain=gain,
+        cap=int(re.search(r"Stacks\s+: (\d+) maximum", stack)[1]),
+        duration=int(re.search(r"Duration\s+: (\d+) seconds", use)[1]) * 1000,
+        cooldown=int(re.search(r"^Cooldown\s+: (\d+) seconds", use, re.M)[1]) * 1000,
+        rate=float(re.search(r"Real PPM\s+: ([\d.]+) \(Haste multiplier\)", use)[1]),
+        velocity=float(re.search(r"Velocity\s+: ([\d.]+) yards/sec", hit)[1]),
+    )

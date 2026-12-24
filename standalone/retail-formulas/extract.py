@@ -22,6 +22,7 @@ from source import (
     weapon_ratings,
     mid1_trinkets,
     zuljan,
+    ulatek,
     voidclaw,
 )
 
@@ -252,6 +253,7 @@ if __name__ == "__main__":
     Path("data/critical_damage.json").write_text(
         json.dumps(critical_damage(sim, dbc), indent=2) + "\n"
     )
+    Path("data/ulatek.json").write_text(json.dumps(ulatek(sim), indent=2) + "\n")
     Path("data/zuljan.json").write_text(json.dumps(zuljan(sim), indent=2) + "\n")
     Path("data/mid1_trinkets.json").write_text(
         json.dumps(mid1_trinkets(sim), indent=2) + "\n"
