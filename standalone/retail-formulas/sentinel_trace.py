@@ -38,7 +38,7 @@ def trace(sim, build, haste, yards, seconds):
                 *(["channel_lag=0"] if build in CHANNELS else []),
                 *(
                     ["default_aura_delay_stddev=0"]
-                    if build in ("stargazer", "moons_blessing")
+                    if build in ("stargazer", "moons_blessing", "lunar_storm")
                     else []
                 ),
                 "debug=1",
@@ -78,14 +78,14 @@ def trace(sim, build, haste, yards, seconds):
     ):
         raise ValueError("Invalid trace")
     events = []
-    if build in ("stargazer", "moons_blessing"):
+    if build in ("stargazer", "moons_blessing", "lunar_storm"):
         for t, count in re.findall(
             r"^([0-9.]+) Player 'Marks' gains Buff 'stargazer' \(1253750\) \(stacks=(\d+)\)",
             log,
             re.M,
         ):
             events.append((int(Decimal(t) * 1000), "g" + count))
-    if build == "moons_blessing":
+    if build in ("moons_blessing", "lunar_storm"):
         grants = re.findall(r"^([0-9.]+) \[PROC\] Sentinel's Mark:", log, re.M)
         if len(grants) != sum(
             x["count"] for x in p["procs"] if x["name"] == "Sentinel's Mark"

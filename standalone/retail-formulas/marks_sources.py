@@ -61,7 +61,7 @@ def sample(args):
         raise ValueError(seed)
     if not cls and p["talents"] != m.BUILDS[build]:
         raise ValueError("Unexpected talent string")
-    sums = dict.fromkeys(SOURCES, 0.0)
+    sums = dict.fromkeys(SOURCES + (("lunar_storm",) if build in m.STORM else ()), 0.0)
     for s in p["stats"]:
         if "portion_aps" in s:
             sums[s["name"].removesuffix("_unload")] += s["portion_aps"]["mean"]
@@ -126,7 +126,9 @@ def cases():
 
 
 if __name__ == "__main__":
-    if "--moon" in sys.argv:
+    if "--storm" in sys.argv:
+        rows = [("lunar_storm", "", r, 296000000 + i) for i, r in enumerate(m.RATINGS)]
+    elif "--moon" in sys.argv:
         rows = [
             ("moons_blessing", "", r, 292000000 + i) for i, r in enumerate(m.RATINGS)
         ]
@@ -150,6 +152,7 @@ if __name__ == "__main__":
             "seed",
             "n",
             *SOURCES,
+            *(["lunar_storm"] if "--storm" in sys.argv else []),
             "dps",
             "se",
         )
