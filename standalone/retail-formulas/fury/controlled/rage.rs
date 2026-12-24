@@ -59,6 +59,8 @@ impl Part {
     }
 }
 
+mod blade;
+pub use blade::BladeCast;
 pub mod execute;
 mod odyn;
 mod opening;

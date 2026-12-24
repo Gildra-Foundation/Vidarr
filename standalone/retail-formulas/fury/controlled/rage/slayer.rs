@@ -1,5 +1,4 @@
-//! Automatic Slayer starter in the pinned Fury build. A single target is
-//! retained for the whole fight, so it owns one Overwhelmed debuff.
+//! Slayer actor state and per-enemy Overwhelmed timers.
 use super::{spell, CombatStats, Ms, Part};
 use crate::fury::Fury;
 use retail_combat::{
@@ -97,8 +96,35 @@ pub(super) struct State {
     expires: Ms,
     pub imminent_ms: Ms,
     reap_ready: Ms,
+    enemy: Overwhelmed,
+}
+
+#[derive(Default)]
+pub(super) struct Overwhelmed {
     debuff: u16,
     until: Ms,
+}
+
+impl Overwhelmed {
+    pub fn target(&self, plan: &Plan, now: Ms) -> f64 {
+        if now < self.until {
+            1. + plan.debuff_bonus * f64::from(self.debuff)
+        } else {
+            1.
+        }
+    }
+    fn overwhelm(&mut self, plan: &Plan, now: Ms, amount: u16) {
+        if now >= self.until {
+            self.debuff = 0;
+        }
+        self.debuff = (self.debuff + amount).min(plan.debuff_cap);
+        self.until = now + plan.debuff_duration;
+    }
+    pub fn after_hit(&mut self, plan: &Plan, now: Ms) {
+        if plan.blades {
+            self.overwhelm(plan, now, 1);
+        }
+    }
 }
 
 impl State {
@@ -115,11 +141,10 @@ impl State {
         self.executioner.as_ref().map_or(0, TimedStacks::active)
     }
     pub fn target(&self, plan: &Plan, now: Ms) -> f64 {
-        if now < self.until {
-            1. + plan.debuff_bonus * f64::from(self.debuff)
-        } else {
-            1.
-        }
+        self.enemy.target(plan, now)
+    }
+    pub fn after_hit(&mut self, plan: &Plan, now: Ms) {
+        self.enemy.after_hit(plan, now);
     }
     pub fn execute_factors(&self, plan: &Plan, crit: f64) -> (f64, f64) {
         let n = f64::from(self.stacks());
@@ -128,18 +153,6 @@ impl State {
             1. + chance * (1. + n * plan.crit_bonus),
             1. + n * plan.execution_bonus,
         )
-    }
-    fn overwhelm(&mut self, plan: &Plan, now: Ms, amount: u16) {
-        if now >= self.until {
-            self.debuff = 0;
-        }
-        self.debuff = (self.debuff + amount).min(plan.debuff_cap);
-        self.until = now + plan.debuff_duration;
-    }
-    pub fn after_hit(&mut self, plan: &Plan, now: Ms) {
-        if plan.blades {
-            self.overwhelm(plan, now, 1);
-        }
     }
     pub fn extra(&self, now: Ms) -> u16 {
         if now < self.expires {
@@ -179,7 +192,7 @@ impl State {
         let stacks = self.stacks();
         if stacks > 0 && plan.per_stack > 0 {
             *ready = ready.saturating_sub(plan.reduction * u64::from(stacks));
-            self.overwhelm(plan, now, plan.per_stack * stacks);
+            self.enemy.overwhelm(plan, now, plan.per_stack * stacks);
         }
         hit
     }

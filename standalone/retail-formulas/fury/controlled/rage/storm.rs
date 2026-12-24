@@ -1,11 +1,13 @@
-//! Single-target Bladestorm in sc_warrior.cpp:3182 and Storm Bolt at 6400.
+//! Bladestorm in sc_warrior.cpp:3182 and Storm Bolt at 6400.
 //! The buff locks ordinary actions. It does not interrupt white swings.
 use super::{spell, CombatStats, Ms, Part};
 use crate::fury::Fury;
-use retail_combat::{periodic::PulseTrain, Error};
+use retail_combat::{area::Area, periodic::PulseTrain, Error, Unit};
+use std::num::NonZeroUsize;
 
 pub(super) struct Plan {
     hands: [Part; 2],
+    cyclone: f64,
     interval: Ms,
     count: u32,
     cooldown: Ms,
@@ -46,9 +48,11 @@ impl Plan {
         if period <= 0. || length <= 0. || length % period != 0. {
             return Err(crate::Error::Entry);
         }
-        let multiplier = (1. + build.raw(117417, 4) / 100.) * (1. + build.raw(117383, 1) / 100.);
+        let cyclone = build.raw(117383, 1) / 100.;
+        let multiplier = (1. + build.raw(117417, 4) / 100.) * (1. + cyclone);
         let bolt = spell(107570).unwrap();
         Ok(Some(Self {
+            cyclone,
             hands: [
                 Part::prepare(main, false, stats, direct * multiplier),
                 Part::prepare(off, true, stats, direct * multiplier),
@@ -123,15 +127,51 @@ impl State {
                 self.projectile = None;
             }
         }
-        if let Some(seq) = &mut self.pulses {
-            if seq.consume(now)? {
-                for part in &plan.hands {
-                    emit(part.id, part.base * factor)?;
-                }
-                return Ok(plan.gain);
+        self.pulse(plan, now, factor, &[0], 1, &mut |_, id, damage| {
+            emit(id, damage)
+        })
+    }
+
+    /// The caster gains rage once. All MH impacts precede the OH sweep.
+    /// Cyclone counts awake units, even those outside the hit list.
+    pub fn pulse(
+        &mut self,
+        plan: &Plan,
+        now: Ms,
+        factor: f64,
+        targets: &[Unit],
+        awake: usize,
+        emit: &mut impl FnMut(Unit, u32, f64) -> Result<(), Error>,
+    ) -> Result<f64, Error> {
+        if awake < targets.len() {
+            return Err(Error::InvalidTarget);
+        }
+        let Some(seq) = &mut self.pulses else {
+            return Ok(0.);
+        };
+        if !seq.consume(now)? || targets.is_empty() {
+            return Ok(0.);
+        }
+        let scale = Area {
+            soft_cap: NonZeroUsize::new(8),
+            full_targets: 0,
+            split: false,
+            max_enemies: NonZeroUsize::new(20).unwrap(),
+        }
+        .scale(targets.len())?;
+        // The prepared per-hand amount already includes the solo bonus.
+        let cyclone = if awake == 1 {
+            1.
+        } else {
+            (1. + plan.cyclone / awake as f64) / (1. + plan.cyclone)
+        };
+        for part in &plan.hands {
+            let base = part.base * factor * cyclone;
+            for (index, &target) in targets.iter().enumerate() {
+                emit(target, part.id, base * scale.at(index))?;
             }
         }
-        Ok(0.)
+        Ok(plan.gain)
     }
 }
 
