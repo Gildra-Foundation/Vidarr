@@ -1,10 +1,11 @@
+import { smallMarketSeeds } from "./auctionGearMarketSeeds";
 import { assertFreshMarket } from "./auctionMarket";
 import type { AuctionGearContext } from "./auctionGearRunner";
 import type { AuctionGearOption, GearPlanSimulation } from "./auctionGearTypes";
 import { gearNumbers } from "./auctionGearCore";
 import { encodeEquipment } from "./gearCompatibility";
 import { candidateLoadoutItem } from "./gearSimulation";
-import { evaluateAuctionEnhancementStage, type AuctionEnhancementStageResult } from "./auctionGearEnhancementStage";
+import { evaluateAuctionEnhancementStage, type AuctionEnhancementStageResult, type AuctionEnhancementStageState } from "./auctionGearEnhancementStage";
 import { refineEnhancementLeaders, refreshEnhancementLeaders } from "./auctionEnhancementLeaders";
 
 // Only generate additional seeds. All eligible slots remain in the planner's
@@ -52,8 +53,9 @@ export function marketDpsShortlist() {
   return {offer, best};
 }
 
-export async function finalizeMarket(context: AuctionGearContext, options: AuctionGearOption[],
-  baseline: GearPlanSimulation, leaders: string[][], signal: AbortSignal): Promise<AuctionEnhancementStageResult> {
+export async function screenMarket(context: AuctionGearContext, options: AuctionGearOption[],
+  baseline: GearPlanSimulation, leaders: string[][], signal: AbortSignal,
+  quote?: Parameters<typeof evaluateAuctionEnhancementStage>[0]["quote"]) {
   if (!context.coverage.discoveryComplete) throw new Error("search_not_ready");
   const market = context.market.id, profile = context.profileFingerprint;
   const byId = new Map(options.map(o => [o.id,o]));
@@ -66,11 +68,10 @@ export async function finalizeMarket(context: AuctionGearContext, options: Aucti
   const rows: AuctionEnhancementStageResult["recommendations"] = [];
   const shortlist = context.input.objective === "value" ? undefined : marketDpsShortlist();
   const reasons = new Set<string>();
-  let stage: AuctionEnhancementStageResult | undefined;
-  for (const selected of unique.values()) {
+  const state: AuctionEnhancementStageState = {checkpoints:{}};
+  async function preview(selected: AuctionGearOption[], deadline: number, primary: boolean) {
     signal.throwIfAborted();
-    const deadline = Date.now() + 9000;
-    stage = await evaluateAuctionEnhancementStage({
+    const stage = await evaluateAuctionEnhancementStage({
       preview:true,onMeasured:shortlist?.offer,includeObjectiveAlternatives:true,finalists:[{label:"leader",options:selected}],
       weightContext:{spec:context.specSlug,equipped:context.currentBySlot},
       nativePlayerLevel:context.character.level,selectedSlots:context.input.selectedSlots,
@@ -79,12 +80,31 @@ export async function finalizeMarket(context: AuctionGearContext, options: Aucti
       engine:baseline.engine,profileFingerprint:context.profileFingerprint,
       encounter:{scenario:context.input.scenario,...context.encounter},budgetCopper:context.input.budgetCopper,
       objective:context.input.objective ?? "dps",baseline,simulate:context.simulate,
-      state:{checkpoints:{}},signal,shouldYield:()=>Date.now() >= deadline,
+      state,quote,signal,shouldYield:()=>Date.now() >= deadline,
     });
     for (const reason of stage.reasons) reasons.add(reason);
-    rows.push(...stage.recommendations.filter(r => r.configuration.status === "priced").slice(0,2));
+    if (!stage.complete) reasons.add("market_preview_timeout");
+    if (primary) rows.push(...stage.recommendations.filter(r => r.configuration.status === "priced").slice(0,2));
+    return stage;
   }
+  let stage: AuctionEnhancementStageResult | undefined;
+  for (const selected of unique.values()) stage = await preview(selected,Date.now()+9000,true);
   if (!stage) throw new Error("search_not_ready");
+  if (shortlist) {
+    const deadline = Date.now()+9000;
+    const seeds = smallMarketSeeds(context,options,signal,()=>Date.now()>=deadline);
+    for (;;) {
+      const next = await seeds.next();
+      if (next.done === true) {
+        if (next.value === "yielded") reasons.add("market_preview_timeout");
+        if (next.value === "large") reasons.add("market_seed_subset");
+        break;
+      }
+      if (!unique.has(JSON.stringify(next.value.map(o=>o.id).sort()))) {
+        await preview(next.value,deadline,false);
+      }
+    }
+  }
   if (shortlist) {
     const retained = new Map<string, MarketRow>();
     for (const row of [...shortlist.best, ...rows]) {
@@ -98,7 +118,14 @@ export async function finalizeMarket(context: AuctionGearContext, options: Aucti
   }
   const candidates = {market,profile,validUntil:0,
     stage:{...stage,recommendations:rows}};
-  const precise = rows.length ? await refineEnhancementLeaders(candidates,context,options,signal,true) : undefined;
+  return {candidates, reasons};
+}
+
+export async function finalizeMarket(context: AuctionGearContext, options: AuctionGearOption[],
+  baseline: GearPlanSimulation, leaders: string[][], signal: AbortSignal): Promise<AuctionEnhancementStageResult> {
+  const {candidates,reasons} = await screenMarket(context,options,baseline,leaders,signal);
+  const {stage} = candidates;
+  const precise = stage.recommendations.length ? await refineEnhancementLeaders(candidates,context,options,signal,true) : undefined;
   for (const reason of precise?.stage.reasons ?? []) reasons.add(reason);
   const fresh = precise?.stage.recommendations.length ? await refreshEnhancementLeaders(precise,context,options,signal) : undefined;
   signal.throwIfAborted();
