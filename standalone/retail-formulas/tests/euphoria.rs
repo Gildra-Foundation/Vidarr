@@ -15,31 +15,48 @@ impl Sink for Log {
     }
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum Build {
+    Euphoria,
+    Resources,
+    Frenzy,
+    Surge,
+}
+
 #[test]
 fn post_bladestorm_haste() {
-    compare(include_str!("euphoria.csv"), false);
+    check(include_str!("euphoria.csv"), Build::Euphoria, 4, 1970057);
 }
 
 #[test]
 fn post_bladestorm_haste_with_rage_talents() {
-    compare(include_str!("euphoria_resources.csv"), true);
+    check(
+        include_str!("euphoria_resources.csv"),
+        Build::Resources,
+        4,
+        1980057,
+    );
 }
 
 #[test]
 fn frenzy_and_frenzied_enrage() {
-    check(include_str!("frenzy.csv"), true, true, false);
-}
-
-fn compare(data: &str, combined: bool) {
-    check(data, combined, false, false);
+    check(include_str!("frenzy.csv"), Build::Frenzy, 12, 1990057);
 }
 
 #[test]
 fn fresh_meat_focus_and_surge() {
-    check(include_str!("surge.csv"), true, true, true);
+    check(include_str!("surge.csv"), Build::Surge, 8, 2070057);
 }
 
-fn check(data: &str, combined: bool, frenzy: bool, surge: bool) {
+#[test]
+fn high_secondary_ratings() {
+    check(include_str!("pressure.csv"), Build::Surge, 4, 2080057);
+}
+
+fn check(data: &str, variant: Build, expected: usize, seed: u64) {
+    let combined = variant != Build::Euphoria;
+    let frenzy = matches!(variant, Build::Frenzy | Build::Surge);
+    let surge = variant == Build::Surge;
     let mut extra: Vec<_> = [
         136735, 112198, 112284, 117417, 117383, 117381, 117407, 117385, 117406, 136074, 123770,
         117398, 136076,
@@ -78,18 +95,7 @@ fn check(data: &str, combined: bool, frenzy: bool, surge: bool) {
         let mut sums = [0.; 8];
         let trials = 10000;
         for i in 0..trials {
-            let mut a = plan.start(
-                if surge {
-                    2070057
-                } else if frenzy {
-                    1990057
-                } else if combined {
-                    1980057
-                } else {
-                    1970057
-                },
-                i,
-            );
+            let mut a = plan.start(seed, i);
             fight.run(&mut a, &mut log).unwrap();
             let metrics = [
                 a.gained,
@@ -137,15 +143,6 @@ fn check(data: &str, combined: bool, frenzy: bool, surge: bool) {
         }
         cases += 1;
     }
-    assert_eq!(
-        cases,
-        if surge {
-            8
-        } else if frenzy {
-            12
-        } else {
-            4
-        }
-    );
+    assert_eq!(cases, expected);
     assert!(failed.is_empty(), "{failed:?}");
 }
