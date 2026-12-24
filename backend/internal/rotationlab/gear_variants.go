@@ -257,6 +257,10 @@ func (e *SimCEngine) runVariantBatch(ctx context.Context, input GearVariantReque
 	// Probe the actual auction item. Class-default weapon oils are a combat
 	// profile choice and would add their ratings to the resolved item vector.
 	var profile strings.Builder
+	// SimC validates the priest specialization even for a wait-only item probe.
+	if healerDamageModels[input.Spec].experimentalPriest {
+		profile.WriteString("allow_experimental_specializations=1\n")
+	}
 	slots := make([]string, len(input.Variants))
 	for i, v := range input.Variants {
 		slots[i] = variantReportSlot(v.Change.Slot)
