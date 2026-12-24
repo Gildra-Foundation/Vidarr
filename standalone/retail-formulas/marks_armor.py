@@ -41,8 +41,10 @@ def gear_for(pair):
     return armor
 
 
-def actor(sim, bow, n, seed, pair=RINGS[0], enchant=0):
+def actor(sim, bow, n, seed, pair=RINGS[0], enchant=0, extras=None):
     armor = gear_for(pair)
+    if extras:
+        armor.update({k: v["item"] for k, v in extras.items()})
     weapon = bow["item"] + (f",enchant_id={enchant}" if enchant else "")
     a = w.native(
         sim,
@@ -52,6 +54,8 @@ def actor(sim, bow, n, seed, pair=RINGS[0], enchant=0):
     )
     gear = a["gear"]
     effects = {"head", "neck", "chest", "waist", "wrists", "finger1", "finger2"}
+    if extras:
+        effects.update(extras)
     # 268249 retains native spell 1305830 even with no ring enchant.
     if not pair[0]:
         effects.remove("finger1")
@@ -66,7 +70,8 @@ def actor(sim, bow, n, seed, pair=RINGS[0], enchant=0):
             g["encoded_item"] != item
             or (slot in MAIL and (g["item_class"], g["item_subclass"]) != (4, 3))
             or g["gildra_no_item_effects"] == (slot in effects)
-            or g["set_id"] != (2059 if slot in w.TIER else 0)
+            or g["set_id"]
+            != (2059 if slot in w.TIER else 2070 if slot == "trinket2" else 0)
         ):
             raise ValueError((slot, g["encoded_item"], g["set_id"]))
     return a
@@ -83,16 +88,24 @@ def extract(a):
     )
 
 
-def sample(sim, cache, k, n, seed, enchant=0):
+def sample(sim, cache, k, n, seed, enchant=0, extras=None, names=w.NAMES):
     index, pair = GRID[k]
     bow = cache["bows"][index]
-    a = actor(sim, bow, n, seed, pair, enchant)
+    a = actor(sim, bow, n, seed, pair, enchant, extras)
+    expected = {**cache["rest"], **(extras or {})}
     if any(
-        row["stats"] != cache["rest"][slot]["stats"]
+        row["stats"] != expected[slot]["stats"]
         for slot, row in extract(a)["rest"].items()
     ):
         raise ValueError("Changed static armor")
-    d = w.breakdown(a, bow, n, seed, True)
+    d = w.breakdown(a, bow, n, seed, True, names)
+    if extras:
+        for s in a["stats"]:
+            if s["name"] in ("guillotine", "devour_morsel"):
+                d[s["name"] + "_count"] = s["num_executes"]["mean"]
+        for buff in a["buffs"]:
+            if buff.get("spell") in (1297761, 1305376):
+                d[buff["name"] + "_uptime"] = buff["uptime"]
     insight = [b for b in a["buffs"] if b.get("spell") == 1241759]
     if len(insight) != int(bool(enchant)):
         raise ValueError("Unexpected Genius Insight")

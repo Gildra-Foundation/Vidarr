@@ -208,9 +208,9 @@ def sample(sim, cache, index, n, seed, pieces=0, neck=False):
     return breakdown(p, bow, n, seed, venom_sources(cache, bow, pieces) > 0)
 
 
-def breakdown(p, bow, n, seed, venom):
+def breakdown(p, bow, n, seed, venom, names=NAMES):
     d = p["collected_data"]["dps"]
-    parts = dict.fromkeys(NAMES, 0.0)
+    parts = dict.fromkeys(names, 0.0)
     for s in p["stats"]:
         for action in (s, *s.get("children", [])):
             if "portion_aps" in action:
