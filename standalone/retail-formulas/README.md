@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[«Стрельба» · Unerring Vision, Bulletstorm и Penetrating Shots](VISION.md)
+
 [«Стрельба» · Volley, Salvo и сравнение лимитов процессов SimC](VOLLEY.md)
 
 [«Стрельба» · Kill Shot, Quick Draw и 192 сочетания](KILL.md)
