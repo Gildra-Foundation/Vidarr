@@ -179,7 +179,9 @@ print(json.dumps(dict(**score,rss=resource.getrusage(resource.RUSAGE_CHILDREN).r
 if(live) for(const spec of ['frost','fury']) test('live market '+spec,async()=>{
   const {context,options,prices,lookup,screen}=marketInput(spec);
   const signal=new AbortController().signal;
-  const quote=async()=>({prices,fetchedAt:new Date().toISOString(),sourceUpdatedAt:new Date().toISOString()});
+  const sourceUpdatedAt=new Date().toISOString();
+  const quote=async()=>({prices,fetchedAt:new Date().toISOString(),sourceUpdatedAt});
+  const paged=process.env.GILDRA_MARKET_PAGED==='1';
   const runs={100:[],750:[],2000:[]};
   const started=performance.now();
   context.simulate=async(selected,signal,owned,mode)=>{
@@ -188,7 +190,7 @@ if(live) for(const spec of ['frost','fury']) test('live market '+spec,async()=>{
       selected.map(o=>({slotType:o.candidate.slotType,...o.customization}))));
     assert.notEqual(i,undefined);
     const n=mode==='confirm'?2000:mode==='finalist'?750:100;
-    const seed=(spec==='frost'?530000000:540000000)+n*100+i;
+    const seed=(spec==='frost'?530000000:540000000)+(paged?20000000:0)+n*100+i;
     const {stdout}=await execute('python3',['-c',worker,live,process.env.GILDRA_MARKET_MID2,spec,String(i),String(n),String(seed)],
       {cwd:new URL('../../../../../standalone/',import.meta.url),signal});
     const score=JSON.parse(stdout);
@@ -197,14 +199,33 @@ if(live) for(const spec of ['frost','fury']) test('live market '+spec,async()=>{
   };
   context.simulate.concurrency=async()=>2;
   const baseline=await context.simulate([],signal);
-  const {candidates,reasons}=await screenMarket(context,options,baseline,[],signal,quote);
+  const pages=[];
+  let page,screened;
+  do {
+    const limit=runs[100].length+13;
+    screened=await screenMarket(context,options,baseline,[],signal,quote,paged?{
+      previous:page,save:p=>{page=JSON.parse(JSON.stringify(p));},shouldYield:()=>runs[100].length>=limit,
+    }:undefined);
+    const progress=screened.candidates.stage.marketProgress;
+    pages.push({...progress,simulations:runs[100].length});
+    assert.ok(pages.length<10);
+    if(!paged||progress.processed===progress.positions) break;
+  }while(true);
+  const {candidates,reasons}=screened;
   const screenMs=performance.now()-started;
   const precise=await refineEnhancementLeaders(candidates,context,options,signal,true);
   const final=precise?.stage.recommendations.length?await refreshEnhancementLeaders(precise,context,options,signal,quote):undefined;
   const purchases=final?.stage.recommendations.map(r=>lookup.get(key(r.purchases,r.configuration.slots)))??[];
-  const result={spec,screenMs,totalMs:performance.now()-started,domain:screen.length,
+  const result={spec,pages,screenMs,totalMs:performance.now()-started,domain:screen.length,
     reasons:[...new Set([...reasons,...(precise?.stage.reasons??[])])],purchases,runs};
   console.log('MEASURED '+JSON.stringify(result));
+  if(paged){
+    assert.ok(pages.length>1);
+    assert.equal(runs[100].length,screen.length);
+    assert.equal(new Set(runs[100].map(s=>s.i)).size,screen.length);
+    const top=runs[100].filter(s=>s.i).sort((a,b)=>b.dps-a.dps).slice(0,5);
+    assert.ok(top.every(x=>runs[750].some(s=>s.i===x.i)));
+  }
   assert.ok(runs[750].length>=6);
   assert.ok(purchases.every(i=>i>0&&runs[750].some(s=>s.i===i)));
 });
