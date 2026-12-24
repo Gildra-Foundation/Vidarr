@@ -51,6 +51,9 @@ impl Rules {
                 } else {
                     match name {
                         "whirlwind" => Some(Action::Whirlwind),
+                        "bladestorm" if build.entry(112284).is_some() => Some(Action::Blade),
+                        "storm_bolt" if build.entry(112198).is_some() => Some(Action::Bolt),
+                        "odyns_fury" if build.entry(136735).is_some() => Some(Action::Odyn),
                         "execute" if execute => Some(Action::Execute),
                         "avatar" | "bladestorm" | "execute" | "odyns_fury" | "storm_bolt" => {
                             Some(Action::Omitted)
@@ -124,6 +127,11 @@ impl RagePlan {
                         | 117406
                         | 117407
                         | 117417
+                        | 112284
+                        | 112198
+                        | 117383
+                        | 136074
+                        | 136735
                 ))
                 && !matches!(
                     id,
@@ -135,10 +143,12 @@ impl RagePlan {
         let mut ranks = entries.to_vec();
         ranks.extend(super::super::CONTROL_RANKS);
         let build = Fury(crate::select_build(72, &ranks)?);
-        if entries
-            .iter()
-            .any(|&(id, _)| matches!(id, 117381 | 117385 | 117406 | 117407 | 117417))
-            && build.entry(117411).is_none()
+        if entries.iter().any(|&(id, _)| {
+            matches!(
+                id,
+                117381 | 117385 | 117406 | 117407 | 117417 | 117383 | 136074
+            )
+        }) && build.entry(117411).is_none()
         {
             return Err(crate::Error::Entry);
         }
@@ -189,6 +199,14 @@ impl State {
     pub fn secondary(&self, hero: Option<&slayer::Plan>, target: Unit, now: Ms) -> f64 {
         multiplier(&self.debuffs, hero, target, now)
     }
+    pub fn debuff(&mut self, target: Unit) -> &mut slayer::Overwhelmed {
+        if let Some(i) = self.debuffs.iter().position(|(id, _)| *id == target) {
+            &mut self.debuffs[i].1
+        } else {
+            self.debuffs.push((target, slayer::Overwhelmed::default()));
+            &mut self.debuffs.last_mut().unwrap().1
+        }
+    }
     pub fn reap<S: Sink>(
         &mut self,
         hero: &slayer::Plan,
@@ -198,13 +216,7 @@ impl State {
         out: &mut Output<'_, S>,
     ) -> Result<(), Error> {
         for &target in targets {
-            let state = if let Some((_, d)) = self.debuffs.iter_mut().find(|(id, _)| *id == target)
-            {
-                d
-            } else {
-                self.debuffs.push((target, slayer::Overwhelmed::default()));
-                &mut self.debuffs.last_mut().unwrap().1
-            };
+            let state = self.debuff(target);
             out.emit(Event {
                 source: 0,
                 target,

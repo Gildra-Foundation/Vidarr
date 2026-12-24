@@ -141,6 +141,7 @@ impl State {
         // 30 yd/s in sc_spell_data.inc for 107570. Snapshot at launch.
         self.projectile = Some((now + plan.travel, plan.bolt.as_ref().unwrap().base * factor));
     }
+    #[cfg(test)]
     pub fn resolve(
         &mut self,
         plan: &Plan,
@@ -148,15 +149,29 @@ impl State {
         factor: f64,
         emit: &mut impl FnMut(u32, f64) -> Result<(), Error>,
     ) -> Result<f64, Error> {
+        self.resolve_group(plan, now, factor, &[0], &mut |_, id, damage| {
+            emit(id, damage)
+        })
+    }
+    pub fn resolve_group(
+        &mut self,
+        plan: &Plan,
+        now: Ms,
+        factor: f64,
+        targets: &[Unit],
+        emit: &mut impl FnMut(Unit, u32, f64) -> Result<(), Error>,
+    ) -> Result<f64, Error> {
         if let Some((hit, damage)) = self.projectile {
             if hit == now {
-                emit(107570, damage)?;
+                emit(
+                    *targets.first().ok_or(Error::InvalidTarget)?,
+                    107570,
+                    damage,
+                )?;
                 self.projectile = None;
             }
         }
-        self.pulse(plan, now, factor, &[0], 1, &mut |_, id, damage| {
-            emit(id, damage)
-        })
+        self.pulse(plan, now, factor, targets, targets.len(), emit)
     }
 
     /// The caster gains rage once. All MH impacts precede the OH sweep.

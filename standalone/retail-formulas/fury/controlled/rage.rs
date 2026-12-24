@@ -2,7 +2,7 @@
 //! conditional on a sampled history of swings and action delays.
 use super::{CombatStats, Plan, Rotation, StrikeFamily};
 use crate::{spell, Cost, Op, Stats, Value};
-use retail_combat::{trials::Stream, Actor, Error, Event, Kind, Ms, Output, Sink, Window};
+use retail_combat::{trials::Stream, Actor, Error, Event, Kind, Ms, Output, Sink, Unit, Window};
 
 #[derive(Clone, Copy)]
 pub struct Weapon {
@@ -900,26 +900,34 @@ impl Fighter<'_> {
         now: Ms,
         empowered: bool,
         factor: f64,
-        emit: &mut impl FnMut(u32, f64) -> Result<(), Error>,
+        enemies: &[Unit],
+        emit: &mut impl FnMut(Unit, u32, f64) -> Result<(), Error>,
     ) -> Result<(), Error> {
         let p = self.plan;
         let Some(plan) = &p.storm else {
             return Ok(());
         };
-        let gain = self.storm.resolve(plan, now, factor, &mut |id, base| {
-            // Storm Bolt snapshots at launch. For each blade hit, take
-            // the target's current multiplier before applying its debuff.
-            let mut amount = base;
-            if id != 107570 {
-                if let Some(hero) = &p.slayer {
-                    amount *= self.slayer.target(hero, now);
-                    if id == 50622 {
-                        self.slayer.after_hit(hero, now);
+        let gain =
+            self.storm
+                .resolve_group(plan, now, factor, enemies, &mut |unit, id, mut amount| {
+                    // Bolt snapshots on launch. Each main hand adds a stack after
+                    // impact, so the off hand sees the updated per-target debuff.
+                    if let Some(hero) = p.slayer.as_ref().filter(|_| id != 107570) {
+                        if unit == enemies[0] {
+                            amount *= self.slayer.target(hero, now);
+                            if id == 50622 {
+                                self.slayer.after_hit(hero, now);
+                            }
+                        } else {
+                            let state = self.cleave.debuff(unit);
+                            amount *= state.target(hero, now);
+                            if id == 50622 {
+                                state.after_hit(hero, now);
+                            }
+                        }
                     }
-                }
-            }
-            emit(id, amount)
-        })?;
+                    emit(unit, id, amount)
+                })?;
         if gain > 0. {
             self.gain(gain * if empowered { p.swing_bonus } else { 1. });
             if !self.storm.active() {
@@ -1152,16 +1160,7 @@ impl Actor for Fighter<'_> {
         } else {
             (&[][..], 0.)
         };
-        // The parent strike includes its target's Overwhelmed. Replace that
-        // multiplier with each secondary target's own stacks for cleave.
-        let mut copy_scale = [fraction; 4];
-        if let Some(hero) = p.slayer.as_ref().filter(|_| !copies.is_empty()) {
-            let primary = self.slayer.target(hero, now);
-            for (factor, &unit) in copy_scale.iter_mut().zip(copies) {
-                *factor *= self.cleave.secondary(Some(hero), unit, now) / primary;
-            }
-        }
-        let mut emit = |spell, amount| {
+        let mut emit_at = |target, spell, amount| {
             let event = Event {
                 source: 0,
                 target,
@@ -1175,22 +1174,9 @@ impl Actor for Fighter<'_> {
                     },
             };
             out.emit(event)?;
-            if !copies.is_empty()
-                && matches!(
-                    spell,
-                    23881 | 335096 | 96103 | 85384 | 335098 | 335100 | 280849 | 163558
-                )
-            {
-                for (&unit, factor) in copies.iter().zip(copy_scale) {
-                    out.emit(Event {
-                        target: unit,
-                        amount: event.amount * factor,
-                        ..event
-                    })?;
-                }
-            }
             Ok(())
         };
+        let mut emit = |id, amount| emit_at(target, id, amount);
         for (i, h) in p.hands.iter().enumerate() {
             if self.swings[i] == now {
                 self.white_swings += 1;
@@ -1348,7 +1334,13 @@ impl Actor for Fighter<'_> {
         };
         // Finish a due pulse before deciding which actions are locked.
         let empowered = now < self.rotation.reck_until;
-        self.storm_hits(now, empowered, damage_factor(empowered), &mut emit)?;
+        self.storm_hits(
+            now,
+            empowered,
+            damage_factor(empowered),
+            enemies,
+            &mut emit_at,
+        )?;
         // The current tick already scheduled its successor at the old rate.
         if background.is_some() {
             self.observe_enrage(now)?;
@@ -1532,7 +1524,13 @@ impl Actor for Fighter<'_> {
         if blade {
             let plan = p.storm.as_ref().unwrap();
             self.storm.cast(plan, now, self.slayer.extra(now))?;
-            self.storm_hits(now, empowered, damage_factor(empowered), &mut emit)?;
+            self.storm_hits(
+                now,
+                empowered,
+                damage_factor(empowered),
+                enemies,
+                &mut emit_at,
+            )?;
         }
         let target_factor = p
             .slayer
@@ -1545,31 +1543,66 @@ impl Actor for Fighter<'_> {
                 damage_factor(empowered) * target_factor * scale.main,
             );
         }
-        let mut emit = |id, amount| emit(id, amount * target_factor);
         if let (Some(plan), Some(state)) = (odyn, &mut self.odyn) {
             if rampage && state.ready > now {
                 state.ready = state.ready.saturating_sub(plan.rampage_reduction).max(now);
             }
+            state.secondary.retain(|unit| enemies.contains(unit));
             if state.ticks.consume(now)? {
                 eligible = true;
-                emit(
-                    plan.hits[0].id,
-                    self.rotation.bleed_factor * plan.bleed.amount(active, crit),
-                )?;
+                let tick =
+                    self.rotation.bleed_factor * plan.bleed.amount(active, crit) * state.tick_scale;
+                emit_at(target, plan.hits[0].id, tick * target_factor)?;
+                for &unit in &state.secondary {
+                    emit_at(
+                        unit,
+                        plan.hits[0].id,
+                        tick * self.cleave.secondary(p.slayer.as_ref(), unit, now),
+                    )?;
+                }
+                if state.ticks.next_tick().is_none() {
+                    state.secondary.clear();
+                }
             }
             if odyn_cast {
                 state.ready = now + plan.cooldown;
-                state.ticks.apply(now)?;
+                let direct = state.apply(plan, now, enemies)?;
                 self.gain(plan.gain * if empowered { p.swing_bonus } else { 1. });
-                // SimC triggers Enrage then executes all children synchronously.
+                // Enrage precedes the four synchronous weapon strikes.
                 for part in &plan.hits {
-                    emit(
-                        part.id,
-                        part.base * common.critical.expected(crit) * (1. + mastery),
-                    )?;
+                    let amount =
+                        part.base * common.critical.expected(crit) * (1. + mastery) * direct;
+                    emit_at(target, part.id, amount * target_factor)?;
+                    for &unit in &enemies[1..] {
+                        emit_at(
+                            unit,
+                            part.id,
+                            amount * self.cleave.secondary(p.slayer.as_ref(), unit, now),
+                        )?;
+                    }
                 }
             }
         }
+        // Only foreground attacks cleave. In particular Unhinged never
+        // spends a charge or copies its Bloodthirst/Bloodbath.
+        let mut copy_scale = [fraction; 4];
+        if let Some(hero) = &p.slayer {
+            for (factor, &unit) in copy_scale.iter_mut().zip(copies) {
+                *factor *= self.cleave.secondary(Some(hero), unit, now);
+            }
+        }
+        let mut emit = |id, amount| {
+            emit_at(target, id, amount * target_factor)?;
+            if matches!(
+                id,
+                23881 | 335096 | 96103 | 85384 | 335098 | 335100 | 280849 | 163558
+            ) {
+                for (&unit, factor) in copies.iter().zip(copy_scale) {
+                    emit_at(unit, id, amount * factor)?;
+                }
+            }
+            Ok(())
+        };
         if let Some(exec) = &p.execute {
             let clock = fast.map_or(exec.clock, |buff| buff.execute);
             if executing {
