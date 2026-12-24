@@ -1170,6 +1170,7 @@ impl Actor for Fighter<'_> {
             self.cleave.tick(
                 now,
                 rec.bleed.amount(active, (base_crit + extra).min(1.)),
+                vers * scale.main * p.dual * self.bleeds.factor(wounds, now),
                 wounds,
                 p.slayer.as_ref(),
                 active,

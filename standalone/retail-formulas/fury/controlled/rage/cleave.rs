@@ -312,6 +312,7 @@ impl State {
         &mut self,
         now: Ms,
         amount: f64,
+        bleed_scale: f64,
         plan: &bleeds::Plan,
         hero: Option<&slayer::Plan>,
         active: f64,
@@ -330,7 +331,9 @@ impl State {
                         target: *target,
                         spell,
                         kind: Kind::Damage,
-                        amount: amount * multiplier(&self.debuffs, hero, *target, now),
+                        amount: amount
+                            * bleed_scale
+                            * multiplier(&self.debuffs, hero, *target, now),
                     })
                 })?;
             }
@@ -343,7 +346,7 @@ impl State {
                     target: *target,
                     spell: 113344,
                     kind: Kind::Damage,
-                    amount: amount * multiplier(&self.debuffs, hero, *target, now),
+                    amount: amount * bleed_scale * multiplier(&self.debuffs, hero, *target, now),
                 })?;
             }
         }
