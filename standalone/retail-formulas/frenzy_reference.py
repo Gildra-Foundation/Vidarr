@@ -21,12 +21,23 @@ def options(mask):
     return [s + tree[s.split("=")[0]] for s in talents(7)]
 
 
-def measure(case):
+def surge_options(mask):
+    suffix = "".join(
+        "/" + name + ":1"
+        for bit, name in enumerate(
+            ["fresh_meat", "focus_in_chaos", "surge_of_adrenaline"]
+        )
+        if mask & (1 << bit)
+    )
+    return [s + suffix if s.startswith("spec_talents=") else s for s in options(3)]
+
+
+def measure(case, surge=False):
     mask, seconds, rating = case
     d = reference(
         (seconds, rating),
-        extra=options(mask),
-        seed_offset=1160000 + mask * 10000,
+        extra=surge_options(mask) if surge else options(mask),
+        seed_offset=(1280000 if surge else 1160000) + mask * 10000,
         native=True,
         demise=True,
         unhinged=True,
@@ -55,16 +66,27 @@ def measure(case):
                 "enrage",
             )
         },
+        **({"surge": d["surge"]} if surge else {}),
         nodes=mask
     )
 
 
 if __name__ == "__main__":
+    surge = sys.argv[2:] == ["--surge"]
     with ThreadPoolExecutor(4) as pool:
         rows = list(
             pool.map(
-                measure,
-                [(m, s, r) for m in (1, 2, 3) for s in (95, 210) for r in (0, 550)],
+                lambda c: measure(c, surge),
+                (
+                    [(m, 150, r) for m in (1, 2, 4, 7) for r in (0, 550)]
+                    if surge
+                    else [
+                        (m, s, r)
+                        for m in (1, 2, 3)
+                        for s in (95, 210)
+                        for r in (0, 550)
+                    ]
+                ),
             )
         )
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0].keys(), lineterminator="\n")
