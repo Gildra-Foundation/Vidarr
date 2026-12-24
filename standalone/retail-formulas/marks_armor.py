@@ -92,6 +92,10 @@ def sample(sim, cache, k, n, seed, enchant=0, extras=None, names=w.NAMES):
     index, pair = GRID[k]
     bow = cache["bows"][index]
     a = actor(sim, bow, n, seed, pair, enchant, extras)
+    return summarize(a, cache, bow, n, seed, enchant, extras, names)
+
+
+def summarize(a, cache, bow, n, seed, enchant, extras, names):
     expected = {**cache["rest"], **(extras or {})}
     if any(
         row["stats"] != expected[slot]["stats"]
