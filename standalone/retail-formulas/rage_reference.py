@@ -188,6 +188,8 @@ def reference(
             voidclaw=damage("voidclaw"),
             glove_procs=by_name["voidclaw"]["num_executes"]["mean"],
         )
+    if not export_talents and "rend_dot" in by_name:
+        result["rend"] = damage("rend_dot")
     if export_talents:
         pre = p["collected_data"]["buffed_stats"]
         result.update(

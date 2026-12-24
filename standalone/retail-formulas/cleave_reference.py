@@ -8,14 +8,14 @@ from charge_reference import talents
 from rage_reference import reference
 from slayer_reference import priorities
 
-CASES = [(n, t) for t in (0, 1, 2, 3) for n in (2, 3, 5, 6, 9, 24)]
+CASES = [(n, t) for t in (0, 1, 2, 3, 4) for n in (2, 3, 5, 6, 9, 24)]
 
 
 def actions(t):
     spec = talents(0)
     if t:
         spec += "/improved_whirlwind:1"
-    if t >= 2:
+    if t in (2, 3):
         spec += "/meat_cleaver:1" if t == 2 else "/carving_blades:1"
     args = [spec, "actions=auto_attack", "actions+=/run_action_list,name=slayer_aoe"]
     with Path("apl.tsv").open() as f:
@@ -41,6 +41,8 @@ def actions(t):
 
 def scenario(n, t, waves):
     args = actions(t)
+    if t == 4:
+        args.append("class_talents=storm_of_blood:1")
     if not waves:
         return [*args, f"desired_targets={n}"]
     return [
@@ -64,6 +66,7 @@ def run(i, trials=3000, waves=False):
     return dict(
         targets=n,
         talent=t,
+        rend=d.get("rend", 0),
         **{
             k: d[k]
             for k in (
