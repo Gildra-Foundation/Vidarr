@@ -12,7 +12,7 @@ import mixed_search as x
 from retail_search.quality import slot_gains
 
 OUTPUT = Path("mixed_baseline.json")
-BUILDS = ("aim3", "aim_mid", "unstable", "kill", "quick")
+BUILDS = ("aim3", "aim_mid", "unstable", "kill", "quick", "volley", "salvo")
 N = 40000
 
 
