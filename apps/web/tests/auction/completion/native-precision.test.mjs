@@ -36,7 +36,9 @@ function simulator(response, {equipped=[], level, verifiedEngine=wires[0].engine
 const input=simulate=>({searchId:"precision-boundary",objective:"value",budgetCopper:320000,options:[option],selectedSlots:["WRIST"],loadout:[],specId:72,market:{sourceUpdatedAt:new Date().toISOString()},signal:new AbortController().signal,simulate});
 
 test("actual native bridge preserves report mean and SE before confidence, value and caches",async()=>{
- const {run,calls}=simulator(i=>wires[i]),signal=new AbortController().signal;
+ const {run:simulate,calls}=simulator(i=>wires[i]),signal=new AbortController().signal;
+ // The Go native precision fixture represents a 750-iteration finalist measurement.
+ const run=(picks,signal,owned)=>simulate(picks,signal,owned,"finalist");
  const baseline=await run([],signal),candidate=await run([option],signal);
  assert.equal(baseline.dps,rawMean[0]);assert.equal(candidate.dps,rawMean[1]);assert.equal(baseline.dpsError,standardError);
  const comparison=gear.compareGearSimulationResults(baseline,candidate);

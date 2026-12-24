@@ -99,7 +99,7 @@ const runner = new vm.Script(strip(runnerSource) + "\n;({startAuctionGearSearchF
       nativeCalls.set(key, (nativeCalls.get(key) ?? 0) + 1);
       const dps = 1000 + changes.reduce((sum, change) => sum + change.bonusIds[0] * 10, 0);
       return Response.json({ dps, dpsMean: dps,
-        dpsError: 1, confidence: 95, iterations: 1000, engine: currentEngine }, { headers: { "x-gildra-engine": "simulationcraft" } });
+        dpsError: 1, confidence: 95, iterations: 100, engine: currentEngine }, { headers: { "x-gildra-engine": "simulationcraft" } });
     } });
 const signal = () => new AbortController().signal;
 const progress = () => {};
