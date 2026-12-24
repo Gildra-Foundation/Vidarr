@@ -9,6 +9,7 @@ pub(super) struct Plan {
     hands: [Part; 2],
     cyclone: f64,
     unhinged: Option<f64>,
+    period: f64,
     interval: Ms,
     count: u32,
     cooldown: Ms,
@@ -59,6 +60,7 @@ impl Plan {
                 Part::prepare(main, false, stats, direct * multiplier),
                 Part::prepare(off, true, stats, direct * multiplier),
             ],
+            period,
             interval: (period / (1. + stats.haste)).round() as Ms,
             count: 1 + (length / period) as u32,
             cooldown: blade.timing.cooldown_ms.unwrap(),
@@ -76,6 +78,8 @@ pub(super) struct State {
     pub ready: Ms,
     pulses: Option<PulseTrain>,
     odd: bool,
+    gap_count: u32,
+    hasted_interval: Option<Ms>,
     bolt_ready: Ms,
     projectile: Option<(Ms, f64)>,
 }
@@ -106,13 +110,24 @@ impl State {
             .map_or(fallback, |t| t.min(fallback));
         self.projectile.map_or(t, |(hit, _)| hit.min(t))
     }
+    pub fn haste(&mut self, plan: &Plan, multiplier: f64) -> Result<(), Error> {
+        let interval = (plan.period * multiplier).round() as Ms;
+        self.hasted_interval = Some(interval);
+        if let Some(pulses) = &mut self.pulses {
+            pulses
+                .set_interval(interval * u64::from(plan.count - 1) / u64::from(self.gap_count))?;
+        }
+        Ok(())
+    }
     pub fn cast(&mut self, plan: &Plan, now: Ms, extra: u16) -> Result<(), Error> {
         self.ready = now + plan.cooldown;
         // action_t rounds the hasted base interval first. Imminent
         // Demise then scales that integer interval with truncation.
         let gaps = plan.count - 1;
         let count = gaps + u32::from(extra);
-        let interval = plan.interval * u64::from(gaps) / u64::from(count);
+        self.gap_count = count;
+        let interval =
+            self.hasted_interval.unwrap_or(plan.interval) * u64::from(gaps) / u64::from(count);
         self.odd = false;
         self.pulses = Some(PulseTrain::new(now, interval, count + 1)?);
         Ok(())
@@ -251,4 +266,38 @@ fn demise_uses_rounded_base_then_truncates() {
         assert_eq!(s.resolve(&plan, now, 1., &mut |_, _| Ok(())).unwrap(), 5.);
     }
     assert!(!s.active());
+}
+
+#[test]
+fn unhinged_haste_changes_the_number_of_attacks() {
+    let build = Fury::new(&[(112284, 1), (117417, 1), (136074, 1)]).unwrap();
+    let plan = Plan::prepare(&build, CombatStats::probe(), 0.7)
+        .unwrap()
+        .unwrap();
+    let mut state = State::default();
+    state.cast(&plan, 0, 0).unwrap();
+    let mut attacks = Vec::new();
+    for now in [0, 993, 1986, 2849, 3712, 3972] {
+        assert_eq!(state.next(Ms::MAX), now);
+        if state.background(&plan, now).is_some() {
+            attacks.push(now);
+        }
+        state.resolve(&plan, now, 1., &mut |_, _| Ok(())).unwrap();
+        if now == 993 {
+            state.haste(&plan, 0.8630920271873989).unwrap();
+        }
+    }
+    assert_eq!(attacks, [993, 2849, 3972]);
+    assert!(!state.active());
+    state.haste(&plan, 0.814237761497546).unwrap();
+    state.cast(&plan, 92155, 3).unwrap();
+    for i in 0..8 {
+        if i == 6 {
+            state.haste(&plan, 0.8298961799878835).unwrap();
+        }
+        let now = 92155 + 465 * i;
+        assert_eq!(state.next(Ms::MAX), now);
+        state.resolve(&plan, now, 1., &mut |_, _| Ok(())).unwrap();
+    }
+    assert!(!state.active());
 }
