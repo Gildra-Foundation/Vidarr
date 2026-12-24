@@ -60,6 +60,7 @@ impl Part {
 }
 
 mod blade;
+mod cleave;
 mod whirlwind;
 pub use whirlwind::WhirlwindCast;
 mod speed;
@@ -401,6 +402,7 @@ pub struct RagePlan {
     slayer: Option<slayer::Plan>,
     blows: BlowPlan,
     priority: crate::apl::Policy<Action>,
+    cleave: Option<cleave::Rules>,
     common: Plan,
     hands: [Hand; 2],
     parts: [Part; 4],
@@ -536,6 +538,7 @@ impl RagePlan {
             zuljan: None,
             lining: None,
             priority: priority()?,
+            cleave: None,
             charge: None,
             slayer_control: false,
             focus: build.entry(112272).is_some(),
@@ -778,6 +781,7 @@ impl RagePlan {
             refunded: 0.,
             rampages: 0,
             pending: Default::default(),
+            cleave: Default::default(),
             spins: 0,
             queued: None,
             execute: execute::State::default(),
@@ -806,6 +810,7 @@ impl RagePlan {
 pub struct Fighter<'a> {
     plan: &'a RagePlan,
     pub rotation: Rotation<'a>,
+    cleave: cleave::State,
     rng: Stream,
     insight: Option<plate::Insight>,
     pub heart: Option<crate::trinkets::Heart>,
@@ -947,7 +952,20 @@ impl Actor for Fighter<'_> {
         out: &mut Output<'_, S>,
     ) -> Result<Option<Ms>, Error> {
         let p = self.plan;
-        let target = self.rotation.single_enemy(w)?;
+        let enemies = &w.phase.enemies;
+        let multi = enemies.len() > 1;
+        let target = if p.cleave.is_some() {
+            if w.encounter_end > 3_600_000 || !w.phase.in_melee {
+                return Err(Error::Unsupported);
+            }
+            let id = *enemies.first().ok_or(Error::Unsupported)?;
+            if self.rotation.target.replace(id).is_some_and(|t| t != id) {
+                return Err(Error::Unsupported);
+            }
+            id
+        } else {
+            self.rotation.single_enemy(w)?
+        };
         let in_reach = if w.phase.in_melee {
             true
         } else {
@@ -1108,8 +1126,25 @@ impl Actor for Fighter<'_> {
             })?;
             item_hit = true;
         }
+        let (copies, fraction) = if let Some(rule) = &p.cleave {
+            let rec = common.abandon.as_ref().unwrap();
+            let extra = if now < self.rotation.reck_until {
+                rec.bonus_crit + self.rotation.jade_crit(now)
+            } else {
+                0.
+            };
+            self.cleave.tick(
+                now,
+                enemies,
+                rec.bleed.amount(active, (base_crit + extra).min(1.)),
+                out,
+            )?;
+            self.cleave.copies(rule, now, enemies)
+        } else {
+            (&[][..], 0.)
+        };
         let mut emit = |spell, amount| {
-            out.emit(Event {
+            let event = Event {
                 source: 0,
                 target,
                 kind: Kind::Damage,
@@ -1120,7 +1155,20 @@ impl Actor for Fighter<'_> {
                     } else {
                         amount * scale.strike(spell) * if spell == 100 { 1. } else { p.dual }
                     },
-            })
+            };
+            out.emit(event)?;
+            if !copies.is_empty()
+                && matches!(spell, 23881 | 335096 | 96103 | 85384 | 335098 | 335100)
+            {
+                for &unit in copies {
+                    out.emit(Event {
+                        target: unit,
+                        amount: event.amount * fraction,
+                        ..event
+                    })?;
+                }
+            }
+            Ok(())
         };
         for (i, h) in p.hands.iter().enumerate() {
             if self.swings[i] == now {
@@ -1318,7 +1366,7 @@ impl Actor for Fighter<'_> {
                         0.
                     };
                 let locked = self.storm.active();
-                let remains = if !locked && p.slayer_control && self.rage >= cost {
+                let remains = if !multi && !locked && p.slayer_control && self.rage >= cost {
                     observe_expiry(r, &mut self.rng).saturating_sub(now)
                 } else {
                     0
@@ -1333,6 +1381,8 @@ impl Actor for Fighter<'_> {
                     (w.encounter_end - now) as f64 / 1000.,
                     f64::from(self.execute.up(now)),
                     f64::from(locked),
+                    f64::from(p.cleave.as_ref().is_some_and(|rule| rule.improved)),
+                    f64::from(self.cleave.stacks(now)),
                 ];
                 let ready_at = |skill| match skill {
                     StrikeFamily::Bloodthirst => r.bt,
@@ -1342,8 +1392,12 @@ impl Actor for Fighter<'_> {
                     r.gcd = r.reck_ready;
                     break;
                 }
-                let selected = p
-                    .priority
+                let policy = if multi {
+                    &p.cleave.as_ref().unwrap().policy
+                } else {
+                    &p.priority
+                };
+                let selected = policy
                     .choose(&mut slots, |action| match action {
                         Action::Bolt => p
                             .storm
@@ -1402,6 +1456,9 @@ impl Actor for Fighter<'_> {
                     Some(Action::Whirlwind) => {
                         self.spins += 1;
                         spin = true;
+                        if let Some(rule) = &p.cleave {
+                            self.cleave.refill(rule, now);
+                        }
                         let bonus = if now < r.reck_until {
                             p.swing_bonus
                         } else {
@@ -1562,6 +1619,13 @@ impl Actor for Fighter<'_> {
             self.blood_hit(now, empowered)?;
         }
         self.rotation.impacts(now, strike, None, &mut emit)?;
+        if p.cleave.is_some() && strike.is_some() {
+            if empowered && matches!(strike, Some(StrikeFamily::Bloodthirst)) {
+                self.cleave
+                    .apply(now, copies, &common.abandon.as_ref().unwrap().bleed.ticks)?;
+            }
+            self.cleave.consume(now);
+        }
         if let Some(StrikeFamily::RagingBlow) = strike {
             self.hack_until = 0;
             let index = usize::from(empowered);
@@ -1677,7 +1741,7 @@ impl Actor for Fighter<'_> {
                 1.
             };
             let aoe = if i >= p.parts.len() {
-                p.whirlwind.modifier(1, w.phase.enemies.len())
+                p.whirlwind.factor(enemies.len(), enemies.len())?
             } else {
                 1.
             };
@@ -1697,13 +1761,31 @@ impl Actor for Fighter<'_> {
                         })
                 * (1. + mastery * self.rotation.enraged(now))
                 * target_factor;
-            out.emit(Event {
+            let event = Event {
                 source: 0,
                 target,
                 kind: Kind::Damage,
                 spell: part.id,
                 amount: vers * amount,
-            })?;
+            };
+            out.emit(event)?;
+            if let Some(rule) = &p.cleave {
+                let (others, scale) = if i >= p.parts.len() {
+                    (&enemies[1..], 1.)
+                } else {
+                    self.cleave.copies(rule, now, enemies)
+                };
+                for &id in others {
+                    out.emit(Event {
+                        target: id,
+                        amount: event.amount * scale,
+                        ..event
+                    })?;
+                }
+                if i + 1 == p.parts.len() {
+                    self.cleave.consume(now);
+                }
+            }
         }
         // A single chance per driver per timestamp. Direct attacks and
         // new auras are eligible, white swings and periodic ticks alone are not.
@@ -1823,6 +1905,11 @@ impl Actor for Fighter<'_> {
             .as_ref()
             .and_then(|o| o.ticks.next_tick())
             .map_or(next, |t| t.min(next));
+        let next = if p.cleave.is_some() {
+            next.min(self.cleave.next())
+        } else {
+            next
+        };
         let next = self.contact.as_ref().map_or(next, |c| next.min(c.next()));
         let next = self.mid2.as_ref().map_or(next, |a| next.min(a.next(now)));
         let next = self.ulatek.as_ref().map_or(next, |u| next.min(u.next()));

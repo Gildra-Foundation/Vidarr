@@ -45,7 +45,21 @@ impl Plan {
     pub fn rage(&self, n: usize) -> f64 {
         self.base + self.per_target * n.min(self.cap) as f64
     }
-    pub fn modifier(&self, hits: usize, awake: usize) -> f64 {
+    pub fn factor(&self, hits: usize, awake: usize) -> Result<f64, Error> {
+        if hits > awake {
+            return Err(Error::InvalidTarget);
+        }
+        let scale = Area {
+            soft_cap: NonZeroUsize::new(5),
+            full_targets: 0,
+            split: false,
+            max_enemies: NonZeroUsize::new(20).unwrap(),
+        }
+        .scale(hits)?;
+        // Whirlwind has no exemption for the primary target.
+        Ok(scale.at(0) * self.modifier(hits, awake))
+    }
+    fn modifier(&self, hits: usize, awake: usize) -> f64 {
         let mut factor = 1.;
         if awake >= self.meat.0 {
             factor *= self.meat.1;
@@ -113,22 +127,15 @@ impl Actor for WhirlwindCast {
                 continue;
             }
             let n = targets.len();
-            let scale = Area {
-                soft_cap: NonZeroUsize::new(5),
-                full_targets: 0,
-                split: false,
-                max_enemies: NonZeroUsize::new(20).unwrap(),
-            }
-            .scale(n)?;
             let p = &self.plan.parts[i];
-            let base = p.base * self.critical * self.plan.modifier(n, n);
-            for (j, &target) in targets.iter().enumerate() {
+            let base = p.base * self.critical * self.plan.factor(n, n)?;
+            for &target in targets {
                 out.emit(Event {
                     source: 0,
                     target,
                     spell: p.id,
                     kind: Kind::Damage,
-                    amount: base * scale.at(j),
+                    amount: base,
                 })?;
             }
         }
