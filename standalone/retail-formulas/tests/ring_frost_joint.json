@@ -1,0 +1,3445 @@
+{
+  "limits": [
+    100,
+    400,
+    1500
+  ],
+  "regional": {
+    "auctions": [
+      {
+        "id": 201,
+        "item": {
+          "id": 240900
+        },
+        "quantity": 1,
+        "unit_price": 15000
+      },
+      {
+        "id": 202,
+        "item": {
+          "id": 240900
+        },
+        "quantity": 1,
+        "unit_price": 19000
+      },
+      {
+        "id": 203,
+        "item": {
+          "id": 243957
+        },
+        "quantity": 1,
+        "unit_price": 23000
+      },
+      {
+        "id": 204,
+        "item": {
+          "id": 243957
+        },
+        "quantity": 1,
+        "unit_price": 30000
+      }
+    ]
+  },
+  "profile": "MID2_Death_Knight_Frost.simc",
+  "baseline_sample": null,
+  "baseline_dps": 289066.43377605395,
+  "delta_pct": 4.163051331359039,
+  "chosen": 0,
+  "market_sha256": "46fedb12067f210913b6c603a878c2b5883f1a7aaebfb3e05e1b6e9f84922e2e",
+  "spec": 251,
+  "sha256": "e4b1548df5fe2a13aaa6be8bcfa12694870f360e612655db373e8f047e566e1a",
+  "catalog": {
+    "loadout": [
+      {
+        "slotType": "FINGER_1",
+        "itemId": 252258,
+        "inventoryType": 11,
+        "itemSubclassId": 0,
+        "uniqueEquipped": true
+      },
+      {
+        "slotType": "FINGER_2",
+        "itemId": 268249,
+        "inventoryType": 11,
+        "itemSubclassId": 0,
+        "uniqueEquipped": true
+      }
+    ],
+    "metadata": {
+      "auction:1fc9a1e60bbe7a4957c7c4d044b848c3": {
+        "id": 268252,
+        "name": "apex_brutes_claw_ring",
+        "inventory_type": 11,
+        "item_class": 4,
+        "item_subclass": 0,
+        "unique_equipped": true,
+        "required_level": 90,
+        "required_profession_id": 0,
+        "unknown_bonus_count": 0,
+        "ilevel": 334,
+        "socket_colors": [
+          7,
+          0,
+          0
+        ],
+        "encoded_item": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750"
+      },
+      "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4": {
+        "id": 268252,
+        "name": "apex_brutes_claw_ring",
+        "inventory_type": 11,
+        "item_class": 4,
+        "item_subclass": 0,
+        "unique_equipped": true,
+        "required_level": 90,
+        "required_profession_id": 0,
+        "unknown_bonus_count": 0,
+        "ilevel": 48,
+        "socket_colors": [
+          0,
+          0,
+          0
+        ],
+        "encoded_item": "apex_brutes_claw_ring,id=268252"
+      },
+      "auction:a2ea364d0fcaf6b0aeb4cd149553c993": {
+        "id": 273792,
+        "name": "band_of_the_amani_warlord",
+        "inventory_type": 11,
+        "item_class": 4,
+        "item_subclass": 0,
+        "unique_equipped": true,
+        "required_level": 90,
+        "required_profession_id": 0,
+        "unknown_bonus_count": 0,
+        "ilevel": 334,
+        "socket_colors": [
+          7,
+          0,
+          0
+        ],
+        "encoded_item": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668"
+      },
+      "auction:504649ed593f1db7bee9c89caac0526f": {
+        "id": 268249,
+        "name": "vile_alchemists_band",
+        "inventory_type": 11,
+        "item_class": 4,
+        "item_subclass": 0,
+        "unique_equipped": true,
+        "required_level": 90,
+        "required_profession_id": 0,
+        "unknown_bonus_count": 0,
+        "ilevel": 334,
+        "socket_colors": [
+          7,
+          0,
+          0
+        ],
+        "encoded_item": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668"
+      }
+    }
+  },
+  "screen": [
+    {
+      "receipt": {
+        "result": {
+          "purchases": [],
+          "itemsCopper": 0,
+          "totalCopper": 0
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000000,
+        "dps": 290028.80429542635,
+        "se": 1170.9850489384432
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 104,
+              "itemId": 268249,
+              "name": "vile_alchemists_band",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 80000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 80000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 92000,
+          "totalCopper": 92000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668",
+        "finger2": "apex_brutes_claw_ring,id=268252"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000001,
+        "dps": 264146.8491051444,
+        "se": 1081.1739688067212
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 104,
+              "itemId": 268249,
+              "name": "vile_alchemists_band",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 80000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 80000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 92000,
+          "totalCopper": 107000,
+          "enhancement": {
+            "configuration": {
+              "key": "fdbe9991f0b87ee0afe0b44bac1ead19f5108282e3135de3fa62f4ec4b5cc380",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+                  "enchantId": 0,
+                  "gemIds": [
+                    240900
+                  ]
+                },
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                  "enchantId": 0,
+                  "gemIds": []
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 92000,
+              "totalCopper": 107000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:41.301Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668,gem_id=240900",
+        "finger2": "apex_brutes_claw_ring,id=268252"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000002,
+        "dps": 263990.32781126647,
+        "se": 1144.3207247359878
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 104,
+              "itemId": 268249,
+              "name": "vile_alchemists_band",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 80000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 80000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 92000,
+          "totalCopper": 115000,
+          "enhancement": {
+            "configuration": {
+              "key": "e13ba26801af93b9648b43c5dd779387d256022f15aaa082533c7e0cebcad8c6",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    0
+                  ]
+                },
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                  "enchantId": 0,
+                  "gemIds": []
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 92000,
+              "totalCopper": 115000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:41.301Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668,enchant_id=7967",
+        "finger2": "apex_brutes_claw_ring,id=268252"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000003,
+        "dps": 266802.91578157566,
+        "se": 1219.8083755467687
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 101,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13750
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 70000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 70000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 70000,
+          "totalCopper": 70000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000004,
+        "dps": 291116.336357839,
+        "se": 1017.6170632494576
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 101,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13750
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 70000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 70000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 70000,
+          "totalCopper": 108000,
+          "enhancement": {
+            "configuration": {
+              "key": "183e8020b5b9eb545798a8ce5c7d6c7e3c9fdf524c36da6d111c8d4a1a4d730d",
+              "slots": [
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                },
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 70000,
+              "totalCopper": 108000,
+              "fullyEnhanced": true,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:43.250Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750,gem_id=240900,enchant_id=7967"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000005,
+        "dps": 300242.3280679252,
+        "se": 1043.7001270196351
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 101,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13750
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 70000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 70000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 70000,
+          "totalCopper": 85000,
+          "enhancement": {
+            "configuration": {
+              "key": "c0819afcd2e032214a924e3ea534eb92192dc8b7e722d98516984ca6ea221909",
+              "slots": [
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+                  "enchantId": 0,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 70000,
+              "totalCopper": 85000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:43.250Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750,gem_id=240900"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000006,
+        "dps": 293033.31920043036,
+        "se": 1175.2692972120217
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 101,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13750
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 70000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 70000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 70000,
+          "totalCopper": 93000,
+          "enhancement": {
+            "configuration": {
+              "key": "6b531a5f9ec78f43c3c834f221770b7d72b3a6d1f7e324c35e4136f402308b6c",
+              "slots": [
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    0
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 70000,
+              "totalCopper": 93000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:43.250Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750,enchant_id=7967"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000007,
+        "dps": 295916.11712805444,
+        "se": 1164.1236566708835
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 12000,
+          "totalCopper": 12000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "apex_brutes_claw_ring,id=268252"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000008,
+        "dps": 265216.3951405095,
+        "se": 1110.6779042689243
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 50000,
+          "totalCopper": 50000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000009,
+        "dps": 267579.8263984511,
+        "se": 1162.7993826290449
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 50000,
+          "totalCopper": 88000,
+          "enhancement": {
+            "configuration": {
+              "key": "2e187ebce12bfda4ab563a1f4f069e6e03f66e82d06356ab4e43d5d2528c480d",
+              "slots": [
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                },
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 50000,
+              "totalCopper": 88000,
+              "fullyEnhanced": true,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:46.324Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,gem_id=240900,enchant_id=7967"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000010,
+        "dps": 274670.5968421129,
+        "se": 1076.1727468765994
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 50000,
+          "totalCopper": 65000,
+          "enhancement": {
+            "configuration": {
+              "key": "5dc4c695ddce84ce4858f751f8e5ddee46c1847766dfac8461d142b5cecf78b5",
+              "slots": [
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 0,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 50000,
+              "totalCopper": 65000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:46.324Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,gem_id=240900"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000011,
+        "dps": 270864.1660070607,
+        "se": 1100.022828700358
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 50000,
+          "totalCopper": 73000,
+          "enhancement": {
+            "configuration": {
+              "key": "6c73316757e4f8c5b2c1d820947591b6739b7f96da7f9e9b7422f967eabb5d0e",
+              "slots": [
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    0
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 50000,
+              "totalCopper": 73000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:46.324Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,enchant_id=7967"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000012,
+        "dps": 275409.8090785539,
+        "se": 1198.1954239033778
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 104,
+              "itemId": 268249,
+              "name": "vile_alchemists_band",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 80000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 80000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 80000,
+          "totalCopper": 80000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000013,
+        "dps": 283082.727122071,
+        "se": 1210.7613123913952
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 104,
+              "itemId": 268249,
+              "name": "vile_alchemists_band",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 80000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 80000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 80000,
+          "totalCopper": 118000,
+          "enhancement": {
+            "configuration": {
+              "key": "4dabc2f09832849768b989020436e7ea1091aea901adc440b328f94178cdda30",
+              "slots": [
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                },
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 80000,
+              "totalCopper": 118000,
+              "fullyEnhanced": true,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:48.656Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668,gem_id=240900,enchant_id=7967"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000014,
+        "dps": 290560.0892018722,
+        "se": 1232.3942653110603
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 104,
+              "itemId": 268249,
+              "name": "vile_alchemists_band",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 80000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 80000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 80000,
+          "totalCopper": 95000,
+          "enhancement": {
+            "configuration": {
+              "key": "f83547e7e6813f1d62bc944bc2a6549ceefbf02793ce3269dcc7083c6aaad45c",
+              "slots": [
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+                  "enchantId": 0,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 80000,
+              "totalCopper": 95000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:48.656Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668,gem_id=240900"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000015,
+        "dps": 284298.9133982394,
+        "se": 1284.7752643703384
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 104,
+              "itemId": 268249,
+              "name": "vile_alchemists_band",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 80000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 80000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 80000,
+          "totalCopper": 103000,
+          "enhancement": {
+            "configuration": {
+              "key": "0db5e79daee99459bf6280063af1cb0324516c0fd82308e83c33da967556f432",
+              "slots": [
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    0
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 80000,
+              "totalCopper": 103000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:48.656Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668,enchant_id=7967"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000016,
+        "dps": 286833.9118865686,
+        "se": 1248.7742670750347
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 101,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13750
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 70000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 70000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 70000,
+          "totalCopper": 70000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000017,
+        "dps": 294920.5563918598,
+        "se": 1174.500747604325
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 101,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13750
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 70000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 70000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 70000,
+          "totalCopper": 108000,
+          "enhancement": {
+            "configuration": {
+              "key": "ed48e8356f7ae29cf906acf411d13c2057016aca588a6800dcffaa30349851e5",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                },
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 70000,
+              "totalCopper": 108000,
+              "fullyEnhanced": true,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:50.858Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750,gem_id=240900,enchant_id=7967",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000018,
+        "dps": 301843.9235037347,
+        "se": 1327.2994551062504
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 101,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13750
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 70000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 70000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 70000,
+          "totalCopper": 85000,
+          "enhancement": {
+            "configuration": {
+              "key": "6f06bac8a7d557429b33145a37f04cd53c5a94e5566e69395462383467b6c44a",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+                  "enchantId": 0,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 70000,
+              "totalCopper": 85000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:50.858Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750,gem_id=240900",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000019,
+        "dps": 296715.4985371287,
+        "se": 1328.781056802759
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 101,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13750
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 70000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 70000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 70000,
+          "totalCopper": 93000,
+          "enhancement": {
+            "configuration": {
+              "key": "68ae67dbac55b45888a53006dfe989a9fba302ccb4808e8c651aacef49008339",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    0
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 70000,
+              "totalCopper": 93000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:50.858Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750,enchant_id=7967",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000020,
+        "dps": 300545.63893797225,
+        "se": 1132.1136185607304
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 101,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13750
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 70000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 70000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 120000,
+          "totalCopper": 120000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750",
+        "finger2": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000021,
+        "dps": 286327.6433906068,
+        "se": 1195.96798492712
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 12000,
+          "totalCopper": 12000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000022,
+        "dps": 267895.30487906205,
+        "se": 1088.384562855542
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 62000,
+          "totalCopper": 62000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252",
+        "finger2": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000023,
+        "dps": 267041.7695602068,
+        "se": 964.7993428496808
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 62000,
+          "totalCopper": 100000,
+          "enhancement": {
+            "configuration": {
+              "key": "e6a2c2c5b8b3901ac9941d9f331a3afae71181ee0d125a7ac4bb55a12c0ad15d",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                  "enchantId": 0,
+                  "gemIds": []
+                },
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                },
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 62000,
+              "totalCopper": 100000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:54.348Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252",
+        "finger2": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,gem_id=240900,enchant_id=7967"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000024,
+        "dps": 271773.2037615593,
+        "se": 1009.81696669555
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 62000,
+          "totalCopper": 77000,
+          "enhancement": {
+            "configuration": {
+              "key": "c20d66e6d788c2867b421c1127e7eee76b57a4024260f1e9a23d7d5c3720eacf",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                  "enchantId": 0,
+                  "gemIds": []
+                },
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 0,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 62000,
+              "totalCopper": 77000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:54.348Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252",
+        "finger2": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,gem_id=240900"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000025,
+        "dps": 269671.3426282003,
+        "se": 1038.4659592567036
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 62000,
+          "totalCopper": 85000,
+          "enhancement": {
+            "configuration": {
+              "key": "d4640064b16cd919b63d9131350912bd6fa90b17207a38d2cc477b3e6c0005b9",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                  "enchantId": 0,
+                  "gemIds": []
+                },
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    0
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 62000,
+              "totalCopper": 85000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:54.348Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252",
+        "finger2": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,enchant_id=7967"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000026,
+        "dps": 271419.2676562128,
+        "se": 1042.501321453592
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 104,
+              "itemId": 268249,
+              "name": "vile_alchemists_band",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 80000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 80000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 92000,
+          "totalCopper": 92000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000027,
+        "dps": 261581.0598929575,
+        "se": 1077.8539760202602
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 104,
+              "itemId": 268249,
+              "name": "vile_alchemists_band",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 80000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 80000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 92000,
+          "totalCopper": 107000,
+          "enhancement": {
+            "configuration": {
+              "key": "3d35f603e7870b6e51a3d7a99c9e719031e6945ac31bf7d8a7ec64850431b122",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                  "enchantId": 0,
+                  "gemIds": []
+                },
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+                  "enchantId": 0,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 92000,
+              "totalCopper": 107000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:56.592Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668,gem_id=240900"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000028,
+        "dps": 265095.28787411115,
+        "se": 1171.2919884978592
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 104,
+              "itemId": 268249,
+              "name": "vile_alchemists_band",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 80000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 80000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 92000,
+          "totalCopper": 115000,
+          "enhancement": {
+            "configuration": {
+              "key": "cee25d2b129094cc6eaacf6b89a374057ed2d7a621acd2ad3dd1ad6bbdcec4ca",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                  "enchantId": 0,
+                  "gemIds": []
+                },
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:504649ed593f1db7bee9c89caac0526f",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    0
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 92000,
+              "totalCopper": 115000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:56.592Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "apex_brutes_claw_ring,id=268252",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13662/13668,enchant_id=7967"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000029,
+        "dps": 263895.7459408199,
+        "se": 1234.3490606858418
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 50000,
+          "totalCopper": 50000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000030,
+        "dps": 287477.5871340451,
+        "se": 940.2373690969513
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 50000,
+          "totalCopper": 88000,
+          "enhancement": {
+            "configuration": {
+              "key": "d0709099ad5d62059de7bfd97291bf4303fec8216aeb4cd7fa13bdc9178d15ab",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                },
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 50000,
+              "totalCopper": 88000,
+              "fullyEnhanced": true,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:58.285Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,gem_id=240900,enchant_id=7967",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000031,
+        "dps": 292811.8807756133,
+        "se": 1216.6657766478345
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 50000,
+          "totalCopper": 65000,
+          "enhancement": {
+            "configuration": {
+              "key": "0c3da1d572769e8fda811c4ccb3920dd70ffa47ee802fb23abc1a3e399715f2d",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 0,
+                  "gemIds": [
+                    240900
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 50000,
+              "totalCopper": 65000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:58.285Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,gem_id=240900",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000032,
+        "dps": 290600.73261045764,
+        "se": 1231.785253248289
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 50000,
+          "totalCopper": 73000,
+          "enhancement": {
+            "configuration": {
+              "key": "8fe389d22684c24537a4000bae515886252672058317bae78108a9f7e4ab4d2d",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    0
+                  ]
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 50000,
+              "totalCopper": 73000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:09:58.285Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,enchant_id=7967",
+        "finger2": "vile_alchemists_band,id=268249,bonus_id=12854/13335,gem_id=240908,enchant_id=7967,content_tuning=883"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000033,
+        "dps": 292072.2433832166,
+        "se": 1215.2493230736698
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 101,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13750
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 70000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 70000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 120000,
+          "totalCopper": 120000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668",
+        "finger2": "apex_brutes_claw_ring,id=268252,bonus_id=12854/13750"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000034,
+        "dps": 286984.99607688567,
+        "se": 960.6162745035563
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 62000,
+          "totalCopper": 62000
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668",
+        "finger2": "apex_brutes_claw_ring,id=268252"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000035,
+        "dps": 268029.8897998472,
+        "se": 1134.313311245429
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 62000,
+          "totalCopper": 100000,
+          "enhancement": {
+            "configuration": {
+              "key": "f99d790f4395436cd1e4891b5e5758dfa34d2342216076374d23b9cee2aaef5c",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    240900
+                  ]
+                },
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                  "enchantId": 0,
+                  "gemIds": []
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                },
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 62000,
+              "totalCopper": 100000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:10:01.277Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,gem_id=240900,enchant_id=7967",
+        "finger2": "apex_brutes_claw_ring,id=268252"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000036,
+        "dps": 271703.4563573149,
+        "se": 1093.03000740769
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 62000,
+          "totalCopper": 77000,
+          "enhancement": {
+            "configuration": {
+              "key": "f310ae5dbdec01e1499490fbb3553fe54834f3352c19b93027dd182ee8071e2b",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 0,
+                  "gemIds": [
+                    240900
+                  ]
+                },
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                  "enchantId": 0,
+                  "gemIds": []
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 240900,
+                  "kind": "gem",
+                  "quantity": 1,
+                  "quotedCopper": 15000,
+                  "levels": [
+                    {
+                      "unitCopper": 15000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 62000,
+              "totalCopper": 77000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:10:01.277Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,gem_id=240900",
+        "finger2": "apex_brutes_claw_ring,id=268252"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000037,
+        "dps": 267378.68806284457,
+        "se": 1029.460662566849
+      }
+    },
+    {
+      "receipt": {
+        "result": {
+          "purchases": [
+            {
+              "auctionId": 103,
+              "itemId": 273792,
+              "name": "band_of_the_amani_warlord",
+              "itemClassId": 4,
+              "slotType": "FINGER_1",
+              "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+              "itemLevel": 334,
+              "requiredLevel": 90,
+              "bonusIds": [
+                12854,
+                13662,
+                13668
+              ],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 50000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 50000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            },
+            {
+              "auctionId": 102,
+              "itemId": 268252,
+              "name": "apex_brutes_claw_ring",
+              "itemClassId": 4,
+              "slotType": "FINGER_2",
+              "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+              "itemLevel": 48,
+              "requiredLevel": 90,
+              "bonusIds": [],
+              "contextId": 0,
+              "modifiers": [],
+              "lotCostCopper": 12000,
+              "quantity": 1,
+              "costBreakdown": {
+                "itemsCopper": 12000,
+                "totalCopper": null,
+                "coverage": "enhancement_compatibility_unverified"
+              }
+            }
+          ],
+          "itemsCopper": 62000,
+          "totalCopper": 85000,
+          "enhancement": {
+            "configuration": {
+              "key": "80c71e6d673ba027a548c8e8f4f715e572b9039fdefdb2924b51080425664b6a",
+              "slots": [
+                {
+                  "slotType": "FINGER_1",
+                  "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                  "enchantId": 7967,
+                  "gemIds": [
+                    0
+                  ]
+                },
+                {
+                  "slotType": "FINGER_2",
+                  "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                  "enchantId": 0,
+                  "gemIds": []
+                }
+              ],
+              "consumables": [
+                {
+                  "itemId": 243957,
+                  "kind": "enchant",
+                  "quantity": 1,
+                  "quotedCopper": 23000,
+                  "levels": [
+                    {
+                      "unitCopper": 23000,
+                      "quantity": 1
+                    }
+                  ],
+                  "missingQuantity": 0
+                }
+              ],
+              "itemsCopper": 62000,
+              "totalCopper": 85000,
+              "fullyEnhanced": false,
+              "status": "priced",
+              "sourceUpdatedAt": "2026-12-24T19:10:01.277Z"
+            }
+          }
+        },
+        "budgetCopper": 120000
+      },
+      "gear": {
+        "finger1": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668,enchant_id=7967",
+        "finger2": "apex_brutes_claw_ring,id=268252"
+      },
+      "sample": {
+        "n": 100,
+        "seed": 450000038,
+        "dps": 270984.2236973831,
+        "se": 1025.2526457112049
+      }
+    }
+  ],
+  "assembly": {
+    "complete": true,
+    "intake": {
+      "total": 7,
+      "battlePets": 0,
+      "bidOnly": 1
+    },
+    "overBudget": 1,
+    "purchases": [
+      {
+        "auctionId": 101,
+        "itemId": 268252,
+        "name": "apex_brutes_claw_ring",
+        "itemClassId": 4,
+        "slotType": "FINGER_1",
+        "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+        "itemLevel": 334,
+        "requiredLevel": 90,
+        "bonusIds": [
+          12854,
+          13750
+        ],
+        "contextId": 0,
+        "modifiers": [],
+        "lotCostCopper": 70000,
+        "quantity": 1,
+        "costBreakdown": {
+          "itemsCopper": 70000,
+          "totalCopper": null,
+          "coverage": "enhancement_compatibility_unverified"
+        }
+      }
+    ],
+    "spentCopper": 70000,
+    "comparison": {
+      "baselineDps": 290028.80429542635,
+      "candidateDps": 294920.5563918598,
+      "deltaDps": 4891.752096433425,
+      "deltaPercent": 1.6866435416016943,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 6404,
+        "marginPercent": 2.2078609114855556,
+        "significant": false
+      }
+    }
+  },
+  "final": {
+    "shortlist": [
+      18,
+      20,
+      5,
+      19,
+      7
+    ],
+    "baseline": 0,
+    "winner": 18,
+    "resolved": false,
+    "remaining": [
+      18,
+      20
+    ],
+    "z": 3.692314726024294,
+    "rounds": [
+      {
+        "limit": 100,
+        "leader": 18,
+        "remaining": [
+          18,
+          20,
+          5,
+          19,
+          7
+        ],
+        "batches": [
+          {
+            "key": 18,
+            "seed": 450000039,
+            "n": 100,
+            "dps": 301271.40179441316,
+            "se": 1226.5226426971758
+          },
+          {
+            "key": 20,
+            "seed": 450000040,
+            "n": 100,
+            "dps": 299784.1980165698,
+            "se": 1033.0161346502323
+          },
+          {
+            "key": 5,
+            "seed": 450000041,
+            "n": 100,
+            "dps": 298899.01025407115,
+            "se": 1135.0225198075577
+          },
+          {
+            "key": 19,
+            "seed": 450000042,
+            "n": 100,
+            "dps": 296051.6915354562,
+            "se": 1086.166118061743
+          },
+          {
+            "key": 7,
+            "seed": 450000043,
+            "n": 100,
+            "dps": 297472.2358872356,
+            "se": 1077.2666904183457
+          },
+          {
+            "key": 0,
+            "seed": 450000044,
+            "n": 100,
+            "dps": 289066.43377605395,
+            "se": 1203.7510139893648
+          }
+        ]
+      },
+      {
+        "limit": 400,
+        "leader": 18,
+        "remaining": [
+          18,
+          20,
+          5
+        ],
+        "batches": [
+          {
+            "key": 18,
+            "seed": 450000045,
+            "n": 300,
+            "dps": 300484.370291,
+            "se": 737.1930877206182
+          },
+          {
+            "key": 20,
+            "seed": 450000046,
+            "n": 300,
+            "dps": 300083.18796849134,
+            "se": 711.1174132068569
+          },
+          {
+            "key": 5,
+            "seed": 450000047,
+            "n": 300,
+            "dps": 298842.9422548009,
+            "se": 646.9845099942937
+          },
+          {
+            "key": 19,
+            "seed": 450000048,
+            "n": 300,
+            "dps": 295782.64617691614,
+            "se": 711.9787825717848
+          },
+          {
+            "key": 7,
+            "seed": 450000049,
+            "n": 300,
+            "dps": 297297.26843734557,
+            "se": 719.6517749407277
+          }
+        ]
+      },
+      {
+        "limit": 1500,
+        "leader": 18,
+        "remaining": [
+          18,
+          20
+        ],
+        "batches": [
+          {
+            "key": 18,
+            "seed": 450000051,
+            "n": 1100,
+            "dps": 301252.8867518898,
+            "se": 347.7051269023335
+          },
+          {
+            "key": 20,
+            "seed": 450000052,
+            "n": 1100,
+            "dps": 300208.5858941787,
+            "se": 356.1055093963088
+          },
+          {
+            "key": 5,
+            "seed": 450000053,
+            "n": 1100,
+            "dps": 298441.1115187295,
+            "se": 355.7852949360284
+          }
+        ]
+      }
+    ],
+    "scores": {
+      "18": {
+        "n": 1500,
+        "dps": 301100.41779588006,
+        "se": 305.56175001803865
+      },
+      "20": {
+        "n": 1500,
+        "dps": 300155.2137838673,
+        "se": 305.05718737922894
+      },
+      "5": {
+        "n": 1500,
+        "dps": 298552.00424829987,
+        "se": 300.75047059667736
+      },
+      "19": {
+        "n": 400,
+        "dps": 295849.90751655115,
+        "se": 598.4272843606151
+      },
+      "7": {
+        "n": 400,
+        "dps": 297341.01029981807,
+        "se": 602.5571668398544
+      },
+      "0": {
+        "n": 100,
+        "dps": 289066.43377605395,
+        "se": 1203.7510139893648
+      }
+    },
+    "fights": 5400,
+    "seconds": 9.373574705794454
+  },
+  "screen_seconds": 24.532054027542472,
+  "total_seconds": 33.90845855232328
+}

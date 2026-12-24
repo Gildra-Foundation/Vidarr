@@ -6,7 +6,7 @@ import unittest
 from .audit import audit
 from .final import Sample
 from .ring_lots import ROOT, encode
-from .ring_oracle import check_screen, enumerate_pairs
+from .ring_oracle import check_screen, check_upgrades, enumerate_pairs
 
 
 class Rings(unittest.TestCase):
@@ -42,7 +42,10 @@ class Rings(unittest.TestCase):
             hashlib.sha256(json.dumps(market, sort_keys=True).encode()).hexdigest(),
         )
         screen = row["screen"]
-        check_screen(market, row["catalog"], screen, row["assembly"])
+        bare = [s for s in screen if "enhancement" not in s["receipt"]["result"]]
+        check_screen(market, row["catalog"], bare, row["assembly"])
+        if "regional" in row:
+            check_upgrades(row["regional"], row["catalog"], screen)
         for i, entry in enumerate(screen):
             score = entry["sample"]
             self.assertEqual((score["n"], score["seed"]), (n, seed + i))
@@ -145,3 +148,16 @@ class Rings(unittest.TestCase):
             fixed["screen"][fixed["chosen"]]["receipt"],
         )
         self.assertLess(adaptive["final"]["fights"], fixed["final"]["fights"])
+
+    def test_joint_market(self):
+        row = json.loads((ROOT / "ring_frost_joint.json").read_bytes())
+        self.verify_run(self.market, row, 100, 450000000)
+        self.assertEqual(len(row["screen"]), 39)
+        self.assertEqual(
+            row["regional"], json.loads((ROOT / "ring_consumables.json").read_bytes())
+        )
+        self.assertFalse(row["final"]["resolved"])
+        self.assertEqual(row["chosen"], 0)
+        row["screen"].pop(18)
+        with self.assertRaisesRegex(ValueError, "Different upgrade selections"):
+            check_upgrades(row["regional"], row["catalog"], row["screen"])
