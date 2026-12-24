@@ -5,6 +5,7 @@ import re
 from decimal import Decimal
 from pathlib import Path
 import sys
+from rating_data import emit_ratings
 
 ROOT = Path(__file__).parent / "data"
 
@@ -208,6 +209,7 @@ def emit(out):
     def line(s):
         print(s, file=out)
 
+    emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
     line("pub static SPELLS: &[Spell] = &[")
     for i, s in sorted(spells.items()):
         line(

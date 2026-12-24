@@ -7,6 +7,7 @@ import re
 import sys
 
 from units import annotate
+from rating_data import write_ratings
 from source import BUILD, LEVEL, REVISION, fetch, inventory, module_links, table
 
 NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
@@ -227,3 +228,4 @@ if __name__ == "__main__":
     sim, root = sys.argv[1:]
     dbc = Path(root) / "engine/dbc/generated"
     write(generate(dbc, fetch(sim, dbc)), Path("data"))
+    write_ratings(dbc, Path("data"))

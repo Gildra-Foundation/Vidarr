@@ -1,6 +1,7 @@
 //! Level-90 effect primitives. Activation, event timing and stacking belong to the caller.
 pub mod apl;
 pub mod loadout;
+pub mod ratings;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Op {
     Mastery,

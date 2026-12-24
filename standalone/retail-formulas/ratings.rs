@@ -1,0 +1,134 @@
+//! Convert total ratings at level 90. Add class baselines and apply
+//! class-specific mastery effects after conversion. Values are fractions
+//! except for mastery, which is measured in points.
+use crate::{
+    Error, AVOIDANCE, CRIT, DAMAGE_VERS, HASTE, HEAL_VERS, HUMAN_PERCENT, LEECH, MASTERY,
+    MITIGATION, MITIGATION_VERS, SECONDARY, SPEED, TERTIARY,
+};
+
+#[derive(Default, Debug, Clone, Copy)]
+pub struct Ratings {
+    pub crit: f64,
+    pub haste: f64,
+    pub mastery: f64,
+    pub versatility: f64,
+    pub leech: f64,
+    pub speed: f64,
+    pub avoidance: f64,
+}
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Bonuses {
+    pub crit: f64,
+    pub haste: f64,
+    pub mastery_points: f64,
+    pub damage_versatility: f64,
+    pub healing_versatility: f64,
+    pub mitigation_versatility: f64,
+    pub leech: f64,
+    pub speed: f64,
+    pub avoidance: f64,
+}
+
+fn curve(points: &[(f64, f64)], value: f64) -> f64 {
+    if value <= points[0].0 {
+        return points[0].1;
+    }
+    for pair in points.windows(2) {
+        let [(x, y), (end, limit)] = [pair[0], pair[1]];
+        if value <= end {
+            return y + (limit - y) * (value - x) / (end - x);
+        }
+    }
+    points.last().unwrap().1
+}
+
+impl Ratings {
+    pub fn secondary([crit, haste, mastery, versatility]: [f64; 4]) -> Self {
+        Self {
+            crit,
+            haste,
+            mastery,
+            versatility,
+            ..Self::default()
+        }
+    }
+
+    /// The Human Spirit multiplies only the four secondary ratings.
+    pub fn human(self) -> Result<Bonuses, Error> {
+        self.convert([1. + HUMAN_PERCENT / 100.; 4])
+    }
+
+    /// Multipliers follow the same order as secondary(). Sum equipment
+    /// and temporary ratings before rounding the modified totals once.
+    pub fn convert(self, multipliers: [f64; 4]) -> Result<Bonuses, Error> {
+        let mut raw = [self.crit, self.haste, self.mastery, self.versatility];
+        let valid = |v: f64| v.is_finite() && v >= 0.;
+        if !raw
+            .into_iter()
+            .chain(multipliers)
+            .chain([self.leech, self.speed, self.avoidance])
+            .all(valid)
+        {
+            return Err(Error::Stats);
+        }
+        for (rating, mul) in raw.iter_mut().zip(multipliers) {
+            *rating = (*rating * mul).round();
+            if !valid(*rating) {
+                return Err(Error::Overflow);
+            }
+        }
+        let [crit, haste, mastery, vers] = raw;
+        let secondary = |rating: f64, per_point: f64| {
+            let fraction = rating / (100. * per_point);
+            if fraction * 100. <= SECONDARY[1].0 && SECONDARY[1].0 == SECONDARY[1].1 {
+                fraction
+            } else {
+                curve(SECONDARY, fraction * 100.) / 100.
+            }
+        };
+        let tertiary =
+            |rating: f64, per_point: f64| curve(TERTIARY, rating.round() / per_point) / 100.;
+        Ok(Bonuses {
+            crit: secondary(crit, CRIT),
+            haste: secondary(haste, HASTE),
+            mastery_points: curve(SECONDARY, mastery / MASTERY),
+            damage_versatility: secondary(vers, DAMAGE_VERS),
+            healing_versatility: secondary(vers, HEAL_VERS),
+            mitigation_versatility: curve(MITIGATION, vers / MITIGATION_VERS) / 100.,
+            leech: tertiary(self.leech, LEECH),
+            speed: tertiary(self.speed, SPEED),
+            avoidance: tertiary(self.avoidance, AVOIDANCE),
+        })
+    }
+}
+
+#[test]
+fn dr_edges_and_invalid_totals() {
+    for points in [SECONDARY, TERTIARY, MITIGATION] {
+        for &(x, y) in points {
+            assert_eq!(curve(points, x), y);
+        }
+        assert_eq!(curve(points, 10000.), points.last().unwrap().1);
+    }
+    let b = Ratings::secondary([1380., 1760., 2300., 3240.])
+        .convert([1.; 4])
+        .unwrap();
+    assert_eq!(
+        (
+            b.crit,
+            b.haste,
+            b.mastery_points,
+            b.damage_versatility,
+            b.mitigation_versatility
+        ),
+        (0.3, 0.39, 47., 0.54, 0.27)
+    );
+    for n in [f64::NAN, f64::INFINITY, -1.] {
+        assert_eq!(Ratings::secondary([n; 4]).human(), Err(Error::Stats));
+        assert_eq!(Ratings::default().convert([n; 4]), Err(Error::Stats));
+    }
+    assert_eq!(
+        Ratings::secondary([f64::MAX; 4]).human(),
+        Err(Error::Overflow)
+    );
+}
