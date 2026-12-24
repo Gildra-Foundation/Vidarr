@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[«Стрельба» · Focus Fire, Windrunner Quiver и 384 сочетания](FIRE.md)
+
 [«Стрельба» · Focused Aim, Surging Shots и 288 сочетаний](RESETS.md)
 
 [«Стрельба» · четыре пассивных таланта и 384 сочетания с разной скоростью](MIXED.md)
