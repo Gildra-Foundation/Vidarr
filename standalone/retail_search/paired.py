@@ -73,7 +73,7 @@ def _run(shortlist, simulate, budgets, seed_base, block, decode):
 
     def collect(job):
         key, seed = job
-        row = simulate(key, block, seed)
+        row = simulate(key, block, seed) if stage is None else stage[job]
         if row["n"] != block or row["seed"] != seed:
             raise ValueError("Mismatched paired sample")
         return decode(row["n"], row["dps"], row["se"])
@@ -82,6 +82,15 @@ def _run(shortlist, simulate, budgets, seed_base, block, decode):
         for limit in budgets:
             count = limit // block
             jobs = [(k, seed_base + i) for i in range(previous, count) for k in active]
+            # A simulator with per-fight output can supply many aligned
+            # blocks per process. The replay still uses individual records.
+            stage = None
+            if callable(getattr(simulate, "paired_batches", None)):
+                stage = simulate.paired_batches(
+                    active, block, seed_base + previous, count - previous, pool
+                )
+                if set(stage) != set(jobs):
+                    raise ValueError("Incomplete paired batches")
             batches = []
             for (key, seed), x in zip(jobs, pool.map(collect, jobs), strict=True):
                 history[key].append(x.dps)

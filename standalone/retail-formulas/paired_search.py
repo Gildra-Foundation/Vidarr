@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import marks_search as m
+from paired_iterations import Aligned
 from retail_search.search import search
 from retail_search.audit import audit
 
@@ -27,6 +28,8 @@ def grid(build):
 
 
 def seed(build, method):
+    if method == "packed":
+        return 116100000 + list(BASES).index(build) * 100000
     return 115000000 + list(BASES).index(build) * 100000 + METHODS.index(method) * 10000
 
 
@@ -42,17 +45,26 @@ def path(build, method):
 def run(sim, build, method):
     rows = grid(build)
     bows = json.loads(m.CACHE.read_text())
-    kwargs = dict(paired_block=BLOCK) if method == "paired" else dict(split=True)
+    kwargs = (
+        dict(paired_block=BLOCK) if method in ("paired", "packed") else dict(split=True)
+    )
+    sample = (
+        Aligned(sim, build, rows, bows)
+        if method == "packed"
+        else m.sampler(sim, build, rows, bows)
+    )
     r = search(
         range(len(rows)),
         None if method == "reference" else lambda keys: predict(build, keys),
-        m.sampler(sim, build, rows, bows),
+        sample,
         seed=seed(build, method),
-        budgets=LOOKS if method == "paired" else m.EXTENDED,
+        budgets=LOOKS if method in ("paired", "packed") else m.EXTENDED,
         reference_n=m.N,
         workers=4,
         **kwargs,
     )
+    if method == "packed":
+        r["processes"] = sample.jobs
     path(build, method).write_text(
         json.dumps(
             dict(grid=rows, bows=bows, talents=m.BUILDS[build], **r),
@@ -95,7 +107,7 @@ def replay(build, method):
         raise ValueError("Invalid finalists")
     if not 0 < r["screen_seconds"] <= r["total_seconds"] - f["seconds"] + 1e-8:
         raise ValueError("Timing")
-    paired = method == "paired"
+    paired = method in ("paired", "packed")
     audit(
         f,
         LOOKS if paired else m.EXTENDED,
@@ -103,6 +115,24 @@ def replay(build, method):
         split=not paired,
         paired_block=BLOCK if paired else None,
     )
+    if method == "packed":
+        expected = []
+        prev = 0
+        active = f["shortlist"]
+        for stage in f["rounds"]:
+            stop = stage["limit"] // BLOCK
+            for i in range(prev, stop, 2000 // BLOCK):
+                expected.append(
+                    dict(
+                        seed=start + len(rows) + i,
+                        blocks=min(2000 // BLOCK, stop - i),
+                        keys=active,
+                    )
+                )
+            active = stage["remaining"]
+            prev = stop
+        if expected != r["processes"]:
+            raise ValueError("Unexpected SimC process grouping")
     r["scores"] = scores
     return r
 
@@ -127,6 +157,20 @@ def report(build):
             f["remaining"],
             [x["limit"] for x in f["rounds"]],
         )
+    packed = replay(build, "packed")
+    if packed["scores"] != new["scores"]:
+        raise ValueError("Packed scores differ")
+    f = packed["final"]
+    print(
+        "packed",
+        f["remaining"],
+        f["fights"],
+        sum(len(x["keys"]) for x in packed["processes"]),
+        f["seconds"],
+        packed["total_seconds"],
+        old["final"]["seconds"] / f["seconds"],
+        reference["total_seconds"] / packed["total_seconds"],
+    )
     print(
         "final speedup",
         old["final"]["seconds"] / new["final"]["seconds"],

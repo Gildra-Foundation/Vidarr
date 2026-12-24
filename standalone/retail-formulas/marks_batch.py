@@ -100,7 +100,7 @@ def profile(build):
     ] + ["spec_talents=" + spec, "hero_talents=sentinel:1"]
 
 
-def sample(sim, level, ratings, seed, n=N, *, build=None):
+def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
     with tempfile.TemporaryDirectory() as tmp:
         report = Path(tmp) / "fight.json"
         subprocess.run(
@@ -119,6 +119,11 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
                 "max_time=120",
                 f"iterations={n+1}",
                 f"seed={seed}",
+                *(
+                    ["deterministic=1", "report_iteration_data=50"]
+                    if iterations
+                    else []
+                ),
                 f"json2={report}",
             ],
             check=True,
@@ -132,7 +137,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
     if (
         doc["git_revision"] != "18428cd"
         or d["count"] != n
-        or doc["sim"]["options"]["seed"] != seed
+        or (not iterations and doc["sim"]["options"]["seed"] != seed)
         or bow["speedSeconds"] != 3
         or not gear["gildra_no_item_effects"]
     ):
@@ -161,7 +166,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
         expected.add("arcane_shot_unload")
     if set(shots) != expected:
         raise ValueError(shots)
-    return (
+    row = (
         level,
         gear["agility"],
         int(bow["minDamage"] + bow["maxDamage"]),
@@ -177,6 +182,17 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
         d["mean"],
         d["mean_std_dev"],
     )
+
+    if not iterations:
+        return row
+    if not doc["sim"]["options"]["deterministic"] or n % 2:
+        raise ValueError("Expected complete deterministic halves")
+    halves = doc["sim"]["iteration_data"]
+    if any(len(halves[side]) != n // 2 for side in ("low", "high")):
+        raise ValueError("Truncated iteration report")
+    return row, {
+        x["seed"]: x["metric"] for side in ("low", "high") for x in halves[side]
+    }
 
 
 if __name__ == "__main__":
