@@ -235,3 +235,19 @@ test("higher-precision third finalist with a distinct gain remains the selected 
   await expect(result.locator("[data-auction-close-finalists]")).toContainText(/100.*120.*130/);
   await expect(result.locator("[data-auction-close-finalists]")).toContainText(lang(info) === "ru" ? "подтверждено преимущество по DPS" : "confirmed DPS advantage");
 });
+
+test("a repriced basket over budget loses its purchase heading", async ({page},info) => {
+  await open(page,info);
+  const list=page.locator("[data-auction-shopping-list]");
+  await page.route("**/api/wow/auction-shopping-list", route => route.fulfill({json:{
+    checkedAt:new Date().toISOString(),sourceUpdatedAt:new Date().toISOString(),
+    commoditySourceUpdatedAt:new Date().toISOString(),remainingCopper:2250000,budgetCopper:2000000,budgetStatus:"over",
+    rows:[
+      {key:"item:7001:synthetic-exact-variant:1",kind:"item",itemId:7001,quantity:1,variantKey:"synthetic-exact-variant",status:"repriced",currentCopper:2000000},
+      {key:"gem:7010:2",kind:"gem",itemId:7010,quantity:2,status:"repriced",currentCopper:250000},
+    ]
+  }}));
+  await list.getByRole("button",{name:/Check availability and prices|Проверить наличие и цены/}).click();
+  await expect(list.locator("[data-shopping-budget=over]")).toBeVisible();
+  await expect(list.locator("h4")).toHaveText(/Selected loadout contents|Состав выбранного комплекта/);
+});

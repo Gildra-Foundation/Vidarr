@@ -13,7 +13,7 @@ import tools from "./characterTools.module.css";
 
 type Props = { characterSlug: string; snapshotKey: string; searchId: string; result: AuctionGearResult; locale: "en" | "ru";
   stale: boolean; selectionLocked: boolean; onExcludeLot: (auctionId: number) => void };
-type Check = { rows: CheckedShoppingRow[]; remainingCopper: number | null; checkedAt: string; sourceUpdatedAt: string; commoditySourceUpdatedAt: string | null };
+type Check = { budgetStatus: "within" | "over" | "unknown"; budgetCopper: number; rows: CheckedShoppingRow[]; remainingCopper: number | null; checkedAt: string; sourceUpdatedAt: string; commoditySourceUpdatedAt: string | null };
 
 export function AuctionShoppingList({ characterSlug, snapshotKey, searchId, result, locale, stale, selectionLocked, onExcludeLot }: Props) {
   const ru = locale === "ru", t = (r: string, e: string) => ru ? r : e;
@@ -23,6 +23,7 @@ export function AuctionShoppingList({ characterSlug, snapshotKey, searchId, resu
   const [purchased, setPurchased] = useState<Set<string>>(new Set());
   const [loaded, setLoaded] = useState(false);
   const [check, setCheck] = useState<Check | null>(null);
+  const [needsVerification, setNeedsVerification] = useState(false);
   const [checking, setChecking] = useState(false);
   const [message, setMessage] = useState("");
   const request = useRef<AbortController | null>(null);
@@ -34,7 +35,7 @@ export function AuctionShoppingList({ characterSlug, snapshotKey, searchId, resu
       if (!live) return;
       try { setPurchased(parseAuctionShoppingProgress(localStorage.getItem(storageKey), rows.map(row => row.key))); }
       catch { /* Storage may be unavailable; this visit still has usable progress. */ }
-      setLoaded(true); setCheck(null); setChecking(false);
+      setLoaded(true); setCheck(null); setChecking(false); setNeedsVerification(false); setMessage("");
     });
     return () => { live = false; request.current?.abort(); };
   }, [storageKey, rows, stale]);
@@ -60,7 +61,7 @@ export function AuctionShoppingList({ characterSlug, snapshotKey, searchId, resu
   const recheck = async () => {
     request.current?.abort();
     const controller = new AbortController(), generation = ++revision.current;
-    request.current = controller; setChecking(true); setCheck(null); setMessage("");
+    request.current = controller; setNeedsVerification(true); setChecking(true); setCheck(null); setMessage("");
     try {
       const response = await fetch("/api/wow/auction-shopping-list", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ searchId, recommendationKey: result.key, purchasedKeys: [...purchased] }),
@@ -70,7 +71,10 @@ export function AuctionShoppingList({ characterSlug, snapshotKey, searchId, resu
       if (!response.ok) throw new Error(data.error ?? "shopping_market_unavailable");
       if (!Number.isFinite(Date.parse(data.checkedAt)) || Date.now() - Date.parse(data.checkedAt) > 60_000 ||
         !Array.isArray(data.rows) || data.rows.length !== rows.length || rows.some(row => !data.rows.some(current => current.key === row.key && current.itemId === row.itemId && current.quantity === row.quantity && current.variantKey === row.variantKey))) throw new Error("shopping_market_unavailable");
-      setCheck(data); setMessage(t("Наличие и цены оставшихся покупок проверены.", "Availability and prices of remaining purchases checked."));
+      setCheck(data);
+      if (data.budgetStatus === "within" && data.remainingCopper !== null && data.remainingCopper <= data.budgetCopper) {
+        setMessage(t("Покупки укладываются в бюджет.", "The purchases fit your budget."));
+      }
     } catch (error) {
       if (generation !== revision.current || controller.signal.aborted) return;
       const code = error instanceof Error ? error.message : "";
@@ -88,8 +92,11 @@ export function AuctionShoppingList({ characterSlug, snapshotKey, searchId, resu
     repriced: t("Цена изменилась", "Price changed"), missing: t("Больше нет в продаже", "No longer available"),
     changed: t("Лот изменился — не заменяем автоматически", "Lot changed — no automatic substitution"), unverified: t("Наличие не подтверждено", "Availability unverified") })[status];
 
+  const verified = check?.budgetStatus === "within" && check.remainingCopper !== null && check.remainingCopper <= check.budgetCopper;
+  const canRecommend = result.significant && result.totalCopper !== null && !stale && !purchased.size &&
+    (!needsVerification || verified);
   return <div className={styles.result} data-auction-shopping-list>
-    <h4 className={tools.subtitle}>{result.significant && result.totalCopper !== null && !stale ? t("Что купить", "Items to buy") : t("Состав выбранного комплекта", "Selected loadout contents")}</h4>
+    <h4 className={tools.subtitle}>{canRecommend ? t("Что купить", "Items to buy") : t("Состав выбранного комплекта", "Selected loadout contents")}</h4>
     {result.significant ? <button type="button" className={tools.quiet} aria-busy={checking || undefined} disabled={!loaded} onClick={() => void recheck()}>{checking ? t("Проверяем рынок…", "Checking market…") : t("Проверить наличие и цены", "Check availability and prices")}</button> : null}
     <ul className={styles.lots}>{rows.map(row => {
       const item = row.kind === "item" ? result.purchases.find(item => item.auctionId === row.auctionId) : null;
@@ -120,6 +127,13 @@ export function AuctionShoppingList({ characterSlug, snapshotKey, searchId, resu
       </li>)}</ul>
     </div> : null}
     <dl className={styles.totals}><div><dt>{check ? t("Осталось купить по проверенным ценам", "Remaining at checked prices") : t("Осталось купить по прежним ценам", "Remaining at previous prices")}</dt><dd>{money(check ? check.remainingCopper : quotedRemaining)}</dd></div></dl>
+    {check && !verified ? <p role="status" className={styles.note} data-shopping-budget={check.budgetStatus ?? "unknown"}>
+      {check.budgetStatus === "over"
+        ? t("Оставшиеся покупки превышают бюджет. Запустите новый подбор.", "The remaining purchases exceed your budget. Run a new search.")
+        : check.remainingCopper === null
+          ? t("Состав или наличие изменились. Стоимость комплекта не подтверждена.", "The items or stock changed. The loadout cost is unconfirmed.")
+          : t("Проверены только оставшиеся покупки. Полная стоимость не подтверждена.", "Only the remaining purchases were checked. The full cost is unconfirmed.")}
+    </p> : null}
     {check ? <p className={styles.note}>{t("Проверено", "Checked")}: {new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : "en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date(check.checkedAt))}</p> : null}
     {result.totalCopper === null ? <p className={styles.note}>{t("Сумма относится только к перечисленным покупкам. Полная стоимость комплекта неизвестна.", "This total covers only the listed purchases. Full loadout cost is unknown.")}</p> : null}
     {message ? <p role="status" className={styles.note}>{message}</p> : null}
