@@ -28,6 +28,7 @@ pub struct Sentinel {
     lock: bool,
     trueshot: bool,
     tensile: bool,
+    calling: bool,
 }
 
 impl Sentinel {
@@ -51,6 +52,10 @@ impl Sentinel {
         let lock = entries.contains(&(132193, 1));
         let trueshot = entries.contains(&(128367, 1));
         let tensile = entries.contains(&(128388, 1));
+        let calling = entries.contains(&(128379, 1));
+        if calling && !tensile {
+            return Err(Error::Unsupported);
+        }
         if tensile && !trueshot {
             return Err(Error::Unsupported);
         }
@@ -70,7 +75,7 @@ impl Sentinel {
             !matches!(
                 e,
                 (
-                    128375 | 128383 | 137058 | 137375 | 128609 | 132193 | 128367 | 128388,
+                    128375 | 128383 | 137058 | 137375 | 128609 | 132193 | 128367 | 128388 | 128379,
                     1
                 )
             )
@@ -96,6 +101,7 @@ impl Sentinel {
             lock,
             trueshot,
             tensile,
+            calling,
         })
     }
 }
@@ -357,6 +363,11 @@ impl Plan {
                     haste,
                     0.10 + bonus.crit,
                     value(1277572, 1, Op::Flat)? / 100.,
+                    if build.is_some_and(|b| b.calling) {
+                        value(260404, 1, Op::Flat)?
+                    } else {
+                        0.
+                    },
                 )?)
             } else {
                 None
@@ -498,6 +509,9 @@ impl<'a> Marks<'a> {
     }
     pub fn spends(&self) -> usize {
         self.spends
+    }
+    pub fn trueshot_ready_at(&self) -> Option<Ms> {
+        self.plan.trueshot.as_ref().map(|_| self.ts_ready)
     }
     pub fn focus(&self) -> f64 {
         self.focus

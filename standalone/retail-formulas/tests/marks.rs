@@ -15,7 +15,7 @@ impl Sink for Hits {
         self.0.push((time, event.spell, event.amount));
     }
 }
-struct Trace<'a>(Marks<'a>, Vec<(Ms, u32, f64)>);
+struct Trace<'a>(Marks<'a>, Vec<(Ms, u32, f64)>, Vec<Ms>);
 impl Actor for Trace<'_> {
     fn step<S: Sink>(
         &mut self,
@@ -23,8 +23,12 @@ impl Actor for Trace<'_> {
         w: &Window<'_>,
         out: &mut Output<'_, S>,
     ) -> Result<Option<Ms>, Error> {
+        let cooldown = self.0.trueshot_ready_at();
         let before = self.0.spends();
         let next = self.0.step(now, w, out)?;
+        if self.0.trueshot_ready_at() != cooldown {
+            self.2.push(now);
+        }
         if self.0.spends() != before {
             self.1.push((now, 0, self.0.last_spend_balance()));
         }
@@ -66,7 +70,7 @@ fn live_missiles_and_focus() {
             yards as f64,
         )
         .unwrap();
-        let mut trace = Trace(plan.start(7), vec![]);
+        let mut trace = Trace(plan.start(7), vec![], vec![]);
         let mut hits = Hits::default();
         let fight = Encounter::new(vec![phase(seconds as Ms * 1000)]).unwrap();
         fight.run(&mut trace, &mut hits).unwrap();
@@ -220,6 +224,7 @@ fn sentinel_trace() {
     for line in include_str!("sentinel_trace.txt")
         .lines()
         .chain(include_str!("rapid_trace.txt").lines())
+        .chain(include_str!("calling_trace.txt").lines())
         .chain(include_str!("tensile_trace.txt").lines())
         .chain(include_str!("trueshot_trace.txt").lines())
         .chain(include_str!("lock_trace.txt").lines())
@@ -249,24 +254,28 @@ fn sentinel_trace() {
         } else {
             plan.start(7).replay_lock(&outcomes)
         };
-        let mut trace = Trace(actor, vec![]);
+        let mut trace = Trace(actor, vec![], vec![]);
         let mut hits = Hits::default();
         Encounter::new(vec![phase(seconds * 1000)])
             .unwrap()
             .run(&mut trace, &mut hits)
             .unwrap();
+        let mut activations = vec![];
         let mut balances = vec![];
         let mut impacts = vec![];
         for item in fields {
             let (time, kind) = item.split_once('/').unwrap();
             let time = time.parse::<Ms>().unwrap();
-            if let Some(balance) = kind.strip_prefix('f') {
+            if kind == "ts" {
+                activations.push(time);
+            } else if let Some(balance) = kind.strip_prefix('f') {
                 balances.push((time, balance.parse::<f64>().unwrap()));
             } else {
                 impacts.push((time, kind.parse::<u32>().unwrap()));
             }
         }
         let mut actual: Vec<_> = hits.0.iter().map(|x| (x.0, x.1)).collect();
+        assert_eq!(trace.2, activations, "Trueshot {haste}");
         impacts.sort_unstable();
         actual.sort_unstable();
         for (x, y) in actual.iter().zip(&impacts) {
@@ -283,7 +292,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 40);
+    assert_eq!(cases, 46);
 }
 
 #[test]
@@ -296,6 +305,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("calling.csv").lines().skip(1))
         .chain(include_str!("tensile.csv").lines().skip(1))
         .chain(include_str!("trueshot.csv").lines().skip(1))
         .chain(include_str!("lock.csv").lines().skip(1))
@@ -305,6 +315,7 @@ fn rapid_fire_default_latency() {
         let code = match build {
             "no_scope" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8ADA",
             "unload" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHAA",
+            "calling" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA",
             "tensile" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMghhhBYADAAAAAAAA8ADA",
             "trueshot" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMgBMMADYAAAAAAAAgHYAA",
             "lock" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYADAAAAAAAA8ADA",
@@ -364,7 +375,7 @@ fn rapid_fire_default_latency() {
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 48);
+    assert_eq!(cases, 54);
     assert!(good);
 }
 
@@ -391,7 +402,12 @@ fn shared_trajectories_preserve_single_candidate_results() {
     let tensile =
         Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMghhhBYADAAAAAAAA8ADA")
             .unwrap();
+    let calling =
+        Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA")
+            .unwrap();
     let inputs = [
+        (calling, 40., 930., 420),
+        (calling, 40., 930., 260),
         (tensile, 40., 930., 420),
         (tensile, 40., 930., 260),
         (ts, 40., 930., 420),
