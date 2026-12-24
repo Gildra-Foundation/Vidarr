@@ -28,6 +28,17 @@ TIER = ("head", "shoulders", "chest", "hands", "legs")
 STREAM = {0: 0, 2: 4000000, 5: 6000000}
 
 
+NECK = "aqirbane_reliquary,id=268265,bonus_id=13668/13708,ilevel=344"
+
+
+def control_offset(pieces, neck):
+    if neck:
+        if pieces != 5:
+            raise ValueError("Neck control requires the full set")
+        return 12000000
+    return STREAM[pieces]
+
+
 def tier_items(cache, pieces):
     if pieces not in STREAM:
         raise ValueError("Unsupported control")
@@ -156,12 +167,14 @@ def totals(cache, bow):
     ]
 
 
-def sample(sim, cache, index, n, seed, pieces=0):
+def sample(sim, cache, index, n, seed, pieces=0, neck=False):
+    control_offset(pieces, neck)
     bow = cache["bows"][index]
     values = totals(cache, bow)
     tier = tier_items(cache, pieces)
     gear = [
         "main_hand=" + bow["item"],
+        *(["neck=" + cache["rest"]["neck"]["item"]] if neck else []),
         *[f"{slot}={value}" for slot, value in tier.items()],
         *[f"gear_{key}={value}" for key, value in zip(FIELDS, values, strict=True)],
     ]
@@ -173,6 +186,15 @@ def sample(sim, cache, index, n, seed, pieces=0):
         for slot, item in tier.items()
     ):
         raise ValueError("Unexpected tier item")
+    if neck:
+        item = p["gear"]["neck"]
+        if (
+            item["encoded_item"] != NECK
+            or item["gildra_no_item_effects"]
+            or stats(item) != cache["rest"]["neck"]["stats"]
+            or any(x.get("spell") == 1317581 for x in p["buffs"])
+        ):
+            raise ValueError("Unexpected jewelry effect")
     if weapon(p["gear"]["main_hand"]) != bow:
         raise ValueError("Stale bow")
     d = p["collected_data"]["dps"]
@@ -205,6 +227,7 @@ if __name__ == "__main__":
     parser.add_argument("sim")
     parser.add_argument("--extract")
     parser.add_argument("--pieces", type=int, choices=STREAM, default=0)
+    parser.add_argument("--neck", action="store_true")
     args = parser.parse_args()
     if args.extract:
         result = extract(args.sim, args.extract)
@@ -218,8 +241,9 @@ if __name__ == "__main__":
                         cache,
                         i,
                         N,
-                        SEED + STREAM[args.pieces] + i,
+                        SEED + control_offset(args.pieces, args.neck) + i,
                         args.pieces,
+                        args.neck,
                     ),
                     range(len(BOWS)),
                 )
