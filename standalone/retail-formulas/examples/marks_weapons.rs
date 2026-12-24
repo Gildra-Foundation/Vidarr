@@ -48,7 +48,7 @@ fn main() -> Result<(), String> {
             .map(str::parse)
             .collect::<Result<_, _>>()
             .map_err(|_| "invalid number")?;
-        let [sources, necklace, mail, ring1, ring2, colors, linings, weapon, agi, c, h, m, v, ref items @ ..] =
+        let [sources, necklace, mail, ring1, ring2, colors, linings, enchant, weapon, agi, c, h, m, v, ref items @ ..] =
             row[..]
         else {
             return Err("invalid equipment".into());
@@ -60,12 +60,13 @@ fn main() -> Result<(), String> {
                 1 => true,
                 _ => return Err("invalid mail flag".into()),
             },
+            weapon_enchant: (enchant != 0).then_some(enchant),
             rings: [ring1, ring2].map(|x| (x != 0).then_some(x)),
             diamond_colors: colors.try_into().map_err(|_| "invalid diamond")?,
             linings_331: linings.try_into().map_err(|_| "invalid lining count")?,
         };
         let plan = match (sources, necklace) {
-            (0, 0) if mail == 0 && [ring1, ring2, colors, linings] == [0; 4] => {
+            (0, 0) if mail == 0 && enchant == 0 && [ring1, ring2, colors, linings] == [0; 4] => {
                 Plan::sentinel_bow_for(agi, weapon, ratings, 40., build, Race::Dwarf)
             }
             (0..=2, 0..=1) => Plan::equipped_bow(
@@ -94,6 +95,7 @@ fn main() -> Result<(), String> {
             let mut out = Sources::default();
             let (mut applications, mut uptime) = (0u64, 0u64);
             let (mut grants, mut duration) = (0u64, 0u64);
+            let (mut triggers, mut active) = (0u64, 0u64);
             for trial in 0..n {
                 let mut actor = plan.start(7).with_channel_lag(seed, trial);
                 fight
@@ -105,12 +107,24 @@ fn main() -> Result<(), String> {
                 let (g, d) = actor.lining_counts(120000);
                 grants += u64::from(g);
                 duration += d;
+                let (h, u) = actor.mastery_counts(120000);
+                triggers += u64::from(h);
+                active += u;
             }
-            Ok::<_, String>((applications, uptime, grants, duration, out))
+            Ok::<_, String>((
+                applications,
+                uptime,
+                grants,
+                duration,
+                triggers,
+                active,
+                out,
+            ))
         })?;
-        for (a, t, g, d, out) in rows {
+        for (a, t, g, d, h, u, out) in rows {
             print!("{} {}", a as f64 / n as f64, t as f64 / (1200. * n as f64));
             print!(" {} {}", g as f64 / n as f64, d as f64 / (1200. * n as f64));
+            print!(" {} {}", h as f64 / n as f64, u as f64 / (1200. * n as f64));
             for x in out.0 {
                 print!(" {}", x / (120. * n as f64))
             }

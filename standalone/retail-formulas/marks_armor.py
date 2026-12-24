@@ -147,9 +147,13 @@ def capture(sim):
 
 
 def rust(cache, keys, n, seed, sources=False):
+    return score_gear(cache, [(i, 0) for i in keys], n, seed, sources)
+
+
+def score_gear(cache, variants, n, seed, sources=False):
     lines = []
     tier, colors, linings = effects(cache)
-    for k in keys:
+    for k, enchant in variants:
         index, pair = GRID[k]
         b = cache["bows"][index]
         values = [
@@ -159,6 +163,7 @@ def rust(cache, keys, n, seed, sources=False):
             *pair,
             colors,
             linings,
+            enchant,
             b["weapon_sum"],
             *w.totals(cache, b),
             *tier,
@@ -212,8 +217,8 @@ def effects(cache):
     return tier, len(gems - {240967}), 2
 
 
-def compare(actual, reference):
-    result = z.compare_controls(actual, reference, SEED)
+def compare(actual, reference, seed=SEED):
+    result = z.compare_controls(actual, reference, seed)
     for a, b in zip(actual, reference, strict=True):
         if (
             not all(

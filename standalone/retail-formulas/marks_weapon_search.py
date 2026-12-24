@@ -94,6 +94,7 @@ def rust(cache, keys, n, seed, *, sources=False, pieces=0, neck=False):
                         0,
                         0,
                         0,
+                        0,
                         b["weapon_sum"],
                         *w.totals(cache, b),
                         *tier_ids(cache, pieces),
@@ -120,12 +121,20 @@ def score_lines(lines, n, seed, sources):
     records = []
     for line in output.splitlines():
         if sources:
-            grants, uptime, lining_grants, lining_uptime, *parts = map(
-                float, line.split()
-            )
+            (
+                grants,
+                uptime,
+                lining_grants,
+                lining_uptime,
+                mastery_grants,
+                mastery_uptime,
+                *parts,
+            ) = map(float, line.split())
             records.append(
                 dict(
                     grants=grants,
+                    mastery_grants=mastery_grants,
+                    mastery_uptime=mastery_uptime,
                     lining_grants=lining_grants,
                     lining_uptime=lining_uptime,
                     uptime=uptime,
