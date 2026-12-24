@@ -60,7 +60,7 @@ impl Part {
 }
 
 mod blade;
-mod euphoria;
+mod speed;
 pub use blade::BladeCast;
 pub mod execute;
 mod odyn;
@@ -177,7 +177,7 @@ pub struct RagePlan {
     execute: Option<execute::Plan>,
     odyn: Option<odyn::Plan>,
     storm: Option<storm::Plan>,
-    euphoria: Option<euphoria::Plan>,
+    speed: Option<speed::Plan>,
     slayer: Option<slayer::Plan>,
     blows: BlowPlan,
     priority: crate::apl::Policy<Action>,
@@ -223,6 +223,7 @@ impl RagePlan {
                 112259 | 112255 | 112276 | 112245 | 112216 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
                 | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076
+                | 112275 | 112267
                     if slayer =>
                 {
                     ()
@@ -287,7 +288,7 @@ impl RagePlan {
             execute: None,
             odyn: None,
             storm: None,
-            euphoria: None,
+            speed: None,
             slayer: None,
             blows,
             common,
@@ -359,11 +360,14 @@ impl RagePlan {
         }
         plan.slayer = slayer::Plan::prepare(&build, stats, plan.common.direct_factor)?;
         plan.storm = storm::Plan::prepare(&build, stats, plan.common.direct_factor)?;
-        if build.entry(136076).is_some() {
-            if plan.storm.is_none() {
+        if [136076, 112275, 112267]
+            .iter()
+            .any(|&id| build.entry(id).is_some())
+        {
+            if build.entry(136076).is_some() && plan.storm.is_none() {
                 return Err(crate::Error::Entry);
             }
-            plan.euphoria = Some(euphoria::Plan::prepare(stats, weapons, &build)?);
+            plan.speed = Some(speed::Plan::prepare(stats, weapons, &build)?);
         }
         plan.slayer_control(true)
     }
@@ -437,8 +441,9 @@ impl RagePlan {
             execute: execute::State::default(),
             odyn: self.odyn.as_ref().map(odyn::Plan::start),
             storm: storm::State::default(),
-            euphoria_end: Ms::MAX,
+            speed: speed::State::new(self.speed.as_ref()),
             euphoria_ms: 0,
+            frenzy_ms: 0,
             slayer: slayer::State::default(),
             blows: [0; 2],
             unhinged: [0; 2],
@@ -462,7 +467,8 @@ pub struct Fighter<'a> {
     pub execute: execute::State,
     odyn: Option<odyn::State>,
     storm: storm::State,
-    euphoria_end: Ms,
+    speed: speed::State,
+    pub frenzy_ms: Ms,
     pub euphoria_ms: Ms,
     slayer: slayer::State,
     pub rage: f64,
@@ -539,12 +545,9 @@ impl Fighter<'_> {
             self.gain(gain * if empowered { p.swing_bonus } else { 1. });
             if !self.storm.active() {
                 self.slayer.end_storm();
-                if let Some(buff) = &p.euphoria {
-                    if self.euphoria_end == Ms::MAX {
-                        self.set_euphoria(now, true)?;
-                    } else {
-                        self.euphoria_end = now + buff.duration;
-                    }
+                if let Some(duration) = p.speed.as_ref().and_then(|s| s.duration) {
+                    self.speed.euphoria_end = now + duration;
+                    self.update_speed(now)?;
                 }
             }
         }
@@ -572,8 +575,8 @@ impl Actor for Fighter<'_> {
         let target = self.rotation.target(w)?;
         let p = self.plan;
         self.rotation.rb.advance(now)?;
-        if self.euphoria_end == now {
-            self.set_euphoria(now, false)?;
+        if self.speed.next() == now {
+            self.update_speed(now)?;
         }
         let active = self.rotation.enraged(now);
         let mut emit = |spell, amount| {
@@ -587,8 +590,8 @@ impl Actor for Fighter<'_> {
         };
         for (i, h) in p.hands.iter().enumerate() {
             if self.swings[i] == now {
-                self.swings[i] += if self.euphoria_end != Ms::MAX {
-                    p.euphoria.as_ref().unwrap().swings[i]
+                self.swings[i] += if self.speed.index != 0 {
+                    p.speed.as_ref().unwrap().clocks[self.speed.index].swings[i]
                 } else {
                     h.interval
                 };
@@ -616,11 +619,11 @@ impl Actor for Fighter<'_> {
         // Odd Bladestorm ticks perform a background attack before the
         // main hand. Tick zero has no attack. Recompute Enrage for the
         // sweep and any simultaneous action after the background attack.
-        let active = if let Some(multiplier) = p
+        let background = p
             .storm
             .as_ref()
-            .and_then(|plan| self.storm.background(plan, now))
-        {
+            .and_then(|plan| self.storm.background(plan, now));
+        let active = if let Some(multiplier) = background {
             let empowered = now < self.rotation.reck_until;
             let hero = p.slayer.as_ref().ok_or(Error::Unsupported)?;
             let target_factor = self.slayer.target(hero, now);
@@ -643,6 +646,7 @@ impl Actor for Fighter<'_> {
                 &mut background,
             )?;
             self.unhinged[usize::from(empowered)] += 1;
+
             self.gain(p.gain[0] * if empowered { p.ability_bonus } else { 1. });
             self.rotation.enraged(now)
         } else {
@@ -659,7 +663,11 @@ impl Actor for Fighter<'_> {
         // Finish a due pulse before deciding which actions are locked.
         let empowered = now < self.rotation.reck_until;
         self.storm_hits(now, empowered, damage_factor(empowered), &mut emit)?;
-        let fast = p.euphoria.as_ref().filter(|_| self.euphoria_end != Ms::MAX);
+        // The current tick already scheduled its successor at the old rate.
+        if background.is_some() {
+            self.observe_enrage(now)?;
+        }
+        let fast = p.speed.as_ref().map(|plan| &plan.clocks[self.speed.index]);
         let gcd = fast.map_or(p.common.gcd, |buff| buff.gcd);
         let ready = now >= self.rotation.gcd;
         let mut strike = None;
@@ -941,6 +949,9 @@ impl Actor for Fighter<'_> {
             self.rotation.states.clear();
             self.rotation.states.push((now + p.common.enrage, 1.));
         }
+        if rampage || odyn_cast || matches!(strike, Some(StrikeFamily::Bloodthirst)) {
+            self.observe_enrage(now)?;
+        }
         if special {
             self.rotation.gcd = now + gcd + self.rng.delay(5, 1, 0, 50);
         }
@@ -964,6 +975,9 @@ impl Actor for Fighter<'_> {
                 let factor =
                     (1. + crit) * (1. + p.mastery * self.rotation.enraged(now)) * target_factor;
                 if i == 3 {
+                    if let Some(f) = &mut self.speed.frenzy {
+                        f.schedule(now + self.rng.delay(30, 5, 1, 100))?;
+                    }
                     if let Some(plan) = &p.slayer {
                         if let Some((base, trigger)) =
                             self.slayer.attempt(plan, now, &mut self.rng)?
@@ -1009,9 +1023,12 @@ impl Actor for Fighter<'_> {
             .map_or(next, |t| t.min(next));
         let event = self
             .rotation
-            .finish(now, w, self.storm.next(next.min(self.euphoria_end)))?;
+            .finish(now, w, self.storm.next(next.min(self.speed.next())))?;
         let until = event.unwrap_or(w.end).min(w.end);
-        if fast.is_some() {
+        if self.speed.frenzy.as_ref().is_some_and(|s| s.active() > 0) {
+            self.frenzy_ms += until - now;
+        }
+        if self.speed.euphoria_end != Ms::MAX {
             self.euphoria_ms += until - now;
         }
         self.execute.finish(now, until);

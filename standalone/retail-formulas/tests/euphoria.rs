@@ -25,7 +25,16 @@ fn post_bladestorm_haste_with_rage_talents() {
     compare(include_str!("euphoria_resources.csv"), true);
 }
 
+#[test]
+fn frenzy_and_frenzied_enrage() {
+    check(include_str!("frenzy.csv"), true, true);
+}
+
 fn compare(data: &str, combined: bool) {
+    check(data, combined, false);
+}
+
+fn check(data: &str, combined: bool, frenzy: bool) {
     let mut extra: Vec<_> = [
         136735, 112198, 112284, 117417, 117383, 117381, 117407, 117385, 117406, 136074, 123770,
         117398, 136076,
@@ -40,12 +49,28 @@ fn compare(data: &str, combined: bool) {
     let mut failed = Vec::new();
     for line in data.lines().skip(1) {
         let v: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
-        let (fight, plan) = support::control(&v, &extra, true);
+        let nodes = if frenzy { v[16] as u8 } else { 0 };
+        let mut build = extra.clone();
+        for (i, key) in [112275, 112267].into_iter().enumerate() {
+            if nodes & (1 << i) != 0 {
+                build.push((key, 1));
+            }
+        }
+        let (fight, plan) = support::control(&v, &build, true);
         let mut log = Log::default();
-        let mut sums = [0.; 5];
+        let mut sums = [0.; 7];
         let trials = 10000;
         for i in 0..trials {
-            let mut a = plan.start(if combined { 1980057 } else { 1970057 }, i);
+            let mut a = plan.start(
+                if frenzy {
+                    1990057
+                } else if combined {
+                    1980057
+                } else {
+                    1970057
+                },
+                i,
+            );
             fight.run(&mut a, &mut log).unwrap();
             let metrics = [
                 a.gained,
@@ -53,6 +78,8 @@ fn compare(data: &str, combined: bool) {
                 a.euphoria_ms as f64 / (v[1] * 10.),
                 a.rotation.casts[0] as f64,
                 a.rotation.casts[1] as f64,
+                a.frenzy_ms as f64 / (v[1] * 10.),
+                a.rotation.enrage_ms / (v[1] * 10.),
             ];
             for (s, m) in sums.iter_mut().zip(metrics) {
                 *s += m;
@@ -61,23 +88,31 @@ fn compare(data: &str, combined: bool) {
         let n = trials as f64;
         let dps = 100. * (log.total / n / v[1] / v[4] - 1.);
         let auto = 100. * (log.auto / n / v[1] / v[8] - 1.);
-        let reference = [v[6], v[7], v[9], v[10] + v[11], v[12] + v[13]];
-        let deltas: [f64; 5] = std::array::from_fn(|i| sums[i] / n - reference[i]);
+        let reference = [
+            v[6],
+            v[7],
+            v[9],
+            v[10] + v[11],
+            v[12] + v[13],
+            if frenzy { v[14] } else { 0. },
+            if frenzy { v[15] } else { sums[6] / n },
+        ];
+        let deltas: [f64; 7] = std::array::from_fn(|i| sums[i] / n - reference[i]);
         println!(
-            "{}s +{} DPS {dps:+.4}% auto {auto:+.4}% {deltas:.4?}",
+            "nodes={nodes} {}s +{} DPS {dps:+.4}% auto {auto:+.4}% {deltas:.4?}",
             v[1], v[2]
         );
         if !(dps.abs() <= 0.5
             && auto.abs() <= 1.
             && deltas
                 .into_iter()
-                .zip([10., 0.15, 0.25, 0.2, 0.35])
+                .zip([10., 0.15, 0.25, 0.2, 0.35, 0.5, 0.5])
                 .all(|(x, t)| x.abs() <= t))
         {
             failed.push(cases);
         }
         cases += 1;
     }
-    assert_eq!(cases, 4);
+    assert_eq!(cases, if frenzy { 12 } else { 4 });
     assert!(failed.is_empty(), "{failed:?}");
 }
