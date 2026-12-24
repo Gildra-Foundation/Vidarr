@@ -8,10 +8,13 @@ use retail_combat::{
 };
 use std::{collections::BTreeMap, num::NonZeroUsize};
 
+// Private marker for the crit snapshot carried by a missile.
+pub(super) const BOOSTED: u32 = 1 << 31;
+
 #[derive(Clone)]
 struct Candidate {
     index: usize,
-    damage: [f64; 6],
+    damage: [[f64; 6]; 2],
     total: f64,
     stats: Accumulator,
 }
@@ -27,7 +30,7 @@ struct Apply<'a> {
 }
 impl Sink for Apply<'_> {
     fn record(&mut self, _: Ms, event: Event) {
-        let index = match (event.kind, event.spell) {
+        let index = match (event.kind, event.spell & !BOOSTED) {
             (Kind::Damage, 75) => 0,
             (Kind::Damage, ARCANE) => 1,
             (Kind::Damage, STEADY) => 2,
@@ -42,7 +45,7 @@ impl Sink for Apply<'_> {
         // Preserve the single-candidate multiplication and summation order,
         // including the mark multiplier captured at launch.
         for c in &mut *self.candidates {
-            c.total += c.damage[index] * event.amount;
+            c.total += c.damage[usize::from(event.spell & BOOSTED != 0)][index] * event.amount;
         }
     }
 }
@@ -71,6 +74,14 @@ pub fn score(
             rapid.tick.amount,
             plan.plain.amount,
         ];
+        let mut boosted = damage;
+        if let Some(t) = &plan.trueshot {
+            for (i, d) in boosted.iter_mut().enumerate() {
+                *d *= t.crit[usize::from(i == 1)];
+            }
+        }
+        let damage = [damage, boosted];
+        plan.batch = true;
         // Replace base damage with a unit coefficient for the shared event sink.
         plan.auto.amount = 1.;
         plan.arcane.amount = 1.;

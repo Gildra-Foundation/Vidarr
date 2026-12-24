@@ -2,8 +2,10 @@
 //! No pet, equipment procs or queue latency.
 pub mod batch;
 mod mark;
+mod trueshot;
 use crate::Lifetime;
 use retail_combat::{charges::Pool, periodic::PulseTrain, trials::Stream};
+use trueshot::Trueshot;
 
 struct Rapid {
     tick: Shot,
@@ -24,6 +26,7 @@ pub struct Sentinel {
     no_scope: bool,
     unload: bool,
     lock: bool,
+    trueshot: bool,
 }
 
 impl Sentinel {
@@ -45,6 +48,10 @@ impl Sentinel {
         let no_scope = entries.contains(&(137375, 1));
         let unload = entries.contains(&(128609, 1));
         let lock = entries.contains(&(132193, 1));
+        let trueshot = entries.contains(&(128367, 1));
+        if trueshot && !lock {
+            return Err(Error::Unsupported);
+        }
         if lock && !(no_scope && unload) {
             return Err(Error::Unsupported);
         }
@@ -54,7 +61,15 @@ impl Sentinel {
         if (take_aim && !rapid) || (rapid && !critical) {
             return Err(Error::Unsupported);
         }
-        entries.retain(|e| !matches!(e, (128375 | 128383 | 137058 | 137375 | 128609 | 132193, 1)));
+        entries.retain(|e| {
+            !matches!(
+                e,
+                (
+                    128375 | 128383 | 137058 | 137375 | 128609 | 132193 | 128367,
+                    1
+                )
+            )
+        });
         entries.sort_unstable();
         if entries
             != [
@@ -74,6 +89,7 @@ impl Sentinel {
             no_scope,
             unload,
             lock,
+            trueshot,
         })
     }
 }
@@ -117,6 +133,8 @@ pub struct Plan {
     haste: f64,
     yards: f64,
     rapid: Option<Rapid>,
+    trueshot: Option<Trueshot>,
+    batch: bool,
     aimed: Option<Aimed>,
     auto: Shot,
     swing: Ms,
@@ -212,7 +230,10 @@ impl Plan {
         let cast =
             (get(STEADY)?.timing.cast_ms.ok_or(Error::Unavailable)? as f64 / haste).round() as Ms;
         let mut arcane = shot(ARCANE, 1.)?;
-        let plain = arcane;
+        let plain = Shot {
+            rolls_mark: false,
+            ..arcane
+        };
         let unload_factor = if build.is_some_and(|b| b.unload) {
             Some(value(1277548, 1, Op::Fraction)?)
         } else {
@@ -310,6 +331,16 @@ impl Plan {
             haste,
             yards,
             rapid,
+            trueshot: if build.is_some_and(|b| b.trueshot) {
+                Some(Trueshot::new(
+                    haste,
+                    0.10 + bonus.crit,
+                    value(1277572, 1, Op::Flat)? / 100.,
+                )?)
+            } else {
+                None
+            },
+            batch: false,
             aimed,
             auto,
             swing: (3000. / haste).round() as Ms,
@@ -342,6 +373,10 @@ impl Plan {
             last_balance: 100.,
             first_auto: true,
             rapid_ready: 0,
+            ts_end: None,
+            ts_ready: 0,
+            aimed_rate: 1.,
+            rapid_rate: 1.,
             channel: None,
             lag: None,
             lock_until: 0,
@@ -368,6 +403,10 @@ pub struct Marks<'a> {
     last_balance: f64,
     first_auto: bool,
     rapid_ready: Ms,
+    ts_end: Option<Ms>,
+    ts_ready: Ms,
+    aimed_rate: f64,
+    rapid_rate: f64,
     channel: Option<PulseTrain>,
     lag: Option<Stream>,
     lock_until: Ms,
@@ -405,7 +444,7 @@ impl<'a> Marks<'a> {
         self.spends += 1;
         self.last_balance = self.focus;
         self.precise_until = now.checked_add(a.precise_duration).ok_or(Error::Duration)?;
-        let mut shot = a.shot;
+        let mut shot = self.snapshot(a.shot);
         shot.amount *= 1. + self.mark.launch(now) * a.mark_bonus;
         Ok(shot)
     }
@@ -417,6 +456,7 @@ impl<'a> Marks<'a> {
         } else {
             self.plan.plain
         };
+        shot = self.snapshot(shot);
         self.precise_until = 0;
         shot.rolls_mark = second && enhanced;
         shot.amount *= self.plan.unload_factor.ok_or(Error::Unavailable)?;
@@ -455,9 +495,12 @@ impl Actor for Marks<'_> {
         if let Some(pool) = &mut self.pool {
             pool.advance(now)?;
         }
+        if self.ts_end == Some(now) {
+            self.set_trueshot(now, p.trueshot.as_ref().ok_or(Error::Unavailable)?, false)?;
+        }
         while let Some(hit) = self.pending.pop_due(now)? {
             if let Some(a) = &p.aimed {
-                match hit.spell {
+                match hit.spell & !batch::BOOSTED {
                     ARCANE if hit.rolls_mark => {
                         self.mark.roll(after(a.mark_duration)?, a.mark_chance)
                     }
@@ -494,7 +537,8 @@ impl Actor for Marks<'_> {
             // SimC reschedules interrupted swings. The opening shot keeps
             // retrying at 100 ms until it has actually executed once.
             if self.channel.is_none() {
-                self.pending.schedule(after(p.auto.travel)?, p.auto)?;
+                self.pending
+                    .schedule(after(p.auto.travel)?, self.snapshot(p.auto))?;
                 self.first_auto = false;
             }
             self.next_auto = Some(after(if self.first_auto { 100 } else { p.swing })?);
@@ -505,13 +549,23 @@ impl Actor for Marks<'_> {
                 Cast::Steady => {
                     self.focus = (self.focus + p.gain).min(100.);
                     if let (Some(pool), Some(a)) = (&mut self.pool, &p.aimed) {
-                        pool.reduce(a.reduction)?;
+                        pool.reduce((a.reduction as f64 * self.aimed_rate) as Ms)?;
                     }
-                    p.steady
+                    self.snapshot(p.steady)
                 }
                 Cast::Aimed => self.aimed_shot(now, false)?,
             };
             self.pending.schedule(after(shot.travel)?, shot)?;
+        }
+        // The precombat Aimed Shot is released before the first Trueshot.
+        if self.ready == now && self.ts_ready.saturating_sub(now) <= 250 {
+            if let Some(t) = &p.trueshot {
+                if self.ts_ready > now {
+                    self.ready = self.ts_ready;
+                } else {
+                    self.set_trueshot(now, t, true)?;
+                }
+            }
         }
         if let Some(r) = &p.rapid {
             if self.second_unload == Some(now) {
@@ -536,7 +590,7 @@ impl Actor for Marks<'_> {
                         self.precise_until = after(aimed.precise_duration)?;
                     }
                     self.channel = Some(PulseTrain::new(now, r.interval, r.count)?);
-                    self.rapid_ready = after(r.cooldown)?;
+                    self.rapid_ready = after((r.cooldown as f64 * self.rapid_rate) as Ms)?;
                     let duration = r.interval * (r.count - 1) as Ms;
                     let lag = self
                         .lag
@@ -545,14 +599,15 @@ impl Actor for Marks<'_> {
                     self.ready = after(duration.max(r.tick.gcd) + lag)?;
                 }
             }
+            let tick = self.snapshot(r.tick);
             if let Some(channel) = &mut self.channel {
                 if channel.consume(now)? {
                     self.focus = (self.focus + r.gain).min(100.);
-                    self.pending.schedule(after(r.tick.travel)?, r.tick)?;
+                    self.pending.schedule(after(r.tick.travel)?, tick)?;
                     self.pool
                         .as_mut()
                         .ok_or(Error::Unavailable)?
-                        .reduce(r.reduction)?;
+                        .reduce((r.reduction as f64 * self.aimed_rate) as Ms)?;
                     if channel.next_tick().is_none() {
                         self.channel = None;
                         if p.unload_factor.is_some() {
@@ -568,7 +623,8 @@ impl Actor for Marks<'_> {
                 self.focus -= p.cost;
                 self.spends += 1;
                 self.last_balance = self.focus;
-                self.pending.schedule(after(p.arcane.travel)?, p.arcane)?;
+                self.pending
+                    .schedule(after(p.arcane.travel)?, self.snapshot(p.arcane))?;
                 self.ready = after(p.arcane.gcd)?;
             } else if now < self.lock_until {
                 // A proc gained during an earlier hard cast survives that cast.
@@ -597,6 +653,7 @@ impl Actor for Marks<'_> {
         }
         Ok([
             Some(self.ready),
+            self.ts_end,
             self.next_auto,
             self.casting.map(|(t, _)| t),
             self.pending.next_event(),

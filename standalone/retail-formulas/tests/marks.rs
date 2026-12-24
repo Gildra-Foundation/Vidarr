@@ -220,6 +220,7 @@ fn sentinel_trace() {
     for line in include_str!("sentinel_trace.txt")
         .lines()
         .chain(include_str!("rapid_trace.txt").lines())
+        .chain(include_str!("trueshot_trace.txt").lines())
         .chain(include_str!("lock_trace.txt").lines())
         .chain(include_str!("unload_trace.txt").lines())
     {
@@ -281,7 +282,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 32);
+    assert_eq!(cases, 36);
 }
 
 #[test]
@@ -294,6 +295,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("trueshot.csv").lines().skip(1))
         .chain(include_str!("lock.csv").lines().skip(1))
         .chain(include_str!("unload.csv").lines().skip(1))
     {
@@ -301,6 +303,7 @@ fn rapid_fire_default_latency() {
         let code = match build {
             "no_scope" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8ADA",
             "unload" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHAA",
+            "trueshot" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMgBMMADYAAAAAAAAgHYAA",
             "lock" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYADAAAAAAAA8ADA",
             "both" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHYAA",
             "rapid" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAAAA",
@@ -358,7 +361,7 @@ fn rapid_fire_default_latency() {
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 36);
+    assert_eq!(cases, 42);
     assert!(good);
 }
 
@@ -379,7 +382,12 @@ fn shared_trajectories_preserve_single_candidate_results() {
     let lock =
         Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYADAAAAAAAA8ADA")
             .unwrap();
+    let ts =
+        Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMgBMMADYAAAAAAAAgHYAA")
+            .unwrap();
     let inputs = [
+        (ts, 40., 930., 420),
+        (ts, 40., 930., 260),
         (lock, 40., 930., 420),
         (lock, 40., 930., 260),
         (both, 40., 930., 420),
