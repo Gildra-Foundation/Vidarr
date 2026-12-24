@@ -27,7 +27,7 @@ func TestAuctionRoleSimC(t *testing.T) {
 		ID, ClassID, Race int
 		Equipment         json.RawMessage
 	}
-	if err = json.Unmarshal(data, &controls); err != nil || len(controls) != 35 {
+	if err = json.Unmarshal(data, &controls); err != nil || len(controls) != 38 {
 		t.Fatalf("invalid controls %d: %v", len(controls), err)
 	}
 	for _, row := range controls {
@@ -45,41 +45,61 @@ func TestAuctionRoleSimC(t *testing.T) {
 			if err := ValidateInput(in); err != nil {
 				t.Fatal(err)
 			}
-			ctx := context.Background()
-			var candidates []batchCandidate
-			for _, gem := range []int{240900, 240904, 240908, 240890, 240892} {
-				candidates = append(candidates, batchCandidate{GearChanges: []GearChange{{Slot: "finger1", ItemID: 159459, BonusIDs: []int{12854, 13750}, GemIDs: []int{gem}, EnchantID: 7967}}})
+			targets := []int{1}
+			limited := healerDamageModels[in.Spec].limited()
+			if limited {
+				targets = append(targets, 5)
 			}
-			base, err := e.Simulate(ctx, in)
-			if err != nil || base.DPSMean <= 0 {
-				t.Fatalf("baseline: %v", err)
-			}
-			single := in
-			single.GearChanges = candidates[0].GearChanges
-			solo, err := e.Simulate(ctx, single)
-			if err != nil {
-				t.Fatal(err)
-			}
-			for _, iters := range []int{100, 750} {
-				if iters == 750 {
-					in.Precision = auctionFinalistPrecision
+			for _, n := range targets {
+				in.Precision = auctionCandidatePrecision
+				if n == 5 {
+					in.Targets = n
+					in.Scenario = "aoe"
 				}
-				scores, err := e.SimulateBatch(ctx, simulationBatch{Base: in, Candidates: candidates, MixedSlots: iters == 100})
-				if err != nil || len(scores) != 5 {
-					t.Fatalf("batch %d: %v", iters, err)
+				ctx := context.Background()
+				var candidates []batchCandidate
+				for _, gem := range []int{240900, 240904, 240908, 240890, 240892} {
+					candidates = append(candidates, batchCandidate{GearChanges: []GearChange{{Slot: "finger1", ItemID: 159459, BonusIDs: []int{12854, 13750}, GemIDs: []int{gem}, EnchantID: 7967}}})
 				}
-				best := 0.
-				for _, r := range scores {
-					if r.DPSMean <= 0 || r.Iterations != iters {
-						t.Fatalf("bad score %f %d", r.DPSMean, r.Iterations)
+				base, err := e.Simulate(ctx, in)
+				if err != nil || base.DPSMean <= 0 || (limited && !base.ModelWarning) {
+					t.Fatalf("baseline: %v", err)
+				}
+				single := in
+				single.GearChanges = candidates[0].GearChanges
+				solo, err := e.Simulate(ctx, single)
+				if err != nil {
+					t.Fatal(err)
+				}
+				for _, iters := range []int{100, 750} {
+					if iters == 750 {
+						in.Precision = auctionFinalistPrecision
 					}
-					if r.DPSMean > best {
-						best = r.DPSMean
+					scores, err := e.SimulateBatch(ctx, simulationBatch{Base: in, Candidates: candidates, MixedSlots: iters == 100})
+					if err != nil || len(scores) != 5 {
+						t.Fatalf("batch %d: %v", iters, err)
 					}
-				}
-				t.Logf("%s baseline=%.3f iterations=%d max=%.3f", row.Spec, base.DPSMean, iters, best)
-				if iters == 100 && (scores[0].DPSMean != solo.DPSMean || scores[0].DPSError != solo.DPSError) {
-					t.Fatal("mismatched candidate")
+					best := 0.
+					for index, r := range scores {
+						if limited && iters == 750 {
+							individual := in
+							individual.GearChanges = candidates[index].GearChanges
+							check, err := e.Simulate(ctx, individual)
+							if err != nil || check.DPSMean != r.DPSMean || check.DPSError != r.DPSError || !check.ModelWarning {
+								t.Fatalf("finalist %d differs from solo or lost warning: %v", index, err)
+							}
+						}
+						if r.DPSMean <= 0 || r.Iterations != iters || (limited && !r.ModelWarning) {
+							t.Fatalf("bad score %f %d", r.DPSMean, r.Iterations)
+						}
+						if r.DPSMean > best {
+							best = r.DPSMean
+						}
+					}
+					t.Logf("targets=%d %s baseline=%.3f iterations=%d max=%.3f", n, row.Spec, base.DPSMean, iters, best)
+					if iters == 100 && (scores[0].DPSMean != solo.DPSMean || scores[0].DPSError != solo.DPSError) {
+						t.Fatal("mismatched candidate")
+					}
 				}
 			}
 		})

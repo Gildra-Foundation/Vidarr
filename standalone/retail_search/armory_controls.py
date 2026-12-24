@@ -39,6 +39,15 @@ RACES = {
 DRUID_CONTROL = "CkGAAAAAAAAAAAAAAAAAAAAAAMjZmxYGjZMLDGGbMLjZAAAAAAAAAAwC0sMzYamBY2MzMzwwMAAAAAMgBMzAAQAAAgAAzMYmZzgmBAAAMA"
 
 
+# Starter exports from Live 18428cd with the Blizzard action list.
+CONTROL_CODES = {
+    "105": DRUID_CONTROL,
+    "256": "CAQAAAAAAAAAAAAAAAAAAAAAAADsMGWmZmZGwMmZZmZGjZGAAAAAAAAAAzYWMjZmZGYmZAamYAAQAAAAAAGzMzYYmBAzEMA",
+    "257": "CEQAAAAAAAAAAAAAAAAAAAAAAwYAAAAAAAgZmlxMjZGDzMzYZGmBAAAwMmlZwMzMWmxMDgZKAAQAAAgZmZBQzgxYYmBAzAD",
+    "1468": "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAmZmZ2WGzYYmxsAwyMGAAMzMzYGMMTmxMAAAgZmRzwMzMLjZAAAAAAhwMADAYGA",
+}
+
+
 def equipment(lines):
     # These are fresh synthetic items, without the donor's enhancements or overrides.
     for line in lines:
@@ -60,7 +69,7 @@ def controls(profiles):
     )
     themes = (ROOT.parent / "apps/web/lib/talentSpecThemes.ts").read_text()
     for spec, row in manifest["results"].items():
-        if row["status"] != "measured":
+        if row["status"] != "measured" and spec not in CONTROL_CODES:
             continue
         name = row["profile"]
         donor = (
@@ -82,7 +91,7 @@ def controls(profiles):
             id=int(spec),
             classId=int(cls),
             race=RACES[race],
-            talents=DRUID_CONTROL if spec == "105" else row["control"]["talents"],
+            talents=CONTROL_CODES.get(spec) or row["control"]["talents"],
             equipment=list(equipment(lines)),
         )
 
