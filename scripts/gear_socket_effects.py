@@ -107,6 +107,7 @@ def main(source, binary, out):
         "id=249952,bonus_id=12806/13335,", "id=249952,bonus_id=12806/13335/13668,"
     )
     out.mkdir(exist_ok=True)
+    records = {}
 
     def run(job):
         key, n, gem = job
@@ -129,6 +130,45 @@ def main(source, binary, out):
     jobs = [(key, n, gem) for n in RUNS for key in PROFILES for gem in GEMS]
     with ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(run, jobs))
+
+    for key, text in inputs.items():
+        scores = {}
+        other = [
+            int(gem)
+            for group in re.findall(r",gem_id=([0-9/]+)", replace(text, 0))
+            for gem in group.split("/")
+        ]
+        for n in RUNS:
+            batch = {
+                gem: json.loads((out / f"{key}.{n}.{gem}.json").read_text())
+                for gem in GEMS
+            }
+            baseline = batch[0]
+            for row in batch.values():
+                if row["warnings"] != baseline["warnings"]:
+                    raise ValueError(f"{key} inconsistent model warnings")
+            scores[n] = {gem: [row["mean"], row["error"]] for gem, row in batch.items()}
+            if n == 750:
+                records[key] = dict(
+                    sha256=baseline["identity"]["sha256"],
+                    companions=other,
+                    original=int(re.search(r"^head=.*?,gem_id=(\d+)", text, re.M)[1]),
+                    talents=(
+                        re.search(r"^talents=(.+)$", text, re.M)[1]
+                        if key.endswith("Fury")
+                        else "-"
+                    ),
+                    warnings=baseline["warnings"],
+                    stats={gem: row["stats"] for gem, row in batch.items()},
+                    scores=scores,
+                )
+            elif records[key]["stats"] != {
+                gem: row["stats"] for gem, row in batch.items()
+            }:
+                raise ValueError("socket stats depend on precision")
+    (out / "diamond-profiles.json").write_text(
+        json.dumps(dict(seeds=RUNS, profiles=records), indent=2) + "\n"
+    )
 
 
 if __name__ == "__main__":
