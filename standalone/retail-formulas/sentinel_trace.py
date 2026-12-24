@@ -71,6 +71,18 @@ def trace(sim, build, haste, yards, seconds):
         if not procs.issubset(autos):
             raise ValueError("Proc without auto impact")
         outcomes = ["".join("1" if t in procs else "0" for t in autos)]
+    if build in ("surging", "resets"):
+        releases = re.findall(
+            r"^([0-9.]+) Player 'Marks' performs Action 'aimed_shot' \(19434\)",
+            log,
+            re.M,
+        )
+        name = "Surging Shots Rapid Fire reset"
+        resets = set(re.findall(r"^([0-9.]+) \[PROC\] " + name + ":", log, re.M))
+        count = sum(x["count"] for x in p.get("procs", []) if x["name"] == name)
+        if len(resets) != count or not resets.issubset(releases):
+            raise ValueError("Invalid Rapid Fire reset sequence")
+        outcomes.append("s" + "".join("1" if t in resets else "0" for t in releases))
     print(
         BUILDS[build],
         haste,
@@ -84,7 +96,7 @@ def trace(sim, build, haste, yards, seconds):
 if __name__ == "__main__":
     for build in controls(sys.argv)[0]:
         cases = [(1050, 40, 120), (145, 5, 45), (845, 28, 90), (1870, 35, 180)]
-        if build == "calling":
+        if build in ("calling", "resets"):
             cases.extend([(1050, 40, 300), (700, 25, 300)])
         for case in cases:
             trace(sys.argv[1], build, *case)
