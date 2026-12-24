@@ -1,6 +1,6 @@
 use retail_combat::{Encounter, Event, Ms, Phase, Sink};
 use retail_formulas::fury::controlled::{
-    rage::{PlateSlots, RagePlan, SlayerTalents, Weapon},
+    rage::{PlateEffects, PlateSlots, RagePlan, SlayerTalents, Weapon},
     ProbeRace,
 };
 
@@ -48,6 +48,7 @@ fn plate() {
             let plan = prepare(
                 &tree,
                 race,
+                false,
                 false,
                 false,
                 v[0] as usize,
@@ -111,6 +112,7 @@ fn prepare(
     race: ProbeRace,
     jade: bool,
     glove: bool,
+    lining: bool,
     pieces: usize,
     reverse: bool,
     extra: usize,
@@ -162,6 +164,18 @@ fn prepare(
         weapons.reverse();
     }
     let (stats, ap) = race.stats(strength, ratings, dps).unwrap();
+    if lining {
+        let options = |level| PlateEffects {
+            voidclaw_level: glove.then_some(289),
+            arcanoweave_level: Some(level),
+        };
+        assert!(tree
+            .prepare_with_effects(stats, ap, weapons, armor, PlateSlots(ids), options(284))
+            .is_err());
+        return tree
+            .prepare_with_effects(stats, ap, weapons, armor, PlateSlots(ids), options(285))
+            .unwrap();
+    }
     if glove {
         assert!(tree
             .prepare_with_voidclaw(stats, ap, weapons, armor, PlateSlots(ids), 288)
@@ -209,6 +223,7 @@ fn jade() {
                 &tree,
                 race,
                 true,
+                false,
                 false,
                 v[0] as usize,
                 v[1] == 1.,
@@ -300,6 +315,7 @@ fn voidclaw() {
             race,
             false,
             true,
+            false,
             4,
             v[0] == 1.,
             v[1] as usize,
@@ -333,4 +349,90 @@ fn voidclaw() {
             .max((count / v[11] - 1.).abs());
     }
     assert!(max <= 0.5 && proc_error < 0.015);
+}
+
+#[test]
+fn lining() {
+    let tree = SlayerTalents::from_profile(MID1).unwrap();
+    let race = ProbeRace::from_profile(MID1).unwrap();
+    let parse = |line: &str| {
+        line.split(',')
+            .map(|s| s.parse::<f64>().unwrap())
+            .collect::<Vec<_>>()
+    };
+    let rows: Vec<_> = include_str!("lining.csv")
+        .lines()
+        .skip(1)
+        .map(parse)
+        .collect();
+    assert_eq!(rows.len(), 8);
+    let mut gain = 0.;
+    let mut max = 0_f64;
+    let mut components = 0_f64;
+    for (i, v) in rows.iter().enumerate() {
+        let main = v[0] == 1.;
+        let extra = v[1] as usize;
+        let glove = v[2] == 1.;
+        assert_eq!(4 * usize::from(main) + 2 * extra + usize::from(glove), i);
+        let baseline = if glove {
+            include_str!("voidclaw.csv")
+                .lines()
+                .skip(1)
+                .map(parse)
+                .find(|b| b[..2] == v[..2])
+                .unwrap()[8]
+        } else {
+            include_str!("plate.csv")
+                .lines()
+                .skip(1)
+                .map(parse)
+                .find(|b| b[0] == 4. && b[1..3] == v[..2])
+                .unwrap()[11]
+        };
+        let build = |lining| prepare(&tree, race, false, glove, lining, 4, main, extra, &v[3..7]);
+        let base = build(false);
+        let plan = build(true);
+        let fight = Encounter::new(vec![Phase {
+            duration: (v[7] * 1000.) as u64,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap();
+        let mut sums = [0.; 3];
+        let mut log = GloveLog::default();
+        let mut control = GloveLog::default();
+        let n = 10000;
+        for trial in 0..n {
+            let mut a = plan.start(7700779, trial);
+            let mut b = base.start(7700779, trial);
+            fight.run(&mut a, &mut log).unwrap();
+            fight.run(&mut b, &mut control).unwrap();
+            let (start, refresh, uptime) = a.insight().unwrap();
+            sums[0] += uptime as f64 / (10. * v[7]);
+            sums[1] += start as f64;
+            sums[2] += refresh as f64;
+            assert_eq!(a.rampages, b.rampages);
+        }
+        assert_eq!(log.glove, control.glove);
+        assert!(log.damage > control.damage);
+        let [up, start, refresh] = sums.map(|x| x / n as f64);
+        let dps = log.damage / n as f64 / v[7];
+        let err = 100. * (dps / v[9] - 1.);
+        let delta = 100. * (log.damage / control.damage - 1.);
+        let actual = 100. * (v[9] / baseline - 1.);
+        println!("{i} dps {dps:.3} err {err:.5} delta {delta:.5} sim {actual:.5} uptime {up:.4} starts {start:.4} refresh {refresh:.4}");
+        assert!(err.is_finite() && actual.is_finite());
+        max = max.max(err.abs());
+        gain += (delta - actual).abs();
+        components = components
+            .max((up - v[11]).abs())
+            .max(10. * (start - v[12]).abs())
+            .max(10. * (refresh - v[13]).abs());
+    }
+    println!(
+        "max {max:.5} gain {:.5} components {components:.5}",
+        gain / 8.
+    );
+    assert!(max <= 0.5 && gain / 8. <= 0.2 && components < 1.);
 }

@@ -67,7 +67,7 @@ mod bleeds;
 pub mod execute;
 mod odyn;
 mod plate;
-pub use plate::PlateSlots;
+pub use plate::{PlateEffects, PlateSlots};
 mod opening;
 mod opportunity;
 mod slayer;
@@ -346,6 +346,7 @@ impl SlayerTalents {
 
 pub struct RagePlan {
     glove: Option<plate::Glove>,
+    lining: Option<plate::Lining>,
     charge: Option<opening::Charge>,
     slayer_control: bool,
     focus: bool,
@@ -487,6 +488,7 @@ impl RagePlan {
         });
         Ok(Self {
             glove: None,
+            lining: None,
             priority: priority()?,
             charge: None,
             slayer_control: false,
@@ -675,6 +677,10 @@ impl RagePlan {
         Fighter {
             plan: self,
             rotation: self.common.start(),
+            insight: self
+                .lining
+                .as_ref()
+                .map(|_| plate::Insight::new(seed, trial)),
             glove_timer: Default::default(),
             glove_rng: Stream::new(seed ^ 0x564f4944434c4157, trial),
             swings,
@@ -714,6 +720,7 @@ pub struct Fighter<'a> {
     plan: &'a RagePlan,
     pub rotation: Rotation<'a>,
     rng: Stream,
+    insight: Option<plate::Insight>,
     glove_timer: retail_combat::rppm::RealPpm,
     glove_rng: Stream,
     swings: [Ms; 2],
@@ -773,6 +780,11 @@ impl Fighter<'_> {
         self.storm.bolt_in_flight()
     }
 
+    pub fn insight(&self) -> Option<(u32, u32, Ms)> {
+        self.insight
+            .as_ref()
+            .map(|s| (s.starts, s.refreshes, s.uptime))
+    }
     pub fn opportunist_ms(&self) -> Ms {
         self.opportunity.uptime
     }
@@ -838,6 +850,22 @@ impl Actor for Fighter<'_> {
     ) -> Result<Option<Ms>, Error> {
         let target = self.rotation.target(w)?;
         let p = self.plan;
+        let before = (
+            self.speed.wild_end,
+            self.speed.surge_end,
+            self.speed.euphoria_end,
+            self.execute.procs,
+            self.rotation.reck_until,
+        );
+        let mut eligible = p.lining.is_some()
+            && (self.bleeds.next() == now
+                || self.rotation.dot.as_ref().and_then(|d| d.next_tick()) == Some(now)
+                || self.berserk.as_ref().is_some_and(|s| s.applying(now))
+                || self
+                    .speed
+                    .frenzy
+                    .as_ref()
+                    .is_some_and(|s| s.next_application() == Some(now)));
         self.rotation.rb.advance(now)?;
         if self.speed.next() == now {
             self.update_speed(now)?;
@@ -847,7 +875,14 @@ impl Actor for Fighter<'_> {
         }
         let active = self.rotation.enraged(now);
         let scale = match (&p.berserk, &mut self.berserk) {
-            (Some(plan), Some(state)) => state.advance(plan, now)?,
+            (Some(plan), Some(state)) => {
+                let base = state.advance(plan, now)?;
+                if self.insight.as_ref().is_some_and(|s| now < s.end) {
+                    p.lining.as_ref().unwrap().scales[state.count()]
+                } else {
+                    base
+                }
+            }
             _ => berserk::Scale::BASE,
         };
         let mut emit = |spell, amount| {
@@ -1195,6 +1230,7 @@ impl Actor for Fighter<'_> {
                 state.ready = state.ready.saturating_sub(plan.rampage_reduction).max(now);
             }
             if state.ticks.consume(now)? {
+                eligible = true;
                 emit(
                     plan.hits[0].id,
                     self.rotation.bleed_factor * plan.bleed.amount(active, crit),
@@ -1334,6 +1370,7 @@ impl Actor for Fighter<'_> {
                 &p.whirlwind[i - p.parts.len()]
             };
             if i == p.parts.len() {
+                eligible = true;
                 self.bleeds.rend(
                     &p.bleeds,
                     now,
@@ -1443,6 +1480,23 @@ impl Actor for Fighter<'_> {
         }
         if self.speed.wild_active {
             self.wild_ms += until - now;
+        }
+        if let (Some(rule), Some(insight)) = (&p.lining, &mut self.insight) {
+            eligible |= rampage
+                || blade
+                || executing
+                || odyn_cast
+                || background.is_some()
+                || matches!(strike, Some(StrikeFamily::Bloodthirst))
+                || before
+                    != (
+                        self.speed.wild_end,
+                        self.speed.surge_end,
+                        self.speed.euphoria_end,
+                        self.execute.procs,
+                        self.rotation.reck_until,
+                    );
+            insight.finish(rule, now, until, eligible)?;
         }
         self.execute.finish(now, until);
         self.opportunity.finish(now, until);

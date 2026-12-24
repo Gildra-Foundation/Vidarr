@@ -126,18 +126,115 @@ impl SlayerTalents {
         slots: PlateSlots,
         level: u32,
     ) -> Result<RagePlan, Error> {
-        let (id, cached_level, rate, damage) = crate::VOIDCLAW;
-        if slots.0[4] != id || level != cached_level {
-            return Err(Error::Entry);
-        }
+        self.prepare_with_effects(
+            stats,
+            ap,
+            weapons,
+            armor,
+            slots,
+            PlateEffects {
+                voidclaw_level: Some(level),
+                ..Default::default()
+            },
+        )
+    }
+    pub fn prepare_with_effects(
+        &self,
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        armor: f64,
+        slots: PlateSlots,
+        effects: PlateEffects,
+    ) -> Result<RagePlan, Error> {
+        let ids = slots.0;
         let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
-        if plan.speed.is_none() {
-            return Err(Error::Entry);
+        if let Some(level) = effects.arcanoweave_level {
+            let (id, cached, rate, duration, primary) = crate::ARCANOWEAVE;
+            if ids[3] != id || level != cached {
+                return Err(Error::Entry);
+            }
+            let scales = plan
+                .berserk
+                .as_ref()
+                .ok_or(Error::Entry)?
+                .with_strength(primary * crate::fury::equipped::plate_factor(true));
+            plan.lining = Some(Lining {
+                scales,
+                rate,
+                duration,
+            });
         }
-        plan.glove = Some(Glove {
-            rate,
-            damage: damage * (1. + stats.versatility),
-        });
+        if let Some(level) = effects.voidclaw_level {
+            let (id, cached_level, rate, damage) = crate::VOIDCLAW;
+            if ids[4] != id || level != cached_level {
+                return Err(Error::Entry);
+            }
+            if plan.speed.is_none() {
+                return Err(Error::Entry);
+            }
+            plan.glove = Some(Glove {
+                rate,
+                damage: damage * (1. + stats.versatility),
+            });
+        }
         Ok(plan)
+    }
+}
+
+/// Optional on-use/equip effects must be explicitly decoded from the item.
+#[derive(Clone, Copy, Default)]
+pub struct PlateEffects {
+    pub voidclaw_level: Option<u32>,
+    pub arcanoweave_level: Option<u32>,
+}
+
+pub(super) struct Lining {
+    pub scales: Vec<super::berserk::Scale>,
+    pub rate: f64,
+    pub duration: u64,
+}
+
+pub(super) struct Insight {
+    clock: retail_combat::rppm::RealPpm,
+    rng: super::Stream,
+    pub end: u64,
+    pub starts: u32,
+    pub refreshes: u32,
+    pub uptime: u64,
+}
+impl Insight {
+    pub fn new(seed: u64, trial: u64) -> Self {
+        Self {
+            clock: Default::default(),
+            rng: super::Stream::new(seed ^ 0x415243414e45574d, trial),
+            end: 0,
+            starts: 0,
+            refreshes: 0,
+            uptime: 0,
+        }
+    }
+    pub fn finish(
+        &mut self,
+        rule: &Lining,
+        now: u64,
+        until: u64,
+        eligible: bool,
+    ) -> Result<(), retail_combat::Error> {
+        // All callbacks at one timestamp share a single RPPM opportunity.
+        if eligible
+            && self
+                .clock
+                .attempt(now, rule.rate, 0, true, |p| self.rng.roll(p))?
+        {
+            if now < self.end {
+                self.refreshes += 1;
+            } else {
+                self.starts += 1;
+            }
+            self.end = now + rule.duration;
+        }
+        self.uptime += until.min(self.end).saturating_sub(now);
+        Ok(())
     }
 }

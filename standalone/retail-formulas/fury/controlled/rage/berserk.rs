@@ -26,7 +26,57 @@ impl Scale {
     }
 }
 
+struct StrengthCurve {
+    ap: f64,
+    stats: CombatStats,
+    weapons: [Weapon; 2],
+    power: f64,
+    strength: f64,
+    cap: u16,
+}
+impl StrengthCurve {
+    fn table(&self, extra: f64) -> Vec<Scale> {
+        let Self {
+            ap,
+            stats,
+            weapons,
+            power,
+            strength,
+            ..
+        } = *self;
+        (0..=self.cap)
+            .map(|n| {
+                // player_t::get_attribute floors after applying the stack
+                // multiplier. Only the subsequent attack power step rounds.
+                let delta = ((ap + extra) * (1. + strength * n as f64)).floor() - ap.floor();
+                if power != 1. {
+                    // Undo rounding of the integer hand AP before recomputing
+                    // each stack. White swings scale weapon damage separately.
+                    let hand =
+                        |base: f64| (((base / power).round() + delta) * power).round() / base;
+                    let white = (ap.floor() * power).round();
+                    let gain = ((ap.floor() + delta) * power).round() - white;
+                    return Scale {
+                        main: hand(stats.main_ap),
+                        off: hand(stats.off_ap),
+                        swings: weapons.map(|w| {
+                            1. + gain / (white + w.average * power * 6000. / w.speed_ms as f64)
+                        }),
+                    };
+                }
+                Scale {
+                    main: 1. + delta / stats.main_ap,
+                    off: 1. + delta / stats.off_ap,
+                    swings: weapons
+                        .map(|w| 1. + delta / (ap.floor() + w.average * 6000. / w.speed_ms as f64)),
+                }
+            })
+            .collect()
+    }
+}
+
 pub(super) struct Plan {
+    curve: StrengthCurve,
     rule: StackRule,
     scales: Vec<Scale>,
     pub initial: u16,
@@ -35,6 +85,11 @@ pub(super) struct Plan {
 }
 
 impl Plan {
+    // All tables are relative to the same unbuffed weapon amounts.
+    pub fn with_strength(&self, extra: f64) -> Vec<Scale> {
+        self.curve.table(extra)
+    }
+
     pub fn prepare(
         build: &Fury,
         stats: CombatStats,
@@ -67,34 +122,15 @@ impl Plan {
             StackRule::new(cap, super::super::duration(buff.id)).map_err(|_| Error::Entry)?;
         let strength = buff.effects().next().ok_or(Error::Entry)?.raw() / 100.;
         let power = build.power_factor();
-        let scales = (0..=cap)
-            .map(|n| {
-                // player_t::get_attribute floors after applying the stack
-                // multiplier. Only the subsequent attack power step rounds.
-                let delta = (ap * (1. + strength * n as f64)).floor() - ap.floor();
-                if power != 1. {
-                    // Undo rounding of the integer hand AP before recomputing
-                    // each stack. White swings scale weapon damage separately.
-                    let hand =
-                        |base: f64| (((base / power).round() + delta) * power).round() / base;
-                    let white = (ap.floor() * power).round();
-                    let gain = ((ap.floor() + delta) * power).round() - white;
-                    return Scale {
-                        main: hand(stats.main_ap),
-                        off: hand(stats.off_ap),
-                        swings: weapons.map(|w| {
-                            1. + gain / (white + w.average * power * 6000. / w.speed_ms as f64)
-                        }),
-                    };
-                }
-                Scale {
-                    main: 1. + delta / stats.main_ap,
-                    off: 1. + delta / stats.off_ap,
-                    swings: weapons
-                        .map(|w| 1. + delta / (ap.floor() + w.average * 6000. / w.speed_ms as f64)),
-                }
-            })
-            .collect();
+        let curve = StrengthCurve {
+            ap,
+            stats,
+            weapons,
+            power,
+            strength,
+            cap,
+        };
+        let scales = curve.table(0.);
         let base = crate::shared_modifier(&[184707, 184709, 201364, 201363], |s| {
             first.effects().find_map(|e| e.amount_factor(s, false))
         })?;
@@ -102,6 +138,7 @@ impl Plan {
         reck.duration = (reck.duration as f64 * (1. + build.raw(137002, 1) / 100.)) as Ms;
         Ok(Some(Self {
             rule,
+            curve,
             scales,
             initial: build.raw(137002, 2) as u16,
             discount: build.raw(137003, 1) / 10.,
@@ -124,6 +161,12 @@ impl State {
     }
     pub fn next(&self) -> Ms {
         self.stacks.next_event().unwrap_or(Ms::MAX)
+    }
+    pub fn applying(&self, now: Ms) -> bool {
+        self.stacks.next_application() == Some(now)
+    }
+    pub fn count(&self) -> usize {
+        self.stacks.active() as usize
     }
     pub fn active(&self) -> bool {
         self.stacks.active() > 0
