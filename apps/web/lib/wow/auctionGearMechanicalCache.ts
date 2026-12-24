@@ -24,7 +24,8 @@ function finalScore(key: string, value: GearPlanSimulation): GearPlanSimulation 
   if (value.iterations === 750 ? !/^[0-9a-f]{64}$/.test(key) :
       value.iterations !== 2000 || !/^confirm2000:[0-9a-f]{64}$/.test(key)) return;
   const { engine, iterations, confidence, dps, dpsError } = value;
-  return { engine, iterations, confidence, dps, dpsError };
+  return { engine, iterations, confidence, dps, dpsError,
+    ...(value.simcModelWarningV1 === true ? {simcModelWarningV1: true as const} : {}) };
 }
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical);

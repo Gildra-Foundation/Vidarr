@@ -525,3 +525,20 @@ test("confirmation reuses only the same physical loadout at 2000 iterations", as
   const bad = simulator(i => wires[i]);
   await assert.rejects(bad.run([], signal, [], "confirm"), /invalid_simulation_result/);
 });
+
+test('model caveats survive candidate ranking and comparison without leaking report logs',async()=>{
+  for (const index of [0,1]) {
+    const {run}=simulator(i=>({...wires[i],iterations:100,logs:['private player info'],
+      ...(i===index?{simcModelWarningV1:true}:{})}));
+    const request=input(run);
+    const search=await searchAuctionGearOptions(request);
+    assert.equal(search.result.items[0].comparison.simcModelWarningV1,true);
+    const assembled=await assembleAuctionGear(request);
+    assert.equal(assembled.result.comparison.simcModelWarningV1,true);
+    assert.ok(!JSON.stringify([search,assembled]).includes('private player info'));
+    const control=gear.compareGearSimulationResults(...wires.map(x=>gear.nativeGearSimulationMeasurement(x)));
+    assert.equal(control.simcModelWarningV1,undefined);
+    assert.deepEqual(search.result.items[0].comparison.uncertainty,control.uncertainty);
+  }
+  assert.throws(()=>gear.nativeGearSimulationMeasurement({...wires[0],simcModelWarningV1:'private'}),/invalid_simulation_result/);
+});

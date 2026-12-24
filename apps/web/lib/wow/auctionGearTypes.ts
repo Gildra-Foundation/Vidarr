@@ -16,6 +16,7 @@ export type AuctionGearOption = {
 };
 export type GearPlanSimulation = {
   auctionWeightsV1?: import("./auctionGearWeights").AuctionWeights;
+  simcModelWarningV1?: true;
   furyWithoutLeechHealingV1?: true;
   dps: number;
   dpsError: number;

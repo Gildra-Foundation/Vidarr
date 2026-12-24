@@ -10,14 +10,15 @@ export type GearSimulationScenario = "single-target" | "aoe" | "execute";
 export const gearPolicyCompiler = "simc-policy-v3";
 export const nativeGearSimulationContract = "native-apl-v1";
 export const nativeGearMeasurementContract = "native-dps-mean-v1";
-export const auctionMeasurementContract = `${nativeGearMeasurementContract}:auction-100-750`;
+export const auctionMeasurementContract = `${nativeGearMeasurementContract}:auction-100-750-caveats-v1`;
 
 /** Native gear ranking uses unrounded means/standard errors. An older worker
  * must fail closed instead of silently relabelling integer DPS as precise. */
 export function nativeGearSimulationMeasurement(value: unknown) {
   if (!value || typeof value !== "object") throw new Error("invalid_simulation_result");
-  const result = value as { dps: number; dpsMean: number; dpsError: number; confidence: number; iterations: number; engine: string; auctionWeightsV1?: unknown; furyWithoutLeechHealingV1?: unknown };
-  if (!Number.isFinite(result.dpsMean) || result.dpsMean <= 0 ||
+  const result = value as { dps: number; dpsMean: number; dpsError: number; confidence: number; iterations: number; engine: string; auctionWeightsV1?: unknown; simcModelWarningV1?: unknown; furyWithoutLeechHealingV1?: unknown };
+  if ((result.simcModelWarningV1 !== undefined && typeof result.simcModelWarningV1 !== "boolean") ||
+      !Number.isFinite(result.dpsMean) || result.dpsMean <= 0 ||
       !Number.isSafeInteger(result.dps) || result.dps !== Math.round(result.dpsMean) ||
       !Number.isFinite(result.dpsError) || result.dpsError < 0 || result.confidence !== 95 ||
       !Number.isSafeInteger(result.iterations) || result.iterations <= 0 ||
@@ -25,6 +26,7 @@ export function nativeGearSimulationMeasurement(value: unknown) {
   const weights = result.auctionWeightsV1 ? readAuctionWeights(result.auctionWeightsV1) : undefined;
   return { ...(weights ? { auctionWeightsV1: weights } : {}), dps: result.dpsMean, dpsError: result.dpsError, confidence: result.confidence,
     iterations: result.iterations, engine: result.engine,
+    ...(result.simcModelWarningV1 === true ? {simcModelWarningV1: true as const} : {}),
     ...(result.furyWithoutLeechHealingV1 === true ? {furyWithoutLeechHealingV1: true as const} : {}) };
 }
 
@@ -147,8 +149,8 @@ export function gearComparisonFingerprint(input: {
 }
 
 export function compareGearSimulationResults(
-  baseline: { dps: number; dpsError: number; confidence: number },
-  candidate: { dps: number; dpsError: number; confidence: number },
+  baseline: { dps: number; dpsError: number; confidence: number; simcModelWarningV1?: true },
+  candidate: { dps: number; dpsError: number; confidence: number; simcModelWarningV1?: true },
 ) {
   const values = gearNumbers(17,new Float64Array([
     numericField(baseline.dps), numericField(baseline.dpsError), baseline.confidence || 95,
@@ -156,7 +158,8 @@ export function compareGearSimulationResults(
   ]),[],6);
   if (!values.length) throw new Error("invalid_simulation_result");
   const [deltaDps,deltaPercent,confidence,marginDps,marginPercent,significant] = values;
-  return { baselineDps: baseline.dps, candidateDps: candidate.dps, deltaDps, deltaPercent, confidence,
+  return { ...(baseline.simcModelWarningV1 || candidate.simcModelWarningV1 ? {simcModelWarningV1: true as const} : {}),
+    baselineDps: baseline.dps, candidateDps: candidate.dps, deltaDps, deltaPercent, confidence,
     uncertainty: {marginDps, marginPercent, significant: Boolean(significant)} };
 }
 

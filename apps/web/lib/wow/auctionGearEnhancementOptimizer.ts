@@ -499,7 +499,8 @@ function pruneCostlierEnhancements(axes: Choice[][], prices: ExactCommodityPrice
 function measurement(value: GearPlanSimulation) {
   if (!Number.isFinite(value.dps) || value.dps <= 0 || !Number.isFinite(value.dpsError) || value.dpsError < 0 ||
       value.confidence !== 95 || !positive(value.iterations) || !value.engine.startsWith("SimulationCraft")) throw new Error("invalid_simulation_result");
-  return { dps:value.dps, dpsError:value.dpsError, confidence:value.confidence, iterations:value.iterations, engine:value.engine };
+  return { ...(value.simcModelWarningV1 === true ? {simcModelWarningV1: true as const} : {}),
+    dps:value.dps, dpsError:value.dpsError, confidence:value.confidence, iterations:value.iterations, engine:value.engine };
 }
 function validateEnhancement(e: Enhancement, kind: Enhancement["kind"], retained = false) {
   if (e.kind !== kind || !e.key || (!positive(e.consumableItemId) && !(retained && e.consumableItemId === 0)) || !positive(e.simulationId) ||

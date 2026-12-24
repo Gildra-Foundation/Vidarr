@@ -276,7 +276,7 @@ if (mode === "cancel-seed") {
   assert.equal((await send("GET")).status, 200); await tick(); await tick();
   const job = jobs.getAuctionGearJob(owner, input.id); assert.equal(job.status, "completed"); assert.equal(tasks, 1);
   const record = rawRecord("job", job.id);
-  assert.equal(record.header.metadata.resultMeasurementContract, "native-dps-mean-v1:auction-100-750");
-  assert.equal(record.body.data.resultMeasurementContract, "native-dps-mean-v1:auction-100-750"); output = { tasks };
+  assert.equal(record.header.metadata.resultMeasurementContract, "native-dps-mean-v1:auction-100-750-caveats-v1");
+  assert.equal(record.body.data.resultMeasurementContract, "native-dps-mean-v1:auction-100-750-caveats-v1"); output = { tasks };
 } else throw Error("unknown_durable_recovery_fixture");
 console.log(JSON.stringify(output));

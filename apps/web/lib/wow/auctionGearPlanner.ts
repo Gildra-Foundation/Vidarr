@@ -85,6 +85,7 @@ function validSimulation(result: GearPlanSimulation, engine?: string) {
   return { dps: result.dps, dpsError: result.dpsError, confidence: result.confidence,
     iterations: result.iterations, engine: result.engine,
     ...(result.auctionWeightsV1 ? { auctionWeightsV1: result.auctionWeightsV1 } : {}),
+    ...(result.simcModelWarningV1 === true ? {simcModelWarningV1: true as const} : {}),
     ...(result.furyWithoutLeechHealingV1 === true ? {furyWithoutLeechHealingV1: true as const} : {}) };
 }
 
@@ -389,6 +390,7 @@ export async function searchAuctionGearOptions(input: PlannerInput & {
     !checkpoint.simulationCache[auctionSelectionEffectKey([option])] || offeredPrecise.byOption.has(option.id))
     ? offeredPrecise : undefined;
   const { auctionWeightsV1: _weights, ...displayBaseline } = precise?.baseline ?? checkpoint.baseline;
+  const warnings = new Set<number>();
   const facts = new Float64Array(5*options.length);
   for (const [i,option] of options.entries()) {
     const compatible = compatibleSelection([option]);
@@ -396,6 +398,7 @@ export async function searchAuctionGearOptions(input: PlannerInput & {
     facts[5*i] = option.costCopper;
     facts[5*i+1] = !compatible ? 0 : simulation ? 3 : precise || !processed.has(option.id) ? 1 : 2;
     if (simulation) {
+      if (simulation.simcModelWarningV1) warnings.add(i);
       facts[5*i+2] = numericField(simulation.dps);
       facts[5*i+3] = numericField(simulation.dpsError);
       facts[5*i+4] = simulation.confidence || 95;
@@ -409,6 +412,7 @@ export async function searchAuctionGearOptions(input: PlannerInput & {
   for (let p=0;p<ranked.length;p+=8) {
     const i = ranked[p], option = options[i];
     const comparison = facts[5*i+1] === 3 ? {
+      ...(displayBaseline.simcModelWarningV1 || warnings.has(i) ? {simcModelWarningV1: true as const} : {}),
       baselineDps: displayBaseline.dps, candidateDps: facts[5*i+2],
       deltaDps: ranked[p+2], deltaPercent: ranked[p+3], confidence: ranked[p+4],
       uncertainty: {marginDps: ranked[p+5], marginPercent: ranked[p+6], significant: !!ranked[p+7]},

@@ -1293,7 +1293,7 @@ test('private finalist snapshots require a fresh native measurement after worker
 test('saved score scope is bounded, validates precision and cannot extend TTL or expose receipts',()=>{
   let t=1000;
   const engine='SimulationCraft 1210-01 · 18428cd';
-  const score={dps:800,dpsError:1,confidence:95,engine,iterations:750,secret:'never persist'};
+  const score={dps:800,dpsError:1,confidence:95,engine,iterations:750,simcModelWarningV1:true,secret:'never persist'};
   const key=i=>i.toString(16).padStart(64,'0');
   const cache=createAuctionGearMechanicalCache(()=>t);
   const original=cache.scoped('a');
@@ -1309,6 +1309,7 @@ test('saved score scope is bounded, validates precision and cannot extend TTL or
   t+=600000;
   const local=cache.scoped(undefined,saved);
   assert.equal(local.get(key(79),engine,750).dps,800);
+  assert.equal(local.get(key(79),engine,750).simcModelWarningV1,true);
   assert.equal(local.get(key(79),engine,100),undefined);
   assert.equal(local.get(key(1),engine),undefined);
   assert.equal(cache.scoped().get(key(79),engine),undefined);
