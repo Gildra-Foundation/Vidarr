@@ -27,7 +27,7 @@ func (o auctionEncounterOptions) matches(input SimulationInput, events []auction
 		return false
 	}
 	// A standard tank heal is injected by SimC's enemy module.
-	if n := len(events); n > 0 && supportedSpecs[input.Spec].Role == "tank" {
+	if n := len(events); n > 0 && (supportedSpecs[input.Spec].Role == "tank" || input.Spec == "augmentation-evoker") {
 		last := events[n-1]
 		if last.Name == "tank_heal" && last.Type == "heal" && last.Cooldown == 5 && last.Duration == 0 {
 			events = events[:n-1]

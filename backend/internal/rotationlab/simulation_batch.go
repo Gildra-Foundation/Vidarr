@@ -175,6 +175,7 @@ func parseSimulationBatchBudgets(input SimulationInput, payload []byte, count, e
 				Iterations int     `json:"iterations"`
 			} `json:"options"`
 			Players []struct {
+				simcActorIdentity
 				ValidFightStyle         bool `json:"valid_fight_style"`
 				FuryWithoutLeechHealing bool `json:"gildra_fury_without_leech_healing_v1"`
 				CollectedData           struct {
@@ -215,7 +216,8 @@ func parseSimulationBatchBudgets(input SimulationInput, payload []byte, count, e
 	if !sim.Options.matches(input, sim.Events) {
 		return nil, errors.New("SimulationCraft auction encounter mismatch")
 	}
-	if report.Version == "" || report.GitRevision == "" || len(sim.Players) != 1 || !sim.Players[0].ValidFightStyle || len(sim.Profilesets.Results) != count-1 ||
+	if report.Version == "" || report.GitRevision == "" || !validAuctionActors(input.Spec, len(sim.Players), func(i int) simcActorIdentity { return sim.Players[i].simcActorIdentity }) ||
+		!sim.Players[0].ValidFightStyle || len(sim.Profilesets.Results) != count-1 ||
 		sim.Options.Iterations != primaryIterations || sim.Options.Confidence <= 0 || sim.Options.Confidence >= 1 ||
 		(count > 1 && sim.Profilesets.Metric != "Damage per Second") {
 		return nil, errors.New("incomplete SimulationCraft batch report")

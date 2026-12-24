@@ -215,6 +215,9 @@ func (e *SimCEngine) run(ctx context.Context, input SimulationInput) (simcReport
 	if err := json.Unmarshal(payload, &report); err != nil {
 		return simcReport{}, fmt.Errorf("decode SimulationCraft report: %w", err)
 	}
+	if input.Spec == "augmentation-evoker" && !validAuctionActors(input.Spec, len(report.Sim.Players), func(i int) simcActorIdentity { return report.Sim.Players[i].simcActorIdentity }) {
+		return simcReport{}, errors.New("unverified SimulationCraft Augmentation roster")
+	}
 	if len(report.Sim.Players) == 0 || report.Sim.Players[0].CollectedData.DPS.Mean <= 0 {
 		return simcReport{}, errors.New("SimulationCraft returned no player DPS")
 	}
@@ -255,6 +258,9 @@ func (e *SimCEngine) runReportWithDiagnostics(ctx context.Context, input Simulat
 	}
 	if len(candidates) > 1 {
 		args = append(args, "profileset_work_threads=0", "profileset_init_threads=1")
+		if input.Spec == "augmentation-evoker" {
+			args = append(args, "profileset_report_player_index=0")
+		}
 		if candidates[0].neutralPrimary {
 			args = append(args, fmt.Sprintf("iterations=%d", neutralPrimaryIterations))
 		}
@@ -924,6 +930,7 @@ type simcAction struct {
 }
 
 type simcPlayer struct {
+	simcActorIdentity
 	CollectedData struct {
 		FightLength               simcSample              `json:"fight_length"`
 		DPS                       simcSample              `json:"dps"`
