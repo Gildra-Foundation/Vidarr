@@ -21,7 +21,7 @@ FIELDS = {
 SLOTS = "head shoulders chest wrists hands waist legs feet back neck finger1 finger2 trinket1 trinket2 main_hand off_hand".split()
 
 
-def snapshot(sim, profile):
+def snapshot(sim, profile, *, overrides=()):
     path = Path("../fury-poc/inputs") / (profile + ".simc")
     with tempfile.TemporaryDirectory() as root:
         output = Path(root) / "snapshot.json"
@@ -29,6 +29,7 @@ def snapshot(sim, profile):
             [
                 sim,
                 str(path),
+                *overrides,
                 "iterations=2",
                 "max_time=1",
                 "threads=1",
