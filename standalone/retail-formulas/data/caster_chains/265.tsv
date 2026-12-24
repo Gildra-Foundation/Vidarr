@@ -1,0 +1,1998 @@
+build	18428cd	265	1229554e4cdb1cef062fd5afc4daae611de1b67a23ed5645af1c89eddee22ada	3835.0	384
+state	0	agony	3	1	384
+state	1	corruption_direct	3	1	0
+state	2	unstable_affliction	4	1	0
+state	3	unstable_affliction	3	1	0
+state	4	dark_harvest	2	1	0
+state	5	use_item_stormbound_emblem_of_dazar	5	1	0
+state	6	summon_darkglare	5	1	0
+state	7	berserking	5	1	0
+state	8	unstable_affliction	5	1	0
+state	9	unstable_affliction	4	2	0
+state	10	malefic_grasp	3	2	0
+state	11	unstable_affliction	2	1	0
+state	12	unstable_affliction	1	1	0
+state	13	malefic_grasp	0	1	0
+state	14	haunt	0	0	0
+state	15	agony	0	1	0
+state	16	malefic_grasp	0	0	0
+state	17	unstable_affliction	1	0	0
+state	18	use_items	1	0	0
+state	19	malefic_grasp	1	0	0
+state	20	haunt	1	0	0
+state	21	drain_soul	0	2	0
+state	22	drain_soul	0	1	0
+state	23	drain_soul	0	0	0
+state	24	dark_harvest	0	0	0
+state	25	unstable_affliction	4	0	0
+state	26	haunt	3	0	0
+state	27	agony	1	1	0
+state	28	agony	0	0	0
+state	29	dark_harvest	1	1	0
+state	30	haunt	0	1	0
+state	31	unstable_affliction	0	0	0
+state	32	agony	4	0	0
+state	33	use_item_stormbound_emblem_of_dazar	4	0	0
+state	34	haunt	4	0	0
+state	35	summon_darkglare	4	1	0
+state	36	unstable_affliction	1	2	0
+state	37	malefic_grasp	0	2	0
+state	38	dark_harvest	0	1	0
+state	39	unstable_affliction	0	1	0
+state	40	berserking	5	2	0
+state	41	unstable_affliction	5	2	0
+state	42	malefic_grasp	4	2	0
+state	43	unstable_affliction	3	0	0
+state	44	unstable_affliction	2	0	0
+state	45	drain_soul	1	2	0
+state	46	unstable_affliction	0	2	0
+state	47	use_item_stormbound_emblem_of_dazar	3	0	0
+state	48	summon_darkglare	4	0	0
+state	49	haunt	2	0	0
+state	50	unstable_affliction	2	2	0
+state	51	malefic_grasp	1	2	0
+state	52	agony	1	0	0
+state	53	haunt	2	1	0
+state	54	drain_soul	2	2	0
+state	55	unstable_affliction	3	2	0
+state	56	dark_harvest	2	2	0
+state	57	use_item_stormbound_emblem_of_dazar	5	2	0
+state	58	summon_darkglare	5	2	0
+state	59	malefic_grasp	5	2	0
+state	60	agony	1	2	0
+state	61	use_items	1	1	0
+state	62	haunt	1	1	0
+state	63	agony	0	2	0
+state	64	use_item_stormbound_emblem_of_dazar	0	1	0
+state	65	summon_darkglare	0	2	0
+state	66	dark_harvest	1	0	0
+state	67	agony	4	1	0
+state	68	haunt	4	1	0
+state	69	drain_soul	3	2	0
+state	70	use_items	0	0	0
+state	71	summon_darkglare	1	1	0
+state	72	haunt	3	2	0
+state	73	drain_soul	4	2	0
+state	74	use_item_stormbound_emblem_of_dazar	3	1	0
+state	75	haunt	3	1	0
+state	76	summon_darkglare	3	2	0
+state	77	corruption_direct	4	1	0
+state	78	agony	2	1	0
+state	79	use_item_stormbound_emblem_of_dazar	1	0	0
+state	80	use_item_stormbound_emblem_of_dazar	2	1	0
+state	81	summon_darkglare	2	1	0
+state	82	malefic_grasp	1	1	0
+state	83	haunt	5	1	0
+state	84	malefic_grasp	2	2	0
+state	85	use_items	0	1	0
+state	86	dark_harvest	0	2	0
+state	87	unstable_affliction	5	0	0
+state	88	agony	2	0	0
+state	89	haunt	1	2	0
+state	90	summon_darkglare	1	2	0
+state	91	summon_darkglare	3	1	0
+state	92	use_item_stormbound_emblem_of_dazar	4	2	0
+state	93	summon_darkglare	4	2	0
+state	94	dark_harvest	1	2	0
+state	95	use_item_stormbound_emblem_of_dazar	1	1	0
+state	96	malefic_grasp	2	1	0
+state	97	use_items	2	1	0
+state	98	drain_soul	5	2	0
+state	99	agony	3	0	0
+state	100	use_item_stormbound_emblem_of_dazar	4	1	0
+state	101	haunt	5	0	0
+state	102	summon_darkglare	2	2	0
+state	103	haunt	4	2	0
+state	104	haunt	0	2	0
+state	105	use_item_stormbound_emblem_of_dazar	0	2	0
+state	106	use_item_stormbound_emblem_of_dazar	0	0	0
+state	107	haunt	2	2	0
+state	108	agony	3	2	0
+state	109	agony	5	1	0
+state	110	summon_darkglare	0	1	0
+state	111	agony	4	2	0
+state	112	use_item_stormbound_emblem_of_dazar	2	0	0
+state	113	agony	2	2	0
+state	114	summon_darkglare	2	0	0
+state	115	use_item_stormbound_emblem_of_dazar	2	2	0
+state	116	use_item_stormbound_emblem_of_dazar	1	2	0
+state	117	summon_darkglare	3	0	0
+state	118	agony	5	2	0
+state	119	summon_darkglare	1	0	0
+state	120	summon_darkglare	0	0	0
+state	121	use_item_stormbound_emblem_of_dazar	3	2	0
+state	122	corruption_direct	3	2	0
+state	123	use_items	1	2	0
+state	124	summon_darkglare	5	0	0
+state	125	use_item_stormbound_emblem_of_dazar	5	0	0
+state	126	berserking	4	2	0
+source	0	-	potion	0	0
+source	1	sayaad	melee	0	0
+source	2	-	agony	980	0
+source	3	-	haunt	48181	0
+source	4	sayaad	whiplash	6360	0
+source	5	sayaad	lash_of_pain	7814	0
+source	6	-	agony	980	1
+source	7	-	corruption_direct	172	0
+source	8	-	corruption	146739	0
+source	9	-	haunt	48181	1
+source	10	-	shadow_of_nathreza	1262710	0
+source	11	-	corruption	146739	1
+source	12	-	unstable_affliction	1259790	0
+source	13	-	unstable_affliction	1259790	1
+source	14	-	dark_harvest	1257052	0
+source	15	-	dark_harvest	1257052	1
+source	16	-	dark_harvest_tick	1257065	0
+source	17	-	the_kings_unyielding_wind	1295275	0
+source	18	-	the_kings_unyielding_wind	1295275	1
+source	19	-	summon_darkglare	205180	0
+source	20	darkglare	eye_beam	205231	0
+source	21	-	demonic_soul	449801	0
+source	22	-	soul_anathema	450538	0
+source	23	-	soul_anathema	450538	1
+source	24	-	malefic_grasp	1261153	0
+source	25	-	wicked_reaping	449826	0
+source	26	-	shared_fate	450591	0
+source	27	-	malefic_grasp	1261153	1
+source	28	-	agony_malefic_grasp	1261166	0
+source	29	-	unstable_affliction_malefic_grasp	1261176	0
+source	30	-	corruption_malefic_grasp	1261158	0
+source	31	-	shared_fate	450591	1
+source	32	-	rune_of_unleashed_fire	1286970	0
+source	33	-	rune_of_unleashed_fire_lingering	1287663	0
+source	34	-	rune_of_unleashed_fire_lingering	1287663	1
+source	35	-	summon_desperate_soul	1262094	0
+source	36	desperate_soul	wrath_of_nathreza	1278047	0
+source	37	-	caustic_venom	1295833	0
+source	38	-	caustic_venom_tick	1306785	0
+source	39	-	drain_soul	198590	0
+source	40	-	drain_soul	198590	1
+source	41	-	manifested_demonic_soul_summon	1269042	0
+source	42	demonic_soul	soul_swipe	1269049	0
+source	43	demonic_soul	soul_swipe_aoe	1269049	0
+impact	0	0	hit	384	0
+impact	0	1	crit	825	11507.9184398
+impact	0	1	hit	1539	5478.01778497
+impact	0	2	hit	384	0
+impact	0	3	crit	130	181358.285095
+impact	0	3	hit	254	86638.132133
+impact	0	4	crit	265	0
+impact	0	4	hit	503	0
+impact	0	5	crit	509	18911.2119703
+impact	0	5	hit	1033	9036.9730909
+impact	0	6	crit	1830	19021.7351815
+impact	0	6	hit	2778	8288.20689652
+impact	0	7	crit	137	12969.8161392
+impact	0	7	hit	247	5724.82152081
+impact	0	8	crit	149	0
+impact	0	8	hit	235	0
+impact	0	9	hit	3465	0
+impact	0	10	crit	1165	14901.6292899
+impact	0	10	hit	2300	7125.23463457
+impact	0	11	crit	2192	14872.5344333
+impact	0	11	hit	3389	6599.00218098
+impact	0	12	crit	488	0
+impact	0	12	hit	809	0
+impact	0	13	crit	1382	53560.4562507
+impact	0	13	hit	2103	23584.3914919
+impact	0	14	crit	131	0
+impact	0	14	hit	252	0
+impact	0	15	hit	1532	0
+impact	0	16	crit	546	128234.383191
+impact	0	16	hit	986	61211.9195657
+impact	0	17	hit	382	0
+impact	0	18	hit	1528	0
+impact	0	19	hit	374	0
+impact	0	20	crit	241	83061.9309094
+impact	0	20	hit	490	39735.1601239
+impact	0	21	crit	194	167439.305601
+impact	0	21	hit	339	80071.6258862
+impact	0	22	crit	257	0
+impact	0	22	hit	518	0
+impact	0	23	crit	714	3914.88895607
+impact	0	23	hit	1377	1845.33380923
+impact	0	24	crit	77	0
+impact	0	24	hit	128	0
+impact	0	25	crit	77	155182.715868
+impact	0	25	hit	165	74815.4189324
+impact	0	26	crit	87	0
+impact	0	26	hit	155	0
+impact	0	27	crit	274	118426.679045
+impact	0	27	hit	546	56523.2905266
+impact	0	28	crit	331	8294.68086632
+impact	0	28	hit	489	3667.79109278
+impact	0	29	crit	302	18336.3418724
+impact	0	29	hit	518	8085.65011943
+impact	0	30	crit	292	5325.15626961
+impact	0	30	hit	528	2371.49681165
+impact	0	31	crit	301	6277.3127141
+impact	0	31	hit	641	2966.80918768
+impact	0	32	hit	586	8307.05503054
+impact	0	33	crit	201	0
+impact	0	33	hit	385	0
+impact	0	34	hit	1762	510.452692412
+impact	0	35	hit	243	0
+impact	0	36	crit	100	283362.162161
+impact	0	36	hit	143	134712.891791
+impact	0	39	crit	13	0
+impact	0	39	hit	24	0
+impact	0	40	crit	64	44921.9397618
+impact	0	40	hit	121	21494.5095402
+impact	0	41	hit	9	0
+impact	0	42	crit	3	32057.0403447
+impact	0	42	hit	13	15630.4918158
+impact	0	43	crit	6	21724.5981938
+impact	0	43	hit	10	10382.7565355
+impact	1	1	crit	1033	13848.651303
+impact	1	1	hit	1982	6627.01394132
+impact	1	2	hit	384	0
+impact	1	3	crit	120	289524.802751
+impact	1	3	hit	264	138895.3574
+impact	1	4	crit	248	0
+impact	1	4	hit	520	0
+impact	1	5	crit	260	22593.9996692
+impact	1	5	hit	502	10724.9512991
+impact	1	6	crit	2254	33902.3787318
+impact	1	6	hit	3486	15122.3727794
+impact	1	9	hit	3974	0
+impact	1	10	crit	1294	16694.8244631
+impact	1	10	hit	2430	7985.62608756
+impact	1	11	crit	3009	19644.2856748
+impact	1	11	hit	4646	8752.0686155
+impact	1	12	crit	1028	0
+impact	1	12	hit	1561	0
+impact	1	13	crit	2259	156844.312321
+impact	1	13	hit	3467	68933.9170297
+impact	1	14	hit	1	0
+impact	1	15	hit	4	0
+impact	1	16	crit	1	141722.663581
+impact	1	16	hit	3	70541.7743133
+impact	1	17	hit	2	0
+impact	1	18	hit	8	0
+impact	1	19	hit	10	0
+impact	1	20	crit	1500	90257.4623596
+impact	1	20	hit	3057	43139.8471188
+impact	1	21	crit	374	173725.303511
+impact	1	21	hit	691	82902.1263582
+impact	1	22	crit	723	0
+impact	1	22	hit	1297	0
+impact	1	23	crit	3929	12214.2585673
+impact	1	23	hit	7553	5910.18569312
+impact	1	24	crit	431	0
+impact	1	24	hit	807	0
+impact	1	25	crit	318	174256.418108
+impact	1	25	hit	637	83105.4878952
+impact	1	26	crit	313	0
+impact	1	26	hit	642	0
+impact	1	27	crit	1616	115030.688843
+impact	1	27	hit	3164	55538.179116
+impact	1	28	crit	1873	9018.99579464
+impact	1	28	hit	2907	4001.1206695
+impact	1	29	crit	1858	50269.5885469
+impact	1	29	hit	2922	22451.9515434
+impact	1	30	crit	1890	6014.95101034
+impact	1	30	hit	2890	2670.42541058
+impact	1	31	crit	2075	6725.67566921
+impact	1	31	hit	3929	3240.8383269
+impact	1	32	hit	677	9288.4546539
+impact	1	33	crit	264	0
+impact	1	33	hit	413	0
+impact	1	34	hit	3102	561.543817163
+impact	1	35	hit	299	0
+impact	1	36	crit	94	325201.468194
+impact	1	36	hit	205	155342.310489
+impact	1	41	hit	55	0
+impact	1	42	crit	379	35079.5228087
+impact	1	42	hit	834	16800.0865305
+impact	1	43	crit	451	23407.9827536
+impact	1	43	hit	762	11197.0397523
+impact	2	1	crit	921	14907.4705048
+impact	2	1	hit	1809	7189.09146492
+impact	2	4	crit	151	0
+impact	2	4	hit	310	0
+impact	2	5	crit	258	25559.06496
+impact	2	5	hit	510	12208.4258532
+impact	2	6	crit	1922	35079.3328309
+impact	2	6	hit	2893	15593.2019427
+impact	2	9	hit	3811	0
+impact	2	10	crit	1263	17898.7436822
+impact	2	10	hit	2583	8521.45370715
+impact	2	11	crit	2503	20294.7906754
+impact	2	11	hit	3901	9046.45783978
+impact	2	12	crit	593	0
+impact	2	12	hit	947	0
+impact	2	13	crit	1873	118735.321544
+impact	2	13	hit	2949	53308.12683
+impact	2	20	crit	1094	97293.2103895
+impact	2	20	hit	2023	46412.0608846
+impact	2	21	crit	51	192633.213381
+impact	2	21	hit	121	92020.2609381
+impact	2	22	crit	207	0
+impact	2	22	hit	401	0
+impact	2	23	crit	3144	11766.7707244
+impact	2	23	hit	6030	5641.02554628
+impact	2	24	crit	458	0
+impact	2	24	hit	957	0
+impact	2	25	crit	138	184902.515538
+impact	2	25	hit	298	88681.1398719
+impact	2	26	crit	154	0
+impact	2	26	hit	282	0
+impact	2	27	crit	2035	93629.9715482
+impact	2	27	hit	3769	45101.3704325
+impact	2	28	crit	2368	9239.52701089
+impact	2	28	hit	3436	4087.87467216
+impact	2	29	crit	2304	36412.3662399
+impact	2	29	hit	3499	15925.4098594
+impact	2	30	crit	2316	6188.46935698
+impact	2	30	hit	3488	2733.8611984
+impact	2	31	crit	1355	6692.21082793
+impact	2	31	hit	2510	3289.35900887
+impact	2	32	hit	608	9886.98957563
+impact	2	33	crit	210	0
+impact	2	33	hit	398	0
+impact	2	34	hit	3043	612.965685503
+impact	2	35	hit	278	0
+impact	2	36	crit	99	344568.782592
+impact	2	36	hit	179	164994.496037
+impact	2	37	crit	132	0
+impact	2	37	hit	228	0
+impact	2	38	crit	619	415741.145206
+impact	2	38	hit	1132	198860.497112
+impact	2	39	crit	32	0
+impact	2	39	hit	68	0
+impact	2	40	crit	92	34008.8807677
+impact	2	40	hit	185	16908.0771224
+impact	2	41	hit	10	0
+impact	2	42	crit	307	36979.8012743
+impact	2	42	hit	603	17753.2856104
+impact	2	43	crit	320	24680.5569462
+impact	2	43	hit	590	11830.1851456
+impact	3	1	crit	834	11713.3290144
+impact	3	1	hit	1583	5598.61655118
+impact	3	2	hit	384	0
+impact	3	3	crit	139	236698.243268
+impact	3	3	hit	245	113691.880108
+impact	3	4	crit	247	0
+impact	3	4	hit	444	0
+impact	3	5	crit	157	19861.6468962
+impact	3	5	hit	351	9460.82354952
+impact	3	6	crit	1794	23342.1801824
+impact	3	6	hit	2685	10375.2168347
+impact	3	9	hit	3901	0
+impact	3	10	crit	1294	13753.3188375
+impact	3	10	hit	2374	6576.38177058
+impact	3	11	crit	2376	13561.8297194
+impact	3	11	hit	3579	6013.00120413
+impact	3	12	crit	593	0
+impact	3	12	hit	952	0
+impact	3	13	crit	1749	66855.7055076
+impact	3	13	hit	2720	29749.620098
+impact	3	14	crit	54	0
+impact	3	14	hit	113	0
+impact	3	15	hit	668	0
+impact	3	16	crit	217	123751.308156
+impact	3	16	hit	451	59124.5761369
+impact	3	20	crit	3	78072.177554
+impact	3	20	hit	8	37087.3029588
+impact	3	21	crit	70	147494.721214
+impact	3	21	hit	137	70669.4221764
+impact	3	22	crit	341	0
+impact	3	22	hit	575	0
+impact	3	23	crit	2762	5288.11653797
+impact	3	23	hit	5476	2527.02688833
+impact	3	24	crit	4	0
+impact	3	24	hit	4	0
+impact	3	25	crit	241	142230.236947
+impact	3	25	hit	468	67743.1133577
+impact	3	26	crit	245	0
+impact	3	26	hit	464	0
+impact	3	27	crit	15	82324.2103095
+impact	3	27	hit	17	36697.8356989
+impact	3	28	crit	7	7033.781707
+impact	3	28	hit	25	3104.75455864
+impact	3	29	crit	11	18547.8726504
+impact	3	29	hit	21	8614.331742
+impact	3	30	crit	8	4641.681085
+impact	3	30	hit	24	2107.177902
+impact	3	31	crit	1351	5314.04948608
+impact	3	31	hit	2681	2542.88622545
+impact	3	32	hit	659	7616.16990085
+impact	3	33	crit	226	0
+impact	3	33	hit	433	0
+impact	3	34	hit	3090	523.443514691
+impact	3	35	hit	282	0
+impact	3	36	crit	107	264911.859333
+impact	3	36	hit	175	126795.250886
+impact	3	37	crit	3	0
+impact	3	37	hit	4	0
+impact	3	38	crit	29	348683.312154
+impact	3	38	hit	55	172510.476725
+impact	3	39	crit	464	0
+impact	3	39	hit	725	0
+impact	3	40	crit	1589	39225.4306137
+impact	3	40	hit	3105	18609.8306466
+impact	3	41	hit	16	0
+impact	3	42	crit	124	28809.9978134
+impact	3	42	hit	209	13734.955602
+impact	3	43	crit	119	19186.2312849
+impact	3	43	hit	214	9162.8676539
+impact	4	1	crit	689	11925.7641336
+impact	4	1	hit	1330	5702.86069982
+impact	4	3	crit	137	239373.601475
+impact	4	3	hit	230	114494.262939
+impact	4	4	crit	287	0
+impact	4	4	hit	481	0
+impact	4	5	crit	214	20208.2000549
+impact	4	5	hit	430	9629.5215291
+impact	4	6	crit	1419	23469.3937577
+impact	4	6	hit	2061	10469.8003008
+impact	4	9	hit	3902	0
+impact	4	10	crit	1284	13774.2918121
+impact	4	10	hit	2393	6586.63878715
+impact	4	11	crit	1834	13621.3690609
+impact	4	11	hit	2799	6057.99338178
+impact	4	12	crit	795	0
+impact	4	12	hit	1182	0
+impact	4	13	crit	1360	83668.3949341
+impact	4	13	hit	2118	37116.7322403
+impact	4	14	crit	64	0
+impact	4	14	hit	153	0
+impact	4	15	hit	868	0
+impact	4	16	crit	289	122785.738759
+impact	4	16	hit	579	58848.7647268
+impact	4	21	crit	526	148266.202393
+impact	4	21	hit	927	70831.3124101
+impact	4	22	crit	633	0
+impact	4	22	hit	1238	0
+impact	4	23	crit	2353	8269.06479789
+impact	4	23	hit	4359	3958.95278119
+impact	4	25	crit	132	143017.604407
+impact	4	25	hit	286	67920.2861358
+impact	4	26	crit	155	0
+impact	4	26	hit	263	0
+impact	4	31	crit	496	5217.80127804
+impact	4	31	hit	962	2485.11947078
+impact	4	32	hit	625	7636.78480062
+impact	4	33	crit	196	0
+impact	4	33	hit	429	0
+impact	4	34	hit	3174	477.023051498
+impact	4	35	hit	156	0
+impact	4	36	crit	50	266813.735326
+impact	4	36	hit	106	127412.368676
+impact	4	39	crit	186	0
+impact	4	39	hit	388	0
+impact	4	40	crit	811	41832.6066638
+impact	4	40	hit	1527	19668.5622648
+impact	4	41	hit	131	0
+impact	4	42	crit	505	28761.2091762
+impact	4	42	hit	957	13728.1742587
+impact	4	43	crit	505	19136.2636152
+impact	4	43	hit	957	9162.02185724
+impact	5	1	crit	647	12074.1731116
+impact	5	1	hit	1194	5777.47059137
+impact	5	2	hit	384	0
+impact	5	3	crit	7	239686.81767
+impact	5	3	hit	10	114120.895877
+impact	5	4	crit	207	0
+impact	5	4	hit	362	0
+impact	5	5	crit	267	20365.7129744
+impact	5	5	hit	501	9798.38929341
+impact	5	6	crit	1291	23651.7857597
+impact	5	6	hit	2157	10543.2464696
+impact	5	9	hit	3884	0
+impact	5	10	crit	1352	13773.5810158
+impact	5	10	hit	2531	6590.56268302
+impact	5	11	crit	1830	13685.9195395
+impact	5	11	hit	2791	6112.2143729
+impact	5	12	crit	528	0
+impact	5	12	hit	817	0
+impact	5	13	crit	1343	69866.7636886
+impact	5	13	hit	2113	31231.0967151
+impact	5	21	crit	65	147901.605255
+impact	5	21	hit	125	71025.4954715
+impact	5	22	crit	246	0
+impact	5	22	hit	474	0
+impact	5	23	crit	2365	8613.32534614
+impact	5	23	hit	4400	4124.56808327
+impact	5	25	crit	180	142515.163716
+impact	5	25	hit	350	68024.5009967
+impact	5	26	crit	169	0
+impact	5	26	hit	361	0
+impact	5	31	crit	1067	4855.89672219
+impact	5	31	hit	2027	2357.63518883
+impact	5	32	hit	647	7626.6839726
+impact	5	33	crit	225	0
+impact	5	33	hit	422	0
+impact	5	34	hit	3127	477.461130511
+impact	5	35	hit	238	0
+impact	5	36	crit	76	266120.496968
+impact	5	36	hit	162	127391.589181
+impact	5	39	crit	373	0
+impact	5	39	hit	747	0
+impact	5	40	crit	1447	36900.3104594
+impact	5	40	hit	2808	17450.5213499
+impact	5	41	hit	12	0
+impact	5	42	crit	519	28571.8728389
+impact	5	42	hit	998	13664.8180461
+impact	5	43	crit	528	19084.5467118
+impact	5	43	hit	989	9100.98753495
+impact	6	1	crit	626	12022.6272269
+impact	6	1	hit	1111	5755.06663314
+impact	6	2	hit	273	0
+impact	6	3	crit	118	234521.347907
+impact	6	3	hit	266	113016.694187
+impact	6	4	crit	209	0
+impact	6	4	hit	374	0
+impact	6	5	crit	139	20378.9389987
+impact	6	5	hit	291	9735.55121031
+impact	6	6	crit	1307	23429.5997403
+impact	6	6	hit	1984	10399.984069
+impact	6	9	hit	3664	0
+impact	6	10	crit	1199	13776.4377565
+impact	6	10	hit	2274	6590.19452437
+impact	6	11	crit	1765	13562.2899296
+impact	6	11	hit	2594	6036.61583508
+impact	6	12	crit	374	0
+impact	6	12	hit	664	0
+impact	6	13	crit	1318	53633.8695896
+impact	6	13	hit	1964	23969.7849226
+impact	6	21	crit	36	146796.717109
+impact	6	21	hit	77	70233.0733931
+impact	6	22	crit	227	0
+impact	6	22	hit	479	0
+impact	6	23	crit	2018	5237.7935961
+impact	6	23	hit	3822	2533.59800025
+impact	6	25	crit	218	140935.087051
+impact	6	25	hit	375	67474.1610792
+impact	6	26	crit	211	0
+impact	6	26	hit	382	0
+impact	6	31	crit	960	5050.53113362
+impact	6	31	hit	1767	2398.74025204
+impact	6	32	hit	625	7619.20098571
+impact	6	33	crit	208	0
+impact	6	33	hit	417	0
+impact	6	34	hit	2939	476.556616504
+impact	6	35	hit	189	0
+impact	6	36	crit	53	261291.251231
+impact	6	36	hit	136	125343.520709
+impact	6	39	crit	397	0
+impact	6	39	hit	721	0
+impact	6	40	crit	1441	37713.2823219
+impact	6	40	hit	2783	18019.5310208
+impact	6	41	hit	8	0
+impact	6	42	crit	90	28736.2178734
+impact	6	42	hit	151	13678.0528155
+impact	6	43	crit	79	19135.2209135
+impact	6	43	hit	162	9126.48686482
+impact	7	1	crit	644	12035.6039721
+impact	7	1	hit	1230	5747.78479444
+impact	7	2	hit	111	0
+impact	7	3	crit	12	236183.872553
+impact	7	3	hit	23	112558.882355
+impact	7	4	crit	234	0
+impact	7	4	hit	534	0
+impact	7	5	crit	250	20392.9204954
+impact	7	5	hit	472	9731.02151549
+impact	7	6	crit	1424	23307.7878045
+impact	7	6	hit	2088	10410.6653693
+impact	7	9	hit	3923	0
+impact	7	10	crit	1336	13776.1944309
+impact	7	10	hit	2554	6590.90457949
+impact	7	11	crit	1831	13519.8369253
+impact	7	11	hit	2832	6026.86417453
+impact	7	12	crit	456	0
+impact	7	12	hit	674	0
+impact	7	13	crit	1361	50216.4115548
+impact	7	13	hit	2148	22573.5187579
+impact	7	14	crit	55	0
+impact	7	14	hit	103	0
+impact	7	15	hit	632	0
+impact	7	16	crit	214	122382.702333
+impact	7	16	hit	418	58594.9978479
+impact	7	21	crit	62	147805.871154
+impact	7	21	hit	137	70258.3171223
+impact	7	22	crit	168	0
+impact	7	22	hit	334	0
+impact	7	23	crit	2022	4727.22249029
+impact	7	23	hit	3935	2292.58301221
+impact	7	25	crit	101	140826.763136
+impact	7	25	hit	202	67579.9602156
+impact	7	26	crit	106	0
+impact	7	26	hit	197	0
+impact	7	31	crit	542	4918.416404
+impact	7	31	hit	1092	2319.44818668
+impact	7	32	hit	673	7617.09950732
+impact	7	33	crit	238	0
+impact	7	33	hit	435	0
+impact	7	34	hit	3209	476.52183068
+impact	7	35	hit	209	0
+impact	7	36	crit	70	264642.606705
+impact	7	36	hit	139	125693.695074
+impact	7	39	crit	396	0
+impact	7	39	hit	659	0
+impact	7	40	crit	1242	32697.6039566
+impact	7	40	hit	2360	15540.7105428
+impact	7	41	hit	24	0
+impact	7	42	crit	101	28426.7086321
+impact	7	42	hit	201	13681.8161189
+impact	7	43	crit	93	18998.0627087
+impact	7	43	hit	209	9108.97288004
+impact	8	1	crit	620	12054.6769469
+impact	8	1	hit	1204	5750.87557371
+impact	8	2	hit	384	0
+impact	8	3	crit	132	235484.214084
+impact	8	3	hit	217	111972.681794
+impact	8	4	crit	166	0
+impact	8	4	hit	328	0
+impact	8	5	crit	256	20435.3677113
+impact	8	5	hit	512	9740.0076468
+impact	8	6	crit	1343	23325.8580389
+impact	8	6	hit	2046	10382.3677298
+impact	8	9	hit	3823	0
+impact	8	10	crit	1255	13750.024098
+impact	8	10	hit	2378	6588.97105573
+impact	8	11	crit	1802	13513.0918534
+impact	8	11	hit	2758	6018.12184557
+impact	8	12	crit	722	0
+impact	8	12	hit	1044	0
+impact	8	13	crit	1346	59221.8378112
+impact	8	13	hit	2011	26843.0801674
+impact	8	14	crit	76	0
+impact	8	14	hit	150	0
+impact	8	15	hit	904	0
+impact	8	16	crit	292	121147.197534
+impact	8	16	hit	612	57890.6892797
+impact	8	21	crit	452	147500.486663
+impact	8	21	hit	910	70591.0729126
+impact	8	22	crit	637	0
+impact	8	22	hit	1169	0
+impact	8	23	crit	2134	6968.58586243
+impact	8	23	hit	4021	3347.44673992
+impact	8	25	crit	140	141415.08789
+impact	8	25	hit	304	67361.1602071
+impact	8	26	crit	149	0
+impact	8	26	hit	295	0
+impact	8	31	crit	654	5041.37093236
+impact	8	31	hit	1221	2408.07853503
+impact	8	32	hit	642	7622.26204483
+impact	8	33	crit	219	0
+impact	8	33	hit	423	0
+impact	8	34	hit	3108	476.422734129
+impact	8	35	hit	197	0
+impact	8	36	crit	72	263294.308337
+impact	8	36	hit	125	125590.15435
+impact	8	39	crit	197	0
+impact	8	39	hit	287	0
+impact	8	40	crit	800	43498.380481
+impact	8	40	hit	1424	20733.0682094
+impact	8	41	hit	140	0
+impact	8	42	crit	426	28499.1213627
+impact	8	42	hit	859	13630.9413353
+impact	8	43	crit	395	18982.9697462
+impact	8	43	hit	890	9090.73547885
+impact	9	1	crit	646	12126.1206674
+impact	9	1	hit	1205	5790.49399262
+impact	9	3	crit	120	237765.612665
+impact	9	3	hit	250	113342.685759
+impact	9	4	crit	222	0
+impact	9	4	hit	439	0
+impact	9	5	crit	180	20548.2892677
+impact	9	5	hit	332	9806.96070558
+impact	9	6	crit	1400	23762.1838075
+impact	9	6	hit	2090	10571.1366397
+impact	9	9	hit	3884	0
+impact	9	10	crit	1312	13735.3402976
+impact	9	10	hit	2376	6575.21066352
+impact	9	11	crit	1890	13780.371187
+impact	9	11	hit	2758	6129.74519877
+impact	9	12	crit	569	0
+impact	9	12	hit	842	0
+impact	9	13	crit	1392	81917.6801358
+impact	9	13	hit	2097	35762.3849078
+impact	9	21	crit	76	148224.294221
+impact	9	21	hit	162	70849.4479973
+impact	9	22	crit	335	0
+impact	9	22	hit	660	0
+impact	9	23	crit	2437	8998.1236859
+impact	9	23	hit	4419	4283.79015328
+impact	9	25	crit	274	141889.304245
+impact	9	25	hit	483	67850.4420853
+impact	9	26	crit	272	0
+impact	9	26	hit	485	0
+impact	9	31	crit	1116	5040.74692041
+impact	9	31	hit	2115	2420.21340139
+impact	9	32	hit	629	7590.21616764
+impact	9	33	crit	233	0
+impact	9	33	hit	396	0
+impact	9	34	hit	3201	475.012232044
+impact	9	35	hit	209	0
+impact	9	36	crit	73	264396.703621
+impact	9	36	hit	136	127318.72327
+impact	9	39	crit	440	0
+impact	9	39	hit	758	0
+impact	9	40	crit	1684	39483.8339686
+impact	9	40	hit	3010	18840.6512026
+impact	9	41	hit	29	0
+impact	9	42	crit	724	28505.8225468
+impact	9	42	hit	1387	13635.4850136
+impact	9	43	crit	717	18992.3609163
+impact	9	43	hit	1394	9093.44665297
+impact	10	1	crit	609	12028.1212205
+impact	10	1	hit	1243	5744.59121816
+impact	10	2	hit	384	0
+impact	10	3	crit	5	237712.989904
+impact	10	3	hit	9	112713.613382
+impact	10	4	crit	264	0
+impact	10	4	hit	501	0
+impact	10	5	crit	219	20428.4745819
+impact	10	5	hit	424	9752.04148782
+impact	10	6	crit	1398	23259.7357554
+impact	10	6	hit	2072	10355.089244
+impact	10	9	hit	3879	0
+impact	10	10	crit	1325	13758.2741751
+impact	10	10	hit	2558	6567.17336394
+impact	10	11	crit	1828	13458.7870454
+impact	10	11	hit	2781	6006.09141716
+impact	10	12	crit	467	0
+impact	10	12	hit	753	0
+impact	10	13	crit	1385	54481.7371952
+impact	10	13	hit	2082	24566.4387257
+impact	10	21	crit	42	147119.642622
+impact	10	21	hit	96	70565.3638401
+impact	10	22	crit	205	0
+impact	10	22	hit	350	0
+impact	10	23	crit	2218	6127.19533979
+impact	10	23	hit	4075	2970.25835354
+impact	10	25	crit	158	141210.070988
+impact	10	25	hit	259	67492.8254902
+impact	10	26	crit	138	0
+impact	10	26	hit	279	0
+impact	10	31	crit	880	4888.21326498
+impact	10	31	hit	1582	2362.61054328
+impact	10	32	hit	636	7586.62133975
+impact	10	33	crit	223	0
+impact	10	33	hit	413	0
+impact	10	34	hit	3088	474.672209341
+impact	10	35	hit	217	0
+impact	10	36	crit	88	264990.499789
+impact	10	36	hit	129	126275.654381
+impact	10	39	crit	400	0
+impact	10	39	hit	773	0
+impact	10	40	crit	1398	34770.0521326
+impact	10	40	hit	2730	16331.003709
+impact	10	41	hit	11	0
+impact	10	42	crit	168	28173.6697002
+impact	10	42	hit	292	13529.9673529
+impact	10	43	crit	159	18871.9065995
+impact	10	43	hit	301	8996.34166511
+impact	11	1	crit	636	11986.8560553
+impact	11	1	hit	1196	5739.65936023
+impact	11	3	crit	126	234458.02362
+impact	11	3	hit	258	112461.13526
+impact	11	4	crit	167	0
+impact	11	4	hit	395	0
+impact	11	5	crit	272	20288.1117959
+impact	11	5	hit	493	9735.70303053
+impact	11	6	crit	1337	23109.3004657
+impact	11	6	hit	2108	10256.9101532
+impact	11	9	hit	3857	0
+impact	11	10	crit	1231	13786.8631009
+impact	11	10	hit	2417	6580.72594263
+impact	11	11	crit	1785	13368.1545013
+impact	11	11	hit	2795	5957.01833513
+impact	11	12	crit	449	0
+impact	11	12	hit	649	0
+impact	11	13	crit	1367	47525.428439
+impact	11	13	hit	2065	21474.8374667
+impact	11	14	crit	77	0
+impact	11	14	hit	127	0
+impact	11	15	hit	816	0
+impact	11	16	crit	258	122128.368297
+impact	11	16	hit	558	58431.069825
+impact	11	21	crit	65	147168.717974
+impact	11	21	hit	151	70260.2125067
+impact	11	22	crit	287	0
+impact	11	22	hit	493	0
+impact	11	23	crit	2085	4492.83356516
+impact	11	23	hit	3972	2172.37357533
+impact	11	25	crit	184	140481.214891
+impact	11	25	hit	380	67324.4652635
+impact	11	26	crit	210	0
+impact	11	26	hit	354	0
+impact	11	31	crit	906	5101.09337637
+impact	11	31	hit	1804	2376.39496568
+impact	11	32	hit	636	7619.93323277
+impact	11	33	crit	234	0
+impact	11	33	hit	402	0
+impact	11	34	hit	3039	476.020855265
+impact	11	35	hit	205	0
+impact	11	36	crit	67	263456.371449
+impact	11	36	hit	138	125736.562764
+impact	11	39	crit	377	0
+impact	11	39	hit	657	0
+impact	11	40	crit	1350	37771.5137939
+impact	11	40	hit	2615	18093.1925917
+impact	11	41	hit	19	0
+impact	11	42	crit	76	28321.3612218
+impact	11	42	hit	157	13576.2462088
+impact	11	43	crit	84	18799.3743697
+impact	11	43	hit	149	9074.81937102
+impact	12	1	crit	647	12047.4328262
+impact	12	1	hit	1129	5769.63558141
+impact	12	2	hit	384	0
+impact	12	3	crit	44	234424.771407
+impact	12	3	hit	122	113639.813226
+impact	12	4	crit	208	0
+impact	12	4	hit	382	0
+impact	12	5	crit	138	20500.8853785
+impact	12	5	hit	291	9744.95235096
+impact	12	6	crit	1349	25551.8006266
+impact	12	6	hit	2090	11361.5095098
+impact	12	9	hit	3679	0
+impact	12	10	crit	1256	13788.0308503
+impact	12	10	hit	2369	6591.93463464
+impact	12	11	crit	1814	14819.6393123
+impact	12	11	hit	2792	6561.95288511
+impact	12	12	crit	471	0
+impact	12	12	hit	672	0
+impact	12	13	crit	1358	65671.0149876
+impact	12	13	hit	2048	28819.5972882
+impact	12	14	crit	69	0
+impact	12	14	hit	110	0
+impact	12	15	hit	716	0
+impact	12	16	crit	231	122131.629266
+impact	12	16	hit	485	58309.4127589
+impact	12	17	hit	380	0
+impact	12	18	hit	1520	0
+impact	12	19	hit	302	0
+impact	12	20	crit	70	73447.4949006
+impact	12	20	hit	154	34925.2709687
+impact	12	21	crit	335	148141.768193
+impact	12	21	hit	622	70795.874059
+impact	12	22	crit	369	0
+impact	12	22	hit	732	0
+impact	12	23	crit	2322	6741.30644126
+impact	12	23	hit	4194	3268.27073235
+impact	12	24	crit	12	0
+impact	12	24	hit	21	0
+impact	12	25	crit	55	141922.489907
+impact	12	25	hit	89	67010.1777567
+impact	12	26	crit	47	0
+impact	12	26	hit	97	0
+impact	12	27	crit	41	111713.925075
+impact	12	27	hit	91	51908.5439245
+impact	12	28	crit	52	7872.69903017
+impact	12	28	hit	80	3483.61720153
+impact	12	29	crit	49	19259.9212968
+impact	12	29	hit	83	8570.21205998
+impact	12	30	crit	51	5162.2614371
+impact	12	30	hit	81	2341.3845694
+impact	12	31	crit	246	4930.24155596
+impact	12	31	hit	534	2323.63519514
+impact	12	32	hit	641	7623.16080261
+impact	12	33	crit	216	0
+impact	12	33	hit	425	0
+impact	12	34	hit	3051	476.397816056
+impact	12	35	hit	201	0
+impact	12	36	crit	80	263736.16449
+impact	12	36	hit	121	126656.828022
+impact	12	39	crit	60	0
+impact	12	39	hit	114	0
+impact	12	40	crit	260	41554.6819669
+impact	12	40	hit	461	20245.35937
+impact	12	41	hit	94	0
+impact	12	42	crit	418	28514.5505663
+impact	12	42	hit	715	13618.4102889
+impact	12	43	crit	402	18983.5467678
+impact	12	43	hit	731	9086.22212703
+impact	13	1	crit	748	12087.8641073
+impact	13	1	hit	1419	5784.32192924
+impact	13	3	crit	72	236129.556834
+impact	13	3	hit	146	111580.758777
+impact	13	4	crit	271	0
+impact	13	4	hit	497	0
+impact	13	5	crit	251	20492.6719205
+impact	13	5	hit	482	9774.18216528
+impact	13	6	crit	1613	31362.048436
+impact	13	6	hit	2505	14021.5699888
+impact	13	9	hit	4029	0
+impact	13	10	crit	1328	13784.753704
+impact	13	10	hit	2562	6589.54412044
+impact	13	11	crit	2128	18234.1020915
+impact	13	11	hit	3368	8108.96721574
+impact	13	12	crit	778	0
+impact	13	12	hit	1110	0
+impact	13	13	crit	1568	94789.9796584
+impact	13	13	hit	2462	42896.3142041
+impact	13	14	hit	1	0
+impact	13	15	hit	4	0
+impact	13	16	hit	4	56340.543697
+impact	13	17	hit	4	0
+impact	13	18	hit	16	0
+impact	13	19	hit	82	0
+impact	13	20	crit	1120	73837.7137081
+impact	13	20	hit	2126	35238.4098959
+impact	13	21	crit	232	147277.963238
+impact	13	21	hit	400	70444.8766302
+impact	13	22	crit	501	0
+impact	13	22	hit	970	0
+impact	13	23	crit	2804	8305.83531217
+impact	13	23	hit	5291	3982.01891804
+impact	13	24	crit	429	0
+impact	13	24	hit	838	0
+impact	13	25	crit	300	141868.743271
+impact	13	25	hit	539	67651.5670499
+impact	13	26	crit	265	0
+impact	13	26	hit	574	0
+impact	13	27	crit	1723	98959.7399572
+impact	13	27	hit	3193	47051.6146222
+impact	13	28	crit	1958	8218.41826578
+impact	13	28	hit	2958	3641.98210249
+impact	13	29	crit	1871	29850.1700024
+impact	13	29	hit	2941	13206.5491953
+impact	13	30	crit	1978	5496.08892155
+impact	13	30	hit	2938	2443.26328991
+impact	13	31	crit	1332	5487.86718894
+impact	13	31	hit	2589	2634.93440559
+impact	13	32	hit	690	7621.84674341
+impact	13	33	crit	246	0
+impact	13	33	hit	444	0
+impact	13	34	hit	3290	476.662774225
+impact	13	35	hit	281	0
+impact	13	36	crit	104	263126.206221
+impact	13	36	hit	177	126947.769293
+impact	13	41	hit	60	0
+impact	13	42	crit	672	28488.5879682
+impact	13	42	hit	1277	13636.0677916
+impact	13	43	crit	652	19012.7988366
+impact	13	43	hit	1297	9085.88732704
+impact	14	1	crit	690	12073.7448453
+impact	14	1	hit	1399	5777.06157139
+impact	14	2	hit	384	0
+impact	14	3	crit	135	235907.126704
+impact	14	3	hit	227	113404.999838
+impact	14	4	crit	210	0
+impact	14	4	hit	376	0
+impact	14	5	crit	241	20478.6919176
+impact	14	5	hit	517	9791.4808265
+impact	14	6	crit	1461	32049.5876482
+impact	14	6	hit	2319	14212.3271185
+impact	14	9	hit	3883	0
+impact	14	10	crit	1235	13777.4583235
+impact	14	10	hit	2458	6595.39561159
+impact	14	11	crit	1965	18749.7714861
+impact	14	11	hit	3061	8310.29530795
+impact	14	12	crit	449	0
+impact	14	12	hit	695	0
+impact	14	13	crit	1413	85636.0959216
+impact	14	13	hit	2373	38904.3110706
+impact	14	14	hit	1	0
+impact	14	15	hit	4	0
+impact	14	16	crit	1	121074.29761
+impact	14	16	hit	3	57580.8145513
+impact	14	20	crit	909	73856.6394873
+impact	14	20	hit	1708	35314.0020718
+impact	14	21	crit	44	147126.871303
+impact	14	21	hit	85	70211.6489424
+impact	14	22	crit	262	0
+impact	14	22	hit	477	0
+impact	14	23	crit	2212	6687.75155833
+impact	14	23	hit	4445	3163.29991119
+impact	14	24	crit	376	0
+impact	14	24	hit	668	0
+impact	14	25	crit	228	141309.881445
+impact	14	25	hit	382	67783.5331239
+impact	14	26	crit	194	0
+impact	14	26	hit	416	0
+impact	14	27	crit	1474	98436.979126
+impact	14	27	hit	2796	47003.9762873
+impact	14	28	crit	1694	8314.87709042
+impact	14	28	hit	2573	3697.37041213
+impact	14	29	crit	1660	25821.6821676
+impact	14	29	hit	2585	11348.1853773
+impact	14	30	crit	1648	5575.68902573
+impact	14	30	hit	2622	2487.41072495
+impact	14	31	crit	878	5399.56083596
+impact	14	31	hit	1729	2592.03635375
+impact	14	32	hit	656	7618.35344939
+impact	14	33	crit	239	0
+impact	14	33	hit	417	0
+impact	14	34	hit	3043	476.704480951
+impact	14	35	hit	221	0
+impact	14	36	crit	69	263175.270768
+impact	14	36	hit	152	127351.97854
+impact	14	37	crit	2	0
+impact	14	37	hit	14	0
+impact	14	38	crit	27	199087.434301
+impact	14	38	hit	51	95085.5257703
+impact	14	39	crit	18	0
+impact	14	39	hit	26	0
+impact	14	40	crit	47	100327.035687
+impact	14	40	hit	125	47872.0422653
+impact	14	41	hit	20	0
+impact	14	42	crit	298	28341.3954354
+impact	14	42	hit	595	13561.2079875
+impact	14	43	crit	284	18857.2382773
+impact	14	43	hit	609	9049.05527639
+impact	15	1	crit	623	12098.854938
+impact	15	1	hit	1135	5766.15491532
+impact	15	2	hit	233	0
+impact	15	3	crit	8	226726.086072
+impact	15	3	hit	14	108604.722452
+impact	15	4	crit	208	0
+impact	15	4	hit	358	0
+impact	15	5	crit	163	20443.0496476
+impact	15	5	hit	289	9812.82236927
+impact	15	6	crit	1247	29161.8913806
+impact	15	6	hit	2002	12959.4389631
+impact	15	9	hit	3627	0
+impact	15	10	crit	1227	13769.4478042
+impact	15	10	hit	2389	6584.00178529
+impact	15	11	crit	1698	16896.1052252
+impact	15	11	hit	2643	7521.52400257
+impact	15	12	crit	477	0
+impact	15	12	hit	747	0
+impact	15	13	crit	1235	72711.8316437
+impact	15	13	hit	2001	32221.259545
+impact	15	14	crit	60	0
+impact	15	14	hit	105	0
+impact	15	15	hit	660	0
+impact	15	16	crit	210	123120.072223
+impact	15	16	hit	450	58759.8195387
+impact	15	20	crit	16	74444.5101941
+impact	15	20	hit	26	35081.775029
+impact	15	21	crit	74	147880.01128
+impact	15	21	hit	164	70521.5363895
+impact	15	22	crit	175	0
+impact	15	22	hit	380	0
+impact	15	23	crit	2061	5211.3989251
+impact	15	23	hit	3819	2504.71484679
+impact	15	24	crit	14	0
+impact	15	24	hit	29	0
+impact	15	25	crit	99	142426.171125
+impact	15	25	hit	218	67601.6685535
+impact	15	26	crit	112	0
+impact	15	26	hit	205	0
+impact	15	27	crit	71	108201.876898
+impact	15	27	hit	116	53864.0547105
+impact	15	28	crit	67	8046.52787833
+impact	15	28	hit	120	3530.21046823
+impact	15	29	crit	69	21389.4121738
+impact	15	29	hit	118	10294.2146017
+impact	15	30	crit	83	5498.5032854
+impact	15	30	hit	104	2372.16510165
+impact	15	31	crit	653	4986.84504386
+impact	15	31	hit	1344	2376.48326312
+impact	15	32	hit	601	7616.07978788
+impact	15	33	crit	206	0
+impact	15	33	hit	395	0
+impact	15	34	hit	2951	476.117855895
+impact	15	35	hit	192	0
+impact	15	36	crit	58	266088.027437
+impact	15	36	hit	134	126549.366848
+impact	15	37	hit	1	0
+impact	15	38	crit	4	200206.701094
+impact	15	38	hit	3	95769.232268
+impact	15	39	crit	286	0
+impact	15	39	hit	579	0
+impact	15	40	crit	1056	83325.7369292
+impact	15	40	hit	1921	40621.5663492
+impact	15	41	hit	26	0
+impact	15	42	crit	140	28412.7512788
+impact	15	42	hit	305	13504.9158656
+impact	15	43	crit	143	18850.1164204
+impact	15	43	hit	302	9023.91122742
+impact	16	1	crit	583	12021.8123035
+impact	16	1	hit	1267	5739.19449552
+impact	16	2	hit	151	0
+impact	16	3	crit	125	234808.828202
+impact	16	3	hit	259	112476.358562
+impact	16	4	crit	272	0
+impact	16	4	hit	496	0
+impact	16	5	crit	247	20416.4516936
+impact	16	5	hit	454	9712.94960071
+impact	16	6	crit	1392	30338.5881895
+impact	16	6	hit	2094	13292.7450162
+impact	16	9	hit	3904	0
+impact	16	10	crit	1290	13761.1546981
+impact	16	10	hit	2371	6581.17379799
+impact	16	11	crit	1884	17712.6046623
+impact	16	11	hit	2769	7894.8709956
+impact	16	12	crit	723	0
+impact	16	12	hit	1082	0
+impact	16	13	crit	1339	77077.559452
+impact	16	13	hit	2099	34425.1952466
+impact	16	14	crit	72	0
+impact	16	14	hit	145	0
+impact	16	15	hit	868	0
+impact	16	16	crit	272	121429.449078
+impact	16	16	hit	596	57758.5585826
+impact	16	21	crit	438	147121.834733
+impact	16	21	hit	867	70352.5323961
+impact	16	22	crit	593	0
+impact	16	22	hit	1197	0
+impact	16	23	crit	2149	7038.61609565
+impact	16	23	hit	3883	3383.01666893
+impact	16	25	crit	174	140925.692981
+impact	16	25	hit	311	67519.4869505
+impact	16	26	crit	178	0
+impact	16	26	hit	307	0
+impact	16	31	crit	636	5117.06946268
+impact	16	31	hit	1312	2420.42400375
+impact	16	32	hit	652	7617.84497431
+impact	16	33	crit	205	0
+impact	16	33	hit	447	0
+impact	16	34	hit	3211	475.791879774
+impact	16	35	hit	222	0
+impact	16	36	crit	73	263737.498786
+impact	16	36	hit	149	125650.915024
+impact	16	39	crit	185	0
+impact	16	39	hit	379	0
+impact	16	40	crit	841	112114.002191
+impact	16	40	hit	1657	53925.7396845
+impact	16	41	hit	132	0
+impact	16	42	crit	404	28471.7131664
+impact	16	42	hit	796	13615.6121884
+impact	16	43	crit	404	18996.2553941
+impact	16	43	hit	796	9073.7602543
+impact	17	1	crit	569	12141.9326232
+impact	17	1	hit	1126	5793.884668
+impact	17	2	hit	239	0
+impact	17	3	crit	47	237341.333969
+impact	17	3	hit	82	114051.464311
+impact	17	4	crit	144	0
+impact	17	4	hit	240	0
+impact	17	5	crit	251	20551.83307
+impact	17	5	hit	516	9826.86469951
+impact	17	6	crit	1242	32533.5155608
+impact	17	6	hit	1944	14497.3510933
+impact	17	9	hit	3647	0
+impact	17	10	crit	1210	13746.3980555
+impact	17	10	hit	2298	6571.52063516
+impact	17	11	crit	1697	18945.6009917
+impact	17	11	hit	2545	8378.51984718
+impact	17	12	crit	551	0
+impact	17	12	hit	842	0
+impact	17	13	crit	1260	119087.677935
+impact	17	13	hit	1922	53732.1541921
+impact	17	14	crit	1	0
+impact	17	15	hit	4	0
+impact	17	16	crit	3	120989.691423
+impact	17	16	hit	1	57067.330896
+impact	17	21	crit	88	147284.361907
+impact	17	21	hit	167	70867.4269644
+impact	17	22	crit	282	0
+impact	17	22	hit	564	0
+impact	17	23	crit	2150	9605.58007289
+impact	17	23	hit	4097	4615.31774477
+impact	17	25	crit	198	141568.068046
+impact	17	25	hit	393	67947.9039239
+impact	17	26	crit	227	0
+impact	17	26	hit	364	0
+impact	17	31	crit	905	4986.53749376
+impact	17	31	hit	1797	2386.1969638
+impact	17	32	hit	589	7602.20543342
+impact	17	33	crit	195	0
+impact	17	33	hit	394	0
+impact	17	34	hit	2907	476.235937169
+impact	17	35	hit	218	0
+impact	17	36	crit	62	266586.923883
+impact	17	36	hit	156	126537.680932
+impact	17	39	crit	338	0
+impact	17	39	hit	697	0
+impact	17	40	crit	1271	104370.431076
+impact	17	40	hit	2431	50431.0302087
+impact	17	41	hit	23	0
+impact	17	42	crit	599	28596.8362202
+impact	17	42	hit	1234	13628.4830319
+impact	17	43	crit	633	19029.3632869
+impact	17	43	hit	1200	9094.26088492
+step	0	0	384	433714	1:318,77:63,122:3	0:384,1:384,2:384,3:384,4:384,5:384,6:384,32:48,33:48,35:9,36:9
+step	0	1	318	276080	2:58,3:235,9:3,55:22	5:318,6:318,7:318,8:318,9:318,10:318,11:318,32:42,33:42,34:42,35:14,36:14
+step	0	2	253	204802	2:21,3:214,10:2,42:1,55:15	1:184,4:1,5:2,6:272,9:250,10:250,11:294,12:253,13:139,20:128,21:139,22:139,23:272,31:9,32:32,33:32,34:105,35:16,36:16,41:3,42:7,43:7
+step	0	3	443	381990	2:2,3:65,4:170,11:176,50:8,54:1,55:3,56:14,69:4	1:249,4:2,5:183,6:444,9:275,10:275,11:458,12:443,13:201,20:13,21:16,22:16,23:112,31:47,32:67,33:67,34:90,35:20,36:20,41:1,42:1,43:1
+step	0	4	229	432726	5:196,57:33	1:231,4:19,5:207,6:469,9:447,10:447,11:682,13:470,14:229,15:916,16:916,23:131,31:28,32:49,33:49,34:198,35:27,36:27
+step	0	5	261	587952	6:190,58:71	1:412,4:234,5:3,6:695,9:727,10:727,11:1032,13:753,17:261,18:1044,23:208,32:95,33:95,34:380,35:58,36:58
+step	0	6	201	151643	7:186,40:15	1:72,6:200,9:52,10:52,11:218,13:199,19:201,23:42,32:26,33:26,34:80,35:3,36:3
+step	0	7	173	0	8:173	-
+step	0	8	344	259527	2:263,8:40,9:17,41:2,42:21,59:1	1:170,6:372,9:251,10:251,11:580,12:344,13:370,20:304,21:344,22:344,23:366,31:309,32:39,33:39,34:174,35:24,36:24,41:5,42:5,43:5
+step	0	9	19	14805	10:12,42:3,69:4	1:12,6:19,9:17,10:17,11:22,12:19,13:16,20:15,21:16,22:16,23:33,32:1,33:1,34:7
+step	0	11	179	154928	3:1,4:59,29:108,56:5,94:6	1:3,4:1,5:175,6:176,9:30,10:30,11:187,12:179,13:177,21:1,22:1,23:26,31:22,32:17,33:17,34:31
+step	0	29	108	203678	5:66,57:13,92:2,100:27	1:114,4:8,5:99,6:221,9:204,10:204,11:322,13:218,14:108,15:432,16:432,23:42,31:16,32:35,33:35,34:96,35:13,36:13
+step	0	35	2	1510	7:2	1:2,6:2,9:1,10:1,11:2,13:2,19:2
+step	0	40	179	0	41:11,59:168	-
+step	0	41	15	11317	42:11,59:4	1:6,6:18,9:11,10:11,11:27,12:15,13:15,20:13,21:15,22:15,23:8,31:6,32:2,33:2,34:10
+step	0	42	27	30808	2:21,8:4,9:1,42:1	1:16,5:1,6:29,9:27,10:27,11:57,13:33,20:27,22:27,23:96,24:27,25:27,26:27,27:108,28:108,29:108,30:108,31:54,32:4,33:4,34:23,35:2,36:2,42:3,43:3
+step	0	50	9	7793	56:6,94:3	5:9,6:9,11:9,12:9,13:9,32:2,33:2,34:2
+step	0	54	19	31836	3:6,11:11,55:1,69:1	1:17,5:18,6:24,9:19,10:19,11:45,13:29,22:19,23:57,25:19,26:19,31:44,32:4,33:4,34:10,39:19,40:95
+step	0	55	35	30265	50:1,54:18,56:12,69:3,84:1	1:23,5:13,6:34,9:23,10:23,11:35,12:35,13:13,20:1,21:2,22:2,23:7,31:1,32:6,33:6,34:8,35:1,36:1
+step	0	56	37	69721	57:37	1:39,4:1,5:36,6:75,9:73,10:73,11:111,13:74,14:37,15:148,16:148,23:21,31:2,32:12,33:12,34:41,35:3,36:3
+step	0	57	89	200560	58:89	1:142,4:85,6:235,9:249,10:249,11:354,13:259,17:89,18:356,23:52,32:31,33:31,34:161,35:20,36:20
+step	0	58	170	128257	40:170	1:72,6:163,9:38,10:38,11:184,13:168,19:170,23:30,32:20,33:20,34:63,35:4,36:4
+step	0	59	178	198195	8:168,41:4,59:6	1:142,5:2,6:251,9:254,10:254,11:382,13:208,20:230,22:178,23:530,24:178,25:178,26:178,27:712,28:712,29:712,30:712,31:360,32:28,33:28,34:171,35:20,36:20
+step	0	69	17	28799	3:14,69:2,73:1	1:16,4:1,5:16,6:24,9:20,10:20,11:39,13:24,22:17,23:54,25:17,26:17,31:41,32:6,33:6,34:14,35:1,36:1,39:17,40:85
+step	0	73	1	1808	2:1	1:1,5:1,6:2,9:2,10:2,11:3,22:1,23:4,25:1,26:1,31:3,32:1,33:1,34:2,39:1,40:5
+step	0	77	63	54706	2:62,9:1	5:63,6:63,7:63,8:63,9:63,10:63,11:63,32:9,33:9,34:6,35:2,36:2
+step	0	92	5	11316	58:5	1:7,4:5,6:14,9:14,10:14,11:19,13:14,17:5,18:20,32:1,33:1,34:8,35:1,36:1
+step	0	93	1	754	126:1	1:1,6:1,9:1,10:1,11:1,13:1,19:1,34:1
+step	0	94	9	17220	57:6,92:3	1:10,5:9,6:18,9:19,10:19,11:27,13:18,14:9,15:36,16:36,32:1,33:1,34:8,35:2,36:2
+step	0	100	27	60568	6:18,35:2,58:6,93:1	1:39,4:27,6:73,9:77,10:77,11:107,13:75,17:27,18:108,32:7,33:7,34:31,35:3,36:3
+step	0	122	3	2607	69:3	5:3,6:3,7:3,8:3,9:3,10:3,11:3,32:1,33:1
+step	0	126	1	0	42:1	-
+step	1	2	304	229426	2:36,3:243,8:3,9:2,10:5,26:1,43:1,55:10,72:1,75:2	1:181,4:14,5:160,6:329,9:280,10:281,11:420,12:309,13:332,20:299,21:299,22:299,23:664,31:434,32:41,33:41,34:160,35:19,36:19,41:15,42:29,43:29
+step	1	3	449	338816	2:1,3:69,4:1,10:2,11:337,44:1,49:1,50:15,53:4,55:7,84:11	1:220,4:66,5:66,6:496,9:356,10:350,11:695,12:454,13:499,20:413,21:353,22:353,23:1028,31:392,32:65,33:65,34:264,35:35,36:35,41:11,42:74,43:74
+step	1	4	1	1819	5:1	1:1,4:1,6:2,9:2,10:2,11:3,13:2,14:1,15:4,16:4,23:4,35:1,36:1
+step	1	5	2	4430	6:1,83:1	1:4,4:1,5:1,6:6,9:5,10:5,11:8,13:6,17:2,18:8,23:10,32:1,33:1,34:2
+step	1	6	8	6034	7:8	1:2,5:4,6:7,9:7,10:7,11:10,13:8,19:8,23:11,32:2,33:2,34:4,35:1,36:1
+step	1	7	23	0	8:23	-
+step	1	8	92	69433	2:74,8:13,9:2,42:3	1:51,4:10,5:50,6:105,9:85,10:84,11:127,12:92,13:102,20:81,21:91,22:91,23:177,31:121,32:11,33:11,34:49,35:5,36:5,41:3,42:3,43:3
+step	1	9	7	5281	10:7	1:3,5:2,6:9,9:6,10:6,11:8,12:7,13:8,20:7,21:6,22:6,23:14,31:8,32:1,33:1,34:5,35:2,36:2
+step	1	10	44	48425	2:3,3:37,10:1,55:1,68:1,75:1	1:38,4:5,5:29,6:58,9:46,10:46,11:96,12:1,13:62,20:48,21:1,22:45,23:145,24:44,25:44,26:44,27:176,28:176,29:176,30:176,31:93,32:5,33:5,34:38,35:2,36:2
+step	1	11	546	411935	3:1,11:113,12:327,17:39,36:27,50:7,51:10,53:3,62:18,84:1	1:317,4:158,5:39,6:609,9:322,10:322,11:777,12:555,13:617,20:435,21:156,22:156,23:1212,31:361,32:65,33:65,34:312,35:23,36:23,41:14,42:125,43:125
+step	1	12	790	595978	11:17,12:183,13:444,14:7,16:16,17:11,20:1,30:61,36:8,37:25,51:5,62:12	1:452,4:173,5:60,6:886,9:606,10:551,11:1152,12:811,13:862,20:630,21:95,22:95,23:1728,31:795,32:102,33:102,34:464,35:48,36:48,41:7,42:229,43:229
+step	1	13	522	464044	12:7,13:23,14:81,16:246,17:78,20:55,30:9,31:13,36:1,37:1,39:1,62:7	1:380,4:91,5:10,6:637,9:465,10:452,11:908,12:21,13:641,20:566,21:1,22:523,23:1348,24:522,25:522,26:522,27:1646,28:1646,29:1646,30:1646,31:900,32:81,33:81,34:363,35:26,36:26,42:192,43:192
+step	1	14	115	88314	15:65,27:38,60:4,63:8	1:62,5:2,6:128,9:109,10:109,11:181,13:133,20:102,23:253,31:185,32:21,33:21,34:71,35:7,36:7,42:33,43:33
+step	1	15	66	49793	12:20,13:19,36:6,37:10,39:8,46:3	1:41,2:66,3:66,5:23,6:73,9:52,10:13,11:97,13:76,20:51,23:147,31:94,32:8,33:8,34:44,35:2,36:2,42:18,43:18
+step	1	16	283	556503	12:39,13:28,14:7,16:44,17:76,20:30,30:4,31:23,39:4,51:1,53:1,62:26	1:425,4:85,5:5,6:820,9:538,10:560,11:1065,12:32,13:809,20:683,21:2,22:2,23:1618,24:283,27:1424,28:1424,29:1424,30:1424,31:1035,32:95,33:95,34:471,35:42,36:42,41:1,42:175,43:175
+step	1	17	136	102610	12:4,13:15,14:20,16:56,17:29,20:6,30:4,62:2	1:77,4:56,6:147,9:121,10:102,11:206,12:138,13:147,20:118,21:19,22:19,23:293,31:139,32:24,33:24,34:85,35:8,36:8,42:38,43:38
+step	1	20	93	71059	27:81,60:10,113:2	1:56,5:18,6:102,9:86,10:86,11:132,13:99,20:80,23:199,31:151,32:11,33:11,34:62,35:5,36:5,42:24,43:24
+step	1	26	1	754	108:1	1:1,6:1,9:1,10:1,11:2,12:1,13:1,20:1,21:1,22:1,23:2
+step	1	27	121	91285	11:4,12:103,36:11,51:3	1:70,2:121,3:121,5:51,6:136,9:91,10:39,11:181,12:2,13:134,20:97,21:1,22:1,23:263,31:149,32:11,33:11,34:79,35:7,36:7,42:31,43:31
+step	1	30	86	66541	15:1,27:1,60:16,63:68	1:53,5:2,6:95,9:84,10:84,11:135,13:95,20:71,23:198,31:52,32:13,33:13,34:52,35:8,36:8,42:16,43:16
+step	1	31	8	6037	13:1,16:4,17:2,31:1	1:7,4:2,6:10,9:8,10:5,11:11,12:10,13:9,20:3,23:16,31:12,32:3,33:3,34:2,35:1,36:1
+step	1	36	57	43009	37:44,51:13	1:30,4:10,5:8,6:59,9:42,10:36,11:79,12:58,13:62,20:43,21:6,22:6,23:122,31:42,32:2,33:2,34:28,35:2,36:2,41:2,42:13,43:13
+step	1	37	133	142474	12:54,13:46,30:8,36:1,37:6,39:14,51:1,62:3	1:113,4:25,5:56,6:214,9:148,10:143,11:284,12:5,13:215,20:177,22:133,23:416,24:133,25:133,26:133,27:510,28:510,29:510,30:510,31:266,32:20,33:20,34:113,35:6,36:6,42:43,43:43
+step	1	39	22	16598	12:7,13:10,36:2,37:2,51:1	1:13,4:3,5:4,6:25,9:9,10:12,11:32,12:24,13:23,20:21,23:47,31:40,32:7,33:7,34:4,35:1,36:1,42:4,43:4
+step	1	40	8	0	59:8	-
+step	1	41	2	1510	42:2	1:1,5:2,6:2,9:2,10:2,11:4,12:2,13:3,20:1,21:2,22:2,23:4,31:3,34:1
+step	1	42	19	21169	2:16,8:3	1:16,4:1,5:13,6:33,9:21,10:20,11:43,12:1,13:31,20:24,21:1,22:20,23:63,24:19,25:19,26:19,27:76,28:76,29:76,30:76,31:44,32:5,33:5,34:16,35:1,36:1
+step	1	43	1	754	53:1	6:1,9:1,10:1,11:1,12:1,13:1,21:1,22:1,23:2,34:1,42:2,43:2
+step	1	44	1	754	20:1	1:1,6:1,9:1,10:1,11:1,12:1,13:1,23:2,34:1
+step	1	46	3	2264	37:1,51:2	1:2,5:2,6:4,10:3,11:5,12:3,13:3,20:3,23:6,31:7,32:1,33:1,34:1,42:4,43:4
+step	1	49	1	809	78:1	1:1,6:2,9:1,10:1,11:1,13:1,20:1,23:2
+step	1	50	26	19615	51:20,84:5,89:1	1:18,4:4,5:3,6:27,9:19,10:18,11:33,12:27,13:28,20:22,21:6,22:6,23:55,31:13,32:2,33:2,34:11,35:2,36:2,42:2,43:2
+step	1	51	168	186358	11:34,12:124,36:3,50:1,51:3,62:1,84:2	1:141,4:47,5:67,6:274,9:193,10:179,11:372,12:7,13:278,20:229,21:2,22:170,23:541,24:168,25:168,26:168,27:672,28:672,29:672,30:672,31:350,32:35,33:35,34:155,35:15,36:15,42:63,43:63
+step	1	53	12	9658	108:1,113:11	1:9,5:1,6:15,9:12,10:12,11:23,13:13,20:11,23:29,31:13,32:2,33:2,34:9,42:2,43:2
+step	1	55	24	18108	10:5,84:19	1:14,4:1,5:9,6:25,9:13,10:13,11:34,12:26,13:24,20:23,21:22,22:22,23:55,31:7,32:2,33:2,34:13,41:2,42:7,43:7
+step	1	58	2	1511	40:2	1:2,5:2,6:2,9:1,10:1,11:3,13:2,19:2,23:4,34:2
+step	1	59	9	10106	8:9	1:7,5:7,6:16,9:9,10:10,11:20,13:11,20:13,22:9,23:28,24:9,25:9,26:9,27:36,28:36,29:36,30:36,31:19,34:7
+step	1	60	91	68664	36:2,51:84,84:5	1:57,2:91,3:91,5:23,6:95,9:50,10:20,11:130,12:1,13:98,20:78,23:192,31:48,32:14,33:14,34:57,35:12,36:12,42:21,43:21
+step	1	62	69	52637	27:1,60:60,113:8	1:39,5:11,6:77,9:60,10:60,11:100,13:74,20:56,23:151,31:43,32:6,33:6,34:41,35:5,36:5,42:17,43:17
+step	1	63	76	57345	37:49,51:27	1:45,2:76,3:76,5:11,6:85,9:30,10:8,11:101,13:84,20:69,23:163,31:40,32:8,33:8,34:41,35:6,36:6,42:17,43:17
+step	1	68	1	756	111:1	6:1,9:1,10:1,11:2,13:1,23:2,31:2,34:1
+step	1	72	1	983	108:1	1:1,6:1,9:1,10:1,11:2,13:1,20:1,23:3,31:2
+step	1	75	3	2463	108:3	1:1,6:3,9:3,10:3,11:5,13:3,20:3,23:8,31:6,34:3,35:1,36:1
+step	1	78	1	754	50:1	2:1,3:1,6:1,11:2,13:1,20:1,23:2,32:1,33:1
+step	1	83	1	756	118:1	6:1,9:1,10:1,11:1,13:1,23:2,32:1,33:1,34:1
+step	1	84	60	65718	3:8,11:46,50:2,53:3,84:1	1:46,4:15,5:17,6:89,9:72,10:68,11:123,13:94,20:69,22:60,23:189,24:60,25:60,26:60,27:240,28:240,29:240,30:240,31:125,32:6,33:6,34:53,35:6,36:6,42:24,43:24
+step	1	89	1	757	60:1	6:1,9:1,10:1,11:1,13:1,20:1,23:2
+step	1	108	6	4524	10:4,42:2	1:3,2:6,3:6,5:1,6:6,9:1,10:1,11:8,13:6,20:5,23:13,31:6,32:1,33:1,34:4
+step	1	111	1	755	42:1	1:1,2:1,3:1,5:1,6:1,9:1,10:1,11:1,13:1,20:1,23:2,31:2,32:1,33:1,34:1
+step	1	113	21	15855	10:6,84:15	1:13,2:21,3:21,5:2,6:22,9:10,10:2,11:29,13:22,20:20,23:45,31:5,32:3,33:3,34:10,42:7,43:7
+step	1	118	1	757	58:1	2:1,3:1,6:1,9:1,11:1,13:1,23:2,34:1
+step	2	2	1	753	3:1	6:1,9:1,10:1,11:1,12:1,13:2,20:1,21:1,22:1,23:2,31:2,34:1
+step	2	3	3	2264	3:1,11:2	1:2,6:4,9:2,10:2,11:4,12:3,13:3,20:3,23:7,31:1,32:1,33:1,34:3
+step	2	11	26	19851	11:4,12:19,82:1,96:1,97:1	1:16,5:2,6:26,9:25,10:16,11:34,12:27,13:28,20:21,21:5,22:5,23:51,31:33,32:2,33:2,34:14,35:1,36:1,37:2,38:2,42:7,43:7
+step	2	12	337	258326	11:2,12:97,13:183,22:16,30:2,36:1,37:5,61:10,62:3,82:6,85:11,123:1	1:190,4:21,5:29,6:340,9:257,10:289,11:441,12:353,13:341,20:242,21:42,22:42,23:623,31:205,32:39,33:39,34:208,35:19,36:19,37:34,38:19,41:4,42:59,43:59
+step	2	13	361	340030	12:3,13:9,14:3,16:214,17:47,18:15,19:9,20:1,23:15,31:26,61:2,70:16,85:1	1:260,4:38,5:47,6:441,9:344,10:336,11:583,12:13,13:443,20:347,22:361,23:877,24:361,25:361,26:361,27:1112,28:1112,29:1112,30:1112,31:595,32:53,33:53,34:276,35:26,36:26,37:21,38:122,42:104,43:104
+step	2	16	897	1934965	12:75,13:37,14:4,16:172,17:265,18:123,19:7,20:10,22:9,23:23,31:50,36:1,37:2,39:7,45:1,51:2,61:35,62:2,70:57,82:4,85:9,97:1,123:1	1:1385,4:249,5:409,6:2466,9:1955,10:1904,11:3271,12:87,13:2455,20:1782,21:5,22:5,23:4759,24:897,27:4030,28:4030,29:4030,30:4030,31:1939,32:318,33:318,34:1553,35:131,36:131,37:91,38:887,42:501,43:501
+step	2	17	844	653941	11:2,12:30,13:26,14:28,16:308,17:250,18:32,19:29,20:18,22:5,23:64,30:1,44:3,49:2,53:1,61:3,62:3,70:33,82:4,85:2	1:460,4:75,5:118,6:833,9:629,10:706,11:1128,12:867,13:838,20:545,21:111,22:111,23:1577,31:635,32:109,33:109,34:521,35:56,36:56,37:124,38:129,41:5,42:169,43:169
+step	2	18	175	0	17:124,19:51	-
+step	2	19	101	249136	11:6,12:18,17:55,20:5,36:1,44:14,45:1,62:1	1:176,4:4,5:98,6:288,9:262,10:247,11:384,12:16,13:290,20:44,21:4,22:4,23:505,24:101,27:432,28:432,29:431,30:432,31:63,32:28,33:28,34:201,35:17,36:17,37:51,38:463,42:21,43:21
+step	2	22	19	26749	14:5,17:2,20:1,22:1,23:6,30:1,31:2,62:1	1:17,4:10,5:5,6:35,9:20,10:25,11:39,12:3,13:35,22:19,23:57,25:19,26:19,31:37,32:5,33:5,34:19,39:19,40:81,42:2,43:2
+step	2	23	81	123297	12:3,14:30,17:16,20:18,22:1,23:2,30:6,31:3,39:1,62:1	1:78,4:48,5:19,6:148,9:117,10:116,11:189,12:7,13:145,21:1,22:1,23:252,31:97,32:19,33:19,34:95,35:7,36:7,38:45,39:81,40:196,42:11,43:11
+step	2	31	124	95769	12:5,13:5,14:3,16:29,17:45,18:7,19:5,20:2,23:12,31:7,70:4	1:72,4:10,5:22,6:122,9:104,10:106,11:172,12:127,13:124,20:81,23:239,31:118,32:18,33:18,34:73,35:11,36:11,37:16,38:14,42:19,43:19
+step	2	36	6	4589	37:4,51:1,89:1	1:4,6:6,9:4,10:5,11:7,12:6,13:7,20:5,23:13,31:2,34:4,37:1,38:1,42:1,43:1
+step	2	37	16	17770	12:4,13:10,39:1,61:1	1:15,4:1,5:4,6:24,9:16,10:19,11:32,12:2,13:25,20:19,22:16,23:46,24:16,25:16,26:16,27:60,28:60,29:60,30:60,31:32,32:3,33:3,34:17,35:3,36:3,38:5,42:8,43:8
+step	2	39	15	11522	12:7,13:6,22:1,82:1	1:8,4:2,5:1,6:15,9:10,10:11,11:21,12:15,13:15,20:10,23:26,31:13,32:5,33:5,34:10,35:1,36:1,37:2
+step	2	44	11	8900	17:5,20:1,44:2,49:3	1:8,5:2,6:10,9:6,10:11,11:15,12:11,13:11,20:1,21:3,22:3,23:18,31:7,34:8,35:3,36:3,38:7,41:1,42:2,43:2
+step	2	51	6	7487	11:1,12:5	1:7,4:1,6:9,9:7,10:8,11:14,13:10,20:5,22:6,23:20,24:6,25:6,26:6,27:26,28:26,29:26,30:26,31:14,32:1,33:1,34:5,35:3,36:3,37:1,42:6,43:6
+step	2	61	51	0	12:34,82:17	-
+step	2	70	107	0	16:91,31:16	-
+step	2	82	33	44886	12:1,17:27,20:4,44:1	1:31,4:2,5:12,6:46,9:50,10:43,11:67,12:2,13:49,20:11,22:33,23:99,24:33,25:33,26:33,27:140,28:140,29:140,30:140,31:70,32:7,33:7,34:33,37:17,38:54
+step	2	85	23	0	13:21,39:2	-
+step	2	96	1	1382	44:1	1:1,6:1,9:2,10:1,11:2,13:1,22:1,23:3,24:1,25:1,26:1,27:4,28:4,29:4,30:4,31:2,34:2,38:3
+step	2	97	2	0	11:2	-
+step	2	123	2	0	36:1,51:1	-
+step	3	2	7	5576	2:1,3:6	1:3,6:6,9:6,10:6,11:11,12:7,13:4,21:7,22:7,23:12,34:4,35:1,36:1,42:2,43:2
+step	3	3	13	10406	3:2,11:11	1:8,4:1,6:11,9:10,10:10,11:16,12:13,13:11,21:11,22:11,23:24,31:4,32:1,33:1,34:9,42:6,43:6
+step	3	4	1	1870	8:1	1:1,5:1,6:2,9:2,10:1,11:3,13:2,14:1,15:4,16:4,23:3,31:3,34:2
+step	3	11	81	65968	3:2,11:18,12:41,27:5,29:3,36:4,50:2,53:2,62:3,78:1	1:43,3:26,4:8,5:5,6:75,9:66,10:51,11:102,12:83,13:77,21:16,22:16,23:121,31:40,32:9,33:9,34:50,35:4,36:4,38:5,41:2,42:11,43:11
+step	3	12	501	408077	4:1,11:6,12:95,15:54,21:11,22:244,27:10,29:3,30:18,36:6,38:25,45:3,53:1,60:1,62:14,63:9	1:237,3:122,4:89,5:67,6:472,9:407,10:358,11:642,12:516,13:469,20:1,21:63,22:63,23:797,31:302,32:76,33:76,34:332,35:30,36:30,38:10,41:4,42:41,43:41
+step	3	13	2	2298	16:1,18:1	1:1,3:1,6:3,9:3,10:1,11:4,13:3,20:3,22:2,23:4,24:2,25:2,26:2,27:8,28:8,29:8,30:8,31:4,32:1,33:1,34:3,37:1,42:2,43:2
+step	3	14	162	135367	12:27,15:15,21:3,22:83,27:8,36:1,39:22,46:1,63:1,85:1	1:86,4:42,6:158,9:132,10:155,11:208,12:6,13:156,20:1,23:266,31:68,32:19,33:19,34:122,35:11,36:11,37:2,38:3,42:11,43:11
+step	3	15	107	87092	12:18,21:3,22:61,36:1,39:23,45:1	1:57,2:107,3:15,5:17,6:106,9:91,10:56,11:136,12:4,13:104,23:157,31:71,32:16,33:16,34:67,35:7,36:7,42:7,43:7
+step	3	16	3	7540	31:1,52:1,62:1	1:5,4:2,5:1,6:9,9:7,10:7,11:13,13:9,20:3,23:19,24:3,27:14,28:14,29:14,30:14,31:7,32:2,33:2,34:8,35:1,36:1,37:1,38:14
+step	3	17	499	406002	12:5,14:35,16:1,17:118,20:38,22:29,23:179,24:60,30:4,38:7,49:4,62:3,66:16	1:254,4:128,5:35,6:472,9:419,10:428,11:627,12:514,13:471,20:1,21:78,22:78,23:893,31:492,32:75,33:75,34:314,35:34,36:34,38:10,41:3,42:40,43:40
+step	3	18	3	0	19:2,52:1	-
+step	3	19	2	4805	20:1,49:1	1:3,4:2,6:6,9:4,10:6,11:8,13:6,23:10,24:2,27:8,28:8,29:8,30:8,32:2,33:2,34:4,35:1,36:1,37:2,38:8
+step	3	20	125	105966	11:15,12:95,27:8,36:6,60:1	1:66,4:41,6:121,9:100,10:117,11:157,12:5,13:122,23:180,31:22,32:14,33:14,34:85,35:8,36:8,38:19,42:10,43:10
+step	3	21	96	139079	12:11,15:19,22:32,27:24,38:1,39:7,60:2	1:84,3:26,4:4,5:27,6:157,9:141,10:99,11:209,12:7,13:162,22:96,23:292,25:96,26:96,31:199,32:19,33:19,34:109,35:11,36:11,39:96,40:427,42:9,43:9
+step	3	22	553	804381	12:14,14:19,15:12,17:100,20:4,21:1,22:21,23:190,24:16,27:12,28:63,29:1,31:34,38:1,39:3,52:49,60:1,63:1,66:11	1:498,3:83,4:141,5:88,6:917,9:799,10:723,11:1226,12:27,13:914,22:553,23:1786,25:553,26:553,31:1211,32:132,33:132,34:626,35:57,36:57,38:7,39:553,40:2518,42:62,43:62
+step	3	23	483	764275	12:22,14:30,15:2,17:129,20:14,22:38,23:44,24:65,27:2,28:11,29:1,30:5,31:69,38:6,39:13,44:1,52:7,62:2,66:22	1:478,4:167,5:46,6:891,9:752,10:767,11:1169,12:33,13:892,21:1,22:1,23:1714,31:719,32:149,33:149,34:584,35:50,36:50,39:483,40:1464,42:31,43:31
+step	3	24	100	189346	2:7,3:8,25:40,43:45	1:116,4:3,5:48,6:202,9:187,10:193,11:263,12:6,13:206,14:100,15:400,16:400,21:6,22:6,23:396,31:96,32:32,33:32,34:150,35:18,36:18,41:1,42:16,43:16
+step	3	25	2	1603	25:1,43:1	6:2,9:2,10:2,11:2,12:2,13:2,21:2,22:2,23:4,31:2,34:2
+step	3	27	93	75732	11:5,12:84,29:1,36:2,45:1	1:48,2:93,3:16,5:29,6:87,9:86,10:64,11:113,12:2,13:89,21:1,22:1,23:171,31:107,32:10,33:10,34:53,35:7,36:7,42:7,43:7
+step	3	28	74	60183	12:2,17:20,22:3,23:18,31:25,39:6	1:40,2:74,5:37,6:71,9:65,10:61,11:99,12:1,13:67,23:139,31:122,32:10,33:10,34:49,35:5,36:5,42:1,43:1
+step	3	29	8	14914	2:7,8:1	1:13,4:1,5:3,6:18,9:15,10:14,11:21,13:18,14:8,15:32,16:32,23:32,31:7,32:2,33:2,34:10,35:1,36:1,42:11,43:11
+step	3	30	37	30819	21:23,36:8,37:1,46:2,63:3	1:18,4:6,6:35,9:34,10:35,11:46,12:1,13:36,20:1,23:43,31:2,32:3,33:3,34:27,35:4,36:4
+step	3	31	123	100061	12:4,14:3,17:30,20:3,22:6,23:44,24:20,29:1,31:3,62:2,66:7	1:70,4:14,5:10,6:114,9:101,10:103,11:153,12:129,13:110,23:230,31:156,32:22,33:22,34:75,35:6,36:6,42:3,43:3
+step	3	36	60	49007	21:27,45:11,54:3,60:2,63:13,86:2,89:1,104:1	1:19,3:45,4:3,6:58,9:46,10:20,11:74,12:61,13:59,21:5,22:5,23:77,31:10,32:2,33:2,34:38,35:5,36:5,38:4,41:1,42:5,43:5
+step	3	37	1	723	13:1	3:1,6:1,11:1,13:1,22:1,23:2,24:1,25:1,26:1,27:2,28:2,29:2,30:2,31:1,32:1,33:1,34:1,35:1,36:1
+step	3	38	32	60784	2:11,3:18,9:1,69:1,73:1	1:37,4:2,5:9,6:67,9:55,10:61,11:88,12:3,13:66,14:32,15:128,16:128,21:1,22:1,23:137,31:19,32:6,33:6,34:50,35:2,36:2,42:11,43:11
+step	3	39	73	59271	12:22,15:5,21:4,22:32,27:6,39:2,62:1,63:1	1:32,3:22,4:3,5:16,6:69,9:57,10:58,11:92,12:75,13:66,23:134,31:81,32:12,33:12,34:55,35:4,36:4,42:5,43:5
+step	3	43	4	3249	3:1,11:2,44:1	1:3,6:4,9:4,10:4,11:6,12:4,13:4,21:4,22:4,23:7,32:1,33:1,34:2,41:1,42:1,43:1
+step	3	44	14	11282	17:1,20:5,44:3,49:2,53:1,62:1,66:1	1:8,4:7,6:12,9:13,10:12,11:18,12:14,13:14,21:4,22:4,23:26,32:1,33:1,34:9,38:1,41:2,42:2,43:2
+step	3	45	46	73483	11:3,12:21,27:18,53:1,62:1,78:2	1:45,3:3,4:4,5:17,6:83,9:67,10:58,11:115,12:4,13:85,21:3,22:49,23:159,25:46,26:46,31:109,32:13,33:13,34:69,35:1,36:1,39:46,40:230,41:1,42:13,43:13
+step	3	46	3	2434	21:1,45:1,60:1	1:3,3:3,6:3,9:3,10:2,11:4,12:3,13:3,23:4,31:3,34:3
+step	3	49	12	10221	11:11,78:1	1:4,4:7,6:12,9:8,10:11,11:19,13:13,23:13,32:1,33:1,34:10,38:1,42:2,43:2
+step	3	50	13	10603	45:8,54:3,60:1,113:1	1:6,3:11,4:1,6:12,9:7,10:4,11:14,12:14,13:12,21:1,22:1,23:16,31:4,32:1,33:1,34:8,35:1,36:1,41:1,42:5,43:5
+step	3	52	58	47314	12:5,17:53	1:27,2:58,5:23,6:56,9:49,10:41,11:70,12:4,13:51,20:1,21:1,22:1,23:112,31:85,32:2,33:2,34:32,35:2,36:2,37:1,42:3,43:3
+step	3	53	6	5172	50:6	1:4,4:3,6:6,9:6,10:5,11:8,13:6,23:9,31:2,34:6,35:1,36:1,42:2,43:2
+step	3	54	9	14424	3:1,11:2,78:6	1:9,5:3,6:16,9:15,10:10,11:20,13:18,22:9,23:32,25:9,26:9,31:22,32:4,33:4,34:14,39:9,40:45,42:6,43:6
+step	3	60	13	10629	45:11,54:2	1:9,2:13,3:5,5:1,6:12,9:13,10:8,11:15,13:12,23:20,31:6,32:3,33:3,34:10,35:2,36:2,42:1,43:1
+step	3	62	39	34085	36:30,50:5,60:4	1:26,4:11,6:37,9:35,10:34,11:50,12:1,13:39,23:45,31:4,32:3,33:3,34:28,35:3,36:3,38:2,42:3,43:3
+step	3	63	28	22871	21:23,45:5	1:14,2:28,3:4,6:28,9:27,10:20,11:41,12:1,13:28,23:25,31:1,32:3,33:3,34:20,35:1,36:1,42:1,43:1
+step	3	66	24	46313	2:3,25:20,87:1	1:29,5:18,6:47,9:47,10:45,11:62,12:2,13:45,14:24,15:96,16:96,21:2,22:2,23:91,31:35,32:6,33:6,34:38,35:2,36:2
+step	3	70	3	0	14:2,16:1	-
+step	3	73	2	3231	2:2	1:2,5:2,6:2,9:3,10:3,11:4,12:1,13:2,21:1,22:3,23:6,25:2,26:2,31:4,34:2,39:2,40:10
+step	3	78	10	8083	11:10	1:8,2:10,3:1,5:5,6:10,9:9,10:8,11:15,12:1,13:6,23:19,31:12,32:4,33:4,34:4,35:1,36:1,42:3,43:3
+step	3	85	1	0	13:1	-
+step	3	86	2	3736	69:1,73:1	1:2,6:5,9:4,10:4,11:5,13:5,14:2,15:8,16:8,23:9,34:3
+step	3	89	2	1658	45:2	4:1,6:2,9:2,10:2,11:3,12:1,13:2,32:2,33:2,34:1
+step	3	104	1	824	45:1	1:1,6:1,9:1,10:1,11:1,13:1,34:1
+step	3	113	1	793	54:1	2:1,6:1,9:1,11:2,13:1,23:2,34:1
+step	4	2	89	92920	2:11,3:72,8:1,68:1,69:1,72:1,75:2	1:54,3:5,4:16,5:17,6:82,9:97,10:88,11:106,12:90,13:84,21:90,22:90,23:131,31:18,32:23,33:23,34:72,35:1,36:1,41:11,42:24,43:24
+step	4	3	172	181085	2:1,3:21,11:128,50:4,53:15,54:2,75:1	1:98,3:14,4:34,5:21,6:161,9:180,10:174,11:222,12:182,13:161,21:178,22:178,23:307,31:10,32:24,33:24,34:147,35:11,36:11,41:18,42:57,43:57
+step	4	8	4	4269	2:4	1:1,3:1,4:1,6:4,9:4,10:5,11:5,12:4,13:4,21:4,22:4,23:8,32:1,33:1,34:4,42:4,43:4
+step	4	9	4	4231	69:2,73:2	1:1,3:3,5:1,6:3,9:4,10:2,11:5,12:4,13:4,21:4,22:4,23:8,32:3,33:3,34:2,42:1,43:1
+step	4	11	205	215798	11:32,12:136,27:1,36:2,45:3,53:5,62:26	1:111,3:19,4:50,5:36,6:190,9:222,10:209,11:261,12:209,13:191,21:179,22:179,23:393,31:11,32:34,33:34,34:170,35:11,36:11,41:10,42:96,43:96
+step	4	12	315	332083	12:59,15:3,21:15,22:186,23:2,27:1,29:2,30:36,38:4,53:1,62:6	1:155,3:109,4:78,5:36,6:292,9:338,10:267,11:393,12:329,13:296,21:128,22:128,23:585,31:28,32:56,33:56,34:258,35:11,36:11,41:12,42:179,43:179
+step	4	14	116	123552	12:34,21:10,22:44,29:1,36:3,38:1,39:19,46:4	1:56,4:25,5:26,6:111,9:123,10:125,11:145,12:5,13:113,23:220,31:94,32:25,33:25,34:101,35:4,36:4,42:73,43:73
+step	4	17	205	215610	12:1,14:41,17:27,20:12,22:8,23:68,24:24,29:1,30:4,38:1,66:18	1:117,4:9,5:76,6:193,9:217,10:216,11:259,12:212,13:196,21:105,22:105,23:382,31:62,32:42,33:42,34:186,35:10,36:10,41:10,42:89,43:89
+step	4	20	97	104654	11:2,12:82,36:11,50:2	1:50,4:23,5:31,6:90,9:105,10:101,11:126,12:4,13:95,21:1,22:1,23:184,31:64,32:15,33:15,34:80,35:6,36:6,42:54,43:54
+step	4	21	104	174477	12:9,15:23,21:2,22:40,27:20,39:6,45:1,60:1,62:1,63:1	1:82,3:47,4:38,6:162,9:168,10:151,11:206,12:5,13:159,22:104,23:318,25:104,26:104,31:179,32:30,33:30,34:145,35:7,36:7,39:104,40:417,42:92,43:92
+step	4	22	252	467439	12:2,14:32,15:4,17:22,20:25,22:15,23:78,24:3,27:2,28:17,30:5,31:8,39:1,52:31,62:1,66:5,86:1	1:242,3:43,4:78,5:59,6:415,9:468,10:430,11:550,12:17,13:411,21:2,22:254,23:821,25:252,26:252,31:527,32:69,33:69,34:380,35:11,36:11,39:252,40:1174,42:263,43:263
+step	4	23	156	276759	12:4,14:41,15:1,17:16,20:24,22:9,24:23,27:1,28:4,30:8,31:8,38:2,52:5,62:4,66:6	1:144,4:17,5:85,6:262,9:261,10:290,11:329,12:18,13:257,21:1,22:1,23:485,31:151,32:35,33:35,34:231,35:14,36:14,39:156,40:435,42:127,43:127
+step	4	24	121	285396	2:6,3:13,25:46,34:2,43:51,55:1,69:1,73:1	1:166,4:73,5:48,6:252,9:289,10:291,11:336,12:13,13:256,14:121,15:484,16:484,21:11,22:11,23:456,31:58,32:43,33:43,34:231,35:10,36:10,42:7,43:7
+step	4	25	197	207531	2:3,3:12,25:32,26:11,34:4,43:132,87:3	1:106,4:39,5:29,6:181,9:210,10:209,11:245,12:204,13:176,21:204,22:204,23:349,32:30,33:30,34:173,35:7,36:7,41:20,42:42,43:42
+step	4	26	13	14674	2:1,3:10,55:2	1:8,4:1,5:9,6:13,9:15,10:13,11:16,13:14,23:26,32:4,33:4,34:11,42:4,43:4
+step	4	29	7	16517	2:6,111:1	1:7,3:1,4:7,5:2,6:16,9:18,10:15,11:19,12:1,13:15,14:7,15:28,16:28,21:1,22:1,23:25,31:3,32:1,33:1,34:12
+step	4	30	51	55218	21:38,36:11,46:2	1:29,4:16,5:10,6:49,9:56,10:53,11:69,12:1,13:50,23:89,31:11,32:11,33:11,34:50,35:4,36:4,42:23,43:23
+step	4	31	28	29814	14:2,17:3,23:4,24:10,38:4,66:5	1:20,4:4,5:14,6:26,9:29,10:30,11:36,12:29,13:26,23:51,31:25,32:3,33:3,34:25,35:1,36:1,42:5,43:5
+step	4	34	7	7520	2:4,8:1,9:2	1:5,5:3,6:7,9:7,10:7,11:8,13:7,23:11,32:3,33:3,34:6,35:1,36:1,42:2,43:2
+step	4	36	63	66061	21:52,45:11	1:32,3:61,4:37,6:63,9:68,10:30,11:78,12:64,13:58,21:26,22:26,23:116,31:2,32:7,33:7,34:54,35:5,36:5,42:34,43:34
+step	4	38	21	49747	2:11,3:10	1:28,3:1,4:16,5:7,6:45,9:49,10:50,11:58,12:4,13:45,14:21,15:84,16:84,21:3,22:3,23:62,31:3,32:7,33:7,34:36,35:1,36:1
+step	4	39	22	23299	12:5,22:15,29:1,38:1	1:15,3:18,4:11,5:2,6:22,9:26,10:15,11:28,12:24,13:20,21:1,22:1,23:44,31:7,32:4,33:4,34:21,35:2,36:2,42:10,43:10
+step	4	41	1	1076	73:1	3:1,4:1,9:1,11:1,12:1,13:1,21:1,22:1,23:2,34:2
+step	4	43	265	279303	2:1,3:5,11:19,25:3,26:2,43:40,44:173,49:19,53:2,75:1	1:154,4:57,5:39,6:258,9:282,10:275,11:342,12:275,13:255,21:274,22:274,23:481,32:45,33:45,34:226,35:9,36:9,41:23,42:64,43:64
+step	4	44	200	210734	11:2,12:14,17:114,20:36,44:26,49:4,53:1,62:3	1:110,4:31,5:24,6:181,9:214,10:209,11:254,12:208,13:183,21:191,22:191,23:378,32:28,33:28,34:179,35:12,36:12,41:22,42:85,43:85
+step	4	45	31	61629	11:3,12:7,27:11,36:2,45:2,60:1,62:2,78:3	1:30,4:8,5:2,6:53,9:58,10:63,11:72,12:2,13:54,21:1,22:32,23:113,25:31,26:31,31:66,32:9,33:9,34:51,35:2,36:2,39:31,40:157,42:26,43:26
+step	4	46	5	5321	21:4,45:1	1:2,3:5,4:2,6:5,9:5,10:4,11:7,12:5,13:5,21:1,22:1,23:10,32:1,33:1,34:5,35:1,36:1,42:2,43:2
+step	4	49	23	24917	3:4,11:17,50:2	1:9,4:2,5:10,6:23,9:27,10:25,11:34,12:2,13:24,21:1,22:1,23:45,32:5,33:5,34:19,35:1,36:1,42:16,43:16
+step	4	50	32	33407	45:23,54:9	1:17,3:28,4:18,6:31,9:34,10:23,11:44,12:34,13:28,21:20,22:20,23:53,32:5,33:5,34:27,35:1,36:1,41:3,42:19,43:19
+step	4	53	24	26141	50:21,54:1,55:2	1:8,4:4,5:9,6:21,9:26,10:24,11:29,12:1,13:22,21:1,22:1,23:47,32:5,33:5,34:20,42:8,43:8
+step	4	54	17	33714	11:12,78:5	1:15,3:1,4:6,6:31,9:35,10:33,11:41,13:33,22:17,23:60,25:17,26:17,31:34,32:8,33:8,34:27,35:2,36:2,39:17,40:85,42:12,43:12
+step	4	55	10	10556	54:7,69:3	1:6,3:9,4:2,6:9,9:10,10:4,11:10,12:10,13:8,21:9,22:9,23:20,31:1,32:1,33:1,34:10,35:3,36:3,41:1,42:3,43:3
+step	4	62	43	46287	36:37,50:6	1:24,4:9,5:13,6:40,9:47,10:45,11:49,12:4,13:40,21:1,22:1,23:85,31:11,32:6,33:6,34:36,35:1,36:1,42:17,43:17
+step	4	66	67	156815	2:12,25:48,34:1,68:1,87:5	1:91,4:44,5:26,6:142,9:160,10:154,11:189,12:6,13:143,14:67,15:268,16:268,21:5,22:5,23:258,31:59,32:33,33:33,34:135,35:7,36:7,41:1,42:16,43:16
+step	4	68	2	2130	9:1,41:1	1:1,5:1,6:2,9:2,10:2,11:2,13:2,23:4,34:2
+step	4	69	10	19612	2:4,3:5,75:1	1:12,3:1,4:5,5:4,6:18,9:19,10:19,11:24,13:18,22:10,23:34,25:10,26:10,31:20,32:3,33:3,34:18,39:10,40:50,42:3,43:3
+step	4	72	1	1070	69:1	5:1,6:1,9:1,10:1,11:1,13:1,23:2,32:2,33:2
+step	4	73	4	8167	2:3,67:1	1:4,4:2,6:8,9:9,10:8,11:10,13:6,22:4,23:15,25:4,26:4,31:9,32:1,33:1,34:5,39:4,40:20,42:2,43:2
+step	4	75	5	5500	55:5	1:3,4:2,5:2,6:5,9:5,10:5,11:8,13:5,23:9,31:2,32:1,33:1,34:6,42:1,43:1
+step	4	86	1	2356	69:1	1:1,4:1,6:3,9:3,10:2,11:3,13:2,14:1,15:4,16:4,23:5,31:3,32:1,33:1,34:2
+step	4	87	10	10458	25:9,87:1	1:5,4:1,5:1,6:10,9:10,10:10,11:13,12:10,13:10,21:10,22:10,23:20,32:1,33:1,34:9,42:2,43:2
+step	5	0	6	6373	2:1,3:5	1:3,2:6,5:2,6:6,9:6,10:6,11:10,13:6,23:11,31:6,34:4,42:2,43:2
+step	5	2	7	7447	0:2,2:2,3:3	1:4,5:1,6:7,9:8,10:8,11:9,12:7,13:6,21:7,22:7,23:13,31:10,34:6
+step	5	3	16	17052	0:2,3:1,11:10,78:3	1:6,4:3,5:5,6:16,9:16,10:16,11:22,12:16,13:16,21:11,22:11,23:30,31:5,32:4,33:4,34:13,35:1,36:1,41:2,42:7,43:7
+step	5	11	78	82266	3:1,11:16,12:41,27:13,45:2,78:5	1:45,4:17,5:16,6:70,9:85,10:78,11:95,12:81,13:73,21:34,22:34,23:146,31:48,32:11,33:11,34:67,42:31,43:31
+step	5	12	362	381004	11:5,12:82,15:32,21:15,22:215,27:12,63:1	1:168,3:7,4:60,5:90,6:342,9:379,10:366,11:453,12:386,13:347,21:42,22:42,23:684,31:153,32:54,33:54,34:298,35:19,36:19,41:1,42:172,43:172
+step	5	15	95	99886	12:29,21:2,22:41,39:22,46:1	1:41,2:95,5:29,6:91,9:105,10:97,11:123,12:7,13:92,21:1,22:1,23:176,31:137,32:27,33:27,34:79,35:7,36:7,42:59,43:59
+step	5	17	469	494293	12:13,15:1,17:129,22:33,23:272,28:13,44:2,52:6	1:220,4:83,5:93,6:452,9:487,10:484,11:574,12:495,13:445,21:84,22:84,23:846,31:316,32:98,33:98,34:403,35:42,36:42,41:8,42:207,43:207
+step	5	21	47	85674	12:10,15:9,21:2,22:15,27:5,39:3,63:3	1:40,3:1,4:14,5:8,6:76,9:84,10:85,11:97,12:5,13:79,22:47,23:154,25:47,26:47,31:90,32:13,33:13,34:68,35:7,36:7,39:47,40:208,42:39,43:39
+step	5	22	448	801198	12:11,15:10,17:70,20:1,22:16,23:212,27:6,28:35,31:54,39:9,52:24	1:393,3:1,4:150,5:99,6:693,9:795,10:839,11:957,12:35,13:691,21:3,22:451,23:1420,25:448,26:448,31:878,32:132,33:132,34:634,35:36,36:36,39:448,40:1965,41:1,42:332,43:332
+step	5	23	590	1291934	12:30,14:7,15:6,17:205,20:2,21:2,22:60,23:111,27:2,28:13,30:1,31:128,39:13,45:1,52:7,62:1,63:1	1:621,4:212,5:240,6:1144,9:1301,10:1312,11:1565,12:52,13:1161,23:2199,31:635,32:201,33:201,34:1053,35:84,36:84,39:590,40:1907,42:409,43:409
+step	5	27	84	88437	11:6,12:72,36:3,45:3	1:46,2:84,5:24,6:81,9:90,10:84,11:106,12:4,13:81,23:155,31:145,32:23,33:23,34:70,35:9,36:9,42:36,43:36
+step	5	28	83	87567	12:2,17:30,22:9,23:23,31:18,39:1	1:47,2:83,5:46,6:80,9:90,10:85,11:103,12:5,13:76,23:156,31:148,32:16,33:16,34:62,35:5,36:5,42:45,43:45
+step	5	30	2	2121	60:1,63:1	6:2,9:2,10:3,11:3,13:2,23:4,31:4,34:2
+step	5	31	164	172200	12:3,15:1,17:48,22:6,23:95,28:1,31:6,52:4	1:83,4:19,5:33,6:156,9:170,10:171,11:201,12:170,13:148,21:2,22:2,23:307,31:199,32:27,33:27,34:145,35:15,36:15,42:59,43:59
+step	5	36	7	7368	21:3,45:1,60:2,63:1	1:4,3:1,5:3,6:6,9:8,10:6,11:7,12:8,13:6,21:1,22:1,23:14,31:7,32:1,33:1,34:6,42:1,43:1
+step	5	39	49	51578	12:17,15:5,22:23,27:3,39:1	1:28,3:1,4:4,5:14,6:46,9:53,10:50,11:63,12:51,13:44,23:92,31:62,32:8,33:8,34:40,35:2,36:2,42:24,43:24
+step	5	44	3	3215	17:2,44:1	1:1,4:1,6:2,9:5,10:3,11:3,12:4,13:3,21:1,22:1,23:4,34:4,42:5,43:5
+step	5	45	29	57980	11:4,12:13,27:7,36:1,45:1,78:3	1:28,4:5,5:13,6:52,9:58,10:58,11:68,12:4,13:54,22:29,23:102,25:29,26:29,31:62,32:9,33:9,34:52,35:2,36:2,39:29,40:145,42:24,43:24
+step	5	46	2	2122	45:1,63:1	1:1,3:1,6:2,9:2,10:1,11:2,12:2,13:2,23:4,31:1,34:2
+step	5	50	3	3187	60:3	1:2,3:3,6:3,9:4,10:1,11:5,12:4,13:3,21:3,22:3,23:6,34:4,42:2,43:2
+step	5	52	77	81513	12:10,17:66,45:1	1:34,2:77,5:36,6:73,9:84,10:79,11:95,12:7,13:77,21:1,22:1,23:145,31:120,32:16,33:16,34:74,35:6,36:6,42:49,43:49
+step	5	54	3	6186	0:1,11:1,78:1	1:3,5:1,6:6,9:6,10:6,11:7,13:6,22:3,23:10,25:3,26:3,31:6,32:1,33:1,34:5,39:3,40:15
+step	5	60	8	8417	45:7,54:1	1:3,2:8,3:1,6:8,9:8,10:8,11:9,12:1,13:8,23:16,31:7,32:1,33:1,34:7,35:1,36:1,42:2,43:2
+step	5	63	9	9520	21:6,45:3	1:5,2:9,3:1,5:6,6:9,9:9,10:8,11:11,12:1,13:8,23:17,31:11,32:3,33:3,34:7,42:5,43:5
+step	5	67	1	1063	2:1	1:1,2:1,5:1,6:1,9:1,10:1,11:1,13:1,23:2,31:3,32:1,33:1,34:1
+step	5	69	1	1972	0:1	1:1,6:2,9:2,10:2,11:2,13:2,22:1,23:4,25:1,26:1,31:2,39:1,40:5
+step	5	73	2	3955	2:1,73:1	1:2,4:1,5:1,6:4,9:4,10:3,11:5,22:2,23:7,25:2,26:2,31:5,32:1,33:1,34:3,35:1,36:1,39:2,40:10
+step	5	78	20	21058	3:1,11:19	1:11,2:20,5:7,6:18,9:21,10:21,11:24,13:18,23:39,31:34,34:18,35:1,36:1,42:7,43:7
+step	5	111	1	1062	73:1	2:1,9:1,10:2,11:1,13:1,23:2
+step	6	11	3	3151	12:3	1:3,4:1,6:3,9:3,10:3,11:3,12:3,13:3,21:1,22:1,23:5,31:5,34:4,41:1,42:2,43:2
+step	6	12	301	317634	12:61,15:18,21:14,22:184,27:4,30:12,36:1,45:2,62:5	1:152,3:143,4:68,5:76,6:283,9:315,10:233,11:369,12:318,13:277,21:46,22:46,23:439,31:110,32:49,33:49,34:242,35:12,36:12,41:2,42:24,43:24
+step	6	14	229	243368	12:49,21:9,22:131,36:5,39:32,46:3	1:112,4:3,5:71,6:218,9:245,10:249,11:280,12:11,13:213,21:1,22:1,23:314,31:80,32:32,33:32,34:192,35:18,36:18,42:11,43:11
+step	6	15	47	49358	12:8,21:2,22:29,39:8	1:26,2:47,5:8,6:42,9:49,10:47,11:55,12:4,13:44,23:92,31:23,32:10,33:10,34:46,35:3,36:3,42:4,43:4
+step	6	17	346	364992	12:10,14:60,15:4,17:60,20:19,22:15,23:113,27:1,28:34,30:6,52:24	1:186,4:80,5:3,6:328,9:369,10:359,11:436,12:357,13:331,21:56,22:56,23:606,31:283,32:60,33:60,34:300,35:25,36:25,41:4,42:38,43:38
+step	6	20	103	111340	12:94,36:9	1:51,4:2,5:28,6:88,9:109,10:111,11:136,12:2,13:101,21:1,22:1,23:141,31:44,32:17,33:17,34:83,35:6,36:6,42:8,43:8
+step	6	21	86	141656	12:15,15:7,21:3,22:45,27:5,39:11	1:71,3:39,4:35,5:30,6:131,9:146,10:125,11:167,12:6,13:128,22:86,23:224,25:86,26:86,31:146,32:29,33:29,34:107,35:8,36:8,39:86,40:335,42:9,43:9
+step	6	22	492	898761	12:7,14:24,15:7,17:74,20:20,21:1,22:26,23:198,27:5,28:51,30:2,31:34,39:6,45:1,52:32,62:4	1:414,3:131,4:179,5:115,6:798,9:896,10:801,11:1088,12:28,13:801,22:492,23:1532,25:492,26:492,31:1041,32:167,33:167,34:718,35:34,36:34,39:492,40:2248,42:71,43:71
+step	6	23	525	959870	12:10,14:115,15:17,17:89,20:52,22:18,23:14,27:4,28:95,30:12,31:50,39:4,46:1,52:39,62:5	1:462,4:150,5:29,6:883,9:948,10:1010,11:1137,12:47,13:872,23:1553,31:544,32:156,33:156,34:783,35:53,36:53,39:525,40:1566,42:46,43:46
+step	6	27	21	22285	11:2,12:19	1:9,2:21,5:2,6:19,9:23,10:21,11:26,12:1,13:19,23:41,31:26,32:2,33:2,34:21,42:4,43:4
+step	6	28	129	136360	17:27,21:1,22:8,23:56,31:33,39:4	1:59,2:129,5:20,6:123,9:136,10:134,11:158,12:1,13:122,23:237,31:97,32:20,33:20,34:111,35:10,36:10,42:4,43:4
+step	6	30	35	37654	21:29,36:2,46:4	1:14,4:3,5:5,6:31,9:40,10:37,11:44,12:1,13:34,23:41,31:7,32:7,33:7,34:29,35:1,36:1,42:2,43:2
+step	6	31	136	143831	12:6,14:23,15:1,17:22,20:9,22:3,23:48,27:2,28:12,30:1,31:4,52:5	1:66,4:32,5:2,6:129,9:142,10:144,11:176,12:142,13:128,23:242,31:159,32:27,33:27,34:121,35:7,36:7,42:7,43:7
+step	6	36	34	35576	21:23,45:9,60:1,63:1	1:16,3:32,4:3,5:13,6:32,9:35,10:14,11:38,12:35,13:30,21:7,22:7,23:44,31:3,32:6,33:6,34:22,35:4,36:4,41:1,42:2,43:2
+step	6	39	64	67319	12:22,15:7,21:1,22:25,27:3,30:1,39:3,62:1,104:1	1:32,3:32,4:12,5:15,6:64,9:69,10:46,11:76,12:67,13:61,23:109,31:54,32:18,33:18,34:52,35:1,36:1,42:2,43:2
+step	6	45	15	30201	11:2,12:8,27:3,36:1,78:1	1:14,4:11,5:1,6:25,9:31,10:30,11:40,12:2,13:23,22:15,23:50,25:15,26:15,31:32,32:11,33:11,34:25,35:1,36:1,39:15,40:75
+step	6	46	8	8481	21:5,45:2,63:1	1:4,3:7,4:3,5:2,6:7,9:9,10:6,11:11,12:8,13:6,23:8,31:2,32:2,33:2,34:7
+step	6	52	73	76671	12:5,17:68	1:33,2:73,5:6,6:70,9:77,10:82,11:92,12:3,13:71,21:1,22:1,23:138,31:63,32:9,33:9,34:61,35:4,36:4,42:7,43:7
+step	6	60	1	1052	45:1	1:1,2:1,6:1,9:1,10:1,11:2,13:1,32:1,33:1
+step	6	62	16	16668	36:16	1:11,4:1,5:4,6:13,9:18,10:17,11:20,12:1,13:14,23:21,31:7,32:1,33:1,34:13,35:2,36:2
+step	6	63	2	2078	21:1,45:1	1:1,2:2,6:2,9:2,10:2,11:3,12:1,13:2,23:3,31:1,32:1,33:1,34:2
+step	6	104	1	1054	21:1	6:1,9:1,10:1,11:2,13:1
+step	7	2	3	3101	2:1,3:2	1:2,5:2,6:3,9:3,10:3,11:5,12:3,13:3,21:3,22:3,23:3,34:4
+step	7	3	8	8291	3:2,11:5,53:1	1:4,3:1,4:3,6:8,9:8,10:9,11:9,12:8,13:8,21:8,22:8,23:13,32:2,33:2,34:5,35:1,36:1,41:1,42:1,43:1
+step	7	11	10	10434	11:4,12:4,62:2	1:5,4:4,5:1,6:10,9:10,10:10,11:13,12:10,13:9,21:3,22:3,23:20,31:5,32:2,33:2,34:8
+step	7	12	155	163675	12:27,21:4,22:103,29:2,30:5,38:11,62:3	1:75,3:9,4:31,5:38,6:149,9:166,10:148,11:188,12:162,13:146,21:26,22:26,23:250,31:43,32:23,33:23,34:150,35:7,36:7,41:5,42:27,43:27
+step	7	14	92	98285	12:4,21:2,22:21,29:5,36:3,38:47,39:7,86:3	1:47,4:20,6:89,9:97,10:95,11:124,12:4,13:90,23:125,31:15,32:22,33:22,34:71,35:6,36:6,42:8,43:8
+step	7	15	14	14929	12:1,22:10,39:3	1:8,2:14,5:12,6:13,9:14,10:14,11:18,13:12,23:26,31:23,32:1,33:1,34:12,35:2,36:2
+step	7	17	598	630481	12:12,14:37,17:128,20:10,22:35,23:319,24:36,29:1,36:1,38:2,62:2,66:14,86:1	1:304,4:117,5:145,6:565,9:623,10:636,11:741,12:618,13:566,21:108,22:108,23:999,31:245,32:116,33:116,34:520,35:35,36:35,41:11,42:43,43:43
+step	7	20	38	41541	12:18,29:19,36:1	1:20,4:10,6:38,9:42,10:39,11:45,13:37,23:58,31:20,32:7,33:7,34:32,35:1,36:1,42:2,43:2
+step	7	21	13	24328	12:7,22:3,38:1,39:2	1:12,3:1,4:4,5:6,6:21,9:25,10:24,11:29,13:22,22:13,23:41,25:13,26:13,31:26,32:5,33:5,34:17,39:13,40:61
+step	7	22	285	522183	12:4,14:19,17:60,20:14,22:9,23:139,24:9,31:24,39:1,62:1,66:5	1:256,3:7,4:112,5:81,6:461,9:517,10:535,11:623,12:13,13:471,21:1,22:286,23:893,25:285,26:285,31:582,32:83,33:83,34:434,35:28,36:28,39:285,40:1277,42:43,43:43
+step	7	23	752	1610570	12:42,14:70,17:236,20:29,21:1,22:61,23:123,24:43,29:2,30:11,31:103,38:4,39:7,62:1,66:19	1:757,4:336,5:255,6:1450,9:1630,10:1590,11:1931,12:44,13:1439,21:2,22:2,23:2401,31:366,32:274,33:274,34:1287,35:88,36:88,39:752,40:2239,42:104,43:104
+step	7	24	86	203754	2:1,3:1,25:7,26:31,34:17,43:13,55:2,68:7,75:6,103:1	1:103,4:58,5:19,6:181,9:201,10:213,11:236,12:11,13:179,14:86,15:344,16:344,21:8,22:8,23:271,31:22,32:39,33:39,34:186,35:8,36:8,41:1,42:30,43:30
+step	7	25	15	15725	3:1,26:9,43:5	1:7,4:4,6:14,9:15,10:15,11:19,12:15,13:13,21:15,22:15,23:28,32:3,33:3,34:14,35:3,36:3,41:4,42:5,43:5
+step	7	26	8	8372	2:2,3:5,55:1	1:3,4:1,6:8,9:8,10:8,11:12,13:8,23:10,32:2,33:2,34:7,42:2,43:2
+step	7	27	6	6397	12:6	1:5,2:6,5:6,6:5,9:7,10:8,11:6,12:1,13:7,21:1,22:1,23:12,31:10,34:6
+step	7	28	63	66459	12:1,17:17,22:2,23:27,31:16	1:29,2:63,5:57,6:61,9:65,10:65,11:81,12:2,13:60,23:117,31:87,32:12,33:12,34:57,35:5,36:5,42:3,43:3
+step	7	29	8	19131	2:5,68:3	1:8,3:3,4:4,5:1,6:17,9:18,10:18,11:22,12:2,13:20,14:8,15:32,16:32,23:11,32:3,33:3,34:16
+step	7	30	11	11802	21:2,36:1,46:1,86:6,94:1	1:4,6:11,9:12,10:11,11:14,12:1,13:11,23:8,32:3,33:3,34:14,42:1,43:1
+step	7	31	179	188350	12:4,14:10,17:40,20:5,22:8,23:92,24:5,29:1,30:1,31:6,38:4,66:3	1:96,4:15,5:48,6:166,9:192,10:185,11:221,12:183,13:166,23:298,31:109,32:26,33:26,34:167,35:12,36:12,42:12,43:12
+step	7	34	8	8748	2:5,8:2,9:1	1:3,6:8,9:8,10:9,11:10,13:9,23:9,32:3,33:3,34:7,35:2,36:2
+step	7	36	3	3172	21:1,86:2	3:2,6:3,9:3,10:1,11:4,12:3,13:3,21:1,22:1,23:6,34:3
+step	7	38	28	65997	2:6,3:4,68:4,69:2,72:2,73:1,75:8,103:1	1:33,3:11,4:11,5:3,6:61,9:67,10:58,11:75,12:1,13:60,14:28,15:112,16:112,21:1,22:1,23:68,31:3,32:10,33:10,34:44,35:1,36:1,42:8,43:8
+step	7	39	26	27447	12:7,21:2,22:15,38:1,45:1	1:13,3:1,4:4,5:14,6:25,9:28,10:26,11:34,12:27,13:25,23:41,31:10,32:4,33:4,34:23,42:2,43:2
+step	7	43	14	14750	25:1,43:2,44:6,49:5	1:7,4:7,6:14,9:17,10:15,11:18,12:15,13:14,21:15,22:15,23:21,32:4,33:4,34:14,35:1,36:1,41:2,42:5,43:5
+step	7	44	4	4206	17:2,20:2	1:3,6:4,9:4,10:4,11:5,12:4,13:4,21:4,22:4,23:7,32:1,33:1,34:3
+step	7	45	3	6014	11:1,12:2	1:2,4:1,5:2,6:6,9:6,10:6,11:8,13:6,22:3,23:11,25:3,26:3,31:6,32:1,33:1,34:7,35:1,36:1,39:3,40:15
+step	7	49	1	1029	55:1	6:1,9:1,10:1,11:2,13:1,23:2,34:1
+step	7	52	27	28618	12:1,17:26	1:16,2:27,5:25,6:27,9:27,10:27,11:40,13:25,23:52,31:37,32:3,33:3,34:20,35:2,36:2,42:2,43:2
+step	7	53	1	1062	50:1	9:1,10:1,11:1,13:1,23:2,34:1
+step	7	54	1	2046	75:1	1:1,4:1,6:2,9:3,10:2,11:2,13:2,22:1,23:4,25:1,26:1,31:2,34:3,39:1,40:5
+step	7	55	2	2147	54:1,69:1	6:2,9:2,10:2,11:2,12:2,13:2,21:2,22:2,23:2,32:1,33:1,34:3
+step	7	62	5	5172	36:4,94:1	1:4,6:4,9:5,10:5,11:6,13:4,23:6,32:1,33:1,34:3,35:1,36:1
+step	7	66	35	82720	2:1,25:8,34:23,68:3	1:38,4:22,5:6,6:70,9:81,10:90,11:98,12:1,13:71,14:35,15:140,16:140,21:1,22:1,23:125,31:18,32:17,33:17,34:58,35:4,36:4,42:4,43:4
+step	7	68	3	3558	9:2,41:1	1:3,4:1,6:3,9:4,10:3,11:5,13:3,23:2,32:2,33:2,34:1
+step	7	69	1	1960	69:1	1:1,4:1,6:1,9:2,10:2,11:3,13:1,22:1,23:3,25:1,26:1,31:2,34:1,39:1,40:5
+step	7	72	3	3181	69:2,73:1	1:1,6:3,9:3,10:3,11:5,13:3,23:2,34:3
+step	7	75	4	4531	9:2,55:2	1:2,6:4,9:4,10:4,11:4,13:4,23:6,32:1,33:1,34:4
+step	7	78	1	1088	11:1	2:1,5:1,6:1,9:1,10:1,11:1,13:1,23:2,31:3,32:1,33:1
+step	7	86	1	2196	72:1	1:1,4:1,6:2,9:2,10:3,11:2,13:2,14:1,15:4,16:4,34:2,35:1,36:1
+step	7	103	1	1029	73:1	1:1,6:1,9:1,10:1,11:1,13:1,23:2,32:1,33:1,34:1
+step	8	0	54	56922	2:9,3:44,69:1	1:30,2:54,5:11,6:50,9:56,10:57,11:66,13:48,23:106,31:29,32:7,33:7,34:44,42:20,43:20
+step	8	2	321	338416	0:30,2:57,3:192,8:8,9:1,55:6,67:13,68:1,69:6,73:3,75:1,108:2,109:1	1:166,3:43,4:51,5:78,6:300,9:333,10:320,11:412,12:332,13:294,21:329,22:329,23:529,31:167,32:68,33:68,34:289,35:23,36:23,41:41,42:107,43:107
+step	8	3	396	417130	0:13,2:9,3:60,11:246,50:8,53:1,54:9,55:3,69:4,78:41,108:1,113:1	1:187,3:32,4:75,5:84,6:372,9:417,10:417,11:499,12:404,13:367,21:392,22:392,23:702,31:130,32:67,33:67,34:348,35:27,36:27,41:40,42:150,43:150
+step	8	8	28	29752	2:20,8:3,67:5	1:15,3:2,4:1,5:5,6:25,9:30,10:27,11:31,12:29,13:22,21:29,22:29,23:48,31:17,32:5,33:5,34:25,35:1,36:1,41:3,42:5,43:5
+step	8	9	36	38152	69:25,73:11	1:18,3:32,4:6,5:9,6:35,9:40,10:17,11:47,12:36,13:29,21:36,22:36,23:31,32:8,33:8,34:33,35:2,36:2,41:2,42:4,43:4
+step	8	11	339	356671	3:2,11:52,12:194,27:55,36:11,45:11,50:1,54:1,60:4,62:2,78:6	1:174,3:10,4:55,5:66,6:321,9:358,10:357,11:411,12:346,13:316,21:279,22:279,23:649,31:36,32:48,33:48,34:295,35:22,36:22,41:24,42:173,43:173
+step	8	12	303	319225	11:1,12:43,15:38,21:12,22:150,27:11,29:14,30:1,36:6,38:14,45:2,60:1,63:8,86:2	1:146,3:30,4:37,5:64,6:286,9:324,10:304,11:396,12:312,13:276,21:122,22:122,23:547,31:32,32:44,33:44,34:256,35:18,36:18,41:13,42:155,43:155
+step	8	14	49	52117	12:6,21:1,22:8,29:7,38:23,86:2,94:2	1:20,5:2,6:46,9:49,10:55,11:62,13:43,23:72,31:35,32:4,33:4,34:39,35:2,36:2,42:4,43:4
+step	8	15	52	54888	12:11,21:5,22:30,29:1,36:1,39:4	1:28,2:52,5:13,6:50,9:54,10:53,11:66,12:3,13:50,23:90,31:28,32:7,33:7,34:46,35:4,36:4,42:34,43:34
+step	8	17	44	46350	12:1,14:2,17:9,20:3,22:3,23:17,28:2,29:1,38:1,52:2,66:3	1:26,4:5,5:10,6:41,9:49,10:46,11:52,12:45,13:40,21:10,22:10,23:76,31:32,32:11,33:11,34:32,41:2,42:21,43:21
+step	8	20	28	29608	11:2,12:11,29:12,36:3	1:13,5:3,6:25,9:28,10:32,11:35,13:26,23:47,31:16,32:5,33:5,34:25,35:1,36:1,42:3,43:3
+step	8	21	51	93365	12:13,15:4,21:1,22:20,27:3,38:1,39:6,45:2,63:1	1:47,3:7,4:19,5:18,6:78,9:97,10:91,11:109,12:4,13:86,22:51,23:164,25:51,26:51,31:101,32:14,33:14,34:64,35:5,36:5,39:51,40:228,42:55,43:55
+step	8	22	185	336750	12:8,15:5,17:22,21:1,22:12,23:53,24:9,27:4,28:19,29:2,31:11,38:3,39:5,52:19,66:12	1:163,3:22,4:54,5:47,6:291,9:336,10:334,11:405,12:14,13:293,21:1,22:186,23:592,25:185,26:185,31:378,32:65,33:65,34:247,35:23,36:23,39:185,40:839,42:169,43:169
+step	8	23	40	65944	12:1,14:2,15:1,17:11,20:1,21:1,22:6,24:4,28:5,29:1,31:2,39:1,52:3,66:1	1:32,4:14,5:9,6:58,9:65,10:72,11:77,12:7,13:60,23:120,31:66,32:5,33:5,34:55,35:2,36:2,39:40,40:117,42:30,43:30
+step	8	24	23	53576	2:1,3:1,25:12,26:4,32:1,43:3,68:1	1:25,4:11,5:9,6:47,9:54,10:50,11:67,12:3,13:51,14:23,15:92,16:92,21:3,22:3,23:83,31:42,32:7,33:7,34:44,35:1,36:1,42:3,43:3
+step	8	25	44	46145	0:1,2:1,25:11,32:8,43:19,99:4	1:24,4:7,5:8,6:41,9:48,10:46,11:56,12:44,13:35,21:43,22:43,23:83,32:8,33:8,34:44,35:2,36:2,41:7,42:25,43:25
+step	8	26	37	39363	2:3,3:27,9:3,55:4	1:21,5:4,6:36,9:39,10:38,11:53,12:1,13:36,21:1,22:1,23:52,32:5,33:5,34:36,35:2,36:2,42:11,43:11
+step	8	27	84	88213	11:10,12:64,36:6,45:2,50:1,54:1	1:44,2:84,5:23,6:77,9:86,10:91,11:101,12:1,13:79,23:155,31:52,32:12,33:12,34:72,35:3,36:3,42:53,43:53
+step	8	28	26	27523	12:1,17:4,22:5,23:5,24:1,31:6,39:3,45:1	1:8,2:26,5:21,6:25,9:28,10:28,11:29,13:24,23:49,31:52,32:1,33:1,34:23,42:14,43:14
+step	8	29	64	151697	2:48,8:6,9:2,67:1,68:2,73:4,109:1	1:70,3:40,4:15,5:47,6:133,9:155,10:113,11:181,12:6,13:138,14:64,15:256,16:256,21:5,22:5,23:197,31:20,32:25,33:25,34:119,35:8,36:8,41:1,42:5,43:5
+step	8	30	7	7509	21:3,36:1,86:3	1:3,5:1,6:7,9:7,10:7,11:10,13:7,23:9,32:3,33:3,34:5
+step	8	31	13	13628	14:1,15:1,20:1,22:3,23:4,24:2,66:1	1:10,4:2,6:13,9:14,10:13,11:16,12:14,13:10,23:26,31:20,32:5,33:5,34:9,35:1,36:1,42:5,43:5
+step	8	32	11	11578	2:3,25:7,87:1	1:3,2:11,6:11,9:11,10:11,11:15,13:8,23:22,32:1,33:1,34:12,42:6,43:6
+step	8	34	36	38166	2:33,9:3	1:20,5:4,6:36,9:38,10:37,11:47,12:2,13:35,21:2,22:2,23:47,32:9,33:9,34:31,35:1,36:1
+step	8	36	37	38680	21:21,45:5,63:4,86:4,94:3	1:24,3:15,4:3,5:9,6:34,9:39,10:28,11:47,12:38,13:30,21:11,22:11,23:62,32:7,33:7,34:32,35:1,36:1,42:18,43:18
+step	8	38	86	202908	2:36,3:29,9:1,55:2,67:1,68:1,69:11,73:4,75:1	1:100,3:59,4:13,5:54,6:181,9:205,10:147,11:238,12:4,13:184,14:86,15:344,16:344,21:4,22:4,23:221,31:13,32:32,33:32,34:166,35:7,36:7,42:15,43:15
+step	8	39	16	16861	12:2,15:3,22:8,29:1,38:2	1:9,3:6,4:2,5:3,6:14,9:16,10:14,11:21,12:16,13:15,21:3,22:3,23:26,31:7,32:1,33:1,34:15,35:1,36:1,42:5,43:5
+step	8	41	2	2143	73:2	1:1,3:2,4:1,6:1,9:3,11:2,12:2,13:2,21:2,22:2,23:4,34:1,35:1,36:1
+step	8	43	29	30561	2:1,11:3,26:1,34:1,43:2,44:8,49:5,78:1,88:6,99:1	1:16,4:1,5:4,6:28,9:31,10:32,11:38,12:30,13:29,21:30,22:30,23:50,32:2,33:2,34:29,35:2,36:2,41:1,42:10,43:10
+step	8	44	8	8437	12:1,17:5,20:1,88:1	1:4,5:2,6:6,9:10,10:8,11:11,12:8,13:7,21:5,22:5,23:15,32:2,33:2,34:9,35:2,36:2,41:1,42:6,43:6
+step	8	45	40	78947	11:6,12:18,27:11,29:3,60:1,78:1	1:41,4:14,5:14,6:67,9:77,10:79,11:95,12:3,13:67,22:40,23:132,25:40,26:40,31:82,32:20,33:20,34:64,35:6,36:6,39:40,40:200,42:30,43:30
+step	8	46	1	1067	45:1	3:1,6:1,9:1,11:2,12:1,13:1,34:1
+step	8	49	9	9544	3:1,11:8	1:3,5:2,6:9,9:9,10:9,11:11,13:9,23:17,32:2,33:2,34:8,35:1,36:1,42:2,43:2
+step	8	50	15	15661	45:10,54:3,60:2	1:9,3:3,4:3,5:5,6:15,9:15,10:15,11:20,12:15,13:13,21:10,22:10,23:30,31:2,32:1,33:1,34:12,35:1,36:1,42:4,43:4
+step	8	52	24	25235	12:3,17:21	1:8,2:24,5:11,6:24,9:25,10:26,11:31,12:1,13:21,23:43,31:46,32:8,33:8,34:18,42:16,43:16
+step	8	53	1	1062	50:1	9:1,10:1,11:1,13:1,23:2,42:2,43:2
+step	8	54	35	69530	0:4,3:8,11:14,50:1,69:1,78:5,108:1,113:1	1:33,4:16,5:8,6:58,9:70,10:71,11:80,12:1,13:60,21:1,22:36,23:117,25:35,26:35,31:73,32:11,33:11,34:57,35:4,36:4,39:35,40:175,42:22,43:22
+step	8	55	30	31520	54:18,69:10,113:2	1:18,3:20,4:3,5:9,6:29,9:31,10:21,11:38,12:31,13:28,21:31,22:31,23:43,31:2,32:4,33:4,34:26,41:3,42:7,43:7
+step	8	60	8	8477	45:6,54:2	1:4,2:8,5:1,6:8,9:8,10:8,11:9,12:1,13:8,21:1,22:1,23:15,31:3,32:2,33:2,34:6,41:1,42:7,43:7
+step	8	62	6	6531	36:4,50:1,94:1	1:2,6:6,9:6,10:7,11:7,13:5,23:9,32:2,33:2,34:4,42:2,43:2
+step	8	63	13	13609	21:10,45:3	1:3,2:13,5:3,6:13,9:15,10:13,11:17,13:13,23:20,31:2,32:1,33:1,34:8,35:1,36:1,42:8,43:8
+step	8	66	23	53567	2:3,25:11,32:2,34:3,67:1,68:2,87:1	1:25,4:11,5:11,6:48,9:51,10:50,11:65,12:3,13:53,14:23,15:92,16:92,21:3,22:3,23:96,31:43,32:7,33:7,34:40,35:3,36:3,42:6,43:6
+step	8	67	34	36049	2:33,8:1	1:13,2:34,5:10,6:33,9:36,10:39,11:40,13:29,23:63,31:34,32:5,33:5,34:33,35:1,36:1,42:5,43:5
+step	8	68	21	22354	9:19,41:1,73:1	1:7,5:3,6:20,9:21,10:24,11:27,13:22,23:18,32:4,33:4,34:20
+step	8	69	85	170408	0:6,2:28,3:43,67:3,69:2,73:2,75:1	1:83,3:2,4:44,5:30,6:154,9:173,10:169,11:201,12:2,13:155,21:2,22:87,23:287,25:85,26:85,31:181,32:38,33:38,34:135,35:6,36:6,39:85,40:425,42:32,43:32
+step	8	73	46	92422	2:29,8:5,67:10,73:1,109:1	1:45,3:4,4:26,5:8,6:82,9:91,10:90,11:112,12:3,13:73,21:3,22:49,23:156,25:46,26:46,31:97,32:25,33:25,34:80,35:2,36:2,39:46,40:230,41:1,42:6,43:6
+step	8	75	14	14947	9:2,55:12	1:7,5:4,6:14,9:15,10:16,11:18,13:14,23:19,31:5,32:2,33:2,34:14,42:1,43:1
+step	8	78	54	56469	3:10,11:42,50:1,54:1	1:28,2:54,5:9,6:51,9:55,10:59,11:67,13:50,23:103,31:17,32:11,33:11,34:47,35:2,36:2,42:22,43:22
+step	8	86	22	51393	69:14,73:8	1:25,3:14,4:2,5:18,6:45,9:50,10:36,11:58,12:1,13:47,14:22,15:88,16:88,21:1,22:1,23:23,32:8,33:8,34:42,35:3,36:3
+step	8	87	2	2057	25:2	1:2,4:1,5:1,6:1,9:2,10:3,11:2,12:2,13:2,21:2,22:2,23:2,34:2
+step	8	88	7	7406	11:3,43:1,44:3	1:2,2:7,5:2,6:5,9:7,10:8,11:7,13:6,23:14,32:2,33:2,34:6,42:2,43:2
+step	8	94	8	19323	73:6,98:2	1:8,3:5,4:1,5:6,6:17,9:21,10:18,11:23,13:18,14:8,15:32,16:32,23:30,32:4,33:4,34:19,35:4,36:4
+step	8	98	2	3977	8:1,109:1	1:2,4:1,6:4,9:4,10:4,11:4,13:4,22:2,23:6,25:2,26:2,31:4,32:1,33:1,34:4,39:2,40:10
+step	8	99	5	5260	3:1,25:1,43:3	1:3,2:5,6:5,9:5,10:6,11:7,13:5,23:10,32:1,33:1,34:5,35:1,36:1,42:1,43:1
+step	8	103	1	1025	73:1	1:1,9:1,10:1,11:1,13:1,23:2,32:1,33:1,34:1
+step	8	108	4	4230	69:4	1:1,2:4,5:2,6:4,9:4,10:4,11:6,13:4,23:8,31:3,32:1,33:1,34:3
+step	8	109	4	4245	8:4	1:3,2:4,5:2,6:4,9:4,10:6,11:5,13:4,23:8,31:6,32:1,33:1,34:5
+step	8	113	4	4185	54:2,69:2	1:1,2:4,5:1,6:4,9:5,10:5,11:6,12:1,13:4,21:1,22:1,23:8,31:2,32:2,33:2,34:3,42:4,43:4
+step	9	2	18	18940	2:3,3:12,8:1,55:1,69:1	1:10,4:9,5:1,6:17,9:19,10:20,11:23,12:18,13:18,21:11,22:11,23:34,31:6,32:3,33:3,34:16,35:1,36:1,42:7,43:7
+step	9	3	48	50796	2:1,3:4,11:35,50:3,53:3,54:1,69:1	1:26,4:27,5:3,6:46,9:49,10:55,11:60,12:50,13:45,21:32,22:32,23:87,31:24,32:8,33:8,34:45,35:1,36:1,41:3,42:23,43:23
+step	9	8	5	5314	2:3,8:2	1:3,4:2,6:5,9:6,10:5,11:8,12:5,13:5,21:4,22:4,23:10,32:2,33:2,34:5
+step	9	11	116	122763	3:1,11:23,12:86,36:1,45:1,62:4	1:61,3:1,4:43,5:3,6:106,9:118,10:124,11:145,12:120,13:106,21:45,22:45,23:221,31:41,32:22,33:22,34:112,35:3,36:3,41:9,42:77,43:77
+step	9	12	471	496740	11:2,12:104,21:26,22:292,23:15,30:17,36:5,45:2,62:5,89:1,104:2	1:232,3:126,4:105,5:32,6:440,9:495,10:433,11:595,12:494,13:446,21:69,22:69,23:863,31:203,32:96,33:96,34:420,35:24,36:24,41:9,42:286,43:286
+step	9	14	203	216283	12:36,21:14,22:102,36:9,39:38,45:1,46:3	1:94,4:83,5:11,6:191,9:213,10:209,11:261,12:11,13:190,21:1,22:1,23:380,31:123,32:38,33:38,34:178,35:8,36:8,42:118,43:118
+step	9	17	279	293219	12:4,14:40,17:70,20:17,22:13,23:131,30:1,36:1,62:1,104:1	1:137,4:31,5:54,6:263,9:288,10:299,11:350,12:294,13:262,21:43,22:43,23:527,31:329,32:52,33:52,34:237,35:16,36:16,41:4,42:149,43:149
+step	9	20	102	109978	11:1,12:93,36:8	1:49,4:34,5:6,6:99,9:111,10:104,11:131,12:4,13:100,23:190,31:78,32:11,33:11,34:98,35:7,36:7,42:67,43:67
+step	9	21	133	223328	12:25,21:2,22:85,30:2,36:2,39:16,45:1	1:105,3:47,4:24,5:21,6:193,9:223,10:194,11:266,12:11,13:193,22:133,23:388,25:133,26:133,31:235,32:36,33:36,34:179,35:15,36:15,39:133,40:529,42:124,43:124
+step	9	22	592	1056780	12:15,14:34,17:133,20:30,21:3,22:33,23:256,30:4,31:78,39:5,45:1	1:498,3:99,4:120,5:143,6:960,9:1060,10:993,11:1249,12:62,13:949,21:1,22:593,23:1885,25:592,26:592,31:1215,32:157,33:157,34:883,35:55,36:55,39:592,40:2612,42:566,43:566
+step	9	23	441	849799	12:19,14:106,17:101,20:49,22:29,23:33,30:15,31:68,36:1,39:10,62:10	1:413,4:96,5:199,6:771,9:856,10:872,11:1029,12:36,13:776,21:2,22:2,23:1516,31:626,32:125,33:125,34:665,35:58,36:58,39:441,40:1391,42:437,43:437
+step	9	25	1	1064	43:1	1:1,6:1,9:1,10:1,11:2,12:1,13:1,21:1,22:1,32:1,33:1,34:1
+step	9	30	43	47029	21:32,36:9,46:2	1:24,4:16,6:40,9:47,10:44,11:57,12:1,13:41,23:79,31:17,32:5,33:5,34:34,35:2,36:2,42:26,43:26
+step	9	31	122	128690	12:5,14:23,17:35,20:6,22:1,23:43,31:6,62:3	1:60,4:17,5:24,6:118,9:128,10:125,11:158,12:130,13:115,21:5,22:5,23:220,31:193,32:23,33:23,34:114,35:4,36:4,41:1,42:75,43:75
+step	9	36	58	61130	21:48,45:10	1:38,3:47,4:16,6:55,9:62,10:36,11:74,12:62,13:55,21:10,22:10,23:101,31:3,32:13,33:13,34:50,35:4,36:4,41:2,42:27,43:27
+step	9	39	68	71801	12:16,21:6,22:36,30:5,36:1,39:2,62:1,89:1	1:37,3:37,4:13,5:6,6:65,9:72,10:47,11:88,12:72,13:64,21:1,22:1,23:118,31:58,32:9,33:9,34:53,35:1,36:1,42:41,43:41
+step	9	43	7	7236	43:1,44:6	1:5,4:4,6:7,9:8,10:7,11:9,12:7,13:7,21:6,22:6,23:12,32:2,33:2,34:8,42:2,43:2
+step	9	44	12	12447	12:1,17:9,20:1,44:1	1:5,4:5,5:1,6:11,9:12,10:13,11:13,12:12,13:10,21:4,22:4,23:22,32:3,33:3,34:11,35:1,36:1,42:8,43:8
+step	9	45	21	42405	11:2,12:16,45:1,53:1,54:1	1:21,3:3,4:3,5:5,6:37,9:45,10:40,11:47,12:2,13:38,22:21,23:74,25:21,26:21,31:47,32:5,33:5,34:35,35:5,36:5,39:21,40:107,42:32,43:32
+step	9	46	5	5253	21:3,45:2	1:2,3:5,6:5,9:5,10:3,11:5,12:5,13:5,23:7,32:3,33:3,34:4,35:2,36:2,42:4,43:4
+step	9	50	7	7387	45:5,54:2	1:5,3:4,6:7,9:7,10:4,11:8,12:7,13:7,21:1,22:1,23:13,34:5,41:1,42:6,43:6
+step	9	53	5	5567	50:4,55:1	1:1,4:3,6:5,9:5,10:6,11:8,13:5,23:10,31:6,32:3,33:3,34:4,42:5,43:5
+step	9	54	9	17949	11:7,50:1,53:1	1:9,4:3,5:2,6:14,9:19,10:18,11:21,12:1,13:16,22:9,23:34,25:9,26:9,31:19,32:5,33:5,34:17,35:1,36:1,39:9,40:45,42:9,43:9
+step	9	55	3	3188	54:3	1:2,3:1,4:1,5:1,6:3,9:3,10:2,11:3,12:3,13:3,21:1,22:1,23:6,34:3,42:3,43:3
+step	9	62	23	24883	36:23	1:9,4:4,6:22,9:23,10:24,11:27,12:3,13:23,21:1,22:1,23:41,31:4,32:6,33:6,34:15,35:1,36:1,42:14,43:14
+step	9	69	2	4052	3:2	1:2,6:4,9:4,10:5,11:5,13:4,22:2,23:7,25:2,26:2,31:4,32:1,33:1,34:4,39:2,40:10,42:2,43:2
+step	9	89	2	2250	45:2	1:2,4:1,6:2,9:2,10:2,11:3,13:2,23:5,34:2,42:2,43:2
+step	9	104	3	3248	21:3	4:1,6:3,9:3,10:3,11:3,13:3,23:6,34:3,42:1,43:1
+step	10	11	13	13646	11:1,12:12	1:6,4:2,5:5,6:12,9:14,10:13,11:18,12:14,13:12,21:2,22:2,23:23,31:16,32:1,33:1,34:10,35:3,36:3,41:1,42:9,43:9
+step	10	12	206	217895	11:3,12:40,15:15,21:6,22:136,27:3,30:1,36:1,45:1	1:91,3:3,4:51,5:57,6:194,9:221,10:216,11:265,12:218,13:194,21:34,22:34,23:332,31:128,32:35,33:35,34:164,35:14,36:14,41:5,42:59,43:59
+step	10	14	1	1260	22:1	1:1,6:1,9:1,10:1,11:1,13:1,23:2,34:1
+step	10	15	53	56014	12:7,21:1,22:36,36:1,39:7,45:1	1:27,2:53,5:12,6:52,9:55,10:56,11:69,12:1,13:52,23:92,31:22,32:12,33:12,34:44,35:4,36:4,42:5,43:5
+step	10	17	640	673356	12:15,14:3,15:2,17:163,20:1,21:1,22:23,23:362,24:1,27:3,28:49,36:1,52:16	1:331,4:145,5:128,6:604,9:666,10:665,11:792,12:665,13:610,21:94,22:94,23:1096,31:416,32:110,33:110,34:554,35:36,36:36,41:5,42:66,43:66
+step	10	20	1	1047	36:1	1:1,5:1,6:1,9:1,10:2,11:1,13:1,23:2,31:2,34:1,42:1,43:1
+step	10	21	31	55524	12:7,15:3,21:1,22:13,27:1,30:2,39:4	1:26,3:2,4:10,5:13,6:52,9:54,10:54,11:63,12:1,13:51,22:31,23:89,25:31,26:31,31:58,32:16,33:16,34:40,35:3,36:3,39:31,40:137,42:16,43:16
+step	10	22	371	682382	12:5,14:2,15:4,17:68,20:5,22:17,23:156,27:2,28:33,31:41,39:4,45:1,52:33	1:330,3:3,4:138,5:108,6:589,9:687,10:699,11:805,12:23,13:597,21:3,22:374,23:1193,25:371,26:371,31:790,32:113,33:113,34:544,35:38,36:38,39:371,40:1702,42:93,43:93
+step	10	23	756	1570546	12:38,14:27,15:25,17:222,20:15,21:2,22:64,23:82,27:7,28:118,30:3,31:91,39:11,45:1,52:47,62:3	1:755,4:358,5:137,6:1422,9:1575,10:1570,11:1872,12:62,13:1409,21:3,22:3,23:2426,31:526,32:255,33:255,34:1235,35:89,36:89,39:756,40:2214,42:152,43:152
+step	10	27	16	16922	11:1,12:15	1:8,2:16,5:5,6:15,9:17,10:17,11:19,13:16,23:25,31:8,32:1,33:1,34:14,35:2,36:2
+step	10	28	211	222572	12:7,17:43,22:11,23:116,31:28,39:6	1:106,2:211,5:79,6:205,9:222,10:229,11:259,12:6,13:196,21:1,22:1,23:388,31:109,32:39,33:39,34:176,35:14,36:14,42:13,43:13
+step	10	30	1	1054	46:1	1:1,5:1,9:1,10:1,11:1,23:2,34:1,42:1,43:1
+step	10	31	166	175286	12:2,14:1,15:1,17:44,22:6,23:88,28:11,31:8,52:5	1:76,4:46,5:30,6:155,9:171,10:173,11:208,12:171,13:152,21:1,22:1,23:289,31:206,32:24,33:24,34:140,35:4,36:4,42:19,43:19
+step	10	36	10	10531	21:7,45:2,60:1	1:2,3:4,4:1,5:4,6:8,9:11,10:9,11:10,12:13,13:10,23:21,31:5,34:8,42:6,43:6
+step	10	39	39	40958	12:12,15:3,21:1,22:20,39:2,63:1	1:19,3:1,4:9,5:14,6:36,9:42,10:38,11:46,12:41,13:37,23:65,31:46,32:5,33:5,34:32,35:2,36:2,42:4,43:4
+step	10	45	14	28025	11:1,12:10,36:1,62:1,78:1	1:13,4:4,5:9,6:26,9:27,10:28,11:35,13:25,22:14,23:48,25:14,26:14,31:33,32:2,33:2,34:27,35:2,36:2,39:14,40:70,42:8,43:8
+step	10	46	1	1052	21:1	3:1,6:1,9:1,10:1,11:1,12:1,13:1,23:2,32:1,33:1,34:1,42:2,43:2
+step	10	50	1	1032	54:1	6:1,9:1,10:1,11:1,12:1,13:1,23:2,31:2,34:1
+step	10	52	101	106085	12:9,17:92	1:56,2:101,5:38,6:93,9:105,10:104,11:136,12:3,13:98,23:187,31:90,32:21,33:21,34:89,35:6,36:6,42:5,43:5
+step	10	54	1	1931	11:1	1:1,4:1,6:2,9:2,10:2,11:2,13:2,22:1,23:3,25:1,26:1,31:3,34:2,39:1,40:5
+step	10	60	1	1063	45:1	1:1,2:1,9:1,10:1,11:1,23:2,32:1,33:1,34:1
+step	10	62	1	1076	36:1	1:1,5:1,9:2,10:1,11:1,13:1,23:2,34:1,42:1,43:1
+step	10	63	1	1061	21:1	2:1,5:1,6:1,9:1,10:1,11:2,13:1,23:1,34:1
+step	10	78	1	1032	11:1	2:1,9:1,10:1,11:1,23:1,31:2,34:1
+step	11	2	25	26276	2:4,3:18,9:1,69:2	1:12,3:1,4:2,5:6,6:22,9:29,10:27,11:35,12:25,13:23,21:25,22:25,23:42,31:11,32:6,33:6,34:24,35:1,36:1,41:3,42:6,43:6
+step	11	3	25	26373	2:1,3:6,11:16,55:1,69:1	1:13,4:4,5:8,6:22,9:27,10:30,11:34,12:26,13:24,21:26,22:26,23:37,31:5,32:5,33:5,34:22,41:2,42:4,43:4
+step	11	4	1	2438	8:1	1:1,5:1,6:2,9:2,10:3,11:2,13:2,14:1,15:4,16:4,23:4,35:1,36:1
+step	11	8	2	2107	2:1,8:1	1:1,4:1,6:2,9:2,10:2,11:2,12:2,13:2,21:2,22:2,23:4,34:2
+step	11	9	2	2034	69:2	1:1,5:1,6:2,9:2,10:2,11:2,12:2,13:2,21:2,22:2,23:4,31:2,34:2
+step	11	11	11	11469	11:2,12:7,29:1,50:1	1:7,4:2,5:3,6:10,9:11,10:12,11:12,12:12,13:9,21:11,22:11,23:20,31:3,32:1,33:1,34:9
+step	11	12	277	291532	4:1,12:59,21:15,22:149,29:5,30:5,36:1,38:29,45:4,62:5,86:3,104:1	1:145,3:132,4:52,5:35,6:256,9:295,10:210,11:340,12:283,13:254,21:40,22:40,23:425,31:131,32:47,33:47,34:229,35:15,36:15,41:3,42:20,43:20
+step	11	14	241	256551	12:51,21:18,22:123,29:1,36:4,38:9,39:31,46:3,86:1	1:128,4:45,5:82,6:234,9:263,10:251,11:308,12:5,13:232,23:332,31:78,32:38,33:38,34:200,35:16,36:16,42:8,43:8
+step	11	17	377	396478	12:6,14:52,17:87,20:13,22:8,23:123,24:51,29:2,30:3,38:4,62:1,66:27	1:180,4:18,5:92,6:361,9:392,10:400,11:476,12:390,13:353,21:55,22:55,23:651,31:320,32:67,33:67,34:315,35:18,36:18,41:5,42:24,43:24
+step	11	20	93	99655	12:81,29:1,36:11	1:44,4:15,5:36,6:84,9:99,10:96,11:121,12:1,13:92,21:1,22:1,23:127,31:41,32:17,33:17,34:79,35:9,36:9,42:8,43:8
+step	11	21	91	152948	12:15,21:3,22:47,29:4,36:1,38:6,39:14,62:1	1:73,3:36,4:44,5:14,6:138,9:153,10:138,11:176,12:3,13:138,21:1,22:92,23:239,25:91,26:91,31:162,32:21,33:21,34:118,35:7,36:7,39:91,40:366,42:6,43:6
+step	11	22	436	789575	12:15,14:28,17:76,20:14,22:22,23:185,24:22,29:1,31:49,38:2,39:6,62:1,66:14,89:1	1:370,3:124,4:143,5:126,6:712,9:783,10:704,11:936,12:24,13:707,21:1,22:437,23:1354,25:436,26:436,31:918,32:134,33:134,34:611,35:41,36:41,39:436,40:1979,42:53,43:53
+step	11	23	470	893039	12:13,14:113,17:115,20:37,21:3,22:21,23:16,24:46,29:4,30:12,31:57,38:6,39:7,62:1,66:19	1:431,4:78,5:182,6:793,9:899,10:938,11:1075,12:22,13:790,21:2,22:2,23:1403,31:540,32:155,33:155,34:721,35:45,36:45,39:470,40:1435,42:42,43:42
+step	11	24	78	184706	2:5,3:11,25:27,26:1,43:34	1:90,4:52,5:35,6:167,9:186,10:175,11:224,12:5,13:165,14:78,15:312,16:312,21:4,22:4,23:328,31:63,32:31,33:31,34:159,35:11,36:11,42:6,43:6
+step	11	25	12	12670	25:4,43:8	1:6,4:1,5:2,6:12,9:12,10:14,11:17,12:12,13:12,21:12,22:12,23:24,32:3,33:3,34:13,41:1,42:2,43:2
+step	11	26	1	995	2:1	5:1,6:1,9:1,10:1,11:1,13:1,23:2,32:1,33:1,34:1
+step	11	29	19	44560	2:14,8:2,73:2,98:1	1:22,3:2,4:8,5:11,6:40,9:43,10:42,11:50,12:1,13:42,14:19,15:76,16:76,23:78,31:26,32:7,33:7,34:41,35:3,36:3
+step	11	30	29	30939	21:17,36:6,46:6	1:14,4:5,5:12,6:29,9:33,10:29,11:35,13:26,23:20,31:8,32:5,33:5,34:23,42:5,43:5
+step	11	31	131	137754	12:3,14:16,17:29,20:8,22:7,23:46,24:9,31:2,38:3,39:1,66:7	1:72,4:6,5:26,6:123,9:135,10:141,11:162,12:135,13:124,23:231,31:180,32:22,33:22,34:107,35:11,36:11,42:10,43:10
+step	11	34	1	1032	41:1	6:1,9:1,10:1,11:1,13:1,34:1
+step	11	36	41	43168	21:26,45:9,54:1,86:3,94:2	1:17,3:37,4:5,5:10,6:40,9:43,10:25,11:50,12:43,13:35,21:8,22:8,23:41,31:7,32:7,33:7,34:31,35:2,36:2,41:1,42:6,43:6
+step	11	38	53	124381	2:15,3:28,55:1,69:6,73:3	1:61,3:9,4:18,5:25,6:114,9:126,10:117,11:143,12:4,13:110,14:53,15:212,16:212,21:4,22:4,23:191,31:24,32:24,33:24,34:94,35:9,36:9,41:1,42:8,43:8
+step	11	39	66	69150	12:15,21:4,22:33,29:1,30:3,38:5,39:1,45:1,62:2,86:1	1:32,3:31,4:9,5:8,6:61,9:68,10:55,11:86,12:71,13:61,23:100,31:60,32:7,33:7,34:48,35:5,36:5,42:3,43:3
+step	11	41	1	1030	73:1	1:1,3:1,6:1,9:1,11:2,12:1,13:1,21:1,22:1,34:1
+step	11	43	11	11723	11:2,43:3,44:6	1:2,4:3,5:3,6:10,9:11,10:12,11:14,12:11,13:11,21:11,22:11,23:21,32:1,33:1,34:10,35:1,36:1,41:1,42:2,43:2
+step	11	44	2	2177	17:2	1:2,6:2,9:2,10:2,11:2,12:2,13:2,21:2,22:2,23:4,34:2,35:1,36:1,41:1,42:1,43:1
+step	11	45	21	41897	11:1,12:13,29:3,36:2,45:1,62:1	1:19,3:1,4:7,5:3,6:37,9:42,10:42,11:48,12:1,13:39,22:21,23:67,25:21,26:21,31:44,32:5,33:5,34:32,35:2,36:2,39:21,40:105,42:3,43:3
+step	11	46	9	9484	21:4,45:5	1:4,3:9,4:2,5:2,6:9,9:9,10:5,11:13,12:9,13:9,23:8,32:1,33:1,34:7
+step	11	54	1	1986	11:1	1:1,4:1,6:1,9:2,10:2,11:3,13:2,22:1,23:4,25:1,26:1,31:2,34:2,39:1,40:5
+step	11	55	2	2136	54:2	6:2,9:2,10:2,11:2,12:2,13:2,21:2,22:2,23:2,32:1,33:1,34:1
+step	11	62	16	17589	36:16	1:11,4:1,5:8,6:15,9:17,10:16,11:22,13:17,23:18,31:11,32:1,33:1,34:12,35:2,36:2
+step	11	66	44	102980	2:8,8:1,25:31,34:1,73:1,87:2	1:47,4:28,5:20,6:91,9:111,10:100,11:122,12:4,13:95,14:44,15:176,16:176,21:4,22:4,23:182,31:40,32:25,33:25,34:77,35:3,36:3,41:1,42:4,43:4
+step	11	69	8	16033	2:2,3:3,9:1,69:2	1:8,4:3,5:4,6:16,9:16,10:18,11:20,12:1,13:15,21:1,22:9,23:28,25:8,26:8,31:17,32:2,33:2,34:14,35:2,36:2,39:8,40:40,42:6,43:6
+step	11	73	6	11667	2:6	1:6,4:1,5:5,6:12,9:12,10:12,11:13,13:11,22:6,23:19,25:6,26:6,31:12,32:1,33:1,34:11,39:6,40:30
+step	11	86	7	16623	69:3,73:4	1:7,3:1,4:4,5:2,6:14,9:18,10:16,11:21,12:1,13:14,14:7,15:28,16:28,21:1,22:1,23:30,32:1,33:1,34:14,42:6,43:6
+step	11	89	1	1018	45:1	4:1,6:1,9:1,10:1,11:1,13:1,23:2,31:2,34:1
+step	11	94	2	4706	98:2	1:2,4:1,5:2,6:5,9:5,10:4,11:5,13:6,14:2,15:8,16:8,23:9,31:1,34:4
+step	11	98	1	1953	8:1	1:1,4:1,6:2,9:2,10:2,11:3,13:1,22:1,23:4,25:1,26:1,31:2,39:1,40:5
+step	11	104	1	1051	21:1	1:1,4:1,6:1,9:1,10:1,11:1,13:1,23:2,34:1
+step	12	0	41	43212	2:9,3:26,55:2,69:1,73:1,74:2	1:23,2:41,5:13,6:40,9:43,10:42,11:52,12:2,13:38,21:2,22:2,23:68,31:7,32:8,33:8,34:35,42:9,43:9
+step	12	2	125	130286	0:21,2:14,3:44,5:1,10:1,26:1,67:4,74:26,75:4,100:6,108:1,109:1,121:1	1:63,3:2,4:9,5:32,6:112,9:127,10:134,11:146,12:128,13:111,20:11,21:128,22:128,23:203,31:24,32:18,33:18,34:109,35:9,36:9,41:8,42:27,43:27
+step	12	3	167	173019	0:1,2:3,3:17,11:63,47:1,50:1,53:13,67:1,69:1,72:1,74:7,75:1,78:27,80:26,113:1,115:3	1:84,4:31,5:24,6:154,9:177,10:174,11:215,12:171,13:160,20:21,21:164,22:164,23:305,31:14,32:30,33:30,34:144,35:6,36:6,41:15,42:43,43:43
+step	12	5	3	6652	6:2,83:1	1:3,4:2,5:1,6:6,9:8,10:6,11:9,13:3,17:3,18:12,23:14,31:5,32:2,33:2,34:5
+step	12	6	10	9203	8:5,59:1,83:4	1:7,3:5,6:10,9:9,10:5,11:12,13:5,19:10,23:14,32:3,33:3,34:9
+step	12	8	11	11393	2:5,8:1,67:2,83:1,100:1,103:1	1:5,4:2,5:2,6:11,9:10,10:12,11:14,12:11,13:10,20:2,21:11,22:11,23:21,31:5,32:1,33:1,34:6,41:1,42:3,43:3
+step	12	9	3	2889	10:1,42:1,69:1	1:2,3:2,5:1,6:3,9:3,10:2,11:4,12:3,13:2,20:2,21:3,22:3,23:5,34:2,42:1,43:1
+step	12	10	10	14831	3:7,10:1,55:1,75:1	1:10,3:2,5:9,6:18,9:12,10:10,11:21,13:16,20:13,22:10,23:30,24:10,25:10,26:10,27:40,28:40,29:40,30:40,31:20,32:3,33:3,34:6,35:1,36:1,42:2,43:2
+step	12	11	159	164629	11:21,12:46,17:2,27:30,29:1,36:2,45:2,51:1,62:6,78:8,80:4,89:1,95:30,115:2,116:3	1:73,3:1,4:12,5:38,6:149,9:162,10:169,11:191,12:163,13:151,20:17,21:142,22:142,23:304,31:6,32:29,33:29,34:130,35:10,36:10,41:17,42:65,43:65
+step	12	12	118	122534	12:5,13:2,15:19,17:1,21:3,22:23,23:1,27:2,30:10,38:5,45:1,62:3,63:1,64:30,95:8,105:4	1:57,4:10,5:26,6:108,9:120,10:128,11:145,12:122,13:110,20:15,21:58,22:58,23:214,31:1,32:42,33:42,34:98,35:8,36:8,41:6,42:57,43:57
+step	12	13	1	1413	14:1	1:1,5:1,6:2,9:1,10:1,11:2,13:2,20:1,22:1,23:3,24:1,25:1,26:1,27:4,28:4,29:4,30:4,31:2,34:1
+step	12	14	7	6499	12:1,71:4,110:2	1:3,6:6,9:7,10:7,11:10,12:1,13:7,20:1,23:14,32:3,33:3,34:7,35:1,36:1,42:7,43:7
+step	12	15	24	25400	12:8,17:1,22:13,23:1,38:1	1:9,2:24,5:8,6:24,9:25,10:27,11:32,13:21,23:46,31:5,32:3,33:3,34:20,35:5,36:5,42:16,43:16
+step	12	16	2	5388	20:2	1:2,5:2,6:5,9:6,10:6,11:6,13:5,20:4,23:11,24:2,27:8,28:8,29:8,30:8,34:6,42:4,43:4
+step	12	17	64	66983	12:1,14:2,15:2,17:4,20:1,22:5,23:16,24:8,27:1,28:4,52:1,64:2,66:7,79:5,95:1,106:4	1:26,4:21,5:7,6:60,9:65,10:67,11:83,12:64,13:59,20:3,21:30,22:30,23:115,31:32,32:8,33:8,34:55,35:8,36:8,41:5,42:22,43:22
+step	12	20	30	28090	12:2,29:1,50:1,71:16,80:1,81:3,90:4,102:2	1:14,6:29,9:28,10:27,11:38,13:27,20:3,23:58,31:2,32:4,33:4,34:25,35:1,36:1,42:17,43:17
+step	12	21	6	12477	15:1,27:1,64:2,105:1,116:1	1:5,4:3,5:1,6:11,9:12,10:11,11:14,13:11,22:6,23:22,25:6,26:6,31:13,32:1,33:1,34:7,39:6,40:32,42:6,43:6
+step	12	22	61	123337	15:1,17:2,20:1,23:5,24:3,27:3,28:13,52:2,64:2,66:4,79:12,95:1,105:1,106:11	1:56,4:29,5:14,6:109,9:123,10:120,11:155,12:2,13:111,22:61,23:218,25:61,26:61,31:130,32:24,33:24,34:102,35:6,36:6,39:61,40:308,42:42,43:42
+step	12	23	61	106674	12:2,15:1,17:4,22:4,24:11,28:18,31:2,38:2,52:5,64:1,66:2,79:5,106:4	1:53,4:28,5:4,6:99,9:112,10:105,11:124,12:4,13:94,23:182,31:32,32:18,33:18,34:85,35:5,36:5,39:61,40:151,42:13,43:13
+step	12	24	95	223382	0:9,2:1,3:3,25:10,32:21,33:10,43:10,47:6,67:7,73:1,99:13,100:2,108:2	1:109,4:46,5:10,6:196,9:225,10:221,11:268,12:8,13:201,14:95,15:380,16:380,21:4,22:4,23:354,31:37,32:34,33:34,34:177,35:7,36:7,42:17,43:17
+step	12	25	122	126813	0:2,2:2,3:5,25:8,26:3,32:6,33:4,43:48,47:17,67:2,74:3,87:3,99:18,108:1	1:54,4:18,5:23,6:115,9:124,10:122,11:156,12:123,13:111,20:6,21:123,22:123,23:212,32:21,33:21,34:108,35:8,36:8,41:15,42:35,43:35
+step	12	26	15	14267	2:1,3:2,35:1,91:11	1:6,6:14,9:14,10:11,11:18,13:15,20:3,23:27,32:3,33:3,34:9,42:5,43:5
+step	12	27	40	42133	11:7,12:28,29:4,94:1	1:19,2:40,5:8,6:38,9:41,10:43,11:51,12:3,13:37,21:3,22:3,23:71,31:11,32:9,33:9,34:35,41:1,42:23,43:23
+step	12	28	35	36921	17:2,22:6,23:6,24:15,31:1,38:1,66:3,106:1	1:19,2:35,5:20,6:34,9:38,10:38,11:46,12:3,13:35,23:64,31:39,32:8,33:8,34:30,35:1,36:1,42:2,43:2
+step	12	29	11	26503	2:2,8:1,67:4,100:4	1:11,4:7,5:4,6:26,9:27,10:25,11:30,13:24,14:11,15:44,16:44,23:44,31:7,32:6,33:6,34:24,35:1,36:1,42:4,43:4
+step	12	30	16	15371	36:2,37:3,65:7,90:4	1:6,6:15,9:12,10:16,11:18,12:2,13:16,20:5,23:29,34:14,35:1,36:1,42:11,43:11
+step	12	31	21	22093	17:1,22:1,23:4,24:7,29:1,52:1,66:6	1:10,4:14,6:19,9:21,10:25,11:32,12:21,13:19,23:38,31:12,32:3,33:3,34:15,35:2,36:2
+step	12	32	53	55491	2:4,25:36,33:12,87:1	1:26,2:53,5:23,6:49,9:55,10:55,11:70,12:5,13:49,21:5,22:5,23:91,32:14,33:14,34:43,35:2,36:2,41:1,42:6,43:6
+step	12	33	35	79170	34:13,35:3,48:8,68:4,101:4,103:1,124:2	1:39,4:21,5:2,6:75,9:77,10:78,11:101,12:1,13:69,17:35,18:140,21:1,22:1,23:118,32:15,33:15,34:70,35:2,36:2,42:7,43:7
+step	12	34	22	21083	2:5,6:5,8:1,9:1,35:10	1:11,6:22,9:22,10:22,11:29,12:1,13:18,20:6,21:1,22:1,23:29,32:4,33:4,34:14,35:1,36:1,42:1,43:1
+step	12	35	23	21305	2:14,8:2,34:1,68:5,83:1	1:10,3:6,6:21,9:22,10:20,11:31,13:19,19:23,23:34,32:2,33:2,34:15,42:7,43:7
+step	12	36	4	3963	37:2,63:1,105:1	1:4,3:2,6:4,9:4,10:4,11:4,12:5,13:3,20:2,21:3,22:3,23:8,32:1,33:1,34:2,42:3,43:3
+step	12	37	4	6047	12:2,62:2	1:4,5:2,6:8,9:5,10:5,11:9,13:8,20:5,22:4,23:12,24:4,25:4,26:4,27:16,28:16,29:16,30:16,31:8,32:1,33:1,34:5,42:3,43:3
+step	12	38	20	47117	0:5,2:1,3:4,67:6,73:1,74:1,100:1,111:1	1:22,4:6,5:3,6:43,9:46,10:47,11:55,12:3,13:43,14:20,15:80,16:80,21:3,22:3,23:70,31:7,32:9,33:9,34:37,35:3,36:3,41:1,42:6,43:6
+step	12	39	1	1063	22:1	1:1,4:1,6:1,9:1,10:1,11:1,12:1,13:1,23:2,31:2
+step	12	41	2	1837	42:2	1:2,3:1,6:2,9:2,10:2,11:2,12:2,13:1,20:2,21:2,22:2,23:2,34:2
+step	12	42	4	5833	2:4	1:4,5:4,6:6,9:5,10:4,11:8,13:7,20:5,22:4,23:12,24:4,25:4,26:4,27:16,28:16,29:16,30:16,31:8,34:5
+step	12	43	143	149269	3:3,11:7,25:2,26:1,43:12,44:35,47:2,49:2,78:5,80:5,88:30,99:10,112:29	1:63,4:12,5:28,6:135,9:152,10:155,11:176,12:146,13:135,20:4,21:143,22:143,23:254,32:18,33:18,34:126,35:9,36:9,41:14,42:34,43:34
+step	12	44	78	81413	11:1,12:5,17:13,20:2,27:2,44:8,49:1,52:11,54:1,62:1,79:20,88:5,95:2,112:6	1:48,4:4,5:21,6:73,9:80,10:84,11:98,12:81,13:76,20:4,21:76,22:76,23:146,32:18,33:18,34:76,35:5,36:5,41:7,42:30,43:30
+step	12	45	6	11718	27:1,29:1,78:1,95:3	1:6,4:3,5:1,6:11,9:12,10:11,11:15,12:1,13:11,21:1,22:7,23:21,25:6,26:6,31:13,32:2,33:2,34:10,39:6,40:30,42:6,43:6
+step	12	47	27	60934	26:4,34:6,48:5,68:2,75:3,91:1,117:6	1:28,4:22,6:58,9:62,10:66,11:81,12:3,13:61,17:27,18:108,21:3,22:3,23:97,32:10,33:10,34:58,35:4,36:4,42:19,43:19
+step	12	48	12	11185	25:5,34:5,87:2	1:5,6:12,9:12,10:12,11:16,13:11,19:12,23:16,32:1,33:1,34:12,42:2,43:2
+step	12	49	19	17728	3:1,11:3,80:1,81:11,102:3	1:11,6:19,9:18,10:18,11:23,12:1,13:19,20:4,21:1,22:1,23:34,32:3,33:3,34:15,35:2,36:2,42:8,43:8
+step	12	50	5	4984	45:2,51:1,84:1,116:1	3:2,4:1,6:5,9:5,10:5,11:6,12:5,13:4,20:2,21:5,22:5,23:10,32:1,33:1,34:5
+step	12	51	3	4429	12:2,62:1	1:3,5:2,6:4,9:3,10:3,11:6,13:4,20:3,22:3,23:9,24:3,25:3,26:3,27:12,28:12,29:12,30:12,31:6,34:5
+step	12	52	20	21089	11:3,12:1,17:6,44:3,66:6,79:1	1:7,2:20,5:6,6:18,9:20,10:21,11:27,12:2,13:16,23:34,31:5,32:7,33:7,34:16,42:6,43:6
+step	12	53	30	28948	50:12,55:3,76:1,102:12,115:1,121:1	1:18,4:1,6:29,9:28,10:29,11:38,12:2,13:31,20:15,21:2,22:2,23:61,32:6,33:6,34:27,35:1,36:1,42:14,43:14
+step	12	54	7	13899	11:1,69:1,74:1,78:1,80:3	1:7,4:3,5:2,6:12,9:14,10:14,11:15,12:1,13:13,21:1,22:8,23:23,25:7,26:7,31:14,32:3,33:3,34:12,39:7,40:35,42:6,43:6
+step	12	55	7	6746	10:2,54:1,84:3,115:1	1:6,3:5,5:2,6:7,9:6,10:6,11:10,12:7,13:6,20:5,21:6,22:6,23:13,32:1,33:1,34:5,35:1,36:1,41:1,42:1,43:1
+step	12	58	3	2752	41:1,59:2	1:1,3:3,6:2,9:2,11:4,13:1,19:3,23:4,34:2,35:1,36:1
+step	12	59	1	1320	8:1	1:1,5:1,6:1,9:1,10:1,11:1,13:2,20:1,22:1,23:2,24:1,25:1,26:1,27:4,28:4,29:4,30:4,31:2,34:2
+step	12	62	37	35540	36:12,50:2,90:20,102:3	1:15,6:37,9:38,10:36,11:46,12:1,13:39,20:14,21:1,22:1,23:70,32:1,33:1,34:32,35:2,36:2,42:14,43:14
+step	12	63	2	2127	21:2	1:1,2:2,5:1,6:2,9:2,10:2,11:2,13:2,23:2,34:2,42:2,43:2
+step	12	64	36	81280	14:2,30:9,62:4,65:2,71:4,89:2,104:2,110:8,119:1,120:2	1:38,4:31,5:1,6:80,9:83,10:80,11:106,13:79,17:36,18:144,23:163,31:9,32:12,33:12,34:71,35:4,36:4,42:48,43:48
+step	12	65	13	12090	37:9,51:2,104:2	1:6,3:9,6:12,9:13,10:8,11:15,12:1,13:11,19:13,23:25,32:3,33:3,34:10,42:9,43:9
+step	12	66	51	120391	2:4,25:5,32:25,33:6,34:1,67:6,100:3,125:1	1:61,4:22,5:7,6:107,9:122,10:113,11:143,12:4,13:111,14:51,15:204,16:204,21:3,22:3,23:199,31:45,32:28,33:28,34:86,35:5,36:5,42:8,43:8
+step	12	67	42	44479	2:35,8:1,9:1,100:5	1:20,2:42,5:17,6:38,9:45,10:46,11:52,12:2,13:42,21:2,22:2,23:66,31:28,32:11,33:11,34:38,35:2,36:2,42:4,43:4
+step	12	68	27	25566	9:3,41:2,58:5,93:17	1:10,6:26,9:27,10:25,11:33,13:22,20:5,23:35,32:4,33:4,34:19,35:3,36:3,42:6,43:6
+step	12	69	17	34050	0:3,2:1,3:3,67:3,74:3,100:3,108:1	1:16,4:5,5:5,6:31,9:34,10:34,11:40,13:32,22:17,23:58,25:17,26:17,31:37,32:5,33:5,34:25,35:3,36:3,39:17,40:85,42:14,43:14
+step	12	71	28	25886	11:2,12:13,51:3,53:1,62:9	1:14,3:8,6:27,9:25,10:22,11:33,13:26,19:28,23:54,32:3,33:3,34:22,42:11,43:11
+step	12	72	7	6625	10:4,76:2,121:1	1:3,6:7,9:6,10:7,11:8,13:7,20:4,23:14,34:4,42:3,43:3
+step	12	73	13	26172	2:1,5:1,67:7,100:4	1:12,4:2,5:3,6:26,9:27,10:27,11:30,13:23,22:13,23:48,25:13,26:13,31:27,32:2,33:2,34:22,35:2,36:2,39:13,40:65,42:8,43:8
+step	12	74	43	96821	35:7,68:7,72:1,75:13,91:15	1:43,4:42,6:95,9:103,10:99,11:127,12:3,13:90,17:43,18:172,21:3,22:3,23:171,31:12,32:12,33:12,34:77,35:7,36:7,42:40,43:40
+step	12	75	32	30716	9:2,55:10,76:15,93:5	1:11,6:32,9:30,10:31,11:42,12:1,13:32,20:12,21:1,22:1,23:65,32:11,33:11,34:22,35:4,36:4,42:14,43:14
+step	12	76	19	17361	10:13,42:5,72:1	1:11,3:18,5:1,6:18,9:17,10:5,11:26,12:1,13:18,19:19,21:1,22:1,23:38,32:1,33:1,34:14,35:1,36:1,42:14,43:14
+step	12	78	42	43889	3:5,11:30,50:1,54:2,69:2,80:2	1:28,2:42,5:11,6:38,9:42,10:45,11:58,12:1,13:39,21:1,22:1,23:80,31:6,32:10,33:10,34:36,35:1,36:1,42:10,43:10
+step	12	79	43	97065	20:18,49:6,53:2,62:6,71:3,90:1,114:1,119:6	1:48,4:30,5:1,6:90,9:96,10:95,11:129,12:2,13:94,17:43,18:172,23:194,31:36,32:14,33:14,34:80,35:4,36:4,42:54,43:54
+step	12	80	42	93957	53:8,72:1,75:3,76:1,81:14,91:10,102:1,107:4	1:46,3:2,4:36,5:2,6:87,9:88,10:96,11:120,12:2,13:86,17:42,18:168,21:2,22:2,23:177,31:9,32:9,33:9,34:82,35:8,36:8,42:36,43:36
+step	12	81	40	37148	3:3,11:25,53:11,84:1	1:16,3:14,6:37,9:38,10:30,11:52,13:37,19:40,23:77,32:8,33:8,34:30,35:2,36:2,42:14,43:14
+step	12	83	9	8397	41:6,58:3	1:3,5:1,6:9,9:8,10:9,11:10,13:6,20:6,23:13,32:1,33:1,34:6,35:1,36:1,42:2,43:2
+step	12	84	8	11804	3:3,11:2,53:1,75:1,84:1	1:8,3:1,5:6,6:13,9:9,10:8,11:15,13:13,20:9,22:8,23:24,24:8,25:8,26:8,27:32,28:32,29:32,30:32,31:16,32:2,33:2,34:10,35:1,36:1,42:4,43:4
+step	12	86	1	2392	73:1	1:1,4:1,6:2,9:2,10:3,11:3,13:2,14:1,15:4,16:4,23:4,32:1,33:1,34:2
+step	12	87	8	7982	25:3,32:1,33:2,34:1,87:1	1:2,4:1,5:1,6:7,9:8,10:8,11:10,12:8,13:6,20:2,21:8,22:8,23:13,32:1,33:1,34:6,35:2,36:2,41:1,42:5,43:5
+step	12	88	35	36839	11:7,43:4,44:24	1:19,2:35,5:9,6:35,9:38,10:36,11:45,12:3,13:34,21:3,22:3,23:69,32:6,33:6,34:32,35:3,36:3,42:14,43:14
+step	12	89	5	4662	84:1,90:4	1:3,6:4,9:5,10:4,11:5,12:1,13:4,20:1,23:10,34:2,42:5,43:5
+step	12	90	29	26862	51:23,84:4,89:1,107:1	1:15,3:26,6:29,9:28,10:16,11:33,12:2,13:29,19:29,21:1,22:1,23:57,32:2,33:2,34:27,35:1,36:1,42:15,43:15
+step	12	91	40	37119	2:2,3:20,10:3,43:1,55:1,72:2,75:11	1:19,3:11,6:37,9:39,10:31,11:52,12:1,13:38,19:40,21:1,22:1,23:72,32:2,33:2,34:30,35:1,36:1,42:9,43:9
+step	12	93	18	16634	42:17,59:1	1:9,3:18,6:16,9:14,10:8,11:23,12:1,13:13,19:18,21:1,22:1,23:31,34:13,35:2,36:2,42:6,43:6
+step	12	94	1	2690	73:1	1:1,4:1,5:1,6:2,9:3,10:3,11:3,13:2,14:1,15:4,16:4,23:5,32:1,33:1,34:3
+step	12	95	45	101075	20:1,53:4,62:13,71:11,81:9,89:1,102:2,119:4	1:48,4:37,5:1,6:99,9:96,10:98,11:132,12:1,13:96,17:45,18:180,21:1,22:1,23:193,31:12,32:20,33:20,34:89,35:7,36:7,42:42,43:42
+step	12	98	3	5778	8:1,98:1,109:1	1:3,4:1,6:5,9:5,10:6,11:7,13:4,22:3,23:11,25:3,26:3,31:7,32:1,33:1,34:5,39:3,40:15
+step	12	99	41	42974	2:1,3:2,25:3,33:1,43:33,47:1	1:27,2:41,5:8,6:39,9:41,10:44,11:56,13:41,23:69,32:10,33:10,34:38,42:2,43:2
+step	12	100	29	65009	6:3,35:7,68:13,83:4,103:2	1:33,4:18,6:58,9:67,10:68,11:85,12:3,13:53,17:29,18:116,21:3,22:3,23:103,31:21,32:15,33:15,34:52,35:2,36:2,42:9,43:9
+step	12	101	5	4561	6:3,8:1,41:1	1:2,6:5,9:5,10:4,11:7,13:4,20:2,23:6,32:2,33:2,34:5,35:1,36:1
+step	12	102	29	26879	10:6,84:22,107:1	1:8,3:24,5:1,6:29,9:29,10:19,11:33,13:28,19:29,23:56,32:3,33:3,34:22,35:3,36:3,42:12,43:12
+step	12	103	3	2751	93:3	1:1,6:2,9:3,10:2,11:3,12:1,13:3,21:1,22:1,23:6,32:1,33:1,34:2
+step	12	104	8	7607	51:2,65:4,90:2	1:4,6:8,9:7,10:8,11:9,12:1,13:7,20:2,23:15,32:1,33:1,34:7,35:1,36:1,42:8,43:8
+step	12	105	7	15811	65:2,90:1,104:4	1:7,4:6,6:14,9:17,10:14,11:21,13:15,17:7,18:28,23:30,31:6,32:3,33:3,34:12,42:12,43:12
+step	12	106	20	44639	14:5,20:6,30:4,62:2,71:2,120:1	1:22,4:7,5:2,6:44,9:46,10:48,11:55,12:2,13:45,17:20,18:80,21:1,22:1,23:84,31:33,32:9,33:9,34:41,35:3,36:3,42:34,43:34
+step	12	107	12	11159	76:2,84:2,102:8	1:6,6:10,9:12,10:12,11:14,13:11,20:2,23:23,32:1,33:1,34:9,35:2,36:2,42:3,43:3
+step	12	108	5	5351	69:3,73:2	1:3,2:5,5:1,6:5,9:5,10:5,11:5,13:5,23:9,31:2,32:2,33:2,34:4,42:4,43:4
+step	12	109	2	2056	5:1,8:1	1:1,2:2,5:1,6:2,9:2,10:3,11:2,13:3,23:4,31:2,34:1,35:1,36:1
+step	12	110	9	8237	12:2,16:1,20:1,30:2,37:1,62:2	1:3,3:1,6:9,9:8,10:8,11:13,13:8,19:9,23:16,32:4,33:4,34:9,35:1,36:1,42:3,43:3
+step	12	111	1	1088	73:1	1:1,2:1,5:1,6:1,9:1,10:1,11:2,13:1,32:1,33:1,34:1,35:1,36:1
+step	12	112	35	78601	26:8,44:1,49:8,53:2,75:1,81:4,91:3,107:1,114:6,117:1	1:39,4:33,6:74,9:77,10:83,11:103,12:2,13:74,17:35,18:140,21:2,22:2,23:151,32:8,33:8,34:69,35:4,36:4,41:1,42:27,43:27
+step	12	113	1	1089	54:1	1:1,2:1,6:1,9:1,10:1,11:1,13:1,23:2,34:1,35:1,36:1
+step	12	114	6	5403	43:1,44:3,49:2	1:1,6:6,9:6,10:3,11:6,13:6,19:6,23:11,34:4
+step	12	115	7	16039	102:4,107:3	1:7,3:1,4:6,5:1,6:15,9:18,10:15,11:21,13:15,17:7,18:28,23:28,32:4,33:4,34:17,35:2,36:2,42:3,43:3
+step	12	116	5	11360	89:2,90:1,107:2	1:6,4:4,6:11,9:10,10:11,11:15,13:11,17:5,18:20,23:23,31:3,32:3,33:3,34:7,35:1,36:1
+step	12	117	7	6489	3:2,26:3,43:1,72:1	1:5,6:6,9:7,10:6,11:7,13:5,19:7,23:13,32:1,33:1,34:4,42:1,43:1
+step	12	119	11	10081	12:2,17:3,20:2,44:1,49:1,62:2	1:4,6:10,9:9,10:11,11:14,12:1,13:11,19:11,23:20,32:4,33:4,34:10,35:1,36:1,42:7,43:7
+step	12	120	3	2805	16:1,20:1,30:1	1:3,6:3,9:3,10:3,11:4,13:3,19:3,23:6,34:3,42:4,43:4
+step	12	121	3	6664	76:2,103:1	1:3,3:2,4:1,5:1,6:7,9:6,10:6,11:9,13:8,17:3,18:12,23:13,34:6,42:3,43:3
+step	12	124	2	1839	101:2	1:2,6:2,9:2,10:2,11:3,13:2,19:2,23:2,32:1,33:1,34:2
+step	13	2	144	132957	2:30,3:91,8:4,9:2,10:5,35:1,41:1,42:2,55:6,74:1,75:1	1:65,3:6,4:30,5:17,6:135,9:136,10:137,11:182,12:144,13:128,20:112,21:126,22:126,23:249,31:116,32:21,33:21,34:105,35:9,36:9,41:10,42:52,43:52
+step	13	3	224	206185	2:4,3:42,10:1,11:163,49:1,50:6,53:3,55:1,75:1,84:2	1:107,3:7,4:38,5:27,6:212,9:205,10:211,11:291,12:229,13:211,20:178,21:144,22:144,23:428,31:192,32:32,33:32,34:157,35:14,36:14,41:17,42:140,43:140
+step	13	6	5	4667	8:4,59:1	1:3,3:5,5:3,6:5,9:4,10:2,11:6,13:4,19:5,23:4,34:3
+step	13	8	75	69380	2:43,8:29,42:2,83:1	1:38,3:3,4:18,5:9,6:70,9:73,10:75,11:95,12:75,13:56,20:69,21:75,22:75,23:138,31:76,32:15,33:15,34:56,35:3,36:3,41:6,42:12,43:12
+step	13	9	8	7363	10:6,42:2	1:2,3:6,4:1,5:4,6:6,9:7,10:4,11:8,12:8,13:7,20:7,21:5,22:5,23:12,31:4,32:2,33:2,34:3,35:2,36:2,42:2,43:2
+step	13	10	49	71967	2:5,3:40,10:3,68:1	1:40,3:2,4:14,5:22,6:73,9:69,10:60,11:98,12:1,13:78,20:59,22:49,23:146,24:49,25:49,26:49,27:196,28:196,29:191,30:196,31:102,32:20,33:20,34:59,35:7,36:7,42:40,43:40
+step	13	11	345	318233	3:4,11:65,12:249,17:1,36:9,50:4,51:8,62:1,84:3,89:1	1:183,3:7,4:76,5:50,6:327,9:319,10:328,11:437,12:355,13:329,20:269,21:113,22:113,23:647,31:263,32:62,33:62,34:251,35:21,36:21,41:11,42:187,43:187
+step	13	12	519	478272	11:5,12:124,13:348,30:3,36:1,37:30,51:5,62:3	1:249,3:7,4:75,5:66,6:487,9:485,10:493,11:646,12:538,13:478,20:410,21:60,22:60,23:957,31:281,32:76,33:76,34:388,35:36,36:36,42:270,43:270
+step	13	13	460	539483	12:17,13:22,16:277,17:91,20:1,28:6,31:33,37:1,39:4,46:1,52:7	1:301,3:5,4:108,5:76,6:554,9:542,10:548,11:732,12:18,13:553,20:425,21:1,22:461,23:1100,24:460,25:460,26:460,27:1389,28:1389,29:1389,30:1389,31:754,32:100,33:100,34:453,35:34,36:34,42:289,43:289
+step	13	14	6	5670	13:4,39:1,71:1	1:2,4:1,5:1,6:6,9:6,10:6,11:7,12:1,13:6,20:3,23:12,31:1,34:6,42:5,43:5
+step	13	16	428	1137303	12:41,13:38,15:9,16:79,17:103,27:23,28:19,31:29,37:2,39:8,51:2,52:72,60:3	1:617,4:196,5:147,6:1168,9:1126,10:1144,11:1565,12:38,13:1156,20:933,21:4,22:4,23:2333,24:428,27:2051,28:2051,29:2046,30:2051,31:1219,32:192,33:192,34:947,35:85,36:85,41:1,42:479,43:479
+step	13	17	240	221498	12:9,13:11,14:3,16:130,17:86,37:1	1:113,4:46,5:35,6:227,9:224,10:220,11:299,12:246,13:226,20:172,21:29,22:29,23:438,31:166,32:33,33:33,34:177,35:15,36:15,41:6,42:117,43:117
+step	13	20	6	5520	11:1,12:2,36:2,102:1	1:6,4:3,5:2,6:6,9:6,10:6,11:8,12:2,13:5,20:5,21:2,22:2,23:11,31:1,32:2,33:2,34:3,42:3,43:3
+step	13	25	2	1856	34:1,43:1	6:2,9:2,10:2,11:3,12:2,13:1,20:2,21:1,22:1,23:3,34:2
+step	13	26	6	5957	2:1,3:3,55:2	1:3,5:4,6:7,9:4,10:6,11:10,13:8,20:6,23:12,32:1,33:1,34:5,42:7,43:7
+step	13	29	1	2290	100:1	1:1,3:1,4:1,5:1,6:2,9:2,10:1,11:2,13:2,14:1,15:4,16:4,23:4,31:1,32:1,33:1,34:2,35:1,36:1
+step	13	30	14	13087	12:1,13:1,36:1,37:9,65:1,90:1	1:8,5:9,6:13,9:12,10:14,11:19,13:14,20:11,23:25,31:1,32:1,33:1,34:13,35:1,36:1,42:8,43:8
+step	13	31	57	52461	12:2,13:2,16:32,17:16,31:5	1:29,4:14,5:8,6:55,9:51,10:52,11:74,12:58,13:56,20:48,23:108,31:47,32:8,33:8,34:52,35:3,36:3,42:17,43:17
+step	13	34	6	5570	2:1,8:1,35:4	1:4,4:1,5:4,6:5,9:6,10:6,11:7,13:4,20:2,23:7,32:1,33:1,34:4
+step	13	35	10	9200	2:9,8:1	1:5,3:9,4:1,5:5,6:10,9:7,10:6,11:12,13:7,19:10,23:7,32:3,33:3,34:7,35:1,36:1
+step	13	36	40	36826	37:31,51:9	1:19,3:27,4:2,5:14,6:37,9:36,10:19,11:49,12:42,13:36,20:33,21:9,22:9,23:73,31:8,32:7,33:7,34:25,35:2,36:2,41:1,42:13,43:13
+step	13	37	84	111369	12:15,13:53,15:1,27:1,30:1,37:1,39:12	1:54,3:12,4:31,5:19,6:110,9:115,10:89,11:147,12:8,13:115,20:86,22:84,23:227,24:84,25:84,26:84,27:294,28:294,29:292,30:294,31:148,32:23,33:23,34:89,35:5,36:5,42:52,43:52
+step	13	39	21	19402	12:5,13:15,39:1	1:12,3:1,4:3,5:5,6:19,9:18,10:21,11:27,12:21,13:19,20:16,23:37,31:17,32:5,33:5,34:16,35:1,36:1,42:7,43:7
+step	13	41	10	9255	42:9,59:1	1:6,3:9,4:1,5:6,6:10,9:10,10:6,11:12,12:10,13:4,20:10,21:10,22:10,23:13,31:2,32:2,33:2,34:8,41:1,42:3,43:3
+step	13	42	50	73516	2:34,8:11,42:4,59:1	1:43,3:1,4:15,5:23,6:76,9:74,10:56,11:99,13:67,20:60,22:50,23:147,24:50,25:50,26:50,27:200,28:200,29:170,30:200,31:102,32:12,33:12,34:65,35:8,36:8,42:30,43:30
+step	13	43	2	1862	26:1,44:1	1:2,4:1,5:1,6:2,9:2,10:2,11:2,12:2,13:2,20:1,21:1,22:1,23:4,34:2
+step	13	44	2	1832	49:2	1:1,5:1,6:2,9:2,10:2,11:3,12:2,13:2,20:2,21:2,22:2,23:4,34:2
+step	13	46	1	884	37:1	6:1,9:1,11:2,12:1,13:1,20:1,23:2,31:1
+step	13	48	1	936	25:1	1:1,5:1,6:1,9:1,10:1,11:2,13:2,19:1
+step	13	49	4	3736	11:3,50:1	1:2,4:1,5:1,6:4,9:4,10:4,11:5,13:4,20:2,23:7,34:1
+step	13	50	39	36133	51:34,84:5	1:17,3:27,4:5,5:14,6:32,9:35,10:26,11:50,12:41,13:35,20:31,21:19,22:19,23:74,31:5,32:9,33:9,34:27,35:4,36:4,41:4,42:20,43:20
+step	13	51	104	153990	11:29,12:64,27:1,36:2,51:4,84:4	1:86,3:4,4:42,5:34,6:165,9:163,10:118,11:210,12:7,13:157,20:122,21:2,22:106,23:314,24:104,25:104,26:104,27:418,28:418,29:410,30:418,31:211,32:31,33:31,34:128,35:12,36:12,42:92,43:92
+step	13	53	16	15372	11:1,50:10,55:2,102:3	1:9,5:10,6:14,9:15,10:16,11:21,12:1,13:14,20:12,21:1,22:1,23:31,31:1,32:2,33:2,34:12,42:10,43:10
+step	13	55	28	25884	10:6,84:22	1:18,3:18,4:4,5:9,6:26,9:26,10:17,11:36,12:29,13:27,20:25,21:22,22:22,23:52,31:6,32:5,33:5,34:19,35:1,36:1,41:2,42:8,43:8
+step	13	58	7	6443	59:7	1:3,3:7,4:1,5:4,6:7,9:5,10:1,11:7,13:2,19:7,23:4,34:6
+step	13	59	17	24971	8:17	1:11,4:6,5:4,6:25,9:23,10:18,11:33,13:9,20:20,22:17,23:46,24:17,25:17,26:17,27:68,28:68,29:18,30:68,31:34,32:7,33:7,34:19,35:1,36:1,42:2,43:2
+step	13	62	19	17680	12:1,36:12,50:3,90:3	1:9,4:3,5:13,6:17,9:18,10:19,11:24,12:1,13:18,20:16,21:1,22:1,23:36,31:3,34:13,35:2,36:2,42:3,43:3
+step	13	64	1	2191	62:1	1:2,5:1,6:2,9:2,10:2,11:3,13:2,17:1,18:4,23:5,31:3,34:2
+step	13	65	3	2769	37:1,51:2	1:2,3:3,5:2,6:3,9:3,10:1,11:3,13:2,19:3,23:6,34:3,35:1,36:1,42:2,43:2
+step	13	68	5	4611	9:1,93:4	1:3,4:1,5:3,6:5,9:5,10:5,11:6,13:5,20:1,23:9,31:1,32:2,33:2,34:4
+step	13	71	13	11966	11:4,12:8,36:1	1:6,3:13,5:12,6:13,9:12,10:4,11:15,12:1,13:9,19:13,21:1,22:1,23:24,34:9,35:2,36:2,42:11,43:11
+step	13	74	1	2352	91:1	1:1,4:1,6:2,9:3,10:2,11:3,13:2,17:1,18:4,23:4,34:3
+step	13	75	8	7548	3:1,9:1,55:6	1:4,5:5,6:8,9:8,10:8,11:9,12:1,13:8,20:7,21:1,22:1,23:16,31:5,34:6,41:1,42:2,43:2
+step	13	76	4	3673	10:3,42:1	1:2,3:2,4:1,5:3,6:4,9:4,10:3,11:4,13:3,19:4,23:7,34:3,42:3,43:3
+step	13	81	1	936	50:1	6:1,9:1,10:1,11:1,13:1,19:1,23:2,34:1,42:1,43:1
+step	13	83	3	2789	41:1,58:2	1:2,5:1,6:3,9:3,10:3,11:5,13:1,20:1,23:4,34:3
+step	13	84	75	110955	3:20,10:1,11:51,84:3	1:58,3:2,4:21,5:29,6:111,9:106,10:91,11:152,12:2,13:112,20:85,21:1,22:76,23:221,24:75,25:75,26:75,27:300,28:300,29:296,30:300,31:150,32:12,33:12,34:86,35:8,36:8,42:48,43:48
+step	13	87	1	918	25:1	1:1,5:1,6:1,9:1,10:1,11:1,12:1,13:1,20:1,21:1,22:1,23:1,34:1
+step	13	89	3	2735	51:2,90:1	5:2,6:3,9:2,10:3,11:4,12:1,13:3,20:2,21:1,22:1,23:6,34:3,42:2,43:2
+step	13	90	13	11940	50:1,51:10,84:2	1:6,3:13,4:2,5:8,6:13,9:13,10:8,11:16,12:2,13:12,19:13,23:26,32:1,33:1,34:11,42:9,43:9
+step	13	91	1	911	55:1	6:1,9:1,10:1,11:1,13:1,19:1,23:2,34:1
+step	13	93	12	11088	42:8,59:4	1:5,3:12,5:7,6:11,9:11,10:8,11:18,13:7,19:12,23:13,34:9,35:2,36:2
+step	13	100	1	2175	2:1	1:1,6:2,9:2,10:2,11:3,13:2,17:1,18:4,23:5,34:2
+step	13	101	2	1904	6:2	1:1,4:1,5:1,6:1,9:2,10:2,11:2,13:2,23:4,34:2
+step	13	102	10	9253	10:3,84:7	1:2,3:8,4:3,5:4,6:10,9:10,10:4,11:12,13:9,19:10,23:18,32:2,33:2,34:9,42:2,43:2
+step	13	103	2	1854	42:1,93:1	1:1,5:2,6:2,9:2,10:2,11:2,13:1,20:1,23:2,34:2
+step	13	110	1	929	12:1	3:1,5:1,6:1,9:1,11:1,13:1,19:1,23:2,34:1
+step	13	114	1	902	53:1	5:1,6:1,9:1,10:1,11:2,13:1,19:1,23:2,34:1,42:1,43:1
+step	13	125	1	2329	101:1	1:1,5:1,6:2,9:2,10:2,11:3,13:2,17:1,18:4,23:4,34:3
+step	14	3	1	914	78:1	6:1,9:1,10:1,11:1,12:1,13:1,23:2
+step	14	11	19	18469	11:2,12:8,27:1,51:1,62:1,82:4,96:2	1:8,3:4,5:6,6:19,9:17,10:17,11:23,12:19,13:17,20:15,21:4,22:4,23:33,31:10,32:1,33:1,34:13,35:1,36:1,41:1,42:4,43:4
+step	14	12	414	399122	11:3,12:105,13:172,15:23,21:1,22:19,27:9,30:23,36:2,37:10,51:3,53:2,61:1,62:10,63:2,82:26,85:3	1:217,3:144,4:36,5:79,6:383,9:405,10:335,11:519,12:434,13:381,20:293,21:46,22:46,23:633,31:141,32:72,33:72,34:324,35:21,36:21,37:2,38:7,41:7,42:114,43:114
+step	14	13	356	465255	12:4,13:5,14:24,15:1,16:158,17:37,18:3,19:12,20:20,21:1,22:5,23:23,24:1,27:2,28:25,31:19,39:2,51:1,52:9,70:1,82:3	1:259,3:47,4:56,5:92,6:462,9:466,10:459,11:591,12:24,13:457,20:348,21:1,22:357,23:864,24:356,25:356,26:356,27:1174,28:1174,29:1174,30:1174,31:603,32:73,33:73,34:377,35:25,36:25,37:3,38:10,42:111,43:111
+step	14	14	112	107970	12:30,13:46,22:2,36:1,37:8,39:18,46:1,82:5,85:1	1:54,4:22,5:8,6:108,9:110,10:110,11:152,12:4,13:108,20:87,23:190,31:41,32:21,33:21,34:85,35:7,36:7,37:2,42:19,43:19
+step	14	15	48	44129	12:6,13:25,16:1,30:3,37:1,39:12	1:21,2:48,5:7,6:43,9:46,10:44,11:59,12:5,13:44,20:33,23:80,31:9,32:11,33:11,34:32,35:5,36:5,42:16,43:16
+step	14	16	443	1272781	12:19,13:10,14:44,15:9,16:34,17:60,18:2,19:10,20:95,22:3,23:8,27:13,28:22,30:11,31:16,39:7,45:1,52:41,60:3,62:26,63:1,70:2,82:4,89:1,104:1	1:676,4:247,5:232,6:1252,9:1276,10:1258,11:1654,12:48,13:1248,20:856,21:1,22:1,23:2255,24:443,27:2124,28:2121,29:2116,30:2124,31:825,32:206,33:206,34:989,35:73,36:73,37:1,38:28,42:298,43:298
+step	14	17	345	324248	12:7,13:10,14:35,15:1,16:107,17:77,19:4,20:28,22:2,23:12,27:4,28:29,30:3,44:3,49:1,52:22	1:179,4:48,5:74,6:326,9:336,10:329,11:432,12:365,13:326,20:231,21:52,22:52,23:598,31:144,32:41,33:41,34:259,35:20,36:20,37:3,38:2,41:7,42:92,43:92
+step	14	18	5	0	17:3,20:2	-
+step	14	19	25	83937	12:5,17:15,20:1,44:4	1:40,4:25,5:12,6:75,9:86,10:84,11:101,12:3,13:81,20:10,21:1,22:1,23:143,24:25,27:136,28:136,29:135,30:136,31:61,32:16,33:16,34:63,35:3,36:3,38:5,42:1,43:1
+step	14	20	161	158202	11:3,12:123,27:3,36:13,51:3,61:2,82:14	1:99,4:37,5:13,6:149,9:152,10:162,11:210,12:9,13:159,20:119,23:241,31:33,32:32,33:32,34:126,35:7,36:7,37:2,42:49,43:49
+step	14	21	7	12013	12:1,21:1,22:1,36:1,39:3	1:5,3:2,4:5,5:1,6:11,9:12,10:10,11:14,12:1,13:9,22:7,23:23,25:7,26:7,31:14,32:4,33:4,34:12,38:3,39:7,40:29
+step	14	22	23	40515	17:8,23:10,31:4,39:1	1:20,3:2,4:18,5:3,6:34,9:43,10:35,11:48,13:35,22:23,23:73,25:23,26:23,31:54,32:10,33:10,34:35,35:1,36:1,39:23,40:98
+step	14	23	10	19059	12:3,17:7	1:8,4:8,6:17,9:19,10:15,11:22,12:2,13:15,23:32,31:29,32:5,33:5,34:15,35:1,36:1,39:10,40:25,42:5,43:5
+step	14	24	1	2403	25:1	1:1,4:1,6:3,9:3,10:2,11:3,13:2,14:1,15:4,16:4,23:4,31:3,42:3,43:3
+step	14	27	62	57036	11:2,12:50,36:2,51:1,62:7	1:33,2:62,3:3,4:4,5:15,6:54,9:56,10:53,11:77,12:4,13:60,20:43,21:1,22:1,23:97,31:11,32:12,33:12,34:43,35:4,36:4,42:20,43:20
+step	14	28	105	96628	12:1,13:5,14:5,16:43,17:26,20:2,30:1,31:20,36:1,39:1	1:55,2:105,5:23,6:98,9:96,10:99,11:131,12:8,13:100,20:76,21:1,22:1,23:173,31:57,32:14,33:14,34:79,35:6,36:6,42:24,43:24
+step	14	30	42	41018	21:2,36:7,37:29,46:3,51:1	1:25,4:14,5:2,6:43,9:41,10:42,11:57,12:1,13:40,20:34,23:50,31:3,32:8,33:8,34:33,35:2,36:2,37:1,42:5,43:5
+step	14	31	44	41731	12:2,14:3,16:15,17:9,20:1,22:1,23:1,28:4,31:2,52:5,82:1	1:23,4:4,5:17,6:43,9:42,10:42,11:55,12:47,13:42,20:28,21:1,22:1,23:75,31:34,32:9,33:9,34:24,35:3,36:3,42:16,43:16
+step	14	36	70	67832	21:3,37:31,45:4,50:1,51:27,84:2,89:1,104:1	1:34,3:64,4:7,5:8,6:62,9:67,10:36,11:84,12:71,13:64,20:45,21:13,22:13,23:64,31:11,32:13,33:13,34:41,35:3,36:3,37:2,38:2,41:1,42:9,43:9
+step	14	37	87	120755	12:16,13:37,15:3,21:1,22:11,27:1,37:3,39:12,51:1,62:1,82:1	1:68,3:37,4:3,5:27,6:123,9:117,10:95,11:151,12:7,13:119,20:83,22:87,23:197,24:87,25:87,26:87,27:298,28:298,29:298,30:298,31:151,32:13,33:13,34:106,35:5,36:5,38:13,42:16,43:16
+step	14	39	48	46925	12:11,13:19,15:1,22:6,27:3,39:1,51:1,62:2,82:4	1:22,3:18,4:6,5:7,6:47,9:47,10:38,11:63,12:50,13:48,20:29,23:71,31:29,32:10,33:10,34:36,35:3,36:3,38:3,42:7,43:7
+step	14	44	7	6863	12:2,17:4,44:1	1:3,4:1,5:3,6:6,9:7,10:7,11:10,12:7,13:7,20:4,23:12,31:4,34:6
+step	14	45	3	5754	12:3	1:3,4:1,5:2,6:4,9:6,10:6,11:7,13:5,22:3,23:9,25:3,26:3,31:7,32:1,33:1,34:4,39:3,40:15
+step	14	46	4	4009	45:1,51:3	1:1,3:4,4:1,5:1,6:4,9:4,10:2,11:5,12:4,13:4,20:3,23:6,32:3,33:3,34:1
+step	14	49	1	913	11:1	1:1,6:1,9:1,10:1,11:1,13:1,20:1,34:1
+step	14	50	3	2794	51:1,84:2	1:1,3:3,6:3,9:3,11:5,12:3,13:1,20:3,21:2,22:2,23:3,31:2,34:3,41:1,42:2,43:2
+step	14	51	59	91891	11:8,12:36,27:1,45:2,54:1,62:6,82:5	1:49,3:11,4:11,5:21,6:90,9:86,10:84,11:112,12:3,13:84,20:62,22:59,23:160,24:59,25:59,26:59,27:236,28:236,29:229,30:236,31:118,32:20,33:20,34:66,35:5,36:5,42:12,43:12
+step	14	52	156	143908	12:13,17:122,20:16,36:1,44:2,62:2	1:81,2:156,4:2,5:53,6:144,9:145,10:137,11:200,12:15,13:147,20:118,21:5,22:5,23:271,31:31,32:24,33:24,34:115,35:11,36:11,41:3,42:41,43:41
+step	14	53	2	2113	50:1,84:1	1:2,4:1,6:2,9:2,10:2,11:2,13:2,20:2,23:2,34:2
+step	14	54	1	2060	11:1	1:2,4:1,6:2,9:2,10:2,11:2,13:2,22:1,23:3,25:1,26:1,31:3,32:1,33:1,34:1,39:1,40:5
+step	14	60	9	8322	51:7,89:2	1:4,2:9,3:3,4:4,5:1,6:4,9:8,10:6,11:10,12:1,13:10,20:4,23:9,32:2,33:2,34:4,35:2,36:2
+step	14	61	2	0	12:2	-
+step	14	62	53	50708	36:43,50:2,51:3,60:3,123:2	1:28,4:10,5:2,6:52,9:51,10:54,11:68,12:3,13:52,20:38,21:1,22:1,23:63,31:12,32:10,33:10,34:34,35:4,36:4,42:9,43:9
+step	14	63	3	2745	37:2,51:1	1:2,2:3,6:3,9:3,10:3,11:4,13:2,20:2,23:4,34:3,42:1,43:1
+step	14	70	3	0	14:2,16:1	-
+step	14	78	1	928	11:1	1:1,2:1,6:1,9:1,10:1,11:1,13:1,20:1,23:2
+step	14	82	63	105330	12:4,17:56,44:3	1:52,3:18,4:12,5:44,6:89,9:103,10:100,11:123,12:5,13:94,20:35,22:63,23:179,24:63,25:63,26:63,27:258,28:258,29:253,30:258,31:145,32:20,33:20,34:89,35:8,36:8,42:12,43:12
+step	14	84	7	11106	11:3,84:1,96:3	1:6,3:2,5:3,6:10,9:10,10:11,11:13,13:9,20:8,22:7,23:21,24:7,25:7,26:7,27:28,28:28,29:24,30:28,31:14,32:2,33:2,34:11,38:5,42:3,43:3
+step	14	85	4	0	13:3,30:1	-
+step	14	89	4	3851	45:1,51:2,84:1	1:2,6:4,9:4,10:4,11:5,13:1,20:3,23:2,32:2,33:2,34:3,35:1,36:1,42:2,43:2
+step	14	96	4	6712	43:2,44:2	1:4,4:1,5:2,6:6,9:7,10:5,11:8,13:6,20:2,22:4,23:13,24:4,25:4,26:4,27:16,28:16,29:16,30:16,31:8,34:7,42:2,43:2
+step	14	104	2	1839	51:2	6:2,9:2,10:2,11:3,13:2,20:1,34:1
+step	14	123	2	0	36:2	-
+step	15	0	16	16884	2:2,3:9,68:1,75:4	1:9,2:16,5:2,6:15,9:16,10:18,11:21,13:15,23:29,32:3,33:3,34:11,42:1,43:1
+step	15	2	17	17979	0:8,3:4,67:4,75:1	1:8,4:2,6:17,9:18,10:18,11:23,12:17,13:16,21:17,22:17,23:27,32:4,33:4,34:11,41:2,42:6,43:6
+step	15	3	19	20103	3:3,11:8,53:1,67:1,78:5,113:1	1:7,4:2,5:1,6:19,9:21,10:19,11:25,12:19,13:19,21:19,22:19,23:28,31:3,32:5,33:5,34:17,35:1,36:1,41:2,42:2,43:2
+step	15	8	1	1058	2:1	1:1,6:1,9:1,10:1,11:1,12:1,13:1,21:1,22:1,23:2,34:1
+step	15	11	33	34888	11:6,12:17,27:5,45:1,60:2,78:2	1:17,4:6,5:3,6:29,9:36,10:36,11:42,12:36,13:31,21:15,22:15,23:61,31:22,32:7,33:7,34:30,42:7,43:7
+step	15	12	227	238587	11:4,12:62,13:4,15:6,21:7,22:117,27:1,29:3,38:15,45:1,50:1,63:1,82:3,84:1,86:1	1:116,3:15,4:60,5:26,6:217,9:240,10:224,11:282,12:235,13:212,20:7,21:30,22:30,23:388,31:132,32:37,33:37,34:207,35:14,36:14,37:1,41:5,42:48,43:48
+step	15	13	17	28260	13:1,16:2,17:4,22:1,23:6,31:2,39:1	1:16,4:11,5:1,6:25,9:29,10:30,11:33,12:1,13:25,20:14,22:17,23:49,24:17,25:17,26:17,27:72,28:72,29:72,30:72,31:34,32:5,33:5,34:25,35:2,36:2,42:6,43:6
+step	15	14	7	7847	15:4,27:2,39:1	1:2,4:1,5:4,6:7,9:8,10:7,11:9,12:1,13:7,23:16,31:6,32:1,33:1,34:8,42:1,43:1
+step	15	15	17	17620	12:2,22:5,30:3,38:4,39:1,86:2	1:6,2:17,6:15,9:20,10:17,11:22,13:17,23:19,31:2,32:4,33:4,34:18,35:1,36:1,42:2,43:2
+step	15	16	11	33291	12:2,13:1,16:1,17:3,23:2,28:1,39:1	1:15,4:6,5:2,6:29,9:35,10:34,11:41,13:28,20:7,23:60,24:11,27:53,28:53,29:53,30:53,31:34,32:5,33:5,34:27,35:4,36:4,42:13,43:13
+step	15	17	557	585791	11:1,12:8,14:1,15:3,16:2,17:149,20:2,21:1,22:21,23:275,24:35,28:27,29:1,30:1,36:1,38:2,44:5,52:8,66:14	1:280,4:111,5:57,6:528,9:585,10:589,11:706,12:578,13:524,20:2,21:91,22:91,23:987,31:341,32:98,33:98,34:459,35:43,36:43,41:10,42:66,43:66
+step	15	19	1	3591	17:1	1:2,5:1,6:4,9:3,10:4,11:5,13:4,20:1,23:7,24:1,27:6,28:6,29:6,30:6,32:1,33:1,34:4
+step	15	20	8	8778	12:4,27:3,60:1	1:6,4:2,5:1,6:9,9:9,10:9,11:10,13:7,23:4,34:10,42:1,43:1
+step	15	21	20	34724	12:3,22:11,29:2,39:4	1:16,4:7,5:6,6:28,9:35,10:34,11:43,12:2,13:30,22:20,23:61,25:20,26:20,31:39,32:4,33:4,34:28,35:1,36:1,39:20,40:85,42:6,43:6
+step	15	22	253	465989	12:7,14:5,17:53,20:1,22:7,23:107,24:10,27:3,28:15,30:1,31:20,38:2,52:12,62:1,66:9	1:229,4:69,5:68,6:419,9:463,10:464,11:564,12:14,13:410,22:253,23:819,25:253,26:253,31:552,32:67,33:67,34:381,35:20,36:20,39:253,40:1163,42:68,43:68
+step	15	23	579	1183255	12:27,14:10,15:10,17:160,20:2,21:3,22:42,23:78,24:38,27:3,28:70,29:2,30:2,31:75,38:2,39:19,45:1,52:22,66:13	1:561,4:178,5:184,6:1059,9:1169,10:1178,11:1417,12:38,13:1059,21:3,22:3,23:1934,31:472,32:206,33:206,34:946,35:54,36:54,39:579,40:1661,42:106,43:106
+step	15	24	91	215351	0:4,2:6,3:2,25:8,26:7,32:12,34:10,43:9,67:5,68:1,75:1,99:24,108:1,111:1	1:103,4:24,5:25,6:190,9:221,10:213,11:255,12:3,13:191,14:91,15:364,16:364,21:1,22:1,23:265,31:34,32:32,33:32,34:177,35:15,36:15,42:15,43:15
+step	15	25	21	22212	3:1,25:2,32:2,34:1,43:10,99:5	1:10,4:1,6:19,9:22,10:22,11:25,12:21,13:18,21:21,22:21,23:41,32:1,33:1,34:18,41:1,42:5,43:5
+step	15	26	1	1041	0:1	1:1,6:1,9:1,10:1,11:1,12:1,13:1,21:1,22:1,34:1
+step	15	27	10	10544	11:2,12:4,53:1,62:3	1:7,2:10,5:1,6:10,9:10,10:10,11:10,13:9,23:16,31:2,32:2,33:2,34:11,35:3,36:3,42:2,43:2
+step	15	28	90	95369	12:1,14:16,17:6,20:3,21:1,23:22,24:25,30:2,31:6,38:1,39:1,66:6	1:53,2:90,5:7,6:84,9:96,10:97,11:109,12:1,13:85,23:115,31:28,32:14,33:14,34:77,35:4,36:4,42:9,43:9
+step	15	29	10	23927	2:3,8:1,67:4,68:2	1:11,4:4,5:3,6:21,9:25,10:25,11:27,12:1,13:21,14:10,15:40,16:40,21:1,22:1,23:37,31:7,32:3,33:3,34:24,35:1,36:1,41:1,42:1,43:1
+step	15	30	2	2166	63:2	6:2,9:2,10:2,11:3,13:2,23:2,34:2
+step	15	31	129	135302	12:3,15:1,17:26,22:5,23:67,24:8,28:7,31:5,38:1,39:1,52:3,66:2	1:64,4:30,5:17,6:122,9:135,10:133,11:152,12:133,13:117,23:230,31:111,32:23,33:23,34:104,35:10,36:10,42:10,43:10
+step	15	32	14	14843	2:3,8:1,25:7,34:2,68:1	1:9,2:14,5:3,6:11,9:15,10:14,11:19,13:15,23:22,32:3,33:3,34:15,35:2,36:2,42:1,43:1
+step	15	36	7	7342	21:5,45:1,51:1	1:4,3:4,4:2,6:7,9:8,10:4,11:9,12:7,13:6,20:1,23:9,31:3,32:2,33:2,34:5,42:1,43:1
+step	15	37	1	1674	39:1	1:1,4:1,6:1,9:2,10:2,11:2,13:2,20:1,22:1,23:3,24:1,25:1,26:1,27:4,28:4,29:4,30:4,31:2,34:2
+step	15	38	25	59249	0:6,2:4,3:7,67:2,69:2,75:1,108:1,111:2	1:27,4:10,5:3,6:51,9:61,10:57,11:71,12:1,13:51,14:25,15:100,16:100,21:1,22:1,23:80,31:6,32:6,33:6,34:46,35:2,36:2,41:1,42:12,43:12
+step	15	39	42	44458	12:11,21:2,22:22,27:1,29:1,38:3,63:1,82:1	1:26,3:1,4:8,5:5,6:40,9:43,10:43,11:52,12:44,13:41,20:1,21:1,22:1,23:77,31:32,32:11,33:11,34:36,35:1,36:1,38:2,42:5,43:5
+step	15	43	28	29400	3:1,11:1,25:1,32:1,43:6,44:9,78:1,88:8	1:16,4:3,5:2,6:28,9:29,10:30,11:37,12:28,13:27,21:21,22:21,23:47,31:11,32:6,33:6,34:23,41:2,42:10,43:10
+step	15	44	33	34772	11:4,12:1,17:18,44:8,52:1,88:1	1:15,4:4,5:3,6:31,9:34,10:32,11:41,12:33,13:31,21:9,22:9,23:63,31:24,32:5,33:5,34:29,35:3,36:3,41:2,42:9,43:9
+step	15	45	11	22685	11:3,12:5,27:1,29:1,36:1	1:12,3:1,4:5,5:1,6:17,9:22,10:23,11:26,13:19,22:11,23:39,25:11,26:11,31:25,32:3,33:3,34:16,39:11,40:58,42:6,43:6
+step	15	50	2	2117	45:1,51:1	4:1,6:2,9:2,10:2,11:2,12:2,13:2,20:1,21:1,22:1,34:2
+step	15	51	2	3300	12:2	1:2,6:4,9:2,10:4,11:4,13:2,20:2,22:2,23:5,24:2,25:2,26:2,27:8,28:8,29:8,30:8,31:4,34:2
+step	15	52	35	36796	17:12,20:6,29:1,66:16	1:16,2:35,5:2,6:33,9:39,10:38,11:46,12:2,13:33,23:66,31:14,32:7,33:7,34:30,35:2,36:2,42:4,43:4
+step	15	53	1	1147	108:1	1:1,5:1,6:1,9:1,10:1,11:1,13:1,23:2,34:1
+step	15	60	2	2057	45:2	1:2,2:2,6:2,9:1,10:2,11:2,13:2,23:3,34:2
+step	15	61	1	0	12:1	-
+step	15	62	3	3046	36:2,60:1	1:2,4:1,5:1,6:2,9:3,10:3,11:3,13:3,23:4,31:2,32:1,33:1,34:3
+step	15	63	2	2126	86:1,89:1	1:1,2:2,6:2,9:3,10:2,11:2,13:2,23:2,34:2
+step	15	66	38	89770	2:3,25:9,32:14,34:5,67:6,68:1	1:41,4:11,5:10,6:79,9:87,10:94,11:106,12:1,13:81,14:38,15:152,16:152,21:1,22:1,23:149,31:28,32:17,33:17,34:79,35:3,36:3,42:10,43:10
+step	15	67	11	11603	2:8,68:3	1:4,2:11,5:2,6:10,9:11,10:12,11:14,13:10,23:13,32:3,33:3,34:9,42:4,43:4
+step	15	69	2	4158	3:1,75:1	1:2,4:1,5:1,6:4,9:5,10:5,11:5,13:4,22:2,23:8,25:2,26:2,31:4,32:1,33:1,34:4,35:1,36:1,39:2,40:10,42:3,43:3
+step	15	75	1	1075	108:1	1:1,5:1,6:1,9:1,10:1,11:2,13:1,23:2,34:1
+step	15	78	7	7393	11:6,53:1	1:7,2:7,5:2,6:6,9:7,10:9,11:12,13:6,23:14,32:1,33:1,34:6,35:2,36:2,42:1,43:1
+step	15	82	8	13512	12:1,17:5,44:2	1:8,3:1,4:4,6:13,9:14,10:16,11:15,13:13,20:4,22:8,23:23,24:8,25:8,26:8,27:32,28:32,29:32,30:32,31:17,32:5,33:5,34:11
+step	15	84	1	1619	96:1	1:1,6:2,9:2,10:1,11:2,12:1,13:1,20:1,21:1,22:2,23:2,24:1,25:1,26:1,27:4,28:4,29:4,30:4,31:2,34:1,38:5
+step	15	86	1	2328	108:1	1:1,5:1,6:2,9:3,10:2,11:3,13:2,14:1,15:4,16:4,23:4,34:3
+step	15	88	9	9487	43:3,44:4,49:1,53:1	1:3,2:9,5:3,6:8,9:9,10:10,11:12,12:3,13:9,21:3,22:3,23:17,32:2,33:2,34:7,42:3,43:3
+step	15	96	2	3320	43:1,44:1	1:2,4:1,6:3,9:3,10:4,11:4,13:4,22:2,23:6,24:2,25:2,26:2,27:8,28:8,29:8,30:8,31:4,34:3
+step	15	99	16	16947	3:2,25:3,26:1,43:10	1:10,2:16,5:2,6:15,9:16,10:16,11:19,13:15,23:21,32:5,33:5,34:12,35:3,36:3,42:1,43:1
+step	15	108	1	1090	69:1	1:1,2:1,6:1,9:1,10:1,11:1,13:1,34:1
+step	15	111	2	2067	73:2	1:2,2:2,6:2,9:2,10:2,11:2,13:2,32:1,33:1,34:2
+step	15	113	1	1041	54:1	1:1,2:1,6:1,9:1,10:1,11:1,13:1,23:2,34:1
+step	16	0	5	5256	2:1,3:2,55:1,75:1	1:1,2:5,3:3,4:1,5:2,6:4,9:5,10:3,11:6,13:5,23:4,32:2,33:2,34:4
+step	16	2	319	335715	2:82,3:188,8:5,9:3,55:11,68:2,69:12,72:1,73:1,75:12,83:1,98:1	1:163,3:41,4:50,5:63,6:303,9:333,10:316,11:386,12:321,13:267,21:316,22:316,23:499,31:192,32:60,33:60,34:282,35:24,36:24,41:28,42:73,43:73
+step	16	3	363	382573	2:4,3:73,11:241,50:6,53:19,54:10,55:4,69:3,75:3	1:180,3:19,4:70,5:71,6:341,9:381,10:386,11:465,12:370,13:347,21:334,22:334,23:655,31:159,32:63,33:63,34:313,35:26,36:26,41:35,42:140,43:140
+step	16	4	3	6864	8:3	1:3,4:2,5:3,6:6,9:6,10:7,11:9,13:6,14:3,15:12,16:12,23:13,31:3,34:6,42:2,43:2
+step	16	8	57	60154	2:41,8:14,73:1,98:1	1:25,3:9,4:5,5:15,6:49,9:61,10:53,11:72,12:57,13:49,21:57,22:57,23:106,31:58,32:14,33:14,34:51,35:1,36:1,41:6,42:16,43:16
+step	16	9	47	49395	69:37,73:10	1:30,3:39,4:12,5:5,6:45,9:49,10:28,11:61,12:48,13:44,21:48,22:48,23:46,31:3,32:8,33:8,34:40,35:2,36:2,41:4,42:8,43:8
+step	16	11	297	313297	3:4,4:2,11:55,12:204,36:8,44:1,45:6,50:2,53:2,54:2,62:11	1:142,3:10,4:64,5:62,6:277,9:311,10:317,11:376,12:303,13:281,21:211,22:211,23:573,31:85,32:56,33:56,34:252,35:21,36:21,41:27,42:154,43:154
+step	16	12	279	293551	11:2,12:45,21:14,22:177,23:2,29:9,30:3,36:5,38:12,45:4,62:5,86:1	1:139,3:25,4:85,5:38,6:259,9:292,10:274,11:342,12:288,13:251,21:79,22:79,23:498,31:104,32:52,33:52,34:240,35:15,36:15,41:10,42:157,43:157
+step	16	14	76	82081	12:8,15:6,21:2,22:10,27:4,29:13,36:2,38:24,39:3,94:4	1:52,4:18,5:24,6:71,9:82,10:80,11:94,12:3,13:74,23:105,31:25,32:8,33:8,34:74,35:2,36:2,42:7,43:7
+step	16	15	13	13625	12:2,22:1,29:2,30:1,38:7	1:8,2:13,3:10,4:2,5:3,6:12,9:13,10:9,11:15,13:13,23:22,31:2,32:1,33:1,34:11,42:2,43:2
+step	16	17	67	70550	12:1,14:12,17:14,20:3,22:3,23:15,24:8,29:1,30:2,38:1,45:1,66:5,94:1	1:23,4:19,5:16,6:64,9:72,10:75,11:81,12:70,13:60,21:17,22:17,23:111,31:46,32:13,33:13,34:54,35:7,36:7,41:2,42:21,43:21
+step	16	20	40	42473	11:2,12:17,27:1,29:18,36:1,94:1	1:22,4:9,5:9,6:40,9:42,10:43,11:50,12:3,13:38,21:2,22:2,23:67,31:15,32:7,33:7,34:33,35:1,36:1,42:15,43:15
+step	16	21	48	91607	12:13,21:3,22:17,30:1,36:2,38:2,39:6,45:2,46:1,62:1	1:43,3:8,4:11,5:12,6:78,9:93,10:86,11:113,13:80,22:48,23:163,25:48,26:48,31:95,32:14,33:14,34:74,35:4,36:4,39:48,40:226,42:49,43:49
+step	16	22	179	309641	12:6,14:6,17:45,20:5,21:3,22:17,23:67,24:1,31:19,38:1,39:4,45:1,62:1,66:3	1:147,3:10,4:72,5:30,6:279,9:320,10:318,11:375,12:12,13:278,21:1,22:180,23:548,25:179,26:179,31:343,32:59,33:59,34:250,35:21,36:21,39:179,40:750,42:155,43:155
+step	16	23	79	145384	12:5,14:19,17:21,20:7,22:4,23:4,30:3,31:12,38:1,39:1,62:1,66:1	1:71,4:21,5:26,6:134,9:146,10:144,11:172,12:7,13:133,21:1,22:1,23:213,31:101,32:31,33:31,34:120,35:7,36:7,39:79,40:232,42:59,43:59
+step	16	24	40	94302	2:1,3:4,25:6,26:12,34:12,43:5	1:45,4:25,5:24,6:84,9:93,10:89,11:117,12:1,13:87,14:40,15:160,16:160,21:1,22:1,23:111,31:6,32:16,33:16,34:81,35:4,36:4,42:10,43:10
+step	16	25	39	41282	2:1,3:5,25:6,26:8,34:3,43:11,68:1,75:3,101:1	1:22,4:11,5:10,6:36,9:40,10:40,11:51,12:43,13:36,21:43,22:43,23:60,32:7,33:7,34:33,35:2,36:2,41:3,42:11,43:11
+step	16	26	32	34413	0:2,2:9,3:15,55:2,67:4	1:19,4:10,5:4,6:33,9:34,10:33,11:35,12:1,13:30,21:1,22:1,23:36,32:4,33:4,34:29,42:1,43:1
+step	16	27	14	14597	12:7,29:5,94:2	1:3,2:14,3:10,4:1,5:7,6:12,9:15,10:8,11:17,13:14,23:17,31:10,32:1,33:1,34:12,35:1,36:1,42:2,43:2
+step	16	28	30	31458	14:8,17:2,20:3,23:6,24:7,30:1,31:1,66:2	1:10,2:30,5:28,6:30,9:30,10:33,11:39,13:28,23:49,31:20,32:6,33:6,34:26,42:5,43:5
+step	16	29	51	119508	2:33,8:5,9:4,41:1,68:4,73:2,83:1,98:1	1:56,3:31,4:29,5:7,6:106,9:121,10:86,11:146,12:6,13:111,14:51,15:204,16:204,21:5,22:5,23:148,31:9,32:23,33:23,34:93,35:8,36:8,42:17,43:17
+step	16	30	20	21467	21:6,46:1,63:2,86:7,94:4	1:12,4:3,5:7,6:20,9:22,10:21,11:25,12:1,13:19,23:23,31:5,32:2,33:2,34:25,35:2,36:2,42:3,43:3
+step	16	31	21	22002	12:1,14:5,17:4,20:1,22:2,23:5,31:2,66:1	1:11,4:7,5:8,6:20,9:22,10:22,11:31,12:23,13:21,23:35,31:22,32:2,33:2,34:15,42:6,43:6
+step	16	32	15	15758	2:1,25:6,34:6,87:1,101:1	1:8,2:15,5:11,6:15,9:15,10:15,11:21,13:13,23:18,32:2,33:2,34:13,35:4,36:4,42:1,43:1
+step	16	34	56	59642	2:32,8:4,9:4,67:15,111:1	1:33,4:11,5:9,6:63,9:57,10:61,11:69,12:6,13:58,21:6,22:6,23:66,32:8,33:8,34:46,35:3,36:3,42:4,43:4
+step	16	36	36	38027	21:27,45:6,86:1,94:2	1:15,3:24,4:7,5:4,6:32,9:38,10:24,11:42,12:36,13:34,21:13,22:13,23:65,31:2,32:3,33:3,34:25,35:3,36:3,41:1,42:18,43:18
+step	16	38	54	127382	2:19,3:21,68:4,69:3,73:4,75:3	1:58,3:24,4:30,5:9,6:112,9:135,10:99,11:157,12:8,13:116,14:54,15:216,16:216,21:5,22:5,23:131,31:10,32:12,33:12,34:108,35:4,36:4,42:10,43:10
+step	16	39	12	12636	12:5,22:4,30:2,38:1	1:7,3:3,4:5,5:4,6:12,9:12,10:11,11:17,12:12,13:12,23:20,31:20,32:3,33:3,34:10,35:1,36:1,42:1,43:1
+step	16	41	8	8353	73:6,98:2	1:3,3:5,6:8,9:8,10:5,11:8,12:8,13:6,21:8,22:8,23:11,31:3,32:2,33:2,34:8,42:2,43:2
+step	16	43	33	34840	3:3,11:2,26:1,43:2,44:13,49:11,53:1	1:15,4:2,5:11,6:31,9:34,10:34,11:44,12:38,13:32,21:37,22:37,23:50,32:5,33:5,34:29,35:1,36:1,41:6,42:16,43:16
+step	16	44	20	21167	17:9,20:6,44:2,49:2,62:1	1:10,4:4,5:7,6:20,9:23,10:21,11:23,12:21,13:19,21:15,22:15,23:38,32:4,33:4,34:18,41:2,42:9,43:9
+step	16	45	47	93282	4:1,11:7,12:32,29:2,50:1,53:1,54:2,62:1	1:44,3:1,4:18,5:11,6:80,9:95,10:91,11:117,12:4,13:81,22:47,23:162,25:47,26:47,31:99,32:21,33:21,34:83,35:9,36:9,39:47,40:235,42:38,43:38
+step	16	46	1	1086	21:1	1:1,3:1,6:1,9:1,10:1,11:1,12:1,13:1,32:1,33:1,34:1
+step	16	49	14	15051	3:4,11:8,50:2	1:8,4:7,5:2,6:14,9:15,10:15,11:18,13:13,23:25,32:5,33:5,34:13,35:1,36:1,42:7,43:7
+step	16	50	36	37617	45:26,54:10	1:20,3:25,4:4,5:5,6:34,9:38,10:22,11:42,12:37,13:32,21:31,22:31,23:64,31:9,32:6,33:6,34:34,35:1,36:1,42:13,43:13
+step	16	52	11	11565	17:4,20:5,62:1,66:1	1:7,2:11,5:9,6:10,9:11,10:12,11:16,12:1,13:9,23:20,31:10,32:4,33:4,34:10,42:1,43:1
+step	16	53	27	28865	50:22,55:5	1:13,4:6,5:5,6:27,9:27,10:29,11:31,12:1,13:26,21:1,22:1,23:54,31:2,32:3,33:3,34:25,35:1,36:1,41:1,42:13,43:13
+step	16	54	59	117864	3:16,11:33,50:2,54:5,55:1,69:1,75:1	1:57,4:24,5:18,6:106,9:118,10:115,11:144,12:4,13:104,21:4,22:63,23:191,25:59,26:59,31:127,32:23,33:23,34:103,35:9,36:9,39:59,40:295,42:44,43:44
+step	16	55	45	47458	54:35,69:10	1:26,3:27,4:5,5:8,6:42,9:47,10:36,11:50,12:47,13:44,21:47,22:47,23:78,31:6,32:6,33:6,34:43,35:4,36:4,41:6,42:18,43:18
+step	16	60	2	2029	94:2	2:2,3:2,5:1,6:2,9:2,11:3,13:2,23:4,34:2
+step	16	62	25	27699	36:21,50:1,94:3	1:14,4:5,5:4,6:27,9:27,10:26,11:34,12:1,13:27,23:41,31:8,32:3,33:3,34:18,42:19,43:19
+step	16	63	4	4189	45:1,86:2,94:1	1:4,2:4,3:4,5:2,6:4,9:4,10:1,11:5,13:3,23:5,32:2,33:2,34:4,35:1,36:1
+step	16	66	35	81985	2:3,25:8,34:15,68:4,87:1,101:3,103:1	1:40,4:20,5:20,6:73,9:82,10:83,11:100,12:3,13:72,14:35,15:140,16:140,21:2,22:2,23:111,31:10,32:15,33:15,34:61,35:7,36:7,42:6,43:6
+step	16	67	30	31371	2:22,9:1,41:1,68:5,73:1	1:12,2:30,3:19,4:13,5:10,6:19,9:30,10:18,11:35,12:1,13:28,21:1,22:1,23:36,32:4,33:4,34:30,35:1,36:1,42:1,43:1
+step	16	68	34	36648	9:27,41:3,111:3,118:1	1:13,4:9,5:8,6:35,9:39,10:36,11:43,12:4,13:36,21:4,22:4,23:45,31:10,32:1,33:1,34:34,35:2,36:2,41:1,42:5,43:5
+step	16	69	77	154950	2:25,3:44,55:1,68:1,69:4,73:1,75:1	1:74,3:2,4:15,5:30,6:138,9:154,10:154,11:189,12:2,13:134,21:2,22:79,23:272,25:77,26:77,31:165,32:24,33:24,34:136,35:8,36:8,39:77,40:385,42:30,43:30
+step	16	72	2	2414	69:2	1:1,6:2,9:2,10:2,11:2,13:2,23:2,32:1,33:1,34:2
+step	16	73	66	131994	2:44,8:16,68:3,73:3	1:62,3:2,4:13,5:14,6:123,9:133,10:132,11:163,12:2,13:105,21:2,22:68,23:212,25:66,26:66,31:137,32:23,33:23,34:103,35:7,36:7,39:66,40:330,42:18,43:18
+step	16	75	31	33493	9:8,55:20,108:1,111:2	1:11,4:8,5:5,6:32,9:35,10:32,11:39,12:2,13:30,21:2,22:2,23:54,31:9,32:8,33:8,34:27,35:1,36:1,42:5,43:5
+step	16	78	1	1062	53:1	1:1,2:1,5:1,6:1,9:1,10:1,11:1,13:1,23:2,34:1
+step	16	83	2	2328	41:2	1:1,6:2,9:2,10:2,11:3,13:1,23:4,34:1
+step	16	86	14	32149	69:4,73:10	1:15,3:7,4:10,5:4,6:30,9:32,10:25,11:39,13:31,14:14,15:56,16:56,23:23,32:4,33:4,34:27,35:2,36:2
+step	16	87	2	2105	25:2	4:1,6:1,9:2,10:2,11:2,12:2,13:2,21:2,22:2,23:3,34:2
+step	16	89	1	1065	45:1	1:1,5:1,6:1,9:1,10:1,11:1,13:1,34:1
+step	16	94	20	46839	73:17,98:2,103:1	1:23,3:12,4:16,5:2,6:40,9:47,10:34,11:52,12:4,13:43,14:20,15:80,16:80,21:4,22:4,23:48,32:4,33:4,34:32,35:1,36:1
+step	16	98	9	17561	8:8,41:1	1:7,3:1,5:3,6:16,9:18,10:17,11:21,13:17,22:9,23:31,25:9,26:9,31:18,32:3,33:3,34:9,39:9,40:45
+step	16	99	13	13720	25:2,26:4,34:2,43:4,68:1	1:5,2:13,5:7,6:13,9:14,10:15,11:15,12:2,13:11,21:2,22:2,23:18,32:3,33:3,34:13,35:1,36:1,42:1,43:1
+step	16	101	5	5275	8:5	1:4,4:1,6:5,9:5,10:6,11:6,12:1,13:5,21:1,22:1,23:10,34:4
+step	16	103	3	3543	73:2,98:1	1:3,4:1,6:3,9:3,10:3,11:5,13:3,34:3,42:2,43:2
+step	16	108	5	5324	69:3,72:1,73:1	1:2,2:5,3:3,5:1,6:5,9:5,10:5,11:7,13:5,23:8,34:4,35:1,36:1
+step	16	111	7	7507	73:6,103:1	1:5,2:7,3:6,4:5,5:1,6:3,9:8,10:4,11:9,13:6,23:7,34:9,35:1,36:1,42:5,43:5
+step	16	118	1	1042	98:1	2:1,3:1,4:1,6:1,9:1,11:1,13:1,23:1,34:1
+step	17	2	27	28430	2:6,3:18,41:1,55:1,73:1	1:14,4:1,5:6,6:27,9:28,10:32,11:36,12:27,13:26,21:21,22:21,23:51,31:22,32:6,33:6,34:23,35:1,36:1,41:4,42:11,43:11
+step	17	3	58	60996	2:2,3:6,11:48,50:1,55:1	1:30,4:3,5:12,6:55,9:61,10:60,11:69,12:59,13:54,21:32,22:32,23:110,31:27,32:15,33:15,34:48,35:1,36:1,41:2,42:34,43:34
+step	17	8	6	6298	2:4,8:2	1:2,5:1,6:6,9:6,10:7,11:7,12:6,13:4,21:6,22:6,23:12,31:12,32:2,33:2,34:6,41:1,42:4,43:4
+step	17	9	1	1052	55:1	6:1,9:1,10:1,11:1,12:1,13:1,21:1,22:1,23:2,34:1,42:1,43:1
+step	17	11	143	150562	3:3,11:25,12:105,36:7,45:2,54:1	1:64,4:16,5:27,6:140,9:147,10:147,11:184,12:148,13:131,21:46,22:46,23:270,31:56,32:28,33:28,34:124,35:13,36:13,41:5,42:97,43:97
+step	17	12	372	370799	11:2,12:62,21:13,22:253,23:4,36:3,45:1	1:191,3:27,4:29,5:88,6:339,9:384,10:353,11:434,12:359,13:339,21:45,22:45,23:644,31:142,32:65,33:65,34:309,35:30,36:30,41:4,42:225,43:225
+step	17	14	234	210644	12:32,15:96,21:6,22:9,36:3,39:5,63:6	1:97,5:63,6:191,9:224,10:209,11:262,12:12,13:192,21:1,22:1,23:344,31:99,32:34,33:34,34:156,35:13,36:13,42:93,43:93
+step	17	15	98	88438	12:20,21:3,22:37,36:3	1:39,2:98,3:84,5:44,6:79,9:96,10:56,11:103,12:3,13:76,23:135,31:11,32:8,33:8,34:73,35:8,36:8,42:43,43:43
+step	17	17	467	475376	12:13,14:79,15:1,17:129,22:22,23:140,28:42,30:4	1:230,4:50,5:116,6:429,9:491,10:471,11:575,12:473,13:426,21:82,22:82,23:830,31:429,32:87,33:87,34:398,35:29,36:29,41:5,42:238,43:238
+step	17	21	66	102535	12:7,21:1,22:27,36:1,39:5	1:49,3:8,4:9,5:30,6:94,9:108,10:100,11:118,12:6,13:94,22:66,23:185,25:66,26:66,31:108,32:14,33:14,34:84,35:4,36:4,39:66,40:251,42:53,43:53
+step	17	22	507	840551	12:15,14:37,17:107,21:1,22:23,23:148,28:26,30:2,31:31,36:3,39:5	1:411,3:1,4:99,5:166,6:737,9:865,10:857,11:1010,12:46,13:743,21:3,22:510,23:1500,25:507,26:507,31:941,32:122,33:122,34:674,35:32,36:32,39:507,40:2078,42:465,43:465
+step	17	23	444	839691	12:22,14:65,15:1,17:129,22:55,23:25,28:56,31:47,39:8	1:395,4:141,5:115,6:745,9:849,10:839,11:1001,12:50,13:748,21:1,22:1,23:1503,31:511,32:138,33:138,34:690,35:53,36:53,39:444,40:1283,42:408,43:408
+step	17	24	1	2465	43:1	1:2,6:2,9:3,10:2,11:3,13:2,14:1,15:4,16:4,23:5
+step	17	25	3	3177	25:2,43:1	1:1,5:1,6:3,9:3,10:3,11:3,12:3,13:2,21:3,22:3,23:6,32:1,33:1,34:3
+step	17	28	135	136462	12:2,14:44,17:27,22:6,23:33,30:1,31:7,39:1	1:60,2:135,5:50,6:126,9:137,10:136,11:162,12:6,13:126,21:2,22:2,23:234,31:76,32:23,33:23,34:118,35:11,36:11,42:44,43:44
+step	17	30	8	6569	21:5,36:1	1:1,5:3,6:6,9:7,10:7,11:8,13:6,23:10,31:6,32:1,33:1,34:5,35:1,36:1,42:7,43:7
+step	17	31	107	112036	12:3,14:9,17:23,22:4,23:52,28:11,30:1,31:3	1:48,4:20,5:18,6:99,9:114,10:112,11:128,12:112,13:103,23:194,31:157,32:19,33:19,34:95,35:12,36:12,42:50,43:50
+step	17	36	37	32906	21:25,36:5	1:17,3:3,4:4,5:10,6:29,9:34,10:29,11:40,12:32,13:32,21:1,22:1,23:57,31:19,32:5,33:5,34:28,35:3,36:3,42:18,43:18
+step	17	39	29	26756	12:12,22:10,36:1,39:1	1:13,4:8,5:4,6:24,9:29,10:27,11:28,12:31,13:23,21:1,22:1,23:50,31:43,32:9,33:9,34:21,35:2,36:2,42:8,43:8
+step	17	41	1	1064	9:1	1:1,5:1,6:1,9:1,10:1,11:1,12:1,13:1,21:1,22:1,23:2,34:1,41:1,42:1,43:1
+step	17	43	5	5315	11:1,43:1,44:3	1:2,4:1,5:2,6:5,9:5,10:6,11:7,12:5,13:5,21:5,22:5,23:9,34:4
+step	17	44	3	3184	12:1,17:2	1:2,4:1,6:3,9:4,10:3,11:4,12:3,13:3,21:3,22:3,23:6,32:1,33:1,34:2,41:1,42:1,43:1
+step	17	45	6	11905	11:1,12:4,36:1	1:6,5:4,6:8,9:12,10:13,11:16,13:10,22:6,23:20,25:6,26:6,31:12,32:3,33:3,34:10,35:1,36:1,39:6,40:30,42:10,43:10
+step	17	46	1	1031	36:1	6:1,9:1,10:1,11:2,12:1,13:1,23:2,31:3,32:1,33:1,34:1
+step	17	50	4	4178	36:4	1:2,4:1,5:1,6:3,9:4,10:4,11:5,12:4,13:4,23:7,32:2,33:2,34:3,35:1,36:1,42:1,43:1
+step	17	54	7	13996	3:2,11:5	1:7,5:1,6:14,9:14,10:14,11:15,12:1,13:14,22:7,23:26,25:7,26:7,31:15,32:3,33:3,34:14,39:7,40:35,42:11,43:11
+step	17	55	3	3156	50:3	1:2,4:1,6:3,9:3,10:4,11:4,12:4,13:3,21:1,22:1,23:6,32:1,33:1,34:2,42:2,43:2
+step	17	63	6	5458	21:3,36:1	1:4,2:6,3:6,5:2,6:6,9:6,10:4,11:4,13:4,23:9,34:4,35:1,36:1,42:2,43:2
+step	17	69	3	6047	2:1,3:2	1:3,5:1,6:6,9:6,10:6,11:8,13:5,22:3,23:11,25:3,26:3,31:8,32:1,33:1,34:6,39:3,40:15,42:3,43:3
+step	17	73	2	3880	2:2	1:2,5:1,6:4,9:4,10:4,11:4,13:4,22:2,23:7,25:2,26:2,31:5,34:4,35:2,36:2,39:2,40:10,42:3,43:3
