@@ -72,7 +72,7 @@ fn phase(duration: u64, moving: bool, enemies: &[u32]) -> Phase {
 #[test]
 fn series_matches_timing_and_mean_direct_damage() {
     let fight = Encounter::new(vec![phase(40000, false, &[1])]).unwrap();
-    let mut cases = BTreeSet::new();
+    let mut cases = std::collections::BTreeMap::new();
     for (i, row) in include_str!("caster_series.tsv")
         .lines()
         .skip(1)
@@ -81,7 +81,7 @@ fn series_matches_timing_and_mean_direct_damage() {
         let mut fields = row.split('\t');
         let spec = fields.next().unwrap().parse().unwrap();
         let haste = fields.next().unwrap().parse().unwrap();
-        assert!(cases.insert((spec, haste)));
+
         assert_eq!(
             fields.next().unwrap().parse::<usize>().unwrap(),
             368000000 + i
@@ -108,8 +108,21 @@ fn series_matches_timing_and_mean_direct_damage() {
         let error = 100. * (total / 40. / reference - 1.);
         println!("{spec} {haste} {} {error:.5}%", total / 40.);
         assert!(error.abs() <= 0.5);
+        assert!(cases
+            .insert((spec, haste), (total / 40., reference))
+            .is_none());
     }
     assert_eq!(cases.len(), 16);
+    for spec in [63, 258, 265, 266] {
+        let (base, sim_base) = cases[&(spec, 0)];
+        let mut absolute = 0.;
+        for haste in [800, 1561, 2000] {
+            let (dps, sim) = cases[&(spec, haste)];
+            absolute += 100. * (dps / base - sim / sim_base).abs();
+        }
+        println!("{spec} gain MAE {:.5} pp", absolute / 3.);
+        assert!(absolute / 3. <= 0.2);
+    }
 }
 
 #[test]
