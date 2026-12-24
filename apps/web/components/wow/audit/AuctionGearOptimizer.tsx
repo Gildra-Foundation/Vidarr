@@ -953,7 +953,8 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
       return;
     }
     if (!search) { void startSearch("full"); return; }
-    if (marketTraversalProgress(assembly)?.remaining && canBuildLoadout && selectedMode === "enhanced") {
+    const pendingEnhancements = assembly?.marketFinalized && assembly.enhancementOptimization?.marketProgress?.pendingEnhancements;
+    if ((marketTraversalProgress(assembly)?.remaining || pendingEnhancements) && canBuildLoadout && selectedMode === "enhanced") {
       void startAssembly();
       return;
     }

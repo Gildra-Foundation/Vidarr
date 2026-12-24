@@ -42,7 +42,7 @@ export type AuctionEnhancementStageResult = { complete: boolean; status: 'pendin
   /** Independently improved against equipped, unresolved against one another.
    * Never eligible for automatic selection or shopping actions. */
   comparablePurchases?: AuctionEnhancedRecommendation[];
-  marketProgress?: { positions: string; processed: string; evaluated: number; pending: number };
+  marketProgress?: { positions: string; processed: string; evaluated: number; pending: number; pendingEnhancements?: number };
   traversal?: 'exhaustive' | 'preview'; includesOwnedEquipment?: true; equipmentChecked?: number;
   verifiedValueKey?: string;
   verifiedObjectives?: { dps: string; value: string };
@@ -105,6 +105,7 @@ export async function evaluateAuctionEnhancementStage(input: {
   weightBaseline?: GearPlanSimulation;
   leaderCalibration?: GearPlanSimulation;
   preview?: boolean;
+  walkSmallMarkets?: boolean;
   includePrecisionContenders?: boolean;
   simulationConcurrency?: 1 | 2;
   simulationBatchSize?: number;
@@ -337,8 +338,8 @@ export async function evaluateAuctionEnhancementStage(input: {
     const identity=hash([input.profileFingerprint,input.engine,input.encounter,finalist.options.map(o=>[o.id,o.variantKey])]);
     activeKeys.add(identity);
     const previous=input.state.checkpoints[identity];
-    // Only the prices eligible for these exact slots enter the exhaustive cursor.
-    const prices = input.exhaustive ? Object.fromEntries(ids.filter(id=>Object.hasOwn(input.state.quotes!.prices,id))
+    // A resumed market page may have fetched prices for other gear as well.
+    const prices = input.exhaustive || input.walkSmallMarkets ? Object.fromEntries(ids.filter(id=>Object.hasOwn(input.state.quotes!.prices,id))
       .map(id=>[id,input.state.quotes!.prices[id]])) : input.state.quotes.prices;
     const batchSize = finalist.options.length || input.simulationOwnedBatch ? input.simulationBatchSize ?? 0 : 0;
     const describe = (candidate: {configuration: PricedEnhancementConfiguration; simulation: GearPlanSimulation}, label = finalist.label): AuctionEnhancedRecommendation => ({label,...candidate,
@@ -376,12 +377,12 @@ export async function evaluateAuctionEnhancementStage(input: {
       prices:{prices,sourceUpdatedAt:input.state.quotes.sourceUpdatedAt},itemsCopper:auctionPlanCost(selection.options),
       budgetCopper:input.budgetCopper,simulationIdentity:identity,objective:input.objective,baselineDps:input.baseline.dps,baseline:input.baseline,
       signal:input.signal,shouldYield:input.shouldYield,checkpoint:previous,simulationCache:previous?.cache ?? input.priorSimulations,onCacheHit:input.onCacheHit,
-      preview:input.preview, exhaustive:input.exhaustive, valuePrecision: input.exhaustive && input.includePrecisionContenders && input.baseline.iterations === 100,
+      preview:input.preview, walkSmallMarkets:input.walkSmallMarkets, exhaustive:input.exhaustive, valuePrecision: input.exhaustive && input.includePrecisionContenders && input.baseline.iterations === 100,
       simulationConcurrency:input.simulationConcurrency,
       simulationBatchSize:batchSize, simulationOwnedBatch:input.simulationOwnedBatch,
       remainingScreenComparisons:input.remainingScreenComparisons, onPricedScreenWitness:input.onPricedScreenWitness,
-      // Spend the remaining preview time on distinct seeds within the existing
-      // twelve-call cap. The runner still checks its deadline before each call.
+      // Large previews stay within twelve calls. Small market walks still
+      // check the page deadline before every simulation.
       ...(input.preview && !input.exhaustive ? {limits:{simulations:12}} : {}),
       ...(input.exhaustive && input.simulationConcurrency===2 ? {limits:{simulations:2 * Math.max(1, batchSize)}} : {}),
       preciseReceiptKey: input.preciseReceiptKey,

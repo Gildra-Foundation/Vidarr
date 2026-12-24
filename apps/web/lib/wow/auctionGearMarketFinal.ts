@@ -89,11 +89,11 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
   reasons.delete("market_preview_timeout");
   for (const row of session?.page.best ?? []) shortlist?.offer(row.configuration,()=>row,row.simulation);
   const state: AuctionEnhancementStageState = session?.initial ?? {checkpoints:{}};
-  async function preview(selected: AuctionGearOption[], deadline: number, primary: boolean,
+  async function preview(selected: AuctionGearOption[], deadline: number,
     localState = state, jobSignal = signal) {
     signal.throwIfAborted();
     const stage = await evaluateAuctionEnhancementStage({
-      preview:true,onMeasured:shortlist?.offer,includeObjectiveAlternatives:true,finalists:[{label:"leader",options:selected}],
+      preview:true,walkSmallMarkets:true,onMeasured:shortlist?.offer,includeObjectiveAlternatives:true,finalists:[{label:"leader",options:selected}],
       weightContext:{spec:context.specSlug,equipped:context.currentBySlot},
       nativePlayerLevel:context.character.level,selectedSlots:context.input.selectedSlots,
       equipment:context.armory.equipment,loadout:context.loadout,specId:context.specId,level:context.character.level,
@@ -104,7 +104,7 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
       simulate:(picks,sig,owned)=>!picks.length && !owned?.length
         ? Promise.resolve(baseline) : context.simulate(picks,sig,owned),
       state:localState,quote:session?.quote ?? quote,signal:jobSignal,
-      shouldYield:()=>Date.now() >= deadline || (!primary && !!continuation?.shouldYield?.()),
+      shouldYield:()=>Date.now() >= deadline || !!continuation?.shouldYield?.(),
     });
     for (const reason of stage.reasons) reasons.add(reason);
     if (!stage.complete) reasons.add("market_preview_timeout");
@@ -120,11 +120,26 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
   if (primaryStages) for (const key of Object.keys(primaryStages)) {
     if (!unique.has(key)) delete primaryStages[key];
   }
+  // Primary selections (including no new gear) can time out while trying
+  // upgrades. Their ids never overlap the numeric supplemental positions.
+  const partial = session?.page.partial;
+  if (partial) for (const key of Object.keys(partial)) {
+    if (key.startsWith("[") && !unique.has(key)) delete partial[key];
+  }
+  let pendingEnhancements = 0;
   let spare = 0;
   for (const [key,selected] of unique) {
     const until = Date.now()+9000;
     signal.throwIfAborted();
-    stage = primaryStages?.[key] ?? await preview(selected,until,true);
+    state.checkpoints = partial?.[key] ?? {};
+    stage = primaryStages?.[key] ?? await preview(selected,until);
+    if (partial) {
+      if (stage.complete) delete partial[key];
+      else {
+        partial[key] = state.checkpoints;
+        pendingEnhancements++;
+      }
+    }
     rows.push(...stage.recommendations.filter(r => r.configuration.status === "priced").slice(0,2));
     if (stage.complete) {
       completed.add(key);
@@ -151,9 +166,13 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
           return;
         }
         const {options:selected,position,commit} = next.value;
-        if (!completed.has(JSON.stringify(selected.map(o=>o.id).sort()))) {
+        const key = JSON.stringify(selected.map(o=>o.id).sort());
+        // A primary that timed out has its own resumable checkpoint. Leave
+        // the cursor position pending until that gear has actually finished.
+        if (partial?.[key]) return;
+        if (!completed.has(key)) {
           local.checkpoints = session?.page.partial[position] ?? {};
-          const result = await preview(selected,deadline,false,local,jobSignal);
+          const result = await preview(selected,deadline,local,jobSignal);
           if (!result.complete) {
             if (session) session.page.partial[position] = local.checkpoints;
             return;
@@ -182,7 +201,7 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     if (cursor.count) {
       stage = {...stage,marketProgress:{positions:String(BigInt(cursor.count)-1n),
         processed:String(BigInt(cursor.next)-1n-BigInt(cursor.pending.length)),evaluated,
-        pending:cursor.pending.length}};
+        pending:cursor.pending.length,...(pendingEnhancements ? {pendingEnhancements} : {})}};
     }
     const retained = new Map<string, MarketRow>();
     for (const row of [...shortlist.best, ...rows]) {
