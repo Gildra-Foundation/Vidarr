@@ -116,3 +116,67 @@ mod tests {
         assert!(gems.critical(CriticalDamage::default()).is_err());
     }
 }
+
+/// Resolve hybrid stats once per specialization and active talent selection.
+/// This is the change before attribute multipliers, rounding and procs.
+pub struct SocketPolicy {
+    pub primary: crate::roster::Primary,
+    keep_armor: bool,
+    strength_per_armor: f64,
+}
+
+impl SocketPolicy {
+    pub fn new(spec: u16, active: &[crate::Selected]) -> Result<Self, Error> {
+        let blueprint = crate::roster::get(spec)?;
+        let mut strength_per_armor = 0.0;
+        for node in active {
+            if !node.talent().specs.contains(&spec) {
+                return Err(Error::Spec);
+            }
+            if node.talent().entry == 112233 {
+                let index = if spec == 73 { 3 } else { 2 };
+                strength_per_armor = node.effects()
+                    .find(|bound| bound.effect.index == index)
+                    .ok_or(Error::Entry)?
+                    .raw() / 100.0;
+            }
+        }
+        Ok(Self {
+            primary: blueprint.primary,
+            keep_armor: matches!(spec, 71 | 72 | 73 | 66 | 250 | 268 | 104 | 581),
+            strength_per_armor,
+        })
+    }
+
+    pub fn bonus_armor(&self, gem: &Gem) -> u16 {
+        if self.keep_armor { gem.armor } else { 0 }
+    }
+
+    /// Supply the change in composite armor after other armor modifiers.
+    /// Protection also has strength-dependent armor and needs its own solver.
+    pub fn primary_delta(&self, gem: &Gem, composite_armor_delta: f64) -> Result<f64, Error> {
+        if !composite_armor_delta.is_finite() {
+            return Err(Error::Stats);
+        }
+        Ok(f64::from(gem.primary) + composite_armor_delta * self.strength_per_armor)
+    }
+}
+
+#[test]
+fn armor_conversion_observes_spec_and_talent_rank() {
+    let gem = gem(240971).unwrap();
+    assert_eq!(crate::ROSTER.len(), 40);
+    for row in crate::ROSTER {
+        let policy = SocketPolicy::new(row.id, &[]).unwrap();
+        let tank = row.role == crate::roster::Role::Tank;
+        let armor = if tank || matches!(row.id, 71 | 72) { 13 } else { 0 };
+        assert_eq!(policy.bonus_armor(gem), armor);
+        assert_eq!(policy.primary_delta(gem, f64::from(armor)), Ok(23.0));
+    }
+    for (spec, rank, expected) in [(72, 1, 23.65), (72, 2, 24.3), (73, 2, 23.52)] {
+        let talents = crate::select(spec, &[(112233, rank)]).unwrap();
+        let policy = SocketPolicy::new(spec, &talents).unwrap();
+        assert_eq!(policy.primary_delta(gem, 13.0), Ok(expected));
+        assert!(SocketPolicy::new(251, &talents).is_err());
+    }
+}
