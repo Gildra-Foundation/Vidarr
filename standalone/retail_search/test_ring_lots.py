@@ -84,3 +84,31 @@ class Rings(unittest.TestCase):
         selected["purchases"][0]["bonusIds"] = []
         with self.assertRaisesRegex(ValueError, "Physical lot mismatch"):
             self.verify_run(data["market"], row, 500, 420000000)
+
+    def test_stock_roster(self):
+        sources = {}
+        for tier in ("MID1", "MID2"):
+            rows = json.loads((ROOT / f"market_{tier}.json").read_bytes())["results"]
+            sources.update(
+                {int(k): r for k, r in rows.items() if r["status"] == "measured"}
+            )
+        reports = sorted((ROOT / "ring_runs").glob("*.json"))
+        self.assertEqual({int(p.stem) for p in reports}, set(sources))
+        for path in reports:
+            spec = int(path.stem)
+            with self.subTest(spec=spec):
+                row = json.loads(path.read_bytes())
+                self.assertEqual(row["spec"], spec)
+                self.assertEqual(row["sha256"], sources[spec]["sha256"])
+                self.verify_run(self.market, row, 100, 410000000 + spec * 1000)
+                best = max(row["screen"], key=lambda r: r["sample"]["dps"])
+                self.assertEqual(
+                    best["receipt"]["result"]["purchases"], row["assembly"]["purchases"]
+                )
+                self.assertEqual(
+                    best["receipt"]["result"]["totalCopper"],
+                    row["assembly"]["spentCopper"],
+                )
+                self.assertEqual(
+                    best["sample"]["dps"], row["assembly"]["comparison"]["candidateDps"]
+                )
