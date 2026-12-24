@@ -172,6 +172,13 @@ impl BlowPlan {
             common.rb_crit += chance;
             critical_bonus = multiplier;
         }
+        let barbaric = 1. + build.raw(112209, 5) / 100.;
+        for row in &mut common.strikes.damage[2..] {
+            for damage in row {
+                *damage *= barbaric;
+            }
+        }
+        critical_bonus *= 1. + build.raw(112209, 6) / 100.;
         Ok(Self {
             critical_bonus,
             opportunist: build
@@ -245,7 +252,10 @@ impl SlayerTalents {
                         | 117410
                 );
                 !inactive
-                    && !matches!(k, 112224 | 134031 | 137472)
+                    && !matches!(
+                        k,
+                        112224 | 134031 | 137472 | 112209 | 112240 | 112248 | 118850
+                    )
                     && !Self::REQUIRED.contains(&k)
                     && !super::CONTROL_RANKS.iter().any(|&(id, _)| id == k)
                     && !RagePlan::supports_node(k, true)
@@ -294,6 +304,8 @@ pub struct RagePlan {
     parts: [Part; 4],
     whirlwind: [Part; 6],
     whirlwind_gain: f64,
+    ww_critical: f64,
+    dual: f64,
     mastery: f64,
     cost: f64,
     pub capacity: f64,
@@ -399,7 +411,11 @@ impl RagePlan {
         let impact = |trigger, off| Part::prepare(trigger, off, stats, common.direct_factor);
         let parts = std::array::from_fn(|i| impact(&ramp.effects[i + 1], i % 2 == 0));
         let ww = spell(190411).unwrap();
-        let whirlwind = std::array::from_fn(|i| impact(&ww.effects[i + 3], i % 2 == 1));
+        let whirlwind = std::array::from_fn(|i| {
+            let mut part = impact(&ww.effects[i + 3], i % 2 == 1);
+            part.base *= 1. + build.raw(112209, 5) / 100.;
+            part
+        });
         let gain = [23881, 85288].map(|id| {
             let e = &spell(id).unwrap().effects[1];
             assert_eq!(e.resource, "rage");
@@ -423,6 +439,8 @@ impl RagePlan {
             parts,
             whirlwind,
             whirlwind_gain: raw(190411, 1),
+            ww_critical: 1. + build.raw(112209, 6) / 100.,
+            dual: 1. + build.raw(112240, 1) / 100.,
             mastery,
             cost,
             // DBC stores rage in tenths. Rampage uses Frothing Berserker
@@ -532,6 +550,7 @@ impl RagePlan {
         build: &super::Fury,
     ) -> Result<Self, crate::Error> {
         let mut stats = stats;
+        stats.crit += build.raw(112248, 1) / 100.;
         if build.entry(112224).is_some() {
             stats.haste = (1. + stats.haste) * (1. + build.raw(112224, 1) / 100.) - 1.;
         }
@@ -768,7 +787,7 @@ impl Actor for Fighter<'_> {
                 target,
                 kind: Kind::Damage,
                 spell,
-                amount: amount * scale.strike(spell),
+                amount: amount * scale.strike(spell) * if spell == 100 { 1. } else { p.dual },
             })
         };
         for (i, h) in p.hands.iter().enumerate() {
@@ -1252,7 +1271,7 @@ impl Actor for Fighter<'_> {
                             target,
                             kind: Kind::Damage,
                             spell: 445579,
-                            amount: base * factor * scale.main,
+                            amount: base * factor * scale.main * p.dual,
                         })?;
                     }
                 }
@@ -1276,7 +1295,14 @@ impl Actor for Fighter<'_> {
                 * scale.strike(part.id)
                 * bonus
                 * wrath
-                * (1. + crit)
+                * p.dual
+                * (1.
+                    + crit
+                        * if i >= p.parts.len() {
+                            p.ww_critical
+                        } else {
+                            1.
+                        })
                 * (1. + p.mastery * self.rotation.enraged(now))
                 * target_factor;
             out.emit(Event {

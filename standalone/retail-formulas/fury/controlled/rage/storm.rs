@@ -67,7 +67,8 @@ impl Plan {
             gain: resource.value / resource.divisor,
             bolt: (override_id != 0 && build.entry(112198).is_some())
                 .then(|| Part::direct(bolt.id, false, stats, direct)),
-            bolt_cd: bolt.timing.cooldown_ms.unwrap(),
+            bolt_cd: (bolt.timing.cooldown_ms.unwrap() as f64 * (1. + build.raw(118850, 1) / 100.))
+                as Ms,
             travel: (5000. / bolt.yards_per_second.ok_or(crate::Error::Entry)?) as Ms,
         }))
     }
