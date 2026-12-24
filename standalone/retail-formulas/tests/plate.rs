@@ -49,6 +49,7 @@ fn plate() {
                 &tree,
                 race,
                 false,
+                false,
                 v[0] as usize,
                 v[1] == 1.,
                 v[2] as usize,
@@ -109,6 +110,7 @@ fn prepare(
     tree: &SlayerTalents,
     race: ProbeRace,
     jade: bool,
+    glove: bool,
     pieces: usize,
     reverse: bool,
     extra: usize,
@@ -160,6 +162,14 @@ fn prepare(
         weapons.reverse();
     }
     let (stats, ap) = race.stats(strength, ratings, dps).unwrap();
+    if glove {
+        assert!(tree
+            .prepare_with_voidclaw(stats, ap, weapons, armor, PlateSlots(ids), 288)
+            .is_err());
+        return tree
+            .prepare_with_voidclaw(stats, ap, weapons, armor, PlateSlots(ids), 289)
+            .unwrap();
+    }
     tree.prepare_with_plate(stats, ap, weapons, armor, PlateSlots(ids))
         .unwrap()
 }
@@ -195,7 +205,16 @@ fn jade() {
         let mut base = None;
         for line in pair {
             let v: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
-            let plan = prepare(&tree, race, true, v[0] as usize, v[1] == 1., 0, &v[2..6]);
+            let plan = prepare(
+                &tree,
+                race,
+                true,
+                false,
+                v[0] as usize,
+                v[1] == 1.,
+                0,
+                &v[2..6],
+            );
             let fight = Encounter::new(vec![Phase {
                 duration: (v[8] * 1000.) as u64,
                 enemies: vec![1],
@@ -248,4 +267,70 @@ fn jade() {
     }
     println!("max {max:.6}, gain {:.6}", gains / 3.);
     assert!(max <= 0.5 && gains / 3. <= 0.2);
+}
+
+#[derive(Default)]
+struct GloveLog {
+    damage: f64,
+    glove: f64,
+    events: u32,
+}
+impl Sink for GloveLog {
+    fn record(&mut self, _: Ms, e: Event) {
+        self.damage += e.amount;
+        if e.spell == 253797 {
+            self.glove += e.amount;
+            self.events += 1;
+        }
+    }
+}
+
+#[test]
+fn voidclaw() {
+    let tree = SlayerTalents::from_profile(MID1).unwrap();
+    let race = ProbeRace::from_profile(MID1).unwrap();
+    let rows: Vec<_> = include_str!("voidclaw.csv").lines().skip(1).collect();
+    assert_eq!(rows.len(), 4);
+    let mut max = 0_f64;
+    let mut proc_error = 0_f64;
+    for line in rows {
+        let v: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
+        let plan = prepare(
+            &tree,
+            race,
+            false,
+            true,
+            4,
+            v[0] == 1.,
+            v[1] as usize,
+            &v[2..6],
+        );
+        let fight = Encounter::new(vec![Phase {
+            duration: (v[6] * 1000.) as u64,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap();
+        let n = 10000;
+        let mut log = GloveLog::default();
+        for i in 0..n {
+            let mut a = plan.start(7700778, i);
+            fight.run(&mut a, &mut log).unwrap();
+        }
+        let dps = log.damage / n as f64 / v[6];
+        let proc = log.glove / n as f64 / v[6];
+        let count = log.events as f64 / n as f64;
+        let err = 100. * (dps / v[8] - 1.);
+        println!(
+            "{} {} dps {dps:.3} err {err:.5} glove {proc:.3} vs {:.3} procs {count:.4} vs {:.4}",
+            v[0], v[1], v[10], v[11]
+        );
+        assert!(err.is_finite() && proc > 0.);
+        max = max.max(err.abs());
+        proc_error = proc_error
+            .max((proc / v[10] - 1.).abs())
+            .max((count / v[11] - 1.).abs());
+    }
+    assert!(max <= 0.5 && proc_error < 0.015);
 }

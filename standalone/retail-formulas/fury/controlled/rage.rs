@@ -345,6 +345,7 @@ impl SlayerTalents {
 }
 
 pub struct RagePlan {
+    glove: Option<plate::Glove>,
     charge: Option<opening::Charge>,
     slayer_control: bool,
     focus: bool,
@@ -485,6 +486,7 @@ impl RagePlan {
             e.value / e.divisor
         });
         Ok(Self {
+            glove: None,
             priority: priority()?,
             charge: None,
             slayer_control: false,
@@ -673,6 +675,8 @@ impl RagePlan {
         Fighter {
             plan: self,
             rotation: self.common.start(),
+            glove_timer: Default::default(),
+            glove_rng: Stream::new(seed ^ 0x564f4944434c4157, trial),
             swings,
             rng,
             rage: 0.,
@@ -710,6 +714,8 @@ pub struct Fighter<'a> {
     plan: &'a RagePlan,
     pub rotation: Rotation<'a>,
     rng: Stream,
+    glove_timer: retail_combat::rppm::RealPpm,
+    glove_rng: Stream,
     swings: [Ms; 2],
     // A 750ms GCD can overlap the last two Rampage hits at 900ms.
     // At most six new impacts and two from the preceding cast.
@@ -850,7 +856,11 @@ impl Actor for Fighter<'_> {
                 target,
                 kind: Kind::Damage,
                 spell,
-                amount: amount * scale.strike(spell) * if spell == 100 { 1. } else { p.dual },
+                amount: if spell == 253797 {
+                    amount
+                } else {
+                    amount * scale.strike(spell) * if spell == 100 { 1. } else { p.dual }
+                },
             })
         };
         for (i, h) in p.hands.iter().enumerate() {
@@ -884,6 +894,24 @@ impl Actor for Fighter<'_> {
                         1.
                     };
                     self.gain(h.gain * bonus);
+                    if let Some(glove) = &p.glove {
+                        let time_scale =
+                            p.speed.as_ref().unwrap().clocks[self.speed.index].multiplier;
+                        if self.glove_timer.attempt(
+                            now,
+                            glove.rate / time_scale,
+                            0,
+                            true,
+                            |chance| self.glove_rng.roll(chance),
+                        )? {
+                            // Shadow damage uses global crit, not the white hit table.
+                            emit(
+                                253797,
+                                glove.damage
+                                    * (1. + (p.common.crit + self.rotation.jade_crit(now)).min(1.)),
+                            )?;
+                        }
+                    }
                     // Only the critical branch affects future attack times.
                     if let Some(wild) = p.speed.as_ref().and_then(|s| s.wild.as_ref()) {
                         if now >= self.speed.wild_ready && self.rng.roll(crit) {

@@ -109,3 +109,35 @@ impl RagePlan {
         Ok(())
     }
 }
+
+pub(super) struct Glove {
+    pub rate: f64,
+    pub damage: f64,
+}
+
+impl SlayerTalents {
+    /// Explicit opt-in because the stat-only control retains the original item ID.
+    pub fn prepare_with_voidclaw(
+        &self,
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        armor: f64,
+        slots: PlateSlots,
+        level: u32,
+    ) -> Result<RagePlan, Error> {
+        let (id, cached_level, rate, damage) = crate::VOIDCLAW;
+        if slots.0[4] != id || level != cached_level {
+            return Err(Error::Entry);
+        }
+        let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
+        if plan.speed.is_none() {
+            return Err(Error::Entry);
+        }
+        plan.glove = Some(Glove {
+            rate,
+            damage: damage * (1. + stats.versatility),
+        });
+        Ok(plan)
+    }
+}
