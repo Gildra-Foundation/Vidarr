@@ -6,25 +6,18 @@ import math
 from stock_items import FIELDS, SLOTS
 
 
-def emit_items(path, manifest, line):
-    groups = {}
+def entries(path, manifest, profiles):
     with path.open() as f:
         if f.readline().strip() != f"# {manifest['revision']} {manifest['level']}":
             raise ValueError("Stale gear")
         reader = csv.DictReader(f, delimiter="\t")
-        if reader.fieldnames[16:] != FIELDS:
+        if reader.fieldnames[16 if profiles else 15 :] != FIELDS:
             raise ValueError("Wrong gear schema")
         for r in reader:
-            name = r["profile"]
+            name = r["profile"] if profiles else None
             spec = int(r["spec"])
             slot = SLOTS.index(r["slot"])
-            current, items = groups.setdefault(name, (spec, {}))
-            if (
-                spec != current
-                or str(spec) not in manifest["specs"]
-                or slot in items
-                or None in r
-            ):
+            if str(spec) not in manifest["specs"] or None in r:
                 raise ValueError(("Invalid equipment", name, slot))
             values = [int(r[k]) for k in FIELDS]
             meta = {k: int(r[k]) for k in ("id", "level", "class", "subclass", "set")}
@@ -51,11 +44,24 @@ def emit_items(path, manifest, line):
             fields = [f"{k}:{v}" for k, v in meta.items()] + [
                 f"{k}:{str(bool(v)).lower()}" for k, v in flags.items()
             ]
-            items[slot] = (
+            yield name, spec, slot, (
                 f'stock::Item{{spec:{spec},slot:{slot},encoded:{json.dumps(r["encoded"])},weapon:{payload},stats:{values},'
                 + ",".join(fields)
                 + "},"
             )
+
+
+def emit_items(path, manifest, line):
+    groups = {}
+    for name, spec, slot, row in entries(path, manifest, True):
+        current, items = groups.setdefault(name, (spec, {}))
+        if current != spec or slot in items:
+            raise ValueError(("Inconsistent inventory", name, slot))
+        items[slot] = row
+    line("pub static STOCK_ALTERNATIVES:&[stock::Item]=&[")
+    for _, _, _, row in entries(path.with_name("stock_necks.tsv"), manifest, False):
+        line(row)
+    line("];")
     line(f"pub static SLOT_NAMES:[&str;16]={json.dumps(SLOTS)};")
     line("pub static STOCK:&[stock::Profile]=&[")
     for name, (spec, items) in sorted(groups.items()):

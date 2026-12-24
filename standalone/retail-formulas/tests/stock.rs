@@ -86,3 +86,35 @@ fn weapon_and_effect_identity_survive_import() {
         (1915, 1232., 349.)
     );
 }
+
+#[test]
+fn shared_replacement_matches_native_slot_changes() {
+    let mut seen = BTreeSet::new();
+    let mut specs = BTreeSet::new();
+    for row in include_str!("stock_swaps.tsv").lines().skip(2) {
+        let mut cols = row.split('\t');
+        let name = cols.next().unwrap();
+        assert!(seen.insert(name));
+        let p = profile(name).unwrap();
+        assert_eq!(p.spec, cols.next().unwrap().parse::<u16>().unwrap());
+        specs.insert(p.spec);
+        let mut choices = retail_formulas::STOCK_ALTERNATIVES
+            .iter()
+            .filter(|x| x.spec == p.spec && x.id == 249337);
+        let neck = choices.next().unwrap();
+        assert!(choices.next().is_none());
+        let before = p.gear().unwrap();
+        let after = before.replaced(neck).unwrap();
+        assert_ne!(before.totals(), after.totals());
+        assert_eq!(
+            after.totals().as_slice(),
+            cols.map(|x| x.parse::<i32>().unwrap()).collect::<Vec<_>>(),
+            "{name}"
+        );
+        assert_eq!(
+            after.replaced(&p.items[neck.slot]).unwrap().totals(),
+            before.totals()
+        );
+    }
+    assert_eq!((seen.len(), specs.len()), (100, 40));
+}
