@@ -45,6 +45,10 @@ PASSIVES = {
     ),
 }
 MODS = {k: v[1] for k, v in PASSIVES.items()}
+KILL = {
+    "kill": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAADAAAAzsNjB",
+    "quick": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGzYGgZZwAAAAYAAAAYmtZMA",
+}
 EXPLOSIVE = {
     "explosive": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGGD",
     "detonation": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGzYA",
@@ -81,7 +85,8 @@ CALLING = (
     }
 )
 TENSILE = (
-    EXPLOSIVE
+    KILL
+    | EXPLOSIVE
     | AIM
     | CALLING
     | {
@@ -115,6 +120,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--kill": (KILL, 230000000),
         "--explosive": (EXPLOSIVE, 210000000),
         "--aim": (AIM, 180000000),
         "--quiver": (QUIVER, 170000000),
@@ -144,6 +150,12 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in KILL:
+        args = profile("unstable")
+        args[-2] += "/kill_shot:1"
+        if build == "quick":
+            args[-2] += "/quick_draw:1"
+        return args
     if build in EXPLOSIVE:
         args = profile("aim_mid")
         args[-2] += "/explosive_shot:1"
@@ -264,7 +276,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
             if "num_tick_results" in s
         }
         expected_ticks = {"rapid_fire"}
-        if build in EXPLOSIVE:
+        if build in EXPLOSIVE or build in KILL:
             expected.add("explosive_shot")
             expected_ticks.add("explosive_shot")
         if set(ticks) != expected_ticks:
@@ -272,6 +284,10 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         shots.update(ticks)
     if build in ("unload", "both", *LOCK):
         expected.add("arcane_shot_unload")
+    if build in KILL:
+        for name in ("kill_shot", "kill_shot_unload"):
+            expected.add(name)
+            shots.setdefault(name, 0)
     if set(shots) != expected:
         raise ValueError(shots)
     row = (
@@ -287,7 +303,8 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         *([shots["aimed_shot"]] if build else []),
         *([shots["rapid_fire"]] if build in CHANNELS else []),
         *([shots.get("arcane_shot_unload", 0)] if build in (EXTRA | LOCK) else []),
-        *([shots["explosive_shot"]] if build in EXPLOSIVE else []),
+        *([shots["explosive_shot"]] if build in EXPLOSIVE or build in KILL else []),
+        *([shots["kill_shot"], shots["kill_shot_unload"]] if build in KILL else []),
         d["mean"],
         d["mean_std_dev"],
     )

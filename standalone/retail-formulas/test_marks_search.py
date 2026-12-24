@@ -13,7 +13,13 @@ class MarksSearch(unittest.TestCase):
             self.assertEqual(
                 any("critical_precision:1" in x for x in args),
                 build
-                not in ("precise", "aim_mid", "aim_base", *m.marks_batch.EXPLOSIVE),
+                not in (
+                    "precise",
+                    "aim_mid",
+                    "aim_base",
+                    *m.marks_batch.EXPLOSIVE,
+                    *m.marks_batch.KILL,
+                ),
             )
         with self.assertRaises(ValueError):
             profile("unknown")
@@ -98,6 +104,7 @@ class MarksSearch(unittest.TestCase):
                 ["--quiver"],
                 ["--aim"],
                 ["--explosive"],
+                ["--kill"],
             )
         ]
         names = [b for group, _ in groups for b in group]
