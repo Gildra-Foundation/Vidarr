@@ -79,7 +79,42 @@ async function seedEntry() {
 function handles(entry, job) { return { owner, clientRequestId, requestFingerprint, scope, searchId: entry.id, jobId: job.id, now: Date.now(), workAction: input.workAction ?? "search",
   ...(entry.context.input.enhancementMode !== undefined ? { enhancementMode: entry.context.input.enhancementMode } : {}) }; }
 let output;
-if (mode === "seed-completed" || mode === "seed-interrupted") {
+if (mode === "finalist-restart") {
+  const {restoreAuctionGearContext} = await import(new URL("lib/wow/auctionGearRunner.ts",modules));
+  const engine="SimulationCraft 1210-01 · 18428cd";
+  let entry;
+  if (input.searchId) {
+    assert.equal(store.getAuctionGearSearch(foreign,input.searchId),null);
+    entry=store.getAuctionGearSearch(owner,input.searchId);
+  } else {
+    const initial=context();
+    initial.discovery.engine=engine;
+    entry=store.createAuctionGearSearch(owner,restoreAuctionGearContext(initial));
+  }
+  const calls=[];
+  globalThis.fetch=async (_url,request)=>{
+    const payload=JSON.parse(request.body);
+    const iterations={"auction-candidate":100,"auction-finalist":750,"auction-confirm":2000}[payload.precision];
+    assert.ok(iterations);
+    calls.push(iterations);
+    const dps=1000+(payload.gearChanges?.[0]?.itemId??0);
+    return Response.json({engine,dps,dpsMean:dps+.25,dpsError:1.75,iterations,confidence:95},
+      {headers:{"x-gildra-engine":"simulationcraft"}});
+  };
+  const signal=new AbortController().signal;
+  for (const precision of ["finalist","confirm"]){
+    for(let i=0;i<=5;i++){
+      const picks=i?[{candidate:{itemId:i,slotType:"WRIST",inventoryType:9,itemClassId:4,itemSubclassId:4,
+        eligible:true,constraints:{},compatibility:{specId:72},variants:[{key:"base",bonusIds:[]}]},variantKey:"base"}]:[];
+      const measured=await entry.context.simulate(picks,signal,[],precision);
+      assert.equal(measured.dps,1000+i+.25);
+      assert.equal(measured.iterations,precision==="finalist"?750:2000);
+    }
+  }
+  assert.equal(entry.context.simulate.savedFinalScores().length,12);
+  store.saveAuctionGearSearch(entry);
+  output={searchId:entry.id,calls};
+} else if (mode === "seed-completed" || mode === "seed-interrupted") {
   const entry = await seedEntry();
   const interrupted = mode === "seed-interrupted";
   const action = input.workAction ?? "search";

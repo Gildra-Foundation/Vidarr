@@ -192,3 +192,14 @@ test("private files persist data without bearer tokens, task closures or control
     });
   }
 }));
+
+test("finalist scores survive a process restart but cannot bypass engine verification or their original expiry",async()=>isolated(async directory=>{
+  const cold=await run(directory,"finalist-restart");
+  assert.equal(cold.calls.length,12);
+  const resumed=await run(directory,"finalist-restart",cold,now+60_000);
+  assert.deepEqual(resumed.calls,[750]);
+  // One new verification measurement at +1m. All other entries retain
+  // their original expiry, even though they were read and saved again.
+  const expired=await run(directory,"finalist-restart",cold,now+15*60_000);
+  assert.deepEqual(expired.calls,cold.calls);
+}));
