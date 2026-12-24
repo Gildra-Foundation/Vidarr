@@ -8,6 +8,7 @@ from pathlib import Path
 import marks_weapon_search as z
 from marks_weapon_search import w
 
+MAIL = {"head", "shoulders", "chest", "waist", "legs", "feet", "wrists", "hands"}
 PROFILE = Path("tests/marks_mid2_armor.simc")
 CACHE = PROFILE.with_suffix(".json")
 REFERENCE = Path("tests/marks_mid2_armor_reference.json")
@@ -20,7 +21,11 @@ GRID = [(k, pair) for pair in RINGS for k in range(len(w.BOWS))]
 
 
 def rows():
-    return dict(line.split("=", 1) for line in PROFILE.read_text().splitlines())
+    lines = PROFILE.read_text().splitlines()
+    result = dict(line.split("=", 1) for line in lines)
+    if len(result) != len(lines) or set(result) != set(w.SLOTS[:-2]):
+        raise ValueError("Missing or repeated armor slot")
+    return result
 
 
 def gear_for(pair):
@@ -38,8 +43,6 @@ def gear_for(pair):
 
 def actor(sim, bow, n, seed, pair=RINGS[0]):
     armor = gear_for(pair)
-    if set(armor) != set(w.SLOTS[:-2]):
-        raise ValueError("Missing armor")
     a = w.native(
         sim,
         [*(f"{k}={v}" for k, v in armor.items()), "main_hand=" + bow["item"]],
@@ -57,6 +60,7 @@ def actor(sim, bow, n, seed, pair=RINGS[0]):
         g = gear[slot]
         if (
             g["encoded_item"] != item
+            or (slot in MAIL and (g["item_class"], g["item_subclass"]) != (4, 3))
             or g["gildra_no_item_effects"] == (slot in effects)
             or g["set_id"] != (2059 if slot in w.TIER else 0)
         ):
@@ -155,6 +159,24 @@ def effects(cache):
         k: dict(p.split("=", 1) for p in row["item"].split(",")[1:])
         for k, row in cache["rest"].items()
     }
+    if set(items) != set(w.SLOTS[:-2]):
+        raise ValueError("Incomplete armor")
+    for slot in ("chest", "neck"):
+        if items[slot]["ilevel"] != "344" or "13708" not in items[slot][
+            "bonus_id"
+        ].split("/"):
+            raise ValueError("Wrong Venomcursed driver")
+    enchants = {
+        slot: item["enchant_id"] for slot, item in items.items() if "enchant_id" in item
+    }
+    if enchants != {
+        "head": "7961",
+        "chest": "7987",
+        "legs": "8159",
+        "finger1": "7967",
+        "finger2": "7967",
+    }:
+        raise ValueError("Unsupported base enchants")
     tier = [int(items[s]["id"]) for s in w.TIER]
     gems = {
         int(x)
@@ -168,7 +190,8 @@ def effects(cache):
     ):
         raise ValueError("Unknown diamond or gem color")
     for slot in ("wrists", "waist"):
-        if items[slot]["ilevel"] != "331" or "13751" not in items[slot][
+        # Bonus list 12384 -> item effect 208649 -> spell 1283697.
+        if items[slot]["ilevel"] != "331" or "12384" not in items[slot][
             "bonus_id"
         ].split("/"):
             raise ValueError("Unexpected lining")
@@ -222,6 +245,11 @@ def reuse_check(data, direct):
     ):
         raise ValueError("Incompatible reference")
     a, b = data["model"], direct["model"]
+    if (
+        not 0 < b["screen_seconds"] < b["total_seconds"] < float("inf")
+        or b["total_seconds"] < b["screen_seconds"] + b["final"]["seconds"]
+    ):
+        raise ValueError("Invalid direct timing")
     if (
         a["final"]["shortlist"] != b["final"]["shortlist"]
         or a["scores"].keys() != b["scores"].keys()
