@@ -223,6 +223,7 @@ fn sentinel_trace() {
     let mut cases = 0;
     for line in include_str!("sentinel_trace.txt")
         .lines()
+        .chain(include_str!("aim_trace.txt").lines())
         .chain(include_str!("quiver_trace.txt").lines())
         .chain(include_str!("fire_trace.txt").lines())
         .chain(include_str!("resets_trace.txt").lines())
@@ -371,7 +372,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 84);
+    assert_eq!(cases, 114);
 }
 
 #[test]
@@ -384,6 +385,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("aim.csv").lines().skip(1))
         .chain(include_str!("quiver.csv").lines().skip(1))
         .chain(include_str!("fire.csv").lines().skip(1))
         .chain(include_str!("resets.csv").lines().skip(1))
@@ -407,6 +409,11 @@ fn rapid_fire_default_latency() {
             "unmatched2" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhFGGGGgBMAAAAAAAAwDMA",
             "focused" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmFYAAAAAAAAgHYgB",
             "surging" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsMYAAAAAAAAgHYgB",
+            "aim2a" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAAcBDMA",
+            "aim2b" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAA8BDMA",
+            "aim3" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAAMDMA",
+            "aim_mid" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGYA",
+            "aim_base" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMGMAAAAAAAAwMwA",
             "quiver" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYYwwsMYAAAAAAAAgHYgB",
             "quiver_fire" => {
                 "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYMDGmlBDAAAAAAAA8ADMA"
@@ -444,7 +451,18 @@ fn rapid_fire_default_latency() {
         let mut hits = Hits::default();
         let mut counts = [0.; 5];
         let mut ticks = retail_combat::trials::Accumulator::default();
-        let n = if matches!(build, "fire" | "fire_aim" | "quiver" | "quiver_fire") {
+        let n = if matches!(
+            build,
+            "fire"
+                | "fire_aim"
+                | "quiver"
+                | "quiver_fire"
+                | "aim2a"
+                | "aim2b"
+                | "aim3"
+                | "aim_mid"
+                | "aim_base"
+        ) {
             20000
         } else {
             5000
@@ -488,7 +506,17 @@ fn rapid_fire_default_latency() {
         // samples have a difference SE of sqrt(2) times the model SE.
         let tick_limit = if matches!(
             build,
-            "surging" | "resets" | "fire" | "fire_aim" | "quiver" | "quiver_fire"
+            "surging"
+                | "resets"
+                | "fire"
+                | "fire_aim"
+                | "quiver"
+                | "quiver_fire"
+                | "aim2a"
+                | "aim2b"
+                | "aim3"
+                | "aim_mid"
+                | "aim_base"
         ) {
             4. * std::f64::consts::SQRT_2 * ticks.finish().unwrap().se
         } else {
@@ -500,7 +528,7 @@ fn rapid_fire_default_latency() {
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 132);
+    assert_eq!(cases, 162);
     assert!(good);
 }
 
@@ -546,7 +574,12 @@ fn shared_trajectories_preserve_single_candidate_results() {
         "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYMDGmlBDAAAAAAAA8ADMA",
     )
     .unwrap();
+    let aim =
+        Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGYA")
+            .unwrap();
     let inputs = [
+        (aim, 40., 930., 420),
+        (aim, 40., 930., 260),
         (quiver, 40., 930., 420),
         (quiver, 40., 930., 260),
         (fire, 40., 930., 420),

@@ -46,3 +46,41 @@ fn refresh_expiry_and_in_flight_consumption() {
     m.roll(26000, 0.3);
     assert_eq!(m.launch(25000), 0.3);
 }
+
+/// Rapid Fire consumes its own copy of the mark when each missile is
+/// launched. Once marked, the target stays boosted for the rest of the
+/// channel. Aimed Shot consumption has no effect on this marginal.
+#[derive(Default)]
+pub(super) struct RapidMark {
+    pending: Mark,
+    channel: f64,
+}
+
+impl RapidMark {
+    pub fn roll(&mut self, expires: Ms, chance: f64) {
+        self.pending.roll(expires, chance);
+    }
+    pub fn tick(&mut self, now: Ms) -> f64 {
+        let fresh = self.pending.launch(now);
+        self.pending.impact();
+        self.channel += (1. - self.channel) * fresh;
+        self.channel
+    }
+    pub fn end(&mut self) {
+        self.channel = 0.;
+    }
+}
+
+#[test]
+fn rapid_fire_keeps_marks_gained_mid_channel_but_not_across_channels() {
+    let mut m = RapidMark::default();
+    m.roll(50, 0.3);
+    assert_eq!(m.tick(50), 0.);
+    m.roll(100, 0.3);
+    assert_eq!(m.tick(80), 0.3);
+    m.roll(140, 0.3);
+    assert!((m.tick(120) - 0.51).abs() < 1e-12);
+    assert!((m.tick(150) - 0.51).abs() < 1e-12);
+    m.end();
+    assert_eq!(m.tick(200), 0.);
+}

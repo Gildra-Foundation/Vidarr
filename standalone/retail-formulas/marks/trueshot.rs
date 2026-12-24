@@ -19,6 +19,7 @@ impl Trueshot {
         crit: f64,
         extra: f64,
         auto_crit: f64,
+        crit_bonus: f64,
         adjustment_ms: f64,
     ) -> Result<Self, Error> {
         let data = spell(ID).ok_or(Error::Unavailable)?;
@@ -44,7 +45,8 @@ impl Trueshot {
         };
         let chance = bonus(3, Op::CritChance)?;
         let damage = bonus(4, Op::Multiplier)?;
-        let factor = |c: f64| (1. + (c + chance).min(1.) * damage) / (1. + c.min(1.));
+        let factor =
+            |c: f64, b: f64| (1. + (c + chance).min(1.) * damage * b) / (1. + c.min(1.) * b);
         let aimed = rate(752442)?;
         let base = spell(AIMED)
             .and_then(|s| s.timing.charges)
@@ -62,7 +64,11 @@ impl Trueshot {
             aimed,
             normal_interval: base as Ms,
             fast_interval: (base * aimed) as Ms,
-            crit: [factor(crit), factor(crit + extra), factor(crit + auto_crit)],
+            crit: [
+                factor(crit, crit_bonus),
+                factor(crit + extra, crit_bonus),
+                factor(crit + auto_crit, 1.),
+            ],
         })
     }
 }
@@ -130,7 +136,7 @@ impl Marks<'_> {
 #[test]
 fn live_recharge_and_crit_caps() {
     // At 1050 haste the first Aimed Shot starts its cooldown before Trueshot.
-    let t = Trueshot::new(1. / 0.8042405410345458, 0.2, 0.75, 0., 0.).unwrap();
+    let t = Trueshot::new(1. / 0.8042405410345458, 0.2, 0.75, 0., 1., 0.).unwrap();
     assert_eq!((t.duration, t.cooldown), (15000, 120000));
     assert_eq!((t.normal_interval, t.fast_interval), (12063, 8616));
     assert_eq!((500. * t.aimed) as Ms, 357);

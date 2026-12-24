@@ -13,6 +13,7 @@ use retail_combat::{
 use trueshot::Trueshot;
 
 struct Rapid {
+    mark: Option<(Ms, f64)>,
     quiver: f64,
     focus_fire: Option<(Ms, f64)>,
     tick: Shot,
@@ -30,6 +31,7 @@ pub struct Sentinel {
     critical: bool,
     rapid: bool,
     take_aim: bool,
+    rapid_mark: bool,
     no_scope: bool,
     unload: bool,
     lock: bool,
@@ -75,10 +77,14 @@ impl Sentinel {
         if fire && !surging {
             return Err(Error::Unsupported);
         }
-        if (focused || surging) && !calling {
+        let rapid_mark = entries.contains(&(137056, 1));
+        if (focused || surging) && !calling && !(rapid_mark && tensile) {
             return Err(Error::Unsupported);
         }
         let passives = passives::Passives::take(&mut entries);
+        if (passives.aim_rank > 0 && !take_aim) || (rapid_mark && passives.aim_rank != 2) {
+            return Err(Error::Unsupported);
+        }
         if calling && !tensile {
             return Err(Error::Unsupported);
         }
@@ -94,7 +100,7 @@ impl Sentinel {
         if (no_scope || unload) && !take_aim {
             return Err(Error::Unsupported);
         }
-        if (take_aim && !rapid) || (rapid && !critical) {
+        if (take_aim && !rapid) || (rapid && !critical && !rapid_mark) {
             return Err(Error::Unsupported);
         }
         entries.retain(|e| {
@@ -104,6 +110,7 @@ impl Sentinel {
                     128375
                         | 128383
                         | 137058
+                        | 137056
                         | 137375
                         | 128609
                         | 132193
@@ -134,6 +141,7 @@ impl Sentinel {
             critical,
             rapid,
             take_aim,
+            rapid_mark,
             no_scope,
             unload,
             lock,
@@ -261,7 +269,16 @@ impl Plan {
         let haste = 1. + bonus.haste;
         let modifiers = build.map(|b| b.passives).unwrap_or_default().modifiers()?;
         let common = (1. + bonus.damage_versatility) * (1. + (0.10 + bonus.crit).min(1.));
-        let multiplier = common * (1. + value(193468, 2, Op::Mastery)?);
+        let crit = 0.10 + bonus.crit;
+        let extra = if build.is_some_and(|b| b.critical) {
+            value(1277572, 1, Op::Flat)? / 100.
+        } else {
+            0.
+        };
+        let expected = |chance: f64| 1. + chance.min(1.) * modifiers.crit_bonus;
+        let multiplier = (1. + bonus.damage_versatility)
+            * expected(crit)
+            * (1. + value(193468, 2, Op::Mastery)?);
         // A three-second bow contributes AP * 3 / 6 plus mean weapon damage.
         // Sniper Training only multiplies foreground shots.
         let mut auto = Shot {
@@ -281,7 +298,10 @@ impl Plan {
             Ok(Shot {
                 spell: id,
                 rolls_mark: id == ARCANE,
-                amount: value(id, 1, Op::Damage)? * multiplier * mitigation,
+                amount: value(id, 1, Op::Damage)?
+                    * multiplier
+                    * mitigation
+                    * if id == AIMED { 1. } else { modifiers.direct },
                 travel: (yards * 1000. / s.yards_per_second.ok_or(Error::Unavailable)?) as Ms,
                 gcd: ((s.timing.gcd_ms.ok_or(Error::Unavailable)? as f64 / haste) as Ms).max(750),
             })
@@ -322,15 +342,9 @@ impl Plan {
                 return Err(Error::Unavailable);
             };
             let charges = aimed.timing.charges.ok_or(Error::Unavailable)?;
-            let crit = 0.10 + bonus.crit;
-            let extra = if build.critical {
-                value(1277572, 1, Op::Flat)? / 100.
-            } else {
-                0.
-            };
             arcane.amount *= (value(260242, 1, Op::Multiplier)? + modifiers.precise)
-                * (1. + (crit + extra).min(1.))
-                / (1. + crit.min(1.));
+                * expected(crit + extra)
+                / expected(crit);
             cost *= value(260242, 3, Op::Multiplier)?;
             // Each empowered impact supplies one independent mark opportunity.
             // With this talent set the mark never changes the next action.
@@ -397,6 +411,14 @@ impl Plan {
                 (1., 0)
             };
             Some(Rapid {
+                mark: if build.rapid_mark {
+                    Some((
+                        duration(1301098)?,
+                        value(1301098, 1, Op::Multiplier)? - 1. + modifiers.rapid_mark,
+                    ))
+                } else {
+                    None
+                },
                 quiver: if build.quiver {
                     value(473523, 2, Op::Fraction)?
                 } else {
@@ -415,6 +437,7 @@ impl Plan {
                         * multiplier
                         * 0.70
                         * modifiers.rapid
+                        * modifiers.direct
                         * if build.surging {
                             value(391559, 1, Op::Multiplier)?
                         } else {
@@ -448,8 +471,9 @@ impl Plan {
                 Some(Trueshot::new(
                     haste,
                     0.10 + bonus.crit,
-                    value(1277572, 1, Op::Flat)? / 100.,
+                    extra,
                     modifiers.auto_crit,
+                    modifiers.crit_bonus,
                     if build.is_some_and(|b| b.calling) {
                         value(260404, 1, Op::Flat)?
                     } else {
@@ -488,6 +512,7 @@ impl Plan {
             pool: self.aimed.as_ref().map(|a| a.charges.clone()),
             precise_until: 0,
             mark: mark::Mark::default(),
+            rapid_mark: mark::RapidMark::default(),
             second_unload: None,
             pending: Pending::default(),
             spends: 0,
@@ -523,6 +548,7 @@ pub struct Marks<'a> {
     pool: Option<Pool>,
     precise_until: Ms,
     mark: mark::Mark,
+    rapid_mark: mark::RapidMark,
     second_unload: Option<Ms>,
     pending: Pending<Shot, 12>,
     spends: usize,
@@ -572,6 +598,19 @@ impl<'a> Marks<'a> {
         self.lock_proc.rng = Stream::new(seed ^ 194595, trial);
         self.lag = Some(Stream::new(seed, trial));
         self
+    }
+    fn roll_mark(&mut self, now: Ms, a: &Aimed) -> Result<(), Error> {
+        self.mark.roll(
+            now.checked_add(a.mark_duration).ok_or(Error::Duration)?,
+            a.mark_chance,
+        );
+        if let Some((duration, _)) = self.plan.rapid.as_ref().and_then(|r| r.mark) {
+            self.rapid_mark.roll(
+                now.checked_add(duration).ok_or(Error::Duration)?,
+                a.mark_chance,
+            );
+        }
+        Ok(())
     }
     fn grant_lock(&mut self, now: Ms, duration: Ms) -> Result<(), Error> {
         // The native stack-change callback refunds only on a new stack.
@@ -695,9 +734,7 @@ impl Actor for Marks<'_> {
         while let Some(hit) = self.pending.pop_due(now)? {
             if let Some(a) = &p.aimed {
                 match hit.spell & !batch::BOOSTED {
-                    ARCANE if hit.rolls_mark => {
-                        self.mark.roll(after(a.mark_duration)?, a.mark_chance)
-                    }
+                    ARCANE if hit.rolls_mark => self.roll_mark(now, a)?,
                     AIMED => self.mark.impact(),
                     75 => {
                         if let Some((chance, duration)) = a.lock {
@@ -782,8 +819,7 @@ impl Actor for Marks<'_> {
                     let aimed = p.aimed.as_ref().ok_or(Error::Unavailable)?;
                     // Live bugs=1 rolls at channel start with both talents.
                     if build.no_scope && build.unload {
-                        self.mark
-                            .roll(after(aimed.mark_duration)?, aimed.mark_chance);
+                        self.roll_mark(now, aimed)?;
                     }
                     if build.unload {
                         self.unload(now, false)?;
@@ -808,9 +844,15 @@ impl Actor for Marks<'_> {
             if let Some(channel) = &mut self.channel {
                 if channel.consume(now)? {
                     // Snapshot before the last tick expires the buff. Missiles keep it.
-                    if now < self.fire_until {
-                        tick.amount *= r.focus_fire.ok_or(Error::Unavailable)?.1;
+                    let mut factor = if now < self.fire_until {
+                        r.focus_fire.ok_or(Error::Unavailable)?.1
+                    } else {
+                        1.
+                    };
+                    if let Some((_, bonus)) = r.mark {
+                        factor *= 1. + self.rapid_mark.tick(now) * bonus;
                     }
+                    tick.amount *= factor;
                     self.focus = (self.focus + r.gain).min(100.);
                     self.pending.schedule(after(r.tick.travel)?, tick)?;
                     self.pool
@@ -819,6 +861,7 @@ impl Actor for Marks<'_> {
                         .reduce((r.reduction as f64 * self.aimed_rate) as Ms)?;
                     if channel.next_tick().is_none() {
                         self.fire_until = 0;
+                        self.rapid_mark.end();
                         self.channel = None;
                         if p.unload_factor.is_some() {
                             self.second_unload = Some(after(10)?);

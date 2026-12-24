@@ -7,6 +7,7 @@ pub(super) struct Passives {
     eagle: bool,
     avian: bool,
     unmatched: u8,
+    pub aim_rank: u8,
 }
 
 #[derive(Default)]
@@ -17,6 +18,9 @@ pub(super) struct Modifiers {
     pub rapid: f64,
     pub precise: f64,
     pub mark: f64,
+    pub rapid_mark: f64,
+    pub crit_bonus: f64,
+    pub direct: f64,
 }
 
 impl Passives {
@@ -27,6 +31,7 @@ impl Passives {
                 (128380, 1) => selected.obsidian = true,
                 (137506, 1) => selected.eagle = true,
                 (128710, 1) => selected.avian = true,
+                (137057, 1 | 2) => selected.aim_rank = rank,
                 (128370, 1 | 2) => selected.unmatched = rank,
                 _ => return true,
             }
@@ -37,6 +42,8 @@ impl Passives {
     pub fn modifiers(self) -> Result<Modifiers, Error> {
         let mut result = Modifiers {
             auto_damage: 1.,
+            crit_bonus: 1.,
+            direct: 1.,
             aimed: 1.,
             rapid: 1.,
             ..Default::default()
@@ -46,6 +53,7 @@ impl Passives {
             (137506, self.eagle as u8),
             (128710, self.avian as u8),
             (128370, self.unmatched),
+            (137057, self.aim_rank),
         ] {
             if rank == 0 {
                 continue;
@@ -80,7 +88,33 @@ impl Passives {
                     result.aimed = direct(1, AIMED)?;
                     result.rapid = direct(2, 257045)?;
                 }
-                128710 => result.mark = add(1253601)?,
+                128710 => {
+                    result.mark = add(1253601)?;
+                    result.rapid_mark = add(1301098)?;
+                }
+                137057 => {
+                    let bonus = effect(1)?;
+                    result.crit_bonus = bonus
+                        .critical_bonus_factor(AIMED)
+                        .ok_or(Error::Unavailable)?;
+                    result.direct = direct(2, ARCANE)?;
+                    for id in [ARCANE, STEADY, 257045] {
+                        if bonus.critical_bonus_factor(id) != Some(result.crit_bonus)
+                            || direct(2, id)? != result.direct
+                        {
+                            return Err(Error::Unavailable);
+                        }
+                    }
+                    if bonus.critical_bonus_factor(75).is_some()
+                        || effect(2)?
+                            .effect
+                            .targets
+                            .iter()
+                            .any(|id| [75, AIMED].contains(id))
+                    {
+                        return Err(Error::Unsupported);
+                    }
+                }
                 128370 => result.precise = add(260242)?,
                 _ => return Err(Error::Unsupported),
             }
@@ -108,4 +142,17 @@ fn live_rank_overrides_and_targets() {
     let mut invalid = vec![(128370, 3), (128380, 2)];
     assert_eq!(Passives::take(&mut invalid), Passives::default());
     assert_eq!(invalid.len(), 2);
+}
+
+#[test]
+fn take_aim_uses_both_ranks_and_separate_damage_targets() {
+    for (rank, critical, direct) in [(1, 1.05, 1.03), (2, 1.10, 1.06)] {
+        let factors = Passives::take(&mut vec![(137057, rank), (128710, 1)])
+            .modifiers()
+            .unwrap();
+        assert_eq!(
+            (factors.crit_bonus, factors.direct, factors.rapid_mark),
+            (critical, direct, 0.2)
+        );
+    }
 }
