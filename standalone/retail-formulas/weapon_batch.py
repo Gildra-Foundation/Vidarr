@@ -40,14 +40,44 @@ def cache(sim):
     CACHE.write_text(json.dumps(dict(revision=REVISION, hands=result), indent=2) + "\n")
 
 
-def lines(keys):
+def equipped_trinkets(rows, profile):
+    result = []
+    for slot, key in (("trinket1", 249343), ("trinket2", 249342)):
+        (row,) = [r for r in rows if r["profile"] == "MID1" and r["slot"] == slot]
+        if (
+            (int(row["id"]), int(row["level"]), row["effects"]) != (key, 289, "1")
+            or not row["encoded"].endswith(f",id={key},bonus_id=12806/13335")
+            or slot + "=" + row["encoded"] not in profile
+        ):
+            raise ValueError(slot)
+        result.append(
+            dict(
+                id=key,
+                level=int(row["level"]),
+                strength=float(row["strength"]),
+                armor=float(row["armor"]) + float(row["bonus_armor"]),
+                ratings=[
+                    float(row[k]) for k in ("crit", "haste", "mastery", "versatility")
+                ],
+            )
+        )
+    return result
+
+
+def lines(keys, full=False):
     pack = json.loads(CACHE.read_text())
     if pack["revision"] != REVISION:
         raise ValueError("Cache revision")
     profile = PROFILE.read_text().splitlines()
     with Path("tests/equipped_items.csv").open() as f:
-        gear = read_armor(csv.DictReader(f), profile)
+        rows = list(csv.DictReader(f))
+        gear = read_armor(rows, profile)
     armor = list(gear.values())
+    trinket_fields = []
+    if full:
+        for item in equipped_trinkets(rows, profile):
+            armor.append(item)
+            trinket_fields.extend([item["id"], item["level"]])
     for slot, (key, level, suffix) in HANDS.items():
         w = pack["hands"][slot]
         if (
@@ -61,10 +91,10 @@ def lines(keys):
     for i in keys:
         a, b, rev = ROWS[i]
         pair = [b, a] if rev else [a, b]
-        yield encode_gear(gear, rev, armor, [*base, *pair, 1245054])
+        yield encode_gear(gear, rev, armor, [*base, *pair, 1245054, *trinket_fields])
 
 
-def predict(keys, trials=1600, seed=7700783):
+def predict(keys, trials=1600, seed=7700783, full=False):
     out = subprocess.check_output(
         [
             "target/release/examples/rage_search",
@@ -73,10 +103,10 @@ def predict(keys, trials=1600, seed=7700783):
             str(seed),
             "--native",
             "150",
-            "--weapon-effects",
+            "--trinket-effects" if full else "--weapon-effects",
             str(PROFILE),
         ],
-        input="".join(lines(keys)),
+        input="".join(lines(keys, full)),
         text=True,
     )
     scores = [
@@ -88,8 +118,14 @@ def predict(keys, trials=1600, seed=7700783):
     return scores
 
 
-def sample(i, n, seed):
+def sample(i, n, seed, full=False):
     args = args_for(("raid_random", *ROWS[i]))
+    if full:
+        args.extend(
+            s
+            for s in PROFILE.read_text().splitlines()
+            if s.startswith(("trinket1=", "trinket2="))
+        )
     d = reference(
         (150, 0),
         extra=args,
@@ -105,6 +141,10 @@ def sample(i, n, seed):
     if (
         "talents=" + d["talents"] not in args
         or d["race"] != "pandaren"
+        or any(
+            (d[b] > 0) != full
+            for b in ("alnsight", "alnscorned_essence", "heart_of_ancient_hunger")
+        )
         or min(d["masterful_hunt"], d["focused_hunt"]) <= 0
     ):
         raise ValueError(i)
@@ -112,20 +152,27 @@ def sample(i, n, seed):
 
 
 def run(mode):
+    full = mode.startswith("full_")
+    mode = mode.removeprefix("full_")
     hybrid = mode == "hybrid"
     if mode not in ("hybrid", "reference"):
         raise ValueError(mode)
     result = search(
         range(len(ROWS)),
-        predict if hybrid else None,
-        sample,
-        seed=11000000 if hybrid else 12000000,
+        (
+            (lambda keys: predict(keys, seed=7700785 if full else 7700783, full=full))
+            if hybrid
+            else None
+        ),
+        lambda i, n, seed: sample(i, n, seed, full),
+        seed=(11000000 if hybrid else 12000000) + (4000000 if full else 0),
         budgets=(500, 2000, 10000),
         reference_n=3000,
         workers=4,
         split=True,
     )
-    Path(f"weapon_{mode}.json").write_text(
+    prefix = "full" if full else "weapon"
+    Path(f"{prefix}_{mode}.json").write_text(
         json.dumps(dict(rows=ROWS, **result), indent=2, allow_nan=False) + "\n"
     )
     print(

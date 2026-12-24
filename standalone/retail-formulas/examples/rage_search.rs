@@ -91,7 +91,8 @@ fn main() {
         210
     };
     assert!((1..=3600).contains(&seconds));
-    let weapons = args.next_if(|arg| arg == "--weapon-effects").is_some();
+    let trinkets = args.next_if(|arg| arg == "--trinket-effects").is_some();
+    let weapons = trinkets || args.next_if(|arg| arg == "--weapon-effects").is_some();
     let rings = weapons || args.next_if(|arg| arg == "--gear-effects").is_some();
     let equipped = rings || args.next_if(|arg| arg == "--plate-effects").is_some();
     let plate = equipped || args.next_if(|arg| arg == "--plate-stats").is_some();
@@ -144,6 +145,21 @@ fn main() {
                         assert!(n >= 0. && n <= u32::MAX as f64 && n.fract() == 0.);
                         (n > 0.).then_some(n as u32)
                     };
+                    if trinkets {
+                        assert_eq!(values.len(), 33);
+                        for (slot, pair) in effects
+                            .trinkets
+                            .iter_mut()
+                            .zip(values[29..].chunks_exact(2))
+                        {
+                            *slot = match (level(pair[0]), level(pair[1])) {
+                                (None, None) => None,
+                                (Some(id), Some(ilvl)) => Some((id, ilvl)),
+                                _ => panic!("Incomplete trinket"),
+                            };
+                        }
+                        values.truncate(29);
+                    }
                     if weapons {
                         assert_eq!(values.len(), 29);
                         effects.weapon_enchants = [level(values[26]), level(values[27])];
