@@ -60,6 +60,8 @@ impl Part {
 }
 
 mod blade;
+mod whirlwind;
+pub use whirlwind::WhirlwindCast;
 mod speed;
 pub use blade::BladeCast;
 mod berserk;
@@ -402,8 +404,7 @@ pub struct RagePlan {
     common: Plan,
     hands: [Hand; 2],
     parts: [Part; 4],
-    whirlwind: [Part; 6],
-    whirlwind_gain: f64,
+    whirlwind: whirlwind::Plan,
     ww_critical: f64,
     dual: f64,
     mastery: f64,
@@ -515,12 +516,7 @@ impl RagePlan {
         };
         let impact = |trigger, off| Part::prepare(trigger, off, stats, common.direct_factor);
         let parts = std::array::from_fn(|i| impact(&ramp.effects[i + 1], i % 2 == 0));
-        let ww = spell(190411).unwrap();
-        let whirlwind = std::array::from_fn(|i| {
-            let mut part = impact(&ww.effects[i + 3], i % 2 == 1);
-            part.base *= 1. + build.raw(112209, 5) / 100.;
-            part
-        });
+        let whirlwind = whirlwind::Plan::prepare(build, stats, common.direct_factor);
         let gain = [23881, 85288].map(|id| {
             let e = &spell(id).unwrap().effects[1];
             assert_eq!(e.resource, "rage");
@@ -555,7 +551,6 @@ impl RagePlan {
             hands,
             parts,
             whirlwind,
-            whirlwind_gain: raw(190411, 1),
             ww_critical: 1. + build.raw(112209, 6) / 100.,
             dual: 1. + build.raw(112240, 1) / 100.,
             mastery,
@@ -1412,8 +1407,8 @@ impl Actor for Fighter<'_> {
                         } else {
                             1.
                         };
-                        self.gain(p.whirlwind_gain * bonus);
-                        for (i, part) in p.whirlwind.iter().enumerate() {
+                        self.gain(p.whirlwind.rage(w.phase.enemies.len()) * bonus);
+                        for (i, part) in p.whirlwind.parts.iter().enumerate() {
                             self.pending.schedule(now + part.delay, p.parts.len() + i)?;
                         }
                     }
@@ -1622,7 +1617,7 @@ impl Actor for Fighter<'_> {
             let part = if i < p.parts.len() {
                 &p.parts[i]
             } else {
-                &p.whirlwind[i - p.parts.len()]
+                &p.whirlwind.parts[i - p.parts.len()]
             };
             if i == p.parts.len() {
                 eligible = true;
@@ -1681,7 +1676,13 @@ impl Actor for Fighter<'_> {
             } else {
                 1.
             };
+            let aoe = if i >= p.parts.len() {
+                p.whirlwind.modifier(1, w.phase.enemies.len())
+            } else {
+                1.
+            };
             let amount = part.base
+                * aoe
                 * scale.strike(part.id)
                 * bonus
                 * wrath
