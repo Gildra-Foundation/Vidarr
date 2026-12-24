@@ -53,7 +53,7 @@ def capture(sim, cache):
     OUTPUT.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
-def replay(data, cache):
+def replay(data, cache, seeds=SEEDS, trials=N):
     if (
         data["cache"] != cache
         or data["effects"] != c.load()
@@ -68,10 +68,10 @@ def replay(data, cache):
     return z.audit_search(
         data,
         range(len(m.GRID)),
-        SEEDS,
+        seeds,
         lambda k: w.BOWS[m.GRID[k][0]],
         lambda keys, n, s: score(cache, keys, n, s),
-        trials=N,
+        trials=trials,
     )
 
 
