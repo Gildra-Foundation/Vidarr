@@ -173,6 +173,7 @@ impl Encounter {
         }
     }
 }
+pub mod area;
 pub mod batch;
 pub mod charges;
 pub mod expression;
