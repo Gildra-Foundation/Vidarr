@@ -62,6 +62,7 @@ impl Part {
 mod blade;
 mod speed;
 pub use blade::BladeCast;
+mod berserk;
 mod bleeds;
 pub mod execute;
 mod odyn;
@@ -195,6 +196,7 @@ pub struct RagePlan {
     slayer_control: bool,
     focus: bool,
     execute: Option<execute::Plan>,
+    berserk: Option<berserk::Plan>,
     bleeds: bleeds::Plan,
     odyn: Option<odyn::Plan>,
     storm: Option<storm::Plan>,
@@ -211,7 +213,7 @@ pub struct RagePlan {
     cost: f64,
     pub capacity: f64,
     refund_chance: f64,
-    refund_amount: f64,
+    refund_pct: f64,
     initial: f64,
     gain: [f64; 2],
     swing_bonus: f64,
@@ -245,7 +247,7 @@ impl RagePlan {
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
                 | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076
                 | 112275 | 112267 | 112272 | 136449 | 112270 | 112271 | 136451 | 112296
-                | 136453
+                | 136453 | 137004 | 137003 | 137002
                     if slayer =>
                 {
                     ()
@@ -313,6 +315,7 @@ impl RagePlan {
             slayer_control: false,
             focus: build.entry(112272).is_some(),
             execute: None,
+            berserk: berserk::Plan::prepare(build, stats, ap, weapons, &mut common)?,
             bleeds: bleeds::Plan::default(),
             odyn: None,
             storm: None,
@@ -338,7 +341,7 @@ impl RagePlan {
             } else {
                 0.
             },
-            refund_amount: cost * build.raw(112216, 2) / 100.,
+            refund_pct: build.raw(112216, 2),
             gain,
             initial: raw(396749, 1) / spell(1719).unwrap().effects[2].divisor,
             swing_bonus: 1. + raw(1719, 1) / 100.,
@@ -467,6 +470,8 @@ impl RagePlan {
             spins: 0,
             queued: None,
             execute: execute::State::default(),
+            berserk: self.berserk.as_ref().map(berserk::Plan::start),
+            berserk_ms: 0,
             bleeds: self.bleeds.start(),
             odyn: self.odyn.as_ref().map(odyn::Plan::start),
             storm: storm::State::default(),
@@ -496,6 +501,8 @@ pub struct Fighter<'a> {
     pub spins: usize,
     queued: Option<Action>,
     pub execute: execute::State,
+    berserk: Option<berserk::State>,
+    pub berserk_ms: Ms,
     bleeds: bleeds::State,
     odyn: Option<odyn::State>,
     storm: storm::State,
@@ -615,13 +622,17 @@ impl Actor for Fighter<'_> {
             observe_expiry(&mut self.rotation, &mut self.rng);
         }
         let active = self.rotation.enraged(now);
+        let scale = match (&p.berserk, &mut self.berserk) {
+            (Some(plan), Some(state)) => state.advance(plan, now)?,
+            _ => berserk::Scale::BASE,
+        };
         let mut emit = |spell, amount| {
             out.emit(Event {
                 source: 0,
                 target,
                 kind: Kind::Damage,
                 spell,
-                amount,
+                amount: amount * scale.strike(spell),
             })
         };
         for (i, h) in p.hands.iter().enumerate() {
@@ -644,7 +655,11 @@ impl Actor for Fighter<'_> {
                     };
                     emit(
                         0,
-                        h.damage * factor * (1. + crit) * (1. + active * p.mastery),
+                        h.damage
+                            * scale.swings[i]
+                            * factor
+                            * (1. + crit)
+                            * (1. + active * p.mastery),
                     )?;
                     let bonus = if now < self.rotation.reck_until {
                         p.swing_bonus
@@ -739,6 +754,8 @@ impl Actor for Fighter<'_> {
         let ready = now >= self.rotation.gcd;
         let mut strike = None;
         let mut rampage = false;
+        let mut cost = p.cost;
+        let mut initial_stacks = 0;
         let mut spin = false;
         let mut executing = false;
         let mut odyn_cast = false;
@@ -757,8 +774,14 @@ impl Actor for Fighter<'_> {
                     }
                     break;
                 }
+                cost = p.cost
+                    + if now < r.reck_until {
+                        p.berserk.as_ref().map_or(0., |b| b.discount)
+                    } else {
+                        0.
+                    };
                 let locked = self.storm.active();
-                let remains = if !locked && p.slayer_control && self.rage >= p.cost {
+                let remains = if !locked && p.slayer_control && self.rage >= cost {
                     observe_expiry(r, &mut self.rng).saturating_sub(now)
                 } else {
                     0
@@ -799,7 +822,7 @@ impl Actor for Fighter<'_> {
                         Action::Odyn => self.odyn.as_ref().is_some_and(|o| o.ready <= now + 250),
                         Action::Whirlwind => true,
                         Action::Recklessness => now >= r.reck_ready,
-                        Action::Rampage => self.rage >= p.cost,
+                        Action::Rampage => self.rage >= cost,
                         Action::Strike(skill, buffed) => {
                             buffed == (now < r.reck_until) && now + 250 >= ready_at(skill)
                         }
@@ -809,6 +832,7 @@ impl Actor for Fighter<'_> {
                     Some(Action::Omitted) => return Err(Error::Unsupported),
                     Some(Action::Recklessness) => {
                         r.activate(now);
+                        initial_stacks = p.berserk.as_ref().map_or(0, |b| b.initial);
                         self.gain(p.initial);
                         continue;
                     }
@@ -852,7 +876,7 @@ impl Actor for Fighter<'_> {
                         }
                     }
                     Some(Action::Rampage) => {
-                        self.rage -= p.cost;
+                        self.rage -= cost;
                         self.rampages += 1;
                         rampage = true;
                         for (i, part) in p.parts.iter().enumerate() {
@@ -874,6 +898,14 @@ impl Actor for Fighter<'_> {
             }
         }
         let empowered = now < self.rotation.reck_until;
+        if let Some(state) = &mut self.berserk {
+            let at = if initial_stacks > 0 {
+                now
+            } else {
+                now + p.parts[0].delay + 1
+            };
+            state.trigger(at, initial_stacks + u16::from(rampage), &mut self.rng)?;
+        }
         let special =
             strike.is_some() || rampage || spin || executing || odyn_cast || blade || bolt;
         let crit = (p.common.crit
@@ -896,7 +928,7 @@ impl Actor for Fighter<'_> {
             self.storm.bolt(
                 p.storm.as_ref().unwrap(),
                 now,
-                damage_factor(empowered) * target_factor,
+                damage_factor(empowered) * target_factor * scale.main,
             );
         }
         let mut emit = |id, amount| emit(id, amount * target_factor);
@@ -981,8 +1013,7 @@ impl Actor for Fighter<'_> {
         if matches!(strike, Some(StrikeFamily::Bloodthirst)) {
             self.blood_hit(now, empowered)?;
         }
-        self.rotation
-            .resolve(now, target, out, strike, target_factor)?;
+        self.rotation.impacts(now, strike, None, &mut emit)?;
         if let Some(StrikeFamily::RagingBlow) = strike {
             self.hack_until = 0;
             let index = usize::from(empowered);
@@ -1020,8 +1051,9 @@ impl Actor for Fighter<'_> {
             self.gain(p.gain[family] * if empowered { p.ability_bonus } else { 1. });
         }
         if rampage && p.refund_chance > 0. && self.rng.roll(p.refund_chance) {
-            self.gain(p.refund_amount);
-            self.refunded += p.refund_amount;
+            let refund = cost * p.refund_pct / 100.;
+            self.gain(refund);
+            self.refunded += refund;
         }
         if rampage || odyn_cast {
             self.rotation.states.clear();
@@ -1065,7 +1097,7 @@ impl Actor for Fighter<'_> {
                             target,
                             kind: Kind::Damage,
                             spell: 445579,
-                            amount: base * factor,
+                            amount: base * factor * scale.main,
                         })?;
                     }
                 }
@@ -1078,7 +1110,16 @@ impl Actor for Fighter<'_> {
             } else {
                 1.
             };
+            let bonus = if i < p.parts.len() {
+                p.berserk
+                    .as_ref()
+                    .map_or(1., |b| b.damage[usize::from(empowered)])
+            } else {
+                1.
+            };
             let amount = part.base
+                * scale.strike(part.id)
+                * bonus
                 * wrath
                 * (1. + crit)
                 * (1. + p.mastery * self.rotation.enraged(now))
@@ -1102,6 +1143,7 @@ impl Actor for Fighter<'_> {
             .as_ref()
             .and_then(|o| o.ticks.next_tick())
             .map_or(next, |t| t.min(next));
+        let next = self.berserk.as_ref().map_or(next, |b| next.min(b.next()));
         let event = self.rotation.finish(
             now,
             w,
@@ -1109,6 +1151,9 @@ impl Actor for Fighter<'_> {
                 .next(next.min(self.speed.next()).min(self.bleeds.next())),
         )?;
         let until = event.unwrap_or(w.end).min(w.end);
+        if self.berserk.as_ref().is_some_and(|b| b.active()) {
+            self.berserk_ms += until - now;
+        }
         if self.speed.frenzy.as_ref().is_some_and(|s| s.active() > 0) {
             self.frenzy_ms += until - now;
         }
