@@ -112,6 +112,7 @@ pub struct Plan {
     fresh_meat: bool,
     crit_bonus: f64,
     bt_crit: f64,
+    rb_crit: f64,
     extension: Ms,
 }
 
@@ -163,6 +164,7 @@ impl Plan {
             fresh_meat: false,
             proc_chance: build.trigger_chance(Strike::Bloodthirst, false).unwrap(),
             crit_bonus,
+            rb_crit: stats.crit,
             bt_crit: (stats.crit + build.raw(112292, 1) / 100.).min(1.),
             extension: (build.extension_seconds(true, false) * 1000.) as Ms,
         })
@@ -391,8 +393,9 @@ impl Rotation<'_> {
                 }
             } else {
                 let main = if empowered { 4 } else { 2 };
-                hit(main, crit)?;
-                hit(main + 1, crit)?;
+                let chance = (p.rb_crit + extra).min(1.);
+                hit(main, chance)?;
+                hit(main + 1, chance)?;
                 self.rb.spend()?;
                 self.rb_guard = true;
                 self.casts[1] += 1;

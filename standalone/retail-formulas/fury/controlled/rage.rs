@@ -127,6 +127,7 @@ const SLAYER_INPUTS: [&str; 9] = [
 
 struct BlowPlan {
     opportunist: Option<opportunity::Plan>,
+    critical_bonus: f64,
     reset: [[f64; 2]; 2],
 
     hack_chance: f64,
@@ -154,7 +155,24 @@ impl BlowPlan {
                 row[1] *= factor(392936);
             }
         }
+        let mut critical_bonus = 1.;
+        if let Some(talent) = build.entry(112296) {
+            // Both aliases and both hands must have the same modifiers.
+            let (chance, multiplier) = crate::shared_modifier(&opportunity::BLOW_IDS, |target| {
+                Some((
+                    talent
+                        .effects()
+                        .find_map(|e| e.critical_chance_delta(target.id))?,
+                    talent
+                        .effects()
+                        .find_map(|e| e.critical_bonus_factor(target.id))?,
+                ))
+            })?;
+            common.rb_crit += chance;
+            critical_bonus = multiplier;
+        }
         Ok(Self {
+            critical_bonus,
             opportunist: build
                 .entry(123770)
                 .map(|_| opportunity::Plan::prepare())
@@ -226,7 +244,7 @@ impl RagePlan {
                 112259 | 112255 | 112276 | 112245 | 112216 | 112268 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
                 | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076
-                | 112275 | 112267 | 112272 | 136449 | 112270 | 112271 | 136451
+                | 112275 | 112267 | 112272 | 136449 | 112270 | 112271 | 136451 | 112296
                     if slayer =>
                 {
                     ()
@@ -952,11 +970,11 @@ impl Actor for Fighter<'_> {
         } else {
             1.
         };
-        self.rotation.rb_critical = 1.;
+        self.rotation.rb_critical = b.critical_bonus;
         if let Some(plan) = &b.opportunist {
             if self.opportunity.up(now) {
                 self.rotation.rb_factor *= plan.direct;
-                self.rotation.rb_critical = plan.critical;
+                self.rotation.rb_critical *= plan.critical;
             }
         }
         if matches!(strike, Some(StrikeFamily::Bloodthirst)) {
