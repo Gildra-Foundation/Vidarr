@@ -112,7 +112,7 @@ fn double_time_and_contact_match_the_24_yard_trace() {
     let tree =
         SlayerTalents::with_mid2_runes(include_str!("../../../../fury-poc/inputs/MID2.simc"))
             .unwrap();
-    let charge = Charge::prepare(CombatStats::probe(), 1., &tree.0).unwrap();
+    let charge = Charge::prepare(CombatStats::probe(), 1., &tree.build).unwrap();
     let mut c = Contact::new(&charge);
     assert!(c.charge(0).unwrap());
     assert_eq!(c.uses.available(), 1);
