@@ -37,7 +37,8 @@ pub struct Gaze {
     ready: Ms,
     refreshed: bool,
     stacks: usize,
-    end: Ms,
+    ends: [Ms; ESSENCE_CAP],
+    head: usize,
     pub starts: u32,
     pub refreshes: u32,
     pub uptime: Ms,
@@ -50,19 +51,21 @@ impl Gaze {
             ready: 0,
             refreshed: false,
             stacks: 0,
-            end: 0,
+            ends: [0; ESSENCE_CAP],
+            head: 0,
             starts: 0,
             refreshes: 0,
             uptime: 0,
             stack_ms: 0,
         }
     }
-    pub fn stacks(&self, now: Ms) -> usize {
-        if now >= self.end {
-            0
-        } else {
-            self.stacks
+    pub fn stacks(&mut self, now: Ms) -> usize {
+        // Each gain expires independently, including simultaneous gains.
+        while self.stacks > 0 && self.ends[self.head] <= now {
+            self.head = (self.head + 1) % ESSENCE_CAP;
+            self.stacks -= 1;
         }
+        self.stacks
     }
     pub fn strength(stacks: usize) -> f64 {
         (GAZE.value * stacks as f64).floor()
@@ -74,14 +77,15 @@ impl Gaze {
         // A window refresh during ICD lets the next proc skip starting its ICD.
         self.ready = if self.refreshed { now } else { now + GAZE_ICD };
         self.refreshed = false;
-        if now >= self.end {
+        if self.stacks(now) == 0 {
             self.starts += 1;
-            self.stacks = 0;
         } else {
             self.refreshes += 1;
         }
-        self.stacks = (self.stacks + 1).min(ESSENCE_CAP);
-        self.end = now + ESSENCE_DURATION;
+        if self.stacks < ESSENCE_CAP {
+            self.ends[(self.head + self.stacks) % ESSENCE_CAP] = now + ESSENCE_DURATION;
+            self.stacks += 1;
+        }
     }
     pub fn finish(
         &mut self,
@@ -103,9 +107,13 @@ impl Gaze {
             self.window.end += carry;
         }
         self.window.account(now, until);
-        let elapsed = until.min(self.end).saturating_sub(now);
-        self.uptime += elapsed;
-        self.stack_ms += elapsed * self.stacks as Ms;
+        let mut t = now;
+        while t < until && self.stacks(t) > 0 {
+            let end = until.min(self.ends[self.head]);
+            self.uptime += end - t;
+            self.stack_ms += (end - t) * self.stacks as Ms;
+            t = end;
+        }
         Ok(())
     }
 }
@@ -137,5 +145,6 @@ fn strength_survives_the_trigger_window() {
     }
     assert_eq!(g.stacks(12000), 5);
     assert_eq!(Gaze::strength(5), 136.);
+    assert_eq!(g.stacks(12010), 4);
     assert_eq!(g.stacks(15010), 0);
 }
