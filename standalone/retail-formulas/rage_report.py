@@ -11,6 +11,11 @@ from retail_search.quality import measure
 
 
 def report(data, grid=BASE_GRID):
+    if (
+        data.get("native", False) != grid.native
+        or data.get("seconds", 210) != grid.seconds
+    ):
+        raise ValueError("Unexpected encounter or APL")
     if data.get("execute", False) != grid.execute:
         raise ValueError("Unexpected policy")
     if tuple(data.get("entries", ())) != grid.entries:
@@ -47,7 +52,7 @@ def report(data, grid=BASE_GRID):
             final,
             budgets,
             seed + len(values),
-            split=grid is DEMISE_GRID and mode == "hybrid",
+            split=(grid.native or grid is DEMISE_GRID) and mode == "hybrid",
         )
         if not (
             0 < run["screen_seconds"]
@@ -125,7 +130,7 @@ def report(data, grid=BASE_GRID):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "grid", nargs="?", choices=("charges", "execute", "storm", "demise")
+        "grid", nargs="?", choices=("charges", "execute", "storm", "demise", "native")
     )
     parser.add_argument("--replay-model", action="store_true")
     args = parser.parse_args()

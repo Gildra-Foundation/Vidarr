@@ -10,6 +10,7 @@ fn prepare(
     row: &[f64; 12],
     entries: &[(u32, u8)],
     execute: bool,
+    native: bool,
 ) -> Result<RagePlan, retail_formulas::Error> {
     let [crit, haste, mastery, vers, mstr, mdps, ms, mavg, ostr, odps, os, oavg] = *row;
     if row.iter().any(|x| !x.is_finite() || *x < 0.)
@@ -29,7 +30,9 @@ fn prepare(
         versatility: rating(vers) / 5400.,
         armor_reduction: 0.30,
     };
-    let build = if execute {
+    let build = if native {
+        RagePlan::default_control
+    } else if execute {
         RagePlan::execute_control
     } else {
         RagePlan::with_talents
@@ -56,10 +59,17 @@ fn main() {
     let trials = args.next().unwrap().parse().unwrap();
     let seed = args.next().unwrap().parse().unwrap();
     let mut args = args.peekable();
+    let native = args.next_if(|arg| arg == "--native").is_some();
+    let seconds: u64 = if native {
+        args.next().unwrap().parse().unwrap()
+    } else {
+        210
+    };
+    assert!((1..=3600).contains(&seconds));
     let execute = args.next_if(|arg| arg == "--execute").is_some();
     let entries: Vec<_> = args.map(|id| (id.parse().unwrap(), 1u8)).collect();
     let fight = Encounter::new(vec![Phase {
-        duration: 210000,
+        duration: seconds * 1000,
         enemies: vec![1],
         moving: false,
         in_melee: true,
@@ -78,8 +88,8 @@ fn main() {
         })
         .collect();
     let scores = batch::evaluate(&rows, workers, |row| {
-        let plan =
-            prepare(row, &entries, execute).map_err(|_| retail_combat::Error::Unsupported)?;
+        let plan = prepare(row, &entries, execute, native)
+            .map_err(|_| retail_combat::Error::Unsupported)?;
         estimate(trials, |trial| fight.dps(&mut plan.start(seed, trial)))
     })
     .unwrap();

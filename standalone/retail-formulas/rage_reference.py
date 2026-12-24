@@ -15,6 +15,19 @@ def sources(stats):
         yield from sources(s.get("children", []))
 
 
+def profile_args(native, extra):
+    profile = ["tests/rage.simc"]
+    if native:
+        if any(s.startswith("actions") for s in extra):
+            raise ValueError("Native APL must not override actions")
+        profile = [
+            s
+            for s in Path(profile[0]).read_text().splitlines()
+            if not s.startswith(("actions", "spec_talents="))
+        ]
+    return profile
+
+
 def reference(
     case,
     *,
@@ -35,15 +48,7 @@ def reference(
             for stat in ["crit", "haste", "mastery", "versatility"]
         ]
     )
-    profile = ["tests/rage.simc"]
-    if native:
-        if any(s.startswith("actions") for s in extra):
-            raise ValueError("Native APL must not override actions")
-        profile = [
-            s
-            for s in Path(profile[0]).read_text().splitlines()
-            if not s.startswith(("actions", "spec_talents="))
-        ]
+    profile = profile_args(native, extra)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "fight.json"
         subprocess.run(

@@ -14,7 +14,8 @@ from execute_reference import EXECUTE, build, priorities
 from prepare_weapons import WEAPONS
 from storm_reference import actions as storm_actions, HERO
 from demise_reference import EXTRA, actions as demise_actions
-from rage_reference import sources
+from rage_reference import sources, profile_args
+from unhinged_reference import talents as native_talents, NODES
 from rating_search import NAMES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -37,6 +38,8 @@ class Grid:
     offset: int
     entries: tuple = ()
     execute: bool = False
+    native: bool = False
+    seconds: int = 210
 
 
 BASE_GRID = Grid("rage_search.json", tuple(ROWS), SEED, 0)
@@ -98,7 +101,23 @@ DEMISE_GRID = Grid(
     STORM_GRID.entries + tuple(EXTRA),
     True,
 )
+NATIVE_GRID = Grid(
+    "native_search.json",
+    tuple(
+        (hand, *ratings)
+        for hand in (0, 1)
+        for group in [(45, 235, 455, 565), (95, 185, 445, 575), (125, 205, 415, 555)]
+        for ratings in permutations(group)
+    ),
+    1020311,
+    700000,
+    DEMISE_GRID.entries + tuple(NODES),
+    True,
+    True,
+    150,
+)
 GRIDS = {
+    ("native",): NATIVE_GRID,
     ("demise",): DEMISE_GRID,
     (): BASE_GRID,
     ("charges",): CHARGE_GRID,
@@ -129,7 +148,11 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
         str(workers),
         str(trials),
         str(grid.seed),
-        *(["--execute"] if grid.execute else []),
+        *(
+            ["--native", str(grid.seconds)]
+            if grid.native
+            else ["--execute"] if grid.execute else []
+        ),
         *map(str, grid.entries),
     ]
     result = subprocess.check_output(
@@ -147,7 +170,9 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
 def simulate(sim, i, n, seed, grid=BASE_GRID):
     main, *ratings = grid.rows[i]
     args = [f"gear_{key}_rating={v}" for key, v in zip(NAMES, ratings, strict=True)]
-    if grid is DEMISE_GRID:
+    if grid.native:
+        args.extend(native_talents(7))
+    elif grid is DEMISE_GRID:
         args.extend(demise_actions(15))
     elif grid is STORM_GRID:
         args.extend(storm_actions(3))
@@ -162,9 +187,9 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
         subprocess.run(
             [
                 sim,
-                "tests/rage.simc",
+                *profile_args(grid.native, args),
                 "debug=0",
-                "max_time=210",
+                f"max_time={grid.seconds}",
                 f"iterations={n+1}",
                 f"seed={seed}",
                 f"main_hand={WEAPONS[main]}",
@@ -187,13 +212,20 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
         s["name"] == "execute" and s["num_executes"]["mean"] > 0 for s in p["stats"]
     ):
         raise ValueError("Missing Execute in reference")
-    if grid in (STORM_GRID, DEMISE_GRID):
+    if grid.native or grid in (STORM_GRID, DEMISE_GRID):
         used = {
             s["name"]
             for s in sources(p["stats"])
             if s.get("num_executes", {}).get("mean", 0) > 0
         }
-        if grid is DEMISE_GRID and "reap_the_storm_execute" not in used:
+        if (
+            grid.native
+            and not {"charge_impact", "bloodbath_bladestorm_unhinged"} <= used
+        ):
+            raise ValueError(f"Missing native actions: {used}")
+        if (
+            grid.native or grid is DEMISE_GRID
+        ) and "reap_the_storm_execute" not in used:
             raise ValueError("Missing Reap the Storm")
         if not {"slayers_strike", "odyns_fury", "bladestorm", "storm_bolt"} <= used:
             raise ValueError(f"Missing Slayer actions: {used}")
@@ -213,6 +245,8 @@ def benchmark(sim, grid=BASE_GRID):
         return simulate(sim, i, n, seed, grid)
 
     data = dict(rows=grid.rows, entries=grid.entries, execute=grid.execute)
+    if grid.native:
+        data.update(native=True, seconds=grid.seconds)
     for mode, score, base, budgets in [
         ("hybrid", lambda ids: predict(ids, grid=grid), 8110000, (500, 2000, 10000)),
         ("full", None, 8120000, (10000,)),
@@ -225,7 +259,7 @@ def benchmark(sim, grid=BASE_GRID):
             budgets=budgets,
             reference_n=3000,
             workers=WORKERS,
-            split=grid is DEMISE_GRID and mode == "hybrid",
+            split=(grid.native or grid is DEMISE_GRID) and mode == "hybrid",
         )
         data[mode] = run
         print(
