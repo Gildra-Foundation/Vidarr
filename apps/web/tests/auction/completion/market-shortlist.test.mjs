@@ -210,3 +210,42 @@ if(live) for(const spec of ['frost','fury']) test('live market '+spec,async()=>{
   assert.ok(runs[750].length>=6);
   assert.ok(purchases.every(i=>i>0&&runs[750].some(s=>s.i===i)));
 });
+
+test('two available workers cover the same receipts without simulating the unchanged baseline',async()=>{
+  const {context,options,baseline,prices,seen,screen}=marketInput('frost');
+  const simulate=context.simulate;
+  let active=0,peak=0,calls=0;
+  context.simulate=async(selected,...args)=>{
+    assert.ok(selected.length);
+    peak=Math.max(peak,++active);
+    calls++;
+    await new Promise(resolve=>setImmediate(resolve));
+    active--;
+    return simulate(selected,...args);
+  };
+  context.simulate.concurrency=async()=>2;
+  const quote=async()=>({prices,fetchedAt:new Date().toISOString(),sourceUpdatedAt:new Date().toISOString()});
+  const {candidates}=await screenMarket(context,options,baseline,[],new AbortController().signal,quote);
+  assert.equal(peak,2);
+  assert.equal(active,0);
+  assert.equal(calls,screen.length-1);
+  assert.equal(seen.size,screen.length);
+  assert.ok(candidates.stage.recommendations.every(r=>r.optionIds.length));
+});
+
+test('a failed supplementary lane cancels its sibling before returning',async()=>{
+  const {context,options,baseline,prices}=marketInput('fury');
+  let calls=0,cancelled=false;
+  context.simulate=async(_,signal)=>{
+    if(++calls===2) throw new Error('test_worker_error');
+    return new Promise((_,reject)=>signal.addEventListener('abort',()=>{
+      cancelled=true;
+      reject(signal.reason);
+    },{once:true}));
+  };
+  context.simulate.concurrency=async()=>2;
+  const quote=async()=>({prices,fetchedAt:new Date().toISOString(),sourceUpdatedAt:new Date().toISOString()});
+  await assert.rejects(screenMarket(context,options,baseline,[],AbortSignal.timeout(3000),quote),/test_worker_error/);
+  assert.equal(calls,2);
+  assert.ok(cancelled);
+});

@@ -69,7 +69,8 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
   const shortlist = context.input.objective === "value" ? undefined : marketDpsShortlist();
   const reasons = new Set<string>();
   const state: AuctionEnhancementStageState = {checkpoints:{}};
-  async function preview(selected: AuctionGearOption[], deadline: number, primary: boolean) {
+  async function preview(selected: AuctionGearOption[], deadline: number, primary: boolean,
+    localState = state, jobSignal = signal) {
     signal.throwIfAborted();
     const stage = await evaluateAuctionEnhancementStage({
       preview:true,onMeasured:shortlist?.offer,includeObjectiveAlternatives:true,finalists:[{label:"leader",options:selected}],
@@ -79,8 +80,10 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
       professions:context.armory.professions,faction:context.character.faction?.type,region:context.character.region,
       engine:baseline.engine,profileFingerprint:context.profileFingerprint,
       encounter:{scenario:context.input.scenario,...context.encounter},budgetCopper:context.input.budgetCopper,
-      objective:context.input.objective ?? "dps",baseline,simulate:context.simulate,
-      state,quote,signal,shouldYield:()=>Date.now() >= deadline,
+      objective:context.input.objective ?? "dps",baseline,
+      simulate:(picks,sig,owned)=>!picks.length && !owned?.length
+        ? Promise.resolve(baseline) : context.simulate(picks,sig,owned),
+      state:localState,quote,signal:jobSignal,shouldYield:()=>Date.now() >= deadline,
     });
     for (const reason of stage.reasons) reasons.add(reason);
     if (!stage.complete) reasons.add("market_preview_timeout");
@@ -88,26 +91,47 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     return stage;
   }
   let stage: AuctionEnhancementStageResult | undefined;
-  for (const selected of unique.values()) stage = await preview(selected,Date.now()+9000,true);
+  // Spend unused time from the unchanged equipment preview on additional
+  // purchases. Preserve the same combined deadline for these two steps.
+  let spare = 0;
+  for (const selected of unique.values()) {
+    const until = Date.now()+9000;
+    stage = await preview(selected,until,true);
+    if (!selected.length) spare = Math.max(0,until-Date.now());
+  }
   if (!stage) throw new Error("search_not_ready");
   if (shortlist) {
-    const deadline = Date.now()+9000;
-    const seeds = smallMarketSeeds(context,options,signal,()=>Date.now()>=deadline);
-    for (;;) {
-      const next = await seeds.next();
-      if (next.done === true) {
-        if (next.value === "yielded") reasons.add("market_preview_timeout");
-        if (next.value === "large") reasons.add("market_seed_subset");
-        break;
-      }
-      if (!unique.has(JSON.stringify(next.value.map(o=>o.id).sort()))) {
-        await preview(next.value,deadline,false);
+    const deadline = Date.now()+9000+spare;
+    const cancel = new AbortController();
+    const jobSignal = AbortSignal.any([signal,cancel.signal]);
+    const seeds = smallMarketSeeds(context,options,jobSignal,()=>Date.now()>=deadline);
+    // Async generators serialize next(). Only independent simulations run
+    // concurrently. Checkpoints and quote updates are local to each lane.
+    async function lane(local: AuctionEnhancementStageState) {
+      for (;;) {
+        const next = await seeds.next();
+        if (next.done === true) {
+          if (next.value === "yielded") reasons.add("market_preview_timeout");
+          if (next.value === "large") reasons.add("market_seed_subset");
+          return;
+        }
+        if (!unique.has(JSON.stringify(next.value.map(o=>o.id).sort()))) {
+          await preview(next.value,deadline,false,local,jobSignal);
+        }
       }
     }
-  }
-  if (shortlist) {
+    const capacity = options.length > 1 ? await context.simulate.concurrency?.(signal) : 1;
+    const second = {checkpoints:{},quotedItemIds:state.quotedItemIds,quotes:state.quotes};
+    const jobs = capacity === 2 ? [lane(state),lane(second)] : [lane(state)];
+    try { await Promise.all(jobs); }
+    catch (error) {
+      cancel.abort();
+      await Promise.allSettled(jobs);
+      throw error;
+    }
     const retained = new Map<string, MarketRow>();
     for (const row of [...shortlist.best, ...rows]) {
+      if (!row.optionIds.length && !row.configuration.ownedChanges?.length) continue;
       try { assertFreshMarket({sourceUpdatedAt:row.configuration.sourceUpdatedAt ?? ""}); }
       catch { reasons.add("market_unverified"); continue; }
       const existing = retained.get(row.configuration.key);
