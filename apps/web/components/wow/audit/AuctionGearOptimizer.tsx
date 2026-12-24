@@ -30,7 +30,7 @@ import { GearPlannerItem, gearPlannerItemStatDescription } from "./GearPlannerIt
 import { AuctionGearSuggestions } from "./AuctionGearSuggestions";
 import { AuctionGearResult } from "./AuctionGearResult";
 import { advanceAuctionGearRunPolicy, createAuctionGearRunPolicy, auctionGearSearchRunPhase, type AuctionGearRunPolicy } from "@/lib/wow/auctionGearRunPolicy";
-import { auctionRotationReading, auctionGearResultMatchesIntent as intentMatchesSearch } from "@/lib/wow/auctionGearResult";
+import { marketTraversalProgress, auctionRotationReading, auctionGearResultMatchesIntent as intentMatchesSearch } from "@/lib/wow/auctionGearResult";
 import { AtlasSegmented } from "@gildra/atlas-ui/AtlasSegmented";
 import { AuctionProgress } from "@/components/wow/shared/AuctionProgress";
 import { AlertTriangle, Search } from "lucide-react";
@@ -953,6 +953,10 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
       return;
     }
     if (!search) { void startSearch("full"); return; }
+    if (marketTraversalProgress(assembly)?.remaining && canBuildLoadout && selectedMode === "enhanced") {
+      void startAssembly();
+      return;
+    }
     // Full search reuses all owned candidates, exclusions and assembly caches.
     // Resume discovery/comparisons first, even after a quick loadout was shown.
     remember({ buildMode: selectedMode, orchestration: { ...(cache.current?.orchestration ?? createAuctionGearRunPolicy("full")), kind: "full", phase: "search" } });
@@ -978,6 +982,7 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
     {transport.status === "failed" && !cancellation && !retryJob && hasRecovery ? <button type="button" className={tools.quiet} disabled={!validBudget} onClick={() => setRecoveryAttempt(value => value + 1)}>{t("Повторить восстановление", "Retry recovery")}</button> : null}
     {transport.status === "failed" && !search && !cancellation && !retryJob && hasRecovery ? <button type="button" className={tools.quiet} disabled={formLocked || !validBudget} onClick={continueSearch}>{t("Искать дальше", "Search further")}</button> : null}
   </>;
+  const marketWalk = marketTraversalProgress(assembly);
   const waitingForMarket = running || (search?.enhancementMode === "enhanced" &&
     (!assembly?.marketFinalized && !assembly?.exhaustiveComplete || search.discoveryComplete !== true));
   const incompleteData = Boolean(search && auctionGearCoverageReasons(search.coverage, search.dataComplete, locale).length);
@@ -1133,6 +1138,10 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           </details> : null}
           </div> : null}
         </section>
+      {!waitingForMarket && marketWalk && !assemblyStale && !marketStale ? <p className={styles.note} data-auction-market-progress>
+        {t(`Разобрано ${marketWalk.processed.toLocaleString("ru-RU")} из ${marketWalk.total.toLocaleString("ru-RU")} сочетаний вещей, включая неподходящие и слишком дорогие. Камни и чары считаются отдельно.`,
+          `Reviewed ${marketWalk.processed.toLocaleString("en-US")} of ${marketWalk.total.toLocaleString("en-US")} equipment combinations, including incompatible and over-budget ones. Gems and enchants are evaluated separately.`)}
+      </p> : null}
       <div className={tools.actions}><button type="button" className={tools.quiet} disabled={formLocked || !validBudget} onClick={continueSearch}>{t("Искать дальше", "Search further")}</button>{!search.searchComplete && search.pendingItems > 0 && !running && !cancellation ? <span className={tools.status}>{t("Осталось сравнить", "Left to compare")}: {number(search.pendingItems)}</span> : null}</div>
       {!waitingForMarket && !assembly?.marketFinalized ? <details className={styles.disclosure} data-auction-single-options><summary>{t("Отдельные улучшения по слотам", "Individual slot upgrades")}</summary>
       {recommendationGroups.length

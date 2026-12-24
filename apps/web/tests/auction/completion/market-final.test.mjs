@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {auctionGearResults} from '../../../lib/wow/auctionGearResult.ts';
+import {auctionGearResults,marketTraversalProgress} from '../../../lib/wow/auctionGearResult.ts';
 import {finalizeMarket} from '../../../lib/wow/auctionGearMarketFinal.ts';
 import {enhancedAssemblyResult} from '../reliability/ui-fixtures.ts';
 
@@ -39,5 +39,20 @@ test('market decisions accept exact confirmation precision and reject intermedia
   for(const n of [750,1999,2000,2001]){
     result.enhancementOptimization.recommendations[0].simulation.iterations=n;
     assert.equal(auctionGearResults(result).length,Number(n===750||n===2000));
+  }
+});
+
+test('market progress stays exact and distinct from exhaustive completion',()=>{
+  const result=finalResult();
+  assert.equal(marketTraversalProgress(result),undefined);
+  const progress=result.enhancementOptimization.marketProgress={
+    positions:'18446744073709551618',processed:'18446744073709551617',pending:1,evaluated:2};
+  assert.equal(marketTraversalProgress(result).remaining,1n);
+  progress.processed=progress.positions;
+  assert.equal(marketTraversalProgress(result).remaining,0n);
+  assert.equal(result.exhaustiveComplete,false);
+  for(const invalid of ['-1','1e20','18446744073709551619',null]){
+    progress.processed=invalid;
+    assert.equal(marketTraversalProgress(result),undefined);
   }
 });

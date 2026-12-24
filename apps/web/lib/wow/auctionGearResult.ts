@@ -179,3 +179,15 @@ export function auctionRotationReading(assembly: AuctionGearAssemblyResult) {
     ] : [],
   };
 }
+
+/** These are equipment assignments, including rejected purchases. They say
+ * nothing about the number of gems, enchants or simulations still to run. */
+export function marketTraversalProgress(assembly?: AuctionGearAssemblyResult | null) {
+  const progress = assembly?.enhancementOptimization?.marketProgress;
+  if (!assembly?.marketFinalized || !assembly.discoveryComplete || !progress) return;
+  const valid = (value: string) => typeof value === "string" && /^(0|[1-9]\d{0,160})$/.test(value);
+  if (!valid(progress.positions) || !valid(progress.processed)) return;
+  const total = BigInt(progress.positions), processed = BigInt(progress.processed);
+  if (!total || processed > total) return;
+  return {total,processed,remaining:total-processed};
+}
