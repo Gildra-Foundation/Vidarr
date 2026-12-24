@@ -41,7 +41,7 @@ func ValidateInput(input SimulationInput) error {
 	}
 	switch input.Precision {
 	case "":
-	case "finalist", auctionQuickProbePrecision, auctionCandidatePrecision, auctionFinalistPrecision:
+	case "finalist", auctionQuickProbePrecision, auctionCandidatePrecision, auctionFinalistPrecision, auctionConfirmPrecision:
 		if !input.gearMode() {
 			return errors.New("invalid native simulation precision")
 		}

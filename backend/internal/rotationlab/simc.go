@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"hash/fnv"
 	"math"
 	"os"
 	"os/exec"
@@ -23,6 +24,7 @@ const (
 	auctionQuickProbePrecision  = "auction-quick-32"
 	auctionCandidatePrecision   = "auction-candidate"
 	auctionFinalistPrecision    = "auction-finalist"
+	auctionConfirmPrecision     = "auction-confirm"
 	defaultSimCIterations       = 750
 	finalistIterationMultiplier = 4
 	maxSimCOutputBytes          = 2 << 20
@@ -731,6 +733,8 @@ func (e *SimCEngine) iterationBudget(input SimulationInput) int {
 		iterations = 100
 	case auctionFinalistPrecision:
 		iterations = 750
+	case auctionConfirmPrecision:
+		iterations = 2000
 	case "finalist":
 		iterations *= finalistIterationMultiplier
 	}
@@ -755,6 +759,15 @@ func (e *SimCEngine) arguments(input SimulationInput, reportPath, profilePath st
 		fmt.Sprintf("desired_targets=%d", input.Targets),
 		"vary_combat_length=0", "fixed_time=1", "threads=1", "deterministic=1",
 		"calculate_scale_factors=0", fmt.Sprintf("report_details=%d", details),
+	}
+	// Confirmation uses a reproducible stream distinct from the deterministic
+	// screening run. Derive it from combat inputs, never a lot ID or price.
+	if input.Precision == auctionConfirmPrecision {
+		h := fnv.New32a()
+		if err := json.NewEncoder(h).Encode(input); err != nil {
+			return nil
+		}
+		args = append(args, fmt.Sprintf("seed=%d", 500000000+h.Sum32()%1000000000))
 	}
 	// Explicit Patchwerk clears raid_events during SimC initialization.
 	if input.ActionListMode != ActionListModePolicy || input.CombatPolicy == nil || (input.CombatPolicy.MovementYards == nil && input.CombatPolicy.InvulnerableSeconds == nil) {

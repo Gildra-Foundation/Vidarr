@@ -74,7 +74,7 @@ func TestNativePrecisionIterationBudgets(t *testing.T) {
 	if !slices.Contains(engine.arguments(input, "report", "profile"), "iterations=3000") {
 		t.Fatal("missing high-precision native iterations")
 	}
-	for precision, argument := range map[string]string{auctionCandidatePrecision: "iterations=100", auctionFinalistPrecision: "iterations=750"} {
+	for precision, argument := range map[string]string{auctionCandidatePrecision: "iterations=100", auctionFinalistPrecision: "iterations=750", auctionConfirmPrecision: "iterations=2000"} {
 		input.Precision = precision
 		if err := ValidateInput(input); err != nil || !slices.Contains(engine.arguments(input, "report", "profile"), argument) {
 			t.Fatalf("%s: expected %s, validation error %v", precision, argument, err)
@@ -89,5 +89,28 @@ func TestNativePrecisionIterationBudgets(t *testing.T) {
 	input.Rules = []string{"rampage"}
 	if ValidateInput(input) == nil {
 		t.Fatal("editor accepted gear precision")
+	}
+}
+
+func TestConfirmationUsesSeparateStableSeed(t *testing.T) {
+	engine := &SimCEngine{iterations: 750}
+	input := nativeGearInput(t)
+	input.Precision = auctionConfirmPrecision
+	args := engine.arguments(input, "report", "profile")
+	if !slices.Equal(args, engine.arguments(input, "report", "profile")) {
+		t.Fatal("unstable confirmation")
+	}
+	found := false
+	for _, arg := range args {
+		if len(arg) > 5 && arg[:5] == "seed=" {
+			found = true
+			input.Precision = auctionFinalistPrecision
+			if slices.Contains(engine.arguments(input, "report", "profile"), arg) {
+				t.Fatal("reused screening seed")
+			}
+		}
+	}
+	if !found {
+		t.Fatal("missing confirmation seed")
 	}
 }

@@ -24,7 +24,7 @@ func TestAuctionBinaryScope(t *testing.T) {
 	if err != nil || e.ConfigureAuctionBinary(path) != nil {
 		t.Fatal(err)
 	}
-	for _, precision := range []string{auctionQuickProbePrecision, auctionCandidatePrecision, auctionFinalistPrecision} {
+	for _, precision := range []string{auctionQuickProbePrecision, auctionCandidatePrecision, auctionFinalistPrecision, auctionConfirmPrecision} {
 		x := wanted
 		x.Precision = precision
 		assert(x, true)

@@ -27,10 +27,10 @@ func (api measurementAPI) Simulate(ctx context.Context, input SimulationInput) (
 
 func TestAuctionReportsKeepLegacyPlaybackAndPrecision(t *testing.T) {
 	e := &SimCEngine{iterations: 750}
-	for _, precision := range []string{"", "finalist", auctionQuickProbePrecision, auctionCandidatePrecision, auctionFinalistPrecision} {
+	for _, precision := range []string{"", "finalist", auctionQuickProbePrecision, auctionCandidatePrecision, auctionFinalistPrecision, auctionConfirmPrecision} {
 		input := nativeGearInput(t)
 		input.Precision = precision
-		compact := precision == auctionQuickProbePrecision || precision == auctionCandidatePrecision || precision == auctionFinalistPrecision
+		compact := precision == auctionQuickProbePrecision || precision == auctionCandidatePrecision || precision == auctionFinalistPrecision || precision == auctionConfirmPrecision
 		details := "1"
 		if compact {
 			details = "0"
@@ -58,7 +58,7 @@ func TestAuctionReportsKeepLegacyPlaybackAndPrecision(t *testing.T) {
 }
 
 func TestAuctionSingleMeasurementPreservesNativeUncertaintyAndRunEnvelope(t *testing.T) {
-	for _, precision := range []string{auctionQuickProbePrecision, auctionCandidatePrecision, auctionFinalistPrecision} {
+	for _, precision := range []string{auctionQuickProbePrecision, auctionCandidatePrecision, auctionFinalistPrecision, auctionConfirmPrecision} {
 		t.Run(precision, func(t *testing.T) {
 			e, _ := admissionTestEngine(t)
 			input := nativeGearInput(t)

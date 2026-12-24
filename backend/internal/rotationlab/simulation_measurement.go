@@ -9,7 +9,7 @@ import (
 
 func isAuctionMeasurement(input SimulationInput) bool {
 	return input.gearMode() &&
-		(input.Precision == auctionQuickProbePrecision || input.Precision == auctionCandidatePrecision || input.Precision == auctionFinalistPrecision)
+		(input.Precision == auctionQuickProbePrecision || input.Precision == auctionCandidatePrecision || input.Precision == auctionFinalistPrecision || input.Precision == auctionConfirmPrecision)
 }
 
 // Auction scoring needs native uncertainty, not the editor's playback data.
