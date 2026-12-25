@@ -1,0 +1,103 @@
+"""Cross-check catalog-priced EU ring purchases on trusted level 90 profiles."""
+
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+from time import perf_counter
+
+from .ring_replay import encode
+from .simc_live import simulate_report, check_report, MANIFEST
+
+PROFILES = {
+    72: (
+        "MID2_Warrior_Fury.simc",
+        "e872cca507063e3d63b84e522688b4ad44b2f7f7664e50e3f5553cf3f858088c",
+    ),
+    251: (
+        "MID2_Death_Knight_Frost.simc",
+        "e4b1548df5fe2a13aaa6be8bcfa12694870f360e612655db373e8f047e566e1a",
+    ),
+}
+
+
+def run(binary, profiles, root, spec, stage):
+    start = perf_counter()
+    name, digest = PROFILES[spec]
+    profile = profiles / name
+    if sha256(profile.read_bytes()).hexdigest() != digest:
+        raise ValueError("profile drift")
+    prefix = f"upgrades-{spec}"
+    data = json.loads((root / f"{prefix}.input.json").read_bytes())
+    proof = data.pop("sha256")
+    if (
+        data["spec"] != spec
+        or sha256(json.dumps(data, separators=(",", ":")).encode()).hexdigest() != proof
+    ):
+        raise ValueError("market drift")
+    variants = {v["key"]: v for v in data["variants"]}
+    n, seed = {
+        "check": (2, 32600),
+        "screen": (100, 32601),
+        "full": (750, 32602),
+        "confirm": (2000, 32603),
+    }[stage]
+    keys = sorted(data["cases"])
+    if stage == "confirm":
+        keys = json.loads((root / f"{prefix}.keys.json").read_bytes())
+        if keys != sorted(set(keys)) or "+" not in keys:
+            raise ValueError("invalid finalist keys")
+
+    def sample(k):
+        overrides = {}
+        hosts = data["cases"][k]
+        for i, h in enumerate(hosts, 1):
+            item = "empty"
+            if h:
+                item = encode(variants[h["variant"]]["change"])
+                if h["gem"]:
+                    item += f",gem_id={h['gem']}"
+                if h["enchant"]:
+                    item += f",enchant_id={h['enchant']}"
+            overrides[f"finger{i}"] = item
+        report = simulate_report(binary, profile, overrides, n, seed)
+        result = check_report(report, spec, {}, n, seed, 120)
+        gear = report["sim"]["players"][0]["gear"]
+        for i, h in enumerate(hosts, 1):
+            actual = gear.get(f"finger{i}")
+            if not h:
+                if actual is not None:
+                    raise ValueError("slot was not cleared")
+                continue
+            v = variants[h["variant"]]
+            attrs = dict(a.split("=", 1) for a in actual["encoded_item"].split(",")[1:])
+            if (
+                actual["id"] != v["change"]["itemId"]
+                or actual["ilevel"] != v["level"]
+                or actual["inventory_type"] != 11
+                or not actual["gildra_no_item_effects"]
+                or int(attrs.get("gem_id", 0)) != h["gem"]
+                or int(attrs.get("enchant_id", 0)) != h["enchant"]
+                or sorted(int(x) for x in attrs.get("bonus_id", "").split("/") if x)
+                != sorted(v["change"].get("bonusIds", []))
+            ):
+                raise ValueError((k, actual["encoded_item"]))
+        return k, result
+
+    with ThreadPoolExecutor(5) as pool:
+        scores = dict(pool.map(sample, keys))
+    record = dict(
+        sha256=proof, profile=digest, revision=MANIFEST["revision"], scores=scores
+    )
+    (root / f"{prefix}.{stage}.json").write_text(
+        json.dumps(record, separators=(",", ":"), allow_nan=False)
+    )
+    print(spec, stage, len(scores), perf_counter() - start, flush=True)
+
+
+if __name__ == "__main__":
+    binary, profiles, root, *stages = sys.argv[1:]
+    for stage in stages:
+        for spec in (251, 72):
+            run(binary, Path(profiles), Path(root), spec, stage)
