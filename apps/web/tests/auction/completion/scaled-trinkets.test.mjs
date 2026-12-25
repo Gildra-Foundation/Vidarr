@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
+import { assertScaledDiscovery } from "./scaled-discovery.mjs";
+import { readMarket } from "../../../scripts/replay-auction-region.mjs";
+import { catalogRestrictions } from "../../../scripts/replay-auction-necklaces.mjs";
+import { scaledTrinketControl, scaledTrinketVariant } from "../../../lib/wow/auctionTrinketBudget.ts";
+import { auctionVariantKey } from "../../../lib/wow/auctionItemVariant.ts";
+
+const root = fileURLToPath(new URL("./fixtures/us-20261225-0018", import.meta.url));
+const region = readMarket(root);
+const id = 121181,
+  engine = "SimulationCraft 1210-01 · 18428cd";
+const ref = JSON.parse(readFileSync(join(root, "trinkets/trinket.references.json"))).find(
+  (r) => r.offer.itemId === id,
+);
+const { files } = JSON.parse(gunzipSync(readFileSync(join(root, "trinket-tarot.json.gz"))));
+const control = files["trinketrefs.scores.json"].variants.find((r) => r.itemId === id);
+const facts = new Map([...files["trinket.scores.json"].variants, control].map((v) => [v.key, v]));
+const offers = [...region.realms.values()].flatMap((m) =>
+  m.offers.filter((o) => o.itemId === id && o.buyoutCopper <= 12500000),
+);
+const entity = { ...catalogRestrictions(region, root, true).get(id), inventoryType: 12, itemLevel: ref.itemLevel };
+test("Mangler's Mark verifies the preview at 59 and the four live suffixes at 40", () => {
+  assert.equal(offers.length, 4);
+  assert.equal(control.itemLevel, 1);
+  assert.equal(ref.itemLevel, 59);
+  assert.ok(scaledTrinketControl(ref, control, engine));
+  assert.ok(!scaledTrinketControl(ref, control, "other"));
+  assert.ok(!scaledTrinketControl({ ...ref, stats: [] }, control, engine));
+  assert.ok(!scaledTrinketControl({ ...ref, itemLevel: 40 }, control, engine));
+  assert.ok(!scaledTrinketControl(ref, { ...control, itemLevel: 59 }, engine));
+  for (const o of offers) {
+    const n = facts.get(auctionVariantKey(o));
+    assert.equal(n.itemLevel, 40);
+    assert.ok(scaledTrinketVariant(o, n));
+    for (const patch of [
+      { nativeContentTuningV1: [331, 90] },
+      { itemLevel: 59 },
+      { stats: { ...n.stats, agility: 12 } },
+      { nativeNoItemEffects: false },
+      { key: control.key },
+    ])
+      assert.ok(!scaledTrinketVariant(o, { ...n, ...patch }));
+    for (const patch of [
+      { bonusIds: [...o.bonusIds, 1808] },
+      { bonusIds: [...o.bonusIds, 6654] },
+      { modifiers: [] },
+      {
+        modifiers: [
+          { type: 9, value: 30 },
+          { type: 28, value: 331 },
+        ],
+      },
+    ]) {
+      const changed = { ...o, ...patch };
+      assert.ok(!scaledTrinketVariant(changed, { ...n, key: auctionVariantKey(changed) }));
+    }
+  }
+});
+for (const fullMarket of [true, false])
+  test("trinket discovery rejects a corrupted suffix independently, fullMarket=" + fullMarket, () =>
+    assertScaledDiscovery({ offers, id, entity, ref, facts, engine, slot: "TRINKET_1", fullMarket }),
+  );

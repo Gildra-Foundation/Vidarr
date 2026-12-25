@@ -1,3 +1,4 @@
+import { scaledTrinketControl, scaledTrinketVariant } from "../../../lib/wow/auctionTrinketBudget.ts";
 import { scaledNeckControl, scaledNeckVariant } from "../../../lib/wow/auctionNeckBudget.ts";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -20,7 +21,7 @@ async function setup(missing) {
   const source = await readFile(new URL("../../../lib/wow/auctionGearDiscovery.ts", import.meta.url), "utf8");
   const d = new vm.Script(strip(source) + "\n;({createAuctionGearDiscovery,advanceAuctionGearDiscovery,refreshAuctionGearDiscovery,auctionGearDiscoveryOptions,auctionGearDiscoveryCoverage})")
     .runInNewContext({ Date: Clock, Map, Set, Object, Number, JSON, normalizeGearCandidate, auctionVariantKey,
-      resolvedAuctionVariant, gearMarketIndex, gearNumbers, supportedAuctionModifiers, AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference, scaledNeckControl, scaledNeckVariant,
+      resolvedAuctionVariant, gearMarketIndex, gearNumbers, supportedAuctionModifiers, AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference, scaledNeckControl, scaledNeckVariant, scaledTrinketControl, scaledTrinketVariant,
       lookupGearRecords: async (_ids, _locale, itemClass) => {
         state.lookupCalls++;
         return (itemClass === undefined || itemClass === 4) && (missing !== "summary" || state.repaired) ? [entity] : [];

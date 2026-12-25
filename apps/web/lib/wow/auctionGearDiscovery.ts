@@ -1,3 +1,4 @@
+import { scaledTrinketControl, scaledTrinketVariant } from "./auctionTrinketBudget";
 import { professionEligibility } from "./characterProfessions";
 import "server-only";
 import { scaledNeckControl, scaledNeckVariant } from "./auctionNeckBudget";
@@ -473,11 +474,13 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
       const resolution = nativeProbes.length ? await resolve(first) : null;
       // Never retain scaling controls as generic verified IDs. Resolve the
       // preview again through the native cache on each continuation.
-      const scalingControls = new Set<number>();
+      const scalingControls = new Map<number, typeof scaledNeckVariant>();
       if (resolution) for (const { offer } of references) {
         const ref = state.references.get(offer.itemId);
         if (ref && scaledNeckControl(ref, resolution.variants.get(auctionVariantKey(offer)), resolution.engine)) {
-          scalingControls.add(offer.itemId);
+          scalingControls.set(offer.itemId, scaledNeckVariant);
+        } else if (ref && scaledTrinketControl(ref, resolution.variants.get(auctionVariantKey(offer)), resolution.engine)) {
+          scalingControls.set(offer.itemId, scaledTrinketVariant);
         }
       }
       if (staged && resolution) {
@@ -514,7 +517,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
         const key = auctionVariantKey(probe.offer), metadata = resolution?.variants.get(key);
         const instance = instanceReferences?.get(key);
         const instanceVerified = instance && nativeMatchesItemReference(instance, metadata, true);
-        const scaled = scalingControls.has(probe.offer.itemId) && scaledNeckVariant(probe.offer, metadata);
+        const scaled = scalingControls.get(probe.offer.itemId)?.(probe.offer, metadata);
         if (!metadata || metadata.error || (!state.verifiedReferences.has(probe.offer.itemId) && !instanceVerified && !scaled) || metadata.itemLevel > 1000 ||
             metadata.requiredLevel === 0 && (state.references.get(probe.offer.itemId)?.requiredLevel ?? 0) > 0) {
           state.rejectedVariants.add(key);
