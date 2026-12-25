@@ -31,6 +31,11 @@ impl NativeConversion {
     pub fn project(self, item: ItemAttributes) -> Option<[u32; 3]> {
         let mut out = item.fixed;
         for (attr, mut mask) in out.iter_mut().zip(self.0) {
+            // Some actors discard fixed off-primary stats as well.
+            if mask & 0x70 == 0 {
+                *attr = 0;
+            }
+            mask &= 15;
             while mask != 0 {
                 *attr = attr.checked_add(item.hybrid[mask.trailing_zeros() as usize])?;
                 mask &= mask - 1;
@@ -50,7 +55,9 @@ mod tests {
         assert!(MASKS.windows(2).all(|pair| pair[0].0 < pair[1].0));
         for &(id, [a, b, c]) in MASKS {
             assert_eq!(a & b | a & c | b & c, 0);
-            assert!(a | b | c < 16);
+            assert_eq!(a & !31, 0);
+            assert_eq!(b & !47, 0);
+            assert_eq!(c & !79, 0);
             assert_eq!(
                 NativeConversion::for_spec(id)
                     .unwrap()
@@ -68,6 +75,8 @@ mod tests {
             hybrid: [1, 2, 4, 8],
         };
         let project = |spec| NativeConversion::for_spec(spec).unwrap().project(item);
+        assert_eq!(project(65), Some([0, 0, 20]));
+        assert_eq!(project(66), Some([19, 0, 0]));
         assert_eq!(project(72), Some([19, 6, 7]));
         assert_eq!(project(262), Some([5, 8, 20]));
         assert_eq!(project(263), Some([5, 17, 11]));

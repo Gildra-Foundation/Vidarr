@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "standalone/retail-formulas/hybrid_table.rs"
-NAMES = ("agiint", "stragi", "strint", "stragiint")
+NAMES = ("agiint", "stragi", "strint", "stragiint", "strength", "agility", "intellect")
 
 
 def actors():
@@ -30,19 +30,21 @@ def actors():
 
 
 def mask(item, spec):
-    expected = [1, 2, 4, 8]
+    expected = [1, 2, 4, 8, 16, 32, 64]
     if [item.get(name) for name in NAMES] != expected:
         raise ValueError("synthetic hybrid values changed")
     stats = item["gildra_applied_stats_v1"]
     if len(stats) != 46 or any(x for i, x in enumerate(stats) if i not in (0, 1, 3)):
         raise ValueError("unexpected stat projection")
     a, b, c = (stats[i] for i in (0, 1, 3))
-    if any(int(x) != x or not 0 <= x <= 15 for x in (a, b, c)):
+    if any(int(x) != x or not 0 <= x <= 127 for x in (a, b, c)):
         raise ValueError("invalid hybrid mask")
     a, b, c = int(a), int(b), int(c)
+    if a & ~31 or b & ~47 or c & ~79:
+        raise ValueError("fixed primary converted to another attribute")
     if spec == 270:
         # The pinned unsupported monk converts AGI_INT to agility and drops STR_AGI_INT.
-        if (a, b, c) != (0, 3, 4):
+        if (a, b, c) != (16, 35, 68):
             raise ValueError("review Mistweaver support")
     elif a & b or b & c or a & c or not (a | b | c) & 8:
         raise ValueError("ambiguous universal primary")
@@ -64,7 +66,7 @@ def probe(binary, cls, spec, race):
                 "load_default_gear=1",
                 "temporary_enchant=disabled",
                 "actions=wait,sec=1",
-                "head=gildra_candidate,stats=1agiint_2stragi_4strint_8stragiint",
+                "head=gildra_candidate,stats=1agiint_2stragi_4strint_8stragiint_16strength_32agility_64intellect",
                 "iterations=1",
                 "threads=1",
                 "max_time=1",
