@@ -19,8 +19,8 @@ function choices(native) {
   return [0, ...gems];
 }
 
-// Level-only evidence cannot establish the applied stat budget. Keep these out
-// of candidate and receipt generation, including when their measured DPS wins.
+// Level-only evidence cannot establish the applied stat budget. Admission
+// separately requires the independent client and native checks in auditNecks.
 export function checkScaling(input, variants, scaling) {
   assert.equal(scaling.sha256, input.sha256);
   assert.deepEqual(scaling.versions, ["12.1.0.69587", "12.1.5.70783"]);

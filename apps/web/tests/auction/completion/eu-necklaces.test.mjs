@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { archive, readMarket } from "../../../scripts/replay-auction-region.mjs";
 import { auditNecks, counts, catalogRestrictions } from "../../../scripts/replay-auction-necklaces.mjs";
-import { checkScaling, replayNecks } from "../../../scripts/replay-auction-necklace-combat.mjs";
+import { checkScaling, loadNecks, replayNecks } from "../../../scripts/replay-auction-necklace-combat.mjs";
 
 const region = readMarket();
 test("every neck lot has a unique realm receipt identity and one admission decision", () => {
@@ -110,3 +110,26 @@ test("the verified scaling control changes both markets without claiming a clear
     [890, 890, 347, 347],
   );
 });
+
+test(
+  "bounded Rust estimates and targeted SimC probes keep the exhaustive winner",
+  { skip: !process.env.GILDRA_TEST_SOCKET_RESPONSE },
+  async () => {
+    const { neckResponse } = await import("../../../scripts/replay-auction-neck-response.mjs");
+    const result = neckResponse(region, loadNecks(region));
+    assert.deepEqual(
+      [result.probes, result.native, result.estimated, result.retried, result.remaining],
+      [4, 86, 348, 93, 255],
+    );
+    assert.equal(result.over, 27);
+    assert.ok(result.max > 0.5 && result.max < 0.63);
+    assert.deepEqual(
+      result.ranks.map((r) => r.hits),
+      [56, 58, 118, 184],
+    );
+    assert.deepEqual(
+      result.refined.map((r) => r.hits),
+      [56, 58, 182, 184],
+    );
+  },
+);
