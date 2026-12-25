@@ -16,6 +16,8 @@ from .ring_replay import encode as encode_item
 from .ring_upgrades import PROFILES
 from .simc_live import MANIFEST, simulate_report, check_report
 from .tarot import verify_variants
+from . import native_cache
+from .encounters import PRESETS
 
 DRIVER = re.compile(
     r"Initializing item-based special effect .*? type=(equip|use) source=item driver=(\d+)\b"
@@ -302,15 +304,54 @@ def combat(binary, profile, root, spec, stage):
 
     def sample(request):
         report = simulate_report(binary, profile, dict(request), n, seed)
-        return [validate(k, report) for k in groups[request]]
+        results = [validate(k, report)[1] for k in groups[request]]
+        if any(result != results[0] for result in results[1:]):
+            raise ValueError("conflicting native aliases")
+        return request, results[0]
 
-    with ThreadPoolExecutor(5) as pool:
-        scores = dict(pair for batch in pool.map(sample, groups) for pair in batch)
+    def evaluate(requests):
+        with ThreadPoolExecutor(5) as pool:
+            return dict(pool.map(sample, requests))
+
+    cache = os.environ.get("GILDRA_TRINKET_CACHE")
+    if cache and stage in native_cache.PHASES:
+        signature = native_cache.signature(
+            native_cache.engine_id(binary),
+            data["profile"],
+            spec,
+            stage,
+            n,
+            seed,
+            PRESETS["single"],
+        )
+        identities = {}
+        for request, aliases in groups.items():
+            proofs = {
+                native_cache.identity(
+                    signature,
+                    request,
+                    [variants[key] if key else None for key in k.split("+")],
+                )
+                for k in aliases
+            }
+            if len(proofs) != 1:
+                raise ValueError("inconsistent validation for native aliases")
+            identities[request] = proofs.pop()
+        measured, calls = native_cache.execute(cache, signature, identities, evaluate)
+    else:
+        measured, calls = evaluate(groups), len(groups)
+    scores = {
+        key: dict(measured[request])
+        for request, aliases in groups.items()
+        for key in aliases
+    }
     if stage == "trace":
         base = {b[0] for b in scores["+"]["buffs"]}
         for row in scores.values():
             row["buffs"] = [b for b in row["buffs"] if b[0] not in base]
-    return dict(sha256=proof, scores=scores, simulations=len(groups))
+    return dict(
+        sha256=proof, scores=scores, simulations=calls, cacheHits=len(groups) - calls
+    )
 
 
 def run(binary, source, root, spec, stage):
