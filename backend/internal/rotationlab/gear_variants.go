@@ -264,6 +264,11 @@ func (e *SimCEngine) runVariantBatch(ctx context.Context, input GearVariantReque
 	for i, v := range input.Variants {
 		slots[i] = variantReportSlot(v.Change.Slot)
 		fmt.Fprintf(&profile, "%s=gildra_variant_%d\nspec=%s\nlevel=%d\nrace=%s\nrole=attack\nload_default_gear=1\ntemporary_enchant=disabled\nactions=wait,sec=1\n%s\n", ref.Class, i, ref.Spec, input.CharacterLevel, ref.Race, serializeGearChange(v.Change))
+		// The default Frost DK carries two weapons. Its off-hand conflicts
+		// with two-handed probes. Never change the actual combat loadout.
+		if input.Spec == "frost-death-knight" && v.Change.Slot == "main_hand" {
+			profile.WriteString("off_hand=none\n")
+		}
 	}
 	path := filepath.Join(dir, "items.simc")
 	report := filepath.Join(dir, "items.json")

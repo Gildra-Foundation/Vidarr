@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from .market_metadata import ENGINE, reconcile
+from .market_metadata import ENGINE, page_status, reconcile
 
 
 class MetadataReplay(unittest.TestCase):
@@ -103,3 +103,20 @@ class MetadataReplay(unittest.TestCase):
             reconcile(self.root, "binary", self.rows)[0]["variants"],
             dict(native_error=1),
         )
+
+    def test_old_frost_probes_cannot_enter_final_report(self):
+        self.save()
+
+        def read(partial):
+            return page_status(
+                self.path,
+                [{}],
+                self.page["source"],
+                "binary",
+                partial,
+                "isolated-main-hand-v1",
+            )
+
+        self.assertEqual(read(True), ["pending"])
+        with self.assertRaisesRegex(ValueError, "stale probe"):
+            read(False)

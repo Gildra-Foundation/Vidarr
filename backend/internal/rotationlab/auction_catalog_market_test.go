@@ -56,7 +56,12 @@ func TestCatalogMarketMetadata(t *testing.T) {
 						page := input
 						page.Variants = input.Variants[start:min(start+maxVariantBatchSize, len(input.Variants))]
 						path := filepath.Join(folder, fmt.Sprintf("%05d.json", start))
+						probe := ""
+						if input.Spec == "frost-death-knight" {
+							probe = "isolated-main-hand-v1"
+						}
 						cache := struct {
+							Probe  string              `json:"probe,omitempty"`
 							Build  string              `json:"build"`
 							Source string              `json:"source"`
 							Result GearVariantResponse `json:"result"`
@@ -65,11 +70,11 @@ func TestCatalogMarketMetadata(t *testing.T) {
 						if readErr != nil && !os.IsNotExist(readErr) {
 							t.Fatal(readErr)
 						}
-						hit := readErr == nil && json.Unmarshal(raw, &cache) == nil && cache.Build == build && cache.Source == source
+						hit := readErr == nil && json.Unmarshal(raw, &cache) == nil && cache.Probe == probe && cache.Build == build && cache.Source == source
 						if hit {
 							reused += len(page.Variants)
 						} else {
-							cache.Build, cache.Source = build, source
+							cache.Probe, cache.Build, cache.Source = probe, build, source
 							cache.Result, err = e.ResolveGearVariants(context.Background(), page)
 							if err != nil {
 								t.Fatalf("offset %d: %v", start, err)

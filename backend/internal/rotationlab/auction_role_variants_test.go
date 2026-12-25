@@ -135,3 +135,25 @@ func TestNativeBonusMultiplicity(t *testing.T) {
 		}
 	}
 }
+
+func TestFrostDeathKnightWeaponProbes(t *testing.T) {
+	binary := os.Getenv("GILDRA_ROTATION_SIMC")
+	if binary == "" {
+		t.Skip("requires patched SimC")
+	}
+	engine := SimCEngine{binary: binary, timeout: time.Minute, limit: make(chan struct{}, 1)}
+	req := GearVariantRequest{Spec: "frost-death-knight", CharacterLevel: 90, Variants: []GearVariantInput{
+		{Key: "hammer", Change: GearChange{Slot: "main_hand", ItemID: 2525, ContextID: 14, Modifiers: []ItemModifier{{Type: 28, Value: 378}}}},
+		{Key: "sword", Change: GearChange{Slot: "main_hand", ItemID: 25}},
+		{Key: "second", Change: GearChange{Slot: "off_hand", ItemID: 25}},
+	}}
+	result, err := engine.ResolveGearVariants(context.Background(), req)
+	if err != nil || len(result.Variants) != 3 {
+		t.Fatal(err)
+	}
+	for i, v := range result.Variants {
+		if v.Error != "" || v.Key != req.Variants[i].Key || v.ItemID != req.Variants[i].Change.ItemID || v.ItemLevel <= 0 || v.Weapon == nil {
+			t.Fatalf("probe %d: %+v", i, v)
+		}
+	}
+}

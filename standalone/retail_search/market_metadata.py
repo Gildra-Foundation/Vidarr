@@ -47,12 +47,16 @@ def classify(request, result):
     return "native_resolved"
 
 
-def page_status(path, requests, source, build, partial):
+def page_status(path, requests, source, build, partial, probe):
     if partial and not path.exists():
         return ["pending"] * len(requests)
     page = json.loads(path.read_bytes())
     if (page["source"], page["build"]) != (source, build):
         raise ValueError(f"{path}: stale native page")
+    if page.get("probe", "") != probe:
+        if partial and probe and "probe" not in page:
+            return ["pending"] * len(requests)
+        raise ValueError(f"{path}: stale probe profile")
     response = page["result"]
     variants = response["variants"]
     if response["engine"] != ENGINE and not (
@@ -80,6 +84,7 @@ def reconcile(root, build, rows, partial=False):
         plan = json.loads(data)
         if plan["characterLevel"] != 90 or key.split(".")[1] != plan["spec"]:
             raise ValueError("actor drift")
+        probe = "isolated-main-hand-v1" if plan["spec"] == "frost-death-knight" else ""
         requests = plan["variants"]
         if len(set(r["key"] for r in requests)) != len(requests):
             raise ValueError("duplicate native request")
@@ -89,7 +94,9 @@ def reconcile(root, build, rows, partial=False):
             block = requests[start : start + 64]
             path = root / (key + ".pages") / f"{start:05d}.json"
             for req, status in zip(
-                block, page_status(path, block, source, build, partial), strict=True
+                block,
+                page_status(path, block, source, build, partial, probe),
+                strict=True,
             ):
                 variants[status] += 1
                 seen = set()
