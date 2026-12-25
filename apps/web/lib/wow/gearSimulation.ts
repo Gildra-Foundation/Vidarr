@@ -9,7 +9,7 @@ export type GearSimulationScenario = "single-target" | "aoe" | "execute";
 // Independent of the stored editor schema. Bump when compiled action semantics change.
 export const gearPolicyCompiler = "simc-policy-v3";
 export const nativeGearSimulationContract = "native-apl-v1";
-export const nativeGearMeasurementContract = "native-dps-mean-v2";
+export const nativeGearMeasurementContract = "native-dps-mean-v3";
 export const auctionMeasurementContract = `${nativeGearMeasurementContract}:auction-100-750-caveats-v1`;
 
 /** Native gear ranking uses unrounded means/standard errors. An older worker
