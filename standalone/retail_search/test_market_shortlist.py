@@ -1,5 +1,5 @@
 from unittest import TestCase
-from .market_shortlist import Comparison, DiverseShortlist, Shortlist
+from .market_shortlist import Comparison, DiverseShortlist, Shortlist, combat_key
 
 
 def row(key, price=10, slot="HEAD"):
@@ -76,3 +76,15 @@ class RankingTests(TestCase):
             [x[1]["purchases"][0][2] for x in top.items], ["new", "7", "6", "5", "4"]
         )
         self.assertEqual(len(top.leaders), 5)
+
+    def test_overlap_ignores_receipt_metadata(self):
+        job = dict(
+            spec="balance-druid", changes=["feet=x,id=42"], expected=[("feet", 42, 161)]
+        )
+        self.assertEqual(combat_key(job), combat_key(dict(job, expected=[], realm=11)))
+        self.assertNotEqual(
+            combat_key(job), combat_key(dict(job, changes=["feet=x,id=42,bonus_id=1"]))
+        )
+        self.assertNotEqual(
+            combat_key(job), combat_key(dict(job, spec="guardian-druid"))
+        )

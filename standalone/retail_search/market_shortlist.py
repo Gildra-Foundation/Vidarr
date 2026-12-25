@@ -193,6 +193,21 @@ class Comparison:
         ]
 
 
+def combat_key(job):
+    # Ignore auction, realm, price and receipt assertions when testing overlap.
+    return job["spec"], tuple(job["changes"])
+
+
+def observed(folder, minima, by_slot):
+    seen = set()
+    for key, row in receipts(folder / "rust.candidates.jsonl"):
+        if row["total"] == minima[key]:
+            parts = row["purchases"]
+            for bundle in [parts, *([p] for p in parts)]:
+                seen.add(combat_key(job_for(by_slot, row, bundle)))
+    return seen
+
+
 def report(folder, root, cache, output, mode, diverse=False, scores=None):
     minima, requests = audit(folder)
     by_slot = {
@@ -216,8 +231,9 @@ def report(folder, root, cache, output, mode, diverse=False, scores=None):
     def verify(row):
         return score(proof(job_for(by_slot, row, row["purchases"])))
 
+    seen = observed(folder, minima, by_slot) if mode == "unseen" else set()
     for key, row, ratio in scored(folder, scores):
-        if mode != "all" and row["total"] != minima[key]:
+        if mode not in ("all", "unseen") and row["total"] != minima[key]:
             continue
         if (
             mode == "original"
@@ -226,6 +242,8 @@ def report(folder, root, cache, output, mode, diverse=False, scores=None):
         ):
             continue
         job = job_for(by_slot, row, row["purchases"])
+        if combat_key(job) in seen:
+            continue
         spec = job["spec"]
         base = score(proof(dict(job, changes=[], expected=[])))
         if bases.setdefault(spec, base) != base:
@@ -249,9 +267,15 @@ def report(folder, root, cache, output, mode, diverse=False, scores=None):
             writer.writerow([region, spec, realm, *[round(x, 7) for x in result]])
     total = sum(x[0] for x in stats)
     if (
-        len(groups) != 182
+        len(groups) != (167 if mode == "unseen" else 182)
         or total
-        != {"original": 1101, "minimum": 2965, "components": 2965, "all": 54727}[mode]
+        != {
+            "original": 1101,
+            "minimum": 2965,
+            "components": 2965,
+            "all": 54727,
+            "unseen": 50114,
+        }[mode]
     ):
         raise ValueError("incomplete comparison")
     print(
@@ -291,7 +315,7 @@ if __name__ == "__main__":
         if fn == report:
             cmd.add_argument(
                 "--mode",
-                choices=("minimum", "original", "all", "components"),
+                choices=("minimum", "original", "all", "components", "unseen"),
                 default="minimum",
             )
         cmd.set_defaults(fn=fn)
