@@ -26,8 +26,13 @@ def validate_receipt(row):
     if row.get("metadataOnly") or row.get("donor"):
         raise ValueError("metadata-only receipt cannot enter combat")
     picks = row["purchases"]
+    retained = row.get("retainedIds", [])
     if (
-        len(picks) != row["count"]
+        not isinstance(retained, list)
+        or any(type(i) is not int or i <= 0 for i in retained)
+        or not picks
+        or len(picks) + len(retained) != row["count"]
+        or len(set(retained).union(x[1] for x in picks)) != row["count"]
         or row["count"] < 2
         or row["spell"] not in row["gained"]
         or any(type(x[i]) is not int or x[i] <= 0 for x in picks for i in (1, 3, 4))
@@ -79,11 +84,12 @@ def selection(actors, first, second):
                 chosen.append((slot, item, c["change"]))
             common = {k: c[k] for k in ("spec", "player", "args", "seed")}
             jobs[(spec, ())] = dict(common, changes=[], expected=[])
-            job = (spec, tuple(chosen))
+            job = (spec, tuple(chosen), tuple(r.get("retainedIds", [])))
             jobs[job] = dict(
                 common,
                 changes=[s for _, _, s in chosen],
-                expected=[(slot, item, r["setId"]) for slot, item, _ in chosen],
+                expected=[(slot, item, r["setId"]) for slot, item, _ in chosen]
+                + [(None, i, r["setId"]) for i in r.get("retainedIds", [])],
             )
             links[key].append(job)
     if len(links) != 1000 or len(jobs) != 1016:
@@ -94,6 +100,8 @@ def selection(actors, first, second):
 def measure(binary, actors, job, **options):
     actor = simulate(binary, actors, job, **options)
     for slot, item, set_id in job["expected"]:
+        if slot is None:
+            continue
         worn = actor["gear"][
             {"wrist": "wrists", "shoulder": "shoulders"}.get(slot, slot)
         ]
@@ -103,6 +111,16 @@ def measure(binary, actors, job, **options):
             or worn["unknown_bonus_count"]
         ):
             raise ValueError("mismatched simulated item")
+    if any(slot is None for slot, _, _ in job["expected"]):
+        set_id = job["expected"][0][2]
+        actual = {
+            item["id"]
+            for item in actor["gear"].values()
+            if item.get("set_id") == set_id and not item["unknown_bonus_count"]
+        }
+        expected = {i for _, i, _ in job["expected"]}
+        if actual != expected:
+            raise ValueError("mismatched retained set members")
     return actor["collected_data"]["dps"]["mean"]
 
 

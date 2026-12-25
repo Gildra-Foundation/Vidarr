@@ -63,7 +63,12 @@ def job_for(by_slot, row, parts):
     return dict(
         {k: c[k] for k in ("spec", "player", "args", "seed")},
         changes=changes,
-        expected=expected,
+        expected=expected
+        + (
+            [(None, i, row["setId"]) for i in row.get("retainedIds", [])]
+            if len(parts) == len(row["purchases"])
+            else []
+        ),
     )
 
 

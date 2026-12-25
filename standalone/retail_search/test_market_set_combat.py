@@ -50,3 +50,23 @@ class ReceiptTests(TestCase):
         gear["hands"]["set_id"] = 14
         with self.assertRaises(ValueError):
             measure(None, None, job)
+
+    def test_retained_members_do_not_count_twice(self):
+        self.row.update(retainedIds=[3], count=3)
+        validate_receipt(self.row)
+        for ids in ([1], [2], [3, 3], [0], [-1], ["3"], None):
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                validate_receipt(dict(self.row, retainedIds=ids))
+
+    @patch("retail_search.market_set_combat.simulate")
+    def test_retained_gear_must_survive_simulation(self, simulate):
+        gear = {
+            "head": {"id": 1, "set_id": 13, "unknown_bonus_count": 0},
+            "hands": {"id": 3, "set_id": 13, "unknown_bonus_count": 0},
+        }
+        simulate.return_value = {"gear": gear, "collected_data": {"dps": {"mean": 42}}}
+        job = {"expected": [("head", 1, 13), (None, 3, 13)]}
+        self.assertEqual(measure(None, None, job), 42)
+        del gear["hands"]
+        with self.assertRaisesRegex(ValueError, "retained"):
+            measure(None, None, job)
