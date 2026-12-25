@@ -12,17 +12,25 @@ pub struct ItemAttributes {
     pub hybrid: [u32; 4],
 }
 
+/// AppliedStatsV1 index and amount for SimC's unconditional legacy bonus.
+pub(crate) fn socket_bonus(id: u32) -> Option<(usize, u32)> {
+    const BONUSES: &[(u32, u8, u8)] = include!("socket_primary_table.rs");
+    if id == 0 {
+        return Some((0, 0));
+    }
+    let i = BONUSES.binary_search_by_key(&id, |row| row.0).ok()?;
+    let (_, stat, value) = BONUSES[i];
+    Some((usize::from(stat), u32::from(value)))
+}
+
 impl ItemAttributes {
     /// Match item_t::total_stats in 18428cd, including its unconditional
     /// socket bonus on empty legacy items. Only for a raw, level-90 input.
     /// Unknown bonuses require native resolution.
     pub fn with_simc_socket_bonus(mut self, id: u32) -> Option<Self> {
-        const BONUSES: &[(u32, [u8; 3])] = include!("socket_primary_table.rs");
-        if id != 0 {
-            let i = BONUSES.binary_search_by_key(&id, |row| row.0).ok()?;
-            for (value, delta) in self.fixed.iter_mut().zip(BONUSES[i].1) {
-                *value = value.checked_add(u32::from(delta))?;
-            }
+        let (stat, amount) = socket_bonus(id)?;
+        if let Some(i) = [0, 1, 3].iter().position(|&s| s == stat) {
+            self.fixed[i] = self.fixed[i].checked_add(amount)?;
         }
         Some(self)
     }
