@@ -1,4 +1,10 @@
-import { measurements, confirmedReceipt } from "./replay-auction-role-proof.mjs";
+import { gzipSync, gunzipSync } from "node:zlib";
+import {
+  measurements,
+  confirmedReceipt,
+  checkRoleCoverage,
+  compareDeckControl,
+} from "./replay-auction-role-proof.mjs";
 import { distinctFinalists, replayTrinketDecision } from "./replay-auction-trinket-finalists.mjs";
 import { screenPurchases } from "./replay-auction-ring-combat.mjs";
 import assert from "node:assert/strict";
@@ -14,7 +20,26 @@ import { scaledTrinketVariant } from "../lib/wow/auctionTrinketBudget.ts";
 const dir = process.env.GILDRA_ROLE_MARKET,
   stage = process.argv[2];
 const read = (file) => JSON.parse(readFileSync(file));
-const controls = read(process.env.GILDRA_AUCTION_ARMORY_CONTROLS);
+const archivePath = join("tests/auction/completion/fixtures", "role-market-m41.json.gz");
+const stored =
+  stage === "verify"
+    ? JSON.parse(gunzipSync(readFileSync(archivePath), { maxOutputLength: 8 * 1024 * 1024 }))
+    : undefined;
+const controls = stored ? stored.controls : read(process.env.GILDRA_AUCTION_ARMORY_CONTROLS);
+const records = {};
+const reference = new Map(
+  readFileSync("../../docs/gildra-engine/market-role-m40.csv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1)
+    .map((line) => line.split(","))
+    .filter((r) => r[2] === "750")
+    .map(([spec, role, n, base, first, second, warning]) => [
+      spec,
+      { role, means: [base, first, second].map(Number), warning: warning === "true" },
+    ]),
+);
+checkRoleCoverage(controls, reference);
 const decks = [245750, 245829, 245846, 245855];
 const slots = ["TRINKET_1", "TRINKET_2"];
 const snapshots = ["eu-20261225-0622", "us-20261225-0018"];
@@ -107,13 +132,26 @@ function plan(row, data) {
   }));
   return { plans, requests };
 }
-assert.equal(controls.length, 38);
+const sources = markets.map(({ region }) => region.manifest.files.map((f) => f.sha256));
+if (stored) assert.deepEqual(stored.sources, sources);
+let maxDrift = 0,
+  measured = 0,
+  confirmed = 0,
+  total = 0,
+  receipts = 0,
+  disagreements = 0,
+  withWarning = 0,
+  noOffers = 0;
 const selected = process.argv.slice(3);
+if (["verify", "pack"].includes(stage)) assert.equal(selected.length, 0);
 assert.ok(selected.every((s) => controls.some((row) => row.spec === s)));
 for (const row of controls) {
   if (selected.length && !selected.includes(row.spec)) continue;
   const file = (name) => join(dir, row.spec + "." + name + ".json");
-  const data = read(file("metadata"));
+  const loadPhase = (name) => (stored ? stored.records[row.spec][name] : read(file(name)));
+  const data = loadPhase("metadata");
+  assert.equal(data.length, 7);
+  assert.equal(new Set(data.map((v) => v.key)).size, 7);
   const { plans, requests } = plan(row, data);
   const profile = hash("sha256", JSON.stringify(row));
   const input = { profile, spec: row.id, requests };
@@ -122,7 +160,10 @@ for (const row of controls) {
     console.log(row.spec, requests.length, plans.flatMap((p) => p.markets.map((m) => m.rows.length)).join(","));
     continue;
   }
-  const full = measurements(read(file("full")), "full", input);
+  const report = loadPhase("full");
+  const full = measurements(report, "full", input);
+  maxDrift = Math.max(maxDrift, compareDeckControl(reference.get(row.spec), requests, full));
+  measured += full.size;
   const finalists = new Set(["+"]);
   for (const p of plans) {
     p.input = input;
@@ -137,8 +178,10 @@ for (const row of controls) {
     console.log(row.spec, confirm.requests.length);
     continue;
   }
-  assert.equal(stage, "finish");
-  const checked = measurements(read(file("confirm")), "confirm", confirm);
+  assert.ok(["finish", "pack", "verify"].includes(stage));
+  const fresh = loadPhase("confirm");
+  const checked = measurements(fresh, "confirm", confirm);
+  confirmed += checked.size;
   const decisions = [];
   for (const p of plans) {
     for (const [index, group] of p.groups.entries()) {
@@ -177,6 +220,28 @@ for (const row of controls) {
       decisions.push(result);
     }
   }
-  writeFileSync(file("decisions"), JSON.stringify(decisions));
+  assert.equal(decisions.length, 7);
+  if (stage === "finish") writeFileSync(file("decisions"), JSON.stringify(decisions));
+  else {
+    assert.deepEqual(decisions, loadPhase("decisions"));
+    records[row.spec] = { metadata: data, full: report, confirm: fresh, decisions };
+  }
+  total += decisions.length;
+  receipts += decisions.filter((r) => r.receipt).length;
+  disagreements += decisions.filter((r) => r.disagreement).length;
+  withWarning += decisions.filter((r) => r.warning).length;
+  noOffers += decisions.filter((r) => !r.offers).length;
   console.log(row.spec, decisions.filter((r) => r.receipt).length, decisions.filter((r) => r.disagreement).length);
 }
+
+if (stage === "pack" || stage === "verify") {
+  assert.equal(measured, 38 * 49);
+  assert.equal(total, 38 * 7);
+  assert.equal(noOffers, 38);
+  if (stage === "pack")
+    writeFileSync(archivePath, gzipSync(JSON.stringify({ sources, controls, records }), { level: 9 }));
+}
+if (stage !== "prepare")
+  console.log(
+    JSON.stringify({ measured, confirmed, total, receipts, disagreements, withWarning, noOffers, maxDrift }),
+  );

@@ -1,7 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { hash } from "node:crypto";
-import { measurements, confirmedReceipt } from "../../../scripts/replay-auction-role-proof.mjs";
+import {
+  measurements,
+  confirmedReceipt,
+  compareDeckControl,
+  checkRoleCoverage,
+} from "../../../scripts/replay-auction-role-proof.mjs";
 
 test("replay binds ordered gear, actor, engine and precision before accepting a score", () => {
   const input = { profile: "actor", spec: 72, requests: [{ key: "+" }, { key: "a+b" }] };
@@ -51,4 +56,31 @@ test("fresh scores can veto a winner and never waive a different purchase as a m
   scores.get("a+c").dps = 75;
   scores.get("+").dps = 99;
   assert.equal(check(), false);
+});
+
+test("the entire M40 roster is required and a duplicated actor cannot hide a missing spec", () => {
+  const roster = Array.from({ length: 38 }, (_, id) => ({ spec: "s" + id, id }));
+  const checks = new Map(roster.map((row) => [row.spec, {}]));
+  checkRoleCoverage(roster, checks);
+  assert.throws(() => checkRoleCoverage(roster.slice(1), checks));
+  assert.throws(() => checkRoleCoverage(roster.with(1, roster[0]), checks));
+  assert.throws(() => checkRoleCoverage(roster.with(1, { spec: "new", id: 1 }), checks));
+});
+test("M40 checks both positions independently and preserves the model warning", () => {
+  const requests = ["trinket1", "trinket2"].map((slot) => ({
+    key: slot,
+    gearChanges: [{ slot, itemId: 245855, bonusIds: [] }],
+  }));
+  const scores = new Map([
+    ["+", { dps: 200.00049 }],
+    ["trinket1", { dps: 180 }],
+    ["trinket2", { dps: 190, simcModelWarningV1: true }],
+  ]);
+  const row = { means: [200, 180, 190], warning: true };
+  compareDeckControl(row, requests, scores);
+  assert.throws(() => compareDeckControl({ ...row, warning: false }, requests, scores));
+  assert.throws(() => compareDeckControl({ ...row, means: [200, 190, 180] }, requests, scores));
+  assert.throws(() => compareDeckControl(row, requests.slice(1), scores));
+  scores.get("+").dps = 200.00051;
+  assert.throws(() => compareDeckControl(row, requests, scores));
 });

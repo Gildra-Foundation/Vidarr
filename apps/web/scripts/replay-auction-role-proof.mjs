@@ -45,3 +45,38 @@ export function confirmedReceipt(key, keys, scores, reasons) {
     return winner.dps - score.dps > 3.6 * Math.hypot(winner.dpsError, score.dpsError);
   });
 }
+
+// Compare the service's single-row M40 controls with the same deck inside
+// the larger M41 profilesets. The recorded means have three decimal places.
+export function compareDeckControl(row, requests, scores) {
+  const keys = ["+"];
+  for (const slot of ["trinket1", "trinket2"]) {
+    const matches = requests.filter(
+      ({ gearChanges: changes }) =>
+        changes.length === 1 &&
+        changes[0].slot === slot &&
+        changes[0].itemId === 245855 &&
+        !changes[0].bonusIds.length,
+    );
+    assert.equal(matches.length, 1, slot);
+    keys.push(matches[0].key);
+  }
+  const measured = keys.map((key) => scores.get(key));
+  assert.equal(
+    measured.some((m) => m.simcModelWarningV1),
+    row.warning,
+  );
+  const delta = measured.map(({ dps }, i) => Math.abs(dps - row.means[i]));
+  assert.ok(
+    delta.every((x) => x <= 0.000500001),
+    JSON.stringify(delta),
+  );
+  return Math.max(...delta);
+}
+
+export function checkRoleCoverage(controls, reference) {
+  assert.equal(controls.length, 38);
+  assert.equal(new Set(controls.map((row) => row.id)).size, 38);
+  assert.equal(reference.size, 38);
+  assert.deepEqual(controls.map((r) => r.spec).sort(), [...reference.keys()].sort());
+}
