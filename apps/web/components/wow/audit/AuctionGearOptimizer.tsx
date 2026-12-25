@@ -988,7 +988,8 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
   const marketWalk = marketTraversalProgress(assembly);
   const waitingForMarket = running || (search?.enhancementMode === "enhanced" &&
     (!assembly?.marketFinalized && !assembly?.exhaustiveComplete || search.discoveryComplete !== true));
-  const incompleteData = Boolean(search && auctionGearCoverageReasons(search.coverage, search.dataComplete, locale).length);
+  const coverageReasons = search ? auctionGearCoverageReasons(search.coverage, search.dataComplete, locale) : [];
+  const incompleteData = coverageReasons.length > 0;
   const discoveryIncomplete = Boolean(search && (search.discoveryComplete === false || search.discoveryComplete === undefined && search.searchLimited));
   const sameScope = discovered?.activeJob ? discovered.activeJob.scope.characterSlug === characterSlug && discovered.activeJob.scope.locale === locale : false;
 
@@ -1133,6 +1134,10 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           </div> : null}
           {!canBuildLoadout ? <p id="auction-assembly-disabled-reason" data-assembly-disabled-reason className={tools.status}>{search.items.length ? t("Все варианты исключены.", "All options are excluded.") : search.searchComplete && !running ? t("Вариантов для сборки не найдено. Измените бюджет или слоты экипировки.", "No options found for a loadout. Change your budget or equipment slots.") : t("Вариантов для сборки пока нет.", "No options to build from yet.")}</p> : null}
           {feedback("assembly")}
+          {!waitingForMarket && incompleteData ? <details className={styles.disclosure} data-auction-coverage>
+            <summary>{t("Ограничения проверки рынка", "Market coverage limitations")}</summary>
+            <ul>{coverageReasons.map(reason => <li key={reason.key}>{reason.text}</li>)}</ul>
+          </details> : null}
           {waitingForMarket && search.enhancementMode === "enhanced" && running ? <p role="status" className={styles.note}>{search.discoveryComplete
             ? t("Рынок проверен. Сравниваем комплекты, камни и чары.", "Market scanned. Comparing loadouts, gems and enchants.")
             : t("Проверяем рынок. Покупки появятся после проверки комплектов.", "Scanning the market. Purchases will appear after loadout verification.")}</p> : null}
