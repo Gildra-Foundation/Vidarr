@@ -83,10 +83,10 @@ export function ringReceipts(region, model, realm, gold) {
       if (!prior || prior.cost > cost)
         rows.set(key, { key, keys, cost, auctions: changes.map((o) => o.auctionId) });
     }
-  return { realm, gold, options: options.length, physical, conflicts, rows: [...rows.values()] };
+  return { realm, gold, offers: options, options: options.length, physical, conflicts, rows: [...rows.values()] };
 }
-export function ringPlan(region, dir) {
-  const model = auditRings(region, dir);
+export function ringPlan(region, dir, catalogDir = archive) {
+  const model = auditRings(region, dir, catalogDir);
   const markets = [...region.realms.keys()].map((realm) =>
     ringReceipts(region, model, realm, [3693, 1151].includes(realm) ? 1000 : 100),
   );
@@ -107,7 +107,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (process.argv[2] === "audit") {
     const { markets, counts, input } = ringPlan(region, dir);
     console.log(counts, input.variants.length, input.pairs.length);
-    console.table(markets.map(({ rows, ...m }) => ({ ...m, configs: rows.length })));
+    console.table(markets.map(({ rows, offers, ...m }) => ({ ...m, configs: rows.length })));
     save("pairs", input);
   } else {
     assert.ok(["capture", "prepare"].includes(process.argv[2]));
