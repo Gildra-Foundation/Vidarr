@@ -145,6 +145,11 @@ func measureRegion(t *testing.T, name string, diamonds bool) {
 }
 
 func TestRegionReferences(t *testing.T) { resolveRegion(t, "refs") }
+func TestRingMetadata(t *testing.T) {
+	resolveRegion(t, "ring")
+	resolveRegion(t, "ringrefs")
+}
+
 func TestNecklaceMetadata(t *testing.T) {
 	resolveRegion(t, "neck")
 	resolveRegion(t, "neckrefs")

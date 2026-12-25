@@ -53,7 +53,7 @@ export function readMarket(dir = archive) {
   return { manifest, prices, realms };
 }
 
-export function prepareRegion(input, ids = new Set([240948, 258911])) {
+export function prepareRegion(input, ids = new Set([240948, 258911]), slot = "neck") {
   const { manifest, realms } = input;
   const { input: actor } = prepareEversong("neck100-v3");
   const chosen = new Map();
@@ -61,7 +61,7 @@ export function prepareRegion(input, ids = new Set([240948, 258911])) {
     for (const o of market.offers) {
       if (!ids.has(o.itemId)) continue;
       const key = auctionVariantKey(o),
-        change = auctionVariantChange(o, "neck");
+        change = auctionVariantChange(o, slot);
       if (chosen.has(key)) assert.deepEqual(chosen.get(key).change, change);
       chosen.set(key, { key, change });
     }
@@ -72,13 +72,13 @@ export function prepareRegion(input, ids = new Set([240948, 258911])) {
 }
 
 const fixture = (name) => JSON.parse(readFileSync(join(archive, name + ".json")));
-export function prepareReferences(refs) {
+export function prepareReferences(refs, slot = "neck") {
   return {
     sha256: hash("sha256", JSON.stringify(refs)),
     spec: "fury-warrior",
     variants: refs.map((r) => ({
       key: auctionVariantKey(r.offer),
-      change: auctionVariantChange(r.offer, "neck"),
+      change: auctionVariantChange(r.offer, slot),
     })),
   };
 }

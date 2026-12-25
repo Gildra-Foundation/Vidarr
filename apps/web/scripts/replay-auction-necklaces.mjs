@@ -15,17 +15,20 @@ const read = (dir, name) => JSON.parse(readFileSync(join(dir, name + ".json")));
 const save = (dir, name, value) =>
   writeFileSync(join(dir, name + ".json"), JSON.stringify(value), { mode: 0o600 });
 export function necklaces(region, dir = archive) {
+  return jewelryIds(region, dir, 2);
+}
+export function jewelryIds(region, dir, inventory) {
   const facts = JSON.parse(gunzipSync(readFileSync(join(dir, "classes.json.gz"))));
   assert.deepEqual(
     facts.sources,
     region.manifest.files.filter((f) => f.id).map((f) => f.sha256),
   );
   const ids = Object.entries(facts.items)
-    .filter(([, [a, b]]) => a?.[0] === 4 && a[2] === 2 && b?.[0] === 4 && b[2] === 2)
+    .filter(([, [a, b]]) => a?.[0] === 4 && a[2] === inventory && b?.[0] === 4 && b[2] === inventory)
     .map(([id]) => Number(id));
   return new Set(ids);
 }
-async function capture(dir, region, ids) {
+export async function capture(dir, region, ids, name = "neck") {
   if (process.env.VIDARR_GILDRA_DEV === "1") {
     const { connectDev } = await import("../../../local/gildra-dev.mjs");
     await connectDev();
@@ -65,7 +68,7 @@ async function capture(dir, region, ids) {
   }
   if (failed.length) console.warn({ failed });
   const refs = [...ids].map((id) => known.get(id)).filter(Boolean);
-  save(dir, "neck.references", refs);
+  save(dir, name + ".references", refs);
   console.log({ ids: ids.size, refs: refs.length });
 }
 
@@ -80,7 +83,7 @@ const context = {
   season: { id: "control", patch: "12.1", expansionId: 11, activityNames: [] },
 };
 
-export function catalogRestrictions(region, dir = archive) {
+export function catalogRestrictions(region, dir = archive, includeBuild = false) {
   const load = (name) => JSON.parse(gunzipSync(readFileSync(join(dir, name + ".json.gz"))));
   const facts = load("classes"),
     requirements = load("requirements");
@@ -101,6 +104,7 @@ export function catalogRestrictions(region, dir = archive) {
     assert.equal(Number(payload.InventoryType), first[2]);
     records.set(Number(id), {
       externalId: Number(id),
+      ...(includeBuild ? { tooltip: { blocks: [{ type: "provenance", build: requirements.versions[0] }] } } : {}),
       payload: { ...payload, ItemClass: first[0], ItemSubClass: first[1] },
     });
   }
@@ -124,15 +128,38 @@ export function auditNecks(
   variantCheck = scaledNeckVariant,
   catalogDir = archive,
 ) {
-  const ids = necklaces(region, catalogDir),
-    input = prepareRegion(region, ids);
-  const refs = read(dir, "neck.references");
-  const proof = bind(prepareReferences(refs), read(dir, "neckrefs.scores"));
+  return auditJewelry(region, {
+    dir,
+    catalogDir,
+    scaled,
+    variantCheck,
+    context,
+    name: "neck",
+    slot: "neck",
+    inventory: 2,
+  });
+}
+export function auditRings(region, dir = archive, catalogDir = archive) {
+  return auditJewelry(region, {
+    dir,
+    catalogDir,
+    scaled: false,
+    context: { ...context, slotType: "FINGER_1", raceId: 3 },
+    name: "ring",
+    slot: "finger1",
+    inventory: 11,
+  });
+}
+function auditJewelry(region, { dir, catalogDir, scaled, variantCheck, context, name, slot, inventory }) {
+  const ids = jewelryIds(region, catalogDir, inventory),
+    input = prepareRegion(region, ids, slot);
+  const refs = read(dir, name + ".references");
+  const proof = bind(prepareReferences(refs, slot), read(dir, name + "refs.scores"));
   const references = new Map(refs.map((r) => [r.offer.itemId, r]));
   assert.equal(references.size, refs.length);
   for (const id of references.keys()) assert.ok(ids.has(id));
-  const variants = bind(input, read(dir, "neck.scores"));
-  const catalog = catalogRestrictions(region, catalogDir);
+  const variants = bind(input, read(dir, name + ".scores"));
+  const catalog = catalogRestrictions(region, catalogDir, name === "ring");
   const reasons = new Map(),
     candidates = new Map(),
     lots = [];
