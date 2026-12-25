@@ -6,7 +6,7 @@ import { receiptChecker } from "./replay-auction-receipt.mjs";
 
 const engine = "SimulationCraft 1210-01 · 18428cd",
   slots = ["TRINKET_1", "TRINKET_2"];
-export function distinctFinalists(plan, scenarios, scores, guarded, iterations = 750) {
+export function distinctFinalists(plan, scenarios, scores, guarded, iterations = 750, visit) {
   const keys = new Set();
   const results = scenarios.map(({ realm, control, rows, prefixes }) => {
     const offers = plan.markets.find((m) => m.realm === realm).offers;
@@ -21,7 +21,7 @@ export function distinctFinalists(plan, scenarios, scores, guarded, iterations =
     const identity = trinketFinalistIdentity(byId, engine);
     const shortlist = marketDpsShortlist(identity);
     const band = new Set(prefixes.at(-1)?.band);
-    for (const row of rows) {
+    for (const [index, row] of rows.entries()) {
       if (guarded && !band.has(row.key)) continue;
       const simulation = { engine, ...scores.get(row.key), iterations, confidence: 95 };
       assert.ok(simulation.dps > 0);
@@ -52,6 +52,13 @@ export function distinctFinalists(plan, scenarios, scores, guarded, iterations =
         },
         simulation,
       );
+      if (visit && row.cost !== rows[index + 1]?.cost)
+        visit(
+          realm,
+          control,
+          row.cost,
+          shortlist.best.map((r) => r.configuration.key),
+        );
     }
     const best = shortlist.best;
     assert.ok(best.length || !rows.length);

@@ -8,8 +8,8 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import { archive, readMarket } from "./replay-auction-region.mjs";
 import { counts } from "./replay-auction-necklaces.mjs";
 import { trinketPlan } from "./replay-auction-trinkets.mjs";
-import { trinketScores, trinketTrial } from "./replay-auction-trinket-combat.mjs";
-import { compareTrinketDecisions } from "./replay-auction-trinket-finalists.mjs";
+import { shortlist, trinketScores, trinketTrial } from "./replay-auction-trinket-combat.mjs";
+import { distinctFinalists, compareTrinketDecisions } from "./replay-auction-trinket-finalists.mjs";
 
 const specs = [72, 251];
 const stages = [
@@ -81,6 +81,29 @@ function checkMetadata(root, dir, spec) {
   return changed.sort((a, b) => a - b);
 }
 
+// Keep only the five distinct short keys at each price break. Compare the
+// complete prefix after every offer at that price has entered the shortlist.
+function distinctHits(plan, screen, full) {
+  const { scenarios } = shortlist(plan, screen);
+  const frozen = new Map();
+  const price = (realm, control, cost) => JSON.stringify([realm, control, cost]);
+  distinctFinalists(plan, scenarios, screen, false, 100, (realm, control, cost, keys) => {
+    const id = price(realm, control, cost);
+    assert.ok(!frozen.has(id));
+    frozen.set(id, keys);
+  });
+  let hits = 0,
+    thresholds = 0;
+  distinctFinalists(plan, scenarios, full, false, 750, (realm, control, cost, [winner]) => {
+    const id = price(realm, control, cost);
+    if (frozen.get(id).includes(winner)) hits++;
+    thresholds++;
+    frozen.delete(id);
+  });
+  assert.equal(frozen.size, 0);
+  return { hits, thresholds };
+}
+
 export async function auditModern(root, dir) {
   const market = readMarket(root);
   const reports = [];
@@ -139,6 +162,7 @@ export async function auditModern(root, dir) {
     reports.push({
       spec,
       changed,
+      distinct: distinctHits(plan, short, trial.full),
       unchanged: previousFull.size,
       affected,
       counts: counts(plan.lots),
