@@ -104,6 +104,32 @@ function distinctHits(plan, screen, full) {
   return { hits, thresholds };
 }
 
+// Count real auctions, not profile runs or pairs. Preserve the full expected
+// and registered effect lists so partial matches remain visible.
+function driverGaps(market, plan, effects) {
+  const byKey = new Map(effects.rows.map((row) => [row.key, row]));
+  const groups = new Map();
+  for (const { realm, gold } of plan.markets) {
+    const pending = new Map(
+      plan.lots.filter((l) => l.realm === realm && l.reason === "driver_unverified").map((l) => [l.auction, l]),
+    );
+    for (const offer of market.realms.get(realm).offers) {
+      const lot = pending.get(offer.auctionId);
+      if (!lot) continue;
+      pending.delete(offer.auctionId);
+      const { itemId, expected, found, baseDriversOnly } = byKey.get(lot.key);
+      assert.equal(itemId, offer.itemId);
+      const key = JSON.stringify([itemId, expected, found, baseDriversOnly]);
+      const group = groups.get(key) ?? { itemId, expected, found, baseDriversOnly, lots: 0, inBudget: 0 };
+      group.lots++;
+      if (offer.buyoutCopper <= gold * 10000) group.inBudget++;
+      groups.set(key, group);
+    }
+    assert.equal(pending.size, 0);
+  }
+  return [...groups.values()].sort((a, b) => b.inBudget - a.inBudget || b.lots - a.lots || a.itemId - b.itemId);
+}
+
 export async function auditModern(root, dir) {
   const market = readMarket(root);
   const reports = [];
@@ -162,6 +188,7 @@ export async function auditModern(root, dir) {
     reports.push({
       spec,
       changed,
+      gaps: driverGaps(market, plan, read(dir, "trinkets-" + spec + ".effects.json")),
       distinct: distinctHits(plan, short, trial.full),
       unchanged: previousFull.size,
       affected,
