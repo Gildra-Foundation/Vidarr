@@ -1,3 +1,6 @@
+import { scaledTrinketControl, scaledTrinketVariant } from "../lib/wow/auctionTrinketBudget.ts";
+import { scaledNeckControl, scaledNeckVariant } from "../lib/wow/auctionNeckBudget.ts";
+import { professionEligibility } from "../lib/wow/characterProfessions.ts";
 import { auctionDamageScope } from "../lib/wow/auctionDamage.ts";
 import { conflictsWithRetailBuild } from "../lib/wow/gear/retailTalents.ts";
 import { saveReplay } from "../lib/wow/gear/rotationReplay.ts";
@@ -78,6 +81,7 @@ const resolveAuctionVariants = async ({ offers }) => {
 const discoverySource = await readFile(new URL("../lib/wow/auctionGearDiscovery.ts", import.meta.url), "utf8");
 const discovery = new vm.Script(strip(discoverySource) + "\n;({createAuctionGearDiscovery,advanceAuctionGearDiscovery,refreshAuctionGearDiscovery,auctionGearDiscoveryComplete,auctionGearDiscoveryOptions,auctionGearDiscoveryCoverage})")
   .runInNewContext({ parseAuctionGearEnhancementMode, auctionEnhancementCatalogInfo, createAuctionGearDiagnostics, logAuctionGearDiagnostics, parseAuctionGearEncounter, parseAuctionGearCompareScenarios, evaluateAuctionGearScenarios, Map, Set, Object, Number, JSON, auctionSummarySlotMatch, normalizeGearCandidate, auctionVariantKey, resolvedAuctionVariant,
+    scaledNeckControl, scaledNeckVariant, scaledTrinketControl, scaledTrinketVariant, professionEligibility,
     gearMarketIndex, gearNumbers, supportedAuctionModifiers, equippedAuctionReferences, nativeMatchesItemReference, AUCTION_ITEM_REFERENCE_TTL_MS, Date, lookupGearRecords, gearEntityDetails, getAuctionItemReferences, resolveAuctionVariants });
 const runnerSource = await readFile(new URL("../lib/wow/auctionGearRunner.ts", import.meta.url), "utf8");
 const runner = new vm.Script(strip(runnerSource) + "\n;({startAuctionGearSearchFromSnapshot,continueAuctionGearSearch,verifyAuctionGearSearch,assembleAuctionGearSearch,selectedAuctionGearAssemblyOptions,snapshotAuctionGearContext,restoreAuctionGearContext})")
