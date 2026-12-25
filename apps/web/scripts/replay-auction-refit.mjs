@@ -59,7 +59,7 @@ export function evaluateRefit(region, model, h, oracle) {
     after: accuracy(estimates),
     thresholds: total(plain, "thresholds"),
     plain: total(plain, "hits"),
-    guarded: total(bands.results, "hits"),
+    guarded: total(bands.results, "exact"),
     checks: bands.distinct,
   };
 }

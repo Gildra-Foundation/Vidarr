@@ -276,15 +276,27 @@ export function auditBands(region, model, screen, oracle) {
     const rows = rowsFor(market, region.prices, measured);
     for (const mode of ["empty", "equipped"]) {
       const available = rows.filter((r) => r.auction || mode === "equipped");
-      const sorted = available.sort((a, b) => a.cost - b.cost);
-      let best = 0,
+      // Ties in verified DPS go to the cheapest receipt, then its key.
+      const sorted = available.sort(
+        (a, b) => a.cost - b.cost || a.configuration.key.localeCompare(b.configuration.key),
+      );
+      let leader,
+        exact = 0;
+      let best = -Infinity,
         hits = 0,
         j = 0,
         cursor = 0,
         max = 0;
       const last = contenderBand(sorted, (keys, cost) => {
-        while (cursor < sorted.length && sorted[cursor].cost <= cost)
-          best = Math.max(best, oracle.get(sorted[cursor++].configuration.key).dps);
+        while (cursor < sorted.length && sorted[cursor].cost <= cost) {
+          const key = sorted[cursor++].configuration.key;
+          const dps = oracle.get(key).dps;
+          if (dps > best) {
+            best = dps;
+            leader = key;
+          }
+        }
+        if (keys.includes(leader)) exact++;
         j++;
         max = Math.max(max, keys.length);
         for (const k of keys) all.add(k);
@@ -294,6 +306,7 @@ export function auditBands(region, model, screen, oracle) {
         realm: market.connectedRealmId,
         mode,
         hits,
+        exact,
         thresholds: j,
         last: last.length,
         max,

@@ -65,3 +65,30 @@ test("an hourly refresh reuses only private scores identical to fresh SimC measu
     { before: 19, requested: 27, hits: 0 },
   ]);
 });
+const { budgetPlans, auditUpdate } = await import("../../../scripts/replay-auction-update.mjs");
+let cachedPlans;
+function fixedPlans() {
+  return (cachedPlans ??= budgetPlans(region, model, replay().refined));
+}
+test("a cheap cap may require more verification than an unlimited search", native, () => {
+  const plans = fixedPlans();
+  assert.deepEqual(
+    plans.map((p) => [p.gold, p.keys.length]),
+    [
+      [100, 19],
+      [500, 68],
+      [10000, 176],
+      [null, 71],
+    ],
+  );
+  assert.deepEqual(
+    plans[0].scenarios.map((s) => s.costs.size),
+    [12, 12, 0, 0, 4, 4, 1, 1, 0, 0],
+  );
+  for (const p of plans)
+    for (const s of p.scenarios) {
+      assert.equal(new Set(s.band).size, s.band.length);
+      for (const id of s.band)
+        assert.ok(s.costs.has(id) && (p.gold === null || s.costs.get(id) <= p.gold * 10000));
+    }
+});
