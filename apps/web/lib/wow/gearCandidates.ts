@@ -1,3 +1,4 @@
+import equipmentLimits from "../../data/wow/auction-enhancements/equipment-limits.json" with { type: "json" };
 import { gearNumbers, numericField } from "./auctionGearCore";
 import type { CharacterProfessions } from "./characterProfessions";
 import { supportedAuctionModifiers } from "./gearItemModifiers";
@@ -227,7 +228,7 @@ export function normalizeGearCandidate(entity: CatalogGearEntity, context: GearC
   if (source.evidence === "missing") rejectionReasons.push("acquisition_source_missing");
   const unique = isUniqueEquipped(entity);
   const limitCategoryId = number(payloadValue(entity, "LimitCategory")) || undefined;
-  const limitQuantity = number(block(entity,"limit_category")?.quantity ?? payloadValue(entity, "LimitCategoryQuantity")) || undefined;
+  const limitQuantity = equipmentLimit(entity);
   const setId = number(set.set_id ?? payloadValue(entity, "ItemSet")) || undefined;
   const variants = variantsFor(entity);
   if (!variants.length) rejectionReasons.push("simulation_variant_missing");
@@ -272,6 +273,19 @@ export function validateGearCandidateRelations(candidates: GearCandidate[], cont
   return { valid: errors.length === 0, errors };
 }
 
+// Use only the shared base cap. Conditional increases require separate player
+// evidence. Inventory-only categories must never grant an equipment allowance.
+const equipmentCaps: Record<number, number> = equipmentLimits.quantities;
+function equipmentLimit(entity: CatalogGearEntity) {
+  const reported = block(entity, "limit_category")?.quantity ?? payloadValue(entity, "LimitCategoryQuantity");
+  if (reported !== undefined) return number(reported) || undefined;
+  const source = block(entity, "provenance");
+  const build = text(source?.build);
+  if (!equipmentLimits.builds.includes(build)) return;
+  if (source?.build_number !== undefined && String(source.build_number) !== build.split(".").pop()) return;
+  return equipmentCaps[number(payloadValue(entity, "LimitCategory"))];
+}
+
 export function catalogLoadoutItem(entity: CatalogGearEntity, slotType: string): GearLoadoutItem {
   const registry = block(entity, "item_registry");
   if (!registry) throw new Error("equipment_constraints_unverified");
@@ -280,7 +294,7 @@ export function catalogLoadoutItem(entity: CatalogGearEntity, slotType: string):
     itemSubclassId: number(registry.subclass_id ?? payloadValue(entity, "ItemSubClass", "itemSubClass"), -1),
     uniqueEquipped: isUniqueEquipped(entity),
     limitCategoryId: number(payloadValue(entity, "LimitCategory")) || undefined,
-    limitQuantity: number(block(entity,"limit_category")?.quantity ?? payloadValue(entity, "LimitCategoryQuantity")) || undefined };
+    limitQuantity: equipmentLimit(entity) };
 }
 
 // SimulationCraft ITEM_FLAG_UNIQUE_EQUIPPED (data_enums.hh), also present on
