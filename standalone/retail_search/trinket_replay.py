@@ -245,12 +245,18 @@ def combat(binary, profile, root, spec, stage):
                 or (
                     v.get("inactiveUse")
                     and (
-                        v["inactiveUse"] != 336126
+                        (v["inactiveUse"], actual["id"], actual["set_id"])
+                        not in {
+                            (336126, 219931, 1458),
+                            (336126, 245751, 1458),
+                            (226221, 128978, 0),
+                        }
                         or v["drivers"]
-                        or actual["id"] not in (219931, 245751)
-                        or actual["set_id"] != 1458
                         or any(
-                            a.get("id") == 336126
+                            b.get("spell") == v["inactiveUse"] for b in actor["buffs"]
+                        )
+                        or any(
+                            a.get("id") == v["inactiveUse"]
                             and a.get("num_executes", {}).get("mean", 0)
                             for a in actor["stats"]
                         )

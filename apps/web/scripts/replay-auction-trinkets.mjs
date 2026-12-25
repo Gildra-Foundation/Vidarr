@@ -45,6 +45,30 @@ function inactiveMedallion(row, v) {
     JSON.stringify(row.expected) === '[["use",336126]]'
   );
 }
+// Only the audited single-target replay supplies this paired measurement.
+// Keep the item effectful for all other planners and stat-only caches.
+function inactiveTarot(row, v) {
+  return (
+    v.itemId === 128978 &&
+    v.setId === 0 &&
+    row.empty === false &&
+    row.baseDriversOnly === true &&
+    Array.isArray(row.found) &&
+    row.found.length === 0 &&
+    JSON.stringify(row.expected) === '[["other",226221]]' &&
+    Array.isArray(row.tarotControl) &&
+    row.tarotControl.length === 2 &&
+    row.tarotControl.every(
+      (s) =>
+        s?.n === 100 &&
+        s.seed === 34001 &&
+        Number.isFinite(s.dps) &&
+        s.dps > 0 &&
+        Number.isFinite(s.se) &&
+        s.se >= 0,
+    )
+  );
+}
 export function effectStatus(row, v) {
   if (
     !row ||
@@ -54,7 +78,7 @@ export function effectStatus(row, v) {
     row.empty !== !!v.nativeNoItemEffects
   )
     return "probe_mismatch";
-  if (inactiveMedallion(row, v)) return "admitted";
+  if (inactiveMedallion(row, v) || inactiveTarot(row, v)) return "admitted";
   if (
     row.baseDriversOnly !== true ||
     !Array.isArray(row.expected) ||
@@ -116,6 +140,7 @@ export function trinketPlan(region, dir, spec, catalogDir = archive, gold = 1250
       setId: model.variants.get(v.key).setId,
       drivers: proof.get(v.key).found,
       ...(inactiveMedallion(proof.get(v.key), model.variants.get(v.key)) ? { inactiveUse: 336126 } : {}),
+      ...(inactiveTarot(proof.get(v.key), model.variants.get(v.key)) ? { inactiveUse: 226221 } : {}),
     }));
   const data = { source: model.input.sha256, spec, profile: effects.profile, worn, variants, keys };
   const piece = (key, i) => ({ ...candidateLoadoutItem(model.candidates.get(key)), slotType: slots[i] });

@@ -40,3 +40,32 @@ test("a control break can be inactive only for the two verified medallions witho
   assert.notEqual(effectStatus(proof, { ...host, setId: 0 }), "admitted");
   assert.notEqual(effectStatus({ ...proof, itemId: 245752 }, { ...host, itemId: 245752 }), "admitted");
 });
+
+test("Tarot requires both paired slot controls and the exact inactive driver", () => {
+  const tarot = { itemId: 128978, itemLevel: 17, setId: 0 };
+  const score = { n: 100, seed: 34001, dps: 250000, se: 1000 };
+  const row = {
+    ...proof,
+    itemId: tarot.itemId,
+    level: tarot.itemLevel,
+    expected: [["other", 226221]],
+    tarotControl: [score, score],
+  };
+  assert.equal(effectStatus(row, tarot), "admitted");
+  for (const change of [
+    { tarotControl: undefined },
+    { tarotControl: [score] },
+    { tarotControl: [score, { ...score, n: 1 }] },
+    { tarotControl: [score, { ...score, seed: 34002 }] },
+    { tarotControl: [{ ...score, dps: NaN }, score] },
+    { expected: [["use", 226221]] },
+    { expected: [...row.expected, ["equip", 345229]] },
+    { found: [["use", 226221]] },
+    { empty: true },
+    { baseDriversOnly: false },
+    { level: 23 },
+  ])
+    assert.notEqual(effectStatus({ ...row, ...change }, tarot), "admitted");
+  assert.notEqual(effectStatus(row, { ...tarot, setId: 1458 }), "admitted");
+  assert.notEqual(effectStatus({ ...row, itemId: 123891 }, { ...tarot, itemId: 123891 }), "admitted");
+});
