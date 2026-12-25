@@ -1,5 +1,5 @@
 // Compare independent native and offline metadata streams through gear-core.
-import { thresholdReceipts } from "./auction-trial-sets.mjs";
+import { checkStagedPurchase, thresholdReceipts } from "./auction-trial-sets.mjs";
 import assert from "node:assert/strict";
 import { hash } from "node:crypto";
 import { createReadStream, readFileSync, writeFileSync, openSync, writeSync, closeSync, renameSync } from "node:fs";
@@ -41,6 +41,7 @@ const stream = openSync(target + ".candidates.tmp", "w");
 const emit = (r) => writeSync(stream, JSON.stringify(r) + "\n");
 const csv = [];
 const receipts = [];
+let staged = 0;
 const projection = (slotType, itemId, inventoryType, itemSubclassId, uniqueEquipped, setId, limitCategoryId) => ({
   slotType,
   itemId,
@@ -264,10 +265,15 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
       }
       writeSync(seed, output);
     }
-    if (base)
-      receipts.push(
-        ...thresholdReceipts({ name, actor, base, budget, market: marketSets, rules: db.spells, native, emit }),
-      );
+    if (base) {
+      const request = { name, actor, base, budget, market: marketSets, rules: db.spells, native, emit };
+      const found = thresholdReceipts(request);
+      receipts.push(...found);
+      if (option)
+        for (const row of found) {
+          if (row.total && !row.retainedIds) staged += checkStagedPurchase(request, row);
+        }
+    }
     for (const row of rows.values()) {
       assert.equal(row.lots, row.fallback + row.reordered + row.no_profile + row.unverified + row.blocked + row.usable);
       assert.equal(row.slot_trials, row.legal + row.unique_conflict + row.hand_conflict);
@@ -285,7 +291,11 @@ const totals = Object.fromEntries(
 );
 assert.equal(csv.length, 280);
 assert.equal(totals.lots, 626566);
-if (option) assert.equal(totals.no_profile, 0);
+if (option) {
+  assert.equal(totals.no_profile, 0);
+  assert.ok(staged > 0);
+  console.log("staged", staged);
+}
 writeFileSync(
   target + ".csv",
   [Object.keys(csv[0]).join(","), ...csv.map((r) => Object.values(r).join(","))].join("\n") + "\n",

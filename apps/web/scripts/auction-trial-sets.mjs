@@ -157,3 +157,36 @@ export function thresholdReceipts({ name, actor, base, budget, market, rules, na
     }
   return receipts;
 }
+
+// Replay a minimum-cost purchase in stages. The first lot leaves the
+// market and the second search has only the remaining copper.
+export function checkStagedPurchase({ name, actor, base, budget, market, rules }, row) {
+  const { realm, setId, count, spell, purchases } = row;
+  const offers = market.get(realm).get(setId);
+  let checked = 0;
+  for (const [slot, id, key, auctionId, copper] of purchases) {
+    const first = offers.find(
+      (x) => x.item.itemId === id && x.item.slotType === slot && x.key === key && x.auctionId === auctionId,
+    );
+    assert.equal(first.copper, copper);
+    const { final } = resolveEquipment(base, [first.item], actor.id, auctionGearSlots);
+    const rest = offers.filter((x) => x.auctionId !== auctionId);
+    const request = {
+      name,
+      actor,
+      base: final,
+      budget: budget - copper,
+      market: new Map([[realm, new Map([[setId, rest]])]]),
+      rules: { ...rules, [setId]: rules[setId].filter(([n, s]) => n === count && s === spell) },
+    };
+    for (const native of [false, true]) {
+      const [next] = thresholdReceipts({ ...request, native });
+      assert.equal(next.total, row.total - copper);
+      assert.ok(next.retainedIds.includes(id));
+      assert.ok(!next.purchases.some((p) => p[3] === auctionId));
+      assert.equal(next.purchases.length, count - 1);
+    }
+    checked++;
+  }
+  return checked;
+}
