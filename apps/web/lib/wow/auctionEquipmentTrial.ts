@@ -87,3 +87,71 @@ export function trialLots(
   lots.sort((a, b) => a.buyoutCopper - b.buyoutCopper || a.auctionId - b.auctionId);
   return { lots, reordered };
 }
+
+export type PieceOffer = { item: TrialItem; key: string; auctionId: number; copper: number };
+
+// Cheapest way to reach a target from zero owned pieces on one realm.
+// Cost dominance is valid for this feasibility query only, never for DPS.
+// Different variants of a given item/slot must have identical constraints.
+export function cheapestThreshold(
+  offers: readonly PieceOffer[],
+  count: number,
+  budget: number,
+  legal: (pieces: readonly PieceOffer[]) => boolean,
+) {
+  if (!Number.isSafeInteger(count) || count < 1 || count > 16 || !Number.isSafeInteger(budget) || budget < 0)
+    throw new Error("invalid_threshold");
+  const bySlot = new Map<string, PieceOffer>();
+  for (const offer of offers) {
+    if (
+      !offer.item.setId ||
+      offer.item.setId !== offers[0].item.setId ||
+      !Number.isSafeInteger(offer.copper) ||
+      offer.copper <= 0
+    )
+      throw new Error("invalid_set_offer");
+    const key = offer.item.itemId + "/" + offer.item.slotType;
+    const old = bySlot.get(key);
+    if (old) {
+      const a = old.item,
+        b = offer.item;
+      if (
+        a.inventoryType !== b.inventoryType ||
+        a.itemSubclassId !== b.itemSubclassId ||
+        a.uniqueEquipped !== b.uniqueEquipped ||
+        a.limitCategoryId !== b.limitCategoryId ||
+        a.limitQuantity !== b.limitQuantity
+      )
+        throw new Error("set_constraints_changed");
+      if (old.copper < offer.copper || (old.copper === offer.copper && old.auctionId <= offer.auctionId)) continue;
+    }
+    bySlot.set(key, offer);
+  }
+  const rows = [...bySlot.values()].sort((a, b) => a.copper - b.copper || a.auctionId - b.auctionId);
+  const selected: PieceOffer[] = [];
+  let best: { total: number; pieces: PieceOffer[] } | undefined;
+  function visit(start: number, total: number) {
+    const left = count - selected.length;
+    if (!left) {
+      if (legal(selected)) best = { total, pieces: selected.slice() };
+      return;
+    }
+    for (let i = start; i <= rows.length - left; i++) {
+      const row = rows[i];
+      const bound = total + left * row.copper;
+      if (bound > budget || (best && bound >= best.total)) break;
+      if (
+        selected.some(
+          (x) =>
+            x.item.itemId === row.item.itemId || x.item.slotType === row.item.slotType || x.auctionId === row.auctionId,
+        )
+      )
+        continue;
+      selected.push(row);
+      visit(i + 1, total + row.copper);
+      selected.pop();
+    }
+  }
+  visit(0, 0);
+  return best;
+}

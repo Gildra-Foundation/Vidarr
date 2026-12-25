@@ -46,3 +46,23 @@ test("keep exact lots in price order and separate bonus permutations", () => {
   );
   assert.throws(() => trialLots(change, [offer], 4), /market_offer/);
 });
+
+import { cheapestThreshold } from "../../../lib/wow/auctionEquipmentTrial.ts";
+test("budget search skips duplicate IDs, occupied slots and cheaper incompatible purchases", () => {
+  const piece = (itemId, slotType, copper, auctionId) => ({ item: { itemId, slotType, setId: 1 }, auctionId, copper });
+  const rows = [
+    piece(1, "a", 2, 4),
+    piece(1, "a", 1, 5),
+    piece(1, "b", 1, 5),
+    piece(2, "a", 3, 6),
+    piece(3, "c", 5, 7),
+  ];
+  const legal = (picks) => !picks.some((x) => x.item.itemId === 2);
+  assert.equal(cheapestThreshold(rows, 2, 5, legal), undefined);
+  assert.equal(cheapestThreshold(rows, 2, 6, legal).total, 6);
+  assert.equal(cheapestThreshold(rows, 3, 9, () => true).total, 9);
+  assert.equal(
+    cheapestThreshold(rows, 4, 50, () => true),
+    undefined,
+  );
+});
