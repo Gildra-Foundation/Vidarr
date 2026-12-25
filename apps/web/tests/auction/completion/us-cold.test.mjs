@@ -6,7 +6,9 @@ import { scaledNeckVariant } from "../../../lib/wow/auctionNeckBudget.ts";
 
 process.env.GILDRA_REGION_ARCHIVE = fileURLToPath(new URL("./fixtures/us-20261225/", import.meta.url));
 const { readMarket } = await import("../../../scripts/replay-auction-region.mjs");
-const { coldModel, auditCold, expandedCoverage } = await import("../../../scripts/replay-auction-cold.mjs");
+const { coldModel, auditCold, expandedCoverage, compareGuard } = await import(
+  "../../../scripts/replay-auction-cold.mjs"
+);
 const region = readMarket();
 const model = coldModel(region);
 test("three US realms share an update and the held-out model has no EU scores", () => {
@@ -24,6 +26,9 @@ test("three US realms share an update and the held-out model has no EU scores", 
   assert.equal(model.variants.size, 412);
   assert.equal(model.candidates.size, 187);
   assert.equal(model.keys.length, 335);
+  const oldScale = model.lots.filter((l) => l.item === 224594);
+  assert.equal(oldScale.length, 6);
+  assert.ok(oldScale.every((l) => l.reason === "reference_mismatch" && !model.candidates.has(l.key)));
   assert.ok(!model.scores);
   assert.equal(model.input.equipment.equipped_items.find((x) => x.slot.type === "HEAD").item.id, 249952);
   assert.equal(
@@ -49,3 +54,42 @@ test("client level 305 and the speed bonus are admitted only with exact stats", 
     assert.ok(!scaledNeckVariant(offer, { ...n, itemLevel: 308 }));
   }
 });
+test(
+  "fixed M28 threshold on unseen US auctions reports misses and rejects uncertain upgrades",
+  { skip: !process.env.GILDRA_TEST_SOCKET_RESPONSE },
+  async () => {
+    const result = await auditCold(region, model);
+    assert.deepEqual(result.receipts, [227, 134, 78]);
+    assert.deepEqual(
+      [result.total, result.probes, result.estimated, result.retry, result.retained],
+      [335, 106, 229, 83, 146],
+    );
+    const total = (k) => result.ranks.reduce((s, r) => s + r[k], 0);
+    assert.deepEqual(
+      result.band.results.map((r) => r.hits),
+      [102, 104, 72, 74, 36, 38],
+    );
+    assert.deepEqual(["thresholds", "native", "before", "hits", "promoted"].map(total), [428, 418, 415, 413, 416]);
+    assert.deepEqual(result.match, [true, false, true, true, true, true]);
+    assert.equal(result.over, 37);
+    assert.equal(result.directOver, 179);
+    assert.equal(Math.round(result.max * 1000), 1371);
+    assert.ok(result.decision.every((d) => !d.recommendations && d.reasons.includes("purchase_unresolved")));
+    const expanded = expandedCoverage(region, model);
+    assert.equal(expanded.extra, 12);
+    assert.equal(expanded.lots.admitted, 253);
+    assert.deepEqual(expanded.winners, result.oracleWinners);
+  },
+);
+test(
+  "an expanded native check recovers the missed leader while preserving uncertain purchase status",
+  { skip: !process.env.GILDRA_TEST_SOCKET_RESPONSE },
+  async () => {
+    const result = await compareGuard(region, model);
+    assert.deepEqual(result.candidateCounts, [7, 9, 13, 14, 5, 5]);
+    assert.equal(result.checked, 29);
+    assert.equal(result.confirmed, 19);
+    assert.ok(result.matches.every(Boolean));
+    assert.ok(result.decision.every((d) => !d.recommendations && d.reasons.includes("purchase_unresolved")));
+  },
+);

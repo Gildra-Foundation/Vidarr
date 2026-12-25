@@ -272,8 +272,8 @@ func TestRegionColdStage(t *testing.T) {
 	}
 	precision, ok := map[string]string{
 		"probe": auctionCandidatePrecision, "retry": auctionCandidatePrecision, "screen": auctionCandidatePrecision,
-		"short": auctionFinalistPrecision, "oracle": auctionFinalistPrecision, "additional": auctionFinalistPrecision,
-		"confirm": auctionConfirmPrecision, "oracleconfirm": auctionConfirmPrecision,
+		"short": auctionFinalistPrecision, "oracle": auctionFinalistPrecision, "additional": auctionFinalistPrecision, "guard": auctionFinalistPrecision,
+		"confirm": auctionConfirmPrecision, "oracleconfirm": auctionConfirmPrecision, "guardconfirm": auctionConfirmPrecision,
 	}[stage]
 	if !ok {
 		t.Fatal("invalid replay stage")
