@@ -1,0 +1,17 @@
+diff --git a/engine/dbc/generated/content_tuning.inc b/engine/dbc/generated/content_tuning.inc
+index ff0f162..43f65c8 100644
+--- a/engine/dbc/generated/content_tuning.inc
++++ b/engine/dbc/generated/content_tuning.inc
+@@ -1,3 +1,3 @@
+ // Content Tuning data, wow build 12.1.0.69587
+-static constexpr std::array<content_tuning_data_t, 2929> __content_tuning_data { {
++static constexpr std::array<content_tuning_data_t, 2931> __content_tuning_data { {
+   {    1, 0, -3, 1, 0, 0 },
+@@ -2879,2 +2879,3 @@ static constexpr std::array<content_tuning_data_t, 2929> __content_tuning_data {
+   { 6735, 32, -3, 30, 79, 0 },
++  { 6772, 0, 11, 90, 90, 0 },
+   { 6782, 0, -3, 30, 79, 0 },
+@@ -2931,2 +2932,3 @@ static constexpr std::array<content_tuning_data_t, 2929> __content_tuning_data {
+   { 7446, 64, 8, 60, 1, 0 },
++  { 7492, 0, 11, 90, 90, 0 },
+ } };
