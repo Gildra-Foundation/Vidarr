@@ -150,6 +150,13 @@ func TestFrostRingMetadata(t *testing.T) {
 	resolveRegion(t, "frost-ringrefs")
 }
 
+func TestTrinketMetadata(t *testing.T) {
+	for _, prefix := range []string{"trinket", "frost-trinket"} {
+		resolveRegion(t, prefix)
+		resolveRegion(t, prefix+"refs")
+	}
+}
+
 func TestRingMetadata(t *testing.T) {
 	resolveRegion(t, "ring")
 	resolveRegion(t, "ringrefs")
@@ -170,7 +177,7 @@ func resolveRegion(t *testing.T, name string) {
 		t.Fatal(err)
 	}
 	spec := "fury-warrior"
-	if name == "frost-ring" || name == "frost-ringrefs" {
+	if name == "frost-ring" || name == "frost-ringrefs" || name == "frost-trinket" || name == "frost-trinketrefs" {
 		spec = "frost-death-knight"
 	}
 	if json.Unmarshal(raw, &fixture) != nil || fixture.Spec != spec || len(fixture.Variants) == 0 || fixture.SHA256 == "" {

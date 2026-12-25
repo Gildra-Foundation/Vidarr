@@ -20,6 +20,9 @@ const worn = [159459, 252258].map((itemId, i) => ({
   uniqueEquipped: true,
 }));
 export function ringReceipts(region, model, realm, gold, specId = 72, equipped = worn) {
+  return pairedReceipts(region, model, realm, gold, specId, equipped, slots);
+}
+export function pairedReceipts(region, model, realm, gold, specId, equipped, slots) {
   const market = region.realms.get(realm),
     cap = gold * 10000;
   const byId = new Map(market.offers.map((o) => [o.auctionId, o]));
@@ -54,8 +57,10 @@ export function ringReceipts(region, model, realm, gold, specId = 72, equipped =
         o ? [{ ...o, candidate: { ...o.candidate, slotType: slots[i] } }] : [],
       );
       const gear = changes.map((o) => candidateLoadoutItem(o.candidate));
-      // Both controls share a domain only if no purchase can duplicate
-      // either original ring. All original MID2 category IDs are zero.
+      // Independent pair oracle requires no item or category overlap with retained gear.
+      assert.ok(
+        gear.every((g) => !g.limitCategoryId || !equipped.some((w) => w.limitCategoryId === g.limitCategoryId)),
+      );
       assert.ok(gear.every((g) => !equipped.some((w) => w.itemId === g.itemId)));
       const conflict =
         gear.length === 2 &&

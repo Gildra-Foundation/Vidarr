@@ -149,6 +149,12 @@ export function frostMetadata(input) {
   };
 }
 export function auditRings(region, dir = archive, catalogDir = archive, specId = 72) {
+  return auditPairedSlot(region, dir, catalogDir, specId, "ring", "finger1", "FINGER_1", 11);
+}
+export function auditTrinkets(region, dir = archive, catalogDir = archive, specId = 72) {
+  return auditPairedSlot(region, dir, catalogDir, specId, "trinket", "trinket1", "TRINKET_1", 12);
+}
+function auditPairedSlot(region, dir, catalogDir, specId, name, slot, slotType, inventory) {
   assert.ok([72, 251].includes(specId));
   return auditJewelry(region, {
     dir,
@@ -156,19 +162,19 @@ export function auditRings(region, dir = archive, catalogDir = archive, specId =
     scaled: false,
     context: {
       ...context,
-      slotType: "FINGER_1",
+      slotType,
       specId,
       classId: specId === 251 ? 6 : 1,
       raceId: specId === 251 ? 1 : 3,
     },
-    name: "ring",
-    slot: "finger1",
-    inventory: 11,
+    name,
+    slot,
+    inventory,
   });
 }
 function auditJewelry(region, { dir, catalogDir, scaled, variantCheck, context, name, slot, inventory }) {
   const transform = context.specId === 251 ? frostMetadata : (x) => x;
-  const output = context.specId === 251 ? "frost-ring" : name;
+  const output = context.specId === 251 ? "frost-" + name : name;
   const ids = jewelryIds(region, catalogDir, inventory),
     input = transform(prepareRegion(region, ids, slot));
   const refs = read(dir, name + ".references");
@@ -177,7 +183,7 @@ function auditJewelry(region, { dir, catalogDir, scaled, variantCheck, context, 
   assert.equal(references.size, refs.length);
   for (const id of references.keys()) assert.ok(ids.has(id));
   const variants = bind(input, read(dir, output + ".scores"));
-  const catalog = catalogRestrictions(region, catalogDir, name === "ring");
+  const catalog = catalogRestrictions(region, catalogDir, name !== "neck");
   const reasons = new Map(),
     candidates = new Map(),
     lots = [];
@@ -217,13 +223,15 @@ function auditJewelry(region, { dir, catalogDir, scaled, variantCheck, context, 
       native.enhancements.requiredProfessionId
     )
       return "enhancements_unverified";
-    if (!native.nativeNoItemEffects) return "effects_unverified";
+    if (name !== "trinket" && !native.nativeNoItemEffects) return "effects_unverified";
+    if (name === "trinket" && (native.enhancements.socketCount || native.setId || candidate.constraints.setId))
+      return "set_or_socket_unverified";
     candidate.constraints.uniqueEquipped ||= native.uniqueEquipped;
     candidate.constraints.setId = native.setId || candidate.constraints.setId;
     candidate.itemLevel = native.itemLevel;
     candidate.quality = native.quality;
     candidates.set(key, candidate);
-    return "admitted";
+    return native.nativeNoItemEffects ? "admitted" : "native_effect_pending";
   }
   for (const [realm, market] of region.realms)
     for (const lot of market.offers) {
