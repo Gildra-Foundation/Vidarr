@@ -82,7 +82,9 @@ pub fn pairs(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     let &[spec, pinned, split, ref shared @ ..] = args else {
         return Err(());
     };
-    if spec != 72. || pinned != 1. {
+    // Frost is enabled only for the measured shortlist proof. The
+    // unmeasured equipment traversal remains exclusive to Fury.
+    if (spec != 72. && spec != 251.) || pinned != 1. {
         return Ok(0);
     }
     let blocked = shared

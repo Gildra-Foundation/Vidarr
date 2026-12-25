@@ -1,3 +1,5 @@
+import { auctionEnhancementRecords } from "./auctionEnhancementCatalog";
+import { isDirectRingEnchant, ringGemRepresentative90 } from "./auctionRingRatings";
 import { gearNumbers, numericField, symbols } from "./auctionGearCore";
 import { candidateLoadoutItem } from "./gearSimulation";
 import { ignoresItemContext, supportedAuctionModifiers, validAuctionItemContext } from "./gearItemModifiers";
@@ -52,8 +54,13 @@ function bareRingIdentity(option: AuctionGearOption, engine: string) {
  * bonus. Keep the physical receipt preferred by observeAuctionEquipment.
  * A proof only spans other slots when neither can consume the selected lots. */
 export function auctionRingMirrorOrder(groups: AuctionEffectGroup[][], slots: string[], engine: string, specId: number) {
+  if (specId !== 72) return;
+  return ringOrder(groups, slots, engine, specId);
+}
+
+function ringOrder(groups: AuctionEffectGroup[][], slots: string[], engine: string, specId: number) {
   const left = slots.indexOf(firstRingSlot), right = slots.indexOf(secondRingSlot);
-  if (specId !== 72 || !ignoresItemContext(engine) || left < 0 || right <= left) return;
+  if (!ignoresItemContext(engine) || left < 0 || right <= left) return;
   const shared: number[] = [];
   for (const [i,axis] of groups.entries()) if (i!==left && i!==right)
     for (const group of axis) for (const option of group.options) shared.push(numericField(option.auctionId));
@@ -94,12 +101,15 @@ export function auctionRingMirrorOrder(groups: AuctionEffectGroup[][], slots: st
   };
 }
 
+const supplyEffects = new Map(auctionEnhancementRecords.map(r =>
+  [r.kind + ":" + r.consumableItemId, r.simulationId]));
+
 // A shortlist can receive both orientations on different pages. Reuse the
 // native proof for the actual purchased lots, without materializing either axis.
 export function ringPurchaseIdentity(
-  options: ReadonlyMap<string,AuctionGearOption>, engine: string, specId: number, bothEmpty: boolean,
+  options: ReadonlyMap<string,AuctionGearOption>, engine: string, specId: number, bothEmpty: boolean, level?: number,
 ) {
-  if (specId !== 72 || !ignoresItemContext(engine)) return;
+  if ((specId !== 72 && !(specId === 251 && level === 90)) || !ignoresItemContext(engine)) return;
   const slots = [firstRingSlot, secondRingSlot];
   const certified = new WeakMap<AuctionGearOption,boolean>();
   function verified(o: AuctionGearOption) {
@@ -107,25 +117,59 @@ export function ringPurchaseIdentity(
     if (known !== undefined) return known;
     const pair = slots.map(slot => options.get([o.auctionId,slot,o.variantKey].join(":")));
     const ok = pair.includes(o) && pair.every((item,i) => item?.candidate.slotType === slots[i]) &&
-      !!auctionRingMirrorOrder(pair.map(item => [{options:[item!]}]),slots,engine,specId);
+      !!ringOrder(pair.map(item => [{options:[item!]}]),slots,engine,specId);
     certified.set(o,ok);
     return ok;
   }
   return (row: import("./auctionGearEnhancementStage").AuctionEnhancedRecommendation) => {
     const c = row.configuration;
-    if (row.simulation.engine !== engine || row.removedSlots?.length || c.ownedChanges?.length || c.consumables.length ||
+    if (row.simulation.engine !== engine || row.simulation.simcModelWarningV1 || row.removedSlots?.length || c.ownedChanges?.length ||
         (c.slots.length !== 2 && !(bothEmpty && c.slots.length === 1)) ||
         row.optionIds.length !== c.slots.length) return;
     const selected = row.optionIds.map(id => options.get(id));
     const seen = new Set<string>();
     const lots: string[] = [];
+    const effects: string[] = [];
     for (const edit of c.slots) {
-      if (!slots.includes(edit.slotType) || seen.has(edit.slotType) || edit.enchantId || edit.gemIds.some(Boolean)) return;
+      if (!slots.includes(edit.slotType) || seen.has(edit.slotType)) return;
       seen.add(edit.slotType);
       const option = selected.find(o => o?.candidate.slotType === edit.slotType);
       if (!option || option.variantKey !== edit.variantKey || !verified(option)) return;
-      lots.push(option.auctionId + ":" + option.variantKey);
+      const enhanced = !!edit.enchantId || edit.gemIds.some(Boolean);
+      if (enhanced || specId === 251) {
+        const variant = option.candidate.variants.find(v => v.key === option.variantKey);
+        const host = variant?.resolution, sockets = host?.enhancements;
+        if (level !== 90 || !variant || host?.nativeNoItemEffects !== true ||
+            sockets?.status !== "verified" || sockets.socketBonusId !== 0 ||
+            edit.gemIds.length !== sockets.socketCount) return;
+        // Only direct integer ratings travel with the exact same host.
+        // Leave conditional effects and unverified spell drivers separate.
+        if (edit.enchantId && (variant.itemLevel < 120 || !isDirectRingEnchant(edit.enchantId))) return;
+        if (edit.gemIds.some(id => id && (variant.itemLevel < 10 || ringGemRepresentative90(id) === undefined))) return;
+      }
+      if (edit.enchantId) effects.push("enchant:" + edit.enchantId);
+      for (const id of edit.gemIds) if (id) effects.push("gem:" + id);
+      lots.push(JSON.stringify([option.auctionId,option.variantKey,edit.enchantId,edit.gemIds]));
     }
-    return JSON.stringify(lots.sort());
+    if (effects.length || c.consumables.length) {
+      let cost = c.itemsCopper;
+      for (const x of c.consumables) {
+        const id = supplyEffects.get(x.kind + ":" + x.itemId);
+        if (!id || !Number.isSafeInteger(x.quantity) || x.quantity <= 0 || x.quantity > effects.length ||
+            x.missingQuantity !== 0 || x.quotedCopper === null || x.quotedCopper <= 0) return;
+        cost += x.quotedCopper;
+        for (let n = 0; n < x.quantity; n++) {
+          const i = effects.indexOf(x.kind + ":" + id);
+          if (i < 0) return;
+          effects.splice(i,1);
+        }
+      }
+      if (effects.length || cost !== c.totalCopper) return;
+    }
+    if (!c.consumables.length && specId === 72) return JSON.stringify(lots.sort());
+    const {iterations,dps,dpsError} = row.simulation;
+    if (!Number.isSafeInteger(iterations) || iterations <= 0 || !Number.isFinite(dps) || !Number.isFinite(dpsError) || (dpsError ?? -1) < 0) return;
+    const supplies = c.consumables.map(x => JSON.stringify([x.kind,x.itemId,x.quantity])).sort();
+    return JSON.stringify([lots.sort(),supplies,iterations,dps,dpsError]);
   };
 }

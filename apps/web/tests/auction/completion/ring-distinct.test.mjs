@@ -4,7 +4,10 @@ import { ringPurchaseIdentity } from "../../../lib/wow/auctionGearRingMirrors.ts
 import { marketDpsShortlist } from "../../../lib/wow/auctionGearMarketFinal.ts";
 const engine = "SimulationCraft 1210-01 · 18428cd";
 const slots = ["FINGER_1", "FINGER_2"];
-function run(pairs, { empty = false, spec = 72, mutate = () => {}, edit = () => {} } = {}) {
+function run(
+  pairs,
+  { empty = false, spec = 72, level, score = (i) => ({ dps: 1000 - i }), mutate = () => {}, edit = () => {} } = {},
+) {
   const byId = new Map();
   const rows = pairs.map(([a, b], i) => {
     const entries = [a, b].flatMap((lot, j) => {
@@ -54,9 +57,9 @@ function run(pairs, { empty = false, spec = 72, mutate = () => {}, edit = () => 
       status: "priced",
     };
     edit(configuration);
-    return { configuration, optionIds: entries.map((e) => e.id), simulation: { engine, dps: 1000 - i } };
+    return { configuration, optionIds: entries.map((e) => e.id), simulation: { engine, ...score(i) } };
   });
-  const shortlist = marketDpsShortlist(ringPurchaseIdentity(byId, engine, spec, empty));
+  const shortlist = marketDpsShortlist(ringPurchaseIdentity(byId, engine, spec, empty, level));
   for (const r of rows) shortlist.offer(r.configuration, () => r, r.simulation);
   return shortlist.best.map((r) => Number(r.configuration.key));
 }
@@ -114,4 +117,48 @@ test("no mirror inference across gems, enchants, item effects, unsupported specs
       ),
       [0, 1],
     );
+});
+test("measured swaps preserve host-bound direct ratings, supplies and engine evidence", () => {
+  const pairs = [
+    [1, 2],
+    [2, 1],
+  ];
+  const score = () => ({ iterations: 100, dps: 1000, dpsError: 5 });
+  function edit(c) {
+    const host = c.slots.find((s) => s.variantKey === "auction:1");
+    host.gemIds = [115803];
+    host.enchantId = 8020;
+    c.consumables = [
+      ["gem", 115803],
+      ["enchant", 244010],
+    ].map(([kind, itemId]) => ({ kind, itemId, quantity: 1, quotedCopper: 5, missingQuantity: 0 }));
+    c.totalCopper += 10;
+  }
+  for (const spec of [72, 251]) {
+    const policy = { spec, level: 90, score, edit };
+    assert.deepEqual(run(pairs, policy), [0]);
+    for (const change of [
+      { level: 89 },
+      { spec: 250 },
+      { score: (i) => ({ ...score(), dpsError: 5 + i }) },
+      { score: () => ({ ...score(), simcModelWarningV1: true }) },
+      ...[
+        (c) => c.consumables[0].quantity++,
+        (c) => (c.consumables[1].itemId = 172359),
+        (c) => (c.slots.reverse().find((s) => s.enchantId).enchantId = 6167),
+        (c) => {
+          if (c.key === "1") {
+            c.slots[0].gemIds = [115803];
+            c.slots[1].gemIds = [0];
+          }
+        },
+      ].map((change) => ({
+        edit(c) {
+          edit(c);
+          change(c);
+        },
+      })),
+    ])
+      assert.deepEqual(run(pairs, { ...policy, ...change }), [0, 1]);
+  }
 });
