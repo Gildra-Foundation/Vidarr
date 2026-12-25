@@ -11,7 +11,7 @@ const exe = fileURLToPath(
 );
 // Offline only. Keep the 750-iteration side immutable for the exhaustive oracle.
 // Probe coverage depends exclusively on stat envelopes, never measured winners.
-export function neckResponse(region, model) {
+export function projectionPlan(model) {
   const rows = [];
   for (const key of model.candidates.keys()) {
     const v = model.variants.get(key);
@@ -29,7 +29,17 @@ export function neckResponse(region, model) {
   for (const fn of [...names.map((_, i) => (r) => r.stats[i]), (r) => r.total]) {
     probes.add(rows.reduce((a, b) => (fn(a) >= fn(b) ? a : b)));
   }
-  const score = (id) => model.scores.get(id)[0].dps;
+  const predicted = new Set(rows.filter((r) => !probes.has(r)).map((r) => r.key + "/0"));
+  for (const { key } of rows) {
+    const v = model.variants.get(key);
+    if (v.itemLevel >= 80 && v.enhancements.socketCount > 0) {
+      for (const gem of [240971, 240983]) predicted.add(key + "/" + gem);
+    }
+  }
+  return { rows, probes, predicted };
+}
+
+export function projectNecks({ rows, probes, predicted }, score) {
   const bare = score("empty/0");
   const input =
     [
@@ -41,40 +51,28 @@ export function neckResponse(region, model) {
   const projected = execFileSync(exe, [], { input, encoding: "utf8" }).trim().split("\n").map(Number);
   const rustMs = performance.now() - start;
   assert.equal(projected.length, rows.length);
-  const scores = new Map(model.scores);
-  const errors = [];
+  const estimates = new Map();
   for (const [i, row] of rows.entries()) {
     for (const gem of [0, 240971, 240983]) {
       const id = row.key + "/" + gem;
-      const pair = model.scores.get(id);
-      if (!pair || (!gem && probes.has(row))) continue;
+      if (!predicted.has(id)) continue;
       const estimate = projected[i] * (gem ? score("equipped/" + gem) / score("equipped/0") : 1);
       assert.ok(Number.isFinite(estimate) && estimate > 0);
-      scores.set(id, [{ dps: estimate }, pair[1]]);
-      const actual = pair[1].dps;
-      const gain = (mode) =>
-        100 * Math.abs(estimate / score(mode + "/0") - actual / model.scores.get(mode + "/0")[1].dps);
-      errors.push({
-        id,
-        error: 100 * Math.abs(estimate / actual - 1),
-        empty: gain("empty"),
-        equipped: gain("equipped"),
-      });
+      estimates.set(id, { dps: estimate });
     }
   }
-  const rank = (scores) =>
-    rankRegion(region, { ...model, scores }).flatMap((s) =>
-      s.ranks.map(({ mode, thresholds, hits, first, worstLoss }) => ({
-        realm: s.realm,
-        mode,
-        thresholds,
-        hits,
-        first,
-        worstLoss,
-      })),
-    );
-  const ranks = rank(scores);
-  const projectedIds = new Set(errors.map((e) => e.id));
+  assert.equal(estimates.size, predicted.size);
+  return { estimates, rustMs };
+}
+export function projectionErrors(estimates, score, oracle) {
+  return [...estimates].map(([id, { dps: estimate }]) => {
+    const actual = oracle(id);
+    const gain = (mode) => 100 * Math.abs(estimate / score(mode + "/0") - actual / oracle(mode + "/0"));
+    return { id, error: 100 * Math.abs(estimate / actual - 1), empty: gain("empty"), equipped: gain("equipped") };
+  });
+}
+
+export function competitiveNecks(region, model, scores, projectedIds) {
   const active = new Set(["empty/0", "equipped/0"]);
   const retry = new Set();
   for (const market of region.realms.values()) {
@@ -92,6 +90,31 @@ export function neckResponse(region, model) {
     }
   }
   for (const gem of [240971, 240983]) active.add("equipped/" + gem);
+  return { active, retry };
+}
+
+export function neckResponse(region, model) {
+  const plan = projectionPlan(model);
+  const { rows, probes } = plan;
+  const score = (id) => model.scores.get(id)[0].dps;
+  const { estimates, rustMs } = projectNecks(plan, score);
+  const scores = new Map(model.scores);
+  for (const [id, value] of estimates) scores.set(id, [value, model.scores.get(id)[1]]);
+  const errors = projectionErrors(estimates, score, (id) => model.scores.get(id)[1].dps);
+  const rank = (scores) =>
+    rankRegion(region, { ...model, scores }).flatMap((s) =>
+      s.ranks.map(({ mode, thresholds, hits, first, worstLoss }) => ({
+        realm: s.realm,
+        mode,
+        thresholds,
+        hits,
+        first,
+        worstLoss,
+      })),
+    );
+  const ranks = rank(scores);
+  const projectedIds = new Set(errors.map((e) => e.id));
+  const { active, retry } = competitiveNecks(region, model, scores, projectedIds);
   assert.ok(errors.every((e) => active.has(e.id)));
   const refined = new Map(scores);
   for (const id of retry) refined.set(id, model.scores.get(id));
