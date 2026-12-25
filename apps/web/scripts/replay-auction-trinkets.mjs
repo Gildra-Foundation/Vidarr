@@ -184,7 +184,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         spec,
         archive,
         1250,
-        process.env.GILDRA_SCALED_TRINKETS === "1",
+        process.env.GILDRA_SCALED_TRINKETS === "legacy" ? "legacy" : process.env.GILDRA_SCALED_TRINKETS === "1",
       );
       console.log(spec, counts(lots), input.variants.length, input.keys.length, extra.length);
       writeFileSync(join(dir, "trinkets-" + spec + ".retained.json"), JSON.stringify(extra));

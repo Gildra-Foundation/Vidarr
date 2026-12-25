@@ -4,6 +4,8 @@ import type { AuctionOffer } from "./auctionMarket";
 import { auctionVariantKey, type ResolvedAuctionVariant } from "./auctionItemVariant";
 
 type Host = {
+  base: number;
+  baseCurve: number;
   track: number;
   preview: number;
   required: number;
@@ -28,13 +30,17 @@ const keys: Record<number, string> = {
 
 function levelAt(track: number, drop: number) {
   const { points, offset } = tracks[track];
+  return roundedCurve(points, drop) + offset;
+}
+
+function roundedCurve(points: number[][], drop: number) {
   for (const [i, [end, value]] of points.entries()) {
     if (drop > end) continue;
-    if (!i) return value + offset;
+    if (!i) return Math.round(value);
     const [start, base] = points[i - 1];
-    return Math.round(base + ((value - base) * (drop - start)) / (end - start)) + offset;
+    return Math.round(base + ((value - base) * (drop - start)) / (end - start));
   }
-  return points[points.length - 1][1] + offset;
+  return Math.round(points[points.length - 1][1]);
 }
 
 function statsAt(host: Host, level: number, extra?: number[]) {
@@ -175,6 +181,34 @@ export function matchesTrinketCurve(offer: AuctionOffer, n: ResolvedAuctionVaria
 // SimC clamps even when the maximum is below the minimum. Retain the
 // numerical check for offline comparisons but withhold these live offers.
 const inverted = new Set<number>(budget.inverted);
-export function scaledTrinketVariant(offer: AuctionOffer, n: ResolvedAuctionVariant | undefined) {
+export function verifiedType51Variant(offer: AuctionOffer, n: ResolvedAuctionVariant | undefined) {
   return !offer.modifiers.some((m) => m.type === 28 && inverted.has(m.value)) && matchesTrinketCurve(offer, n);
+}
+
+// Legacy type 13 sets the pre-squish level from modifier 9. Round once
+// before applying curve 92181. The preview's type 51 list is not inherited.
+const legacy: Record<number, number[][]> = budget.legacy;
+const families: Record<number, number> = { 1812: 6654, 3915: 6658, 3959: 6660, 3960: 6660, 4760: 6658 };
+function legacyVariant(offer: AuctionOffer, n: ResolvedAuctionVariant | undefined) {
+  const host = hosts[offer.itemId];
+  if (!host || host.baseCurve || !n) return false;
+  if (!offer.bonusIds.length && !offer.modifiers.length) {
+    return matches(offer, n, host, roundedCurve(budget.squish, host.base));
+  }
+  if (offer.modifiers.length !== 1) return false;
+  const { type, value: drop } = offer.modifiers[0];
+  if (type !== 9 || !Number.isInteger(drop) || drop < 1 || drop > 90) return false;
+  let curve: number[][] | undefined, extra: number[] | undefined;
+  for (const id of offer.bonusIds) {
+    if (legacy[id] && families[id] === host.track && !curve) curve = legacy[id];
+    else if (host.track === 6654 && suffix[id] && !extra) extra = suffix[id];
+    else return false;
+  }
+  if (!curve) return false;
+  const level = roundedCurve(budget.squish, roundedCurve(curve, drop));
+  return matches(offer, n, host, level, extra);
+}
+
+export function scaledTrinketVariant(offer: AuctionOffer, n: ResolvedAuctionVariant | undefined) {
+  return verifiedType51Variant(offer, n) || legacyVariant(offer, n);
 }

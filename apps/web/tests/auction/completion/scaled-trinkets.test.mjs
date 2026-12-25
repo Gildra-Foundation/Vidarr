@@ -79,3 +79,36 @@ test("an inverted tuning range cannot qualify a simulated level-one trinket for 
   assert.ok(matchesTrinketCurve(shell, native));
   assert.ok(!scaledTrinketVariant(shell, native));
 });
+
+test("legacy type 13 scales before the squish and rejects mixed bonus families", () => {
+  const legacy = [...region.realms.values()]
+    .flatMap((m) => m.offers)
+    .filter(
+      (o) =>
+        o.modifiers.length === 1 &&
+        o.modifiers[0].type === 9 &&
+        o.bonusIds.some((b) => [1812, 3915, 3959, 3960, 4760].includes(b)),
+    );
+  const verified = new Set();
+  for (const o of legacy) {
+    const n = facts.get(auctionVariantKey(o));
+    if (!n) continue;
+    if (o.bonusIds.includes(1808)) {
+      assert.ok(!scaledTrinketVariant(o, n));
+      continue;
+    }
+    assert.ok(scaledTrinketVariant(o, n));
+    verified.add(o.itemId);
+    assert.ok(!scaledTrinketVariant(o, { ...n, itemLevel: n.itemLevel + 1 }));
+    for (const patch of [
+      { modifiers: [] },
+      { bonusIds: [...o.bonusIds, 6654] },
+      { bonusIds: [...o.bonusIds, 1812] },
+      { modifiers: [{ type: 9, value: 0 }] },
+    ]) {
+      const changed = { ...o, ...patch };
+      assert.ok(!scaledTrinketVariant(changed, { ...n, key: auctionVariantKey(changed) }));
+    }
+  }
+  assert.ok(verified.has(121126) && verified.has(118882) && verified.has(87498));
+});

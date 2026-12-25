@@ -1,5 +1,6 @@
 import {
   matchesTrinketCurve,
+  verifiedType51Variant,
   scaledTrinketControl,
   scaledTrinketVariant,
 } from "../lib/wow/auctionTrinketBudget.ts";
@@ -174,7 +175,12 @@ function auditPairedSlot(region, dir, catalogDir, specId, name, slot, slotType, 
     dir,
     catalogDir,
     scaled,
-    variantCheck: scaled === "service" ? scaledTrinketVariant : matchesTrinketCurve,
+    variantCheck:
+      scaled === "legacy"
+        ? scaledTrinketVariant
+        : scaled === "service"
+          ? verifiedType51Variant
+          : matchesTrinketCurve,
     context: {
       ...context,
       slotType,
