@@ -1,0 +1,89 @@
+import { equipmentCompatibility, type GearLoadoutItem } from "./gearCompatibility";
+import { auctionGearSlots } from "./auctionGearSelection";
+import { auctionVariantChange } from "./auctionItemVariant";
+import type { AuctionOffer } from "./auctionMarket";
+
+export type TrialItem = GearLoadoutItem & { setId: number };
+export type SetThreshold = readonly [pieces: number, spell: number, spec: number, tree: number];
+export type SetRules = Readonly<Record<number, readonly SetThreshold[]>>;
+
+// Count distinct IDs on the final loadout, after removals. Unknown rules
+// and unresolved hero choices must not masquerade as an inactive set.
+export function setState(items: readonly TrialItem[], spec: number, rules: SetRules, trees?: ReadonlySet<number>) {
+  const members = new Map<number, Set<number>>();
+  for (const { itemId, setId } of items) {
+    if (!setId) continue;
+    const ids = members.get(setId) ?? new Set<number>();
+    ids.add(itemId);
+    members.set(setId, ids);
+  }
+  const active = new Set<number>(),
+    pending = new Set<number>();
+  for (const [id, ids] of members) {
+    const rows = rules[id];
+    if (!rows?.length) {
+      pending.add(id);
+      continue;
+    }
+    for (const [pieces, spell, required, tree] of rows) {
+      if (ids.size < pieces || (required && required !== spec)) continue;
+      if (tree && !trees) {
+        pending.add(id);
+        continue;
+      }
+      if (!tree || trees?.has(tree)) active.add(spell);
+    }
+  }
+  return { active, pending };
+}
+
+export function trialSlots(classId: number, specId: number) {
+  const cache = new Map<string, readonly string[]>();
+  return (itemClassId: number, itemSubclassId: number, inventoryType: number) => {
+    const key = [itemClassId, itemSubclassId, inventoryType].join("/");
+    let slots = cache.get(key);
+    if (!slots) {
+      slots = auctionGearSlots.filter(
+        (slotType) =>
+          !equipmentCompatibility({ classId, specId, slotType, itemClassId, itemSubclassId, inventoryType }),
+      );
+      cache.set(key, slots);
+    }
+    return slots;
+  };
+}
+
+// A normalized auction key can group permutations of order-sensitive bonuses.
+// Keep only exact requests, retaining every lot for later multi-slot purchases.
+export function trialLots(
+  change: ReturnType<typeof auctionVariantChange>,
+  offers: readonly AuctionOffer[],
+  budget: number,
+) {
+  const lots: AuctionOffer[] = [];
+  let reordered = 0;
+  for (const offer of offers) {
+    if (
+      offer.itemId !== change.itemId ||
+      offer.contextId !== change.contextId ||
+      offer.quantity < 1 ||
+      !Number.isSafeInteger(offer.buyoutCopper) ||
+      offer.buyoutCopper < 1 ||
+      offer.buyoutCopper > budget
+    )
+      throw new Error("market_offer_mismatch");
+    const actual = auctionVariantChange(offer, change.slot);
+    if (
+      actual.modifiers.length !== change.modifiers.length ||
+      actual.modifiers.some((m, i) => m.type !== change.modifiers[i].type || m.value !== change.modifiers[i].value)
+    )
+      throw new Error("market_modifier_mismatch");
+    if (actual.bonusIds.length !== change.bonusIds.length || actual.bonusIds.some((b, i) => b !== change.bonusIds[i])) {
+      reordered++;
+      continue;
+    }
+    lots.push(offer);
+  }
+  lots.sort((a, b) => a.buyoutCopper - b.buyoutCopper || a.auctionId - b.auctionId);
+  return { lots, reordered };
+}

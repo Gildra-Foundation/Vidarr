@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { setState, trialSlots, trialLots } from "../../../lib/wow/auctionEquipmentTrial.ts";
+import { auctionVariantChange } from "../../../lib/wow/auctionItemVariant.ts";
+
+test("set thresholds follow the surviving distinct pieces and specialization", () => {
+  const items = [1, 1, 2, 3].map((itemId) => ({ itemId, setId: 1 }));
+  const rules = {
+    1: [
+      [2, 42, 72, 0],
+      [2, 43, 71, 0],
+      [4, 44, 72, 0],
+      [3, 45, 0, 9],
+    ],
+  };
+  assert.deepEqual(setState(items, 72, rules), { active: new Set([42]), pending: new Set([1]) });
+  assert.deepEqual([...setState(items, 72, rules, new Set([9])).active], [42, 45]);
+  assert.deepEqual([...setState(items.slice(0, 2), 72, rules).active], []);
+  assert.deepEqual([...setState(items, 72, {}).pending], [1]);
+});
+test("real gear-core routes two-handed axes for Fury and Arms separately", () => {
+  assert.deepEqual(trialSlots(1, 72)(2, 1, 17), ["MAIN_HAND", "OFF_HAND"]);
+  assert.deepEqual(trialSlots(1, 71)(2, 1, 17), ["MAIN_HAND"]);
+  assert.deepEqual(trialSlots(1, 71)(4, 0, 11), ["FINGER_1", "FINGER_2"]);
+});
+test("keep exact lots in price order and separate bonus permutations", () => {
+  const offer = {
+    auctionId: 4,
+    itemId: 10,
+    quantity: 1,
+    contextId: 0,
+    bonusIds: [1, 2],
+    modifiers: [],
+    buyoutCopper: 5,
+  };
+  const change = auctionVariantChange(offer, "head");
+  const { lots, reordered } = trialLots(
+    change,
+    [offer, { ...offer, auctionId: 3, buyoutCopper: 4 }, { ...offer, auctionId: 2, bonusIds: [2, 1] }],
+    5,
+  );
+  assert.equal(reordered, 1);
+  assert.deepEqual(
+    lots.map((x) => x.auctionId),
+    [3, 4],
+  );
+  assert.throws(() => trialLots(change, [offer], 4), /market_offer/);
+});
