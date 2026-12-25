@@ -93,3 +93,17 @@ test(
     assert.ok(result.decision.every((d) => !d.recommendations && d.reasons.includes("purchase_unresolved")));
   },
 );
+test(
+  "reuse short checks for a second fit and track the increase in threshold violations",
+  { skip: !process.env.GILDRA_TEST_SOCKET_RESPONSE },
+  async () => {
+    const { evaluateRefit } = await import("../../../scripts/replay-auction-refit.mjs");
+    const { hybrid, stage } = await import("../../../scripts/replay-auction-cold.mjs");
+    const h = hybrid(region, model, false, true);
+    const { scores } = stage(model, "oracle", model.keys, false);
+    const result = evaluateRefit(region, model, h, scores);
+    assert.deepEqual([result.hosts, result.before.over, result.after.over], [39, 14, 54]);
+    assert.deepEqual([result.thresholds, result.plain, result.guarded], [428, 418, 428]);
+    assert.ok(result.after.max < result.before.max && result.after.max > 0.5);
+  },
+);
