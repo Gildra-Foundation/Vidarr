@@ -13,6 +13,8 @@ const rppm = new Map([
   [1245051, 1244332],
   [1244254, 1244253],
   [1245050, 1252457],
+  // unique_gear_thewarwithin.cpp, Darkmoon Deck: Radiance.
+  [463108, 454559],
 ]);
 
 export function nativeEffectStatus(

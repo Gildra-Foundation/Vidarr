@@ -18,6 +18,10 @@ test("handlers must match every declared item effect with multiplicity and activ
   assert.equal(status([effect(42)], []), "missing");
   assert.equal(status([effect(42)], [driver(42), driver(43)]), "unmatched");
   assert.equal(status([effect(226221, 5)], []), "unmatched");
+  assert.equal(status([effect(463108)], [driver(454559)]), "registered");
+  assert.equal(status([effect(463108)], [driver(454559, 0, 1)]), "unmatched");
+  assert.equal(status([effect(463108, 0)], [driver(454559, 1)]), "unmatched");
+  assert.equal(status([effect(463108)], [driver(454785)]), "unmatched");
   assert.equal(status([effect(1244254)], [driver(1244253)]), "registered");
   assert.equal(status([effect(1244254, 0)], [driver(1244253, 1)]), "unmatched");
   assert.equal(nativeEffectStatus(trace([effect(42)], [driver(42)]), "another build"), "unknown");
