@@ -1,0 +1,86 @@
+{
+  "shortlist": 171.46616253908724,
+  "exhaustive": 133.2356497645378,
+  "measurements": {
+    "trinkets-72.fill.json": {
+      "cold": 1,
+      "hits": 1,
+      "live": 0
+    },
+    "trinkets-72.full.json": {
+      "cold": 421,
+      "hits": 421,
+      "live": 0
+    },
+    "trinkets-72.guard.json": {
+      "cold": 28,
+      "hits": 28,
+      "live": 0
+    },
+    "trinkets-72.oracle.json": {
+      "cold": 20,
+      "hits": 0,
+      "live": 20
+    },
+    "trinkets-72.retained-full.json": {
+      "cold": 39,
+      "hits": 39,
+      "live": 0
+    },
+    "trinkets-72.retained-screen.json": {
+      "cold": 39,
+      "hits": 39,
+      "live": 0
+    },
+    "trinkets-72.screen.json": {
+      "cold": 421,
+      "hits": 421,
+      "live": 0
+    },
+    "trinkets-72.selected.json": {
+      "cold": 20,
+      "hits": 0,
+      "live": 20
+    },
+    "trinkets-251.fill.json": {
+      "cold": 1,
+      "hits": 1,
+      "live": 0
+    },
+    "trinkets-251.full.json": {
+      "cold": 421,
+      "hits": 421,
+      "live": 0
+    },
+    "trinkets-251.guard.json": {
+      "cold": 29,
+      "hits": 29,
+      "live": 0
+    },
+    "trinkets-251.oracle.json": {
+      "cold": 18,
+      "hits": 0,
+      "live": 18
+    },
+    "trinkets-251.retained-full.json": {
+      "cold": 39,
+      "hits": 39,
+      "live": 0
+    },
+    "trinkets-251.retained-screen.json": {
+      "cold": 39,
+      "hits": 39,
+      "live": 0
+    },
+    "trinkets-251.screen.json": {
+      "cold": 421,
+      "hits": 421,
+      "live": 0
+    },
+    "trinkets-251.selected.json": {
+      "cold": 19,
+      "hits": 0,
+      "live": 19
+    }
+  }
+}
