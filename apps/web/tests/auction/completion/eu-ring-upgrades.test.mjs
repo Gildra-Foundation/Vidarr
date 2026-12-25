@@ -119,3 +119,63 @@ test("historical finalists pass adaptive SimC refinement and a fresh stock check
     }
   }
 });
+
+import { gradeBudgets, study } from "../../../scripts/replay-auction-ring-stability.mjs";
+test("grade the unchanged control, cheaper ties and high-error challengers outside the top two", () => {
+  const a = { key: "a", cost: 10 },
+    b = { key: "b", cost: 15 },
+    c = { key: "c", cost: 20 };
+  const scenarios = [
+    { cost: 10, available: [a], paths: { one: [a] } },
+    { cost: 15, available: [a, b], paths: { one: [a] } },
+    { cost: 20, available: [a, b, c], paths: { one: [c] } },
+  ];
+  const scores = new Map([
+    ["+", { dps: 100, dpsError: 0 }],
+    ["a", { dps: 100, dpsError: 0 }],
+    ["b", { dps: 120, dpsError: 1 }],
+    ["c", { dps: 95, dpsError: 10 }],
+  ]);
+  const result = gradeBudgets({ realm: 1, scenarios }, scores);
+  assert.equal(result.keep, 1);
+  assert.equal(result.clear, 1);
+  assert.equal(result.paths.one.clearMiss, 1);
+  assert.equal(result.paths.one.maxPP, 20);
+  assert.equal(result.paths.one.hits, 1);
+  assert.equal(result.upper.resolved, false);
+});
+
+test("every distinct EU purchase has independent 2000-iteration evidence, including omitted finalists", () => {
+  for (const plan of plans) {
+    const { screen, full, markets } = study(plan, dir);
+    const frost = plan.input.spec === 251;
+    assert.equal(full.n, 120);
+    assert.equal(full.above, 0);
+    assert.ok(full.maxPct < 0.32 && full.gainMaePP < 0.11);
+    assert.equal(screen.above, frost ? 26 : 41);
+    assert.deepEqual(
+      markets.map((m) => [
+        m.thresholds,
+        m.keep,
+        m.clear,
+        ...["screen", "distinct", "guarded", "full", "pooled"].map((method) => m.paths[method].hits),
+      ]),
+      frost
+        ? [
+            [22, 0, 1, 15, 16, 18, 18, 16],
+            [38, 1, 0, 19, 19, 38, 38, 38],
+          ]
+        : [
+            [22, 0, 3, 17, 18, 22, 22, 22],
+            [38, 1, 1, 38, 38, 38, 38, 38],
+          ],
+    );
+    for (const m of markets) {
+      assert.equal(m.paths.guarded.clearMiss, 0);
+      assert.equal(m.paths.full.material, 0);
+      assert.ok(m.paths.full.maxPP < 0.00004);
+    }
+    assert.equal(markets[0].paths.screen.material, frost ? 0 : 1);
+    assert.ok(markets[0].paths.screen.worst.cost > 0);
+  }
+});
