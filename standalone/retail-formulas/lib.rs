@@ -6,6 +6,7 @@ pub mod hybrid;
 pub mod market_allocations;
 pub mod market_gear;
 pub mod market_level;
+pub mod market_rank;
 pub mod market_stats;
 pub mod market_weapon;
 pub mod loadout;
