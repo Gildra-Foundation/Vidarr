@@ -1,4 +1,5 @@
 // Compare independent native and offline metadata streams through gear-core.
+import { thresholdReceipts } from "./auction-trial-sets.mjs";
 import assert from "node:assert/strict";
 import { hash } from "node:crypto";
 import { createReadStream, readFileSync, writeFileSync, openSync, writeSync, closeSync, renameSync } from "node:fs";
@@ -28,6 +29,7 @@ actors.sort((a, b) => (a.spec < b.spec ? -1 : 1));
 const start = performance.now();
 const seed = openSync(target + ".jsonl.tmp", "w");
 const csv = [];
+const receipts = [];
 const projection = (slotType, itemId, inventoryType, itemSubclassId, uniqueEquipped, setId, limitCategoryId) => ({
   slotType,
   itemId,
@@ -141,6 +143,7 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
         },
       ]),
     );
+    const marketSets = new Map();
     const seen = new Set();
     for (let offset = 0; offset < plan.variants.length; offset += 64) {
       const block = plan.variants.slice(offset, offset + 64);
@@ -208,6 +211,15 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
             row.unverified += n;
             continue;
           }
+          if (n && v.setId) {
+            if (!marketSets.has(realm)) marketSets.set(realm, new Map());
+            const sets = marketSets.get(realm);
+            if (!sets.has(v.setId)) sets.set(v.setId, []);
+            for (let i = at; i < end; i++)
+              sets
+                .get(v.setId)
+                .push({ item: choices[i], key: req.key, auctionId: lots[0].auctionId, copper: lots[0].buyoutCopper });
+          }
           row.slot_trials += n * (end - at);
           for (let i = at; i < end; i++)
             if (results[i].error)
@@ -237,6 +249,8 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
       }
       writeSync(seed, output);
     }
+    if (base)
+      receipts.push(...thresholdReceipts({ name, actor, base, budget, market: marketSets, rules: db.spells, native }));
     for (const row of rows.values()) {
       assert.equal(row.lots, row.fallback + row.reordered + row.no_profile + row.unverified + row.blocked + row.usable);
       assert.equal(row.slot_trials, row.legal + row.unique_conflict + row.hand_conflict);
@@ -260,3 +274,5 @@ writeFileSync(
 );
 renameSync(target + ".jsonl.tmp", target + ".jsonl");
 console.log(totals, performance.now() - start, process.resourceUsage().maxRSS);
+
+writeFileSync(target + ".sets.jsonl", receipts.map((r) => JSON.stringify(r)).join("\n") + "\n");
