@@ -139,7 +139,7 @@ func measureMarketDecks(t *testing.T, e *SimCEngine, in SimulationInput, row auc
 	switch phase {
 	case "full":
 		in.Precision = auctionFinalistPrecision
-	case "confirm":
+	case "confirm", "holdout":
 		in.Precision = auctionConfirmPrecision
 	default:
 		t.Fatal("unknown phase")
@@ -157,7 +157,7 @@ func measureMarketDecks(t *testing.T, e *SimCEngine, in SimulationInput, row auc
 	}
 	groups := map[string][]deckRequest{}
 	for _, r := range plan.Requests {
-		if phase == "confirm" || r.Key == "+" {
+		if phase != "full" || r.Key == "+" {
 			single := in
 			single.GearChanges = r.Changes
 			res, err := e.Simulate(ctx, single)

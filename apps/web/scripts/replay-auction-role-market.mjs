@@ -2,6 +2,8 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import {
   measurements,
   confirmedReceipt,
+  completedConfirmations,
+  auditFinalists,
   receiptItems,
   checkRoleCoverage,
   compareDeckControl,
@@ -22,10 +24,9 @@ const dir = process.env.GILDRA_ROLE_MARKET,
   stage = process.argv[2];
 const read = (file) => JSON.parse(readFileSync(file));
 const archivePath = join("tests/auction/completion/fixtures", "role-market-m41.json.gz");
-const stored =
-  stage === "verify"
-    ? JSON.parse(gunzipSync(readFileSync(archivePath), { maxOutputLength: 8 * 1024 * 1024 }))
-    : undefined;
+const stored = ["verify", "holdout", "audit"].includes(stage)
+  ? JSON.parse(gunzipSync(readFileSync(archivePath), { maxOutputLength: 8 * 1024 * 1024 }))
+  : undefined;
 const controls = stored ? stored.controls : read(process.env.GILDRA_AUCTION_ARMORY_CONTROLS);
 const records = {};
 const summary = [
@@ -182,10 +183,40 @@ for (const row of controls) {
     console.log(row.spec, confirm.requests.length);
     continue;
   }
-  assert.ok(["finish", "pack", "verify"].includes(stage));
+  assert.ok(["finish", "pack", "verify", "holdout", "audit"].includes(stage));
   const fresh = loadPhase("confirm");
   const checked = measurements(fresh, "confirm", confirm);
   confirmed += checked.size;
+  if (stage === "holdout" || stage === "audit") {
+    // Keep the 2,000-iteration baseline as an independent replay control.
+    // The remaining rows never entered any realm's finalist set.
+    const extra = { ...input, requests: requests.filter((r) => r.key === "+" || !checked.has(r.key)) };
+    assert.equal(extra.requests.length + checked.size - 1, requests.length);
+    if (stage === "audit") {
+      const remaining = measurements(read(file("holdout")), "confirm", extra);
+      const scores = completedConfirmations(checked, remaining, requests);
+      const decisions = loadPhase("decisions");
+      const audits = plans.flatMap((p) =>
+        p.groups.map((group, i) => {
+          const market = p.markets[i],
+            region = p.region.manifest.region,
+            realm = market.realm;
+          const [d] = decisions.filter((r) => r.realm === realm && r.region === region);
+          assert.ok(d && d.configs === market.rows.length);
+          const keys = group.best.map((r) => r.configuration.key);
+          assert.equal(keys.length, d.finalists);
+          return { region, realm, ...auditFinalists(market.rows, keys, scores, d.receipt) };
+        }),
+      );
+      assert.equal(audits.length, 7);
+      writeFileSync(file("audit"), JSON.stringify(audits, null, 2) + "\n");
+      console.log(row.spec, audits.filter((a) => a.hit).length, audits.filter((a) => a.offers).length);
+      continue;
+    }
+    writeFileSync(file("holdout-input"), JSON.stringify(extra));
+    console.log(row.spec, extra.requests.length - 1);
+    continue;
+  }
   const decisions = [];
   for (const p of plans) {
     for (const [index, group] of p.groups.entries()) {
@@ -272,7 +303,7 @@ if (stage === "pack" || stage === "verify") {
     writeFileSync(archivePath, gzipSync(JSON.stringify({ sources, controls, records }), { level: 9 }));
   }
 }
-if (stage !== "prepare")
+if (!["prepare", "holdout", "audit"].includes(stage))
   console.log(
     JSON.stringify({ measured, confirmed, total, receipts, disagreements, withWarning, noOffers, maxDrift }),
   );

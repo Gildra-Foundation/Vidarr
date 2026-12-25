@@ -103,3 +103,52 @@ export function receiptItems(receipt, offers, variantKey, budget) {
   assert.ok(cost <= budget);
   return items.map((o) => o.itemId);
 }
+
+// Both sets use the identical deterministic confirmation stream. Only the
+// equipped baseline may overlap. Never substitute first-pass scores here.
+export function completedConfirmations(checked, extra, requests) {
+  assert.deepEqual(extra.get("+"), checked.get("+"));
+  assert.ok(checked.has("+"));
+  const scores = new Map(checked);
+  for (const [key, score] of extra) {
+    if (key === "+") continue;
+    assert.ok(!scores.has(key), "unexpected overlap");
+    scores.set(key, score);
+  }
+  assert.deepEqual([...scores.keys()].sort(), requests.map((r) => r.key).sort());
+  return scores;
+}
+
+// Keep the best purchasable replacement separate from keeping current gear.
+// This is strict configuration recall. A slot swap is not an exact hit.
+export function auditFinalists(rows, shortlist, scores, receipt) {
+  const all = rows.map((r) => r.key);
+  assert.equal(new Set(all).size, all.length);
+  assert.ok(!all.includes("+"));
+  assert.ok(shortlist.length <= 5 && new Set(shortlist).size === shortlist.length);
+  assert.ok(shortlist.every((k) => all.includes(k)));
+  assert.ok(!receipt || shortlist.includes(receipt.key));
+  if (!all.length) return { offers: false };
+  assert.ok(shortlist.length);
+  const score = (k) => scores.get(k).dps;
+  const best = (keys) => Math.max(...keys.map(score));
+  const maximum = best(all),
+    selected = best(shortlist),
+    base = score("+");
+  const overall = Math.max(maximum, base);
+  const warning = ["+", ...all].some((k) => !!scores.get(k).simcModelWarningV1);
+  const result = {
+    offers: true,
+    warning,
+    hit: maximum === selected,
+    upgrade: maximum > base,
+    winner: all.filter((k) => score(k) === maximum),
+    lossPct: (100 * (overall - Math.max(selected, base))) / base,
+  };
+  if (receipt) {
+    assert.equal(receipt.dps, score(receipt.key));
+    result.receiptLossPct = (100 * (overall - receipt.dps)) / base;
+    result.receiptSeparated = confirmedReceipt(receipt.key, ["+", ...all], scores, []);
+  }
+  return result;
+}

@@ -4,6 +4,8 @@ import { hash } from "node:crypto";
 import {
   measurements,
   confirmedReceipt,
+  completedConfirmations,
+  auditFinalists,
   receiptItems,
   compareDeckControl,
   checkRoleCoverage,
@@ -100,4 +102,44 @@ test("receipt needs distinct existing auctions, exact variants and the full buyo
   assert.throws(() => check({}, offers, 499));
   assert.throws(() => check({}, [...offers, offers[0]]));
   assert.throws(() => check({}, [offers[0], { ...offers[1], quantity: 0 }]));
+});
+
+test("holdout requires an identical baseline and complete disjoint measurements", () => {
+  const a = { dps: 100, dpsError: 0.1 },
+    b = { dps: 105, dpsError: 0.1 },
+    c = { dps: 110, dpsError: 0.1 };
+  const checked = new Map([
+      ["+", a],
+      ["a+", b],
+    ]),
+    extra = new Map([
+      ["+", a],
+      ["+a", c],
+    ]);
+  const rows = [{ key: "a+" }, { key: "+a" }],
+    requests = [{ key: "+" }, ...rows];
+  const scores = completedConfirmations(checked, extra, requests);
+  assert.throws(() =>
+    completedConfirmations(
+      checked,
+      new Map([
+        ["+", b],
+        ["+a", c],
+      ]),
+      requests,
+    ),
+  );
+  assert.throws(() => completedConfirmations(checked, extra, requests.slice(1)));
+  assert.throws(() => completedConfirmations(checked, checked, requests));
+  const audit = auditFinalists(rows, ["a+"], scores, { key: "a+", dps: 105 });
+  assert.equal(audit.hit, false);
+  assert.equal(audit.lossPct, 5);
+  assert.equal(audit.receiptSeparated, false);
+  assert.deepEqual(auditFinalists([], [], scores), { offers: false });
+  assert.throws(() => auditFinalists(rows, ["x"], scores));
+  scores.set("+", { dps: 120 });
+  const keep = auditFinalists(rows, ["a+"], scores);
+  assert.equal(keep.upgrade, false);
+  assert.equal(keep.hit, false);
+  assert.equal(keep.lossPct, 0);
 });
