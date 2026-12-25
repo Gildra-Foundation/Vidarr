@@ -41,6 +41,13 @@ enum Formula {
 }
 include!("market_set_data.rs");
 
+pub(crate) fn item_scale(level: usize) -> Result<f64, Error> {
+    if !(1..=SCALE.len()).contains(&level) {
+        return Err(Error::Stats);
+    }
+    Ok(SCALE[level - 1])
+}
+
 pub fn pve(spell: u32, level: usize) -> Result<Contribution, Error> {
     if !(1..=SCALE.len()).contains(&level) {
         return Err(Error::Stats);
