@@ -50,13 +50,7 @@ func TestAuctionRoleSimC(t *testing.T) {
 		t.Run(row.Spec, func(t *testing.T) {
 			t.Parallel()
 			e := SimCEngine{binary: binary, auctionBinary: binary, iterations: 100, timeout: 60 * time.Second, limit: make(chan struct{}, 1)}
-			in := nativeGearInput(t)
-			in.Spec = row.Spec
-			in.Precision = auctionCandidatePrecision
-			in.TalentLoadout = row.Talents
-			in.Armory.Profile = json.RawMessage(fmt.Sprintf(`{"name":"DpsControl","level":90,"character_class":{"id":%d},"race":{"id":%d},"realm":{"name":"Control"},"active_spec":{"id":%d},"specializations":{"href":"local"},"equipment":{"href":"local"}}`, row.ClassID, row.Race, row.ID))
-			in.Armory.Specializations = json.RawMessage(fmt.Sprintf(`{"active_specialization":{"id":%d},"specializations":[{"specialization":{"id":%d},"loadouts":[{"is_active":true,"selected_class_talents":[],"selected_spec_talents":[],"talent_loadout_code":"%s"}]}]}`, row.ID, row.ID, row.Talents))
-			in.Armory.Equipment = json.RawMessage(fmt.Sprintf(`{"equipped_items":%s}`, row.Equipment))
+			in := row.input(t)
 			if err := ValidateInput(in); err != nil {
 				t.Fatal(err)
 			}
@@ -119,4 +113,16 @@ func TestAuctionRoleSimC(t *testing.T) {
 			}
 		})
 	}
+}
+
+func (row auctionArmoryControl) input(t *testing.T) SimulationInput {
+	t.Helper()
+	in := nativeGearInput(t)
+	in.Spec = row.Spec
+	in.Precision = auctionCandidatePrecision
+	in.TalentLoadout = row.Talents
+	in.Armory.Profile = json.RawMessage(fmt.Sprintf(`{"name":"DpsControl","level":90,"character_class":{"id":%d},"race":{"id":%d},"realm":{"name":"Control"},"active_spec":{"id":%d},"specializations":{"href":"local"},"equipment":{"href":"local"}}`, row.ClassID, row.Race, row.ID))
+	in.Armory.Specializations = json.RawMessage(fmt.Sprintf(`{"active_specialization":{"id":%d},"specializations":[{"specialization":{"id":%d},"loadouts":[{"is_active":true,"selected_class_talents":[],"selected_spec_talents":[],"talent_loadout_code":"%s"}]}]}`, row.ID, row.ID, row.Talents))
+	in.Armory.Equipment = json.RawMessage(fmt.Sprintf(`{"equipped_items":%s}`, row.Equipment))
+	return in
 }
