@@ -47,7 +47,7 @@ def classify(request, result):
     return "native_resolved"
 
 
-def page_status(path, requests, source, build, partial, probe):
+def page_status(path, requests, source, build, partial, probe, visit=None):
     if partial and not path.exists():
         return ["pending"] * len(requests)
     page = json.loads(path.read_bytes())
@@ -63,10 +63,14 @@ def page_status(path, requests, source, build, partial, probe):
         response["engine"] == "" and all(v.get("error") for v in variants)
     ):
         raise ValueError(f"{path}: engine drift")
-    return [classify(req, row) for req, row in zip(requests, variants, strict=True)]
+    statuses = [classify(req, row) for req, row in zip(requests, variants, strict=True)]
+    if visit is not None:
+        for req, row, status in zip(requests, variants, statuses, strict=True):
+            visit(req, row, status)
+    return statuses
 
 
-def reconcile(root, build, rows, partial=False):
+def reconcile(root, build, rows, partial=False, visitor=None):
     batches = {}
     for row in rows:
         key = row["snapshot"] + "." + row["spec"]
@@ -83,6 +87,7 @@ def reconcile(root, build, rows, partial=False):
         if plan["characterLevel"] != 90 or key.split(".")[1] != plan["spec"]:
             raise ValueError("actor drift")
         probe = "isolated-main-hand-v1" if plan["spec"] == "frost-death-knight" else ""
+        visit = visitor(key, plan) if visitor is not None else None
         requests = plan["variants"]
         if len(set(r["key"] for r in requests)) != len(requests):
             raise ValueError("duplicate native request")
@@ -93,7 +98,7 @@ def reconcile(root, build, rows, partial=False):
             path = root / (key + ".pages") / f"{start:05d}.json"
             for req, status in zip(
                 block,
-                page_status(path, block, source, build, partial, probe),
+                page_status(path, block, source, build, partial, probe, visit),
                 strict=True,
             ):
                 variants[status] += 1
