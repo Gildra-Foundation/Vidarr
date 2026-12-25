@@ -241,18 +241,28 @@ export function contenderBand(rows, visit) {
   // A single budget needs only the final frontier. The exhaustive audit
   // visits intermediate budgets without retaining their candidate lists.
   const byPrice = visit ? rows.slice().sort((a, b) => a.cost - b.cost) : rows;
-  let lower = 0;
+  let lower = 0,
+    compactAt = 64;
   const best = marketDpsShortlist();
   const upper = new Map();
+  function compact() {
+    for (const [key, limit] of upper) if (limit < lower) upper.delete(key);
+    // Amortize scans even if the whole market is statistically tied.
+    compactAt = Math.max(64, upper.size * 2);
+  }
   let frontier = [];
   for (const [i, row] of byPrice.entries()) {
     const { dps, dpsError } = row.scores[0];
     best.offer(row.configuration, () => ({ ...row, simulation: row.scores[0] }), row.scores[0]);
     const margin = dpsError === undefined ? dps * 0.01 : 2 * dpsError;
     lower = Math.max(lower, dps - margin);
-    upper.set(row.configuration.key, dps + margin);
-    if (i + 1 < byPrice.length && (!visit || row.cost === byPrice[i + 1].cost)) continue;
-    for (const [key, limit] of upper) if (limit < lower) upper.delete(key);
+    // A discarded upper bound cannot beat a future, higher lower bound.
+    if (dps + margin >= lower) upper.set(row.configuration.key, dps + margin);
+    if (i + 1 < byPrice.length && (!visit || row.cost === byPrice[i + 1].cost)) {
+      if (upper.size >= compactAt) compact();
+      continue;
+    }
+    compact();
     frontier = [...new Set([...upper.keys(), ...best.best.map((r) => r.configuration.key)])];
     visit?.(frontier, row.cost);
   }
