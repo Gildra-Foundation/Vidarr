@@ -155,3 +155,54 @@ export function cheapestThreshold(
   visit(0, 0);
   return best;
 }
+
+// One offer per exact variant and slot, with the cheapest physical lot for
+// that variant. A set threshold always requires different item IDs.
+export function* thresholdCandidates(
+  offers: readonly PieceOffer[],
+  count: number,
+  budget: number,
+): Generator<PieceOffer[]> {
+  if (!Number.isSafeInteger(count) || count <= 0 || count > 16 || !Number.isSafeInteger(budget) || budget < 0)
+    throw new Error("invalid_threshold");
+  const rows = [...offers].sort((a, b) => a.copper - b.copper || a.auctionId - b.auctionId);
+  const keys = new Set<string>();
+  for (const o of rows) {
+    const key = JSON.stringify([o.item.slotType, o.key]);
+    if (
+      !o.item.setId ||
+      o.item.setId !== rows[0].item.setId ||
+      !Number.isSafeInteger(o.copper) ||
+      o.copper <= 0 ||
+      !o.key ||
+      keys.has(key)
+    )
+      throw new Error("invalid_set_offer");
+    keys.add(key);
+  }
+  const picks: PieceOffer[] = [];
+  function* search(start: number, remaining: number): Generator<PieceOffer[]> {
+    const left = count - picks.length;
+    if (!left) {
+      yield picks.slice();
+      return;
+    }
+    for (let i = start; i <= rows.length - left; i++) {
+      const next = rows[i];
+      if (next.copper > Math.floor(remaining / left)) break;
+      if (
+        picks.some(
+          (p) =>
+            p.item.slotType === next.item.slotType ||
+            p.item.itemId === next.item.itemId ||
+            p.auctionId === next.auctionId,
+        )
+      )
+        continue;
+      picks.push(next);
+      yield* search(i + 1, remaining - next.copper);
+      picks.pop();
+    }
+  }
+  yield* search(0, budget);
+}

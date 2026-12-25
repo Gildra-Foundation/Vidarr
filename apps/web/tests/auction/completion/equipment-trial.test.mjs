@@ -66,3 +66,32 @@ test("budget search skips duplicate IDs, occupied slots and cheaper incompatible
     undefined,
   );
 });
+
+import { thresholdCandidates } from "../../../lib/wow/auctionEquipmentTrial.ts";
+test("DPS trials retain variants, slot swaps, price ties and dearer affordable configurations", () => {
+  const rows = [];
+  for (const slotType of ["FINGER_1", "FINGER_2"])
+    for (const [itemId, key, auctionId, copper] of [
+      [1, "a", 1, 5],
+      [1, "b", 2, 5],
+      [1, "c", 3, 6],
+      [1, "d", 4, 7],
+      [2, "e", 5, 5],
+    ]) {
+      rows.push({ item: { slotType, itemId, setId: 1 }, key, auctionId, copper });
+    }
+  const combos = [...thresholdCandidates(rows, 2, 11)];
+  assert.equal(combos.length, 6);
+  assert.deepEqual(
+    combos
+      .map((c) =>
+        c
+          .sort((a, b) => a.item.slotType.localeCompare(b.item.slotType))
+          .map((x) => x.key)
+          .join(""),
+      )
+      .sort(),
+    ["ae", "be", "ce", "ea", "eb", "ec"],
+  );
+  assert.throws(() => [...thresholdCandidates([...rows, rows[0]], 2, 10)], /invalid_set_offer/);
+});
