@@ -1,0 +1,222 @@
+{
+  "sources": [
+    "80c220ffec6d5eaf3fb788933acb020977d79cf15df07720e61aa3e120df2398",
+    "80827ed96d57a6fa0aed2f910a4fc6e93f79974129019dea8cb14dc352b36669",
+    "2cc4e5bccb32496f6ea282579ba6db8666338f3ff20124babb21305ad254c38c",
+    "22bae142128375bf2cf43a57697c1bc38439fb3aa25c09cf15b89000da85ea72",
+    "c055bf0573bbf095ee40b5e956dc81ab2c84f982867babc327eda1844ce53274"
+  ],
+  "region": "us",
+  "facts": {
+    "282124": {
+      "id": 282124,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "282126": {
+      "id": 282126,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "282132": {
+      "id": 282132,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "282140": {
+      "id": 282140,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "282144": {
+      "id": 282144,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "282158": {
+      "id": 282158,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "282184": {
+      "id": 282184,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "282190": {
+      "id": 282190,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "283260": {
+      "id": 283260,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "283291": {
+      "id": 283291,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "283299": {
+      "id": 283299,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "283301": {
+      "id": 283301,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "283303": {
+      "id": 283303,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "283321": {
+      "id": 283321,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "284238": {
+      "id": 284238,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "284240": {
+      "id": 284240,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "284242": {
+      "id": 284242,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "284244": {
+      "id": 284244,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "284246": {
+      "id": 284246,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "284504": {
+      "id": 284504,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    },
+    "284644": {
+      "id": 284644,
+      "item_class": {
+        "id": 20
+      },
+      "inventory_type": {
+        "type": "NON_EQUIP"
+      },
+      "is_equippable": false
+    }
+  }
+}
