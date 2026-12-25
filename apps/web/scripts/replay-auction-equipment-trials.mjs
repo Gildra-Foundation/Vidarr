@@ -15,7 +15,8 @@ import { setState, trialSlots, trialLots } from "../lib/wow/auctionEquipmentTria
 import limits from "../data/wow/auction-enhancements/equipment-limits.json" with { type: "json" };
 import db from "../tests/auction/completion/fixtures/role-equipment-m57.json" with { type: "json" };
 
-const [plans, input, target] = process.argv.slice(2);
+const [plans, input, target, option] = process.argv.slice(2);
+assert.ok(!option || option === "--donor-equipment");
 assert.ok(plans && input && target, "expected plans, answers.txt or native, output prefix");
 const native = input === "native";
 const answers = native
@@ -24,7 +25,15 @@ const answers = native
 const budget = 12500000;
 const fixtures = "tests/auction/completion/fixtures";
 const actors = JSON.parse(gunzipSync(readFileSync(join(fixtures, "role-market-m41.json.gz")))).controls;
-actors.push({ spec: "holy-paladin", id: 65, classId: 2 }, { spec: "mistweaver-monk", id: 270, classId: 10 });
+// M16 synthetic donors. Only gear crosses specialization boundaries.
+for (const [spec, id, classId, source] of [
+  ["holy-paladin", 65, 2, "protection-paladin"],
+  ["mistweaver-monk", 270, 10, "windwalker-monk"],
+]) {
+  const donor = actors.find((a) => a.spec === source);
+  assert.equal(donor.classId, classId);
+  actors.push({ spec, id, classId, ...(option ? { equipment: donor.equipment, donor: source } : {}) });
+}
 actors.sort((a, b) => (a.spec < b.spec ? -1 : 1));
 const start = performance.now();
 const seed = openSync(target + ".jsonl.tmp", "w");
@@ -44,8 +53,10 @@ const projection = (slotType, itemId, inventoryType, itemSubclassId, uniqueEquip
 });
 function owned(actor) {
   if (!actor.equipment) return;
+  const slots = actor.donor && trialSlots(actor.classId, actor.id);
   const items = actor.equipment.map(({ slot, item }) => {
-    const [, sub, inv, unique, set, limit] = db.equipped[item.id];
+    const [cls, sub, inv, unique, set, limit] = db.equipped[item.id];
+    if (slots) assert.ok(slots(cls, sub, inv).includes(slot.type), actor.spec + " " + slot.type);
     assert.ok(!limit || limits.quantities[limit]);
     return projection(slot.type, item.id, inv, sub, unique, set, limit);
   });
@@ -128,6 +139,7 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
           snapshot,
           realm,
           spec: actor.spec,
+          ...(option ? { donor: actor.donor ?? "", metadata_only: Number(!!actor.donor) } : {}),
           lots: 0,
           fallback: 0,
           reordered: 0,
@@ -246,6 +258,7 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
                 req.change.itemId,
                 lots.map((l) => [l.auctionId, l.buyoutCopper, l.quantity]),
                 options,
+                ...(actor.donor ? [{ metadataOnly: true, donor: actor.donor }] : []),
               ]) + "\n";
         }
       }
@@ -267,11 +280,12 @@ closeSync(seed);
 if (answers) assert.ok((await answers.next()).done);
 const totals = Object.fromEntries(
   Object.keys(csv[0])
-    .slice(3)
+    .slice(option ? 5 : 3)
     .map((k) => [k, csv.reduce((sum, r) => sum + r[k], 0)]),
 );
 assert.equal(csv.length, 280);
 assert.equal(totals.lots, 626566);
+if (option) assert.equal(totals.no_profile, 0);
 writeFileSync(
   target + ".csv",
   [Object.keys(csv[0]).join(","), ...csv.map((r) => Object.values(r).join(","))].join("\n") + "\n",

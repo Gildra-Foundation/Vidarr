@@ -85,7 +85,15 @@ export function thresholdReceipts({ name, actor, base, budget, market, rules, na
         assert.equal(tree, 0);
         if (spec && spec !== actor.id) continue;
         const solution = solve(offers, count, budget, legal);
-        const row = { name, realm, setId, count, spell, total: null };
+        const row = {
+          name,
+          realm,
+          setId,
+          count,
+          spell,
+          total: null,
+          ...(actor.donor ? { metadataOnly: true, donor: actor.donor } : {}),
+        };
         function describe(pieces, total) {
           assert.equal(new Set(pieces.map((p) => p.auctionId)).size, count);
           assert.equal(

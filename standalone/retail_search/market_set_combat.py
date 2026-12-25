@@ -23,6 +23,8 @@ def read(path):
 
 
 def validate_receipt(row):
+    if row.get("metadataOnly") or row.get("donor"):
+        raise ValueError("metadata-only receipt cannot enter combat")
     picks = row["purchases"]
     if (
         len(picks) != row["count"]

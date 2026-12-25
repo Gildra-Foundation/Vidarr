@@ -22,6 +22,11 @@ class ReceiptTests(TestCase):
         with self.assertRaises(ValueError):
             validate_receipt(self.row)
 
+    def test_donor_never_enters_combat(self):
+        for marker in ({"metadataOnly": True}, {"donor": "windwalker-monk"}):
+            with self.assertRaisesRegex(ValueError, "metadata-only"):
+                validate_receipt({**self.row, **marker})
+
     def test_over_budget(self):
         self.row["purchases"][1][4] += 1
         self.row["total"] += 1
