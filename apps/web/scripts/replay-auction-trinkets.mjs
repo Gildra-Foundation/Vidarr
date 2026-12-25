@@ -32,6 +32,19 @@ const worn = [270175, 270173].map((itemId, i) => ({
   itemSubclassId: 0,
   uniqueEquipped: true,
 }));
+// Single-target replay has no loss-of-control or movement events. The
+// medallion remains a use item, never a generic effect-free substitute.
+function inactiveMedallion(row, v) {
+  return (
+    v.setId === 1458 &&
+    [219931, 245751].includes(v.itemId) &&
+    row.empty === false &&
+    row.baseDriversOnly === true &&
+    Array.isArray(row.found) &&
+    row.found.length === 0 &&
+    JSON.stringify(row.expected) === '[["use",336126]]'
+  );
+}
 export function effectStatus(row, v) {
   if (
     !row ||
@@ -41,7 +54,9 @@ export function effectStatus(row, v) {
     row.empty !== !!v.nativeNoItemEffects
   )
     return "probe_mismatch";
+  if (inactiveMedallion(row, v)) return "admitted";
   if (
+    row.baseDriversOnly !== true ||
     !Array.isArray(row.expected) ||
     !Array.isArray(row.found) ||
     (row.expected.length === 0) !== row.empty ||
@@ -76,17 +91,33 @@ export function trinketPlan(region, dir, spec, catalogDir = archive, gold = 1250
   );
   const keys = [...new Set(["+", ...markets.flatMap((m) => m.rows.map((r) => r.key))])].sort();
   const hosts = new Set(keys.flatMap((k) => k.split("+")));
+  // Keep the original EU control where available. On a new snapshot
+  // select the first verified ilvl 23 variant independently of market price.
+  const admitted = new Set(model.lots.filter((l) => l.reason === "admitted").map((l) => l.key));
+  const prior = [
+    [118601, "auction:d66acbafb484d6fd06f478c0c61c3a70"],
+    [118603, "auction:69ff6c9aa84138dcf1961882bad85a34"],
+  ].map(([itemId, preferred]) => {
+    const choices = [...admitted]
+      .filter((key) => {
+        const row = model.variants.get(key);
+        return row.itemId === itemId && row.itemLevel === 23;
+      })
+      .sort();
+    assert.ok(choices.length, "missing controlled trinket " + itemId);
+    return choices.includes(preferred) ? preferred : choices[0];
+  });
+  for (const key of prior) hosts.add(key);
   const variants = model.input.variants
     .filter((v) => hosts.has(v.key))
-    .map((v) => ({ ...v, level: proof.get(v.key).level, drivers: proof.get(v.key).found }));
+    .map((v) => ({
+      ...v,
+      level: proof.get(v.key).level,
+      setId: model.variants.get(v.key).setId,
+      drivers: proof.get(v.key).found,
+      ...(inactiveMedallion(proof.get(v.key), model.variants.get(v.key)) ? { inactiveUse: 336126 } : {}),
+    }));
   const data = { source: model.input.sha256, spec, profile: effects.profile, worn, variants, keys };
-  // Controlled upgrade fixture: two previously owned ilvl 23 items, never
-  // debited to the current snapshot. The final gear is the combat cache key.
-  const prior = [118601, 118603].map((itemId) => {
-    const found = variants.filter((v) => v.change.itemId === itemId && v.level === 23);
-    assert.equal(found.length, 1);
-    return found[0].key;
-  });
   const piece = (key, i) => ({ ...candidateLoadoutItem(model.candidates.get(key)), slotType: slots[i] });
   const retained = prior.map(piece);
   const extra = new Set([prior.join("+")]);

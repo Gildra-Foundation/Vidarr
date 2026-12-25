@@ -151,6 +151,15 @@ export function frostMetadata(input) {
 export function auditRings(region, dir = archive, catalogDir = archive, specId = 72) {
   return auditPairedSlot(region, dir, catalogDir, specId, "ring", "finger1", "FINGER_1", 11);
 }
+// Only for the native single-target PvE replay. These hosts have the
+// two-piece 365043 and ilvl floor restricted to arenas, BGs and War Mode.
+const distinction = new Set([219931, 219932, 219933, 245751, 245752, 245753]);
+export function pveTrinketRestriction(native, catalogSet) {
+  if (native.enhancements.socketCount) return "socket_unverified";
+  if (!native.setId && !catalogSet) return;
+  if (native.setId !== 1458 || (catalogSet && catalogSet !== native.setId) || !distinction.has(native.itemId))
+    return "set_unverified";
+}
 export function auditTrinkets(region, dir = archive, catalogDir = archive, specId = 72) {
   return auditPairedSlot(region, dir, catalogDir, specId, "trinket", "trinket1", "TRINKET_1", 12);
 }
@@ -224,8 +233,10 @@ function auditJewelry(region, { dir, catalogDir, scaled, variantCheck, context, 
     )
       return "enhancements_unverified";
     if (name !== "trinket" && !native.nativeNoItemEffects) return "effects_unverified";
-    if (name === "trinket" && (native.enhancements.socketCount || native.setId || candidate.constraints.setId))
-      return "set_or_socket_unverified";
+    if (name === "trinket") {
+      const restriction = pveTrinketRestriction(native, candidate.constraints.setId);
+      if (restriction) return restriction;
+    }
     candidate.constraints.uniqueEquipped ||= native.uniqueEquipped;
     candidate.constraints.setId = native.setId || candidate.constraints.setId;
     candidate.itemLevel = native.itemLevel;

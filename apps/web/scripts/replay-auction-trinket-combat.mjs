@@ -1,3 +1,4 @@
+import { compareTrinketDecisions, distinctFinalists } from "./replay-auction-trinket-finalists.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,9 +14,11 @@ export function trinketScores(dir, plan, stage, keys) {
     full: [750, 34002],
     confirm: [2000, 34003],
     guard: [750, 34002],
+    fill: [750, 34002],
     hybrid: [2000, 34003],
     reference: [2000, 34003],
   }[stage];
+  const pieces = new Set(plan.input.variants.filter((v) => v.setId === 1458).map((v) => v.key));
   const scores = new Map();
   function read(name, expected) {
     const data = JSON.parse(readFileSync(join(dir, "trinkets-" + spec + "." + name + ".json")));
@@ -27,6 +30,7 @@ export function trinketScores(dir, plan, stage, keys) {
     assert.deepEqual(Object.keys(data.scores).sort(), expected);
     for (const k of expected) {
       const row = data.scores[k];
+      assert.equal(row.distinctionPieces ?? 0, k.split("+").filter((v) => pieces.has(v)).length);
       assert.ok(
         !scores.has(k) &&
           row.seed === seed &&
@@ -46,17 +50,18 @@ export function trinketScores(dir, plan, stage, keys) {
   }
   return scores;
 }
-export function shortlist(plan, screen) {
+export function shortlist(plan, screen, auditPrefixes = false) {
   const scenarios = plan.markets.flatMap((m) => [
-    screenPurchases(m, "+", m.rows, screen),
+    screenPurchases(m, "+", m.rows, screen, auditPrefixes),
     screenPurchases(
       m,
       plan.prior,
       m.upgrades.map((r) => ({ ...r, purchase: r.key, key: r.combat })),
       screen,
+      auditPrefixes,
     ),
   ]);
-  const guard = [...new Set(scenarios.flatMap((s) => [s.control, ...s.prefixes.at(-1).band]))].sort();
+  const guard = [...new Set(scenarios.flatMap((s) => [s.control, ...(s.prefixes.at(-1)?.band ?? [])]))].sort();
   return { scenarios, guard };
 }
 // This path can run before a full-search archive exists. Controls cost
@@ -97,10 +102,43 @@ export function referenceKeys(plan, full) {
   }
   return [...keys].sort();
 }
+// Even when many physical offers share a combat request, send the best
+// five distinct short measurements into the second pass for each budget.
+export function distinctBand(plan, screen) {
+  const { scenarios, guard } = shortlist(plan, screen);
+  const initial = distinctFinalists(plan, scenarios, screen, false, 100);
+  const seen = new Set(guard);
+  const fill = ["+", ...initial.keys.filter((k) => !seen.has(k))].sort();
+  const expanded = scenarios.map((scenario, i) => {
+    const last = scenario.prefixes.at(-1);
+    const band = [...new Set([...last.band, ...initial.results[i].best.map((r) => r.configuration.key)])];
+    return { ...scenario, prefixes: [{ ...last, band }] };
+  });
+  return { expanded, guard, fill, initial };
+}
+
+export function selectDistinct(dir, plan) {
+  const { expanded, guard, fill, initial } = distinctBand(plan, trinketScores(dir, plan, "screen"));
+  const checked = trinketScores(dir, plan, "guard", guard);
+  const added = trinketScores(dir, plan, "fill", fill);
+  assert.deepEqual(added.get("+"), checked.get("+"));
+  for (const [k, v] of added) checked.set(k, v);
+  const selected = distinctFinalists(plan, expanded, checked, true);
+  assert.deepEqual(
+    selected.results.map((s) => s.best.length),
+    initial.results.map((s) => s.best.length),
+  );
+  return { selected, checked };
+}
+
 export function trinketTrial(dir, plan) {
   const screen = trinketScores(dir, plan, "screen");
-  const { scenarios, guard } = shortlist(plan, screen);
+  const { scenarios, guard } = shortlist(plan, screen, true);
+  const { selected, checked } = selectDistinct(dir, plan);
+  const frozen = JSON.parse(readFileSync(join(dir, "trinkets-" + plan.input.spec + ".selected-keys.json")));
+  assert.deepEqual(selected.keys, frozen);
   const full = trinketScores(dir, plan, "full");
+  const oracle = distinctFinalists(plan, scenarios, full, false);
   const ranking = rankRings(scenarios, full);
   assert.equal(ranking.checked, guard.length);
   const stats = scenarios.map(({ rows, control }) => {
@@ -115,9 +153,10 @@ export function trinketTrial(dir, plan) {
       if (error > 0.5) above++;
       total += 100 * Math.abs(a / screen.get(control).dps - b / full.get(control).dps);
     }
-    return { rows: rows.length, maxPct, above, gainMaePP: total / rows.length };
+    return { rows: rows.length, maxPct, above, gainMaePP: rows.length ? total / rows.length : null };
   });
-  return { ranking, stats, guard, full };
+  ranking.keys = [...new Set([...ranking.keys, ...selected.keys, ...oracle.keys])].sort();
+  return { ranking, stats, guard, full, selected, oracle, checked };
 }
 export function finishTrinkets({ ranking, stats }, scores) {
   return ranking.results.map(({ short, group, all, control, ...r }, i) => {
@@ -148,12 +187,54 @@ export function finishTrinkets({ ranking, stats }, scores) {
   });
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const start = performance.now();
   const region = readMarket(),
     dir = process.env.GILDRA_REGION_REPLAY ?? join(archive, "trinkets");
+  const loaded = performance.now();
   for (const spec of [72, 251]) {
+    const before = performance.now();
     const plan = trinketPlan(region, dir, spec);
+    if (process.argv[2] === "bench") {
+      const planned = performance.now();
+      const durations = [];
+      let keys;
+      for (let i = 0; i < 11; i++) {
+        const t = performance.now();
+        const { selected } = selectDistinct(dir, plan);
+        durations.push(performance.now() - t);
+        if (keys) assert.deepEqual(selected.keys, keys);
+        keys = selected.keys;
+      }
+      console.log(
+        JSON.stringify({
+          spec,
+          loadMs: loaded - start,
+          planMs: planned - before,
+          selectionMedianMs: durations.sort((a, b) => a - b)[5],
+          maxRssKiB: process.resourceUsage().maxRSS,
+          keys: keys.length,
+        }),
+      );
+      continue;
+    }
     const write = (name, keys) =>
       writeFileSync(join(dir, "trinkets-" + spec + "." + name + ".json"), JSON.stringify(keys));
+    if (process.argv[2] === "fill") {
+      const { fill } = distinctBand(plan, trinketScores(dir, plan, "screen"));
+      write("fill-keys", fill);
+      console.log(spec, fill.length);
+      continue;
+    }
+    if (process.argv[2] === "selected") {
+      const { selected } = selectDistinct(dir, plan);
+      console.log(
+        spec,
+        selected.keys.length,
+        selected.results.map((s) => s.best.length),
+      );
+      write("selected-keys", selected.keys);
+      continue;
+    }
     if (process.argv[2] === "guard") {
       const { guard } = shortlist(plan, trinketScores(dir, plan, "screen"));
       write("guard-keys", guard);
@@ -175,7 +256,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const trial = trinketTrial(dir, plan);
     if (process.argv[2] === "prepare") write("keys", trial.ranking.keys);
     else {
-      const checked = trinketScores(dir, plan, "guard", trial.guard);
+      const { checked } = trial;
       for (const [key, value] of checked) assert.deepEqual(value, trial.full.get(key));
       const scores = trinketScores(dir, plan, "confirm", trial.ranking.keys);
       console.log(
@@ -184,6 +265,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           guard: checked.size,
           confirm: scores.size,
           results: finishTrinkets(trial, scores),
+          decisions: await compareTrinketDecisions(region, plan, trial, scores),
         }),
       );
     }

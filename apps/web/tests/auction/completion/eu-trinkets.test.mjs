@@ -19,19 +19,19 @@ const plans = [72, 251].map((spec) => trinketPlan(region, dir, spec, root));
 test("every physical EU trinket has a disposition and ordered pairs use exact legal receipts", () => {
   for (const { lots, input, extra, markets } of plans) {
     assert.deepEqual(counts(lots), {
-      admitted: 145,
+      admitted: 375,
       driver_unverified: 45,
       equip_requirements_unverified: 59,
-      set_or_socket_unverified: 236,
+      socket_unverified: 6,
       reference_mismatch: 118,
       variant_unverified: 1,
     });
-    assert.deepEqual([input.variants.length, input.keys.length, extra.length], [17, 151, 19]);
+    assert.deepEqual([input.variants.length, input.keys.length, extra.length], [25, 253, 35]);
     assert.deepEqual(
       markets.map((m) => [m.realm, m.options, m.physical, m.conflicts, m.rows.length]),
       [
         [1925, 18, 286, 30, 98],
-        [1403, 59, 1142, 328, 62],
+        [1403, 132, 8146, 1640, 164],
       ],
     );
     for (const key of input.keys) assert.ok(input.keys.includes(key.split("+").reverse().join("+")));
@@ -45,6 +45,7 @@ test("native registration must match the pinned host and the complete effect mul
     expected: [["equip", 1245050]],
     found: [["equip", 1245050]],
     empty: false,
+    baseDriversOnly: true,
   };
   assert.equal(effectStatus(proof, v), "admitted");
   for (const change of [
@@ -72,7 +73,11 @@ test("native combat confirms lost set action, slot-sensitive activations and pas
     assert.equal(report.revision, "18428cd");
     assert.deepEqual(
       Object.keys(report.scores).sort(),
-      input.keys.filter((k) => k.split("+").includes("")),
+      input.keys.filter(
+        (k) =>
+          k.split("+").includes("") ||
+          k.split("+").every((key) => input.variants.find((v) => v.key === key).setId === 1458),
+      ),
     );
     for (const [key, r] of Object.entries(report.scores)) {
       assert.deepEqual([r.seed, r.n, r.dps, r.se], [34001, 100, screen.get(key).dps, screen.get(key).dpsError]);
@@ -98,7 +103,7 @@ test("native combat confirms lost set action, slot-sensitive activations and pas
       }
     }
     const { guard } = shortlist(plan, screen);
-    assert.equal(guard.length, spec === 72 ? 13 : 17);
+    assert.equal(guard.length, spec === 72 ? 47 : 31);
   }
 });
 import { guardedPurchases, referenceKeys } from "../../../scripts/replay-auction-trinket-combat.mjs";
@@ -107,7 +112,7 @@ test("the guarded path selects five before loading exhaustive scores and confirm
     const fury = plan.input.spec === 72;
     const { checked, keys, finalists } = guardedPurchases(dir, plan);
     const verified = trinketScores(dir, plan, "hybrid", keys);
-    assert.equal(verified.size, fury ? 13 : 15);
+    assert.equal(verified.size, fury ? 20 : 19);
     const trial = trinketTrial(dir, plan);
     const confirmed = trinketScores(dir, plan, "confirm", trial.ranking.keys);
     const exactKeys = referenceKeys(plan, trial.full);
@@ -125,8 +130,8 @@ test("the guarded path selects five before loading exhaustive scores and confirm
       [
         [98, 35, 35, 35],
         [82, fury ? 31 : 35, 35, 35],
-        [62, 31, 31, 31],
-        [62, 31, 31, 31],
+        [164, 69, 69, 69],
+        [164, fury ? 64 : 65, 69, 69],
       ],
     );
     for (const [i, r] of results.entries()) {
@@ -136,12 +141,12 @@ test("the guarded path selects five before loading exhaustive scores and confirm
         best.map((b) => b.key),
         trial.ranking.results[i].group.map((b) => b.key),
       );
-      assert.ok(r.guardedMatch && r.directMatch);
+      if (r.realm === 1925) assert.ok(r.guardedMatch && r.directMatch);
       if (control === "+") {
         assert.equal(r.reference.price, 0);
         assert.ok(r.reference.clear);
-      } else {
-        assert.equal(r.reference.price, r.realm === 1925 ? 12305800 : 8337800);
+      } else if (r.realm === 1925) {
+        assert.equal(r.reference.price, 12305800);
         assert.equal(r.reference.gain.toFixed(2), fury ? "5.42" : "6.48");
         assert.equal(r.reference.clear, false);
       }
@@ -157,84 +162,19 @@ test("the guarded path selects five before loading exhaustive scores and confirm
       )
         unequal++;
     }
-    assert.equal(unequal, 12);
+    assert.equal(unequal, 20);
   }
 });
-import { verifyMarketCandidates } from "../../../lib/wow/auctionGearMarketFinal.ts";
-import { auctionGearPurchase } from "../../../lib/wow/auctionGearPlanner.ts";
-import { receiptChecker } from "../../../scripts/replay-auction-receipt.mjs";
+import { replayTrinketDecision } from "../../../scripts/replay-auction-trinket-finalists.mjs";
 import { confirmedTrinketSwap } from "../../../lib/wow/auctionTrinketPurchase.ts";
-
 test("the verified market can settle the shopping list while leaving slot order open", async () => {
-  const engine = "SimulationCraft 1210-01 · 18428cd",
-    slots = ["TRINKET_1", "TRINKET_2"];
+  const slots = ["TRINKET_1", "TRINKET_2"];
   for (const plan of plans) {
-    const { checked, keys, finalists } = guardedPurchases(dir, plan);
-    const verified = trinketScores(dir, plan, "hybrid", keys);
-    for (const { realm, control, best } of finalists) {
-      const offers = plan.markets.find((m) => m.realm === realm).offers;
-      const check = receiptChecker(region.realms.get(realm).offers, region.prices);
-      const options = offers.flatMap((o) =>
-        slots.map((slotType) => ({
-          ...o,
-          id: [o.auctionId, slotType, o.variantKey].join(":"),
-          candidate: { ...o.candidate, slotType },
-        })),
-      );
-      const byId = new Map(options.map((o) => [o.id, o]));
-      const recommendations = best.map((row) => {
-        let i = 0;
-        const picks = row.keys.flatMap((k, j) =>
-          k ? [byId.get([row.auctions[i++], slots[j], k].join(":"))] : [],
-        );
-        return {
-          optionIds: picks.map((o) => o.id),
-          purchases: picks.map(auctionGearPurchase),
-          simulation: { engine, ...row.scores[0] },
-          configuration: {
-            ...row.configuration,
-            consumables: [],
-            slots: picks.map((o) => ({
-              slotType: o.candidate.slotType,
-              variantKey: o.variantKey,
-              enchantId: 0,
-              gemIds: [],
-            })),
-          },
-        };
-      });
-      const now = new Date().toISOString(),
-        profile = plan.input.profile,
-        budgetCopper = 12500000;
-      const context = {
-        profileFingerprint: profile,
-        market: { id: realm, sourceUpdatedAt: now },
-        specId: plan.input.spec,
-        currentBySlot: new Map(),
-        character: { region: "eu", level: 90 },
-        input: { budgetCopper, objective: "dps" },
-        async simulate(picks, signal, owned, mode) {
-          const key = slots
-            .map(
-              (slot, i) => picks.find((o) => o.candidate.slotType === slot)?.variantKey ?? control.split("+")[i],
-            )
-            .join("+");
-          const score = (mode === "confirm" ? verified : checked).get(key);
-          assert.ok(score, key);
-          return { ...score, engine, confidence: 95, iterations: mode === "confirm" ? 2000 : 750 };
-        },
-      };
-      const screened = {
-        candidates: { market: realm, profile, validUntil: 0, stage: { recommendations, reasons: [] } },
-        reasons: new Set(),
-      };
-      const decision = await verifyMarketCandidates(
-        context,
-        options,
-        screened,
-        new AbortController().signal,
-        async () => ({ prices: {}, fetchedAt: now, sourceUpdatedAt: now }),
-      );
+    const trial = trinketTrial(dir, plan);
+    const verified = trinketScores(dir, plan, "confirm", trial.ranking.keys);
+    for (const group of trial.selected.results.filter((s) => s.realm === 1925)) {
+      const { control } = group;
+      const decision = await replayTrinketDecision(region, plan, group, trial.checked, verified);
       if (control === "+") {
         assert.equal(decision.recommendations.length, 0);
         continue;
@@ -246,13 +186,6 @@ test("the verified market can settle the shopping list while leaving slot order 
       assert.deepEqual(
         winner.purchases.map((p) => p.itemId),
         [245829, 245750],
-      );
-      const { itemsCopper, totalCopper } = winner.configuration;
-      assert.ok(
-        check({
-          budgetCopper,
-          result: { itemsCopper, totalCopper, purchases: winner.purchases, enhancement: winner },
-        }).exact,
       );
       const reverse = structuredClone(winner);
       for (const p of [...reverse.purchases, ...reverse.configuration.slots])

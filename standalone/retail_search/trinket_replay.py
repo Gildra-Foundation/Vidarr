@@ -39,6 +39,18 @@ def drivers(path):
     return out
 
 
+def bonus_types(path):
+    out = defaultdict(set)
+    with path.open() as f:
+        if MANIFEST["build"] not in next(f):
+            raise ValueError("bonus build drift")
+        for line in f:
+            if line.lstrip().startswith("{"):
+                _, group, kind = map(int, line.split("{", 1)[1].split(",")[:3])
+                out[group].add(kind)
+    return out
+
+
 def probe(binary, profile, first):
     with tempfile.TemporaryDirectory() as work:
         log = Path(work) / "debug.txt"
@@ -76,6 +88,7 @@ def inspect_effects(binary, source, profile, root, spec):
     name = "trinket" if spec == 72 else "frost-trinket"
     data = json.loads((root / f"{name}.input.json").read_bytes())
     db = drivers(source / "engine/dbc/generated/item_effect.inc")
+    bonuses = bonus_types(source / "engine/dbc/generated/item_bonus.inc")
     empty, common = probe(binary, profile, "empty")
     if empty is not None or not common:
         raise ValueError("missing control")
@@ -102,6 +115,10 @@ def inspect_effects(binary, source, profile, root, spec):
             itemId=item["id"],
             level=item["ilevel"],
             empty=item["gildra_no_item_effects"],
+            # ITEM_BONUS_ADD_ITEM_EFFECT needs separate driver resolution.
+            baseDriversOnly=all(
+                bonuses[b] and 23 not in bonuses[b] for b in change["bonusIds"]
+            ),
             expected=expected,
             found=found,
         )
@@ -141,16 +158,23 @@ def combat(binary, profile, root, spec, stage):
         "screen": (100, 34001),
         "full": (750, 34002),
         "guard": (750, 34002),
+        "fill": (750, 34002),
         "confirm": (2000, 34003),
         "hybrid": (2000, 34003),
         "reference": (2000, 34003),
     }[stage.removeprefix("retained-")]
     keys = data["keys"]
     if stage == "trace":
-        keys = [key for key in keys if "" in key.split("+")]
+        keys = [
+            key
+            for key in keys
+            if "" in key.split("+")
+            or all(variants[k]["setId"] == 1458 for k in key.split("+"))
+        ]
     if stage.startswith("retained-") or stage in (
         "confirm",
         "guard",
+        "fill",
         "hybrid",
         "reference",
     ):
@@ -165,7 +189,7 @@ def combat(binary, profile, root, spec, stage):
         ):
             raise ValueError("invalid retained slots")
         keys = extra if stage.startswith("retained-") else keys + extra
-    if stage in ("confirm", "guard", "hybrid", "reference"):
+    if stage in ("confirm", "guard", "fill", "hybrid", "reference"):
         suffix = "keys" if stage == "confirm" else f"{stage}-keys"
         chosen = json.loads((root / f"trinkets-{spec}.{suffix}.json").read_bytes())
         if (
@@ -203,14 +227,37 @@ def combat(binary, profile, root, spec, stage):
                 or actual["name"] == "gildra_candidate"
                 or actual["ilevel"] != v["level"]
                 or actual["inventory_type"] != 12
-                or actual["set_id"]
-                or actual["gildra_no_item_effects"] != (not v["drivers"])
+                or actual["set_id"] != v["setId"]
+                or v["setId"] not in (0, 1458)
+                or actual["gildra_no_item_effects"]
+                != (not v["drivers"] and not v.get("inactiveUse"))
+                or (
+                    v.get("inactiveUse")
+                    and (
+                        v["inactiveUse"] != 336126
+                        or v["drivers"]
+                        or actual["id"] not in (219931, 245751)
+                        or actual["set_id"] != 1458
+                        or any(
+                            a.get("id") == 336126
+                            and a.get("num_executes", {}).get("mean", 0)
+                            for a in actor["stats"]
+                        )
+                    )
+                )
                 or actual["unknown_bonus_count"]
                 or not actual["content_tuning_known"]
                 or sorted(int(x) for x in attrs.get("bonus_id", "").split("/") if x)
                 != sorted(change.get("bonusIds", []))
             ):
                 raise ValueError((k, actual["encoded_item"]))
+        pieces = sum(gear[s]["set_id"] == 1458 for s in ("trinket1", "trinket2"))
+        if pieces:
+            if any(b.get("spell") == 365043 for b in actor["buffs"]) or any(
+                a.get("id") == 365043 for a in actor["stats"]
+            ):
+                raise ValueError("unexpected PvP bonus in PvE")
+            result["distinctionPieces"] = pieces
         if stage == "trace":
             hosts = {gear[s]["id"] for s in ("trinket1", "trinket2", "main_hand")}
             result["actions"] = [
