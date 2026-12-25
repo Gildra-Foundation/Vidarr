@@ -1,8 +1,8 @@
 // Re-run actual, eligible variants whose complete auction identity matches a
 // captured Blizzard preview. A template with different bonuses is not a control.
 import assert from "node:assert/strict";
-import { createHash, hash } from "node:crypto";
-import { createReadStream, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { controlRows, controlBuild } from "./replay-auction-control-pages.mjs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { auctionVariantKey } from "../lib/wow/auctionItemVariant.ts";
 import { nativeMatchesItemReference } from "../lib/wow/auctionItemReference.ts";
@@ -11,9 +11,7 @@ const stage = process.argv[2];
 assert.ok(["select", "verify"].includes(stage));
 assert.notEqual(resolve(source), resolve(target));
 const read = (file) => JSON.parse(readFileSync(file));
-const digest = createHash("sha256");
-if (stage === "verify") for await (const chunk of createReadStream(binary)) digest.update(chunk);
-const build = digest.digest("hex");
+const build = stage === "verify" ? await controlBuild(binary) : undefined;
 const profiles = new Set();
 let rejected = 0;
 for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
@@ -54,36 +52,11 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
       keys.add(v.key);
       total++;
     }
-    const raw = JSON.stringify(input);
-    if (stage === "select") {
-      writeFileSync(join(target, f), raw);
-      continue;
-    }
-    assert.equal(readFileSync(join(target, f), "utf8"), raw);
-    for (let start = 0; start < input.variants.length; start += 64) {
-      const page = read(
-        join(target, f.replace(".input.json", ".pages"), String(start).padStart(5, "0") + ".json"),
-      );
-      assert.equal(page.build, build);
-      assert.equal(page.result.engine, "SimulationCraft 1210-01 · 18428cd");
-      assert.equal(page.source, hash("sha256", raw));
-      assert.equal(page.probe, input.spec === "frost-death-knight" ? "isolated-main-hand-v1" : undefined);
-      const block = input.variants.slice(start, start + 64);
-      assert.equal(page.result.variants.length, block.length);
-      for (const [i, v] of block.entries()) {
-        const native = page.result.variants[i],
-          ref = refs.get(v.key);
-        assert.equal(native.key, v.key);
-        assert.equal(native.metadataVersion, 3);
-        assert.equal(native.enhancements.status, "verified");
-        for (const field of ["inventoryType", "itemClassId", "itemSubclassId"])
-          assert.equal(native[field], v[field]);
-        assert.equal(native.itemId, v.change.itemId);
-        if (!nativeMatchesItemReference(ref, native, true)) {
-          const list = mismatches.get(v.key) ?? [];
-          list.push(input.spec);
-          mismatches.set(v.key, list);
-        }
+    for (const native of controlRows(stage, target, build, f, input)) {
+      if (!nativeMatchesItemReference(refs.get(native.key), native, true)) {
+        const list = mismatches.get(native.key) ?? [];
+        list.push(input.spec);
+        mismatches.set(native.key, list);
       }
     }
   }
