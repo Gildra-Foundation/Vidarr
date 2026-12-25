@@ -64,19 +64,21 @@ func TestCatalogMarketMetadata(t *testing.T) {
 							probe = "isolated-main-hand-v1"
 						}
 						cache := struct {
-							Probe  string              `json:"probe,omitempty"`
-							Build  string              `json:"build"`
-							Source string              `json:"source"`
-							Result GearVariantResponse `json:"result"`
+							RawStats int                 `json:"rawStatsVersion"`
+							Probe    string              `json:"probe,omitempty"`
+							Build    string              `json:"build"`
+							Source   string              `json:"source"`
+							Result   GearVariantResponse `json:"result"`
 						}{}
 						raw, readErr := os.ReadFile(path)
 						if readErr != nil && !os.IsNotExist(readErr) {
 							t.Fatal(readErr)
 						}
-						hit := readErr == nil && json.Unmarshal(raw, &cache) == nil && cache.Probe == probe && cache.Build == build && cache.Source == source
+						hit := readErr == nil && json.Unmarshal(raw, &cache) == nil && cache.RawStats == 2 && cache.Probe == probe && cache.Build == build && cache.Source == source
 						if hit {
 							reused += len(page.Variants)
 						} else {
+							cache.RawStats = 2
 							cache.Probe, cache.Build, cache.Source = probe, build, source
 							cache.Result, err = e.ResolveGearVariants(context.Background(), page)
 							if err != nil {

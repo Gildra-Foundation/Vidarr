@@ -414,7 +414,7 @@ func parseVariantReport(raw []byte, input GearVariantRequest) (GearVariantRespon
 			}
 		}
 		// Keep the native report's stat names, including hybrid primary stats.
-		for _, key := range []string{"strength", "agility", "intellect", "stamina", "stragi", "agiint", "strint", "stragiint", "crit_rating", "haste_rating", "mastery_rating", "versatility_rating", "armor", "bonus_armor", "leech_rating", "avoidance_rating", "speed_rating"} {
+		for _, key := range []string{"strength", "agility", "intellect", "stamina", "stragi", "agiint", "strint", "stragiint", "crit_rating", "haste_rating", "mastery_rating", "versatility_rating", "armor", "bonus_armor", "leech_rating", "avoidance_rating", "speed_rating", "dodge_rating", "parry_rating", "spell_power", "attack_power"} {
 			var value float64
 			if json.Unmarshal(item[key], &value) == nil {
 				result.Stats[key] = value

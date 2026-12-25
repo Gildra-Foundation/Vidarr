@@ -29,13 +29,18 @@ func TestAuctionModifierSerializationAndBounds(t *testing.T) {
 }
 func TestVariantReportRequiresNativeMetadataAndRejectsUnknownBonuses(t *testing.T) {
 	input := GearVariantRequest{Spec: "fury-warrior", CharacterLevel: 81, Variants: []GearVariantInput{{Key: "auction:abc", Change: GearChange{Slot: "head", ItemID: 123}}}}
-	raw := `{"version":"1210-01","git_revision":"18428cd","sim":{"players":[{"name":"gildra_variant_0","gear":{"head":{"gildra_metadata_version":1,"id":123,"ilevel":133,"required_level":80,"item_class":4,"item_subclass":4,"inventory_type":1,"quality":3,"content_tuning_known":true,"redirected_stats_known":true,"unknown_bonus_count":0,"strint":100,"crit_rating":20}}}]}}`
+	raw := `{"version":"1210-01","git_revision":"18428cd","sim":{"players":[{"name":"gildra_variant_0","gear":{"head":{"gildra_metadata_version":1,"id":123,"ilevel":133,"required_level":80,"item_class":4,"item_subclass":4,"inventory_type":1,"quality":3,"content_tuning_known":true,"redirected_stats_known":true,"unknown_bonus_count":0,"strint":100,"crit_rating":20,"dodge_rating":4,"parry_rating":5,"spell_power":6,"attack_power":7}}}]}}`
 	out, err := parseVariantReport([]byte(raw), input)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(out.Variants) != 1 || out.Variants[0].ItemLevel != 133 || out.Variants[0].RequiredLevel != 80 || out.Variants[0].Stats["strint"] != 100 || out.Variants[0].Stats["crit_rating"] != 20 || out.Variants[0].Error != "" {
 		t.Fatalf("bad metadata: %+v", out)
+	}
+	for i, key := range []string{"dodge_rating", "parry_rating", "spell_power", "attack_power"} {
+		if out.Variants[0].Stats[key] != float64(i+4) {
+			t.Fatalf("lost raw stat %s", key)
+		}
 	}
 	_, err = parseVariantReport([]byte(strings.Replace(raw, `"gildra_metadata_version":1`, `"gildra_metadata_version":0`, 1)), input)
 	if err != errVariantMetadataMissing {
