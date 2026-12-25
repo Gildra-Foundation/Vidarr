@@ -26,7 +26,19 @@ def attributes(row):
     return tuple(map(int, values))
 
 
-def export(root, binary, scope, out):
+def socket_id(row):
+    info = row["enhancements"]
+    value = info.get("socketBonusId")
+    if (
+        info.get("status") != "verified"
+        or type(value) is not int
+        or not 0 <= value <= 4294967295
+    ):
+        raise ValueError("unverified socket bonus")
+    return value
+
+
+def export(root, binary, scope, out, sockets=False):
     with binary.open("rb") as f:
         build = file_digest(f, "sha256").hexdigest()
     specs = {slug: i for i, slug, *_ in actors()}
@@ -45,6 +57,7 @@ def export(root, binary, scope, out):
                     request["key"],
                     request["change"]["slot"],
                     *values,
+                    *([socket_id(row)] if sockets else []),
                     file=out,
                 )
                 summary["resolved"] += 1
@@ -82,10 +95,11 @@ if __name__ == "__main__":
     p.add_argument("binary", type=Path)
     p.add_argument("scope", choices=["combat", "items", "all"])
     p.add_argument("output", type=Path)
+    p.add_argument("--sockets", action="store_true")
     args = p.parse_args()
     tmp = args.output.with_suffix(".tmp")
     with tmp.open("w") as f:
-        report = export(args.root, args.binary, args.scope, f)
+        report = export(args.root, args.binary, args.scope, f, args.sockets)
     tmp.replace(args.output)
     args.output.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n")
     print(sum(report["counts"].values(), Counter()))

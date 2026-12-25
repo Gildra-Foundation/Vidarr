@@ -3,11 +3,13 @@
 import argparse
 from collections import Counter, defaultdict
 from hashlib import file_digest, sha256
+import csv
+import subprocess
 import json
 from pathlib import Path
 from .hybrid_stats import actors
 from .market_metadata import page_status
-from .market_projection import attributes
+from .market_projection import attributes, socket_id
 
 
 def controls(root, cohort):
@@ -38,7 +40,9 @@ def controls(root, cohort):
     return passed, dropped, conflicts
 
 
-def recheck(root, source, target, build, out, select=False, sockets=False):
+def recheck(
+    root, source, target, build, out, select=False, sockets=False, profiles=None
+):
     specs = {slug: i for i, slug, *_ in actors()}
     totals = Counter()
     for cohort in ("combat", "items"):
@@ -79,6 +83,13 @@ def recheck(root, source, target, build, out, select=False, sockets=False):
             def visit(request, row, status):
                 group = reason(row["key"])
                 totals[group + "." + status] += 1
+                if profiles is not None:
+                    counts = profiles[name]
+                    counts[group] += 1
+                    counts[status] += 1
+                    counts["recovered"] += int(
+                        group == "rejected" and status == "native_resolved"
+                    )
                 if status == "native_resolved":
                     print(
                         spec,
@@ -86,7 +97,7 @@ def recheck(root, source, target, build, out, select=False, sockets=False):
                         row["key"],
                         request["change"]["slot"],
                         *attributes(row),
-                        *([row["enhancements"]["socketBonusId"]] if sockets else []),
+                        *([socket_id(row)] if sockets else []),
                         file=out,
                     )
                 elif status == "native_error":
@@ -113,6 +124,36 @@ def recheck(root, source, target, build, out, select=False, sockets=False):
     return totals
 
 
+def matched_report(profiles, path, executable, dest):
+    """Emit counts only if the projection verified every accepted row."""
+    expected = sum(c["native_resolved"] for c in profiles.values())
+    with path.open("rb") as rows:
+        result = subprocess.run(
+            [executable.resolve()], stdin=rows, capture_output=True, check=True
+        )
+    if (
+        not expected
+        or result.stdout
+        or not result.stderr.startswith(f"rows={expected} mismatches=0 ".encode())
+    ):
+        raise ValueError("incomplete or conflicting primary stat comparison")
+    fields = [
+        "control",
+        "filtered",
+        "conflict",
+        "rejected",
+        "invalid_level",
+        "native_error",
+        "recovered",
+        "native_resolved",
+    ]
+    with dest.open("x") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["snapshot", "spec", *fields])
+        for name, c in sorted(profiles.items()):
+            writer.writerow([*name.split("."), *[c[field] for field in fields]])
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("stage", choices=["select", "verify"])
@@ -121,7 +162,10 @@ if __name__ == "__main__":
     p.add_argument("target", type=Path)
     p.add_argument("binary", type=Path)
     p.add_argument("--sockets", action="store_true")
+    p.add_argument("--report", type=Path, metavar="HYBRID_MARKET")
     args = p.parse_args()
+    if args.report and (args.stage != "verify" or not args.sockets):
+        p.error("--report requires verify --sockets")
     if args.target.resolve() == args.source.resolve():
         raise ValueError("do not overwrite the source plans")
     args.target.mkdir(exist_ok=True)
@@ -132,9 +176,18 @@ if __name__ == "__main__":
     else:
         dest = args.root / ("sockets.txt" if args.sockets else "retry.txt")
         tmp = dest.with_suffix(".tmp")
+        profiles = defaultdict(Counter)
         with tmp.open("w") as out:
             totals = recheck(
-                args.root, args.source, args.target, build, out, sockets=args.sockets
+                args.root,
+                args.source,
+                args.target,
+                build,
+                out,
+                sockets=args.sockets,
+                profiles=profiles,
             )
         tmp.replace(dest)
+        if args.report:
+            matched_report(profiles, dest, args.report, args.root / "matched.csv")
         print(build, totals)

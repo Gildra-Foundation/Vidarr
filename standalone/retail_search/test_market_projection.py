@@ -6,11 +6,21 @@ import unittest
 
 from .hybrid_stats import NAMES, mask
 from .market_metadata import ENGINE
-from .market_projection import attributes
+from .market_projection import attributes, socket_id
 from .market_recheck import recheck
 
 
 class PrimaryProjection(unittest.TestCase):
+    def test_missing_socket_metadata_is_not_zero(self):
+        for value in (None, False, -1, 1.5, 2**32):
+            with self.assertRaises(ValueError):
+                socket_id(
+                    dict(enhancements=dict(status="verified", socketBonusId=value))
+                )
+        self.assertEqual(
+            socket_id(dict(enhancements=dict(status="verified", socketBonusId=0))), 0
+        )
+
     def test_synthetic_components_cannot_feed_two_attributes(self):
         item = {key: 1 << n for n, key in enumerate(NAMES)}
         stats = [0] * 46
