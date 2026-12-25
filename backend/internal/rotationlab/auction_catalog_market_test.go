@@ -6,8 +6,10 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 )
@@ -30,19 +32,20 @@ func TestCatalogMarketMetadata(t *testing.T) {
 	}
 	build := fmt.Sprintf("%x", digest.Sum(nil))
 	admit := variantProbeSlots(3)
-	for _, row := range auctionArmoryControls(t) {
-		t.Run(row.Spec, func(t *testing.T) {
+	// Gear probes require no combat rotation or armory donor.
+	for _, spec := range slices.Sorted(maps.Keys(supportedSpecs)) {
+		t.Run(spec, func(t *testing.T) {
 			admit(t)
 			e := SimCEngine{binary: binary, timeout: time.Minute, limit: make(chan struct{}, 1)}
 			for _, snapshot := range []string{"eu-20261225-0622", "us-20261225-0018"} {
 				t.Run(snapshot, func(t *testing.T) {
-					prefix := filepath.Join(dir, snapshot+"."+row.Spec)
+					prefix := filepath.Join(dir, snapshot+"."+spec)
 					data, err := os.ReadFile(prefix + ".input.json")
 					if err != nil {
 						t.Fatal(err)
 					}
 					var input GearVariantRequest
-					if err = json.Unmarshal(data, &input); err != nil || input.Spec != row.Spec || input.CharacterLevel != 90 || len(input.Variants) == 0 {
+					if err = json.Unmarshal(data, &input); err != nil || input.Spec != spec || input.CharacterLevel != 90 || len(input.Variants) == 0 {
 						t.Fatal("invalid catalog input")
 					}
 					folder := prefix + ".pages"
@@ -110,7 +113,10 @@ func TestCatalogMarketMetadata(t *testing.T) {
 							}
 						}
 					}
-					t.Logf("%s %s total %d rejected %d reused %d", row.Spec, snapshot, len(seen), rejected, reused)
+					if rejected == len(input.Variants) {
+						t.Fatal("no item resolved for this specialization")
+					}
+					t.Logf("%s %s total %d rejected %d reused %d", spec, snapshot, len(seen), rejected, reused)
 				})
 			}
 		})

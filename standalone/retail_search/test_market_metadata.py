@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from .market_metadata import ENGINE, page_status, reconcile
+from .market_metadata import ENGINE, page_status, reconcile, scope_rows
 
 
 class MetadataReplay(unittest.TestCase):
@@ -120,3 +120,14 @@ class MetadataReplay(unittest.TestCase):
         self.assertEqual(read(True), ["pending"])
         with self.assertRaisesRegex(ValueError, "stale probe"):
             read(False)
+
+    def test_metadata_scope_includes_specializations_without_damage_models(self):
+        rows = [
+            dict(spec=spec)
+            for spec in ("holy-paladin", "mistweaver-monk", "holy-priest")
+        ]
+        self.assertEqual(scope_rows(iter(rows), "items"), rows[:2])
+        self.assertEqual(scope_rows(iter(rows), "combat"), rows[2:])
+        self.assertEqual(scope_rows(iter(rows), "all"), rows)
+        with self.assertRaises(ValueError):
+            scope_rows(rows, "partial")

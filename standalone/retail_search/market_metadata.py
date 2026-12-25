@@ -10,7 +10,7 @@ from pathlib import Path
 COVERAGE = (
     Path(__file__).resolve().parents[2] / "docs/gildra-engine/market-role-m42.csv"
 )
-EXCLUDED = {"holy-paladin", "mistweaver-monk"}
+METADATA_ONLY = {"holy-paladin", "mistweaver-monk"}
 ENGINE = "SimulationCraft 1210-01 · 18428cd"
 
 
@@ -69,8 +69,6 @@ def page_status(path, requests, source, build, partial, probe):
 def reconcile(root, build, rows, partial=False):
     batches = {}
     for row in rows:
-        if row["spec"] in EXCLUDED:
-            continue
         key = row["snapshot"] + "." + row["spec"]
         realms = batches.setdefault(key, {})
         realm = int(row["realm"])
@@ -115,25 +113,55 @@ def reconcile(root, build, rows, partial=False):
     return results
 
 
+def scope_rows(rows, scope):
+    if scope not in {"combat", "items", "all"}:
+        raise ValueError("unknown metadata scope")
+    return [
+        row
+        for row in rows
+        if scope == "all" or (row["spec"] in METADATA_ONLY) == (scope == "items")
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
     parser.add_argument("binary", type=Path)
     parser.add_argument("--partial", action="store_true")
+    parser.add_argument(
+        "--scope",
+        choices=("combat", "items", "all"),
+        help="M43 combat controls, item-only controls or all 40",
+    )
     args = parser.parse_args()
+    scope = args.scope or (
+        "all"
+        if any(
+            next(args.root.glob(f"*.{spec}.input.json"), None) for spec in METADATA_ONLY
+        )
+        else "combat"
+    )
     with args.binary.open("rb") as binary:
         build = file_digest(binary, "sha256").hexdigest()
     with COVERAGE.open() as handle:
-        results = reconcile(args.root, build, csv.DictReader(handle), args.partial)
-    if len(results) != 76:
-        raise ValueError("expected both regions for all 38 actors")
+        results = reconcile(
+            args.root, build, scope_rows(csv.DictReader(handle), scope), args.partial
+        )
+    actors = {"combat": 38, "items": 2, "all": 40}[scope]
+    if len(results) != 2 * actors:
+        raise ValueError(f"expected both regions for {actors} actors")
     totals = {
         field: sum((r[field] for r in results), Counter())
         for field in ("variants", "lots")
     }
     name = "progress" if args.partial else "complete"
+    if scope != "combat":
+        name += "-" + scope
     (args.root / (name + ".json")).write_text(
-        json.dumps(dict(build=build, totals=totals, results=results), indent=2) + "\n"
+        json.dumps(
+            dict(build=build, scope=scope, totals=totals, results=results), indent=2
+        )
+        + "\n"
     )
     print(json.dumps(totals))
 

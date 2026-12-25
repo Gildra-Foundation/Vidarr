@@ -168,7 +168,7 @@ function evaluate({ variants, realms }, row, normalize, probes) {
 const actors = process.env.GILDRA_AUCTION_ARMORY_CONTROLS
   ? JSON.parse(readFileSync(process.env.GILDRA_AUCTION_ARMORY_CONTROLS))
   : JSON.parse(gunzipSync(readFileSync("tests/auction/completion/fixtures/role-market-m41.json.gz"))).controls;
-// These two are eligibility-only controls. Their native damage model is unavailable.
+// These two only cover eligibility and native item metadata. Their native damage model is unavailable.
 actors.push(
   { spec: "holy-paladin", id: 65, classId: 2, race: 1 },
   { spec: "mistweaver-monk", id: 270, classId: 10, race: 1 },
@@ -184,7 +184,6 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
   console.log(snapshot, data.variants.size, JSON.stringify(data.realms));
   for (const [i, row] of actors.entries()) {
     if (native) {
-      if (row.id === 65 || row.id === 270) continue;
       const variants = [];
       const result = evaluate(data, row, discoverySlotNormalizer, variants);
       assert.equal(
