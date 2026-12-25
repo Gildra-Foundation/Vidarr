@@ -2743,3 +2743,66 @@ retail-formulas/target/release/examples/market_set <"$M63/input" >"$M63/answers"
 python3 -m retail_search.market_set_projection "$src" "$M63/projection.csv" --answers "$M63/answers"
 cmp "$M63/projection.csv" ../docs/gildra-engine/market-set-projection-m63.csv
 ```
+
+## M64 · потери комплектов и условные эффекты
+
+### Проверка надетых вещей
+
+[Состояния бонусов](market-retained-m64.csv) восстановлены для 58 944 покупок M62. После применения слотов повторно подсчитаны различные оставшиеся ID каждого комплекта с фильтром специализации. Результат совпал с потерями в исходных чеках. У 43 522 покупок боевых профилей и 3696 покупок двух доноров теряется хотя бы один бонус. В этой выборке нет замен оружия, для них нужен отдельный учёт снятия второй руки.
+
+SimC M51 проверил 38 исходных профилей и по одному представителю 815 разных сочетаний специализации и оставшихся комплектных ID. В отчёте JSON проверены покупки и оставшиеся части. Раздел Set Bonus в HTML показывает включённые заклинания. Список активных бонусов совпал во всех 815 случаях. Для проверки состава достаточно двух измеряемых боёв после прогрева. У Holy Paladin и Mistweaver Monk 49 состояний проверены только по таблицам клиента. Отсутствие рыночных бонусов в SimC сохраняется. Проверка состояния не доказывает правильность механики урона.
+
+### Эксперимент с потерями
+
+[Контрольные пары](market-set-response-m64.csv) измеряют отношение DPS исходной экипировки при принудительном отключении всех теряемых бонусов к DPS той же экипировки без переопределений. Для 38 профилей понадобились 127 расчётов по 100 боёв с seed 67143. У каждой пары сверены ID комплектных предметов и список активных бонусов. Совместное отключение двух эффектов считается одним опытом. Зависимость потери от статов новой вещи при переносе множителя не моделируется.
+
+[На 2965 покупках](market-shortlist-m64.csv) после умножения оценок M61 на эти отношения MAE прироста изменилась с 3,771 до 3,761 п.п. Попадания в пятёрку остались 176/182 и 181/182 с базой. Для всех порогов SHA-256 файла adjusted.jsonl равен 05a5635464476c9d1f479a713a4710d049d00a315341a954039906e6f25e3799. [Проверка 659 заданий](market-finalists-m64.csv) с seed 76123 на 750 боях дала [четыре смены выбора](market-finalist-delta-m64.csv) при сравнении с M61. [Повтор на 2000 боях](market-finalist-confirm-m64.csv) при seed 134189 сравнивает зафиксированные решения и базу.
+
+| Специализация и мир США | Первая разница, п.п. | Повтор, п.п. |
+| --- | ---: | ---: |
+| Balance Druid 3693 | +0,432 | −0,356 |
+| Devourer Demon Hunter 11 | +0,803 | −0,072 |
+| Balance Druid 3676 | +0,804 | +0,988 |
+| Feral Druid 3693 | +2,141 | +2,135 |
+
+В двух случаях знак изменился. Для оценки разброса запущены ещё четыре серии с seed 134201, 134213, 134227 и 134239. До проверки на новых данных поправка остаётся экспериментальной. Контрольные симуляции входят в стоимость холодного запуска.
+
+### Дополнительные механики
+
+[Контроль по специализациям](market-actions-m64.csv). Для двух версий клиента совпали 497 строк на сборку с учётом SpellClassOptions и связанных заклинаний. Rust отдельно вычисляет пять условных модификаторов при активном эффекте.
+
+* 58000 увеличивает эффект Holy Shock на 10%. Проверены семейство и пересечение масок родительского заклинания 20473 и полезной нагрузки 25912 и 25914. Урон и лечение получают множитель один раз.
+* 21975 увеличивает максимум энергии на 30. Скорость восстановления не меняется.
+* 143395 уменьшает время до повторного использования Demonic Gateway союзником на 15 с с нижней границей ноль. Связь 111771 и 113942 проверена по данным клиента. Это не прибавка к личному урону.
+* 46832 даёт множитель скорости 1,05. У 70847 для маски школ 127 множитель урона 1,04. Учитывается запись с эффектом 6, два поля без типа эффекта не применяются.
+
+На всех 58 944 чеках сверены контрольные каналы Rust и Python. У 2477 покупок есть хотя бы один такой модификатор. У 1971 покупки остаётся неизвестный эффект, включая 627 с частичным покрытием. Ранее неизвестными были 3821. Эти формулы описывают эффект при активации. Доступность старых бонусов в конкретном бою и взаимодействие с ротацией требуют проверки. Условные множители не включались в отбор M64. В SimC по-прежнему отсутствует поддержка 61 комплекта.
+
+### Повтор M64 из standalone
+
+Пути соответствуют M60–M63. Для HTML требуется локаль en_US. При отсутствии системной локали её можно создать в рабочем каталоге.
+
+```bash
+set -e
+mkdir -p "$M64/locales"
+localedef --no-archive -i en_US -f UTF-8 "$M64/locales/en_US.utf8"
+export LOCPATH="$M64/locales"
+sim="$SIMC51_SOURCE/engine/simc"
+src="$M62/rust.candidates.jsonl"
+python3 -m retail_search.market_retained "$sim" "$W/actors" "$src" "$M64/cache" "$M64/report.csv"
+python3 -m retail_search.market_set_response calibrate "$SIMC51_SOURCE" "$W/actors" "$src" "$M64/control" "$M64/response.csv"
+python3 -m retail_search.market_set_response adjust "$M60" "$M61/scores.txt" "$M64/response.csv" "$M64/scores.txt"
+python3 -m retail_search.market_shortlist select "$M60" "$M64/adjusted.jsonl" --scores "$M64/scores.txt" --diverse
+python3 -m retail_search.market_shortlist report "$M60" "$W/actors" "$M57/fights" "$M64/minimum.csv" --scores "$M64/scores.txt" --diverse
+python3 -m retail_search.market_finalists "$sim" "$M60" "$W/actors" "$M64/adjusted.jsonl" "$M60/finalists" "$M64/finalists.csv"
+python3 -m retail_search.market_finalist_delta "$M60" "$W/actors" "$M60/finalists" "$M61/adjusted.jsonl" "$M64/adjusted.jsonl" "$M64/delta.csv"
+for seed in 134189 134201 134213 134227 134239; do
+  python3 -m retail_search.market_delta_confirm "$sim" "$M60" "$W/actors" "$M61/adjusted.jsonl" "$M64/adjusted.jsonl" "$M64/delta.csv" "$M64/confirm-$seed.csv" --changed --seed "$seed"
+done
+python3 -m retail_search.market_set_actions "$M64/linked" "$M64/generated.rs" --fetch
+cmp "$M64/generated.rs" retail-formulas/market_action_data.rs
+cargo build --manifest-path retail-formulas/Cargo.toml --release --example market_actions
+retail-formulas/target/release/examples/market_actions <"$M63/input" >"$M64/actions"
+python3 -m retail_search.market_action_report "$src" "$M63/answers" "$M64/actions" "$M64/actions.csv"
+cmp "$M64/actions.csv" ../docs/gildra-engine/market-actions-m64.csv
+```
