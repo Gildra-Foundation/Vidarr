@@ -1,0 +1,37 @@
+--- a/engine/report/json/report_json.cpp
++++ b/engine/report/json/report_json.cpp
+@@ -590,6 +590,34 @@
+     if ( p.sim->report_details != 0 )
+     {
+       static_assert( STAT_MAX - STAT_STRENGTH == 46, "Version the applied stat vector when its layout changes" );
++      // Post-bonus DBC records and actual initialized handlers are distinct.
++      // Keep duplicates and order. A handler is not proof of combat accuracy.
++      if ( !item.parsed.special_effects.empty() ||
++           range::any_of( item.parsed.data.effects, []( const auto& e ) { return e.spell_id != 0; } ) )
++      {
++        auto records = slotnode[ "gildra_item_spells_v1" ];
++        records.make_array();
++        for ( const auto& e : item.parsed.data.effects )
++        {
++          if ( !e.spell_id )
++            continue;
++          records.add() = e.spell_id;
++          records.add() = static_cast<int>( e.type );
++          records.add() = static_cast<int>( e.cooldown_group );
++          records.add() = e.cooldown_duration;
++          records.add() = e.cooldown_group_duration;
++        }
++
++        auto handlers = slotnode[ "gildra_item_handlers_v1" ];
++        handlers.make_array();
++        for ( const auto* e : item.parsed.special_effects )
++        {
++          handlers.add() = e->spell_id;
++          handlers.add() = e->trigger_spell_id;
++          handlers.add() = static_cast<int>( e->type );
++          handlers.add() = static_cast<int>( e->source );
++        }
++      }
+       gildra_scaling_inputs( slotnode, item );
+       gildra_drop_curve( slotnode, item );
+       gildra_crafted_symmetry( slotnode, item );

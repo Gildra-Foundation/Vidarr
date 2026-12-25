@@ -65,6 +65,7 @@ type GearVariantMetadata struct {
 	NativeScalingInputsV1   *[4]int                 `json:"nativeScalingInputsV1,omitempty"`
 	AppliedStatsV1          []float64               `json:"appliedStatsV1,omitempty"`
 	NativeIgnoredRingUseV1  *[]int                  `json:"nativeIgnoredRingUseV1,omitempty"`
+	NativeItemEffectsV1     *NativeItemEffects      `json:"nativeItemEffectsV1,omitempty"`
 	NativeNoItemEffects     bool                    `json:"nativeNoItemEffects,omitempty"`
 	Stats                   map[string]float64      `json:"stats"`
 	Weapon                  *GearVariantWeapon      `json:"weapon,omitempty"`
@@ -340,7 +341,8 @@ func parseVariantReport(raw []byte, input GearVariantRequest) (GearVariantRespon
 		result.MetadataVersion = reportVersion
 		if reportVersion == 2 {
 			result.MetadataVersion = 3
-			result.NativeNoItemEffects = string(item["gildra_no_item_effects"]) == "true"
+			result.NativeItemEffectsV1 = parseItemEffects(r.Git, item)
+			result.NativeNoItemEffects = string(item["gildra_no_item_effects"]) == "true" && item["gildra_item_spells_v1"] == nil && item["gildra_item_handlers_v1"] == nil
 			if auditedItemRevision(r.Git) && n("inventory_type") == 11 && string(item["gildra_ignored_ring_use_v1"]) == "true" {
 				bonuses := append([]int{}, v.Change.BonusIDs...)
 				result.NativeIgnoredRingUseV1 = &bonuses
