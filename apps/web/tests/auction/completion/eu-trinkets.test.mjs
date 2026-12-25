@@ -101,3 +101,55 @@ test("native combat confirms lost set action, slot-sensitive activations and pas
     assert.equal(guard.length, spec === 72 ? 13 : 17);
   }
 });
+import { guardedPurchases } from "../../../scripts/replay-auction-trinket-combat.mjs";
+test("the guarded path selects five before loading exhaustive scores and confirms the same purchases", () => {
+  for (const plan of plans) {
+    const fury = plan.input.spec === 72;
+    const { checked, keys, finalists } = guardedPurchases(dir, plan);
+    const verified = trinketScores(dir, plan, "hybrid", keys);
+    assert.equal(verified.size, fury ? 13 : 15);
+    const trial = trinketTrial(dir, plan);
+    const confirmed = trinketScores(dir, plan, "confirm", trial.ranking.keys);
+    for (const [key, v] of verified) assert.deepEqual(v, confirmed.get(key));
+    for (const [key, v] of checked) assert.deepEqual(v, trial.full.get(key));
+    const results = finishTrinkets(trial, confirmed);
+    assert.deepEqual(
+      results.map((r) => [r.rows, r.direct, r.guarded, r.thresholds]),
+      [
+        [98, 35, 35, 35],
+        [82, fury ? 31 : 35, 35, 35],
+        [62, 31, 31, 31],
+        [62, 31, 31, 31],
+      ],
+    );
+    for (const [i, r] of results.entries()) {
+      const { best, control } = finalists[i];
+      assert.equal(best.length, 5);
+      assert.deepEqual(
+        best.map((b) => b.key),
+        trial.ranking.results[i].group.map((b) => b.key),
+      );
+      assert.ok(r.guardedMatch && r.directMatch);
+      if (control === "+") {
+        assert.equal(r.reference.price, 0);
+        assert.ok(r.reference.clear);
+      } else {
+        assert.equal(r.reference.price, r.realm === 1925 ? 12305800 : 8337800);
+        assert.equal(r.reference.gain.toFixed(2), fury ? "5.42" : "6.48");
+        assert.equal(r.reference.clear, false);
+      }
+    }
+    let unequal = 0;
+    for (const [key, s] of trial.full) {
+      const reverse = key.split("+").reverse().join("+");
+      if (
+        plan.input.keys.includes(key) &&
+        key < reverse &&
+        key.split("+").every(Boolean) &&
+        trial.full.get(reverse).dps !== s.dps
+      )
+        unequal++;
+    }
+    assert.equal(unequal, 12);
+  }
+});

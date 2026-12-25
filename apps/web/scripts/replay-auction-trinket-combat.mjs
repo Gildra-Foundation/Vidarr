@@ -8,9 +8,13 @@ import { screenPurchases, rankRings } from "./replay-auction-ring-combat.mjs";
 
 export function trinketScores(dir, plan, stage, keys) {
   const { spec, sha256, profile } = plan.input;
-  const [n, seed] = { screen: [100, 34001], full: [750, 34002], confirm: [2000, 34003], guard: [750, 34002] }[
-    stage
-  ];
+  const [n, seed] = {
+    screen: [100, 34001],
+    full: [750, 34002],
+    confirm: [2000, 34003],
+    guard: [750, 34002],
+    hybrid: [2000, 34003],
+  }[stage];
   const scores = new Map();
   function read(name, expected) {
     const data = JSON.parse(readFileSync(join(dir, "trinkets-" + spec + "." + name + ".json")));
@@ -53,6 +57,28 @@ export function shortlist(plan, screen) {
   ]);
   const guard = [...new Set(scenarios.flatMap((s) => [s.control, ...s.prefixes.at(-1).band]))].sort();
   return { scenarios, guard };
+}
+// This path can run before a full-search archive exists. Controls cost
+// nothing. Purchased rows retain their physical receipts when the same
+// final gear can be reached from two different initial loadouts.
+export function guardedPurchases(dir, plan) {
+  const { scenarios, guard } = shortlist(plan, trinketScores(dir, plan, "screen"));
+  const checked = trinketScores(dir, plan, "guard", guard);
+  const keys = new Set();
+  const finalists = scenarios.map(({ realm, control, rows, prefixes }) => {
+    const available = new Map(rows.map((r) => [r.key, r]));
+    const best = prefixes
+      .at(-1)
+      .band.map((key) => available.get(key))
+      .sort(
+        (a, b) => checked.get(b.key).dps - checked.get(a.key).dps || a.cost - b.cost || a.key.localeCompare(b.key),
+      )
+      .slice(0, 5);
+    keys.add(control);
+    for (const r of best) keys.add(r.key);
+    return { realm, control, best };
+  });
+  return { keys: [...keys].sort(), finalists, checked };
 }
 export function trinketTrial(dir, plan) {
   const screen = trinketScores(dir, plan, "screen");
@@ -115,6 +141,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       const { guard } = shortlist(plan, trinketScores(dir, plan, "screen"));
       write("guard-keys", guard);
       console.log(spec, guard.length);
+      continue;
+    }
+    if (process.argv[2] === "hybrid") {
+      const { keys } = guardedPurchases(dir, plan);
+      write("hybrid-keys", keys);
+      console.log(spec, keys.length);
       continue;
     }
     const trial = trinketTrial(dir, plan);
