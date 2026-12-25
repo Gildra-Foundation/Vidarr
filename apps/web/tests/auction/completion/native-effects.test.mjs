@@ -94,3 +94,42 @@ test("incomplete effects keep lots in the search but prevent full coverage until
   api.refreshAuctionGearDiscovery(d, market([]));
   assert.equal(api.auctionGearDiscoveryCoverage(d).dataComplete, true);
 });
+
+test("rounded zero weapon damage requires a positive sub-half combat budget", () => {
+  const weapon = { minDamage: 0, maxDamage: 0, dps: 0, speedSeconds: 1.8, combatDps: 0.20182 };
+  const variant = (patch) =>
+    resolvedAuctionVariant(
+      offer(),
+      {
+        key: auctionVariantKey(offer()),
+        itemId: offer().itemId,
+        itemClassId: 2,
+        itemLevel: 1,
+        requiredLevel: 25,
+        metadataVersion: 3,
+        stats: {},
+        enhancements: {
+          status: "verified",
+          socketCount: 0,
+          socketColors: [0, 0, 0],
+          socketBonusId: 0,
+          requiredProfessionId: 0,
+          requiredProfessionRank: 0,
+        },
+        nativeNoItemEffects: true,
+        weapon: { ...weapon, ...patch },
+      },
+      engine,
+    ).resolution;
+  assert.deepEqual(variant({}).weapon, weapon);
+  assert.equal(variant({}).nativeWeaponMissing, undefined);
+  for (const patch of [
+    { maxDamage: undefined },
+    { minDamage: null },
+    { combatDps: undefined },
+    { combatDps: 0 },
+    { combatDps: 0.25, speedSeconds: 2 },
+    { dps: 1 },
+  ])
+    assert.equal(variant(patch).nativeWeaponMissing, true);
+});
