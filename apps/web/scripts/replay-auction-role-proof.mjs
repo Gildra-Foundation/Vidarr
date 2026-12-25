@@ -80,3 +80,26 @@ export function checkRoleCoverage(controls, reference) {
   assert.equal(reference.size, 38);
   assert.deepEqual(controls.map((r) => r.spec).sort(), [...reference.keys()].sort());
 }
+
+// Resolve receipts against the source realm, independent of the planner's
+// candidate and purchase objects. Prices are buyouts for the entire lot.
+export function receiptItems(receipt, offers, variantKey, budget) {
+  const keys = receipt.key.split("+");
+  assert.equal(keys.length, 2);
+  assert.ok(keys.some(Boolean));
+  assert.equal(receipt.auctions.length, keys.filter(Boolean).length);
+  assert.equal(new Set(receipt.auctions).size, receipt.auctions.length);
+  let cost = 0;
+  const items = receipt.auctions.map((id) => {
+    const lots = offers.filter((o) => o.auctionId === id);
+    assert.equal(lots.length, 1);
+    const [lot] = lots;
+    assert.ok(lot.quantity >= 1 && Number.isSafeInteger(lot.buyoutCopper) && lot.buyoutCopper > 0);
+    cost += lot.buyoutCopper;
+    return lot;
+  });
+  assert.deepEqual(items.map(variantKey).sort(), keys.filter(Boolean).sort());
+  assert.equal(cost, receipt.copper);
+  assert.ok(cost <= budget);
+  return items.map((o) => o.itemId);
+}

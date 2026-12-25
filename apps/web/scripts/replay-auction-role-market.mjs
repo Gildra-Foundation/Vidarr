@@ -2,6 +2,7 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import {
   measurements,
   confirmedReceipt,
+  receiptItems,
   checkRoleCoverage,
   compareDeckControl,
 } from "./replay-auction-role-proof.mjs";
@@ -27,6 +28,9 @@ const stored =
     : undefined;
 const controls = stored ? stored.controls : read(process.env.GILDRA_AUCTION_ARMORY_CONTROLS);
 const records = {};
+const summary = [
+  "spec,region,realm,offers,configurations,finalists,warning,base_dps,best_finalist_or_base_dps,receipt_dps,gain_pct,copper,auction_ids,item_ids,disagreement,reasons",
+];
 const reference = new Map(
   readFileSync("../../docs/gildra-engine/market-role-m40.csv", "utf8")
     .trim()
@@ -217,6 +221,28 @@ for (const row of controls) {
             dps: score.dps,
           };
       }
+      const r = result.receipt;
+      const itemIds = r ? receiptItems(r, p.region.realms.get(m.realm).offers, auctionVariantKey, 12500000) : [];
+      summary.push(
+        [
+          row.spec,
+          result.region,
+          m.realm,
+          result.offers,
+          result.configs,
+          result.finalists,
+          warning,
+          result.base.toFixed(3),
+          result.best.toFixed(3),
+          r?.dps.toFixed(3),
+          r ? ((r.dps / result.base - 1) * 100).toFixed(4) : "",
+          r?.copper,
+          r?.auctions.join("|"),
+          itemIds.join("|"),
+          !!result.disagreement,
+          result.reasons.join("|"),
+        ].join(","),
+      );
       decisions.push(result);
     }
   }
@@ -238,8 +264,13 @@ if (stage === "pack" || stage === "verify") {
   assert.equal(measured, 38 * 49);
   assert.equal(total, 38 * 7);
   assert.equal(noOffers, 38);
-  if (stage === "pack")
+  const csvPath = "../../docs/gildra-engine/market-role-m41.csv";
+  const csv = summary.join("\n") + "\n";
+  if (stage === "verify") assert.equal(readFileSync(csvPath, "utf8"), csv);
+  if (stage === "pack") {
+    writeFileSync(csvPath, csv);
     writeFileSync(archivePath, gzipSync(JSON.stringify({ sources, controls, records }), { level: 9 }));
+  }
 }
 if (stage !== "prepare")
   console.log(

@@ -4,6 +4,7 @@ import { hash } from "node:crypto";
 import {
   measurements,
   confirmedReceipt,
+  receiptItems,
   compareDeckControl,
   checkRoleCoverage,
 } from "../../../scripts/replay-auction-role-proof.mjs";
@@ -83,4 +84,20 @@ test("M40 checks both positions independently and preserves the model warning", 
   assert.throws(() => compareDeckControl(row, requests.slice(1), scores));
   scores.get("+").dps = 200.00051;
   assert.throws(() => compareDeckControl(row, requests, scores));
+});
+
+test("receipt needs distinct existing auctions, exact variants and the full buyout within budget", () => {
+  const offers = [
+    { auctionId: 1, key: "a", itemId: 123, quantity: 1, buyoutCopper: 400 },
+    { auctionId: 2, key: "b", itemId: 456, quantity: 1, buyoutCopper: 100 },
+  ];
+  const check = (patch = {}, lots = offers, budget = 500) =>
+    receiptItems({ key: "a+b", auctions: [2, 1], copper: 500, ...patch }, lots, (o) => o.key, budget);
+  assert.deepEqual(check(), [456, 123]);
+  assert.deepEqual(check({ key: "+b", auctions: [2], copper: 100 }), [456]);
+  for (const patch of [{ key: "a+c" }, { auctions: [1, 1] }, { auctions: [1, 3] }, { copper: 499 }, { key: "+" }])
+    assert.throws(() => check(patch));
+  assert.throws(() => check({}, offers, 499));
+  assert.throws(() => check({}, [...offers, offers[0]]));
+  assert.throws(() => check({}, [offers[0], { ...offers[1], quantity: 0 }]));
 });
