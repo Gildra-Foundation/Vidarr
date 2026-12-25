@@ -1,4 +1,4 @@
-export type GearPlannerWeapon = { minDamage: number; maxDamage: number; dps: number; speedSeconds: number };
+export type GearPlannerWeapon = { minDamage: number; maxDamage: number; dps: number; combatDps?: number; speedSeconds: number };
 
 /** Display facts for one exact item; never fill scaled values from a base tooltip. */
 export type GearPlannerItemData = {

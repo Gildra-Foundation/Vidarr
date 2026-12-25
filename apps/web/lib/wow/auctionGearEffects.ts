@@ -274,13 +274,14 @@ export function bareWeaponCurveIdentity(option: AuctionGearOption, engine: strin
       e?.status !== "verified" || e.socketCount !== 0 || e.socketColors?.length !== 3 || e.socketColors.some(Boolean) ||
       e.socketBonusId !== 0 || e.requiredProfessionId !== 0 || !w ||
       ![w.minDamage, w.maxDamage, w.dps, w.speedSeconds].every(Number.isFinite) ||
+      (w.combatDps !== undefined && (!Number.isFinite(w.combatDps) || w.combatDps <= 0)) ||
       w.minDamage < 0 || w.maxDamage <= 0 || w.maxDamage < w.minDamage || w.dps <= 0 || w.speedSeconds <= 0 ||
       r.appliedStatsV1?.length !== 46 || !r.appliedStatsV1.every(Number.isSafeInteger)) return;
   const b = v.bonusIds;
   const curveOnly = b?.length === 1 && (b[0] === 13729 || b[0] === 13900);
   if (!curveOnly && !(b?.length === 2 && b[0] === 6652 && b[1] === 13730)) return;
   return ["bare-weapon-curve-v1", c.itemId, c.inventoryType, c.itemSubclassId, v.itemLevel, curveOnly ? 0 : 13730,
-    w.minDamage, w.maxDamage, w.dps, w.speedSeconds, r.appliedStatsV1];
+    w.minDamage, w.maxDamage, w.dps, w.speedSeconds, w.combatDps ?? null, r.appliedStatsV1];
 }
 
 /** On these socketless programs the first list is either a no-op (6652)
@@ -304,6 +305,7 @@ export function indestructibleItemIdentity(option: AuctionGearOption, engine: st
       e.socketColors?.length !== 3 || e.socketColors.some(color => color !== 0) ||
       r.appliedStatsV1?.length !== 46 || !r.appliedStatsV1.every(Number.isSafeInteger)) return;
   if (hand ? !weapon || ![weapon.minDamage, weapon.maxDamage, weapon.dps, weapon.speedSeconds].every(Number.isFinite) ||
+      (weapon.combatDps !== undefined && (!Number.isFinite(weapon.combatDps) || weapon.combatDps <= 0)) ||
       weapon.minDamage < 0 || weapon.maxDamage < weapon.minDamage || weapon.dps <= 0 || weapon.speedSeconds <= 0 : !!weapon) return;
   return ["indestructible-v1", c.itemId, c.inventoryType, c.itemSubclassId, b.slice(1), v.itemLevel,
     auctionNativeItemOptions(v, engine, false, r.nativeContentTuningV1), r.appliedStatsV1, weapon] as const;

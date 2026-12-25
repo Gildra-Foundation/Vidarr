@@ -71,6 +71,8 @@ type GearVariantMetadata struct {
 	Error                   string                  `json:"error,omitempty"`
 }
 type GearVariantWeapon struct {
+	// Before endpoint rounding. DPS remains the player-facing tooltip value.
+	CombatDPS    float64 `json:"combatDps,omitempty"`
 	MinDamage    float64 `json:"minDamage"`
 	MaxDamage    float64 `json:"maxDamage"`
 	DPS          float64 `json:"dps"`
@@ -393,6 +395,7 @@ func parseVariantReport(raw []byte, input GearVariantRequest) (GearVariantRespon
 				// Tooltip DPS uses the resolved damage endpoints, as Blizzard's
 				// preview does. SimC's raw DBC DPS precedes endpoint rounding.
 				// This report conversion does not change any combat mechanics.
+				weapon.CombatDPS = weapon.DPS
 				weapon.DPS = (weapon.MinDamage/2 + weapon.MaxDamage/2) / weapon.SpeedSeconds
 				if validGearVariantWeapon(&weapon) {
 					result.Weapon = &weapon

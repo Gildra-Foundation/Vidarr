@@ -171,3 +171,15 @@ test("only fresh stable receipts collapse indestructible weapons, retaining exac
     assert.equal(prev.result.combinationCount,budgetCopper===15?"9":"4");
   }
 });
+
+test('unrounded combat DPS distinguishes otherwise identical weapon tooltips', () => {
+  const a = offer(11, slots[0], 7), b = offer(12, slots[0], 7, 13900);
+  const weapon = o => o.candidate.variants[0].resolution.weapon;
+  assert.equal(groupKey(a), groupKey(b));
+  weapon(a).combatDps = 16.339;
+  assert.notEqual(groupKey(a), groupKey(b));
+  weapon(b).combatDps = 16.341;
+  assert.notEqual(groupKey(a), groupKey(b));
+  weapon(b).combatDps = 16.339;
+  assert.equal(groupKey(a), groupKey(b));
+});

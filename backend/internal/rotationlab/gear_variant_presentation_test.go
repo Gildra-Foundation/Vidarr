@@ -49,7 +49,7 @@ func TestVariantPresentationWeaponDPSUsesResolvedTooltipDamage(t *testing.T) {
 		t.Fatalf("valid resolved weapon lost: %+v %v", out, err)
 	}
 	weapon := out.Variants[0].Weapon
-	if weapon.MinDamage != 54 || weapon.MaxDamage != 102 || weapon.SpeedSeconds != 3.6 || math.Abs(weapon.DPS-21.666666666666668) > 0.000001 {
+	if weapon.CombatDPS != 21.814189910888672 || weapon.MinDamage != 54 || weapon.MaxDamage != 102 || weapon.SpeedSeconds != 3.6 || math.Abs(weapon.DPS-21.666666666666668) > 0.000001 {
 		t.Fatalf("tooltip weapon facts differ from resolved damage/speed: %+v", weapon)
 	}
 }
