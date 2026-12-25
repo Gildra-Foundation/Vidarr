@@ -101,7 +101,7 @@ test("native combat confirms lost set action, slot-sensitive activations and pas
     assert.equal(guard.length, spec === 72 ? 13 : 17);
   }
 });
-import { guardedPurchases } from "../../../scripts/replay-auction-trinket-combat.mjs";
+import { guardedPurchases, referenceKeys } from "../../../scripts/replay-auction-trinket-combat.mjs";
 test("the guarded path selects five before loading exhaustive scores and confirms the same purchases", () => {
   for (const plan of plans) {
     const fury = plan.input.spec === 72;
@@ -110,6 +110,13 @@ test("the guarded path selects five before loading exhaustive scores and confirm
     assert.equal(verified.size, fury ? 13 : 15);
     const trial = trinketTrial(dir, plan);
     const confirmed = trinketScores(dir, plan, "confirm", trial.ranking.keys);
+    const exactKeys = referenceKeys(plan, trial.full);
+    assert.deepEqual(
+      exactKeys,
+      [...new Set(trial.ranking.results.flatMap((r) => [r.control, ...r.all.map((x) => x.key)]))].sort(),
+    );
+    const reference = trinketScores(dir, plan, "reference", exactKeys);
+    for (const [key, value] of reference) assert.deepEqual(value, confirmed.get(key));
     for (const [key, v] of verified) assert.deepEqual(v, confirmed.get(key));
     for (const [key, v] of checked) assert.deepEqual(v, trial.full.get(key));
     const results = finishTrinkets(trial, confirmed);

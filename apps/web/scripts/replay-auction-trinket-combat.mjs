@@ -14,6 +14,7 @@ export function trinketScores(dir, plan, stage, keys) {
     confirm: [2000, 34003],
     guard: [750, 34002],
     hybrid: [2000, 34003],
+    reference: [2000, 34003],
   }[stage];
   const scores = new Map();
   function read(name, expected) {
@@ -80,6 +81,22 @@ export function guardedPurchases(dir, plan) {
   });
   return { keys: [...keys].sort(), finalists, checked };
 }
+// Cold reference confirmation uses only the top five from 750 iterations.
+// Keep it separate from the union of methods measured for diagnostics.
+export function referenceKeys(plan, full) {
+  const keys = new Set(["+", plan.prior]);
+  for (const m of plan.markets) {
+    for (const rows of [m.rows, m.upgrades]) {
+      const ranked = rows
+        .map((r) => ({ ...r, key: r.combat ?? r.key }))
+        .sort(
+          (a, b) => full.get(b.key).dps - full.get(a.key).dps || a.cost - b.cost || a.key.localeCompare(b.key),
+        );
+      for (const row of ranked.slice(0, 5)) keys.add(row.key);
+    }
+  }
+  return [...keys].sort();
+}
 export function trinketTrial(dir, plan) {
   const screen = trinketScores(dir, plan, "screen");
   const { scenarios, guard } = shortlist(plan, screen);
@@ -141,6 +158,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       const { guard } = shortlist(plan, trinketScores(dir, plan, "screen"));
       write("guard-keys", guard);
       console.log(spec, guard.length);
+      continue;
+    }
+    if (process.argv[2] === "reference") {
+      const keys = referenceKeys(plan, trinketScores(dir, plan, "full"));
+      write("reference-keys", keys);
+      console.log(spec, keys.length);
       continue;
     }
     if (process.argv[2] === "hybrid") {
