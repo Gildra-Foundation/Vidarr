@@ -1,3 +1,4 @@
+import { ringPurchaseIdentity } from "./auctionGearRingMirrors";
 import { commodityQuoteCoverage } from "./auctionGearCost";
 import { openMarketPage, type MarketContinuation } from "./auctionGearMarketCheckpoint";
 import { marketSeeds, newMarketCursor } from "./auctionGearMarketSeeds";
@@ -48,7 +49,18 @@ type MarketRow = AuctionEnhancementStageResult["recommendations"][number];
 
 // Keep the strongest distinct receipts even when several share a gear seed.
 // The unchanged baseline gets its own independent measurement during refinement.
-export function marketDpsShortlist() {
+export function marketDpsShortlist(identity?: (row: MarketRow) => string | undefined) {
+  const identities = new WeakMap<MarketRow,string>();
+  function key(row: MarketRow) {
+    if (!identity) return row.configuration.key;
+    let value = identities.get(row);
+    if (!value) {
+      const purchase = identity(row);
+      value = purchase ? "ring:" + purchase : "config:" + row.configuration.key;
+      identities.set(row,value);
+    }
+    return value;
+  }
   const best: MarketRow[] = [];
   const compare = (a: MarketRow, b: MarketRow) => b.simulation.dps - a.simulation.dps ||
     a.configuration.totalCopper! - b.configuration.totalCopper! ||
@@ -62,11 +74,20 @@ export function marketDpsShortlist() {
       best.splice(index, 1);
     }
     if (best.length === 5 && simulation.dps < best[4].simulation.dps) return;
-    best.push(describe());
+    const candidate = describe();
+    if (identity) {
+      const id = key(candidate);
+      const mirror = best.findIndex(row => key(row) === id);
+      if (mirror >= 0) {
+        if (compare(best[mirror],candidate) <= 0) return;
+        best.splice(mirror,1);
+      }
+    }
+    best.push(candidate);
     best.sort(compare);
     if (best.length > 5) best.pop();
   }
-  return {offer, best};
+  return {offer, best, key};
 }
 
 export async function screenMarket(context: AuctionGearContext, options: AuctionGearOption[],
@@ -83,7 +104,10 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     unique.set(JSON.stringify(ids.slice().sort()), selected);
   }
   const rows: AuctionEnhancementStageResult["recommendations"] = [];
-  const shortlist = context.input.objective === "value" ? undefined : marketDpsShortlist();
+  const bothEmpty = ["FINGER_1","FINGER_2"].every(slot =>
+    !context.currentBySlot.has(slot) && !context.loadout.some(item => item.slotType === slot));
+  const shortlist = context.input.objective === "value" ? undefined :
+    marketDpsShortlist(ringPurchaseIdentity(byId,baseline.engine,context.specId,bothEmpty));
   const session = continuation && shortlist
     ? await openMarketPage(context,options,baseline,signal,continuation,quote) : undefined;
   const pass = session ? session.page.expanding ? "expand" : "sample" : "single";
@@ -236,9 +260,10 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
       if (!row.optionIds.length && !row.configuration.ownedChanges?.length) continue;
       try { assertFreshMarket({sourceUpdatedAt:row.configuration.sourceUpdatedAt ?? ""}); }
       catch { reasons.add("market_unverified"); continue; }
-      const existing = retained.get(row.configuration.key);
+      const id = shortlist.key(row);
+      const existing = retained.get(id);
       if (!existing || row.configuration.totalCopper! < existing.configuration.totalCopper!)
-        retained.set(row.configuration.key, row);
+        retained.set(id, row);
     }
     rows.splice(0,rows.length,...retained.values());
   }

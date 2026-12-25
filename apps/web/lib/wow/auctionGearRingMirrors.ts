@@ -93,3 +93,39 @@ export function auctionRingMirrorOrder(groups: AuctionEffectGroup[][], slots: st
     },
   };
 }
+
+// A shortlist can receive both orientations on different pages. Reuse the
+// native proof for the actual purchased lots, without materializing either axis.
+export function ringPurchaseIdentity(
+  options: ReadonlyMap<string,AuctionGearOption>, engine: string, specId: number, bothEmpty: boolean,
+) {
+  if (specId !== 72 || !ignoresItemContext(engine)) return;
+  const slots = [firstRingSlot, secondRingSlot];
+  const certified = new WeakMap<AuctionGearOption,boolean>();
+  function verified(o: AuctionGearOption) {
+    const known = certified.get(o);
+    if (known !== undefined) return known;
+    const pair = slots.map(slot => options.get([o.auctionId,slot,o.variantKey].join(":")));
+    const ok = pair.includes(o) && pair.every((item,i) => item?.candidate.slotType === slots[i]) &&
+      !!auctionRingMirrorOrder(pair.map(item => [{options:[item!]}]),slots,engine,specId);
+    certified.set(o,ok);
+    return ok;
+  }
+  return (row: import("./auctionGearEnhancementStage").AuctionEnhancedRecommendation) => {
+    const c = row.configuration;
+    if (row.simulation.engine !== engine || row.removedSlots?.length || c.ownedChanges?.length || c.consumables.length ||
+        (c.slots.length !== 2 && !(bothEmpty && c.slots.length === 1)) ||
+        row.optionIds.length !== c.slots.length) return;
+    const selected = row.optionIds.map(id => options.get(id));
+    const seen = new Set<string>();
+    const lots: string[] = [];
+    for (const edit of c.slots) {
+      if (!slots.includes(edit.slotType) || seen.has(edit.slotType) || edit.enchantId || edit.gemIds.some(Boolean)) return;
+      seen.add(edit.slotType);
+      const option = selected.find(o => o?.candidate.slotType === edit.slotType);
+      if (!option || option.variantKey !== edit.variantKey || !verified(option)) return;
+      lots.push(option.auctionId + ":" + option.variantKey);
+    }
+    return JSON.stringify(lots.sort());
+  };
+}
