@@ -112,3 +112,64 @@ class NativeCache(unittest.TestCase):
             final.write_text(json.dumps({**original, **change}))
             with self.assertRaisesRegex(ValueError, "mismatch"):
                 check_repeat(cold, warm)
+
+    def test_exact_probe_never_populates_missing_entries(self):
+        signature = cache.signature(**self.options)
+        keys = {"one": self.key()}
+        with self.assertRaises(cache.IncompleteCoverage):
+            cache.execute(self.path, signature, keys, cache.require_cached)
+        with sqlite3.connect(self.path) as db:
+            self.assertEqual(
+                db.execute("SELECT COUNT(*) FROM measurements").fetchone()[0], 0
+            )
+        cache.execute(self.path, signature, keys, lambda pending: {"one": self.score})
+        self.assertEqual(
+            cache.execute(self.path, signature, keys, cache.require_cached),
+            ({"one": self.score}, 0),
+        )
+
+    def test_adaptive_rechecks_finalists_even_with_full_coverage(self):
+        from .modern_trinkets import adaptive_pass
+
+        for miss in (None, "full", "retained-full"):
+            seen = []
+
+            def run(stage, *, cache_only=False):
+                self.assertEqual(cache_only, stage in ("full", "retained-full"))
+                seen.append(stage)
+                if stage == miss:
+                    raise cache.IncompleteCoverage
+
+            def web(script, stage):
+                self.assertEqual(script, "trinket-combat")
+                seen.append("plan-" + stage)
+
+            self.assertEqual(adaptive_pass(run, web), "selected" if miss else "oracle")
+            probe = ["full"] if miss == "full" else ["full", "retained-full"]
+            self.assertEqual(
+                seen,
+                probe
+                + (
+                    [
+                        "screen",
+                        "retained-screen",
+                        "plan-guard",
+                        "guard",
+                        "plan-fill",
+                        "fill",
+                        "plan-selected",
+                        "selected",
+                    ]
+                    if miss
+                    else ["plan-oracle", "oracle"]
+                ),
+            )
+
+    def test_adaptive_propagates_corrupt_measurement(self):
+        from .modern_trinkets import adaptive_pass
+
+        def fail(stage, **options):
+            raise ValueError("invalid score")
+
+        with self.assertRaisesRegex(ValueError, "invalid score"):
+            adaptive_pass(fail, self.fail)

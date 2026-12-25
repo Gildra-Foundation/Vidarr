@@ -1,4 +1,8 @@
-import { compareTrinketDecisions, distinctFinalists } from "./replay-auction-trinket-finalists.mjs";
+import {
+  compareTrinketDecisions,
+  distinctFinalists,
+  replayTrinketDecision,
+} from "./replay-auction-trinket-finalists.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -228,6 +232,26 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
     const write = (name, keys) =>
       writeFileSync(join(dir, "trinkets-" + spec + "." + name + ".json"), JSON.stringify(keys));
+    if (["finish-oracle", "finish-selected"].includes(process.argv[2])) {
+      const stage = process.argv[2].slice(7);
+      let finalists, checked;
+      if (stage === "oracle") {
+        checked = trinketScores(dir, plan, "full");
+        finalists = distinctFinalists(plan, shortlist(plan, checked).scenarios, checked, false);
+      } else {
+        ({ selected: finalists, checked } = selectDistinct(dir, plan));
+      }
+      const frozen = JSON.parse(readFileSync(join(dir, "trinkets-" + spec + "." + stage + "-keys.json")));
+      assert.deepEqual(finalists.keys, frozen);
+      const confirmed = trinketScores(dir, plan, stage, frozen);
+      const decisions = [];
+      for (const group of finalists.results) {
+        const decision = await replayTrinketDecision(region, plan, group, checked, confirmed);
+        decisions.push({ realm: group.realm, control: group.control, ...decision });
+      }
+      write("decisions", decisions);
+      continue;
+    }
     if (process.argv[2] === "fill") {
       const { fill } = distinctBand(plan, trinketScores(dir, plan, "screen"));
       write("fill-keys", fill);

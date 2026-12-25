@@ -150,7 +150,7 @@ def group_loadouts(keys, variants):
     return groups
 
 
-def combat(binary, profile, root, spec, stage, *, allow_cache=True):
+def combat(binary, profile, root, spec, stage, *, allow_cache=True, cache_only=False):
     data = json.loads((root / f"trinkets-{spec}.input.json").read_bytes())
     proof = data.pop("sha256")
     if (
@@ -314,6 +314,10 @@ def combat(binary, profile, root, spec, stage, *, allow_cache=True):
             return dict(pool.map(sample, requests))
 
     cache = os.environ.get("GILDRA_TRINKET_CACHE")
+    if cache_only and (
+        not allow_cache or not cache or stage not in ("full", "retained-full")
+    ):
+        raise ValueError("coverage probe requires the full-pass cache")
     if allow_cache and cache and stage in native_cache.PHASES:
         signature = native_cache.signature(
             native_cache.engine_id(binary),
@@ -337,7 +341,12 @@ def combat(binary, profile, root, spec, stage, *, allow_cache=True):
             if len(proofs) != 1:
                 raise ValueError("inconsistent validation for native aliases")
             identities[request] = proofs.pop()
-        measured, calls = native_cache.execute(cache, signature, identities, evaluate)
+        measured, calls = native_cache.execute(
+            cache,
+            signature,
+            identities,
+            native_cache.require_cached if cache_only else evaluate,
+        )
     else:
         measured, calls = evaluate(groups), len(groups)
     scores = {
@@ -354,7 +363,7 @@ def combat(binary, profile, root, spec, stage, *, allow_cache=True):
     )
 
 
-def run(binary, source, root, spec, stage, *, allow_cache=True):
+def run(binary, source, root, spec, stage, *, allow_cache=True, cache_only=False):
     start = perf_counter()
     name, digest = PROFILES[spec]
     profile = source / "profiles/MID2" / name
@@ -363,7 +372,15 @@ def run(binary, source, root, spec, stage, *, allow_cache=True):
     if stage == "effects":
         record = inspect_effects(binary, source, profile, root, spec)
     else:
-        record = combat(binary, profile, root, spec, stage, allow_cache=allow_cache)
+        record = combat(
+            binary,
+            profile,
+            root,
+            spec,
+            stage,
+            allow_cache=allow_cache,
+            cache_only=cache_only,
+        )
     record.update(
         itemNames="dbc", profile=digest, spec=spec, revision=MANIFEST["revision"]
     )

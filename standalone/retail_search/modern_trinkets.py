@@ -10,7 +10,7 @@ import sys
 from time import perf_counter
 
 from .trinket_replay import run
-from .native_cache import PHASES
+from .native_cache import PHASES, IncompleteCoverage
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "apps/web"
@@ -40,7 +40,24 @@ def check_repeat(cold, warm):
     return rows
 
 
-def compare(snapshot, work, repeat_from=None):
+def adaptive_pass(simulate, web):
+    # Probe every profile before committing to a single selection strategy.
+    try:
+        for stage in ("full", "retained-full"):
+            simulate(stage, cache_only=True)
+    except IncompleteCoverage:
+        for stage in ("screen", "retained-screen"):
+            simulate(stage)
+        stages = ("guard", "fill", "selected")
+    else:
+        stages = ("oracle",)
+    for stage in stages:
+        web("trinket-combat", stage)
+        simulate(stage)
+    return stages[-1]
+
+
+def compare(snapshot, work, repeat_from=None, adaptive=False):
     binary = Path(os.environ["GILDRA_ROTATION_SIMC"]).resolve(strict=True)
     source = Path(os.environ["SIMC_SOURCE"]).resolve(strict=True)
     archive = WEB / "tests/auction/completion/fixtures" / snapshot
@@ -72,7 +89,7 @@ def compare(snapshot, work, repeat_from=None):
             check=True,
         )
 
-    def simulate(stage):
+    def simulate(stage, *, cache_only=False):
         for spec in (72, 251):
             # A new snapshot gets an independent, uncached reference pass.
             allow_cache = snapshot != HOLDOUT or stage in (
@@ -81,7 +98,15 @@ def compare(snapshot, work, repeat_from=None):
                 "guard",
                 "fill",
             )
-            run(binary, source, work, spec, stage, allow_cache=allow_cache)
+            run(
+                binary,
+                source,
+                work,
+                spec,
+                stage,
+                allow_cache=allow_cache,
+                cache_only=cache_only,
+            )
 
     mode = "tarot" if env.get("GILDRA_TAROT_CONTROL") else "base"
     if env.get("GILDRA_SCALED_TRINKETS") in ("1", "legacy"):
@@ -142,6 +167,13 @@ def compare(snapshot, work, repeat_from=None):
         print(label, elapsed, flush=True)
         return elapsed
 
+    if adaptive:
+        final = adaptive_pass(simulate, web)
+        web("trinket-combat", "finish-" + final)
+        report = dict(final=final, seconds=perf_counter() - start)
+        (work / "adaptive.json").write_text(json.dumps(report, indent=2) + "\n")
+        print(report, flush=True)
+        return
     # Freeze and remeasure distinct finalists before exhaustive data exists.
     short = branch("shortlist", "screen", ("guard", "fill", "selected"))
     full = branch("exhaustive", "full", ("oracle",))
@@ -161,7 +193,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("snapshot", choices=SNAPSHOTS)
     p.add_argument("work", type=Path)
-    p.add_argument("--repeat-from", type=Path)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--repeat-from", type=Path)
+    mode.add_argument(
+        "--adaptive-from",
+        type=Path,
+        help="reuse metadata, probe exact coverage and run one selection path",
+    )
     args = p.parse_args()
     subprocess.run(
         [
@@ -173,4 +211,9 @@ if __name__ == "__main__":
         ],
         check=True,
     )
-    compare(args.snapshot, args.work, args.repeat_from)
+    compare(
+        args.snapshot,
+        args.work,
+        args.repeat_from or args.adaptive_from,
+        adaptive=args.adaptive_from is not None,
+    )

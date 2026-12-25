@@ -85,3 +85,13 @@ def execute(path, signature, keys, evaluate):
             )
         results.update(fresh)
         return results, len(pending)
+
+
+class IncompleteCoverage(Exception):
+    """At least one exact measurement would require a live simulation."""
+
+
+def require_cached(pending):
+    if pending:
+        raise IncompleteCoverage
+    return {}
