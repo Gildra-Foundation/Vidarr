@@ -89,3 +89,91 @@ mod tests {
         assert!(pve(55564, 91).is_err());
     }
 }
+
+/// Apply a term only when the corresponding set is active in the encounter.
+/// Activation of legacy PvP sets on live servers is still unverified.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum ActionTerm {
+    MaxEnergy(f64),
+    HastePercent(f64),
+    HolyShockPercent(f64),
+    DamagePercent(f64),
+    GatewaySeconds(f64),
+}
+include!("market_action_data.rs");
+
+/// Modifiers on final combat events. Callers must deduplicate active spell IDs
+/// and keep unsupported effects in their fallback list.
+#[derive(Default, Debug)]
+pub struct ActionBonuses {
+    energy: f64,
+    haste: f64,
+    shock: f64,
+    damage: f64,
+    gateway: f64,
+}
+
+impl ActionBonuses {
+    pub fn add(&mut self, term: ActionTerm) {
+        match term {
+            ActionTerm::MaxEnergy(x) => self.energy += x,
+            ActionTerm::HastePercent(x) => self.haste += x,
+            ActionTerm::HolyShockPercent(x) => self.shock += x,
+            ActionTerm::DamagePercent(x) => self.damage += x,
+            ActionTerm::GatewaySeconds(x) => self.gateway += x,
+        }
+    }
+
+    pub fn energy_cap(&self, base: f64) -> f64 {
+        base + self.energy
+    }
+    pub fn haste_multiplier(&self) -> f64 {
+        1. + self.haste / 100.
+    }
+    pub fn damage_multiplier(&self, spell: u32, school_mask: u32) -> f64 {
+        let generic = if school_mask & 127 != 0 {
+            1. + self.damage / 100.
+        } else {
+            1.
+        };
+        // The parent cast carries no damage. Apply the bonus once to the payload.
+        if spell == 25912 {
+            generic * (1. + self.shock / 100.)
+        } else {
+            generic
+        }
+    }
+    pub fn healing_multiplier(&self, spell: u32) -> f64 {
+        if spell == 25914 {
+            1. + self.shock / 100.
+        } else {
+            1.
+        }
+    }
+    pub fn ally_gateway_lockout(&self, seconds: f64) -> f64 {
+        (seconds - self.gateway).max(0.)
+    }
+}
+
+#[cfg(test)]
+mod action_tests {
+    use super::*;
+    #[test]
+    fn modifiers_are_scoped_to_payloads() {
+        let mut b = ActionBonuses::default();
+        for id in [21975, 46832, 58000, 70847, 143395] {
+            b.add(action_term(id).unwrap());
+        }
+        assert_eq!(b.energy_cap(100.), 130.);
+        assert_eq!(b.haste_multiplier(), 1.05);
+        assert_eq!(b.damage_multiplier(20473, 2), 1.04);
+        assert_eq!(b.damage_multiplier(25912, 2), 1.04 * 1.1);
+        assert_eq!(b.damage_multiplier(25914, 2), 1.04);
+        assert_eq!(b.damage_multiplier(42, 0), 1.);
+        assert_eq!(b.healing_multiplier(25914), 1.1);
+        assert_eq!(b.healing_multiplier(25912), 1.);
+        assert_eq!(b.ally_gateway_lockout(90.), 75.);
+        assert_eq!(b.ally_gateway_lockout(10.), 0.);
+        assert!(action_term(131633).is_none());
+    }
+}

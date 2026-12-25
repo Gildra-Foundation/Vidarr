@@ -41,8 +41,11 @@ def native(source):
     return names
 
 
-def fetch(output):
-    ids = ",".join(str(i) for i in sorted({x[2] for x in thresholds()}))
+def fetch(output, *, linked=()):
+    if any(type(x) is not int or x <= 0 for x in linked):
+        raise ValueError("invalid linked ID")
+    ids = ",".join(str(i) for i in sorted({x[2] for x in thresholds()} | set(linked)))
+    extra = ",'SpellClassOptions'" if linked else ""
     sql = f"""BEGIN READ ONLY; SET LOCAL statement_timeout='600s';
 SELECT json_build_array(b.version,r.table_name,r.source_artifact_id,r.payload)
 FROM game_builds b CROSS JOIN unnest(ARRAY[{ids}]::bigint[]) AS wanted(id)
@@ -51,7 +54,7 @@ CROSS JOIN LATERAL (
  WHERE build_id=b.id AND table_name IN ('SpellName','Spell') AND locale='en_US' AND row_id=wanted.id
  UNION ALL
  SELECT table_name,source_artifact_id,payload FROM catalog_db2_rows
- WHERE build_id=b.id AND table_name IN ('SpellEffect','SpellMisc','SpellLevels','SpellAuraOptions','SpellScaling')
+ WHERE build_id=b.id AND table_name IN ('SpellEffect','SpellMisc','SpellLevels','SpellAuraOptions','SpellScaling'{extra})
  AND locale='en_US' AND payload ? 'SpellID' AND NULLIF(payload->>'SpellID','')::bigint=wanted.id
  OFFSET 0
 ) r WHERE b.product_id=1 AND b.version IN ('{BUILDS[0]}','{BUILDS[1]}');
@@ -68,7 +71,7 @@ COMMIT;"""
     tmp.replace(output)
 
 
-def load(path):
+def load(path, *, linked=()):
     tables = {b: {} for b in BUILDS}
     sources = {}
     with path.open() as f:
@@ -82,13 +85,13 @@ def load(path):
                 raise ValueError("ambiguous client source")
             tables[build][key] = row
     data = tables[BUILDS[0]]
-    if data != tables[BUILDS[1]] or len(data) != 442:
+    if data != tables[BUILDS[1]] or len(data) != (497 if linked else 442):
         raise ValueError("incomplete or conflicting client records")
     spells = defaultdict(lambda: defaultdict(list))
     for (table, i), r in sorted(data.items()):
         spell = i if table in ("SpellName", "Spell") else int(r["SpellID"])
         spells[spell][table].append(r)
-    if spells.keys() != {r[2] for r in thresholds()}:
+    if spells.keys() != {r[2] for r in thresholds()} | set(linked):
         raise ValueError("unknown spell")
     return spells
 
