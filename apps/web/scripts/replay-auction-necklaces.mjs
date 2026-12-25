@@ -31,17 +31,39 @@ async function capture(dir, region, ids) {
     await connectDev();
   }
   const token = await auctionApplicationToken();
-  const known = new Map(read(archive, "references").map((r) => [r.offer.itemId, r]));
-  const missing = [...ids].filter((id) => !known.has(id));
-  for (let i = 0; i < missing.length; i += 64) {
-    const part = await getAuctionItemReferences(
-      missing.slice(i, i + 64),
-      region.manifest.region,
-      token,
-      new AbortController().signal,
-    );
-    for (const [id, ref] of part) known.set(id, ref);
+  const known = new Map(
+    read(archive, "references")
+      .filter((r) => ids.has(r.offer.itemId))
+      .map((r) => [r.offer.itemId, r]),
+  );
+  // Isolate an unavailable reference without treating failed requests as verified.
+  const failed = [];
+  async function captureBatch(batch) {
+    try {
+      const part = await getAuctionItemReferences(
+        batch,
+        region.manifest.region,
+        token,
+        new AbortController().signal,
+      );
+      for (const [id, ref] of part) known.set(id, ref);
+    } catch (error) {
+      if (error.message !== "item_reference_unavailable") throw error;
+      if (batch.length === 1) {
+        failed.push(batch[0]);
+        return;
+      }
+      const mid = Math.floor(batch.length / 2);
+      await captureBatch(batch.slice(0, mid));
+      await captureBatch(batch.slice(mid));
+    }
   }
+  const missing = [...ids].filter((id) => !known.has(id));
+  for (let i = 0; i < missing.length; i += 16) {
+    await captureBatch(missing.slice(i, i + 16));
+    if (failed.length > 8) throw Error("item_reference_service_unavailable");
+  }
+  if (failed.length) console.warn({ failed });
   const refs = [...ids].map((id) => known.get(id)).filter(Boolean);
   save(dir, "neck.references", refs);
   console.log({ ids: ids.size, refs: refs.length });
