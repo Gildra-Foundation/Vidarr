@@ -21,7 +21,11 @@ def classify(request, result):
     ):
         raise ValueError("variant identity mismatch")
     if result.get("error"):
-        if result.get("itemLevel", 0) > 1000:
+        if result.get("itemLevel", 0) > 1000 or (
+            result["error"] == "item_variant_unverified"
+            and result.get("metadataVersion") == 3
+            and result.get("itemLevel", 1) <= 0
+        ):
             return "invalid_level"
         return "native_error"
     if (

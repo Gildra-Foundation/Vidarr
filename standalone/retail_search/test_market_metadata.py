@@ -89,3 +89,17 @@ class MetadataReplay(unittest.TestCase):
         self.assertEqual(
             reconcile(self.root, "binary", self.rows)[0]["lots"], dict(invalid_level=3)
         )
+
+    def test_native_zero_level_is_distinct_from_failed_probe(self):
+        self.item.update(error="item_variant_unverified", itemLevel=0)
+        self.save()
+        self.assertEqual(
+            reconcile(self.root, "binary", self.rows)[0]["variants"],
+            dict(invalid_level=1),
+        )
+        self.item.update(error="probe_failed")
+        self.save()
+        self.assertEqual(
+            reconcile(self.root, "binary", self.rows)[0]["variants"],
+            dict(native_error=1),
+        )
