@@ -128,17 +128,20 @@ def simulate(binary, actors, case):
     args = case["args"]
     if args[0] != "armory.simc":
         raise ValueError("unexpected actor input")
+    changes = case.get("changes")
+    if changes is None:
+        changes = [case["change"]] if case["change"] else []
     with tempfile.TemporaryDirectory() as tmp:
         cmd = [
             binary,
             actors / spec / args[0],
-            *([case["change"]] if case["change"] else []),
+            *changes,
             *args[1:],
             f"seed={SEED}",
         ]
         result = subprocess.run(cmd, cwd=tmp, capture_output=True, timeout=120)
         if result.returncode:
-            raise ValueError(f"{spec} {case['change']}: {result.stderr[-350:]}")
+            raise ValueError(f"{spec} {changes}: {result.stderr[-350:]}")
         data = json.loads((Path(tmp) / "report.json").read_bytes())
     sim = data["sim"]
     opts = sim["options"]
