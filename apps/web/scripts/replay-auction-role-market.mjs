@@ -12,7 +12,8 @@ import { distinctFinalists, replayTrinketDecision } from "./replay-auction-trink
 import { screenPurchases } from "./replay-auction-ring-combat.mjs";
 import assert from "node:assert/strict";
 import { hash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { controlBuild } from "./replay-auction-control-pages.mjs";
 import { join } from "node:path";
 import { readMarket } from "./replay-auction-region.mjs";
 import { catalogRestrictions, classifyJewelry, context } from "./replay-auction-necklaces.mjs";
@@ -22,6 +23,22 @@ import { scaledTrinketVariant } from "../lib/wow/auctionTrinketBudget.ts";
 
 const dir = process.env.GILDRA_ROLE_MARKET,
   stage = process.argv[2];
+// M47 compares both sides on one binary. Revision alone does not identify
+// local DBC patches. Keep M41 untouched and check its scores independently.
+const auditBuild = ["holdout", "audit"].includes(stage)
+  ? await controlBuild(process.env.GILDRA_ROTATION_SIMC)
+  : undefined;
+if (auditBuild) {
+  for (const path of [dir, join(dir, "confirmed")]) {
+    const file = join(path, "build.sha256");
+    if (stage === "holdout" && !existsSync(file)) {
+      mkdirSync(path, { recursive: true });
+      assert.ok(!readdirSync(path).some((f) => /\.(?:confirm|holdout)\.json$/.test(f)));
+      writeFileSync(file, auditBuild + "\n", { flag: "wx" });
+    }
+    assert.equal(readFileSync(file, "utf8").trim().split(/\s+/)[0], auditBuild);
+  }
+}
 const read = (file) => JSON.parse(readFileSync(file));
 const archivePath = join("tests/auction/completion/fixtures", "role-market-m41.json.gz");
 const stored = ["verify", "holdout", "audit"].includes(stage)
@@ -194,7 +211,9 @@ for (const row of controls) {
     assert.equal(extra.requests.length + checked.size - 1, requests.length);
     if (stage === "audit") {
       const remaining = measurements(read(file("holdout")), "confirm", extra);
-      const scores = completedConfirmations(checked, remaining, requests);
+      const repeated = measurements(read(join(dir, "confirmed", row.spec + ".confirm.json")), "confirm", confirm);
+      assert.deepEqual(repeated, checked, "finalist scores changed since M41: " + row.spec);
+      const scores = completedConfirmations(repeated, remaining, requests);
       const decisions = loadPhase("decisions");
       const audits = plans.flatMap((p) =>
         p.groups.map((group, i) => {
@@ -209,10 +228,11 @@ for (const row of controls) {
         }),
       );
       assert.equal(audits.length, 7);
-      writeFileSync(file("audit"), JSON.stringify(audits, null, 2) + "\n");
+      writeFileSync(file("audit"), JSON.stringify({ build: auditBuild, spec: row.spec, audits }, null, 2) + "\n");
       console.log(row.spec, audits.filter((a) => a.hit).length, audits.filter((a) => a.offers).length);
       continue;
     }
+    writeFileSync(join(dir, "confirmed", row.spec + ".confirm-input.json"), JSON.stringify(confirm));
     writeFileSync(file("holdout-input"), JSON.stringify(extra));
     console.log(row.spec, extra.requests.length - 1);
     continue;
