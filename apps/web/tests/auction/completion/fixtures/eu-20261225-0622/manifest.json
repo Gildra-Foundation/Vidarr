@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "region": "eu",
+  "files": [
+    {
+      "id": null,
+      "sourceUpdatedAt": "2026-12-25T06:22:37.000Z",
+      "capturedAt": "2026-12-25T06:32:55.138Z",
+      "rows": 176734,
+      "sha256": "7287c74a236ef569c6c5068e0634f13ea769de4a2bb6405e463d7bee88c15468"
+    },
+    {
+      "id": 1925,
+      "sourceUpdatedAt": "2026-12-25T06:22:37.000Z",
+      "capturedAt": "2026-12-25T06:32:55.593Z",
+      "rows": 14446,
+      "sha256": "0a6de3921efa761dd7993971ef4bf383acbd909c600d95f092792cee12b11ab8"
+    },
+    {
+      "id": 1403,
+      "sourceUpdatedAt": "2026-12-25T06:22:37.000Z",
+      "capturedAt": "2026-12-25T06:32:57.062Z",
+      "rows": 57644,
+      "sha256": "f3ea14788bcc7d27b522a98043199a2593cbb4ddedcd80ac0736d0f7da945f44"
+    }
+  ]
+}
