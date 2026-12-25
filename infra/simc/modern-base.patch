@@ -1,0 +1,22 @@
+--- a/engine/item/item.cpp
++++ b/engine/item/item.cpp
+@@ -2226,3 +2226,18 @@ bool item_t::download_item( item_t& item )
+   // Starting with the Midnight expansion, item squishes need to be applied to any old item in the game.
+-  if ( !item.parsed.has_midnight_scaling )
++  // The local DBC omits ExpansionID. Keep the existing level only for
++  // verified modern templates (see verify-modern-base.py). No ID range
++  // heuristic, forced ilevel or synthetic bonus on a player's item.
++  const auto& p = item.parsed;
++  const auto& d = p.data;
++  const bool modern_base =
++      success && item.source_str == "Local" && !item.player->dbc->ptr &&
++      p.bonus_id.empty() && p.crafted_stat_mod.empty() && !p.drop_level &&
++      !p.content_tuning_id && !p.redirect_item_id && !d.id_curve &&
++      d.inventory_type == INVTYPE_TRINKET && d.item_class == ITEM_CLASS_ARMOR &&
++      (
++        ( d.id == 245855 && d.level == 220 && d.req_level == 90 ) ||
++        ( d.id == 265027 && d.level == 100 && d.req_level == 78 ) ||
++        ( d.id == 274893 && d.level == 100 && d.req_level == 80 )
++      );
++  if ( !p.has_midnight_scaling && !modern_base )
+     item.parsed.data.level = as<int>( util::round( item_database::curve_point_value( *item.player->dbc, SQUISH_CURVE_MIDNIGHT, item.parsed.data.level ) ) );

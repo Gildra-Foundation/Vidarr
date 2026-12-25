@@ -38,6 +38,10 @@ build_simc() {
       touch patched
     )
   fi
+  # Also upgrade existing pinned checkouts with the previous patched marker.
+  if [ "$name" = simc ] && ! git -C "$tree" apply --reverse --check --quiet "$root/infra/simc/modern-base.patch"; then
+    git -C "$tree" apply "$root/infra/simc/modern-base.patch"
+  fi
   make -C "$tree/engine" release -j"${JOBS:-3}" SC_NO_NETWORKING=1
   cp "$tree/engine/simc" "$out/$name"
   if [ "$name" = simc ]; then

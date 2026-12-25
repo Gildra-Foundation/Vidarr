@@ -100,8 +100,8 @@ class TrinketScaling(unittest.TestCase):
                     self.assertTrue(buffs)
                     return score, buffs
 
-                plain = sample("", 48, 9)
+                plain = sample("", 220, 62)
                 corrected = sample(",ilevel=" + match[1], 220, 62)
                 independent = sample(",bonus_id=13669", 220, 62)
                 self.assertEqual(corrected, independent)
-                self.assertNotEqual(plain[0]["dps"], corrected[0]["dps"])
+                self.assertEqual(plain, corrected)
