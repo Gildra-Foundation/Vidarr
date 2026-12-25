@@ -157,3 +157,26 @@ func TestFrostDeathKnightWeaponProbes(t *testing.T) {
 		}
 	}
 }
+
+// Stormwatcher allocates intellect twice (2 + 8 at item level 13).
+// The JSON report used to keep only the second allocation.
+func TestAuctionRepeatedItemStat(t *testing.T) {
+	binary := os.Getenv("GILDRA_ROTATION_SIMC")
+	if binary == "" {
+		t.Skip("requires patched SimC")
+	}
+	engine := SimCEngine{binary: binary, timeout: time.Minute, limit: make(chan struct{}, 1)}
+	req := GearVariantRequest{Spec: "frost-mage", CharacterLevel: 90, Variants: []GearVariantInput{
+		{Key: "stormwatcher", Change: GearChange{Slot: "main_hand", ItemID: 207559}},
+		{Key: "wand", Change: GearChange{Slot: "main_hand", ItemID: 164351}},
+	}}
+	result, err := engine.ResolveGearVariants(context.Background(), req)
+	if err != nil || len(result.Variants) != 2 {
+		t.Fatal(err)
+	}
+	for i, v := range result.Variants {
+		if v.Error != "" || v.Key != req.Variants[i].Key || v.ItemID != req.Variants[i].Change.ItemID || v.Stats["intellect"] != []float64{10, 17}[i] || v.Stats["stamina"] != []float64{3, 4}[i] {
+			t.Fatalf("probe %d: %+v", i, v)
+		}
+	}
+}

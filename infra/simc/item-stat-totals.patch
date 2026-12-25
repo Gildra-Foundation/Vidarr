@@ -1,0 +1,23 @@
+--- a/engine/report/json/report_json.cpp
++++ b/engine/report/json/report_json.cpp
+@@ -641,10 +641,13 @@
+-    for ( size_t i = 0; i < std::size( item.parsed.data.stat_type_e ); i++ )
++    // The DBC can allocate several independently rounded components to
++    // one stat. Match item_t::decode_stats without including gems or enchants.
++    std::array<int, STAT_MAX> totals{};
++    for ( size_t i = 0; i < std::size( item.parsed.data.stat_type_e ); ++i )
+     {
+-      auto val = item.stat_value( i );
+-      if ( val <= 0 )
+-      {
+-        continue;
+-      }
+-      slotnode[ util::stat_type_string( item.stat( i ) ) ] = val;
++      const auto val = item.stat_value( i );
++      if ( val > 0 )
++        totals[ item.stat( i ) ] += val;
+     }
++    for ( stat_e stat = STAT_NONE; stat < STAT_MAX; ++stat )
++      if ( totals[ stat ] > 0 )
++        slotnode[ util::stat_type_string( stat ) ] = totals[ stat ];
+   }
