@@ -256,13 +256,39 @@ func TestNeckConfirmation(t *testing.T)   { confirmRegionalScores(t, "neck", fal
 
 func TestNeckIndependent(t *testing.T) { confirmRegionalScores(t, "neck", true) }
 func confirmRegionalScores(t *testing.T, name string, independent bool) {
+	output := name
+	if independent {
+		output += ".independent"
+	}
+	regionScores(t, name, "finalists", output+".confirm", auctionConfirmPrecision, independent)
+}
+
+// Separate processes allow the cold replay to reveal only the current stage's
+// requested scores. No finalist or oracle results are passed into screening.
+func TestRegionColdStage(t *testing.T) {
+	stage := os.Getenv("GILDRA_COLD_STAGE")
+	if stage == "" {
+		t.Skip("requires a cold replay stage")
+	}
+	precision, ok := map[string]string{
+		"probe": auctionCandidatePrecision, "retry": auctionCandidatePrecision, "screen": auctionCandidatePrecision,
+		"short": auctionFinalistPrecision, "oracle": auctionFinalistPrecision,
+		"confirm": auctionConfirmPrecision, "oracleconfirm": auctionConfirmPrecision,
+	}[stage]
+	if !ok {
+		t.Fatal("invalid replay stage")
+	}
+	regionScores(t, "cold", stage+".keys", stage+".scores", precision, false)
+}
+
+func regionScores(t *testing.T, name, request, output, precision string, independent bool) {
 	binary, dir := os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_REGION_REPLAY")
 	if binary == "" || dir == "" {
 		t.Skip("requires prepared regional finalists and native SimC")
 	}
 	fixture, actor := readEversongInput(t, dir, name)
 	engine := SimCEngine{binary: binary, auctionBinary: binary, iterations: 100, timeout: 180 * time.Second, limit: make(chan struct{}, 5)}
-	raw, err := os.ReadFile(filepath.Join(dir, "finalists.json"))
+	raw, err := os.ReadFile(filepath.Join(dir, request+".json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -295,7 +321,7 @@ func confirmRegionalScores(t *testing.T, name string, independent bool) {
 				if !ok {
 					t.Fatal("unknown configuration")
 				}
-				input.Precision = auctionConfirmPrecision
+				input.Precision = precision
 				if independent {
 					scores[i] = independentAuctionMeasurement(t, binary, input, 1729012800+i, 10000)
 					return
@@ -322,10 +348,7 @@ func confirmRegionalScores(t *testing.T, name string, independent bool) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if independent {
-		name += ".independent"
-	}
-	if err = os.WriteFile(filepath.Join(dir, name+".confirm.json"), data, 0600); err != nil {
+	if err = os.WriteFile(filepath.Join(dir, output+".json"), data, 0600); err != nil {
 		t.Fatal(err)
 	}
 }
