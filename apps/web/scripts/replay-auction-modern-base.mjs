@@ -257,12 +257,16 @@ export async function auditModern(root, dir, baseline, scaled = false) {
     const trace = read(dir, "trinkets-" + spec + ".trace.json");
     assert.equal(trace.sha256, plan.input.sha256);
     const short = trinketScores(dir, plan, "screen");
-    // M35 did not admit any of these templates. Compare actual fresh
-    // measurements for all its ordered controls, without seeding the run.
+    // M38 measured a superset including inverted ranges. Validate the archive
+    // using that original input, then compare only policy-eligible controls.
+    const legacy = scaled === "legacy";
     const priorDir = baseline ?? join(root, "trinkets");
-    const previous = trinketPlan(market, priorDir, spec, root);
-    const previousScreen = trinketScores(priorDir, previous, "screen");
-    const previousFull = trinketScores(priorDir, previous, "full");
+    const archived = trinketPlan(market, priorDir, spec, root, 1250, legacy);
+    const previous = legacy ? trinketPlan(market, priorDir, spec, root, 1250, "service") : archived;
+    const previousScreen = trinketScores(priorDir, archived, "screen");
+    const previousFull = trinketScores(priorDir, archived, "full");
+    const common = [...previous.input.keys, ...previous.extra];
+    assert.equal(new Set(common).size, common.length);
     if (baseline && !scaled) {
       assert.deepEqual(
         plan.lots.filter((l) => l.item !== 128978),
@@ -272,9 +276,10 @@ export async function auditModern(root, dir, baseline, scaled = false) {
         assert.equal(row.reason, "driver_unverified");
     }
     assert.equal(plan.prior, previous.prior);
-    for (const [key, score] of previousFull) {
+    for (const key of common) {
+      assert.ok(previousFull.has(key));
       assert.deepEqual(short.get(key), previousScreen.get(key), key);
-      assert.deepEqual(trial.full.get(key), score, key);
+      assert.deepEqual(trial.full.get(key), previousFull.get(key), key);
     }
     const decks = plan.input.variants.filter((v) => v.change.itemId === 245855);
     assert.ok(decks.length);
@@ -304,19 +309,27 @@ export async function auditModern(root, dir, baseline, scaled = false) {
     reports.push({
       spec,
       changed,
-      ...(scaled
-        ? {
-            scaled: compareScaledLots(plan, previous, trace, short),
-            service: await serviceComparison(root, market, spec, baseline, previous, trial, short, confirmed),
-          }
-        : {}),
+      ...(legacy
+        ? { legacy: compareScaledLots(plan, previous, trace, short) }
+        : scaled
+          ? {
+              scaled: compareScaledLots(plan, previous, trace, short),
+              service: await serviceComparison(root, market, spec, baseline, previous, trial, short, confirmed),
+            }
+          : {}),
       ...(baseline ? { tarot: verifyTarot(dir, plan, short, trace) } : {}),
       gaps: driverGaps(market, plan, read(dir, "trinkets-" + spec + ".effects.json")),
       distinct: distinctHits(plan, short, trial.full),
-      unchanged: previousFull.size,
+      unchanged: common.length,
       affected,
       counts: counts(plan.lots),
       runs,
+      cacheHits: Object.fromEntries(
+        Object.keys(runs).map((stage) => [
+          stage,
+          read(dir, "trinkets-" + spec + "." + stage + ".json").cacheHits ?? 0,
+        ]),
+      ),
       markets: plan.markets.map((m) => [m.realm, m.options, m.physical, m.conflicts, m.rows.length]),
       states: plan.input.keys.length + plan.extra.length,
       checked: trial.checked.size,
@@ -346,11 +359,14 @@ async function withArchive(root, name, inspect) {
 
 const scaledName = "trinket-scaled.json.gz";
 function auditSnapshot(root, dir, tarot) {
+  if (tarot === "legacy")
+    return withArchive(root, scaledName, (baseline) => auditModern(root, dir, baseline, "legacy"));
   if (tarot === "scaled")
     return withArchive(root, tarotName, (baseline) => auditModern(root, dir, baseline, true));
   return tarot ? withArchive(root, name, (baseline) => auditModern(root, dir, baseline)) : auditModern(root, dir);
 }
 function fileName(mode) {
+  if (mode === "legacy") return "trinket-legacy.json.gz";
   return mode === "scaled" ? scaledName : mode ? tarotName : name;
 }
 export function replayModern(root, tarot = false) {
@@ -358,7 +374,7 @@ export function replayModern(root, tarot = false) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const tarot = process.argv[3] === "scaled" ? "scaled" : process.argv[3] === "tarot";
+  const tarot = ["legacy", "scaled"].includes(process.argv[3]) ? process.argv[3] : process.argv[3] === "tarot";
   if (process.argv[2] === "pack") {
     const dir = process.env.GILDRA_REGION_REPLAY;
     for (const spec of specs) {
