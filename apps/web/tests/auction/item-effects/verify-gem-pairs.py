@@ -57,9 +57,12 @@ scaling = (root / "sc_scale_data.inc").read_text().split("double __spell_scaling
 scaling = re.sub(r"//[^\n]*", "", scaling)
 budgets = [[float(x) for x in row.split(",") if x.strip()] for row in re.findall(r"\{([^{}]+)\}", scaling)]
 assert len(budgets) == 23 and all(len(row) == 90 for row in budgets)
-catalog = proof.with_name("auctionEnhancementCatalog.ts").read_text()
-caps = json.loads(catalog.split("const cappedBudgets = new Map(", 1)[1].split(");", 1)[0])
-assert caps == [[level, budgets[14][level-1]] for level in (60, 70, 80)]
+# directRatingHint now delegates cap scaling to gear-core operation 39.
+catalog = (proof.parents[4] / "packages/gear-core/catalog.rs").read_text()
+direct = catalog.split("pub fn direct(", 1)[1].split("\n}", 1)[0]
+caps = [(int(level), float(value)) for level, value in
+        re.findall(r"^\s*(\d+)\. => (\d+\.\d+),", direct, re.M)]
+assert caps == [(level, budgets[14][level-1]) for level in (60, 70, 80)], caps
 # Extract the worker's observable rating for each supported explicit armor enchant.
 worker = proof.parents[4] / "backend/internal/rotationlab/armor_batch.go"
 armor = {}
