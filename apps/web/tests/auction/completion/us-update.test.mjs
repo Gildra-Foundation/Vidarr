@@ -92,3 +92,19 @@ test("a cheap cap may require more verification than an unlimited search", nativ
         assert.ok(s.costs.has(id) && (p.gold === null || s.costs.get(id) <= p.gold * 10000));
     }
 });
+test(
+  "reuse the same short observations without exposing the full reference to recalibration",
+  native,
+  async () => {
+    const { evaluateRefit } = await import("../../../scripts/replay-auction-refit.mjs");
+    const { stage } = await import("../../../scripts/replay-auction-cold.mjs");
+    const { scores } = stage(model, "oracle", model.keys, false);
+    const result = evaluateRefit(region, model, replay(), scores);
+    assert.deepEqual(
+      [result.hosts, result.before.count, result.before.over, result.after.over],
+      [83, 422, 68, 159],
+    );
+    assert.deepEqual([result.thresholds, result.plain, result.guarded], [1094, 1066, 1094]);
+    assert.ok(result.after.max > result.before.max);
+  },
+);
