@@ -7,7 +7,7 @@ use retail_formulas::{
 };
 use std::{
     collections::BTreeMap,
-    io::{self, BufRead},
+    io::{self, BufRead, Write},
     time::Instant,
 };
 fn main() {
@@ -20,8 +20,11 @@ fn main() {
     let ready = Instant::now();
     // Original M49 wire data omitted four legacy raw fields. M50
     // re-probed them independently for each exact variant.
-    let mut repaired = args
-        .next()
+    let mode = args.next();
+    let offline = mode.as_deref() == Some("--resolve");
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    let mut repaired = mode
+        .filter(|_| !offline)
         .map(|p| io::BufReader::new(std::fs::File::open(p).unwrap()).lines());
     let mut filled = 0;
     let mut counts = BTreeMap::new();
@@ -38,8 +41,14 @@ fn main() {
         }
         let name = fields.next().unwrap();
         let key = fields.next().unwrap();
-        let status = fields.next().unwrap();
-        let expected_level = fields.next().unwrap().parse::<u32>().unwrap();
+        let (status, expected_level) = if offline {
+            ("", 0)
+        } else {
+            (
+                fields.next().unwrap(),
+                fields.next().unwrap().parse::<u32>().unwrap(),
+            )
+        };
         let mut read = || fields.next().unwrap().parse::<i32>().unwrap();
         let (item, drop_level, tuning) = (read(), read(), read());
         let mods = StatModifiers {
@@ -58,6 +67,50 @@ fn main() {
             bonuses: &bonuses,
         };
         let actual = stats.resolve(&levels, &weapons, input, mods);
+        if offline {
+            assert!(fields.next().is_none(), "unexpected input columns");
+            write!(out, "{spec} {name} {key} ").unwrap();
+            let class = match actual {
+                Ok((budget, s)) => {
+                    if let Some(values) = actor.and_then(|conversion| s.applied(conversion)) {
+                        write!(
+                            out,
+                            "stats {} {} {} {} {} {} {}",
+                            budget.scaling.level,
+                            budget.scaling.required,
+                            budget.scaling.quality,
+                            budget.class,
+                            budget.subclass,
+                            budget.inventory,
+                            s.socket
+                        )
+                        .unwrap();
+                        for value in values {
+                            write!(out, " {value}").unwrap();
+                        }
+                        if let Some(w) = budget.weapon {
+                            write!(
+                                out,
+                                " {} {} {} {} {}",
+                                w.min, w.max, w.speed, w.tooltip_dps, w.combat_dps
+                            )
+                            .unwrap();
+                        }
+                        writeln!(out).unwrap();
+                        "stats"
+                    } else {
+                        writeln!(out, "fallback UnsupportedConversion").unwrap();
+                        "fallback"
+                    }
+                }
+                Err(reason) => {
+                    writeln!(out, "fallback {reason:?}").unwrap();
+                    "fallback"
+                }
+            };
+            *counts.entry(class).or_insert(0usize) += 1;
+            continue;
+        }
         let status = match actual {
             Err(LevelError::OutOfRange(n))
                 if status == "invalid_level" && n as u32 == expected_level =>
@@ -131,6 +184,7 @@ fn main() {
         }
         *counts.entry(status).or_insert(0usize) += 1;
     }
+    out.flush().unwrap();
     if let Some(mut r) = repaired {
         assert!(r.next().is_none());
     }

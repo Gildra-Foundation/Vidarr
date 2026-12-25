@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 from pathlib import Path
 import re
 from .hybrid_stats import actors
@@ -61,7 +62,7 @@ def tables(source, out):
         print("p", *values, *(col[i] for col in multipliers), costs[i], file=out)
 
 
-def emit(out, name, spec, req, row, status):
+def emit(out, name, spec, req, row=None, status=None):
     ch = req["change"]
     mods = {m["type"]: m["value"] for m in ch["modifiers"]}
     if len(mods) != len(ch["modifiers"]) or mods.keys() - {
@@ -78,8 +79,7 @@ def emit(out, name, spec, req, row, status):
         spec,
         name,
         req["key"],
-        status,
-        row.get("itemLevel", 0),
+        *([status, row.get("itemLevel", 0)] if status else []),
         ch["itemId"],
         *(mods.get(i, 0) for i in (9, 28, 29, 30, 64)),
         len(ch["bonusIds"]),
@@ -87,6 +87,27 @@ def emit(out, name, spec, req, row, status):
         *values,
         file=out
     )
+
+
+def requests(root, out):
+    """Use only the original market plans. No binary or report pages are opened."""
+    specs = {slug: i for i, slug, *_ in actors()}
+    for region in ("eu-20261225-0622", "us-20261225-0018"):
+        for slug, spec in sorted(specs.items()):
+            name = region + "." + slug
+            plan = json.loads((root / (name + ".input.json")).read_bytes())
+            if (
+                plan["characterLevel"] != 90
+                or plan["spec"] != slug
+                or not plan["variants"]
+            ):
+                raise ValueError("unexpected plan")
+            seen = set()
+            for req in plan["variants"]:
+                if req["key"] in seen:
+                    raise ValueError("duplicate variant")
+                seen.add(req["key"])
+                emit(out, name, spec, req)
 
 
 def samples(root, binary, out):
@@ -120,6 +141,7 @@ if __name__ == "__main__":
     commands = p.add_subparsers(required=True)
     for fn, names in (
         (tables, ["source"]),
+        (requests, ["root"]),
         (samples, ["root", "binary"]),
         (market, ["root", "binary"]),
     ):
