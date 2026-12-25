@@ -82,8 +82,10 @@ def compile_budget():
     )
     (extra,) = [r for r in bonuses(40) if r["Type"] == 2]
     require(extra["Value_0"] == 63)
+    (speed,) = [r for r in bonuses(42) if r["Type"] == 2]
+    require(speed["Value_0"] == 61)
     levels = {}
-    for id in (12825, 12834, 12835, 12842, 12843, 12849, 12850, 12851, 12852):
+    for id in (12825, 12834, 12835, 12841, 12842, 12843, 12849, 12850, 12851, 12852):
         rows = bonuses(id)
         require(all(r["Type"] in (3, 7, 10, 34, 49) for r in rows))
         (bonus,) = [r for r in rows if r["Type"] == 49]
@@ -117,6 +119,7 @@ def compile_budget():
         itemId=271638,
         allocation=bases[0],
         avoidance=extra["Value_1"],
+        speed=speed["Value_1"],
         squish=squish,
         levels=levels,
         budgets=budgets,

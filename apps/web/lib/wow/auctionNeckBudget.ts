@@ -22,10 +22,10 @@ const budgets: Record<number, number[]> = budget.budgets;
 const tracks: Record<number, number[]> = {
   3: [7359, 13333, 12834, 12835],
   4: [7360, 13332, 12825],
-  5: [7363, 13334, 12842, 12843],
+  5: [7363, 13334, 12841, 12842, 12843],
   6: [7362, 13335, 12849, 12850, 12851, 12852],
 };
-function expected(offer: AuctionOffer, level: number, avoidance: boolean) {
+function expected(offer: AuctionOffer, level: number, extra: number) {
   const factors = budgets[level];
   const first = rating.get(offer.modifiers.find((m) => m.type === 29)?.value ?? 0);
   const second = rating.get(offer.modifiers.find((m) => m.type === 30)?.value ?? 0);
@@ -36,10 +36,11 @@ function expected(offer: AuctionOffer, level: number, avoidance: boolean) {
     stamina: value(budget.allocation[0], stamina),
     [first]: value(budget.allocation[1], combat),
     [second]: value(budget.allocation[2], combat),
-    ...(avoidance ? { avoidance_rating: value(budget.avoidance, combat) } : {}),
+    ...(extra === 42 ? { speed_rating: value(budget.speed, combat) } : {}),
+    ...(extra === 40 ? { avoidance_rating: value(budget.avoidance, combat) } : {}),
   };
 }
-function matches(offer: AuctionOffer, n: ResolvedAuctionVariant | undefined, level: number, avoidance = false) {
+function matches(offer: AuctionOffer, n: ResolvedAuctionVariant | undefined, level: number, extra = 6652) {
   const e = n?.enhancements;
   if (
     !n ||
@@ -66,7 +67,7 @@ function matches(offer: AuctionOffer, n: ResolvedAuctionVariant | undefined, lev
     e.requiredProfessionRank !== 0
   )
     return false;
-  const stats = expected(offer, level, avoidance);
+  const stats = expected(offer, level, extra);
   return (
     !!stats &&
     Object.keys(n.stats).length === Object.keys(stats).length &&
@@ -94,7 +95,7 @@ export function scaledNeckControl(
     !matches(ref.offer, n, budget.squish)
   )
     return false;
-  const stats = expected(ref.offer, ref.itemLevel, false);
+  const stats = expected(ref.offer, ref.itemLevel, 6652);
   return (
     !!stats &&
     ref.stats.length === 3 &&
@@ -114,10 +115,10 @@ export function scaledNeckVariant(offer: AuctionOffer, n: ResolvedAuctionVariant
     return false;
   const [tuning, difficulty, ...upgrades] = track;
   const bonus = offer.bonusIds.find((id) => upgrades.includes(id));
-  const extra = offer.bonusIds.includes(40);
+  const extra = offer.bonusIds.includes(40) ? 40 : offer.bonusIds.includes(42) ? 42 : 6652;
   return (
     !!bonus &&
-    [bonus, difficulty, extra ? 40 : 6652, 10844, 13668].every((id) => offer.bonusIds.includes(id)) &&
+    [bonus, difficulty, extra, 10844, 13668].every((id) => offer.bonusIds.includes(id)) &&
     offer.modifiers.some((m) => m.type === 28 && m.value === tuning) &&
     n.nativeContentTuningV1?.join(",") === tuning + ",90" &&
     matches(offer, n, levels[bonus], extra)
