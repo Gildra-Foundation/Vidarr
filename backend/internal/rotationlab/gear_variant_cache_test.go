@@ -118,3 +118,22 @@ func TestReagentAliasPreservesEveryCombatInput(t *testing.T) {
 		}
 	}
 }
+
+// SimC can emit warnings on stderr while writing progress to stdout. Run
+// under -race to catch two copying goroutines sharing an output buffer.
+func TestVariantProbeConcurrentDiagnostics(t *testing.T) {
+	binary := filepath.Join(t.TempDir(), "simc")
+	if err := os.WriteFile(binary, []byte(`#!/bin/sh
+head -c 262144 /dev/zero &
+head -c 262144 /dev/zero >&2
+wait
+exit 1
+`), 0700); err != nil {
+		t.Fatal(err)
+	}
+	e := SimCEngine{binary: binary}
+	_, err := e.runVariantBatch(context.Background(), GearVariantRequest{Spec: "fury-warrior", CharacterLevel: 90, Variants: []GearVariantInput{{Key: "test", Change: GearChange{Slot: "head", ItemID: 7050}}}})
+	if !errors.Is(err, errVariantItemRejected) {
+		t.Fatal(err)
+	}
+}

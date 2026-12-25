@@ -1,7 +1,6 @@
 package rotationlab
 
 import (
-	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/json"
@@ -278,9 +277,7 @@ func (e *SimCEngine) runVariantBatch(ctx context.Context, input GearVariantReque
 	cmd := exec.CommandContext(ctx, e.binary, path, "iterations=1", "threads=1", "max_time=1", "fixed_time=1", "vary_combat_length=0", "optimal_raid=0", "desired_targets=1", "report_details=1", "json2="+report)
 	cmd.Dir = dir
 	cmd.Env = append(os.Environ(), "GILDRA_VARIANT_REPORT_SLOTS="+strings.Join(slots, ","))
-	var output bytes.Buffer
-	cmd.Stdout = &limitedBuffer{buffer: &output, remaining: maxSimCOutputBytes}
-	cmd.Stderr = &limitedBuffer{buffer: &output, remaining: maxSimCOutputBytes}
+	// Leave stdout and stderr disconnected. Only the JSON file is consumed.
 	if err = runTimedNative(ctx, cmd.Run); err != nil {
 		var exitErr *exec.ExitError
 		if errors.As(err, &exitErr) {
