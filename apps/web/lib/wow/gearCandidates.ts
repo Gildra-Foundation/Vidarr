@@ -59,6 +59,7 @@ export type GearCandidateVariant = {
   upgradeRank?: number;
   sourceArtifactId?: string;
   resolution?: {nativeCraftedSymmetryV1?:boolean;nativeSuffixProgramV1?:string;nativeScalingInputsV1?:number[];nativeContentTuningV1?:number[];nativeDropCurveV1?:number[];nativeWeaponCurveV1?:number[];nativeArmorCurveV1?:number[];appliedStatsV1?:number[];nativeIgnoredRingUseV1?: boolean;nativeNoItemEffects?: boolean;engine:string;requiredLevel:number;stats:Record<string,number>;
+    nativeWeaponMissing?: boolean;
     nativeEffectStatus?: import("./auctionNativeEffects").NativeEffectStatus;
     weapon?: GearPlannerWeapon; effects?: string[]; effectsVerified?: boolean;
     metadataVersion?: number; enhancements?: GearEnhancementMetadata};

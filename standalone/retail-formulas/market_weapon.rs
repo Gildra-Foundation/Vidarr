@@ -60,6 +60,23 @@ impl WeaponTemplate {
 mod tests {
     use super::*;
     #[test]
+    fn level_one_caster_dagger_cannot_supply_a_positive_damage_tooltip() {
+        // M50, uncommon dagger. Both endpoints round to zero even with
+        // a positive unrounded DBC budget. SimC omits its weapon block.
+        let dagger = WeaponTemplate {
+            inventory: 13,
+            subclass: 15,
+            flags_2: 512,
+            delay_ms: 1800,
+            spread: 0.5,
+        };
+        assert_eq!(dagger.damage([0.40364, 0.20182, 0., 0.]), None);
+        let physical = WeaponTemplate { flags_2: 0, ..dagger };
+        let damage = physical.damage([0.40364, 0.20182, 0., 0.]).unwrap();
+        assert_eq!((damage.min, damage.max), (0, 1));
+    }
+
+    #[test]
     fn budgets_follow_weapon_family_and_caster_flag() {
         let template = WeaponTemplate {
             inventory: 13,

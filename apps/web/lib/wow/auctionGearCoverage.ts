@@ -1,6 +1,6 @@
 import { auctionGearCoverageCopy } from "./auctionGearCoverageCopy";
 /** Localized reasons why verified recommendations do not cover the whole market. */
-type CoverageCounts = Partial<Record<"effectCoverageGaps" | "unsupportedModifierLots" | "variantsRejected" | "referenceItemsRejected" | "catalogItemsMissing" | "catalogUnmatchedItemIds" | "eligibilityUnverifiedItems", number>>;
+type CoverageCounts = Partial<Record<"weaponCoverageGaps" | "effectCoverageGaps" | "unsupportedModifierLots" | "variantsRejected" | "referenceItemsRejected" | "catalogItemsMissing" | "catalogUnmatchedItemIds" | "eligibilityUnverifiedItems", number>>;
 export function auctionGearCoverageReasons(coverage: CoverageCounts, dataComplete: boolean | undefined, locale: "en" | "ru") {
   const number = new Intl.NumberFormat({ ru: "ru-RU", en: "en-US" }[locale]);
   const reasons = (Object.keys(auctionGearCoverageCopy.en.reasons) as Array<keyof typeof auctionGearCoverageCopy.en.reasons>).flatMap(key => {

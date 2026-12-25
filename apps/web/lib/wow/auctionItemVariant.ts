@@ -59,6 +59,7 @@ export type ResolvedAuctionVariant = {
 export function resolvedAuctionVariant(offer: AuctionOffer, resolved: ResolvedAuctionVariant, engine: string): GearCandidateVariant {
   if (resolved.error || resolved.key !== auctionVariantKey(offer) || resolved.itemId !== offer.itemId || !Number.isInteger(resolved.itemLevel) || resolved.itemLevel < 1 || !Number.isInteger(resolved.requiredLevel) || resolved.requiredLevel < 0 || resolved.requiredLevel > 90 || !engine.startsWith("SimulationCraft")) throw new Error("item_variant_unverified");
   const enhancements = validatedAuctionEnhancementMetadata(resolved);
+  const weapon = validAuctionWeapon(resolved.weapon) ? resolved.weapon : undefined;
   const registration = nativeEffectStatus(resolved, engine);
   return {
     key: resolved.key,
@@ -95,7 +96,8 @@ export function resolvedAuctionVariant(offer: AuctionOffer, resolved: ResolvedAu
       ...(registration === "empty" ? { nativeNoItemEffects: true } : {}),
       ...(resolved.metadataVersion === 3 ? { nativeEffectStatus: registration } : {}),
       ...(resolved.metadataVersion !== undefined ? { metadataVersion: resolved.metadataVersion, enhancements } : {}),
-      ...(validAuctionWeapon(resolved.weapon) ? { weapon: { ...resolved.weapon } } : {}),
+      ...(weapon ? { weapon: { ...weapon } } : {}),
+      ...(resolved.metadataVersion === 3 && resolved.itemClassId === 2 && !weapon ? { nativeWeaponMissing: true } : {}),
       ...(resolved.effectsVerified === true && Array.isArray(resolved.effects) && resolved.effects.every(effect =>
         typeof effect === "string" && effect.length > 0 && effect.length <= 4096) && resolved.effects.length <= 32
         ? { effects: [...resolved.effects], effectsVerified: true } : { effectsVerified: false }),

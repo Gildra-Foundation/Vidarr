@@ -687,7 +687,7 @@ export function auctionGearDiscoveryCoverage(state: AuctionGearDiscovery) {
     if (state.scannedItems.has(id)) itemsScanned++;
     if (state.detailedItems.has(id)) itemsDetailed++;
   }
-  let effectCoverageGaps = 0;
+  let effectCoverageGaps = 0, weaponCoverageGaps = 0;
   let rejected = 0, variantsResolved = 0, supportedModifierLots = 0;
   // Mutually exclusive physical lot counts, independent of slot multiplicity.
   const lots = { overBudget: state.snapshotLots == null ? null : state.snapshotLots - state.affordableLots,
@@ -712,7 +712,9 @@ export function auctionGearDiscoveryCoverage(state: AuctionGearDiscovery) {
       lots.matched += count;
       // Count physical lots once, even if a ring can occupy either slot.
       // Keep them in the SimC search but disclose incomplete effect evidence.
-      const status = state.candidates.get(key)![0].variants?.[0]?.resolution?.nativeEffectStatus;
+      const resolution = state.candidates.get(key)![0].variants?.[0]?.resolution;
+      if (resolution?.nativeWeaponMissing) weaponCoverageGaps += count;
+      const status = resolution?.nativeEffectStatus;
       if (status && status !== "registered" && status !== "empty") effectCoverageGaps += count;
     }
     else if (state.eligibilityUnverifiedItems.has(id)) lots.eligibilityUnknown += count;
@@ -743,6 +745,7 @@ export function auctionGearDiscoveryCoverage(state: AuctionGearDiscovery) {
     referenceItemsVerified: [...state.verifiedReferences].filter(id => currentIds.has(id)).length, referenceItemsRejected: referenceRejected,
     catalogItemsMissing: catalogMissing, catalogUnmatchedItemIds: catalogUnmatched, eligibilityUnverifiedItems, discoveryComplete,
     ...(effectCoverageGaps ? { effectCoverageGaps } : {}),
-    dataComplete: discoveryComplete && !effectCoverageGaps && balanced && !lots.pending && !lots.unclassified && !state.unsupportedModifierLots && !rejected && !referenceRejected && !catalogMissing && !catalogUnmatched && !eligibilityUnverifiedItems,
+    ...(weaponCoverageGaps ? { weaponCoverageGaps } : {}),
+    dataComplete: discoveryComplete && !weaponCoverageGaps && !effectCoverageGaps && balanced && !lots.pending && !lots.unclassified && !state.unsupportedModifierLots && !rejected && !referenceRejected && !catalogMissing && !catalogUnmatched && !eligibilityUnverifiedItems,
   };
 }

@@ -63,6 +63,30 @@ test("incomplete effects keep lots in the search but prevent full coverage until
   assert.equal(result.balanced, true);
   for (const lang of ["en", "ru"])
     assert.equal(auctionGearCoverageReasons(result, false, lang)[0].key, "effectCoverageGaps");
+  const weapon = resolvedAuctionVariant(
+    offer(),
+    {
+      key,
+      itemId: offer().itemId,
+      itemClassId: 2,
+      itemLevel: 1,
+      requiredLevel: 1,
+      metadataVersion: 3,
+      stats: {},
+      enhancements: variant.resolution.enhancements,
+      nativeNoItemEffects: true,
+    },
+    engine,
+  );
+  // A later reference tooltip does not fill the missing native damage.
+  weapon.resolution.weapon = { minDamage: 0, maxDamage: 1, dps: 0.25, speedSeconds: 2 };
+  for (const c of candidates) c.variants = [weapon];
+  const missing = api.auctionGearDiscoveryCoverage(d);
+  assert.equal(missing.weaponCoverageGaps, 2);
+  assert.equal(missing.effectCoverageGaps, undefined);
+  assert.equal(missing.dataComplete, false);
+  for (const lang of ["en", "ru"])
+    assert.equal(auctionGearCoverageReasons(missing, false, lang)[0].key, "weaponCoverageGaps");
   api.refreshAuctionGearDiscovery(d, market([]));
   assert.equal(api.auctionGearDiscoveryCoverage(d).dataComplete, true);
 });

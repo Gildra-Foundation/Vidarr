@@ -1158,7 +1158,7 @@ export function restoreAuctionGearContext(data: ReturnType<typeof snapshotAuctio
   // v3 candidates once if they were missing native handler evidence.
   const retryEffects = [...savedDiscovery.candidates.values()].some(candidates =>
     candidates.some(c => c.variants.some(v => v.resolution?.metadataVersion === 3 &&
-      !v.resolution.nativeNoItemEffects && !v.resolution.nativeEffectStatus)));
+      (!v.resolution.nativeNoItemEffects || c.itemClassId === 2) && !v.resolution.nativeEffectStatus)));
   const discovery = savedDiscovery.socketMetadataRevision === 3 && !retryEffects && !retryEquippedReference && !retryProfessionEquipment && !retryWeaponReference ? savedDiscovery
     : createAuctionGearDiscovery({ ...data.market, offers: [...data.discovery.offers.values()].flat() }, data.input.budgetCopper);
   discovery.equippedReferenceRevision = 1;
