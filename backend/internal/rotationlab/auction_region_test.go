@@ -145,6 +145,11 @@ func measureRegion(t *testing.T, name string, diamonds bool) {
 }
 
 func TestRegionReferences(t *testing.T) { resolveRegion(t, "refs") }
+func TestFrostRingMetadata(t *testing.T) {
+	resolveRegion(t, "frost-ring")
+	resolveRegion(t, "frost-ringrefs")
+}
+
 func TestRingMetadata(t *testing.T) {
 	resolveRegion(t, "ring")
 	resolveRegion(t, "ringrefs")
@@ -159,7 +164,18 @@ func resolveRegion(t *testing.T, name string) {
 	if binary == "" || dir == "" {
 		t.Skip("requires prepared regional references and native SimC")
 	}
-	fixture, _ := readEversongInput(t, dir, name)
+	var fixture eversongInput
+	raw, err := os.ReadFile(filepath.Join(dir, name+".input.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	spec := "fury-warrior"
+	if name == "frost-ring" || name == "frost-ringrefs" {
+		spec = "frost-death-knight"
+	}
+	if json.Unmarshal(raw, &fixture) != nil || fixture.Spec != spec || len(fixture.Variants) == 0 || fixture.SHA256 == "" {
+		t.Fatal("invalid regional metadata request")
+	}
 	engine := SimCEngine{binary: binary, auctionBinary: binary, iterations: 100, timeout: 180 * time.Second, limit: make(chan struct{}, 1)}
 	var variants []GearVariantMetadata
 	for start := 0; start < len(fixture.Variants); start += maxVariantBatchSize {

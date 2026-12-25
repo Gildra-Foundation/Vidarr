@@ -1,5 +1,6 @@
 import { scaledNeckControl, scaledNeckVariant } from "../lib/wow/auctionNeckBudget.ts";
 import assert from "node:assert/strict";
+import { hash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -139,26 +140,43 @@ export function auditNecks(
     inventory: 2,
   });
 }
-export function auditRings(region, dir = archive, catalogDir = archive) {
+export function frostMetadata(input) {
+  const spec = "frost-death-knight";
+  return {
+    spec,
+    variants: input.variants,
+    sha256: hash("sha256", JSON.stringify([spec, 90, input.sha256, input.variants])),
+  };
+}
+export function auditRings(region, dir = archive, catalogDir = archive, specId = 72) {
+  assert.ok([72, 251].includes(specId));
   return auditJewelry(region, {
     dir,
     catalogDir,
     scaled: false,
-    context: { ...context, slotType: "FINGER_1", raceId: 3 },
+    context: {
+      ...context,
+      slotType: "FINGER_1",
+      specId,
+      classId: specId === 251 ? 6 : 1,
+      raceId: specId === 251 ? 1 : 3,
+    },
     name: "ring",
     slot: "finger1",
     inventory: 11,
   });
 }
 function auditJewelry(region, { dir, catalogDir, scaled, variantCheck, context, name, slot, inventory }) {
+  const transform = context.specId === 251 ? frostMetadata : (x) => x;
+  const output = context.specId === 251 ? "frost-ring" : name;
   const ids = jewelryIds(region, catalogDir, inventory),
-    input = prepareRegion(region, ids, slot);
+    input = transform(prepareRegion(region, ids, slot));
   const refs = read(dir, name + ".references");
-  const proof = bind(prepareReferences(refs, slot), read(dir, name + "refs.scores"));
+  const proof = bind(transform(prepareReferences(refs, slot)), read(dir, output + "refs.scores"));
   const references = new Map(refs.map((r) => [r.offer.itemId, r]));
   assert.equal(references.size, refs.length);
   for (const id of references.keys()) assert.ok(ids.has(id));
-  const variants = bind(input, read(dir, name + ".scores"));
+  const variants = bind(input, read(dir, output + ".scores"));
   const catalog = catalogRestrictions(region, catalogDir, name === "ring");
   const reasons = new Map(),
     candidates = new Map(),

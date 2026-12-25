@@ -2,7 +2,7 @@ import { writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { archive, readMarket, prepareRegion, prepareReferences } from "./replay-auction-region.mjs";
-import { jewelryIds, capture, auditRings, counts } from "./replay-auction-necklaces.mjs";
+import { jewelryIds, capture, auditRings, counts, frostMetadata } from "./replay-auction-necklaces.mjs";
 import assert from "node:assert/strict";
 import { hash } from "node:crypto";
 import { auctionGearPurchase, auctionPlanCost } from "../lib/wow/auctionGearPlanner.ts";
@@ -19,7 +19,7 @@ const worn = [159459, 252258].map((itemId, i) => ({
   itemSubclassId: 0,
   uniqueEquipped: true,
 }));
-export function ringReceipts(region, model, realm, gold) {
+export function ringReceipts(region, model, realm, gold, specId = 72, equipped = worn) {
   const market = region.realms.get(realm),
     cap = gold * 10000;
   const byId = new Map(market.offers.map((o) => [o.auctionId, o]));
@@ -56,7 +56,7 @@ export function ringReceipts(region, model, realm, gold) {
       const gear = changes.map((o) => candidateLoadoutItem(o.candidate));
       // Both controls share a domain only if no purchase can duplicate
       // either original ring. All original MID2 category IDs are zero.
-      assert.ok(gear.every((g) => !worn.some((w) => w.itemId === g.itemId)));
+      assert.ok(gear.every((g) => !equipped.some((w) => w.itemId === g.itemId)));
       const conflict =
         gear.length === 2 &&
         ((gear[0].itemId === gear[1].itemId && gear.some((g) => g.uniqueEquipped)) ||
@@ -64,7 +64,7 @@ export function ringReceipts(region, model, realm, gold) {
             gear[0].limitCategoryId === gear[1].limitCategoryId &&
             gear.some((g) => g.limitQuantity === 1)));
       try {
-        resolveEquipment(worn, gear, 72, slots);
+        resolveEquipment(equipped, gear, specId, slots);
         assert.ok(!conflict);
       } catch (e) {
         if (e.message !== "unique_equipped_conflict") throw e;
@@ -113,8 +113,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     assert.ok(["capture", "prepare"].includes(process.argv[2]));
     if (process.argv[2] === "capture") await capture(dir, region, ids, "ring");
     const refs = JSON.parse(readFileSync(join(dir, "ring.references.json")));
-    save("ring", prepareRegion(region, ids, "finger1"));
-    save("ringrefs", prepareReferences(refs, "finger1"));
+    const variants = prepareRegion(region, ids, "finger1"),
+      references = prepareReferences(refs, "finger1");
+    save("ring", variants);
+    save("ringrefs", references);
+    save("frost-ring", frostMetadata(variants));
+    save("frost-ringrefs", frostMetadata(references));
     if (process.env.VIDARR_GILDRA_DEV === "1") process.exit(0);
   }
 }
