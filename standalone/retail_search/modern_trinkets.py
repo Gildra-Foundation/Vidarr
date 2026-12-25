@@ -14,7 +14,8 @@ from .native_cache import PHASES
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "apps/web"
-SNAPSHOTS = ("eu-20261225-0022", "us-20261225-0018")
+HOLDOUT = "eu-20261225-0622"
+SNAPSHOTS = ("eu-20261225-0022", "us-20261225-0018", HOLDOUT)
 
 
 def check_repeat(cold, warm):
@@ -73,13 +74,24 @@ def compare(snapshot, work, repeat_from=None):
 
     def simulate(stage):
         for spec in (72, 251):
-            run(binary, source, work, spec, stage)
+            # A new snapshot gets an independent, uncached reference pass.
+            allow_cache = snapshot != HOLDOUT or stage in (
+                "screen",
+                "retained-screen",
+                "guard",
+                "fill",
+            )
+            run(binary, source, work, spec, stage, allow_cache=allow_cache)
 
     mode = "tarot" if env.get("GILDRA_TAROT_CONTROL") else "base"
     if env.get("GILDRA_SCALED_TRINKETS") in ("1", "legacy"):
         if mode != "tarot":
             raise ValueError("scaled replay requires the M37 Tarot control")
         mode = "legacy" if env["GILDRA_SCALED_TRINKETS"] == "legacy" else "scaled"
+    if snapshot == HOLDOUT:
+        if mode != "legacy" or repeat_from:
+            raise ValueError("holdout requires legacy mode and a fresh reference pass")
+        mode = "holdout"
     start = perf_counter()
     if repeat_from:
         if not env.get("GILDRA_TRINKET_CACHE"):

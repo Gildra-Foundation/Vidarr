@@ -241,7 +241,8 @@ export async function auditModern(root, dir, baseline, scaled = false) {
   const market = readMarket(root);
   const reports = [];
   for (const spec of specs) {
-    const changed = checkMetadata(root, dir, spec);
+    const holdout = scaled === "legacy" && !baseline;
+    const changed = holdout ? [] : checkMetadata(root, dir, spec);
     const plan = trinketPlan(market, dir, spec, root, 1250, scaled);
     const trial = trinketTrial(dir, plan);
     for (const [key, value] of trial.checked) assert.deepEqual(value, trial.full.get(key));
@@ -260,12 +261,12 @@ export async function auditModern(root, dir, baseline, scaled = false) {
     // M38 measured a superset including inverted ranges. Validate the archive
     // using that original input, then compare only policy-eligible controls.
     const legacy = scaled === "legacy";
-    const priorDir = baseline ?? join(root, "trinkets");
-    const archived = trinketPlan(market, priorDir, spec, root, 1250, legacy);
+    const priorDir = holdout ? dir : (baseline ?? join(root, "trinkets"));
+    const archived = holdout ? null : trinketPlan(market, priorDir, spec, root, 1250, legacy);
     const previous = legacy ? trinketPlan(market, priorDir, spec, root, 1250, "service") : archived;
-    const previousScreen = trinketScores(priorDir, archived, "screen");
-    const previousFull = trinketScores(priorDir, archived, "full");
-    const common = [...previous.input.keys, ...previous.extra];
+    const previousScreen = archived && trinketScores(priorDir, archived, "screen");
+    const previousFull = archived && trinketScores(priorDir, archived, "full");
+    const common = archived ? [...previous.input.keys, ...previous.extra] : [];
     assert.equal(new Set(common).size, common.length);
     if (baseline && !scaled) {
       assert.deepEqual(
@@ -306,6 +307,13 @@ export async function auditModern(root, dir, baseline, scaled = false) {
       guarded,
       thresholds,
     ]);
+    if (holdout) {
+      for (const stage of ["selected", "oracle", "full", "retained-full", "trace"]) {
+        const row = read(dir, "trinkets-" + spec + "." + stage + ".json");
+        assert.equal(row.cacheHits, 0);
+        assert.ok(row.simulations > 0);
+      }
+    }
     reports.push({
       spec,
       changed,
@@ -317,7 +325,7 @@ export async function auditModern(root, dir, baseline, scaled = false) {
               service: await serviceComparison(root, market, spec, baseline, previous, trial, short, confirmed),
             }
           : {}),
-      ...(baseline ? { tarot: verifyTarot(dir, plan, short, trace) } : {}),
+      ...(baseline || holdout ? { tarot: verifyTarot(dir, plan, short, trace) } : {}),
       gaps: driverGaps(market, plan, read(dir, "trinkets-" + spec + ".effects.json")),
       distinct: distinctHits(plan, short, trial.full),
       unchanged: common.length,
@@ -359,6 +367,7 @@ async function withArchive(root, name, inspect) {
 
 const scaledName = "trinket-scaled.json.gz";
 function auditSnapshot(root, dir, tarot) {
+  if (tarot === "holdout") return auditModern(root, dir, undefined, "legacy");
   if (tarot === "legacy")
     return withArchive(root, scaledName, (baseline) => auditModern(root, dir, baseline, "legacy"));
   if (tarot === "scaled")
@@ -366,6 +375,7 @@ function auditSnapshot(root, dir, tarot) {
   return tarot ? withArchive(root, name, (baseline) => auditModern(root, dir, baseline)) : auditModern(root, dir);
 }
 function fileName(mode) {
+  if (mode === "holdout") return "trinket-holdout.json.gz";
   if (mode === "legacy") return "trinket-legacy.json.gz";
   return mode === "scaled" ? scaledName : mode ? tarotName : name;
 }
@@ -374,7 +384,9 @@ export function replayModern(root, tarot = false) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const tarot = ["legacy", "scaled"].includes(process.argv[3]) ? process.argv[3] : process.argv[3] === "tarot";
+  const tarot = ["legacy", "scaled", "holdout"].includes(process.argv[3])
+    ? process.argv[3]
+    : process.argv[3] === "tarot";
   if (process.argv[2] === "pack") {
     const dir = process.env.GILDRA_REGION_REPLAY;
     for (const spec of specs) {

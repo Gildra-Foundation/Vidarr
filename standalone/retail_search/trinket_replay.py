@@ -150,7 +150,7 @@ def group_loadouts(keys, variants):
     return groups
 
 
-def combat(binary, profile, root, spec, stage):
+def combat(binary, profile, root, spec, stage, *, allow_cache=True):
     data = json.loads((root / f"trinkets-{spec}.input.json").read_bytes())
     proof = data.pop("sha256")
     if (
@@ -314,7 +314,7 @@ def combat(binary, profile, root, spec, stage):
             return dict(pool.map(sample, requests))
 
     cache = os.environ.get("GILDRA_TRINKET_CACHE")
-    if cache and stage in native_cache.PHASES:
+    if allow_cache and cache and stage in native_cache.PHASES:
         signature = native_cache.signature(
             native_cache.engine_id(binary),
             data["profile"],
@@ -354,7 +354,7 @@ def combat(binary, profile, root, spec, stage):
     )
 
 
-def run(binary, source, root, spec, stage):
+def run(binary, source, root, spec, stage, *, allow_cache=True):
     start = perf_counter()
     name, digest = PROFILES[spec]
     profile = source / "profiles/MID2" / name
@@ -363,7 +363,7 @@ def run(binary, source, root, spec, stage):
     if stage == "effects":
         record = inspect_effects(binary, source, profile, root, spec)
     else:
-        record = combat(binary, profile, root, spec, stage)
+        record = combat(binary, profile, root, spec, stage, allow_cache=allow_cache)
     record.update(
         itemNames="dbc", profile=digest, spec=spec, revision=MANIFEST["revision"]
     )
