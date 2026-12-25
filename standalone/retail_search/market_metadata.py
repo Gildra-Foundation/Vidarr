@@ -47,10 +47,14 @@ def classify(request, result):
     return "native_resolved"
 
 
-def page_status(path, requests, source, build, partial, probe, visit=None):
+def page_status(
+    path, requests, source, build, partial, probe, visit=None, raw_version=None
+):
     if partial and not path.exists():
         return ["pending"] * len(requests)
     page = json.loads(path.read_bytes())
+    if raw_version is not None and page.get("rawStatsVersion") != raw_version:
+        raise ValueError(f"{path}: stale raw stat fields")
     if (page["source"], page["build"]) != (source, build):
         raise ValueError(f"{path}: stale native page")
     if page.get("probe", "") != probe:

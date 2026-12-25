@@ -53,6 +53,8 @@ pub struct BareItem {
     /// Crit, haste, mastery, versatility, leech, speed, avoidance.
     pub ratings: [u32; 7],
     pub bonus_armor: u32,
+    /// Spell power, attack power, dodge and parry.
+    pub legacy: [u32; 4],
 }
 
 impl BareItem {
@@ -75,6 +77,9 @@ impl BareItem {
         }
         out[36] = self.armor.armor()?;
         out[37] = self.bonus_armor;
+        for (index, raw) in [21, 22, 39, 40].into_iter().zip(self.legacy) {
+            out[index] = out[index].checked_add(raw)?;
+        }
         Some(out)
     }
 }
@@ -150,6 +155,7 @@ mod tests {
             stamina: 8,
             ratings: [1, 2, 3, 4, 5, 6, 7],
             bonus_armor: 0,
+            legacy: [3, 0, 4, 0],
         };
         let actor = NativeConversion::for_spec(72).unwrap();
         let stats = item.applied(actor).unwrap();
@@ -158,7 +164,7 @@ mod tests {
         item.ratings[2] = u32::MAX;
         assert!(item.applied(actor).is_none());
         item.socket = 3198;
-        assert_eq!(item.applied(actor).unwrap()[21], 1);
+        assert_eq!(item.applied(actor).unwrap()[21], 4);
         item.socket = u32::MAX;
         assert!(item.applied(actor).is_none());
     }
