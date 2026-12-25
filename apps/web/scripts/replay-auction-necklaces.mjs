@@ -14,8 +14,8 @@ import { variantEntity } from "../lib/wow/auctionGearDiscovery.ts";
 const read = (dir, name) => JSON.parse(readFileSync(join(dir, name + ".json")));
 const save = (dir, name, value) =>
   writeFileSync(join(dir, name + ".json"), JSON.stringify(value), { mode: 0o600 });
-export function necklaces(region) {
-  const facts = JSON.parse(gunzipSync(readFileSync(join(archive, "classes.json.gz"))));
+export function necklaces(region, dir = archive) {
+  const facts = JSON.parse(gunzipSync(readFileSync(join(dir, "classes.json.gz"))));
   assert.deepEqual(
     facts.sources,
     region.manifest.files.filter((f) => f.id).map((f) => f.sha256),
@@ -80,8 +80,8 @@ const context = {
   season: { id: "control", patch: "12.1", expansionId: 11, activityNames: [] },
 };
 
-export function catalogRestrictions(region) {
-  const load = (name) => JSON.parse(gunzipSync(readFileSync(join(archive, name + ".json.gz"))));
+export function catalogRestrictions(region, dir = archive) {
+  const load = (name) => JSON.parse(gunzipSync(readFileSync(join(dir, name + ".json.gz"))));
   const facts = load("classes"),
     requirements = load("requirements");
   assert.deepEqual(
@@ -117,8 +117,14 @@ function bind(input, proof) {
   assert.equal(map.size, input.variants.length);
   return map;
 }
-export function auditNecks(region, dir = archive, scaled = true, variantCheck = scaledNeckVariant) {
-  const ids = necklaces(region),
+export function auditNecks(
+  region,
+  dir = archive,
+  scaled = true,
+  variantCheck = scaledNeckVariant,
+  catalogDir = archive,
+) {
+  const ids = necklaces(region, catalogDir),
     input = prepareRegion(region, ids);
   const refs = read(dir, "neck.references");
   const proof = bind(prepareReferences(refs), read(dir, "neckrefs.scores"));
@@ -126,7 +132,7 @@ export function auditNecks(region, dir = archive, scaled = true, variantCheck = 
   assert.equal(references.size, refs.length);
   for (const id of references.keys()) assert.ok(ids.has(id));
   const variants = bind(input, read(dir, "neck.scores"));
-  const catalog = catalogRestrictions(region);
+  const catalog = catalogRestrictions(region, catalogDir);
   const reasons = new Map(),
     candidates = new Map(),
     lots = [];

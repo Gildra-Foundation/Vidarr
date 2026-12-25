@@ -17,7 +17,7 @@ import { pathToFileURL } from "node:url";
 import { archive, readMarket } from "./replay-auction-region.mjs";
 import { auditNecks, counts, necklaces } from "./replay-auction-necklaces.mjs";
 import { nativeGearSimulationMeasurement } from "../lib/wow/gearSimulation.ts";
-const read = (name) => JSON.parse(readFileSync(join(archive, name + ".json")));
+const read = (name, dir = archive) => JSON.parse(readFileSync(join(dir, name + ".json")));
 const save = (name, data) => writeFileSync(join(archive, name + ".json"), JSON.stringify(data), { mode: 0o600 });
 
 function mid1(path) {
@@ -79,14 +79,15 @@ function mid1(path) {
 function frozenVariant(offer, native) {
   return !offer.bonusIds.some((b) => b === 12841 || b === 42) && scaledNeckVariant(offer, native);
 }
-export function coldModel(region, expanded = false) {
+export function coldModel(region, expanded = false, dir = archive) {
   const { input, variants, candidates, lots } = auditNecks(
     region,
-    archive,
+    dir,
     true,
     expanded ? scaledNeckVariant : frozenVariant,
+    dir,
   );
-  const { gear, talents } = read("mid1");
+  const { gear, talents } = read("mid1", dir);
   const neck = input.equipment.equipped_items.find((x) => x.slot.type === "NECK");
   assert.equal(neck.item.id, 273781);
   assert.equal(gear.length, 15);
@@ -103,12 +104,13 @@ export function coldModel(region, expanded = false) {
     }
   }
   return {
+    dir,
     input: { ...input, equipment, talents, sha256 },
     sha256,
     candidates,
     lots,
     variants,
-    itemIds: necklaces(region),
+    itemIds: necklaces(region, dir),
     keys: keys.sort(),
   };
 }
@@ -117,6 +119,7 @@ export function stage(model, name, keys, run) {
   const unique = [...new Set(keys)].sort();
   assert.ok(unique.length && unique.every((k) => model.keys.includes(k)));
   if (run) {
+    assert.equal(model.dir, archive);
     save(name + ".keys", unique);
     execFileSync(
       process.env.GILDRA_REPLAY_BIN,
@@ -124,7 +127,7 @@ export function stage(model, name, keys, run) {
       { env: { ...process.env, GILDRA_COLD_STAGE: name, GILDRA_REGION_REPLAY: archive }, stdio: "inherit" },
     );
   }
-  const data = read(name + ".scores");
+  const data = read(name + ".scores", model.dir);
   assert.equal(data.sha256, model.sha256);
   assert.deepEqual(Object.keys(data.scores).sort(), unique);
   const expected = {

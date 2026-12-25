@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 process.env.GILDRA_REGION_ARCHIVE = fileURLToPath(new URL("./fixtures/us-20261225-0018/", import.meta.url));
 const { readMarket } = await import("../../../scripts/replay-auction-region.mjs");
-const { coldModel } = await import("../../../scripts/replay-auction-cold.mjs");
+const { coldModel, hybrid } = await import("../../../scripts/replay-auction-cold.mjs");
 const { counts } = await import("../../../scripts/replay-auction-necklaces.mjs");
 const region = readMarket(),
   model = coldModel(region, true);
@@ -34,4 +34,34 @@ test("five US markets at one update bind the expanded admission rule to exact re
     race_restricted: 2,
     class_restricted: 5,
   });
+});
+const { physicalKey, replayRefresh } = await import("../../../scripts/replay-auction-refresh.mjs");
+test("a physical replay key separates actor, precision, gems and empty slots", () => {
+  const key = physicalKey(model.input);
+  const ids = model.keys.filter((k) => k.endsWith("/240983") && k.startsWith("auction:"));
+  assert.equal(
+    new Set(
+      [...ids, "empty/0", "equipped/0", "equipped/240983", ids[0].replace("/240983", "/0")].flatMap((k) =>
+        [100, 750, 2000].map((n) => key(k, n)),
+      ),
+    ).size,
+    3 * (ids.length + 4),
+  );
+  const changed = physicalKey({ ...model.input, talents: model.input.talents + "A" });
+  assert.notEqual(changed(ids[0], 100), key(ids[0], 100));
+});
+const native = { skip: !process.env.GILDRA_TEST_SOCKET_RESPONSE };
+let screen;
+function replay() {
+  return (screen ??= hybrid(region, model, false, true));
+}
+test("an hourly refresh reuses only private scores identical to fresh SimC measurements", native, () => {
+  const prior = fileURLToPath(new URL("./fixtures/us-20261225/", import.meta.url));
+  const result = replayRefresh(prior, region, model, replay());
+  assert.equal(result.elapsed, 3600000);
+  assert.deepEqual(result.stages, [
+    { before: 189, requested: 358, hits: 169 },
+    { before: 29, requested: 71, hits: 26 },
+    { before: 19, requested: 27, hits: 0 },
+  ]);
 });
