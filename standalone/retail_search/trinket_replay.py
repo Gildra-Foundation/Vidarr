@@ -1,0 +1,224 @@
+"""Audit native trinket drivers and both positions on trusted MID2 profiles."""
+
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+from time import perf_counter
+
+from .ring_replay import encode as encode_item
+from .ring_upgrades import PROFILES
+from .simc_live import MANIFEST, simulate_report, check_report
+
+DRIVER = re.compile(
+    r"Initializing item-based special effect .*? type=(equip|use) source=item driver=(\d+)\b"
+)
+
+
+def encode(change):
+    return encode_item(change).removeprefix("gildra_candidate")
+
+
+def drivers(path):
+    out = defaultdict(list)
+    with path.open() as f:
+        if MANIFEST["build"] not in next(f):
+            raise ValueError("item effect build drift")
+        for line in f:
+            if not line.lstrip().startswith("{"):
+                continue
+            values = line.split("{", 1)[1].split("}", 1)[0].split(",")
+            _, spell, item, _, kind = map(int, values[:5])
+            if item and spell:
+                out[item].append(({1: "equip", 0: "use"}.get(kind, "other"), spell))
+    return out
+
+
+def probe(binary, profile, first):
+    with tempfile.TemporaryDirectory() as work:
+        log = Path(work) / "debug.txt"
+        report = Path(work) / "result.json"
+        result = subprocess.run(
+            [
+                binary,
+                profile,
+                f"trinket1={first}",
+                "trinket2=empty",
+                "iterations=2",
+                "threads=1",
+                "max_time=1",
+                "debug=1",
+                f"output={log}",
+                f"json2={report}",
+            ],
+            capture_output=True,
+            timeout=60,
+        )
+        if result.returncode:
+            raise ValueError("native_probe_failed")
+        data = json.loads(report.read_bytes())
+        if data["git_revision"] != MANIFEST["revision"]:
+            raise ValueError("revision drift")
+        actor = data["sim"]["players"][0]
+        if "trinket2" in actor["gear"]:
+            raise ValueError("occupied control")
+        return actor["gear"].get("trinket1"), Counter(
+            (kind, int(spell)) for kind, spell in DRIVER.findall(log.read_text())
+        )
+
+
+def inspect_effects(binary, source, profile, root, spec):
+    name = "trinket" if spec == 72 else "frost-trinket"
+    data = json.loads((root / f"{name}.input.json").read_bytes())
+    db = drivers(source / "engine/dbc/generated/item_effect.inc")
+    empty, common = probe(binary, profile, "empty")
+    if empty is not None or not common:
+        raise ValueError("missing control")
+
+    def inspect(v):
+        change = v["change"]
+        expected = sorted(db[change["itemId"]])
+        try:
+            item, active = probe(binary, profile, encode(change))
+        except ValueError as e:
+            if str(e) != "native_probe_failed":
+                raise
+            return dict(key=v["key"], error=str(e))
+        if (
+            not item
+            or item["id"] != change["itemId"]
+            or item["inventory_type"] != 12
+            or common - active
+        ):
+            return dict(key=v["key"], error="host_mismatch")
+        found = sorted((active - common).elements())
+        return dict(
+            key=v["key"],
+            itemId=item["id"],
+            level=item["ilevel"],
+            empty=item["gildra_no_item_effects"],
+            expected=expected,
+            found=found,
+        )
+
+    with ThreadPoolExecutor(5) as pool:
+        rows = list(pool.map(inspect, data["variants"]))
+    return dict(sha256=data["sha256"], rows=rows)
+
+
+def combat(binary, profile, root, spec, stage):
+    data = json.loads((root / f"trinkets-{spec}.input.json").read_bytes())
+    proof = data.pop("sha256")
+    if (
+        data["spec"] != spec
+        or data["profile"] != PROFILES[spec][1]
+        or sha256(json.dumps(data, separators=(",", ":")).encode()).hexdigest() != proof
+    ):
+        raise ValueError("loadout drift")
+    variants = {v["key"]: v for v in data["variants"]}
+    n, seed = {
+        "check": (2, 34000),
+        "screen": (100, 34001),
+        "full": (750, 34002),
+        "confirm": (2000, 34003),
+    }[stage.removeprefix("retained-")]
+    keys = data["keys"]
+    if stage.startswith("retained-") or stage == "confirm":
+        extra = json.loads((root / f"trinkets-{spec}.retained.json").read_bytes())
+        if (
+            extra != sorted(set(extra))
+            or set(keys) & set(extra)
+            or any(
+                len(k.split("+")) != 2 or not all(v in variants for v in k.split("+"))
+                for k in extra
+            )
+        ):
+            raise ValueError("invalid retained slots")
+        keys = extra if stage.startswith("retained-") else keys + extra
+    if stage == "confirm":
+        chosen = json.loads((root / f"trinkets-{spec}.keys.json").read_bytes())
+        if (
+            chosen != sorted(set(chosen))
+            or "+" not in chosen
+            or not set(chosen) <= set(keys)
+        ):
+            raise ValueError("unknown finalists")
+        keys = chosen
+
+    def sample(k):
+        left, right = k.split("+")
+        overrides = {
+            f"trinket{i}": encode(variants[key]["change"])
+            for i, key in enumerate((left, right), 1)
+            if key
+        }
+        report = simulate_report(binary, profile, overrides, n, seed)
+        result = check_report(report, spec, {}, n, seed, 120)
+        actor = report["sim"]["players"][0]
+        gear = actor["gear"]
+        if (
+            gear["main_hand"]["id"] != {72: 268213, 251: 268209}[spec]
+            or gear["main_hand"]["set_id"] != 2070
+        ):
+            raise ValueError("Bite of Zul'jan weapon missing")
+        for i, key in enumerate((left, right), 1):
+            actual = gear[f"trinket{i}"]
+            if not key:
+                if actual["id"] != data["worn"][i - 1]["itemId"] or actual[
+                    "set_id"
+                ] != (2070 if i == 2 else 0):
+                    raise ValueError("retained slot drift")
+                continue
+            v = variants[key]
+            change = v["change"]
+            attrs = dict(a.split("=", 1) for a in actual["encoded_item"].split(",")[1:])
+            if (
+                actual["id"] != change["itemId"]
+                or not actual["name"]
+                or actual["name"] == "gildra_candidate"
+                or actual["ilevel"] != v["level"]
+                or actual["inventory_type"] != 12
+                or actual["set_id"]
+                or actual["gildra_no_item_effects"] != (not v["drivers"])
+                or actual["unknown_bonus_count"]
+                or not actual["content_tuning_known"]
+                or sorted(int(x) for x in attrs.get("bonus_id", "").split("/") if x)
+                != sorted(change.get("bonusIds", []))
+            ):
+                raise ValueError((k, actual["encoded_item"]))
+        return k, result
+
+    with ThreadPoolExecutor(5) as pool:
+        scores = dict(pool.map(sample, keys))
+    return dict(sha256=proof, scores=scores)
+
+
+def run(binary, source, root, spec, stage):
+    start = perf_counter()
+    name, digest = PROFILES[spec]
+    profile = source / "profiles/MID2" / name
+    if sha256(profile.read_bytes()).hexdigest() != digest:
+        raise ValueError("profile drift")
+    if stage == "effects":
+        record = inspect_effects(binary, source, profile, root, spec)
+    else:
+        record = combat(binary, profile, root, spec, stage)
+    record.update(
+        itemNames="dbc", profile=digest, spec=spec, revision=MANIFEST["revision"]
+    )
+    (root / f"trinkets-{spec}.{stage}.json").write_text(
+        json.dumps(record, separators=(",", ":"), allow_nan=False)
+    )
+    print(spec, stage, perf_counter() - start, flush=True)
+
+
+if __name__ == "__main__":
+    binary, source, root, *stages = sys.argv[1:]
+    for stage in stages:
+        for spec in (72, 251):
+            run(binary, Path(source), Path(root), spec, stage)

@@ -1,0 +1,137 @@
+import { hash } from "node:crypto";
+import { pairedReceipts } from "./replay-auction-rings.mjs";
+import { resolveEquipment } from "../lib/wow/gearCompatibility.ts";
+import { candidateLoadoutItem } from "../lib/wow/gearSimulation.ts";
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { archive, readMarket, prepareRegion, prepareReferences } from "./replay-auction-region.mjs";
+import { auditTrinkets, counts, capture, jewelryIds, frostMetadata } from "./replay-auction-necklaces.mjs";
+
+export async function prepareTrinkets(region, dir, refresh) {
+  const ids = jewelryIds(region, archive, 12);
+  if (refresh) await capture(dir, region, ids, "trinket");
+  const refs = JSON.parse(readFileSync(join(dir, "trinket.references.json")));
+  for (const [suffix, request] of [
+    ["", prepareRegion(region, ids, "trinket1")],
+    ["refs", prepareReferences(refs, "trinket1")],
+  ]) {
+    for (const [prefix, data] of [
+      ["", request],
+      ["frost-", frostMetadata(request)],
+    ])
+      writeFileSync(join(dir, prefix + "trinket" + suffix + ".input.json"), JSON.stringify(data), { mode: 0o600 });
+  }
+}
+const slots = ["TRINKET_1", "TRINKET_2"];
+const worn = [270175, 270173].map((itemId, i) => ({
+  slotType: slots[i],
+  itemId,
+  inventoryType: 12,
+  itemSubclassId: 0,
+  uniqueEquipped: true,
+}));
+export function effectStatus(row, v) {
+  if (
+    !row ||
+    row.error ||
+    row.itemId !== v.itemId ||
+    row.level !== v.itemLevel ||
+    row.empty !== !!v.nativeNoItemEffects
+  )
+    return "probe_mismatch";
+  if (
+    !Array.isArray(row.expected) ||
+    !Array.isArray(row.found) ||
+    (row.expected.length === 0) !== row.empty ||
+    JSON.stringify(row.expected) !== JSON.stringify(row.found) ||
+    row.found.some(([type, id]) => !["equip", "use"].includes(type) || !Number.isSafeInteger(id) || id <= 0)
+  )
+    return "driver_unverified";
+  return "admitted";
+}
+export function trinketPlan(region, dir, spec, catalogDir = archive, gold = 1250) {
+  const model = auditTrinkets(region, dir, catalogDir, spec);
+  const effects = JSON.parse(readFileSync(join(dir, "trinkets-" + spec + ".effects.json")));
+  assert.equal(effects.spec, spec);
+  assert.equal(effects.itemNames, "dbc");
+  assert.equal(
+    effects.profile,
+    spec === 72
+      ? "e872cca507063e3d63b84e522688b4ad44b2f7f7664e50e3f5553cf3f858088c"
+      : "e4b1548df5fe2a13aaa6be8bcfa12694870f360e612655db373e8f047e566e1a",
+  );
+  assert.equal(effects.revision, "18428cd");
+  assert.equal(effects.sha256, model.input.sha256);
+  assert.deepEqual(
+    effects.rows.map((x) => x.key),
+    model.input.variants.map((x) => x.key),
+  );
+  const proof = new Map(effects.rows.map((r) => [r.key, r]));
+  for (const lot of model.lots)
+    if (model.candidates.has(lot.key)) lot.reason = effectStatus(proof.get(lot.key), model.variants.get(lot.key));
+  const markets = [...region.realms.keys()].map((realm) =>
+    pairedReceipts(region, model, realm, gold, spec, worn, slots),
+  );
+  const keys = [...new Set(["+", ...markets.flatMap((m) => m.rows.map((r) => r.key))])].sort();
+  const hosts = new Set(keys.flatMap((k) => k.split("+")));
+  const variants = model.input.variants
+    .filter((v) => hosts.has(v.key))
+    .map((v) => ({ ...v, level: proof.get(v.key).level, drivers: proof.get(v.key).found }));
+  const data = { source: model.input.sha256, spec, profile: effects.profile, worn, variants, keys };
+  // Controlled upgrade fixture: two previously owned ilvl 23 items, never
+  // debited to the current snapshot. The final gear is the combat cache key.
+  const prior = [118601, 118603].map((itemId) => {
+    const found = variants.filter((v) => v.change.itemId === itemId && v.level === 23);
+    assert.equal(found.length, 1);
+    return found[0].key;
+  });
+  const piece = (key, i) => ({ ...candidateLoadoutItem(model.candidates.get(key)), slotType: slots[i] });
+  const retained = prior.map(piece);
+  const extra = new Set([prior.join("+")]);
+  for (const market of markets) {
+    const unique = new Map();
+    for (const row of market.rows) {
+      if (row.keys.some((key, i) => key === prior[i])) continue;
+      resolveEquipment(
+        retained,
+        row.keys.flatMap((k, i) => (k ? [piece(k, i)] : [])),
+        spec,
+        slots,
+      );
+      const combat = row.keys.map((k, i) => k || prior[i]).join("+");
+      assert.ok(!unique.has(combat));
+      unique.set(combat, { ...row, combat });
+      extra.add(combat);
+    }
+    market.upgrades = [...unique.values()];
+  }
+  for (const key of keys) extra.delete(key);
+  return {
+    prior: prior.join("+"),
+    extra: [...extra].sort(),
+    markets,
+    lots: model.lots,
+    input: { ...data, sha256: hash("sha256", JSON.stringify(data)) },
+  };
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const region = readMarket(),
+    mode = process.argv[2],
+    dir = process.env.GILDRA_REGION_REPLAY;
+  if (mode === "plan") {
+    for (const spec of [72, 251]) {
+      const { markets, lots, input, extra } = trinketPlan(region, dir, spec);
+      console.log(spec, counts(lots), input.variants.length, input.keys.length, extra.length);
+      writeFileSync(join(dir, "trinkets-" + spec + ".retained.json"), JSON.stringify(extra));
+      console.table(markets.map(({ rows, offers, upgrades, ...m }) => ({ ...m, configs: rows.length })));
+      const file = join(dir, "trinkets-" + spec + ".input.json");
+      writeFileSync(file, JSON.stringify(input), { mode: 0o600 });
+    }
+  } else {
+    assert.ok(["prepare", "capture"].includes(mode));
+    await prepareTrinkets(region, dir, mode === "capture");
+    if (mode === "capture") process.exit(0);
+  }
+}
