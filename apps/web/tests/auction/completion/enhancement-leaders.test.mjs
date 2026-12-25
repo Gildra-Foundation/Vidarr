@@ -216,3 +216,15 @@ test('a runner-up overlapping equipped DPS is not presented as an independent up
   assert.deepEqual(result.stage.recommendations,[]);
   assert.equal(result.stage.comparablePurchases,undefined);
 });
+
+test('an unpriceable preview does not suppress a later priced finalist with the same key',async()=>{
+  const first=row('first',1100,100), second=row('second',1200,200);
+  first.configuration.consumables=[{kind:'gem',itemId:7,quantity:1,quotedCopper:100}];
+  second.configuration.consumables=[{kind:'gem',itemId:7,quantity:2,quotedCopper:200}];
+  first.configuration.previewAlternatives=[structuredClone(second.configuration)];
+  const values=[1000,1100,1200];
+  const result=await refineEnhancementLeaders({...saved(),stage:stage(first,second)},
+    {...context,simulate:async()=>sim(values.shift(),750)},[],signal);
+  assert.equal(values.length,0);
+  assert.equal(keys(result.stage)[0],'second');
+});

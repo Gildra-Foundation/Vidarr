@@ -191,13 +191,14 @@ async function measureLeaders(saved: AuctionEnhancementLeaders, context: Auction
       if (control !== full && !selected.length && !control.ownedChanges?.length &&
           !control.consumables.length && control.itemsCopper === 0) continue;
       if (seen.has(control.key)) continue;
-      seen.add(control.key);
       const consumables = full.consumables.filter(item => control.consumables.some(c =>
         c.itemId === item.itemId && c.quantity === item.quantity && c.kind === item.kind));
       if (consumables.length !== control.consumables.length || consumables.some(c => c.quotedCopper === null)) continue;
       const total = control === full ? full.totalCopper : renewedPrice(full.itemsCopper,context.input.budgetCopper,consumables);
       if (total === null || total < 0) continue;
       const configuration = control === full ? full : {...control, consumables, sourceUpdatedAt:full.sourceUpdatedAt,totalCopper:total};
+      // A stale preview cannot suppress a later independently priced receipt.
+      seen.add(control.key);
       jobs.push(async jobSignal => {
         check();
         const measured = await context.simulate(customizedAuctionGearOptions(selected,configuration),jobSignal,
