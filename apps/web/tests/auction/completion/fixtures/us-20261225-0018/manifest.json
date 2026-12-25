@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "region": "us",
+  "files": [
+    {
+      "id": null,
+      "sourceUpdatedAt": "2026-12-25T00:18:21.000Z",
+      "capturedAt": "2026-12-25T00:27:12.449Z",
+      "rows": 166130,
+      "sha256": "91632cae1c4c776b31141bd2655e709bb0c272c5ecbdeb6f644499f8d2082b97"
+    },
+    {
+      "id": 127,
+      "sourceUpdatedAt": "2026-12-25T00:18:21.000Z",
+      "capturedAt": "2026-12-25T00:27:13.002Z",
+      "rows": 22894,
+      "sha256": "80c220ffec6d5eaf3fb788933acb020977d79cf15df07720e61aa3e120df2398"
+    },
+    {
+      "id": 3693,
+      "sourceUpdatedAt": "2026-12-25T00:18:21.000Z",
+      "capturedAt": "2026-12-25T00:27:13.447Z",
+      "rows": 18971,
+      "sha256": "80827ed96d57a6fa0aed2f910a4fc6e93f79974129019dea8cb14dc352b36669"
+    },
+    {
+      "id": 1151,
+      "sourceUpdatedAt": "2026-12-25T00:18:21.000Z",
+      "capturedAt": "2026-12-25T00:27:13.770Z",
+      "rows": 10258,
+      "sha256": "2cc4e5bccb32496f6ea282579ba6db8666338f3ff20124babb21305ad254c38c"
+    },
+    {
+      "id": 11,
+      "sourceUpdatedAt": "2026-12-25T00:18:21.000Z",
+      "capturedAt": "2026-12-25T00:27:14.553Z",
+      "rows": 41593,
+      "sha256": "22bae142128375bf2cf43a57697c1bc38439fb3aa25c09cf15b89000da85ea72"
+    },
+    {
+      "id": 3676,
+      "sourceUpdatedAt": "2026-12-25T00:18:21.000Z",
+      "capturedAt": "2026-12-25T00:27:15.476Z",
+      "rows": 57195,
+      "sha256": "c055bf0573bbf095ee40b5e956dc81ab2c84f982867babc327eda1844ce53274"
+    }
+  ]
+}
