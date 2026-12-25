@@ -2294,3 +2294,35 @@ export M51="$(mktemp -d)"
 (cd apps/web && node --experimental-transform-types --no-warnings --import ./tests/auction/resolve.mjs scripts/replay-auction-effect-coverage.mjs "$M51/final.jsonl" >"$M51/final.csv" 2>"$M51/final.summary")
 cmp "$M51/final.csv" docs/gildra-engine/market-effects-m51.csv
 ```
+
+## M52 · Проверка эффекта в бою
+
+В SimC 18428cd колода Radiance 219672 использует 463108 при регистрации, 454559 для частоты срабатываний и 454785 для бафа. Сопоставление ограничено этой версией и обработчиком предмета при надевании. Пересчитан отчёт M51. Изменились 40 строк вариантов и 40 строк лотов US 3676. Остальные поля совпали.
+
+На снимке us-20261225-0018 при бюджете 12 500 000 медных доступны лоты 1862131161 за 12 009 700 и 1861526943 за 12 009 800 с бонусом 13670. Для каждой замены проверены оба возможных чека отдельно. Вариант уникальный. Две копии одновременно не надеваем. Лоты без бонуса за 195 000 000 исключены.
+
+[Результаты 38 профилей](market-radiance-m52.csv) содержат DPS исходного комплекта и каждой из двух замен. В 76 из 76 случаев баф был активен от 35,08 до 42,77% времени. На 17 профилях лучшая из замен показала положительную разницу. Для Fury потери составили 8,80% и 8,51%. Это предварительная проверка с одним seed и выбором лучшего слота на тех же данных. Для рекомендации покупки нужны независимые подтверждения и сравнение со всеми альтернативами. У поддержки измеряется личный DPS. Два профиля без рабочего боевого импорта остались только в проверке метаданных.
+
+Отдельно проверяем 226221. У 32 предметов в копии сборки обнулено только поле ID этого заклинания в item_effect.inc. Из 3429 строк M51 исключены 270 строк двух специализаций без боевого импорта. После объединения одинаковых замен по регионам и раскрытия обоих слотов аксессуаров получено 2993 пары для 235 вариантов. Проверяем статистику DPS, предмет, статистику действий, бафы, характеристики и записанную последовательность действий. Первые 167 пар совпали по всем шести полям. Предупреждение остаётся. Такой контроль измеряет чувствительность сборки SimC к записи. Он не подтверждает поведение сервера игры.
+
+### Повтор проверки M52
+
+Нужны исходники с собранным бинарником M51 в SIMC51_SOURCE, путь к controls.json M40 в GILDRA_AUCTION_ARMORY_CONTROLS и результаты M51. Обе сборки используют Patchwerk, одну цель, 120 секунд, встроенную ротацию, один поток на бой и seed 34001. Из 101 итерации в статистику входят 100 после прогрева. Для промежуточного отчёта добавить --partial к команде с --report. Без этого ключа отсутствие хотя бы одной пары прерывает отчёт.
+
+```sh
+export W="$(mktemp -d)"
+export GILDRA_CATALOG_AUDIT="$M51/probes" GILDRA_LEGACY_PLANS="$W/actors"
+(cd backend && go test ./internal/rotationlab -run '^TestLegacyMarketActors$' -count=1)
+(cd standalone && python3 -m retail_search.radiance "$SIMC51_SOURCE/engine/simc" "$W/actors" "$M51/final.jsonl" "$W/radiance.csv")
+(cd apps/web && node --experimental-transform-types --no-warnings --import ./tests/auction/resolve.mjs scripts/replay-auction-radiance.mjs "$W/radiance.csv")
+cp -a --reflink=auto "$SIMC51_SOURCE" "$W/control"
+(
+  cd standalone
+  set -e
+  set -- "$SIMC51_SOURCE" "$W/control" "$M51/final.jsonl" "$W/actors" "$W/pairs"
+  python3 -m retail_search.legacy_effect "$@" --prepare
+  make -C "$W/control/engine" release -j2 SC_NO_NETWORKING=1
+  python3 -m retail_search.legacy_effect "$@"
+  python3 -m retail_search.legacy_effect "$@" --report "$W/finished.csv"
+)
+```
