@@ -10,9 +10,12 @@ import (
 )
 
 type auctionArmoryControl struct {
-	Spec, Talents     string
-	ID, ClassID, Race int
-	Equipment         json.RawMessage
+	Spec      string          `json:"spec"`
+	ID        int             `json:"id"`
+	ClassID   int             `json:"classId"`
+	Race      int             `json:"race"`
+	Talents   string          `json:"talents"`
+	Equipment json.RawMessage `json:"equipment"`
 }
 
 func auctionArmoryControls(t *testing.T) []auctionArmoryControl {
