@@ -123,7 +123,7 @@ def cases(actors, rows):
     return sorted(seen.values(), key=lambda c: sha256(str(c).encode()).digest())
 
 
-def simulate(binary, actors, case):
+def simulate(binary, actors, case, *, iterations=100, seed=SEED):
     spec = case["spec"]
     args = case["args"]
     if args[0] != "armory.simc":
@@ -136,8 +136,11 @@ def simulate(binary, actors, case):
             binary,
             actors / spec / args[0],
             *changes,
-            *args[1:],
-            f"seed={SEED}",
+            *[
+                f"iterations={iterations + 1}" if arg.startswith("iterations=") else arg
+                for arg in args[1:]
+            ],
+            f"seed={seed}",
         ]
         result = subprocess.run(cmd, cwd=tmp, capture_output=True, timeout=120)
         if result.returncode:
@@ -148,8 +151,8 @@ def simulate(binary, actors, case):
     if (
         data["git_revision"] != "18428cd"
         or data["version"] != "1210-01"
-        or opts["seed"] != SEED
-        or opts["iterations"] != 101
+        or opts["seed"] != seed
+        or opts["iterations"] != iterations + 1
         or opts["max_time"] != 120
         or not opts["fixed_time"]
     ):
@@ -161,7 +164,7 @@ def simulate(binary, actors, case):
     if (
         not math.isfinite(dps["mean"])
         or not dps["mean"] > 0
-        or dps["count"] != 100
+        or dps["count"] != iterations
         or not actor["stats"]
     ):
         raise ValueError("invalid combat sample")

@@ -89,8 +89,8 @@ def selection(actors, first, second):
     return jobs, links, a, b
 
 
-def measure(binary, actors, job):
-    actor = simulate(binary, actors, job)
+def measure(binary, actors, job, **options):
+    actor = simulate(binary, actors, job, **options)
     for slot, item, set_id in job["expected"]:
         worn = actor["gear"][
             {"wrist": "wrists", "shoulder": "shoulders"}.get(slot, slot)
@@ -144,11 +144,29 @@ def summarize(links, a, b, scores, report):
     print("best alternate", max(details, key=lambda r: r[7]))
 
 
-def run(binary, actors, first, second, output, workers, report):
+def run(binary, actors, first, second, output, workers, report, confirm):
     build = digest(binary)
     if build != "94751ab5d42ee428ff4f30b34d45e4c7b0a06dad50d7934bb02ca7710fdab7a0":
         raise ValueError("expected M51")
     jobs, links, a, b = selection(actors, first, second)
+    if confirm:
+        key = ("eu-20261225-0622.affliction-warlock", 1925, 944, 2, 94744)
+        matchup = [jobs[k] for k in [("affliction-warlock", ()), *links[key]]]
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            base, left, right = pool.map(
+                lambda job: measure(binary, actors, job, iterations=2000, seed=71317),
+                matchup,
+            )
+        print(
+            "confirmed",
+            base,
+            left,
+            right,
+            100 * (left / base - 1),
+            100 * (right / base - 1),
+            100 * (right - left) / base,
+        )
+        return
     output.mkdir(exist_ok=True)
     print(len(jobs), len(links))
 
@@ -185,5 +203,6 @@ if __name__ == "__main__":
     for arg in ("binary", "actors", "first", "second", "output"):
         p.add_argument(arg, type=lambda s: Path(s).resolve())
     p.add_argument("--report", type=Path, required=True)
+    p.add_argument("--confirm", action="store_true")
     p.add_argument("--workers", type=int, default=3)
     run(**vars(p.parse_args()))
