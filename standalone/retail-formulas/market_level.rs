@@ -1,10 +1,36 @@
 //! Bare level-90 market items, live 18428cd. No effects or eligibility inference.
+use crate::{
+    market_stats::ArmorInput,
+    market_weapon::{WeaponDamage, WeaponTables},
+};
 use std::collections::HashMap;
 const SQUISH: i32 = 92181;
 
+#[derive(Clone, Copy)]
+struct Template {
+    level: i32,
+    curve: i32,
+    modern: bool,
+    required: i32,
+    quality: i32,
+    class: u32,
+    subclass: u32,
+    inventory: u32,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BareBudget {
+    pub scaling: ItemScaling,
+    pub class: u32,
+    pub subclass: u32,
+    pub inventory: u32,
+    pub armor: u32,
+    pub weapon: Option<WeaponDamage>,
+}
+
 #[derive(Default)]
 pub struct LevelTables {
-    items: HashMap<i32, (i32, i32, bool, i32, i32)>,
+    items: HashMap<i32, Template>,
     caps: HashMap<i32, i32>,
     bonuses: HashMap<i32, Vec<[i32; 5]>>,
     configs: HashMap<i32, [i32; 5]>,
@@ -50,7 +76,7 @@ struct State {
 impl LevelTables {
     pub fn parse(raw: &str) -> Option<Self> {
         let mut lines = raw.lines();
-        if lines.next()? != "levels-v2 12.1.0.69587" {
+        if lines.next()? != "levels-v3 12.1.0.69587" {
             return None;
         }
         let mut db = Self::default();
@@ -61,8 +87,19 @@ impl LevelTables {
             let mut next = || fields.next()?.parse::<i32>().ok();
             match kind {
                 "i" => {
-                    db.items
-                        .insert(id, (next()?, next()?, next()? == 1, next()?, next()?));
+                    let template = Template {
+                        level: next()?,
+                        curve: next()?,
+                        modern: next()? == 1,
+                        required: next()?,
+                        quality: next()?,
+                        class: next()?.try_into().ok()?,
+                        subclass: next()?.try_into().ok()?,
+                        inventory: next()?.try_into().ok()?,
+                    };
+                    if db.items.insert(id, template).is_some() {
+                        return None;
+                    }
                 }
                 "t" => {
                     db.caps.insert(id, next()?);
@@ -186,8 +223,65 @@ impl LevelTables {
         self.scale(input).map(|s| s.level)
     }
     pub fn scale(&self, input: LevelInput<'_>) -> Result<ItemScaling, LevelError> {
-        let &(level, curve, modern, required, quality) =
-            self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
+        let template = *self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
+        self.scale_template(input, template)
+    }
+
+    /// The caller still needs to check usability, stats, effects, and enhancements.
+    pub fn budget(
+        &self,
+        weapons: &WeaponTables,
+        input: LevelInput<'_>,
+    ) -> Result<BareBudget, LevelError> {
+        let template = *self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
+        let Template {
+            class,
+            subclass,
+            inventory,
+            ..
+        } = template;
+        let scaling = self.scale_template(input, template)?;
+        let armor = ArmorInput {
+            level: scaling.level.into(),
+            quality: scaling.quality.into(),
+            class,
+            subclass,
+            inventory,
+        }
+        .armor()
+        .ok_or(LevelError::Unsupported)?;
+        let weapon = match class {
+            2 => Some(
+                weapons
+                    .damage(input.item, scaling)
+                    .ok_or(LevelError::Unsupported)?,
+            ),
+            4 => None,
+            _ => return Err(LevelError::Unsupported),
+        };
+        Ok(BareBudget {
+            scaling,
+            class,
+            subclass,
+            inventory,
+            armor,
+            weapon,
+        })
+    }
+
+    fn scale_template(
+        &self,
+        input: LevelInput<'_>,
+        template: Template,
+    ) -> Result<ItemScaling, LevelError> {
+        let Template {
+            level,
+            curve,
+            modern,
+            required,
+            quality,
+            ..
+        } = template;
         let cap = if input.tuning == 0 {
             0
         } else {
@@ -251,8 +345,8 @@ impl LevelTables {
 #[cfg(test)]
 mod tests {
     use super::*;
-    const RAW: &str = "levels-v2 12.1.0.69587
-i 33428 30 0 0 20 2
+    const RAW: &str = "levels-v3 12.1.0.69587
+i 33428 30 0 0 20 2 4 1 5
 t 1695 1
 t 2872 0
 b 6657 50 6656 0 0 0

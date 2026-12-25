@@ -21,7 +21,7 @@ def tables(source, out):
         for row in re.findall(r"^  \{([^{}]+)\}", text, re.M):
             yield list(map(int, row.split(",")))
 
-    print("levels-v2 12.1.0.69587", file=out)
+    print("levels-v3 12.1.0.69587", file=out)
     curves = {92181}
     for line in read("item_data").splitlines():
         if line.startswith('  { "'):
@@ -38,7 +38,19 @@ def tables(source, out):
             )
             if curve:
                 curves.add(curve)
-            print("i", item, base, curve, int(modern), required, int(f[9]), file=out)
+            print(
+                "i",
+                item,
+                base,
+                curve,
+                int(modern),
+                required,
+                int(f[9]),
+                cls,
+                int(f[12]),
+                inv,
+                file=out,
+            )
     for k, _, _, _, cap, _ in integers(read("content_tuning")):
         print("t", k, max(0, cap), file=out)
     for _, k, t, a, b, c, d, _ in integers(read("item_bonus")):
@@ -108,7 +120,10 @@ def emit(out, name, req, row, status):
         row.get("itemLevel", 0),
         row.get("requiredLevel", 0),
         row.get("quality", 0),
-        int(req["itemClassId"] == 2),
+        req["itemClassId"],
+        req["itemSubclassId"],
+        req["inventoryType"],
+        int(row["appliedStatsV1"][36]) if status == "native_resolved" else -1,
         *[
             (row.get("weapon") or {}).get(k, "-")
             for k in ("minDamage", "maxDamage", "speedSeconds", "dps", "combatDps")

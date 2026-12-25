@@ -23,7 +23,9 @@ fn main() {
         let expected: u32 = fields.next().unwrap().parse().unwrap();
         let required: i32 = fields.next().unwrap().parse().unwrap();
         let quality: i32 = fields.next().unwrap().parse().unwrap();
-        let weapon = fields.next().unwrap() == "1";
+        let expected_template: [u32; 3] =
+            std::array::from_fn(|_| fields.next().unwrap().parse().unwrap());
+        let armor: i64 = fields.next().unwrap().parse().unwrap();
         let reference: [Option<f64>; 5] = std::array::from_fn(|_| match fields.next().unwrap() {
             "-" => None,
             v => Some(v.parse().unwrap()),
@@ -35,27 +37,28 @@ fn main() {
         let crafted_or_redirected = nums.next().unwrap() == 1;
         bonuses.clear();
         bonuses.extend(nums);
-        let actual = db.scale(LevelInput {
-            item,
-            drop_level,
-            tuning,
-            crafted_or_redirected,
-            bonuses: &bonuses,
-        });
-        let damage = actual
-            .ok()
-            .filter(|_| weapon)
-            .and_then(|s| weapons.damage(item, s));
+        let actual = db.budget(
+            &weapons,
+            LevelInput {
+                item,
+                drop_level,
+                tuning,
+                crafted_or_redirected,
+                bonuses: &bonuses,
+            },
+        );
         let result = match actual {
-            Ok(s)
+            Ok(b)
                 if status == "native_resolved"
-                    && u32::from(s.level) == expected
-                    && i32::from(s.quality) == quality
-                    && i32::from(s.required) == required =>
+                    && u32::from(b.scaling.level) == expected
+                    && i32::from(b.scaling.quality) == quality
+                    && i32::from(b.scaling.required) == required
+                    && [b.class, b.subclass, b.inventory] == expected_template
+                    && i64::from(b.armor) == armor =>
             {
-                if !weapon {
+                if b.class != 2 {
                     "item"
-                } else if let Some(w) = damage {
+                } else if let Some(w) = b.weapon {
                     let values = [
                         w.min as f64,
                         w.max as f64,
@@ -91,7 +94,7 @@ fn main() {
         };
         if result == "mismatch" {
             mismatch += 1;
-            println!("{line} {actual:?} {damage:?}");
+            println!("{line} {actual:?}");
         }
         *counts.entry(result).or_insert(0usize) += 1;
     }
