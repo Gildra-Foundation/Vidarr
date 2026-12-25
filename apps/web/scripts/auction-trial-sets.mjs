@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cheapestThreshold, setState } from "../lib/wow/auctionEquipmentTrial.ts";
+import { thresholdCandidates, cheapestThreshold, setState } from "../lib/wow/auctionEquipmentTrial.ts";
 import { resolveEquipment } from "../lib/wow/gearCompatibility.ts";
 import { auctionGearSlots } from "../lib/wow/auctionGearSelection.ts";
 
@@ -32,7 +32,30 @@ function exhaustive(offers, count, budget, legal) {
   return best;
 }
 
-export function thresholdReceipts({ name, actor, base, budget, market, rules, native }) {
+// Independent enumeration by slot, without sorting or price bounds.
+function* exhaustiveCandidates(offers, count, budget) {
+  const axes = new Map();
+  for (const x of offers) {
+    if (!axes.has(x.item.slotType)) axes.set(x.item.slotType, []);
+    axes.get(x.item.slotType).push(x);
+  }
+  const slots = [...axes.values()];
+  function* visit(index, picks) {
+    if (picks.length === count) {
+      if (picks.reduce((n, x) => n + x.copper, 0) <= budget) yield picks;
+      return;
+    }
+    if (slots.length - index < count - picks.length) return;
+    yield* visit(index + 1, picks);
+    for (const x of slots[index]) {
+      if (!picks.some((p) => p.item.itemId === x.item.itemId || p.auctionId === x.auctionId))
+        yield* visit(index + 1, [...picks, x]);
+    }
+  }
+  yield* visit(0, []);
+}
+
+export function thresholdReceipts({ name, actor, base, budget, market, rules, native, emit }) {
   const before = setState(base, actor.id, rules);
   const solve = native ? exhaustive : cheapestThreshold;
   const receipts = [];
@@ -63,8 +86,7 @@ export function thresholdReceipts({ name, actor, base, budget, market, rules, na
         if (spec && spec !== actor.id) continue;
         const solution = solve(offers, count, budget, legal);
         const row = { name, realm, setId, count, spell, total: null };
-        if (solution) {
-          const { total, pieces } = solution;
+        function describe(pieces, total) {
           assert.equal(new Set(pieces.map((p) => p.auctionId)).size, count);
           assert.equal(
             total,
@@ -78,12 +100,26 @@ export function thresholdReceipts({ name, actor, base, budget, market, rules, na
           );
           const after = setState(final, actor.id, rules);
           assert.ok(after.active.has(spell) && !after.pending.size);
-          Object.assign(row, {
+          return {
+            ...row,
             total,
             purchases: pieces.map((p) => [p.item.slotType, p.item.itemId, p.key, p.auctionId, p.copper]),
             lost: [...before.active].filter((id) => !after.active.has(id)),
             gained: [...after.active].filter((id) => !before.active.has(id)),
-          });
+          };
+        }
+        if (solution) Object.assign(row, describe(solution.pieces, solution.total));
+        if (emit) {
+          const enumerate = native ? exhaustiveCandidates : thresholdCandidates;
+          let minimum = null;
+          for (const pieces of enumerate(offers, count, budget)) {
+            if (!legal(pieces)) continue;
+            const total = pieces.reduce((s, p) => s + p.copper, 0);
+            minimum = minimum === null ? total : Math.min(minimum, total);
+            pieces.sort((a, b) => a.item.slotType.localeCompare(b.item.slotType));
+            emit({ ...describe(pieces, total), modelWarning: "set_bonus_unmodeled" });
+          }
+          assert.equal(minimum, row.total);
         }
         receipts.push(row);
       }

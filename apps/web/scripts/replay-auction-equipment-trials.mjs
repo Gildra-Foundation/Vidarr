@@ -28,6 +28,8 @@ actors.push({ spec: "holy-paladin", id: 65, classId: 2 }, { spec: "mistweaver-mo
 actors.sort((a, b) => (a.spec < b.spec ? -1 : 1));
 const start = performance.now();
 const seed = openSync(target + ".jsonl.tmp", "w");
+const stream = openSync(target + ".candidates.tmp", "w");
+const emit = (r) => writeSync(stream, JSON.stringify(r) + "\n");
 const csv = [];
 const receipts = [];
 const projection = (slotType, itemId, inventoryType, itemSubclassId, uniqueEquipped, setId, limitCategoryId) => ({
@@ -250,7 +252,9 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
       writeSync(seed, output);
     }
     if (base)
-      receipts.push(...thresholdReceipts({ name, actor, base, budget, market: marketSets, rules: db.spells, native }));
+      receipts.push(
+        ...thresholdReceipts({ name, actor, base, budget, market: marketSets, rules: db.spells, native, emit }),
+      );
     for (const row of rows.values()) {
       assert.equal(row.lots, row.fallback + row.reordered + row.no_profile + row.unverified + row.blocked + row.usable);
       assert.equal(row.slot_trials, row.legal + row.unique_conflict + row.hand_conflict);
@@ -276,3 +280,6 @@ renameSync(target + ".jsonl.tmp", target + ".jsonl");
 console.log(totals, performance.now() - start, process.resourceUsage().maxRSS);
 
 writeFileSync(target + ".sets.jsonl", receipts.map((r) => JSON.stringify(r)).join("\n") + "\n");
+
+closeSync(stream);
+renameSync(target + ".candidates.tmp", target + ".candidates.jsonl");
