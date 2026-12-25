@@ -1,4 +1,4 @@
-"""Generate compact Live type-51 trinket coefficients from DBC and M37 driver audits."""
+"""Generate compact Live legacy and type-51 trinket coefficients from DBC and M37 driver audits."""
 
 import argparse
 import csv
@@ -84,6 +84,8 @@ def generate(source):
                     raise ValueError(s)
                 alloc[int(code)] = int(value)
         hosts[item] = dict(
+            base=int(row[5]),
+            baseCurve=int(row[27]),
             track=track,
             preview=preview,
             empty=empty,
@@ -99,18 +101,7 @@ def generate(source):
         for row in re.findall(r"^  \{([^{}]+)\}", text, re.M):
             yield list(map(int, row.split(",")))
 
-    config = {k: v for k, *v in integers(configs)}
-    offset = {k: v for k, *v in integers(offsets)}
-    tracks = {}
-    bonuses = defaultdict(list)
-    for _, k, t, a, *args in integers(read("item_bonus")):
-        bonuses[k].append((t, a, args[0]))
-    for k, c in TRACKS.items():
-        link, base, _, _ = config[c]
-        curve, add = offset[link]
-        assert base == 0 and [(t, a) for t, a, _ in bonuses[k] if t != 27] == (
-            [(3, 3 if k == 6658 else 4)] if k in (6658, 6660) else []
-        ) + [(51, c)]
+    def curve_points(curve):
         points = [
             list(map(float, p))
             for p in re.findall(
@@ -118,7 +109,31 @@ def generate(source):
             )
         ]
         assert points and all(a[0] < b[0] for a, b in zip(points, points[1:]))
+        return points
+
+    config = {k: v for k, *v in integers(configs)}
+    offset = {k: v for k, *v in integers(offsets)}
+    tracks = {}
+    bonuses = defaultdict(list)
+    read_bonuses = read("item_bonus")
+    for _, k, t, a, *args in integers(read_bonuses):
+        bonuses[k].append((t, a, args[0]))
+    for k, c in TRACKS.items():
+        link, base, _, _ = config[c]
+        curve, add = offset[link]
+        assert base == 0 and [(t, a) for t, a, _ in bonuses[k] if t != 27] == (
+            [(3, 3 if k == 6658 else 4)] if k in (6658, 6660) else []
+        ) + [(51, c)]
+        points = curve_points(curve)
         tracks[k] = dict(points=points, offset=add)
+    # Type 13 reads value_4 and applies the Midnight squish after rounding.
+    # These groups contain only a single scaling operation plus a label.
+    legacy = {}
+    for k in (1812, 3915, 3959, 3960, 4760):
+        entries = [row for row in integers(read_bonuses) if row[1] == k]
+        if [row[2] for row in entries] != [13, 12 if k == 1812 else 27]:
+            raise ValueError(f"unverified legacy list {k}")
+        legacy[k] = curve_points(entries[0][6])
     suffix = {}
     for k in (603, 604, 605, 607):
         [(t, stat, value)] = bonuses[k]
@@ -150,6 +165,8 @@ def generate(source):
         inverted=inverted,
         hosts=hosts,
         tracks=tracks,
+        legacy=legacy,
+        squish=curve_points(92181),
         suffix=suffix,
         points=points,
         rating=mult(rating),
