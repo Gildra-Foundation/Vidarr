@@ -42,8 +42,16 @@ def run(binary, profiles, root, spec, stage):
         "screen": (100, 32601),
         "full": (750, 32602),
         "confirm": (2000, 32603),
+        "audit": (2000, 32604),
     }[stage]
     keys = sorted(data["cases"])
+    if stage == "audit":
+        # One orientation per purchase, before consulting any scores.
+        for key in keys:
+            other = "+".join(reversed(key.split("+")))
+            if data["cases"].get(other) != data["cases"][key][::-1]:
+                raise ValueError("unpaired assignment")
+        keys = [k for k in keys if k <= "+".join(reversed(k.split("+")))]
     if stage == "confirm":
         keys = json.loads((root / f"{prefix}.keys.json").read_bytes())
         if keys != sorted(set(keys)) or "+" not in keys:

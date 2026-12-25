@@ -18,7 +18,9 @@ export function loadScores(dir, input, stage, keys = Object.keys(input.cases).so
   assert.equal(data.profile, profiles[input.spec]);
   assert.equal(data.revision, "18428cd");
   assert.deepEqual(Object.keys(data.scores).sort(), keys);
-  const [n, seed] = { screen: [100, 32601], full: [750, 32602], confirm: [2000, 32603] }[stage];
+  const [n, seed] = { screen: [100, 32601], full: [750, 32602], confirm: [2000, 32603], audit: [2000, 32604] }[
+    stage
+  ];
   return new Map(
     keys.map((k) => {
       const s = data.scores[k];
