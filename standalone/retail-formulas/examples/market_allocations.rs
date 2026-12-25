@@ -2,6 +2,7 @@
 use retail_formulas::{
     hybrid::NativeConversion,
     market_allocations::{AllocationTables, StatModifiers},
+    market_gear::GearTables,
     market_level::{LevelError, LevelInput, LevelTables},
     market_weapon::WeaponTables,
 };
@@ -17,11 +18,16 @@ fn main() {
     let levels = LevelTables::parse(&load()).expect("invalid level cache");
     let weapons = WeaponTables::parse(&load()).expect("invalid weapon cache");
     let stats = AllocationTables::parse(&load()).expect("invalid allocation cache");
-    let ready = Instant::now();
+
     // Original M49 wire data omitted four legacy raw fields. M50
     // re-probed them independently for each exact variant.
     let mode = args.next();
-    let offline = mode.as_deref() == Some("--resolve");
+    let gear = (mode.as_deref() == Some("--gear")).then(|| {
+        GearTables::parse(&std::fs::read_to_string(args.next().expect("gear cache")).unwrap())
+            .expect("invalid gear cache")
+    });
+    let offline = mode.as_deref() == Some("--resolve") || gear.is_some();
+    let ready = Instant::now();
     let mut out = io::BufWriter::new(io::stdout().lock());
     let mut repaired = mode
         .filter(|_| !offline)
@@ -66,7 +72,16 @@ fn main() {
             crafted_or_redirected: false,
             bonuses: &bonuses,
         };
-        let actual = stats.resolve(&levels, &weapons, input, mods);
+        let mut constraints = None;
+        let actual = if let Some(db) = &gear {
+            db.resolve(&levels, &weapons, &stats, input, mods)
+                .map(|(b, s, g)| {
+                    constraints = Some(g);
+                    (b, s)
+                })
+        } else {
+            stats.resolve(&levels, &weapons, input, mods)
+        };
         if offline {
             assert!(fields.next().is_none(), "unexpected input columns");
             write!(out, "{spec} {name} {key} ").unwrap();
@@ -95,6 +110,29 @@ fn main() {
                                 w.min, w.max, w.speed, w.tooltip_dps, w.combat_dps
                             )
                             .unwrap();
+                        }
+                        if let Some(g) = constraints {
+                            write!(
+                                out,
+                                " gear {} {} {} {} {} {} {} {}",
+                                u8::from(g.unique_equipped),
+                                g.set_id,
+                                g.profession,
+                                g.rank,
+                                g.sockets[0],
+                                g.sockets[1],
+                                g.sockets[2],
+                                g.sockets.iter().filter(|v| **v != 0).count()
+                            )
+                            .unwrap();
+                            for e in g.spells.into_iter().flatten() {
+                                write!(
+                                    out,
+                                    " {} {} {} {} {}",
+                                    e.id, e.trigger, e.group, e.cooldown_ms, e.group_cooldown_ms
+                                )
+                                .unwrap();
+                            }
                         }
                         writeln!(out).unwrap();
                         "stats"

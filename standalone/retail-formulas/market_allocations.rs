@@ -247,8 +247,19 @@ impl AllocationTables {
         &self,
         levels: &LevelTables,
         weapons: &WeaponTables,
+        input: LevelInput<'_>,
+        mods: StatModifiers,
+    ) -> Result<(BareBudget, BareItem), LevelError> {
+        self.resolve_with(levels, weapons, input, mods, |_, _, _| Ok(()))
+    }
+
+    pub(crate) fn resolve_with(
+        &self,
+        levels: &LevelTables,
+        weapons: &WeaponTables,
         mut input: LevelInput<'_>,
         mods: StatModifiers,
+        mut visit: impl FnMut(i32, i32, i32) -> Result<(), LevelError>,
     ) -> Result<(BareBudget, BareItem), LevelError> {
         let host = self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
         let src = if mods.redirect != 0 {
@@ -271,7 +282,10 @@ impl AllocationTables {
             };
         }
         input.crafted_or_redirected = mods.crafted != [0, 0] || mods.redirect != 0;
-        let b = levels.budget_with(weapons, input, |kind, a, v| slots.apply(kind, a, v))?;
+        let b = levels.budget_with(weapons, input, |kind, a, v| {
+            visit(kind, a, v)?;
+            slots.apply(kind, a, v)
+        })?;
         slots.craft(mods.crafted)?;
         let raw = self.curves[usize::from(b.scaling.level) - 1]
             .totals(b, slots)
