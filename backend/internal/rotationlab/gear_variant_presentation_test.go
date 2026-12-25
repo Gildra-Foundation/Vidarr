@@ -67,9 +67,26 @@ func TestVariantPresentationPreservesZeroWeaponMinimum(t *testing.T) {
 	}
 }
 
+func TestVariantPresentationRoundedZeroDamage(t *testing.T) {
+	input := GearVariantRequest{Spec: "arcane-mage", CharacterLevel: 90, Variants: []GearVariantInput{{Key: "auction:rounded", Change: GearChange{Slot: "main_hand", ItemID: 123}}}}
+	raw := presentationVariantReport(`,"gildra_weapon":{"minDamage":0,"maxDamage":0,"dps":0.20182,"speedSeconds":1.8}`)
+	out, err := parseVariantReport(raw, input)
+	if err != nil || len(out.Variants) != 1 || out.Variants[0].Error != "" {
+		t.Fatalf("invalid result %v %+v", err, out)
+	}
+	w := out.Variants[0].Weapon
+	if w == nil || w.DPS != 0 || w.CombatDPS != 0.20182 || w.SpeedSeconds != 1.8 {
+		t.Fatalf("bad weapon %+v", w)
+	}
+}
+
 func TestVariantPresentationRejectsInvalidNativeWeapon(t *testing.T) {
 	input := GearVariantRequest{Spec: "fury-warrior", CharacterLevel: 81, Variants: []GearVariantInput{{Key: "auction:presentation", Change: GearChange{Slot: "main_hand", ItemID: 123}}}}
 	for _, weapon := range []string{
+		`{"minDamage":0,"maxDamage":null,"dps":0.2,"speedSeconds":1.8}`,
+		`{"minDamage":0,"dps":0.2,"speedSeconds":1.8}`,
+		`{"minDamage":0,"maxDamage":0,"dps":0.25,"speedSeconds":2}`,
+		`{"minDamage":0,"maxDamage":0,"dps":0,"speedSeconds":2}`,
 		`{"maxDamage":1,"dps":0.4,"speedSeconds":2.6}`,
 		`{"minDamage":null,"maxDamage":1,"dps":0.4,"speedSeconds":2.6}`,
 		`{"minDamage":0,"maxDamage":0,"dps":0.4,"speedSeconds":2.6}`,

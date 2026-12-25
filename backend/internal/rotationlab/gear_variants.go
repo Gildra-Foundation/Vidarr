@@ -81,15 +81,20 @@ type GearVariantWeapon struct {
 }
 
 func validGearVariantWeapon(weapon *GearVariantWeapon) bool {
-	if weapon == nil || weapon.MinDamage < 0 || weapon.MaxDamage <= 0 || weapon.MaxDamage < weapon.MinDamage || weapon.DPS <= 0 || weapon.SpeedSeconds <= 0 {
+	if weapon == nil || weapon.MinDamage < 0 || weapon.MaxDamage < weapon.MinDamage || weapon.DPS < 0 || weapon.CombatDPS < 0 || weapon.SpeedSeconds <= 0 {
 		return false
 	}
-	for _, value := range []float64{weapon.MinDamage, weapon.MaxDamage, weapon.DPS, weapon.SpeedSeconds} {
+	for _, value := range []float64{weapon.MinDamage, weapon.MaxDamage, weapon.DPS, weapon.SpeedSeconds, weapon.CombatDPS} {
 		if math.IsNaN(value) || math.IsInf(value, 0) {
 			return false
 		}
 	}
-	return true
+	// A rounded zero needs independent positive combat evidence. The
+	// unrounded average damage cannot exceed the maximum before rounding.
+	if weapon.MaxDamage == 0 {
+		return weapon.DPS == 0 && weapon.CombatDPS > 0 && weapon.CombatDPS*weapon.SpeedSeconds < 0.5
+	}
+	return weapon.DPS > 0
 }
 
 type GearVariantResponse struct {
@@ -389,9 +394,9 @@ func parseVariantReport(raw []byte, input GearVariantRequest) (GearVariantRespon
 		result.SetID = n("set_id")
 		_ = json.Unmarshal(item["unique_equipped"], &result.UniqueEquipped)
 		if rawWeapon, present := item["gildra_weapon"]; present {
-			// Zero is a measured minimum. A missing or null minimum must remain invalid.
-			weapon := GearVariantWeapon{MinDamage: -1}
-			if json.Unmarshal(rawWeapon, &weapon) != nil || !validGearVariantWeapon(&weapon) {
+			// Both endpoints can round to zero. Missing or null endpoints remain invalid.
+			weapon := GearVariantWeapon{MinDamage: -1, MaxDamage: -1}
+			if json.Unmarshal(rawWeapon, &weapon) != nil || weapon.DPS <= 0 || weapon.SpeedSeconds <= 0 {
 				result.Error = "item_variant_unverified"
 			} else {
 				// Tooltip DPS uses the resolved damage endpoints, as Blizzard's
