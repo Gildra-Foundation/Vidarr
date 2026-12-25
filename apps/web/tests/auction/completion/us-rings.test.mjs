@@ -43,3 +43,63 @@ test("physical ring assignments agree with independent unique and category check
     [3676, 24, 470, 112, 40],
   ]);
 });
+import { ringPlan } from "../../../scripts/replay-auction-rings.mjs";
+import {
+  measurements,
+  screenRings,
+  rankRings,
+  compareRings,
+} from "../../../scripts/replay-auction-ring-combat.mjs";
+import { assembleRings } from "../../../scripts/replay-auction-ring-assembly.mjs";
+import { auditProjection } from "../../../scripts/replay-auction-ring-response.mjs";
+const plan = ringPlan(region, dir, root);
+const screen = measurements(dir, plan, "screen");
+const full = measurements(dir, plan, "full");
+test("a resumed production search and its grouped path retain the cheapest maximum DPS ring set", async () => {
+  const exhaustive = await assembleRings(region, plan, full, 12);
+  const grouped = await assembleRings(region, plan, full, 12, true);
+  assert.deepEqual(
+    grouped.map((r) => r.picked),
+    exhaustive.map((r) => r.picked),
+  );
+  assert.deepEqual(
+    grouped.map((r) => r.measured),
+    [60, 60, 18, 18, 38, 38, 8, 8, 26, 26],
+  );
+  assert.ok(exhaustive.every((r) => r.turns > 1 && r.total === r.measured));
+  assert.equal(exhaustive.filter((r) => r.exact).length, 8);
+  assert.equal(exhaustive.filter((r) => !r.cost).length, 5);
+});
+test("slot swaps preserve native bare pairs but do not merge replacements retaining different original rings", () => {
+  for (const data of [screen, full]) {
+    let same = 0,
+      different = 0;
+    for (const [key, value] of data) {
+      const reversed = key.split("+").reverse().join("+");
+      if (key >= reversed) continue;
+      if (key.startsWith("+")) {
+        assert.notDeepEqual(value, data.get(reversed));
+        different++;
+      } else {
+        assert.deepEqual(value, data.get(reversed));
+        same++;
+      }
+    }
+    assert.deepEqual([same, different], [102, 39]);
+  }
+});
+test(
+  "the separable response must not be used to replace calibrated pair simulations",
+  { skip: !process.env.GILDRA_TEST_SOCKET_RESPONSE },
+  () => {
+    const result = auditProjection(plan, screen, full);
+    assert.deepEqual([result.observed, result.checked], [158, 203]);
+    assert.deepEqual(
+      result.quality.map((q) => [q.n, q.over, q.direct, q.guarded, q.thresholds]),
+      [
+        [126, 32, 28, 52, 52],
+        [126, 14, 27, 52, 52],
+      ],
+    );
+  },
+);
