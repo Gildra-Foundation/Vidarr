@@ -3,6 +3,7 @@
 import argparse
 import csv
 from .market_metadata import COVERAGE, reconcile
+from .hybrid_stats import actors
 from pathlib import Path
 import re
 from .market_effects import digest
@@ -93,9 +94,21 @@ def weapons(source, out):
 
 def samples(root, binary, out):
     build = digest(binary)
-    for path in sorted(root.glob("*.input.json")):
+    expected = {
+        f"{region}.{spec}.input.json"
+        for region in ("eu-20261225-0622", "us-20261225-0018")
+        for _, spec, *_ in actors()
+    }
+    if len(expected) != 80 or {p.name for p in root.glob("*.input.json")} != expected:
+        raise ValueError("incomplete sample plans")
+    for filename in sorted(expected):
+        path = root / filename
         plan, results = pages(path, build)
-        if plan["characterLevel"] != 90:
+        if (
+            plan["characterLevel"] != 90
+            or plan["spec"] != filename.split(".")[1]
+            or not results
+        ):
             raise ValueError("unexpected character level")
         for req in plan["variants"]:
             emit(out, path.name, req, *results[req["key"]])
@@ -113,6 +126,17 @@ def emit(out, name, req, row, status):
         *range(38, 52),
     }:
         raise ValueError("unknown modifiers")
+    armor = -1
+    if status == "native_resolved":
+        stats = row["appliedStatsV1"]
+        armor = stats[36]
+        if (
+            len(stats) != 46
+            or type(armor) not in (int, float)
+            or not 0 <= armor <= 4294967295
+            or int(armor) != armor
+        ):
+            raise ValueError("invalid native armor")
     print(
         name,
         req["key"],
@@ -123,7 +147,7 @@ def emit(out, name, req, row, status):
         req["itemClassId"],
         req["itemSubclassId"],
         req["inventoryType"],
-        int(row["appliedStatsV1"][36]) if status == "native_resolved" else -1,
+        int(armor),
         *[
             (row.get("weapon") or {}).get(k, "-")
             for k in ("minDamage", "maxDamage", "speedSeconds", "dps", "combatDps")
@@ -133,7 +157,7 @@ def emit(out, name, req, row, status):
         mods.get(28, 0),
         int(bool(mods.keys() & {29, 30, 64})),
         *ch["bonusIds"],
-        file=out
+        file=out,
     )
 
 
