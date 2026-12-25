@@ -1,3 +1,4 @@
+import { trinketFinalistIdentity } from "./auctionTrinketPurchase";
 import { marketRingIdentity } from "./auctionGearRingMirrors";
 import { commodityQuoteCoverage } from "./auctionGearCost";
 import { openMarketPage, type MarketContinuation } from "./auctionGearMarketCheckpoint";
@@ -56,7 +57,7 @@ export function marketDpsShortlist(identity?: (row: MarketRow) => string | undef
     let value = identities.get(row);
     if (!value) {
       const purchase = identity(row);
-      value = purchase ? "ring:" + purchase : "config:" + row.configuration.key;
+      value = purchase ? "purchase:" + purchase : "config:" + row.configuration.key;
       identities.set(row,value);
     }
     return value;
@@ -104,8 +105,10 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     unique.set(JSON.stringify(ids.slice().sort()), selected);
   }
   const rows: AuctionEnhancementStageResult["recommendations"] = [];
+  const ring = marketRingIdentity(context,byId,baseline.engine);
+  const trinket = context.input.combatPolicy ? undefined : trinketFinalistIdentity(byId,baseline.engine);
   const shortlist = context.input.objective === "value" ? undefined :
-    marketDpsShortlist(marketRingIdentity(context,byId,baseline.engine));
+    marketDpsShortlist(trinket ? row => trinket(row) ?? ring?.(row) : ring);
   const session = continuation && shortlist
     ? await openMarketPage(context,options,baseline,signal,continuation,quote) : undefined;
   const pass = session ? session.page.expanding ? "expand" : "sample" : "single";
