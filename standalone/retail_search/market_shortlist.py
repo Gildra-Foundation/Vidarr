@@ -95,6 +95,39 @@ class Shortlist:
             del self.items[5:]
 
 
+class DiverseShortlist:
+    """Reserve places for distinct item/slot combinations, then fill by score.
+
+    Keep at most five leaders and the overall five. Variants remain eligible
+    for full verification even when they lose the representative slot.
+    """
+
+    def __init__(self):
+        self.overall = Shortlist()
+        self.leaders = {}
+
+    def offer(self, row, ratio):
+        self.overall.offer(row, ratio)
+        family = tuple(sorted((p[0], p[1]) for p in row["purchases"]))
+        key = priority(row, ratio)
+        if family in self.leaders and self.leaders[family][0] <= key:
+            return
+        self.leaders[family] = key, row
+        if len(self.leaders) > 5:
+            del self.leaders[max(self.leaders, key=lambda k: self.leaders[k][0])]
+
+    @property
+    def items(self):
+        chosen = list(self.leaders.values())
+        seen = {key[2] for key, _ in chosen}
+        for key, row in self.overall.items:
+            if len(chosen) == 5:
+                break
+            if key[2] not in seen:
+                chosen.append((key, row))
+        return sorted(chosen, key=lambda x: x[0])
+
+
 def scored(folder):
     previous = None
     with (folder / "scores.txt").open() as f:
@@ -111,9 +144,9 @@ def scored(folder):
             raise ValueError("trailing scores")
 
 
-def select(folder, output):
+def select(folder, output, diverse=False):
     # No combat results, reference or comparison data are inputs.
-    groups = defaultdict(Shortlist)
+    groups = defaultdict(DiverseShortlist if diverse else Shortlist)
     for key, row, ratio in scored(folder):
         groups[key[:2]].offer(row, ratio)
     with output.open("w") as out:
@@ -134,8 +167,8 @@ def select(folder, output):
 
 
 class Comparison:
-    def __init__(self):
-        self.shortlist = Shortlist()
+    def __init__(self, diverse=False):
+        self.shortlist = DiverseShortlist() if diverse else Shortlist()
         self.best = self.n = self.absolute = self.maximum = 0
 
     def add(self, row, ratio, actual, base):
@@ -160,7 +193,7 @@ class Comparison:
         ]
 
 
-def report(folder, root, cache, output, mode):
+def report(folder, root, cache, output, mode, diverse=False):
     minima, requests = audit(folder)
     by_slot = {
         (c["spec"], c["key"], c["slot"]): c for c in cases(root, requests.values())
@@ -170,7 +203,7 @@ def report(folder, root, cache, output, mode):
     def score(token):
         return cached(cache / (token + ".json"), token)
 
-    groups = defaultdict(Comparison)
+    groups = defaultdict(lambda: Comparison(diverse))
     bases = {}
     original = set()
     for version in ("native", "rust"):
@@ -252,6 +285,8 @@ if __name__ == "__main__":
         cmd = commands.add_parser(fn.__name__)
         for key in fields:
             cmd.add_argument(key, type=lambda s: Path(s).resolve())
+        if fn in (select, report):
+            cmd.add_argument("--diverse", action="store_true")
         if fn == report:
             cmd.add_argument(
                 "--mode",
