@@ -79,7 +79,7 @@ export async function capture(dir, region, ids, name = "neck") {
   console.log({ ids: ids.size, refs: refs.length });
 }
 
-const context = {
+export const context = {
   slotType: "NECK",
   classId: 1,
   specId: 72,
@@ -208,58 +208,18 @@ function auditJewelry(region, { dir, catalogDir, scaled, variantCheck, context, 
   const reasons = new Map(),
     candidates = new Map(),
     lots = [];
-  function classify(lot, key) {
-    const native = variants.get(key),
-      entity = catalog.get(lot.itemId);
-    if (!entity) return "catalog_unverified";
-    if (!native || native.error || native.itemLevel <= 0 || native.itemLevel > 1000) return "variant_unverified";
-    const candidate = normalizeGearCandidate(
-      variantEntity(entity, lot, native.requiredLevel, native.itemLevel),
+  const classify = (lot, key) =>
+    classifyJewelry(lot, key, {
+      variants,
+      catalog,
       context,
-    );
-    if (!candidate.eligible) return candidate.rejectionReasons[0];
-    if (
-      candidate.itemClassId !== native.itemClassId ||
-      candidate.itemSubclassId !== native.itemSubclassId ||
-      candidate.inventoryType !== native.inventoryType
-    )
-      return "catalog_mismatch";
-    if (candidate.constraints.limitCategoryId && !candidate.constraints.limitQuantity) return "limit_unverified";
-    const ref = references.get(lot.itemId);
-    if (!ref) return "reference_missing";
-    const control = proof.get(auctionVariantKey(ref.offer));
-    if (
-      !nativeMatchesItemReference(ref, control) &&
-      !(
-        scaled &&
-        (name === "trinket" ? scaledTrinketControl : scaledNeckControl)(
-          ref,
-          control,
-          "SimulationCraft 1210-01 · 18428cd",
-        ) &&
-        variantCheck(lot, native)
-      )
-    )
-      return "reference_mismatch";
-    if (!native.requiredLevel && ref.requiredLevel) return "level_unverified";
-    if (
-      native.metadataVersion !== 3 ||
-      native.enhancements.status !== "verified" ||
-      native.enhancements.requiredProfessionId
-    )
-      return "enhancements_unverified";
-    if (name !== "trinket" && !native.nativeNoItemEffects) return "effects_unverified";
-    if (name === "trinket") {
-      const restriction = pveTrinketRestriction(native, candidate.constraints.setId);
-      if (restriction) return restriction;
-    }
-    candidate.constraints.uniqueEquipped ||= native.uniqueEquipped;
-    candidate.constraints.setId = native.setId || candidate.constraints.setId;
-    candidate.itemLevel = native.itemLevel;
-    candidate.quality = native.quality;
-    candidates.set(key, candidate);
-    return native.nativeNoItemEffects ? "admitted" : "native_effect_pending";
-  }
+      references,
+      proof,
+      scaled,
+      name,
+      variantCheck,
+      candidates,
+    });
   for (const [realm, market] of region.realms)
     for (const lot of market.offers) {
       if (!ids.has(lot.itemId)) continue;
@@ -296,4 +256,61 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(counts(lots), candidates.size, variants.size);
     save(dir, "neck.lots", lots);
   } else throw new Error("unknown mode");
+}
+
+export function classifyJewelry(
+  lot,
+  key,
+  { variants, catalog, context, references, proof, scaled, name, variantCheck, candidates },
+) {
+  const native = variants.get(key),
+    entity = catalog.get(lot.itemId);
+  if (!entity) return "catalog_unverified";
+  if (!native || native.error || native.itemLevel <= 0 || native.itemLevel > 1000) return "variant_unverified";
+  const candidate = normalizeGearCandidate(
+    variantEntity(entity, lot, native.requiredLevel, native.itemLevel),
+    context,
+  );
+  if (!candidate.eligible) return candidate.rejectionReasons[0];
+  if (
+    candidate.itemClassId !== native.itemClassId ||
+    candidate.itemSubclassId !== native.itemSubclassId ||
+    candidate.inventoryType !== native.inventoryType
+  )
+    return "catalog_mismatch";
+  if (candidate.constraints.limitCategoryId && !candidate.constraints.limitQuantity) return "limit_unverified";
+  const ref = references.get(lot.itemId);
+  if (!ref) return "reference_missing";
+  const control = proof.get(auctionVariantKey(ref.offer));
+  if (
+    !nativeMatchesItemReference(ref, control) &&
+    !(
+      scaled &&
+      (name === "trinket" ? scaledTrinketControl : scaledNeckControl)(
+        ref,
+        control,
+        "SimulationCraft 1210-01 · 18428cd",
+      ) &&
+      variantCheck(lot, native)
+    )
+  )
+    return "reference_mismatch";
+  if (!native.requiredLevel && ref.requiredLevel) return "level_unverified";
+  if (
+    native.metadataVersion !== 3 ||
+    native.enhancements.status !== "verified" ||
+    native.enhancements.requiredProfessionId
+  )
+    return "enhancements_unverified";
+  if (name !== "trinket" && !native.nativeNoItemEffects) return "effects_unverified";
+  if (name === "trinket") {
+    const restriction = pveTrinketRestriction(native, candidate.constraints.setId);
+    if (restriction) return restriction;
+  }
+  candidate.constraints.uniqueEquipped ||= native.uniqueEquipped;
+  candidate.constraints.setId = native.setId || candidate.constraints.setId;
+  candidate.itemLevel = native.itemLevel;
+  candidate.quality = native.quality;
+  candidates.set(key, candidate);
+  return native.nativeNoItemEffects ? "admitted" : "native_effect_pending";
 }

@@ -47,7 +47,8 @@ export function distinctFinalists(plan, scenarios, scores, guarded, iterations =
               })),
             },
           };
-          assert.ok(identity(result));
+          if (simulation.simcModelWarningV1) assert.equal(identity(result), undefined);
+          else assert.ok(identity(result));
           return result;
         },
         simulation,
