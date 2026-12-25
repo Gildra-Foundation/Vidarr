@@ -162,6 +162,8 @@ def combat(binary, profile, root, spec, stage):
         "confirm": (2000, 34003),
         "hybrid": (2000, 34003),
         "reference": (2000, 34003),
+        "selected": (2000, 34003),
+        "oracle": (2000, 34003),
     }[stage.removeprefix("retained-")]
     keys = data["keys"]
     if stage == "trace":
@@ -171,13 +173,16 @@ def combat(binary, profile, root, spec, stage):
             if "" in key.split("+")
             or all(variants[k]["setId"] == 1458 for k in key.split("+"))
         ]
-    if stage.startswith("retained-") or stage in (
+    shortlist = (
         "confirm",
         "guard",
         "fill",
         "hybrid",
         "reference",
-    ):
+        "selected",
+        "oracle",
+    )
+    if stage.startswith("retained-") or stage in shortlist:
         extra = json.loads((root / f"trinkets-{spec}.retained.json").read_bytes())
         if (
             extra != sorted(set(extra))
@@ -189,7 +194,7 @@ def combat(binary, profile, root, spec, stage):
         ):
             raise ValueError("invalid retained slots")
         keys = extra if stage.startswith("retained-") else keys + extra
-    if stage in ("confirm", "guard", "fill", "hybrid", "reference"):
+    if stage in shortlist:
         suffix = "keys" if stage == "confirm" else f"{stage}-keys"
         chosen = json.loads((root / f"trinkets-{spec}.{suffix}.json").read_bytes())
         if (

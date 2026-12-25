@@ -17,6 +17,8 @@ export function trinketScores(dir, plan, stage, keys) {
     fill: [750, 34002],
     hybrid: [2000, 34003],
     reference: [2000, 34003],
+    selected: [2000, 34003],
+    oracle: [2000, 34003],
   }[stage];
   const pieces = new Set(plan.input.variants.filter((v) => v.setId === 1458).map((v) => v.key));
   const scores = new Map();
@@ -239,6 +241,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       const { guard } = shortlist(plan, trinketScores(dir, plan, "screen"));
       write("guard-keys", guard);
       console.log(spec, guard.length);
+      continue;
+    }
+    if (process.argv[2] === "oracle") {
+      const full = trinketScores(dir, plan, "full");
+      const { scenarios } = shortlist(plan, full);
+      const { keys } = distinctFinalists(plan, scenarios, full, false);
+      write("oracle-keys", keys);
+      console.log(spec, keys.length);
       continue;
     }
     if (process.argv[2] === "reference") {
