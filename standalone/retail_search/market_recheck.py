@@ -38,7 +38,7 @@ def controls(root, cohort):
     return passed, dropped, conflicts
 
 
-def recheck(root, source, target, build, out, select=False):
+def recheck(root, source, target, build, out, select=False, sockets=False):
     specs = {slug: i for i, slug, *_ in actors()}
     totals = Counter()
     for cohort in ("combat", "items"):
@@ -86,6 +86,7 @@ def recheck(root, source, target, build, out, select=False):
                         row["key"],
                         request["change"]["slot"],
                         *attributes(row),
+                        *([row["enhancements"]["socketBonusId"]] if sockets else []),
                         file=out,
                     )
                 elif status == "native_error":
@@ -119,6 +120,7 @@ if __name__ == "__main__":
     p.add_argument("source", type=Path)
     p.add_argument("target", type=Path)
     p.add_argument("binary", type=Path)
+    p.add_argument("--sockets", action="store_true")
     args = p.parse_args()
     if args.target.resolve() == args.source.resolve():
         raise ValueError("do not overwrite the source plans")
@@ -128,8 +130,11 @@ if __name__ == "__main__":
     if args.stage == "select":
         recheck(args.root, args.source, args.target, build, None, True)
     else:
-        tmp = args.root / "retry.tmp"
+        dest = args.root / ("sockets.txt" if args.sockets else "retry.txt")
+        tmp = dest.with_suffix(".tmp")
         with tmp.open("w") as out:
-            totals = recheck(args.root, args.source, args.target, build, out)
-        tmp.replace(args.root / "retry.txt")
+            totals = recheck(
+                args.root, args.source, args.target, build, out, sockets=args.sockets
+            )
+        tmp.replace(dest)
         print(build, totals)

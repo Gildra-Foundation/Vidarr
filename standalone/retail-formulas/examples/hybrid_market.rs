@@ -57,6 +57,12 @@ fn main() {
             hybrid: std::array::from_fn(|_| read()),
         };
         let expected: [u32; 3] = std::array::from_fn(|_| read());
+        let item = match fields.next() {
+            None => item,
+            Some(id) => item
+                .with_simc_socket_bonus(id.parse().unwrap())
+                .expect("unverified socket bonus"),
+        };
         assert!(fields.next().is_none());
         let actual = conversion.project(item).expect("attribute overflow");
         if expected != actual {

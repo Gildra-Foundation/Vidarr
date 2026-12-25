@@ -51,7 +51,10 @@ def mask(item, spec):
     return a, b, c
 
 
-def probe(binary, cls, spec, race):
+CONTROL = "head=gildra_candidate,stats=1agiint_2stragi_4strint_8stragiint_16strength_32agility_64intellect"
+
+
+def probe(binary, cls, spec, race, head=CONTROL):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)
         subprocess.run(
@@ -66,7 +69,7 @@ def probe(binary, cls, spec, race):
                 "load_default_gear=1",
                 "temporary_enchant=disabled",
                 "actions=wait,sec=1",
-                "head=gildra_candidate,stats=1agiint_2stragi_4strint_8stragiint_16strength_32agility_64intellect",
+                head,
                 "iterations=1",
                 "threads=1",
                 "max_time=1",

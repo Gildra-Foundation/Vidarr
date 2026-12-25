@@ -12,6 +12,22 @@ pub struct ItemAttributes {
     pub hybrid: [u32; 4],
 }
 
+impl ItemAttributes {
+    /// Match item_t::total_stats in 18428cd, including its unconditional
+    /// socket bonus on empty legacy items. Only for a raw, level-90 input.
+    /// Unknown bonuses require native resolution.
+    pub fn with_simc_socket_bonus(mut self, id: u32) -> Option<Self> {
+        const BONUSES: &[(u32, [u8; 3])] = include!("socket_primary_table.rs");
+        if id != 0 {
+            let i = BONUSES.binary_search_by_key(&id, |row| row.0).ok()?;
+            for (value, delta) in self.fixed.iter_mut().zip(BONUSES[i].1) {
+                *value = value.checked_add(u32::from(delta))?;
+            }
+        }
+        Some(self)
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct NativeConversion([u8; 3]);
 
@@ -48,6 +64,25 @@ impl NativeConversion {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn legacy_socket_bonus_precedes_actor_filtering() {
+        let raw = ItemAttributes {
+            fixed: [0; 3],
+            hybrid: [0, 0, 3, 0],
+        };
+        let project = |spec, bonus| {
+            NativeConversion::for_spec(spec)?.project(raw.with_simc_socket_bonus(bonus)?)
+        };
+        assert_eq!(project(66, 4830), Some([4, 0, 0]));
+        assert_eq!(project(66, 4831), Some([3, 0, 0]));
+        assert_eq!(project(72, 4831), Some([3, 0, 1]));
+        assert_eq!(project(72, 0), project(72, 3198));
+        assert_eq!(project(72, u32::MAX), None);
+        let mut full = raw;
+        full.fixed[0] = u32::MAX;
+        assert_eq!(full.with_simc_socket_bonus(4830), None);
+    }
 
     #[test]
     fn converts_each_hybrid_component_at_most_once() {
