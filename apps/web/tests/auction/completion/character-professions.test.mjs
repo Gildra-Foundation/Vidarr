@@ -3,7 +3,7 @@ import test from 'node:test';
 import { getBattleNetSimulationSnapshot } from '../../../lib/wow/battleNetCharacterDetails.ts';
 import { characterProfessions, professionEligibility } from '../../../lib/wow/characterProfessions.ts';
 import { restoreAuctionGearContext, snapshotAuctionGearContext } from '../../../lib/wow/auctionGearRunner.ts';
-import { harness, record } from '../reliability/market-harness.mjs';
+import { harness, record, market, offer } from '../reliability/market-harness.mjs';
 
 const character = { id: 17, region: 'eu', name: 'Test', realm: { id: 8, slug: 'realm' } };
 const profile = {
@@ -154,4 +154,25 @@ test('purchased and retained belts quote and simulate an engineering enchant onl
     assert.equal(simulated.has(3599), qualified);
     assert.equal(result.reasons.includes('profession_unverified'), professions === undefined);
   }
+});
+
+test('rounded weapon migration keeps unsupported and over-budget physical lots', async () => {
+  const h = await harness();
+  h.state.market = market([offer(), {...offer(1,2), buyoutCopper: 1001},
+    {...offer(1,3), itemId: 55, modifiers: [{type: 71, value: 1}]}]);
+  const {entry} = await h.start();
+  const legacy = structuredClone(snapshotAuctionGearContext(entry.context));
+  legacy.discovery.weaponReferenceRevision = 1;
+  const variant = [...legacy.discovery.candidates.values()][0][0].variants[0];
+  variant.resolution.nativeWeaponMissing = true;
+  const restored = restoreAuctionGearContext(legacy);
+  assert.notEqual(restored.discovery, legacy.discovery);
+  assert.equal(restored.discovery.weaponReferenceRevision, 2);
+  assert.equal(restored.coverage.balanced, true);
+  assert.equal(restored.coverage.lots.overBudget, 1);
+  assert.equal(restored.coverage.lots.unsupported, 1);
+  assert.equal(restored.coverage.lots.pending, 1);
+  assert.ok(restored.discovery.queuedItems.has(55));
+  assert.equal(restored.coverage.dataComplete, false);
+  assert.equal(restoreAuctionGearContext(snapshotAuctionGearContext(restored)).discovery, restored.discovery);
 });

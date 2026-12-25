@@ -24,7 +24,7 @@ export type AuctionGearDiscovery = {
   /** Older persisted coverage may already have excluded gear with prismatic sockets. */
   socketMetadataRevision?: 3;
   equippedReferenceRevision?: 1;
-  weaponReferenceRevision?: 1;
+  weaponReferenceRevision?: 1 | 2;
   variantBatchLimit?: 16 | 64;
   marketId: string;
   discoveredSnapshotId?: string;
@@ -80,7 +80,7 @@ const optionCache = new WeakMap<AuctionGearDiscovery, {
 }>();
 
 export function createAuctionGearDiscovery(market: AuctionSnapshot, budgetCopper: number): AuctionGearDiscovery {
-  const state: AuctionGearDiscovery = { socketMetadataRevision: 3, equippedReferenceRevision: 1, weaponReferenceRevision: 1, marketId: market.id, budgetCopper, offers: new Map(), itemVariants: new Map(), itemIds: [], itemCursor: 0,
+  const state: AuctionGearDiscovery = { socketMetadataRevision: 3, equippedReferenceRevision: 1, weaponReferenceRevision: 2, marketId: market.id, budgetCopper, offers: new Map(), itemVariants: new Map(), itemIds: [], itemCursor: 0,
     queuedItems: new Set(), records: [], catalogHints: new Map(), entities: new Map(), variantKeys: [], variantCursor: 0, queuedVariants: new Set(),
     candidates: new Map(), rejectedVariants: new Set(), references: new Map(),
     verifiedReferences: new Set(), rejectedReferences: new Set(), referenceRetryAt: new Map(), referenceRejectedVariants: new Map(),
@@ -197,6 +197,24 @@ export function refreshAuctionGearDiscovery(state: AuctionGearDiscovery, market:
     } else if (state.entities.get(itemId)) queueVariants(state, itemId);
   }
   if (auctionGearDiscoveryComplete(state)) state.discoveredSnapshotId = state.marketId;
+}
+
+// A retained market only stores supported affordable offers. Preserve the
+// physical counts for the rest when a metadata upgrade restarts discovery.
+export function rebuildAuctionGearDiscovery(saved: AuctionGearDiscovery, market: AuctionSnapshot) {
+  const state = createAuctionGearDiscovery({ ...market, offers: [...saved.offers.values()].flat() }, saved.budgetCopper);
+  state.snapshotLots = saved.snapshotLots;
+  state.affordableLots = saved.affordableLots;
+  state.intake = saved.intake;
+  state.unsupportedLotsByItem = new Map(saved.unsupportedLotsByItem);
+  for (const id of state.unsupportedLotsByItem.keys()) {
+    if (state.queuedItems.has(id)) continue;
+    state.itemIds.push(id);
+    state.queuedItems.add(id);
+    delete state.discoveredSnapshotId;
+  }
+  updateUnsupportedCoverage(state);
+  return state;
 }
 
 export function auctionGearDiscoveryComplete(state: AuctionGearDiscovery) {

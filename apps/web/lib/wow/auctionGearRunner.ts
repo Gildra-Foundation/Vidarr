@@ -52,7 +52,7 @@ import type { AuctionGearSearchResult, AuctionGearAssemblyResult } from "./aucti
 import { createAuctionGearSearch, deleteAuctionGearSearch, scheduleAuctionGearSearchSave, flushAuctionGearSearch, flushPendingAuctionGearSearch, type AuctionGearSearchEntry } from "./auctionGearSearchStore";
 import type { GearLoadoutItem } from "./gearCompatibility";
 import type { AuctionSnapshot } from "./auctionMarket";
-import { createAuctionGearDiscovery, advanceAuctionGearDiscovery, refreshAuctionGearDiscovery, auctionGearDiscoveryCoverage, auctionGearDiscoveryOptions } from "./auctionGearDiscovery";
+import { createAuctionGearDiscovery, rebuildAuctionGearDiscovery, advanceAuctionGearDiscovery, refreshAuctionGearDiscovery, auctionGearDiscoveryCoverage, auctionGearDiscoveryOptions } from "./auctionGearDiscovery";
 export type AuctionGearRunInput = {
   enhancementMode?: AuctionGearEnhancementMode;
   characterSlug: string;
@@ -1154,15 +1154,20 @@ export function restoreAuctionGearContext(data: ReturnType<typeof snapshotAuctio
   // could have passed without comparing weapon damage to the public preview.
   const retryWeaponReference = !savedDiscovery.weaponReferenceRevision && [...(savedDiscovery.verifiedReferences ?? [])]
     .some(id => savedDiscovery.references.get(id)?.weapon);
+  // Revision 1 lost both endpoints on low-level caster daggers. A public
+  // tooltip may still be present, so use the native provenance flag.
+  const retryRoundedWeapon = savedDiscovery.weaponReferenceRevision !== 2 &&
+    [...savedDiscovery.candidates.values()].some(list =>
+      list.some(c => c.variants.some(v => v.resolution?.nativeWeaponMissing)));
   // Old snapshots only distinguished proven empty items. Reprobe retained
   // v3 candidates once if they were missing native handler evidence.
   const retryEffects = [...savedDiscovery.candidates.values()].some(candidates =>
     candidates.some(c => c.variants.some(v => v.resolution?.metadataVersion === 3 &&
       (!v.resolution.nativeNoItemEffects || c.itemClassId === 2) && !v.resolution.nativeEffectStatus)));
-  const discovery = savedDiscovery.socketMetadataRevision === 3 && !retryEffects && !retryEquippedReference && !retryProfessionEquipment && !retryWeaponReference ? savedDiscovery
-    : createAuctionGearDiscovery({ ...data.market, offers: [...data.discovery.offers.values()].flat() }, data.input.budgetCopper);
+  const discovery = savedDiscovery.socketMetadataRevision === 3 && !retryRoundedWeapon && !retryEffects && !retryEquippedReference && !retryProfessionEquipment && !retryWeaponReference ? savedDiscovery
+    : rebuildAuctionGearDiscovery(savedDiscovery, data.market);
   discovery.equippedReferenceRevision = 1;
-  discovery.weaponReferenceRevision = 1;
+  discovery.weaponReferenceRevision = 2;
   const coverage = discovery === data.discovery ? data.coverage
     : { ...auctionGearDiscoveryCoverage(discovery), discoveryComplete: false, dataComplete: false };
   const discoveryContext = (slotType: string) => ({
