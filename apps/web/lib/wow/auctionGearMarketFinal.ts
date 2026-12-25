@@ -1,4 +1,4 @@
-import { ringPurchaseIdentity } from "./auctionGearRingMirrors";
+import { marketRingIdentity } from "./auctionGearRingMirrors";
 import { commodityQuoteCoverage } from "./auctionGearCost";
 import { openMarketPage, type MarketContinuation } from "./auctionGearMarketCheckpoint";
 import { marketSeeds, newMarketCursor } from "./auctionGearMarketSeeds";
@@ -104,11 +104,8 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     unique.set(JSON.stringify(ids.slice().sort()), selected);
   }
   const rows: AuctionEnhancementStageResult["recommendations"] = [];
-  const bothEmpty = ["FINGER_1","FINGER_2"].every(slot =>
-    !context.currentBySlot.has(slot) && !context.loadout.some(item => item.slotType === slot));
   const shortlist = context.input.objective === "value" ? undefined :
-    marketDpsShortlist(context.input.combatPolicy ? undefined :
-      ringPurchaseIdentity(byId,baseline.engine,context.specId,bothEmpty,context.character.level));
+    marketDpsShortlist(marketRingIdentity(context,byId,baseline.engine));
   const session = continuation && shortlist
     ? await openMarketPage(context,options,baseline,signal,continuation,quote) : undefined;
   const pass = session ? session.page.expanding ? "expand" : "sample" : "single";

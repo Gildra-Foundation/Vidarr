@@ -104,6 +104,16 @@ function ringOrder(groups: AuctionEffectGroup[][], slots: string[], engine: stri
 const supplyEffects = new Map(auctionEnhancementRecords.map(r =>
   [r.kind + ":" + r.consumableItemId, r.simulationId]));
 
+// Both the screen and the remeasured finalists can contain swapped receipts.
+// Only infer single-slot equivalence with a complete view of worn equipment.
+export function marketRingIdentity(context: import("./auctionGearRunner").AuctionGearContext,
+  options: ReadonlyMap<string,AuctionGearOption>, engine: string) {
+  if (context.input.combatPolicy || ![72,251].includes(context.specId)) return;
+  const empty = !!context.currentBySlot && !!context.loadout && [firstRingSlot,secondRingSlot].every(slot =>
+    !context.currentBySlot.has(slot) && !context.loadout.some(item => item.slotType === slot));
+  return ringPurchaseIdentity(options,engine,context.specId,empty,context.character.level);
+}
+
 // A shortlist can receive both orientations on different pages. Reuse the
 // native proof for the actual purchased lots, without materializing either axis.
 export function ringPurchaseIdentity(

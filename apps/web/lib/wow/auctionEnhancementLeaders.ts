@@ -1,3 +1,4 @@
+import { marketRingIdentity } from "./auctionGearRingMirrors";
 import { gearNumbers, numericField } from "./auctionGearCore";
 import type { AuctionGearContext } from "./auctionGearRunner";
 import type { AuctionGearOption, GearPlanSimulation } from "./auctionGearTypes";
@@ -116,7 +117,22 @@ export async function refineEnhancementLeaders(saved: AuctionEnhancementLeaders,
   // pass to the five highest DPS estimates and the original equipment.
   const ranked = (rows: Row[]) => rows.slice().sort((a,b) => b.simulation.dps - a.simulation.dps ||
     a.configuration.totalCopper! - b.configuration.totalCopper! || a.configuration.key.localeCompare(b.configuration.key));
-  const top = ranked(first.rows).slice(0,5);
+  // Stripping upgrades for cheaper controls can reintroduce mirrors after
+  // screening. Prove equivalence again on the actual 750-iteration receipts.
+  const identity = marketRingIdentity(context,first.byId,first.baseline.engine);
+  const seen = new Set<string>();
+  const top: Row[] = [];
+  for (const row of ranked(first.rows)) {
+    const key = identity?.(row);
+    if (key) {
+      const {dps,dpsError} = row.simulation;
+      const measured = JSON.stringify([key,dps,dpsError]);
+      if (seen.has(measured)) continue;
+      seen.add(measured);
+    }
+    top.push(row);
+    if (top.length === 5) break;
+  }
   if (!top.length) return;
   const contenders = (rows: Row[], baseline: GearPlanSimulation) => {
     const best = rows[0].simulation.dps > baseline.dps ? rows[0].simulation : baseline;
@@ -215,7 +231,7 @@ async function measureLeaders(saved: AuctionEnhancementLeaders, context: Auction
     throw error;
   }
   signal.throwIfAborted();
-  return {baseline, rows:precise};
+  return {baseline, rows:precise, byId};
 }
 
 function comparableTo(row: Row, control: Row) {

@@ -4,10 +4,7 @@ import { ringPurchaseIdentity } from "../../../lib/wow/auctionGearRingMirrors.ts
 import { marketDpsShortlist } from "../../../lib/wow/auctionGearMarketFinal.ts";
 const engine = "SimulationCraft 1210-01 · 18428cd";
 const slots = ["FINGER_1", "FINGER_2"];
-function run(
-  pairs,
-  { empty = false, spec = 72, level, score = (i) => ({ dps: 1000 - i }), mutate = () => {}, edit = () => {} } = {},
-) {
+function prepare(pairs, { score = (i) => ({ dps: 1000 - i }), mutate = () => {}, edit = () => {} } = {}) {
   const byId = new Map();
   const rows = pairs.map(([a, b], i) => {
     const entries = [a, b].flatMap((lot, j) => {
@@ -59,6 +56,11 @@ function run(
     edit(configuration);
     return { configuration, optionIds: entries.map((e) => e.id), simulation: { engine, ...score(i) } };
   });
+  return { byId, rows };
+}
+function run(pairs, policy = {}) {
+  const { byId, rows } = prepare(pairs, policy);
+  const { empty = false, spec = 72, level } = policy;
   const shortlist = marketDpsShortlist(ringPurchaseIdentity(byId, engine, spec, empty, level));
   for (const r of rows) shortlist.offer(r.configuration, () => r, r.simulation);
   return shortlist.best.map((r) => Number(r.configuration.key));
@@ -160,5 +162,55 @@ test("measured swaps preserve host-bound direct ratings, supplies and engine evi
       })),
     ])
       assert.deepEqual(run(pairs, { ...policy, ...change }), [0, 1]);
+  }
+});
+import { refineEnhancementLeaders } from "../../../lib/wow/auctionEnhancementLeaders.ts";
+test("a cheaper control reintroduced at 750 iterations cannot displace a distinct confirmation", async () => {
+  for (const specId of [72, 251]) {
+    for (const shift of [0, 1]) {
+      const { byId, rows } = prepare([
+        [1, 2],
+        [2, 1],
+        [3, 4],
+        [5, 6],
+        [7, 8],
+        [9, 10],
+      ]);
+      const [a] = rows;
+      const control = structuredClone(a.configuration);
+      a.configuration.previewAlternatives = [control];
+      a.configuration.key = "premium";
+      a.configuration.slots[0].gemIds = [115803];
+      a.configuration.consumables.push({
+        kind: "gem",
+        itemId: 115803,
+        quantity: 1,
+        quotedCopper: 5,
+        missingQuantity: 0,
+      });
+      a.configuration.totalCopper += 5;
+      const calls = [];
+      const context = {
+        profileFingerprint: "p",
+        market: { id: "m", sourceUpdatedAt: new Date().toISOString() },
+        input: { budgetCopper: 500 },
+        specId,
+        character: { level: 90 },
+        async simulate(picks, signal, owned, mode) {
+          const id = picks[0]?.auctionId;
+          if (mode === "confirm" && id) calls.push(id);
+          const dps = !id ? 1000 : picks[0].customization.gemIds ? 1020 : id === 2 ? 1200 - shift : 1201 - id;
+          return { engine, confidence: 95, iterations: mode === "confirm" ? 2000 : 750, dps, dpsError: 5 };
+        },
+      };
+      await refineEnhancementLeaders(
+        { market: "m", profile: "p", stage: { recommendations: rows } },
+        context,
+        [...byId.values()],
+        new AbortController().signal,
+        true,
+      );
+      assert.deepEqual(calls, shift ? [1, 2, 3, 5, 7] : [1, 3, 5, 7, 9]);
+    }
   }
 });
