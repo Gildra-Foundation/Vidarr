@@ -30,7 +30,7 @@ def compare(snapshot, work):
         GILDRA_ROTATION_SIMC=str(binary),
     )
 
-    def web(script, stage):
+    def web(script, stage, *args):
         subprocess.run(
             [
                 "node",
@@ -40,6 +40,7 @@ def compare(snapshot, work):
                 "./tests/auction/resolve.mjs",
                 "scripts/replay-auction-" + script + ".mjs",
                 stage,
+                *args,
             ],
             cwd=WEB,
             env=env,
@@ -85,7 +86,7 @@ def compare(snapshot, work):
     branch("shortlist", "screen", ("guard", "fill", "selected"))
     branch("exhaustive", "full", ("oracle",))
     simulate("trace")
-    web("modern-base", "pack")
+    web("modern-base", "pack", "tarot" if env.get("GILDRA_TAROT_CONTROL") else "base")
 
 
 if __name__ == "__main__":

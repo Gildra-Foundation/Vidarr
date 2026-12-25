@@ -130,7 +130,32 @@ function driverGaps(market, plan, effects) {
   return [...groups.values()].sort((a, b) => b.inBudget - a.inBudget || b.lots - a.lots || a.itemId - b.itemId);
 }
 
-export async function auditModern(root, dir) {
+function verifyTarot(dir, plan, screen, trace) {
+  const proofs = read(dir, "trinkets-" + plan.input.spec + ".effects.json").rows.filter((r) => r.tarotControl);
+  assert.ok(proofs.length && proofs.every((r) => r.itemId === 128978));
+  const equipped = plan.input.variants.filter((v) => v.change.itemId === 128978);
+  assert.ok(equipped.length);
+  for (const host of equipped) {
+    assert.equal(host.inactiveUse, 226221);
+    assert.deepEqual(host.drivers, []);
+    const controls = proofs.find((r) => r.key === host.key).tarotControl;
+    for (const [i, key] of [host.key + "+", "+" + host.key].entries()) {
+      const score = controls[i],
+        row = trace.scores[key];
+      assert.deepEqual(screen.get(key), { dps: score.dps, dpsError: score.se });
+      for (const k of ["n", "seed", "dps", "se"]) assert.equal(row[k], score[k]);
+      assert.ok(!row.actions.some(([id, spell]) => id === 128978 || spell === 226221));
+      assert.ok(!row.buffs.some(([spell]) => spell === 226221));
+    }
+  }
+  return {
+    paired: proofs.length,
+    equipped: equipped.length,
+    lots: counts(plan.lots.filter((l) => l.item === 128978)),
+  };
+}
+
+export async function auditModern(root, dir, baseline) {
   const market = readMarket(root);
   const reports = [];
   for (const spec of specs) {
@@ -152,9 +177,18 @@ export async function auditModern(root, dir) {
     const short = trinketScores(dir, plan, "screen");
     // M35 did not admit any of these templates. Compare actual fresh
     // measurements for all its ordered controls, without seeding the run.
-    const previous = trinketPlan(market, join(root, "trinkets"), spec, root);
-    const previousScreen = trinketScores(join(root, "trinkets"), previous, "screen");
-    const previousFull = trinketScores(join(root, "trinkets"), previous, "full");
+    const priorDir = baseline ?? join(root, "trinkets");
+    const previous = trinketPlan(market, priorDir, spec, root);
+    const previousScreen = trinketScores(priorDir, previous, "screen");
+    const previousFull = trinketScores(priorDir, previous, "full");
+    if (baseline) {
+      assert.deepEqual(
+        plan.lots.filter((l) => l.item !== 128978),
+        previous.lots.filter((l) => l.item !== 128978),
+      );
+      for (const row of previous.lots.filter((l) => l.item === 128978))
+        assert.equal(row.reason, "driver_unverified");
+    }
     assert.equal(plan.prior, previous.prior);
     for (const [key, score] of previousFull) {
       assert.deepEqual(short.get(key), previousScreen.get(key), key);
@@ -188,6 +222,7 @@ export async function auditModern(root, dir) {
     reports.push({
       spec,
       changed,
+      ...(baseline ? { tarot: verifyTarot(dir, plan, short, trace) } : {}),
       gaps: driverGaps(market, plan, read(dir, "trinkets-" + spec + ".effects.json")),
       distinct: distinctHits(plan, short, trial.full),
       unchanged: previousFull.size,
@@ -205,7 +240,8 @@ export async function auditModern(root, dir) {
   return reports;
 }
 
-export async function replayModern(root) {
+const tarotName = "trinket-tarot.json.gz";
+async function withArchive(root, name, inspect) {
   const data = JSON.parse(gunzipSync(readFileSync(join(root, name)), { maxOutputLength: 8 * 1024 * 1024 }));
   assert.equal(data.patch, patch);
   assert.deepEqual(Object.keys(data.files).sort(), [...files].sort());
@@ -214,18 +250,33 @@ export async function replayModern(root) {
     for (const file of files) writeFileSync(join(dir, file), JSON.stringify(data.files[file]));
     const refs = "trinket.references.json";
     writeFileSync(join(dir, refs), readFileSync(join(root, "trinkets", refs)));
-    return await auditModern(root, dir);
+    return await inspect(dir);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 }
 
+function auditSnapshot(root, dir, tarot) {
+  return tarot ? withArchive(root, name, (baseline) => auditModern(root, dir, baseline)) : auditModern(root, dir);
+}
+export function replayModern(root, tarot = false) {
+  return withArchive(root, tarot ? tarotName : name, (dir) => auditSnapshot(root, dir, tarot));
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const tarot = process.argv[3] === "tarot";
   if (process.argv[2] === "pack") {
     const dir = process.env.GILDRA_REGION_REPLAY;
-    await auditModern(archive, dir);
+    for (const spec of specs) {
+      const effects = read(dir, "trinkets-" + spec + ".effects.json");
+      assert.equal(
+        effects.rows.some((r) => r.tarotControl),
+        tarot,
+      );
+    }
+    await auditSnapshot(archive, dir, tarot);
     const data = { patch, files: Object.fromEntries(files.map((f) => [f, read(dir, f)])) };
-    writeFileSync(join(archive, name), gzipSync(JSON.stringify(data), { level: 9 }));
+    writeFileSync(join(archive, tarot ? tarotName : name), gzipSync(JSON.stringify(data), { level: 9 }));
   }
-  console.log(JSON.stringify(await replayModern(archive)));
+  console.log(JSON.stringify(await replayModern(archive, tarot)));
 }
