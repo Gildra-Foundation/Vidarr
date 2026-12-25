@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -14,6 +15,7 @@ from time import perf_counter
 from .ring_replay import encode as encode_item
 from .ring_upgrades import PROFILES
 from .simc_live import MANIFEST, simulate_report, check_report
+from .tarot import verify_variants
 
 DRIVER = re.compile(
     r"Initializing item-based special effect .*? type=(equip|use) source=item driver=(\d+)\b"
@@ -125,6 +127,10 @@ def inspect_effects(binary, source, profile, root, spec):
 
     with ThreadPoolExecutor(5) as pool:
         rows = list(pool.map(inspect, data["variants"]))
+    if control := os.environ.get("GILDRA_TAROT_CONTROL"):
+        verify_variants(
+            binary, source, control, profile, spec, data["variants"], rows, encode
+        )
     return dict(sha256=data["sha256"], rows=rows)
 
 
