@@ -51,6 +51,11 @@ def compare(snapshot, work):
         for spec in (72, 251):
             run(binary, source, work, spec, stage)
 
+    mode = "tarot" if env.get("GILDRA_TAROT_CONTROL") else "base"
+    if env.get("GILDRA_SCALED_TRINKETS") == "1":
+        if mode != "tarot":
+            raise ValueError("scaled replay requires the M37 Tarot control")
+        mode = "scaled"
     start = perf_counter()
     shutil.copyfile(
         archive / "trinkets/trinket.references.json", work / "trinket.references.json"
@@ -86,7 +91,7 @@ def compare(snapshot, work):
     branch("shortlist", "screen", ("guard", "fill", "selected"))
     branch("exhaustive", "full", ("oracle",))
     simulate("trace")
-    web("modern-base", "pack", "tarot" if env.get("GILDRA_TAROT_CONTROL") else "base")
+    web("modern-base", "pack", mode)
 
 
 if __name__ == "__main__":

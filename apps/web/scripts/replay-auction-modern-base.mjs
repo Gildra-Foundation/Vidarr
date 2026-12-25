@@ -155,12 +155,41 @@ function verifyTarot(dir, plan, screen, trace) {
   };
 }
 
-export async function auditModern(root, dir, baseline) {
+function compareScaledLots(plan, previous, trace, screen) {
+  assert.equal(plan.lots.length, previous.lots.length);
+  const items = new Map();
+  const added = new Set();
+  for (const [index, lot] of plan.lots.entries()) {
+    const old = previous.lots[index];
+    if (lot.reason !== old.reason) {
+      assert.equal(old.reason, "reference_mismatch");
+      assert.equal(lot.reason, "admitted");
+      items.set(lot.item, (items.get(lot.item) ?? 0) + 1);
+      added.add(lot.key);
+    }
+    assert.deepEqual({ ...lot, reason: old.reason }, old);
+  }
+  const equipped = plan.input.variants.filter((v) => added.has(v.key));
+  for (const host of equipped) {
+    for (const key of [host.key + "+", "+" + host.key]) {
+      const row = trace.scores[key];
+      assert.deepEqual(screen.get(key), { dps: row.dps, dpsError: row.se });
+    }
+  }
+  return {
+    lots: [...items.values()].reduce((a, b) => a + b, 0),
+    items: items.size,
+    variants: added.size,
+    equipped: equipped.map((v) => [v.change.itemId, v.level]),
+  };
+}
+
+export async function auditModern(root, dir, baseline, scaled = false) {
   const market = readMarket(root);
   const reports = [];
   for (const spec of specs) {
     const changed = checkMetadata(root, dir, spec);
-    const plan = trinketPlan(market, dir, spec, root);
+    const plan = trinketPlan(market, dir, spec, root, 1250, scaled);
     const trial = trinketTrial(dir, plan);
     for (const [key, value] of trial.checked) assert.deepEqual(value, trial.full.get(key));
     const confirmed = new Map();
@@ -181,7 +210,7 @@ export async function auditModern(root, dir, baseline) {
     const previous = trinketPlan(market, priorDir, spec, root);
     const previousScreen = trinketScores(priorDir, previous, "screen");
     const previousFull = trinketScores(priorDir, previous, "full");
-    if (baseline) {
+    if (baseline && !scaled) {
       assert.deepEqual(
         plan.lots.filter((l) => l.item !== 128978),
         previous.lots.filter((l) => l.item !== 128978),
@@ -222,6 +251,7 @@ export async function auditModern(root, dir, baseline) {
     reports.push({
       spec,
       changed,
+      ...(scaled ? { scaled: compareScaledLots(plan, previous, trace, short) } : {}),
       ...(baseline ? { tarot: verifyTarot(dir, plan, short, trace) } : {}),
       gaps: driverGaps(market, plan, read(dir, "trinkets-" + spec + ".effects.json")),
       distinct: distinctHits(plan, short, trial.full),
@@ -256,27 +286,33 @@ async function withArchive(root, name, inspect) {
   }
 }
 
+const scaledName = "trinket-scaled.json.gz";
 function auditSnapshot(root, dir, tarot) {
+  if (tarot === "scaled")
+    return withArchive(root, tarotName, (baseline) => auditModern(root, dir, baseline, true));
   return tarot ? withArchive(root, name, (baseline) => auditModern(root, dir, baseline)) : auditModern(root, dir);
 }
+function fileName(mode) {
+  return mode === "scaled" ? scaledName : mode ? tarotName : name;
+}
 export function replayModern(root, tarot = false) {
-  return withArchive(root, tarot ? tarotName : name, (dir) => auditSnapshot(root, dir, tarot));
+  return withArchive(root, fileName(tarot), (dir) => auditSnapshot(root, dir, tarot));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const tarot = process.argv[3] === "tarot";
+  const tarot = process.argv[3] === "scaled" ? "scaled" : process.argv[3] === "tarot";
   if (process.argv[2] === "pack") {
     const dir = process.env.GILDRA_REGION_REPLAY;
     for (const spec of specs) {
       const effects = read(dir, "trinkets-" + spec + ".effects.json");
       assert.equal(
         effects.rows.some((r) => r.tarotControl),
-        tarot,
+        Boolean(tarot),
       );
     }
     await auditSnapshot(archive, dir, tarot);
     const data = { patch, files: Object.fromEntries(files.map((f) => [f, read(dir, f)])) };
-    writeFileSync(join(archive, tarot ? tarotName : name), gzipSync(JSON.stringify(data), { level: 9 }));
+    writeFileSync(join(archive, fileName(tarot)), gzipSync(JSON.stringify(data), { level: 9 }));
   }
   console.log(JSON.stringify(await replayModern(archive, tarot)));
 }

@@ -90,8 +90,8 @@ export function effectStatus(row, v) {
     return "driver_unverified";
   return "admitted";
 }
-export function trinketPlan(region, dir, spec, catalogDir = archive, gold = 1250) {
-  const model = auditTrinkets(region, dir, catalogDir, spec);
+export function trinketPlan(region, dir, spec, catalogDir = archive, gold = 1250, scaled = false) {
+  const model = auditTrinkets(region, dir, catalogDir, spec, scaled);
   const effects = JSON.parse(readFileSync(join(dir, "trinkets-" + spec + ".effects.json")));
   assert.equal(effects.spec, spec);
   assert.equal(effects.itemNames, "dbc");
@@ -178,7 +178,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     dir = process.env.GILDRA_REGION_REPLAY;
   if (mode === "plan") {
     for (const spec of [72, 251]) {
-      const { markets, lots, input, extra } = trinketPlan(region, dir, spec);
+      const { markets, lots, input, extra } = trinketPlan(
+        region,
+        dir,
+        spec,
+        archive,
+        1250,
+        process.env.GILDRA_SCALED_TRINKETS === "1",
+      );
       console.log(spec, counts(lots), input.variants.length, input.keys.length, extra.length);
       writeFileSync(join(dir, "trinkets-" + spec + ".retained.json"), JSON.stringify(extra));
       console.table(markets.map(({ rows, offers, upgrades, ...m }) => ({ ...m, configs: rows.length })));

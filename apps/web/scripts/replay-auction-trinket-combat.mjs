@@ -195,7 +195,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const loaded = performance.now();
   for (const spec of [72, 251]) {
     const before = performance.now();
-    const plan = trinketPlan(region, dir, spec);
+    const plan = trinketPlan(region, dir, spec, archive, 1250, process.env.GILDRA_SCALED_TRINKETS === "1");
     if (process.argv[2] === "bench") {
       const planned = performance.now();
       const durations = [];

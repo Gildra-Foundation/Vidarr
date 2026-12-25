@@ -1,3 +1,4 @@
+import { scaledTrinketControl, scaledTrinketVariant } from "../lib/wow/auctionTrinketBudget.ts";
 import { scaledNeckControl, scaledNeckVariant } from "../lib/wow/auctionNeckBudget.ts";
 import assert from "node:assert/strict";
 import { hash } from "node:crypto";
@@ -160,15 +161,16 @@ export function pveTrinketRestriction(native, catalogSet) {
   if (native.setId !== 1458 || (catalogSet && catalogSet !== native.setId) || !distinction.has(native.itemId))
     return "set_unverified";
 }
-export function auditTrinkets(region, dir = archive, catalogDir = archive, specId = 72) {
-  return auditPairedSlot(region, dir, catalogDir, specId, "trinket", "trinket1", "TRINKET_1", 12);
+export function auditTrinkets(region, dir = archive, catalogDir = archive, specId = 72, scaled = false) {
+  return auditPairedSlot(region, dir, catalogDir, specId, "trinket", "trinket1", "TRINKET_1", 12, scaled);
 }
-function auditPairedSlot(region, dir, catalogDir, specId, name, slot, slotType, inventory) {
+function auditPairedSlot(region, dir, catalogDir, specId, name, slot, slotType, inventory, scaled = false) {
   assert.ok([72, 251].includes(specId));
   return auditJewelry(region, {
     dir,
     catalogDir,
-    scaled: false,
+    scaled,
+    variantCheck: scaledTrinketVariant,
     context: {
       ...context,
       slotType,
@@ -220,7 +222,11 @@ function auditJewelry(region, { dir, catalogDir, scaled, variantCheck, context, 
       !nativeMatchesItemReference(ref, control) &&
       !(
         scaled &&
-        scaledNeckControl(ref, control, "SimulationCraft 1210-01 · 18428cd") &&
+        (name === "trinket" ? scaledTrinketControl : scaledNeckControl)(
+          ref,
+          control,
+          "SimulationCraft 1210-01 · 18428cd",
+        ) &&
         variantCheck(lot, native)
       )
     )
