@@ -113,9 +113,16 @@ export async function assembleRings(region, plan, full, pageSize = 2000, reuse =
   return output;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const start = performance.now();
   const region = readMarket(),
     dir = process.env.GILDRA_REGION_REPLAY;
   const plan = ringPlan(region, dir);
   const full = measurements(dir, plan, "full");
-  for (const reuse of [false, true]) console.table(await assembleRings(region, plan, full, 12, reuse));
+  console.log({ prepareMs: performance.now() - start });
+  for (const reuse of [false, true]) {
+    const before = performance.now();
+    const results = await assembleRings(region, plan, full, 12, reuse);
+    console.log({ reuse, ms: performance.now() - before, nodePeakKiB: process.resourceUsage().maxRSS });
+    console.table(results);
+  }
 }

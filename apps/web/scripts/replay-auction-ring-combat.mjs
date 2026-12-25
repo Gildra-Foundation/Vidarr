@@ -115,12 +115,16 @@ export function compareRings(ranking, confirmed) {
         clear: a.dps - b.dps > 3.6 * Math.hypot(a.dpsError, b.dpsError),
       };
     };
-    const reference = winner(all);
+    const reference = winner(all),
+      direct = winner(short);
+    const purchase = (k) => k.split("+").sort().join("+");
     return {
       ...stats,
       control,
       reference,
-      shortMatch: winner(short).key === reference.key,
+      shortMatch: direct.key === reference.key,
+      samePurchase: purchase(direct.key) === purchase(reference.key) && direct.cost === reference.cost,
+      directGap: reference.dps - direct.dps,
       groupMatch: winner(group).key === reference.key,
     };
   });

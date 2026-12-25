@@ -103,3 +103,24 @@ test(
     );
   },
 );
+test("an independent 2000-iteration run distinguishes two missed purchases from simple ring swaps", () => {
+  const ranking = rankRings(screenRings(plan, screen), full);
+  assert.deepEqual([ranking.keys.length, ranking.checked], [70, 197]);
+  const confirmed = measurements(dir, plan, "confirm", ranking.keys);
+  const results = compareRings(ranking, confirmed);
+  const total = (k) => results.reduce((n, r) => n + r[k], 0);
+  assert.deepEqual(["thresholds", "direct", "guarded"].map(total), [104, 61, 104]);
+  assert.deepEqual(
+    results.filter((r) => !r.samePurchase).map((r) => [r.realm, Math.round(r.directGap)]),
+    [
+      [127, 180],
+      [1151, 435],
+    ],
+  );
+  assert.ok(results.every((r) => r.groupMatch));
+  assert.ok(
+    results.every((r) =>
+      r.control === "+" ? r.reference.clear && r.reference.cost === 0 : !r.reference.clear && r.reference.cost > 0,
+    ),
+  );
+});
