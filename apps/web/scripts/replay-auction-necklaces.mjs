@@ -117,7 +117,7 @@ function bind(input, proof) {
   assert.equal(map.size, input.variants.length);
   return map;
 }
-export function auditNecks(region, dir = archive, scaled = true) {
+export function auditNecks(region, dir = archive, scaled = true, variantCheck = scaledNeckVariant) {
   const ids = necklaces(region),
     input = prepareRegion(region, ids);
   const refs = read(dir, "neck.references");
@@ -155,7 +155,7 @@ export function auditNecks(region, dir = archive, scaled = true) {
       !(
         scaled &&
         scaledNeckControl(ref, control, "SimulationCraft 1210-01 · 18428cd") &&
-        scaledNeckVariant(lot, native)
+        variantCheck(lot, native)
       )
     )
       return "reference_mismatch";

@@ -272,7 +272,7 @@ func TestRegionColdStage(t *testing.T) {
 	}
 	precision, ok := map[string]string{
 		"probe": auctionCandidatePrecision, "retry": auctionCandidatePrecision, "screen": auctionCandidatePrecision,
-		"short": auctionFinalistPrecision, "oracle": auctionFinalistPrecision,
+		"short": auctionFinalistPrecision, "oracle": auctionFinalistPrecision, "additional": auctionFinalistPrecision,
 		"confirm": auctionConfirmPrecision, "oracleconfirm": auctionConfirmPrecision,
 	}[stage]
 	if !ok {

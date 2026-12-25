@@ -1,0 +1,305 @@
+import { scaledNeckVariant } from "../lib/wow/auctionNeckBudget.ts";
+import assert from "node:assert/strict";
+import { hash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { archive, readMarket } from "./replay-auction-region.mjs";
+import { auditNecks, counts, necklaces } from "./replay-auction-necklaces.mjs";
+import { nativeGearSimulationMeasurement } from "../lib/wow/gearSimulation.ts";
+const read = (name) => JSON.parse(readFileSync(join(archive, name + ".json")));
+const save = (name, data) => writeFileSync(join(archive, name + ".json"), JSON.stringify(data), { mode: 0o600 });
+
+function mid1(path) {
+  const source = readFileSync(path, "utf8");
+  const slots = {
+    head: "HEAD",
+    shoulders: "SHOULDER",
+    back: "BACK",
+    chest: "CHEST",
+    wrists: "WRIST",
+    hands: "HANDS",
+    waist: "WAIST",
+    legs: "LEGS",
+    feet: "FEET",
+    finger1: "FINGER_1",
+    finger2: "FINGER_2",
+    trinket1: "TRINKET_1",
+    trinket2: "TRINKET_2",
+    main_hand: "MAIN_HAND",
+    off_hand: "OFF_HAND",
+  };
+  const gear = [];
+  for (const [name, type] of Object.entries(slots)) {
+    const line = source.split(/\r?\n/).find((s) => s.startsWith(name + "="));
+    const attrs = Object.fromEntries(
+      line
+        .split(",")
+        .slice(1)
+        .map((a) => a.split("=")),
+    );
+    assert.ok(Object.keys(attrs).every((k) => ["id", "bonus_id", "gem_id", "enchant_id"].includes(k)));
+    const item = {
+      item: { id: Number(attrs.id) },
+      slot: { type },
+      bonus_list: attrs.bonus_id.split("/").map(Number),
+    };
+    if (attrs.gem_id) item.sockets = attrs.gem_id.split("/").map((id) => ({ item: { id: Number(id) } }));
+    if (name === "head") {
+      assert.equal(item.sockets[0].item.id, 240983);
+      item.sockets[0].item.id = 240900;
+    }
+    if (attrs.enchant_id)
+      item.enchantments = [
+        { enchantment_id: Number(attrs.enchant_id), enchantment_slot: { id: 0, type: "PERMANENT" } },
+      ];
+    gear.push(item);
+  }
+  // Pinned 18428cd rejects the MID1 hash at node 109391. Keep its equipment,
+  // but explicitly use the accepted Fury loadout from the same revision.
+  const talentSource = readFileSync(join(path, "../../MID2/MID2_Warrior_Fury.simc"), "utf8");
+  save("mid1", {
+    source: hash("sha256", source),
+    talentSource: hash("sha256", talentSource),
+    talents: talentSource.match(/^talents=(\S+)/m)[1],
+    gear,
+  });
+}
+// Reproduce M28 admission, before the US snapshot exposed an additional track.
+function frozenVariant(offer, native) {
+  return !offer.bonusIds.some((b) => b === 12841 || b === 42) && scaledNeckVariant(offer, native);
+}
+export function coldModel(region, expanded = false) {
+  const { input, variants, candidates, lots } = auditNecks(
+    region,
+    archive,
+    true,
+    expanded ? scaledNeckVariant : frozenVariant,
+  );
+  const { gear, talents } = read("mid1");
+  const neck = input.equipment.equipped_items.find((x) => x.slot.type === "NECK");
+  assert.equal(neck.item.id, 273781);
+  assert.equal(gear.length, 15);
+  assert.equal(new Set([...gear, neck].map((x) => x.slot.type)).size, 16);
+  const equipment = { equipped_items: [...gear, neck] };
+  const sha256 = hash("sha256", JSON.stringify([input.sha256, equipment, talents]));
+  const keys = ["empty/0", "equipped/0", "equipped/240971", "equipped/240983"];
+  for (const key of candidates.keys()) {
+    const v = variants.get(key);
+    keys.push(key + "/0");
+    if (v.itemLevel >= 80 && v.enhancements.socketCount) {
+      assert.deepEqual(v.enhancements.socketColors, [14, 0, 0]);
+      keys.push(key + "/240971", key + "/240983");
+    }
+  }
+  return {
+    input: { ...input, equipment, talents, sha256 },
+    sha256,
+    candidates,
+    lots,
+    variants,
+    itemIds: necklaces(region),
+    keys: keys.sort(),
+  };
+}
+function stage(model, name, keys, run) {
+  const start = performance.now();
+  const unique = [...new Set(keys)].sort();
+  assert.ok(unique.length && unique.every((k) => model.keys.includes(k)));
+  if (run) {
+    save(name + ".keys", unique);
+    execFileSync(
+      process.env.GILDRA_REPLAY_BIN,
+      ["-test.run=^TestRegionColdStage$", "-test.parallel=5", "-test.timeout=45m"],
+      { env: { ...process.env, GILDRA_COLD_STAGE: name, GILDRA_REGION_REPLAY: archive }, stdio: "inherit" },
+    );
+  }
+  const data = read(name + ".scores");
+  assert.equal(data.sha256, model.sha256);
+  assert.deepEqual(Object.keys(data.scores).sort(), unique);
+  const expected = {
+    probe: 100,
+    retry: 100,
+    screen: 100,
+    short: 750,
+    oracle: 750,
+    additional: 750,
+    confirm: 2000,
+    oracleconfirm: 2000,
+  }[name];
+  const scores = new Map(
+    unique.map((k) => {
+      const m = nativeGearSimulationMeasurement(data.scores[k]);
+      assert.ok(
+        m.iterations === expected && m.engine === "SimulationCraft 1210-01 · 18428cd" && !m.simcModelWarningV1,
+      );
+      return [k, m];
+    }),
+  );
+  if (run) console.log({ name, n: unique.length, ms: performance.now() - start });
+  return { scores, data };
+}
+import {
+  projectionPlan,
+  projectNecks,
+  competitiveNecks,
+  projectionErrors,
+} from "./replay-auction-neck-response.mjs";
+import { rankRegion, rowsFor, confirmRegion, decisions } from "./replay-auction-region-combat.mjs";
+import { marketDpsShortlist } from "../lib/wow/auctionGearMarketFinal.ts";
+
+function paired(screen, verification) {
+  return new Map([...screen].map(([key, v]) => [key, [v, verification?.get(key)]]));
+}
+function select(region, model, screen) {
+  const summary = [];
+  const keys = new Set();
+  for (const market of region.realms.values()) {
+    const rows = rowsFor(market, region.prices, { ...model, scores: paired(screen) });
+    const ranks = ["empty", "equipped"].map((mode) => {
+      const selected = marketDpsShortlist();
+      for (const row of rows) {
+        if (!row.auction && mode === "empty") continue;
+        selected.offer(row.configuration, () => ({ ...row, simulation: row.scores[0] }), row.scores[0]);
+      }
+      const shortlist = selected.best.map((r) => r.configuration.key);
+      assert.equal(shortlist.length, 5);
+      for (const id of [mode + "/0", ...shortlist]) keys.add(id);
+      return { mode, shortlist };
+    });
+    summary.push({ realm: market.connectedRealmId, ranks, receipts: rows.length });
+  }
+  return { summary, keys: [...keys].sort() };
+}
+
+// Candidate generation only sees measured probes and prices. The separate
+// exhaustive run is opened exclusively by the audit, after finalists are fixed.
+function hybrid(region, model, run) {
+  const plan = projectionPlan(model);
+  const probes = stage(
+    model,
+    "probe",
+    model.keys.filter((k) => !plan.predicted.has(k)),
+    run,
+  ).scores;
+  const { estimates, rustMs } = projectNecks(plan, (k) => probes.get(k).dps);
+  const screen = new Map([...probes, ...estimates]);
+  const { retry, active } = competitiveNecks(region, model, paired(screen), plan.predicted);
+  assert.deepEqual([...active].sort(), model.keys);
+  const retries = retry.size ? stage(model, "retry", [...retry], run).scores : new Map();
+  const refined = new Map([...screen, ...retries]);
+  const { summary, keys } = select(region, model, refined);
+  const short = stage(model, "short", keys, run).scores;
+  const confirm = stage(model, "confirm", keys, run).data;
+  return { summary, keys, probes, estimates, screen, retries, refined, short, confirm, rustMs };
+}
+function full(region, model, run) {
+  const oracle = stage(model, "oracle", model.keys, run).scores;
+  const { summary, keys } = select(region, model, oracle);
+  const confirm = stage(model, "oracleconfirm", keys, run).data;
+  return { summary, keys, oracle, confirm };
+}
+export async function auditCold(region, model) {
+  const h = hybrid(region, model, false);
+  const f = full(region, model, false);
+  for (const [key, value] of h.short) assert.deepEqual(value, f.oracle.get(key));
+  const before = rankRegion(region, { ...model, scores: paired(h.screen, f.oracle) });
+  const scored = { ...model, scores: paired(h.refined, f.oracle) };
+  const summary = rankRegion(region, scored);
+  const compact = (s) => s.flatMap((r) => r.ranks.map((x) => [r.realm, x.mode, x.shortlist]));
+  assert.deepEqual(compact(summary), compact(h.summary));
+  const verified = confirmRegion(region, summary, h.confirm, scored);
+  const oracleSummary = rankRegion(region, { ...model, scores: paired(f.oracle, f.oracle) });
+  assert.deepEqual(compact(oracleSummary), compact(f.summary));
+  const all = confirmRegion(region, oracleSummary, f.confirm, scored);
+  for (const [key, value] of Object.entries(f.confirm.scores))
+    if (Object.hasOwn(h.confirm.scores, key)) assert.deepEqual(value, h.confirm.scores[key]);
+  const decision = await decisions(region, summary, h.confirm, scored);
+  const errors = projectionErrors(
+    h.estimates,
+    (id) => h.probes.get(id).dps,
+    (id) => f.oracle.get(id).dps,
+  );
+  const mean = (key) => errors.reduce((s, e) => s + e[key], 0) / errors.length;
+  const retained = errors.filter((e) => !h.retries.has(e.id));
+  const match = verified.map((v, i) => v.leader === all[i].leader);
+  const shortlistMatch = compact(summary).map(
+    ([, , ids], i) => ids.includes(all[i].leader) || all[i].leader === all[i].mode + "/0",
+  );
+  return {
+    lots: counts(model.lots),
+    match,
+    shortlistMatch,
+    retained: retained.length,
+    retainedMax: Math.max(...retained.map((e) => e.error)),
+    receipts: summary.map((s) => s.receipts),
+    variants: model.variants.size,
+    admitted: model.candidates.size,
+    total: model.keys.length,
+    probes: h.probes.size,
+    estimated: errors.length,
+    retry: h.retries.size,
+    finalists: h.keys.length,
+    fullFinalists: f.keys.length,
+    rustMs: h.rustMs,
+    max: Math.max(...errors.map((e) => e.error)),
+    over: errors.filter((e) => e.error > 0.5).length,
+    mae: [mean("empty"), mean("equipped")],
+    ranks: summary.flatMap((s, i) =>
+      s.ranks.map((r, j) => ({
+        realm: s.realm,
+        mode: r.mode,
+        thresholds: r.thresholds,
+        before: before[i].ranks[j].hits,
+        hits: r.hits,
+        first: r.first,
+        keep: r.keep,
+        loss: r.worstLoss,
+      })),
+    ),
+    verified,
+    all,
+    decision,
+  };
+}
+export function expandedCoverage(region, model, run = false) {
+  const expanded = coldModel(region, true);
+  assert.equal(expanded.sha256, model.sha256);
+  const extra = expanded.keys.filter((k) => !model.keys.includes(k));
+  const known = stage(model, "oracle", model.keys, false).scores;
+  const more = stage(expanded, "additional", extra, run).scores;
+  const all = new Map([...known, ...more]);
+  assert.equal(all.size, expanded.keys.length);
+  const summary = rankRegion(region, { ...expanded, scores: paired(all, all) });
+  return {
+    extra: extra.length,
+    lots: counts(expanded.lots),
+    winners: summary.flatMap((s) => s.ranks.map((r) => r.winner?.key ?? r.mode + "/0")),
+    addedBest: Math.max(...[...more.values()].map((m) => m.dps)),
+  };
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [mode = "audit", path] = process.argv.slice(2);
+  const start = performance.now();
+  if (mode === "profile") mid1(path);
+  const region = readMarket(),
+    model = coldModel(region);
+  if (mode === "profile") {
+    save("cold.input", model.input);
+    console.log(model.keys.length, counts(model.lots));
+  } else if (mode === "audit") console.log(JSON.stringify(await auditCold(region, model)));
+  else {
+    assert.ok(process.env.GILDRA_REPLAY_BIN && process.env.GILDRA_ROTATION_SIMC);
+    save("cold.input", model.input);
+    if (mode === "additional") console.log(expandedCoverage(region, model, true));
+    else if (mode === "hybrid") hybrid(region, model, true);
+    else if (mode === "full") full(region, model, true);
+    else if (mode === "oracle") stage(model, mode, model.keys, true);
+    else if (mode === "finish") {
+      const { scores } = stage(model, "oracle", model.keys, false);
+      stage(model, "oracleconfirm", select(region, model, scores).keys, true);
+    } else throw Error("unknown mode");
+    console.log({ mode, ms: performance.now() - start, nodePeakKiB: process.resourceUsage().maxRSS });
+  }
+}
