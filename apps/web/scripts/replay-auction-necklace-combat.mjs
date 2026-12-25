@@ -37,8 +37,8 @@ export function checkScaling(input, variants, scaling) {
   }
   return levels;
 }
-export function loadNecks(region, dir = archive) {
-  const { input, variants, candidates, lots } = auditNecks(region, dir);
+export function loadNecks(region, dir = archive, scaled = true) {
+  const { input, variants, candidates, lots } = auditNecks(region, dir, scaled);
   const levels = checkScaling(input, variants, read(dir, "neck.scaling"));
   const previous = loadRegionScores(region);
   const { scores } = previous;
@@ -93,8 +93,8 @@ export function sensitivity(model, summary) {
     };
   });
 }
-export async function replayNecks(region, dir = archive, prepare = false) {
-  const model = loadNecks(region, dir);
+export async function replayNecks(region, dir = archive, prepare = false, scaled = true, independent = false) {
+  const model = loadNecks(region, dir, scaled);
   const start = performance.now();
   const summary = rankRegion(region, model);
   const rankMs = performance.now() - start;
@@ -112,15 +112,23 @@ export async function replayNecks(region, dir = archive, prepare = false) {
     ].sort();
     writeFileSync(join(dir, "finalists.json"), JSON.stringify(requested), { mode: 0o600 });
   } else {
-    const confirmation = read(dir, "neck.confirm");
+    const confirmation = read(dir, scaled && dir === archive ? "neck.scaled.confirm" : "neck.confirm");
     result.confirmation = confirmRegion(region, summary, confirmation, model);
     result.decisions = await decisions(region, summary, confirmation, model);
+    if (independent)
+      result.independent = confirmRegion(region, summary, read(dir, "neck.independent.confirm"), model, 10000);
   }
   return result;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const start = performance.now();
-  const result = await replayNecks(readMarket(), process.argv[2] ?? archive, process.argv[3] === "prepare");
+  const result = await replayNecks(
+    readMarket(),
+    process.argv[2] ?? archive,
+    process.argv[3] === "prepare",
+    true,
+    process.argv[3] === "independent",
+  );
   console.log(
     JSON.stringify({ ...result, ms: performance.now() - start, peakKiB: process.resourceUsage().maxRSS }),
   );

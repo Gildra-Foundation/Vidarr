@@ -1,3 +1,4 @@
+import { scaledNeckControl, scaledNeckVariant } from "../lib/wow/auctionNeckBudget.ts";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -94,7 +95,7 @@ function bind(input, proof) {
   assert.equal(map.size, input.variants.length);
   return map;
 }
-export function auditNecks(region, dir = archive) {
+export function auditNecks(region, dir = archive, scaled = true) {
   const ids = necklaces(region),
     input = prepareRegion(region, ids);
   const refs = read(dir, "neck.references");
@@ -126,7 +127,16 @@ export function auditNecks(region, dir = archive) {
     if (candidate.constraints.limitCategoryId && !candidate.constraints.limitQuantity) return "limit_unverified";
     const ref = references.get(lot.itemId);
     if (!ref) return "reference_missing";
-    if (!nativeMatchesItemReference(ref, proof.get(auctionVariantKey(ref.offer)))) return "reference_mismatch";
+    const control = proof.get(auctionVariantKey(ref.offer));
+    if (
+      !nativeMatchesItemReference(ref, control) &&
+      !(
+        scaled &&
+        scaledNeckControl(ref, control, "SimulationCraft 1210-01 · 18428cd") &&
+        scaledNeckVariant(lot, native)
+      )
+    )
+      return "reference_mismatch";
     if (!native.requiredLevel && ref.requiredLevel) return "level_unverified";
     if (
       native.metadataVersion !== 3 ||

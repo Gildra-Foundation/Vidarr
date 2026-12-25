@@ -99,7 +99,7 @@ function receipt(option, gem, prices) {
   return { purchases, itemsCopper, totalCopper, enhancement: { configuration } };
 }
 
-function rowsFor(market, prices, model) {
+export function rowsFor(market, prices, model) {
   const rows = [];
   const check = receiptChecker(market.offers, prices);
   function add(option, gem) {
@@ -213,6 +213,7 @@ export function confirmRegion(
   summary,
   confirmation = fixture("region.confirm"),
   model = loadRegionScores(region),
+  iterations = 2000,
 ) {
   assert.equal(confirmation.sha256, model.sha256);
   const keys = [
@@ -222,7 +223,7 @@ export function confirmRegion(
   const measured = new Map(
     keys.map((key) => {
       const m = nativeGearSimulationMeasurement(confirmation.scores[key]);
-      assert.ok(m.iterations === 2000 && m.engine === engine && !m.simcModelWarningV1);
+      assert.ok(m.iterations === iterations && m.engine === engine && !m.simcModelWarningV1);
       return [key, m];
     }),
   );
