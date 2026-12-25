@@ -41,9 +41,18 @@ fn mask(color: i32) -> Option<u32> {
     })
 }
 
+// Keep the large five-spell array only for hosts with built-in effects.
+struct Template {
+    unique_equipped: bool,
+    set_id: u16,
+    profession: u16,
+    rank: u16,
+    sockets: [u8; 3],
+}
 #[derive(Default)]
 pub struct GearTables {
-    items: HashMap<i32, Equipment>,
+    items: HashMap<i32, Template>,
+    built_in: HashMap<i32, [Option<ItemSpell>; 5]>,
     effects: HashMap<i32, ItemSpell>,
 }
 
@@ -53,7 +62,11 @@ impl GearTables {
         if lines.next()? != "gear-v1 12.1.0.69587" {
             return None;
         }
-        let mut db = Self::default();
+        let mut db = Self {
+            items: HashMap::with_capacity(115470),
+            effects: HashMap::with_capacity(11039),
+            ..Default::default()
+        };
         for line in lines {
             let mut f = line.split_whitespace();
             let kind = f.next()?;
@@ -63,7 +76,7 @@ impl GearTables {
             }
             match kind {
                 "i" => {
-                    let mut row = Equipment {
+                    let mut row = Template {
                         unique_equipped: match f.next()? {
                             "1" => true,
                             "0" => false,
@@ -72,12 +85,13 @@ impl GearTables {
                         set_id: f.next()?.parse().ok()?,
                         profession: f.next()?.parse().ok()?,
                         rank: f.next()?.parse().ok()?,
-                        ..Default::default()
+                        sockets: [0; 3],
                     };
                     for v in &mut row.sockets {
-                        *v = mask(f.next()?.parse().ok()?)?;
+                        *v = f.next()?.parse().ok()?;
+                        mask((*v).into())?;
                     }
-                    if db.items.insert(key, row).is_some() {
+                    if !db.effects.is_empty() || db.items.insert(key, row).is_some() {
                         return None;
                     }
                 }
@@ -94,8 +108,11 @@ impl GearTables {
                     if effect.id == 0 || db.effects.insert(key, effect).is_some() {
                         return None;
                     }
-                    if let Some(item) = db.items.get_mut(&host) {
-                        item.spells.get_mut(index)?.replace(effect);
+                    if db.items.contains_key(&host) {
+                        let slot = db.built_in.entry(host).or_default().get_mut(index)?;
+                        if slot.replace(effect).is_some() {
+                            return None;
+                        }
                     }
                 }
                 _ => return None,
@@ -143,7 +160,17 @@ impl GearTables {
         input: LevelInput<'_>,
         mods: StatModifiers,
     ) -> Result<(BareBudget, BareItem, Equipment), LevelError> {
-        let mut gear = *self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
+        let template = self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
+        let mut gear = Equipment {
+            unique_equipped: template.unique_equipped,
+            set_id: template.set_id.into(),
+            profession: template.profession.into(),
+            rank: template.rank.into(),
+            sockets: template
+                .sockets
+                .map(|v| mask(v.into()).expect("validated socket type")),
+            spells: self.built_in.get(&input.item).copied().unwrap_or_default(),
+        };
         let (budget, item) = stats.resolve_with(levels, weapons, input, mods, |t, a, b| {
             self.apply(&mut gear, t, a, b)
         })?;
