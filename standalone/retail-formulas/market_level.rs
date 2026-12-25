@@ -4,10 +4,10 @@ const SQUISH: i32 = 92181;
 
 #[derive(Default)]
 pub struct LevelTables {
-    items: HashMap<i32, (i32, i32, bool)>,
+    items: HashMap<i32, (i32, i32, bool, i32, i32)>,
     caps: HashMap<i32, i32>,
     bonuses: HashMap<i32, Vec<[i32; 5]>>,
-    configs: HashMap<i32, [i32; 4]>,
+    configs: HashMap<i32, [i32; 5]>,
     curves: HashMap<i32, Vec<(f32, f32)>>,
 }
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
@@ -29,7 +29,15 @@ pub struct LevelInput<'a> {
     pub crafted_or_redirected: bool,
     pub bonuses: &'a [i32],
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ItemScaling {
+    pub level: u16,
+    pub required: u8,
+    pub quality: u8,
+}
 struct State {
+    required: i32,
+    quality: i32,
     level: i32,
     bonus: i32,
     scaled: bool,
@@ -42,7 +50,7 @@ struct State {
 impl LevelTables {
     pub fn parse(raw: &str) -> Option<Self> {
         let mut lines = raw.lines();
-        if lines.next()? != "levels-v1 12.1.0.69587" {
+        if lines.next()? != "levels-v2 12.1.0.69587" {
             return None;
         }
         let mut db = Self::default();
@@ -53,7 +61,8 @@ impl LevelTables {
             let mut next = || fields.next()?.parse::<i32>().ok();
             match kind {
                 "i" => {
-                    db.items.insert(id, (next()?, next()?, next()? == 1));
+                    db.items
+                        .insert(id, (next()?, next()?, next()? == 1, next()?, next()?));
                 }
                 "t" => {
                     db.caps.insert(id, next()?);
@@ -66,7 +75,8 @@ impl LevelTables {
                     next()?,
                 ]),
                 "s" => {
-                    db.configs.insert(id, [next()?, next()?, next()?, next()?]);
+                    db.configs
+                        .insert(id, [next()?, next()?, next()?, next()?, next()?]);
                 }
                 "p" => {
                     let x: f32 = fields.next()?.parse().ok()?;
@@ -108,10 +118,24 @@ impl LevelTables {
         }
         for &[t, a, b, c, d] in self.bonuses.get(&id).ok_or(LevelError::UnknownBonus)? {
             match t {
+                3 => s.quality = a,
+                8 => s.required += a,
                 50 => self.apply(a, s, depth + 1)?,
                 49 | 51 => {
-                    let &[curve, offset, base, era] =
+                    let &[curve, offset, base, era, required] =
                         self.configs.get(&a).ok_or(LevelError::MissingConfig)?;
+                    if t == 49 {
+                        let mut req = required;
+                        if s.drop > 0 && s.drop <= 80 && (req == 0 || req > s.drop) {
+                            req = s.drop;
+                        }
+                        if s.cap > 0 && (req == 0 || req > s.cap) {
+                            req = s.cap;
+                        }
+                        if req > 0 {
+                            s.required = req;
+                        }
+                    }
                     let level = if t == 51 && s.drop > 0 {
                         if s.cap > 0 {
                             s.drop.min(s.cap)
@@ -159,7 +183,11 @@ impl LevelTables {
     }
 
     pub fn level(&self, input: LevelInput<'_>) -> Result<u16, LevelError> {
-        let &(level, curve, modern) = self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
+        self.scale(input).map(|s| s.level)
+    }
+    pub fn scale(&self, input: LevelInput<'_>) -> Result<ItemScaling, LevelError> {
+        let &(level, curve, modern, required, quality) =
+            self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
         let cap = if input.tuning == 0 {
             0
         } else {
@@ -172,6 +200,8 @@ impl LevelTables {
             return Err(LevelError::Unsupported);
         }
         let mut s = State {
+            required,
+            quality,
             level,
             cap,
             drop: input.drop_level,
@@ -207,22 +237,29 @@ impl LevelTables {
         if !(1..=1000).contains(&s.level) {
             return Err(LevelError::OutOfRange(s.level));
         }
-        Ok(s.level as u16)
+        if !(0..=90).contains(&s.required) || !(0..=7).contains(&s.quality) {
+            return Err(LevelError::Unsupported);
+        }
+        Ok(ItemScaling {
+            level: s.level as u16,
+            required: s.required as u8,
+            quality: s.quality as u8,
+        })
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    const RAW: &str = "levels-v1 12.1.0.69587
-i 33428 30 0 0
+    const RAW: &str = "levels-v2 12.1.0.69587
+i 33428 30 0 0 20 2
 t 1695 1
 t 2872 0
 b 6657 50 6656 0 0 0
 b 6656 51 144 0 0 0
 b 20 52 2 0 0 0
 b 21 50 21 0 0 0
-s 144 16520 -6 0 0
+s 144 16520 -6 0 0 0
 p 16520 0 1
 p 16520 11 6
 p 16520 16 11
@@ -286,6 +323,56 @@ p 16520 21 17";
             Ok(12)
         );
     }
+    #[test]
+    fn config_49_caps_required_level_and_preserves_fixed_item_budget() {
+        let db = LevelTables::parse(&format!(
+            "{RAW}\nb 900 49 1 0 0 0\nb 900 3 4 0 0 0\ns 1 16520 3 11 2 90"
+        ))
+        .unwrap();
+        let base = LevelInput {
+            item: 33428,
+            drop_level: 80,
+            tuning: 2872,
+            bonuses: &[900],
+            crafted_or_redirected: false,
+        };
+        assert_eq!(
+            db.scale(base),
+            Ok(ItemScaling {
+                level: 9,
+                required: 80,
+                quality: 4
+            })
+        );
+        assert_eq!(
+            db.scale(LevelInput {
+                drop_level: 81,
+                ..base
+            })
+            .unwrap()
+            .required,
+            90
+        );
+        assert_eq!(
+            db.scale(LevelInput {
+                tuning: 1695,
+                ..base
+            })
+            .unwrap()
+            .required,
+            1
+        );
+        assert_eq!(
+            db.scale(LevelInput {
+                bonuses: &[6657],
+                ..base
+            })
+            .unwrap()
+            .required,
+            20
+        );
+    }
+
     #[test]
     fn interpolation_matches_dbc_at_duplicate_breakpoints() {
         let db = LevelTables::parse(RAW).unwrap();

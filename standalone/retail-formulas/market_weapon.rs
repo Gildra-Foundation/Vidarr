@@ -74,7 +74,10 @@ mod tests {
         assert_eq!((rounded.min, rounded.max, rounded.tooltip_dps), (0, 0, 0.));
         assert_eq!(rounded.combat_dps, f64::from(0.20182_f32));
         assert_eq!(dagger.damage([0.; 4]), None);
-        let physical = WeaponTemplate { flags_2: 0, ..dagger };
+        let physical = WeaponTemplate {
+            flags_2: 0,
+            ..dagger
+        };
         let damage = physical.damage([0.40364, 0.20182, 0., 0.]).unwrap();
         assert_eq!((damage.min, damage.max), (0, 1));
     }
@@ -105,5 +108,68 @@ mod tests {
         assert_eq!(damage(15, 2, 512).unwrap().combat_dps, 3.);
         assert_eq!(damage(26, 0, 0), None);
         assert_eq!(template.damage([f32::NAN; 4]), None);
+    }
+}
+
+/// Immutable DBC tables. The quality index is selected only after bonus application.
+pub struct WeaponTables {
+    templates: std::collections::HashMap<i32, WeaponTemplate>,
+    budgets: Vec<[f32; 4]>,
+}
+
+impl WeaponTables {
+    pub fn parse(raw: &str) -> Option<Self> {
+        let mut lines = raw.lines();
+        if lines.next()? != "weapons-v1 12.1.0.69587" {
+            return None;
+        }
+        let mut templates = std::collections::HashMap::new();
+        let mut budgets = Vec::new();
+        for line in lines {
+            let mut fields = line.split_whitespace();
+            match fields.next()? {
+                "w" => {
+                    let id = fields.next()?.parse().ok()?;
+                    let template = WeaponTemplate {
+                        inventory: fields.next()?.parse().ok()?,
+                        subclass: fields.next()?.parse().ok()?,
+                        flags_2: fields.next()?.parse().ok()?,
+                        delay_ms: fields.next()?.parse().ok()?,
+                        spread: fields.next()?.parse().ok()?,
+                    };
+                    if templates.insert(id, template).is_some() {
+                        return None;
+                    }
+                }
+                "d" => {
+                    let mut row = [0.; 4];
+                    for n in &mut row {
+                        *n = fields.next()?.parse().ok()?;
+                    }
+                    budgets.push(row);
+                }
+                _ => return None,
+            }
+            if fields.next().is_some() {
+                return None;
+            }
+        }
+        if budgets.len() != 1300 * 7 || templates.is_empty() {
+            return None;
+        }
+        Some(Self { templates, budgets })
+    }
+    pub fn damage(
+        &self,
+        item: i32,
+        scaled: crate::market_level::ItemScaling,
+    ) -> Option<WeaponDamage> {
+        let index = usize::from(scaled.level.checked_sub(1)?) * 7
+            + if scaled.quality > 6 {
+                4
+            } else {
+                usize::from(scaled.quality)
+            };
+        self.templates.get(&item)?.damage(*self.budgets.get(index)?)
     }
 }

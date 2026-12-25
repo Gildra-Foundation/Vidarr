@@ -1,4 +1,4 @@
-"""Compile the level-only DBC cache separately from native validation samples."""
+"""Compile the item level and weapon DBC cache separately from native validation samples."""
 
 import argparse
 import csv
@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from .market_effects import digest
 from .rounded_weapon import pages
+from .market_weapons import load
 
 
 def tables(source, out):
@@ -20,7 +21,7 @@ def tables(source, out):
         for row in re.findall(r"^  \{([^{}]+)\}", text, re.M):
             yield list(map(int, row.split(",")))
 
-    print("levels-v1 12.1.0.69587", file=out)
+    print("levels-v2 12.1.0.69587", file=out)
     curves = {92181}
     for line in read("item_data").splitlines():
         if line.startswith('  { "'):
@@ -37,7 +38,7 @@ def tables(source, out):
             )
             if curve:
                 curves.add(curve)
-            print("i", item, base, curve, int(modern), file=out)
+            print("i", item, base, curve, int(modern), required, int(f[9]), file=out)
     for k, _, _, _, cap, _ in integers(read("content_tuning")):
         print("t", k, max(0, cap), file=out)
     for _, k, t, a, b, c, d, _ in integers(read("item_bonus")):
@@ -49,12 +50,12 @@ def tables(source, out):
     points, rest = read("item_scaling").split("__item_scaling_config_data")
     configs, offsets = rest.split("__item_offset_curve_data")
     links = {i: (curve, offset) for i, curve, offset in integers(offsets)}
-    for k, link, base, _, era in integers(configs):
+    for k, link, base, required, era in integers(configs):
         if link not in links:
             continue
         curve, offset = links[link]
         curves.add(curve)
-        print("s", k, curve, offset, base, era, file=out)
+        print("s", k, curve, offset, base, era, required, file=out)
     for line in points.splitlines():
         if line.startswith("  { "):
             k, _, x, y, *_ = line[4:].split(",")
@@ -66,6 +67,16 @@ def tables(source, out):
                     y.strip().removesuffix("f"),
                     file=out,
                 )
+
+
+def weapons(source, out):
+    templates, budgets = load(source / "engine/dbc/generated")
+    print("weapons-v1 12.1.0.69587", file=out)
+    for ident, template in templates.items():
+        print("w", ident, *template, file=out)
+    for i in range(len(budgets[0])):
+        for quality in range(7):
+            print("d", *(table[i][quality] for table in budgets), file=out)
 
 
 def samples(root, binary, out):
@@ -95,6 +106,13 @@ def emit(out, name, req, row, status):
         req["key"],
         status,
         row.get("itemLevel", 0),
+        row.get("requiredLevel", 0),
+        row.get("quality", 0),
+        int(req["itemClassId"] == 2),
+        *[
+            (row.get("weapon") or {}).get(k, "-")
+            for k in ("minDamage", "maxDamage", "speedSeconds", "dps", "combatDps")
+        ],
         ch["itemId"],
         mods.get(9, 0),
         mods.get(28, 0),
@@ -120,6 +138,7 @@ if __name__ == "__main__":
     commands = p.add_subparsers(required=True)
     for fn, names in (
         (tables, ["source"]),
+        (weapons, ["source"]),
         (samples, ["root", "binary"]),
         (market, ["root", "binary"]),
     ):
