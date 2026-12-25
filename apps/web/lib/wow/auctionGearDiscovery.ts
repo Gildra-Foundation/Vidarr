@@ -1,5 +1,6 @@
 import { professionEligibility } from "./characterProfessions";
 import "server-only";
+import { scaledNeckControl, scaledNeckVariant } from "./auctionNeckBudget";
 import { auctionSummarySlotMatch } from "./gearCompatibility";
 import type { CatalogRecord } from "@/lib/api/client";
 import { auctionVariantKey, resolvedAuctionVariant } from "./auctionItemVariant";
@@ -455,7 +456,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
         return [{ offer: reference.offer, slot: probes.find(probe => probe.offer.itemId === id)!.slot }];
       });
       const simcSlot = (slot: string) => ({ FINGER_1: "finger1", FINGER_2: "finger2", TRINKET_1: "trinket1", TRINKET_2: "trinket2" }[slot] ?? slot.toLowerCase());
-      // A failed base reference can only be rescued by the exact equipped instance.
+      // Exact equipped controls and audited scaling controls are checked per tuple.
       // Keep the original probes for coverage, rejection bookkeeping and timed retries.
       const equipped = input.equipment && ids.some(id => !state.verifiedReferences.has(id))
         ? new Map(equippedAuctionReferences(input.equipment).map(reference => [auctionVariantKey(reference.offer), reference])) : undefined;
@@ -470,9 +471,18 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
       const first = staged ? [...references, ...nativeProbes.filter(({ offer }) =>
         state.verifiedReferences.has(offer.itemId) || equipped?.has(auctionVariantKey(offer)))] : [...references, ...nativeProbes];
       const resolution = nativeProbes.length ? await resolve(first) : null;
+      // Never retain scaling controls as generic verified IDs. Resolve the
+      // preview again through the native cache on each continuation.
+      const scalingControls = new Set<number>();
+      if (resolution) for (const { offer } of references) {
+        const ref = state.references.get(offer.itemId);
+        if (ref && scaledNeckControl(ref, resolution.variants.get(auctionVariantKey(offer)), resolution.engine)) {
+          scalingControls.add(offer.itemId);
+        }
+      }
       if (staged && resolution) {
         input.signal.throwIfAborted();
-        const passed = new Set(references.filter(({ offer }) => nativeMatchesItemReference(
+        const passed = new Set(references.filter(({ offer }) => scalingControls.has(offer.itemId) || nativeMatchesItemReference(
           state.references.get(offer.itemId)!, resolution.variants.get(auctionVariantKey(offer)))).map(({ offer }) => offer.itemId));
         const pending = nativeProbes.filter(({ offer }) => passed.has(offer.itemId) && !resolution.variants.has(auctionVariantKey(offer)));
         if (pending.length) {
@@ -494,20 +504,21 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
         if (reference && nativeMatchesItemReference(reference, resolution?.variants.get(auctionVariantKey(reference.offer)))) {
           state.verifiedReferences.add(id);
           state.referenceRetryAt.delete(id);
-        } else {
+        } else if (!scalingControls.has(id)) {
           state.rejectedReferences.add(id);
           state.referenceRetryAt.set(id, Date.now() + AUCTION_ITEM_REFERENCE_TTL_MS);
         }
       }
-      const instanceReferences = ids.some(id => state.rejectedReferences.has(id)) ? equipped : undefined;
+      const instanceReferences = ids.some(id => state.rejectedReferences.has(id) || scalingControls.has(id)) ? equipped : undefined;
       for (const probe of probes) {
         const key = auctionVariantKey(probe.offer), metadata = resolution?.variants.get(key);
         const instance = instanceReferences?.get(key);
         const instanceVerified = instance && nativeMatchesItemReference(instance, metadata, true);
-        if (!metadata || metadata.error || (!state.verifiedReferences.has(probe.offer.itemId) && !instanceVerified) || metadata.itemLevel > 1000 ||
+        const scaled = scalingControls.has(probe.offer.itemId) && scaledNeckVariant(probe.offer, metadata);
+        if (!metadata || metadata.error || (!state.verifiedReferences.has(probe.offer.itemId) && !instanceVerified && !scaled) || metadata.itemLevel > 1000 ||
             metadata.requiredLevel === 0 && (state.references.get(probe.offer.itemId)?.requiredLevel ?? 0) > 0) {
           state.rejectedVariants.add(key);
-          if (!state.verifiedReferences.has(probe.offer.itemId)) {
+          if (!state.verifiedReferences.has(probe.offer.itemId) && !scalingControls.has(probe.offer.itemId)) {
             const rejected = state.referenceRejectedVariants.get(probe.offer.itemId) ?? new Set<string>();
             rejected.add(key);
             state.referenceRejectedVariants.set(probe.offer.itemId, rejected);

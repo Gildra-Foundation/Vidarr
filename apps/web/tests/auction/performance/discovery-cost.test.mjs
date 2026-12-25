@@ -1,3 +1,4 @@
+import { scaledNeckControl, scaledNeckVariant } from "../../../lib/wow/auctionNeckBudget.ts";
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -33,7 +34,7 @@ function fixture(source, items = 376, lotsPerItem = 2) {
   const counts = { native: 0, probes: [], onNative: null, engine: 'SimulationCraft synthetic-cost' };
   const api = new vm.Script(strip(source) + '\n;({createAuctionGearDiscovery,advanceAuctionGearDiscovery,refreshAuctionGearDiscovery,auctionGearDiscoveryComplete,auctionGearDiscoveryOptions,auctionGearDiscoveryCoverage})').runInNewContext({
     Date, Map, Set, Object, Number, JSON, normalizeGearCandidate, auctionVariantKey, resolvedAuctionVariant,
-    gearMarketIndex, gearNumbers, supportedAuctionModifiers, AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference,
+    gearMarketIndex, gearNumbers, supportedAuctionModifiers, AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference, scaledNeckControl, scaledNeckVariant,
     lookupGearRecords: async (ids, _locale, _class, _level, signal, _cache, opts = {}) => { signal.throwIfAborted(); return opts.cachedOnly ? [] : ids.map(record); },
     gearEntityDetails: async rows => rows,
     getAuctionItemReferences: async ids => new Map(ids.map(id => [id, { offer: offer(id, id, 2), requiredLevel: 1, itemLevel: 100, stats: [] }])),

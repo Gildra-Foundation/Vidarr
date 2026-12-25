@@ -1,3 +1,4 @@
+import { scaledNeckControl, scaledNeckVariant } from "../../../lib/wow/auctionNeckBudget.ts";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -24,7 +25,7 @@ async function setup(rows, locale = "en_US", characterLevel = 81) {
   const source = await readFile(new URL("../../../lib/wow/auctionGearDiscovery.ts", import.meta.url), "utf8");
   const d = new vm.Script(strip(source) + "\n;({createAuctionGearDiscovery,advanceAuctionGearDiscovery,refreshAuctionGearDiscovery,auctionGearDiscoveryComplete,auctionGearDiscoveryOptions,auctionGearDiscoveryCoverage})")
     .runInNewContext({ Date, Map, Set, Object, Number, JSON, auctionSummarySlotMatch, normalizeGearCandidate, auctionVariantKey,
-      resolvedAuctionVariant, gearMarketIndex, gearNumbers, supportedAuctionModifiers, AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference,
+      resolvedAuctionVariant, gearMarketIndex, gearNumbers, supportedAuctionModifiers, AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference, scaledNeckControl, scaledNeckVariant,
       lookupGearRecords: async (ids, _locale, itemClass, maxRequiredLevel, signal) => {
         assert.equal(maxRequiredLevel, undefined, "Base required level must never filter scaled variants");
         assert(ids.length <= 800, "Summary work remains bounded; repository pages stay at 100");

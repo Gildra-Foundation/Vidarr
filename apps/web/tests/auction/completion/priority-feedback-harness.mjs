@@ -1,3 +1,4 @@
+import { scaledNeckControl, scaledNeckVariant } from "../../../lib/wow/auctionNeckBudget.ts";
 import { conflictsWithRetailBuild } from "../../../lib/wow/gear/retailTalents.ts";
 import { auctionDamageScope } from "../../../lib/wow/auctionDamage.ts";
 import { parseAuctionGearEnhancementMode } from "../../../lib/wow/auctionGearEnhancementMode.ts";
@@ -54,7 +55,7 @@ export async function harness({ entity = record(), availableReference = true, re
   const discoverySource = await readFile(new URL("../../../lib/wow/auctionGearDiscovery.ts", import.meta.url), "utf8");
   const discovery = new vm.Script(strip(discoverySource) + "\n;({createAuctionGearDiscovery,advanceAuctionGearDiscovery,refreshAuctionGearDiscovery,auctionGearDiscoveryComplete,auctionGearDiscoveryOptions,auctionGearDiscoveryCoverage})")
     .runInNewContext({ parseAuctionGearEnhancementMode, auctionEnhancementCatalogInfo, createAuctionGearDiagnostics, logAuctionGearDiagnostics, parseAuctionGearEncounter, parseAuctionGearCompareScenarios, evaluateAuctionGearScenarios, Date, Map, Set, Object, Number, JSON, normalizeGearCandidate, auctionVariantKey, resolvedAuctionVariant,
-      gearMarketIndex, gearNumbers, supportedAuctionModifiers, AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference,
+      gearMarketIndex, gearNumbers, supportedAuctionModifiers, AUCTION_ITEM_REFERENCE_TTL_MS, equippedAuctionReferences, nativeMatchesItemReference, scaledNeckControl, scaledNeckVariant,
       lookupGearRecords: async (ids, _locale, itemClass, _level, _signal, _cache, { cachedOnly = false } = {}) => !cachedOnly && (itemClass === undefined || itemClass === 4) ? (entities ?? [state.entity]).filter(row=>ids.includes(row.externalId)) : [],
       gearEntityDetails: async records => records,
       getAuctionItemReferences: async (ids, _region, _token, _signal, locale) => {
