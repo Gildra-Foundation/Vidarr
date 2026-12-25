@@ -9,6 +9,7 @@ import {
   discoverySlotNormalizer,
   variantEntity,
 } from "../lib/wow/auctionGearDiscovery.ts";
+import { auctionVariantChange } from "../lib/wow/auctionItemVariant.ts";
 import { auctionSummarySlotMatch } from "../lib/wow/gearCompatibility.ts";
 import { normalizeGearCandidate } from "../lib/wow/gearCandidates.ts";
 import { auctionGearSlots } from "../lib/wow/auctionGearSelection.ts";
@@ -17,6 +18,7 @@ import { catalogRestrictions, context } from "./replay-auction-necklaces.mjs";
 import { readMarket } from "./replay-auction-region.mjs";
 
 const budget = 12500000;
+const native = process.argv[2] === "prepare-native";
 function index(snapshot) {
   const path = join("tests/auction/completion/fixtures", snapshot);
   const market = readMarket(path);
@@ -64,7 +66,8 @@ function index(snapshot) {
         reason = classify(lot.itemId);
       counts[reason] += offers.length;
       if (reason !== "equipment") continue;
-      if (!variants.has(key)) variants.set(key, { entity: variantEntity(catalog.get(lot.itemId), lot), lots: [] });
+      if (!variants.has(key))
+        variants.set(key, { entity: variantEntity(catalog.get(lot.itemId), lot), offer: lot, lots: [] });
       variants.get(key).lots.push([realms.length, offers.length]);
     }
     const { total, realm: _, ...bins } = counts;
@@ -94,7 +97,7 @@ function original({ selectedSlots, context }) {
   };
 }
 
-function evaluate({ variants, realms }, row, normalize) {
+function evaluate({ variants, realms }, row, normalize, probes) {
   const bySlot = new Map(
     auctionGearSlots.map((slotType) => [
       slotType,
@@ -119,7 +122,7 @@ function evaluate({ variants, realms }, row, normalize) {
   }));
   const digest = createHash("sha256");
   const start = performance.now();
-  for (const [key, { entity, lots }] of variants) {
+  for (const [key, { entity, offer, lots }] of variants) {
     const candidates = route(entity);
     digest.update(JSON.stringify([key, candidates.map((c) => [c.slotType, c.eligible, c.rejectionReasons])]));
     const pending = candidates.some(
@@ -131,6 +134,18 @@ function evaluate({ variants, realms }, row, normalize) {
           !c.rejectionReasons.some((r) => r === "slot_mismatch" || r === "armor_specialization_mismatch")),
     );
     const reason = candidates.some((c) => c.eligible) ? "eligible" : pending ? "unverified" : "rejected";
+    if (probes && reason === "eligible") {
+      const candidate = candidates.find((c) => c.eligible);
+      const slot = candidate.slotType.toLowerCase().replace(/^(trinket|finger)_/, "$1");
+      probes.push({
+        key,
+        change: auctionVariantChange(offer, slot),
+        inventoryType: candidate.inventoryType,
+        itemClassId: candidate.itemClassId,
+        itemSubclassId: candidate.itemSubclassId,
+        lots: lots.map(([index, n]) => [realms[index].realm, n]),
+      });
+    }
     for (const [index, n] of lots) {
       counts[index][reason] += n;
       if (reason === "eligible") counts[index].variants++;
@@ -168,6 +183,21 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
   const rows = [];
   console.log(snapshot, data.variants.size, JSON.stringify(data.realms));
   for (const [i, row] of actors.entries()) {
+    if (native) {
+      if (row.id === 65 || row.id === 270) continue;
+      const variants = [];
+      const result = evaluate(data, row, discoverySlotNormalizer, variants);
+      assert.equal(
+        variants.reduce((total, v) => total + v.lots.reduce((sum, [, n]) => sum + n, 0), 0),
+        result.counts.reduce((sum, c) => sum + c.eligible, 0),
+      );
+      writeFileSync(
+        join(process.env.GILDRA_CATALOG_AUDIT, snapshot + "." + row.spec + ".input.json"),
+        JSON.stringify({ spec: row.spec, characterLevel: 90, digest: result.digest, variants }),
+      );
+      console.log(snapshot, row.spec, variants.length);
+      continue;
+    }
     const order = i % 2 ? [original, discoverySlotNormalizer] : [discoverySlotNormalizer, original];
     const results = new Map(order.map((fn) => [fn, evaluate(data, row, fn)]));
     const prior = results.get(original),
@@ -197,6 +227,7 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
     rows.push({ spec: row.spec, ...current, previousMs: prior.ms });
     console.log(snapshot, row.spec, Math.round(prior.ms), Math.round(current.ms));
   }
+  if (native) continue;
   writeFileSync(
     join(process.env.GILDRA_CATALOG_AUDIT, snapshot + ".catalog.json"),
     JSON.stringify({
@@ -210,5 +241,7 @@ for (const snapshot of ["eu-20261225-0622", "us-20261225-0018"]) {
   );
 }
 
-assert.equal(csv.length, 281);
-writeFileSync(join(process.env.GILDRA_CATALOG_AUDIT, "market-role-m42.csv"), csv.join("\n") + "\n");
+if (!native) {
+  assert.equal(csv.length, 281);
+  writeFileSync(join(process.env.GILDRA_CATALOG_AUDIT, "market-role-m42.csv"), csv.join("\n") + "\n");
+}
