@@ -90,7 +90,17 @@ export function trialLots(
 
 export type PieceOffer = { item: TrialItem; key: string; auctionId: number; copper: number };
 
-// Cheapest way to reach a target from zero owned pieces on one realm.
+// A purchase may replace an existing member or force the off hand out.
+// The actual number retained is known only after resolving the final gear.
+export function setPurchaseSizes(base: readonly TrialItem[], setId: number, threshold: number) {
+  if (!Number.isSafeInteger(threshold) || threshold < 1 || threshold > 16 || !Number.isSafeInteger(setId) || setId <= 0)
+    throw new Error("invalid_threshold");
+  const owned = new Set(base.filter((x) => x.setId === setId).map((x) => x.itemId)).size;
+  if (owned >= threshold) return [0];
+  return Array.from({ length: owned + 1 }, (_, i) => threshold - owned + i);
+}
+
+// Cheapest legal purchase of exactly count distinct pieces on one realm.
 // Cost dominance is valid for this feasibility query only, never for DPS.
 // Different variants of a given item/slot must have identical constraints.
 export function cheapestThreshold(

@@ -95,3 +95,63 @@ test("DPS trials retain variants, slot swaps, price ties and dearer affordable c
   );
   assert.throws(() => [...thresholdCandidates([...rows, rows[0]], 2, 10)], /invalid_set_offer/);
 });
+
+import { thresholdReceipts } from "../../../scripts/auction-trial-sets.mjs";
+import { setPurchaseSizes } from "../../../lib/wow/auctionEquipmentTrial.ts";
+
+const piece = (itemId, slotType, inventoryType) => ({ itemId, slotType, inventoryType, itemSubclassId: 4, setId: 1 });
+function solveOwned(base, items, native, budget = 10) {
+  const candidates = [];
+  const offers = items.map(([item, copper], i) => ({ item, copper, auctionId: i + 1, key: "k" + i }));
+  const [receipt] = thresholdReceipts({
+    name: "test.arms-warrior",
+    actor: { id: 71 },
+    base,
+    budget,
+    market: new Map([[1, new Map([[1, offers]])]]),
+    rules: { 1: [[2, 42, 71, 0]] },
+    native,
+    emit: (r) => candidates.push(r),
+  });
+  return { receipt, candidates };
+}
+test("a retained piece can complete a set but a replaced piece cannot", () => {
+  const base = [piece(1, "HEAD", 1)];
+  const items = [
+    [piece(2, "HEAD", 1), 1],
+    [piece(3, "HANDS", 10), 4],
+  ];
+  for (const native of [true, false]) {
+    const { receipt, candidates } = solveOwned(base, items, native);
+    assert.equal(receipt.total, 4);
+    assert.deepEqual(receipt.retainedIds, [1]);
+    assert.deepEqual(receipt.gained, [42]);
+    assert.deepEqual(candidates.map((x) => x.total).sort(), [4, 5]);
+    assert.deepEqual(candidates.find((x) => x.total === 5).retainedIds, []);
+    assert.equal(solveOwned(base, items, native, 3).receipt.total, null);
+  }
+});
+test("owned duplicates count once and active thresholds need no purchase", () => {
+  const base = [piece(1, "FINGER_1", 11), piece(1, "FINGER_2", 11)];
+  assert.deepEqual(setPurchaseSizes(base, 1, 2), [1, 2]);
+  base.push(piece(3, "HEAD", 1));
+  for (const native of [true, false]) {
+    const { receipt, candidates } = solveOwned(base, [[piece(2, "HANDS", 10), 1]], native);
+    assert.equal(receipt.total, 0);
+    assert.deepEqual(receipt.purchases, []);
+    assert.deepEqual(receipt.gained, []);
+    assert.deepEqual(candidates, []);
+  }
+});
+test("two-handed weapon removes the owned offhand before counting the bonus", () => {
+  const base = [piece(1, "OFF_HAND", 14)];
+  const items = [
+    [{ ...piece(2, "MAIN_HAND", 17), itemSubclassId: 1 }, 2],
+    [piece(3, "HANDS", 10), 3],
+  ];
+  for (const native of [true, false]) {
+    const { receipt, candidates } = solveOwned(base, items, native);
+    assert.equal(receipt.total, 3);
+    assert.deepEqual(candidates.map((x) => x.total).sort(), [3, 5]);
+  }
+});

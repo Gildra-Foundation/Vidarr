@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
-import { thresholdCandidates, cheapestThreshold, setState } from "../lib/wow/auctionEquipmentTrial.ts";
+import {
+  setPurchaseSizes,
+  thresholdCandidates,
+  cheapestThreshold,
+  setState,
+} from "../lib/wow/auctionEquipmentTrial.ts";
 import { resolveEquipment } from "../lib/wow/gearCompatibility.ts";
 import { auctionGearSlots } from "../lib/wow/auctionGearSelection.ts";
 
@@ -61,16 +66,17 @@ export function thresholdReceipts({ name, actor, base, budget, market, rules, na
   const receipts = [];
   for (const [realm, sets] of market)
     for (const [setId, offers] of sets) {
-      assert.ok(!base.some((x) => x.setId === setId), "requires existing set member accounting");
-      const legal = (picks) => {
+      const owned = base.some((x) => x.setId === setId);
+      const legal = (picks, count) => {
         try {
-          resolveEquipment(
+          const { final } = resolveEquipment(
             base,
             picks.map((p) => p.item),
             actor.id,
             auctionGearSlots,
           );
-          return true;
+          if (!owned) return true;
+          return new Set(final.filter((x) => x.setId === setId).map((x) => x.itemId)).size === count;
         } catch (e) {
           if (
             ["unique_equipped_conflict", "two_hand_offhand_conflict", "offhand_weapon_not_supported"].includes(
@@ -84,7 +90,13 @@ export function thresholdReceipts({ name, actor, base, budget, market, rules, na
       for (const [count, spell, spec, tree] of rules[setId]) {
         assert.equal(tree, 0);
         if (spec && spec !== actor.id) continue;
-        const solution = solve(offers, count, budget, legal);
+        const sizes = setPurchaseSizes(base, setId, count);
+        const eligible = (picks) => legal(picks, count);
+        let solution;
+        for (const size of sizes) {
+          const candidate = size === 0 ? { total: 0, pieces: [] } : solve(offers, size, budget, eligible);
+          if (candidate && (!solution || candidate.total < solution.total)) solution = candidate;
+        }
         const row = {
           name,
           realm,
@@ -95,7 +107,8 @@ export function thresholdReceipts({ name, actor, base, budget, market, rules, na
           ...(actor.donor ? { metadataOnly: true, donor: actor.donor } : {}),
         };
         function describe(pieces, total) {
-          assert.equal(new Set(pieces.map((p) => p.auctionId)).size, count);
+          assert.equal(new Set(pieces.map((p) => p.auctionId)).size, pieces.length);
+          assert.ok(sizes.includes(pieces.length));
           assert.equal(
             total,
             pieces.reduce((a, p) => a + p.copper, 0),
@@ -107,9 +120,18 @@ export function thresholdReceipts({ name, actor, base, budget, market, rules, na
             auctionGearSlots,
           );
           const after = setState(final, actor.id, rules);
+          const retained = new Set(
+            final
+              .filter((x) => x.setId === setId && !pieces.some((p) => p.item.slotType === x.slotType))
+              .map((x) => x.itemId),
+          );
+          const purchased = new Set(pieces.map((p) => p.item.itemId));
+          for (const id of purchased) retained.delete(id);
+          if (pieces.length) assert.equal(retained.size + pieces.length, count);
           assert.ok(after.active.has(spell) && !after.pending.size);
           return {
             ...row,
+            ...(owned ? { retainedIds: [...retained] } : {}),
             total,
             purchases: pieces.map((p) => [p.item.slotType, p.item.itemId, p.key, p.auctionId, p.copper]),
             lost: [...before.active].filter((id) => !after.active.has(id)),
@@ -117,16 +139,17 @@ export function thresholdReceipts({ name, actor, base, budget, market, rules, na
           };
         }
         if (solution) Object.assign(row, describe(solution.pieces, solution.total));
-        if (emit) {
+        if (emit && sizes[0] > 0) {
           const enumerate = native ? exhaustiveCandidates : thresholdCandidates;
           let minimum = null;
-          for (const pieces of enumerate(offers, count, budget)) {
-            if (!legal(pieces)) continue;
-            const total = pieces.reduce((s, p) => s + p.copper, 0);
-            minimum = minimum === null ? total : Math.min(minimum, total);
-            pieces.sort((a, b) => a.item.slotType.localeCompare(b.item.slotType));
-            emit({ ...describe(pieces, total), modelWarning: "set_bonus_unmodeled" });
-          }
+          for (const size of sizes)
+            for (const pieces of enumerate(offers, size, budget)) {
+              if (!eligible(pieces)) continue;
+              const total = pieces.reduce((s, p) => s + p.copper, 0);
+              minimum = minimum === null ? total : Math.min(minimum, total);
+              pieces.sort((a, b) => a.item.slotType.localeCompare(b.item.slotType));
+              emit({ ...describe(pieces, total), modelWarning: "set_bonus_unmodeled" });
+            }
           assert.equal(minimum, row.total);
         }
         receipts.push(row);
