@@ -102,3 +102,20 @@ test("compare all budget prefixes and recheck final purchases on a third seed", 
     assert.throws(() => loadScores(dir, { ...plan.input, sha256: "drift" }, "screen"));
   }
 });
+
+import { replayFinalists } from "../../../scripts/replay-auction-ring-decisions.mjs";
+test("historical finalists pass adaptive SimC refinement and a fresh stock check without manufacturing a winner", async () => {
+  for (const plan of plans) {
+    const decisions = await replayFinalists(region, plan, dir);
+    assert.equal(decisions.length, 6);
+    for (const d of decisions) {
+      assert.equal(d.checked, d.confirmed);
+      assert.equal(d.recommended, 0);
+      const first = d.realm === 1925;
+      assert.deepEqual(d.reasons, [first ? "purchase_unresolved" : "equipped_unresolved"]);
+      const expected = d.method === "production" ? (first && plan.input.spec === 72 ? 4 : 3) : 5;
+      assert.equal(d.checked, expected + 1);
+      assert.equal(d.alternatives, first ? expected : 0);
+    }
+  }
+});
