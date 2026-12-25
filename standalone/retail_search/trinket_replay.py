@@ -111,6 +111,20 @@ def inspect_effects(binary, source, profile, root, spec):
     return dict(sha256=data["sha256"], rows=rows)
 
 
+def group_loadouts(keys, variants):
+    """Deduplicate only inside a single stage and profile, preserving slot order."""
+    groups = defaultdict(list)
+    for k in keys:
+        left, right = k.split("+")
+        request = tuple(
+            (f"trinket{i}", encode(variants[key]["change"]))
+            for i, key in enumerate((left, right), 1)
+            if key
+        )
+        groups[request].append(k)
+    return groups
+
+
 def combat(binary, profile, root, spec, stage):
     data = json.loads((root / f"trinkets-{spec}.input.json").read_bytes())
     proof = data.pop("sha256")
@@ -162,14 +176,8 @@ def combat(binary, profile, root, spec, stage):
             raise ValueError("unknown finalists")
         keys = chosen
 
-    def sample(k):
+    def validate(k, report):
         left, right = k.split("+")
-        overrides = {
-            f"trinket{i}": encode(variants[key]["change"])
-            for i, key in enumerate((left, right), 1)
-            if key
-        }
-        report = simulate_report(binary, profile, overrides, n, seed)
         result = check_report(report, spec, {}, n, seed, 120)
         actor = report["sim"]["players"][0]
         gear = actor["gear"]
@@ -226,13 +234,19 @@ def combat(binary, profile, root, spec, stage):
             ]
         return k, result
 
+    groups = group_loadouts(keys, variants)
+
+    def sample(request):
+        report = simulate_report(binary, profile, dict(request), n, seed)
+        return [validate(k, report) for k in groups[request]]
+
     with ThreadPoolExecutor(5) as pool:
-        scores = dict(pool.map(sample, keys))
+        scores = dict(pair for batch in pool.map(sample, groups) for pair in batch)
     if stage == "trace":
         base = {b[0] for b in scores["+"]["buffs"]}
         for row in scores.values():
             row["buffs"] = [b for b in row["buffs"] if b[0] not in base]
-    return dict(sha256=proof, scores=scores)
+    return dict(sha256=proof, scores=scores, simulations=len(groups))
 
 
 def run(binary, source, root, spec, stage):
