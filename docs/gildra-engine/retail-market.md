@@ -2125,15 +2125,68 @@ node --test tests/auction/completion/role-proof.test.mjs
 
 ## M47 · проверка отброшенных наборов
 
-Запущен независимый от ранжирования повтор исключённых вариантов на точности подтверждения. В рейтинге M41 используется SimC. Полученный результат нельзя переносить на отбор Rust. Для каждого профиля M47 берёт все конфигурации, не попавшие ни в одну пятёрку, и повторяет базу. Всего 1292 дополнительных набора и 38 контрольных повторов базы. Входы сформированы из архива, для расчёта используется исходная сборка M36. У набора, вошедшего в пятёрку на другом рынке, уже есть оценка в M41.
+Запущен независимый от ранжирования повтор исключённых вариантов на точности подтверждения. В рейтинге M41 используется SimC. Полученный результат нельзя переносить на отбор Rust. Для каждого профиля M47 берёт все конфигурации, не попавшие ни в одну пятёрку, и повторяет базу. Всего 1292 дополнительных набора и 38 контрольных повторов базы. Входы сформированы из архива M41 на M36. При проверке запущенных процессов обнаружено, что исключённые наборы считались на M45. Поэтому заново запущены также 570 подтверждений финалистов и баз на M45. SHA-256 обеих серий 1bd95674e8a03156d09bd1cb9ce34606ed08a6357bd1024cced0ce1f0f0856a7. Для уже запущенной пары проверены фактические бинарники процессов, окружение и 76 планов. При новых запусках Go проверяет манифест перед расчётом. Аудит дополнительно требует точного совпадения повторных оценок с архивом.
+
+Промежуточный срез охватывает Balance, Feral и Guardian Druid, Havoc, Vengeance и Devourer Demon Hunter, Devastation Evoker и Discipline Priest. Из 56 сценариев в восьми не было предложений. Во всех остальных 48 победитель попал в пятёрку, включая шесть с предупреждением SimC. Из четырёх рекомендованных чеков потерь DPS нет, два не отделяются от альтернатив. Это отбор и проверка SimC только на четырёх аксессуарах.
 
 Режим audit требует совпадения базы, непересекающихся наборов замен и полной оценки всех конфигураций. Попадание проверяется по максимальному среднему среди доступных замен. При равных значениях допускается любая из лучших конфигураций. Отдельно проверяется потеря DPS относительно базы с возможностью оставить текущую экипировку и преимущество чека над всеми альтернативами без исключения зеркальных расстановок. Рынки без предложений в знаменатель попаданий не входят.
 
-Из корня с переменными M41 и функцией catalog_node из M45. Для частичной проверки после audit можно указать имена уже рассчитанных специализаций.
+Из корня с переменными M41, GILDRA_ROTATION_SIMC для M45 и функцией catalog_node из M45. Для частичной проверки после audit можно указать имена уже рассчитанных специализаций.
 
 ```sh
 export GILDRA_ROLE_MARKET="$(mktemp -d)"
 catalog_node scripts/replay-auction-role-market.mjs holdout
 (cd backend && GILDRA_ROLE_PHASE=holdout go test ./internal/rotationlab -count=1 -timeout 6h -parallel 5 -run '^TestAuctionMarketReplay$' -v)
+(cd backend && GILDRA_ROLE_MARKET="$GILDRA_ROLE_MARKET/confirmed" GILDRA_ROLE_PHASE=confirm go test ./internal/rotationlab -count=1 -timeout 6h -parallel 3 -run '^TestAuctionMarketReplay$' -v)
 catalog_node scripts/replay-auction-role-market.mjs audit
+```
+
+## M48 · основные характеристики по специализациям
+
+Итог M43 на M36 для 38 боевых профилей составил 400 884 прочитанных варианта из 402 901, или 591 472 из 593 599 лотов с повторами между специализациями. У 1874 запросов недопустимый уровень, у 143 отказ проверки варианта. Серию M45 для двух остальных специализаций храним отдельно.
+
+На M46 извлекли преобразования семи характеристик на уровне 90. Синтетический предмет содержит четыре гибридных значения и три фиксированных в разных разрядах. Rust один раз выбирает маски по ID специализации, затем складывает уже масштабированные и округлённые поля с проверкой переполнения. Паладины отбрасывают некоторые фиксированные характеристики. У Mistweaver в 18428cd теряется универсальная характеристика, а ловкость с интеллектом превращается в ловкость. Здесь это диагностика отчёта. У Mistweaver и Holy Paladin боевой расчёт по-прежнему не подтверждён.
+
+[Повтор по всем 80 парам региона и специализации](market-attributes-m48.csv) включает 24 075 расхождений старого отчёта, 7475 случаев фильтрации, 2128 отказов и 80 обычных контролей. Группы не пересекаются. На M46 восстановлен 91 вариант. Остались 1983 недопустимых уровня и 54 отказа ContentTuning 6919. Пересчёт выполнялся только для этой выборки.
+
+До учёта гнёзд расходились 1305 из 31 721 прочитанного результата. В SimC 18428cd item_t::total_stats добавляет уже заполненные socket_bonus_stats независимо от socket_color_match. Именно total_stats использует player.cpp. Для совместимости с этой версией проверили в DBC 57 встреченных бонусов, измерили фиксированные основные характеристики через тот же обработчик чар на Fury и применили их до фильтрации актором. Незнакомый ID требует отдельной проверки. Правило относится к пустым предметам в SimC, его соответствие игре не установлено.
+
+После исправления все 31 721 тройки силы, ловкости и интеллекта совпали. В трёх запусках на фоне симуляций среднее по 128 проходам составило 0,603–0,742 мс за проход. Замеряется только преобразование готовых векторов блоками до 4096 строк, без ввода, поиска бонуса, расчёта DPS и выбора экипировки. В отдельной серии опроса VmHWM после старта процесса типичное наблюдаемое значение около 1 МиБ, один ранний замер около 10 МиБ. Память всего подбора ещё не измерена.
+
+### Воспроизведение M48
+
+Задать абсолютные пути M36 и M45 к бинарникам, M43 и CATALOG45 к исходным каталогам страниц. В CATALOG45 нужны все 80 входов. SIMC_SOURCE и GILDRA_ROTATION_SIMC указывают на исходники и бинарник M46. Запускать из корня.
+
+```sh
+export WORK48="$(mktemp -d)" GILDRA_CATALOG_SOURCE="$CATALOG45"
+export GILDRA_CATALOG_AUDIT="$WORK48/recheck"
+export PROJECTOR="$PWD/standalone/retail-formulas/target/release/examples/hybrid_market"
+(cd standalone/retail-formulas && cargo build --release --example hybrid_market && cargo test --lib)
+(
+  set -e
+  cd standalone
+  python3 -m retail_search.hybrid_stats "$GILDRA_ROTATION_SIMC" --check
+  python3 -m retail_search.socket_primary "$GILDRA_ROTATION_SIMC" "$SIMC_SOURCE" --check
+  python3 -m retail_search.market_projection "$M43" "$M36" combat "$WORK48/combat.txt"
+  python3 -m retail_search.market_projection "$CATALOG45" "$M45" items "$WORK48/items.txt"
+  for cohort in combat items; do
+    "$PROJECTOR" <"$WORK48/$cohort.txt" >"$WORK48/$cohort.current"
+  done
+  python3 -m retail_search.market_recheck select "$WORK48" "$CATALOG45" "$GILDRA_CATALOG_AUDIT" "$GILDRA_ROTATION_SIMC"
+)
+(cd backend && go test ./internal/rotationlab -count=1 -run '^TestCatalogMarketMetadata$' -parallel 2 -timeout 90m)
+(cd standalone && python3 -m retail_search.market_recheck verify "$WORK48" "$CATALOG45" "$GILDRA_CATALOG_AUDIT" "$GILDRA_ROTATION_SIMC" --sockets --report "$PROJECTOR")
+cmp "$WORK48/matched.csv" docs/gildra-engine/market-attributes-m48.csv
+```
+
+## M49 · полная сверка атрибутов на M46
+
+Запущен полный повтор 425 145 запросов без переноса страниц других сборок. Дождаться успешного завершения и проверить все расхождения, включая неизвестные бонусы. Следующий шаг после сверки — проверка вторичных характеристик, ограничений и предметных эффектов до допуска в подбор.
+
+```sh
+export GILDRA_CATALOG_AUDIT="$(mktemp -d)"
+cp "$CATALOG45"/*.input.json "$GILDRA_CATALOG_AUDIT/"
+(cd backend && go test ./internal/rotationlab -count=1 -run '^TestCatalogMarketMetadata$' -parallel 3 -timeout 6h)
+(cd standalone && python3 -m retail_search.market_projection "$GILDRA_CATALOG_AUDIT" "$GILDRA_ROTATION_SIMC" all "$GILDRA_CATALOG_AUDIT/all.txt" --sockets)
+"$PROJECTOR" <"$GILDRA_CATALOG_AUDIT/all.txt" >"$GILDRA_CATALOG_AUDIT/all.diff"
 ```
