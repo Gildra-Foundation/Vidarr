@@ -1,0 +1,296 @@
+//! Bare level-90 market items, live 18428cd. No effects or eligibility inference.
+use std::collections::HashMap;
+const SQUISH: i32 = 92181;
+
+#[derive(Default)]
+pub struct LevelTables {
+    items: HashMap<i32, (i32, i32, bool)>,
+    caps: HashMap<i32, i32>,
+    bonuses: HashMap<i32, Vec<[i32; 5]>>,
+    configs: HashMap<i32, [i32; 4]>,
+    curves: HashMap<i32, Vec<(f32, f32)>>,
+}
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+pub enum LevelError {
+    UnknownItem,
+    UnknownTuning,
+    UnknownBonus,
+    UnknownCurve,
+    MissingConfig,
+    Unsupported,
+    OutOfRange(i32),
+}
+
+#[derive(Clone, Copy)]
+pub struct LevelInput<'a> {
+    pub item: i32,
+    pub drop_level: i32,
+    pub tuning: i32,
+    pub crafted_or_redirected: bool,
+    pub bonuses: &'a [i32],
+}
+struct State {
+    level: i32,
+    bonus: i32,
+    scaled: bool,
+    drop: i32,
+    cap: i32,
+    priority: i32,
+    base_priority: i32,
+    locked: bool,
+}
+impl LevelTables {
+    pub fn parse(raw: &str) -> Option<Self> {
+        let mut lines = raw.lines();
+        if lines.next()? != "levels-v1 12.1.0.69587" {
+            return None;
+        }
+        let mut db = Self::default();
+        for line in lines {
+            let mut fields = line.split_whitespace();
+            let kind = fields.next()?;
+            let id = fields.next()?.parse().ok()?;
+            let mut next = || fields.next()?.parse::<i32>().ok();
+            match kind {
+                "i" => {
+                    db.items.insert(id, (next()?, next()?, next()? == 1));
+                }
+                "t" => {
+                    db.caps.insert(id, next()?);
+                }
+                "b" => db.bonuses.entry(id).or_default().push([
+                    next()?,
+                    next()?,
+                    next()?,
+                    next()?,
+                    next()?,
+                ]),
+                "s" => {
+                    db.configs.insert(id, [next()?, next()?, next()?, next()?]);
+                }
+                "p" => {
+                    let x: f32 = fields.next()?.parse().ok()?;
+                    let y: f32 = fields.next()?.parse().ok()?;
+                    let points = db.curves.entry(id).or_default();
+                    if !x.is_finite() || !y.is_finite() || points.last().is_some_and(|p| p.0 > x) {
+                        return None;
+                    }
+                    points.push((x, y));
+                }
+                _ => return None,
+            }
+            if fields.next().is_some() {
+                return None;
+            }
+        }
+        Some(db)
+    }
+
+    fn curve(&self, id: i32, input: i32) -> Result<i32, LevelError> {
+        let points = self.curves.get(&id).ok_or(LevelError::UnknownCurve)?;
+        let x = f64::from(input);
+        // Keep duplicate abscissas: the exact point uses the first match,
+        // interpolation to its right starts from the last.
+        let i = points.partition_point(|p| f64::from(p.0) < x);
+        let (end, high) = points[i.min(points.len() - 1)];
+        let value = if i == 0 || i == points.len() || f64::from(end) == x {
+            f64::from(high)
+        } else {
+            let (start, low) = points[i - 1];
+            f64::from(low) + f64::from(high - low) * (x - f64::from(start)) / f64::from(end - start)
+        };
+        Ok(value.round() as i32)
+    }
+
+    fn apply(&self, id: i32, s: &mut State, depth: u8) -> Result<(), LevelError> {
+        if depth >= 16 {
+            return Err(LevelError::Unsupported);
+        }
+        for &[t, a, b, c, d] in self.bonuses.get(&id).ok_or(LevelError::UnknownBonus)? {
+            match t {
+                50 => self.apply(a, s, depth + 1)?,
+                49 | 51 => {
+                    let &[curve, offset, base, era] =
+                        self.configs.get(&a).ok_or(LevelError::MissingConfig)?;
+                    let level = if t == 51 && s.drop > 0 {
+                        if s.cap > 0 {
+                            s.drop.min(s.cap)
+                        } else {
+                            s.drop
+                        }
+                    } else {
+                        base
+                    };
+                    let target = if t == 49 && era < 2 { SQUISH } else { curve };
+                    s.level = self.curve(target, level)? + offset;
+                    s.scaled = true;
+                }
+                48 => {
+                    s.level = self.curve(a, b)?;
+                    if c == 1 {
+                        s.level = self.curve(SQUISH, s.level)?;
+                    }
+                    s.scaled = true;
+                }
+                1 if !s.locked && !s.scaled => {
+                    s.bonus += a;
+                    s.level += a;
+                }
+                42 if !s.locked && !s.scaled && b < s.base_priority => {
+                    s.level = a + s.bonus;
+                    s.base_priority = b;
+                }
+                52 | 53 if t == 52 || s.scaled => {
+                    s.bonus += a;
+                    s.level += a;
+                }
+                11 | 13 if b < s.priority && (t == 11 || s.drop > 0) => {
+                    if d != 0 {
+                        s.level = self.curve(d, if t == 11 { 90 } else { s.drop })? + s.bonus;
+                    }
+                    s.priority = b;
+                }
+                // Remaining entries in this revision do not alter bare PvE item level.
+                0..=53 => (),
+                _ => return Err(LevelError::Unsupported),
+            }
+        }
+        Ok(())
+    }
+
+    pub fn level(&self, input: LevelInput<'_>) -> Result<u16, LevelError> {
+        let &(level, curve, modern) = self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
+        let cap = if input.tuning == 0 {
+            0
+        } else {
+            *self
+                .caps
+                .get(&input.tuning)
+                .ok_or(LevelError::UnknownTuning)?
+        };
+        if !(0..=90).contains(&input.drop_level) || input.bonuses.len() > 64 {
+            return Err(LevelError::Unsupported);
+        }
+        let mut s = State {
+            level,
+            cap,
+            drop: input.drop_level,
+            scaled: false,
+            bonus: 0,
+            priority: i32::MAX,
+            base_priority: i32::MAX,
+            locked: input.bonuses.iter().any(|id| matches!(id, 7215 | 7250)),
+        };
+        let mut order = [(false, 0); 64];
+        let sorted = &mut order[..input.bonuses.len()];
+        let mut player_scaling = false;
+        for (pair, &id) in sorted.iter_mut().zip(input.bonuses) {
+            let ops = self.bonuses.get(&id).ok_or(LevelError::UnknownBonus)?;
+            player_scaling |= ops.iter().any(|op| op[0] == 11);
+            *pair = (ops.iter().any(|op| matches!(op[0], 52 | 53)), id);
+        }
+        sorted.sort_unstable();
+        for &(_, id) in sorted.iter() {
+            self.apply(id, &mut s, 0)?;
+        }
+        let bare = modern
+            && sorted.is_empty()
+            && input.drop_level == 0
+            && input.tuning == 0
+            && !input.crafted_or_redirected;
+        if !s.scaled && !bare {
+            s.level = self.curve(SQUISH, s.level)?;
+        }
+        if curve != 0 && !player_scaling {
+            s.level = self.curve(curve, 90)? + s.bonus;
+        }
+        if !(1..=1000).contains(&s.level) {
+            return Err(LevelError::OutOfRange(s.level));
+        }
+        Ok(s.level as u16)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    const RAW: &str = "levels-v1 12.1.0.69587
+i 33428 30 0 0
+t 1695 1
+t 2872 0
+b 6657 50 6656 0 0 0
+b 6656 51 144 0 0 0
+b 20 52 2 0 0 0
+b 21 50 21 0 0 0
+s 144 16520 -6 0 0
+p 16520 0 1
+p 16520 11 6
+p 16520 16 11
+p 16520 16 12
+p 16520 21 17";
+    #[test]
+    fn scale_signed_before_converting_to_level() {
+        let db = LevelTables::parse(RAW).unwrap();
+        let input = LevelInput {
+            item: 33428,
+            drop_level: 20,
+            tuning: 1695,
+            bonuses: &[6657],
+            crafted_or_redirected: false,
+        };
+        assert_eq!(db.level(input), Err(LevelError::OutOfRange(-5)));
+        let uncapped = LevelInput {
+            tuning: 2872,
+            ..input
+        };
+        assert_eq!(
+            db.level(LevelInput {
+                drop_level: 11,
+                ..uncapped
+            }),
+            Err(LevelError::OutOfRange(0))
+        );
+        assert_eq!(
+            db.level(LevelInput {
+                tuning: 6919,
+                ..input
+            }),
+            Err(LevelError::UnknownTuning)
+        );
+        assert_eq!(
+            db.level(LevelInput {
+                bonuses: &[21],
+                ..uncapped
+            }),
+            Err(LevelError::Unsupported)
+        );
+        assert_eq!(
+            db.level(LevelInput {
+                bonuses: &[999],
+                ..uncapped
+            }),
+            Err(LevelError::UnknownBonus)
+        );
+        assert_eq!(
+            db.level(LevelInput {
+                bonuses: &[20, 6657],
+                ..uncapped
+            }),
+            Ok(12)
+        );
+        assert_eq!(
+            db.level(LevelInput {
+                bonuses: &[6657, 20],
+                ..uncapped
+            }),
+            Ok(12)
+        );
+    }
+    #[test]
+    fn interpolation_matches_dbc_at_duplicate_breakpoints() {
+        let db = LevelTables::parse(RAW).unwrap();
+        for (x, y) in [(-1, 1), (16, 11), (17, 13), (22, 17)] {
+            assert_eq!(db.curve(16520, x), Ok(y));
+        }
+    }
+}
