@@ -48,7 +48,7 @@ export function screenRings(plan, screen) {
     }),
   );
 }
-export function screenPurchases(m, control, purchases, screen) {
+export function screenPurchases(m, control, purchases, screen, auditPrefixes = true) {
   assert.ok(screen.has(control));
   assert.equal(new Set(purchases.map((r) => r.key)).size, purchases.length);
   const rows = purchases
@@ -59,6 +59,9 @@ export function screenPurchases(m, control, purchases, screen) {
       return { ...r, key, configuration, scores: [screen.get(key)] };
     })
     .sort((a, b) => a.cost - b.cost);
+  if (!auditPrefixes) {
+    return { realm: m.realm, gold: m.gold, control, rows, prefixes: [{ band: contenderBand(rows) }] };
+  }
   const shortlist = marketDpsShortlist();
   const prefixes = [];
   contenderBand(rows, (band, cost) => {
@@ -87,7 +90,7 @@ export function rankRings(scenarios, full) {
         .slice(0, 5);
     let direct = 0,
       guarded = 0,
-      last;
+      last = { short: [], group: [], all: [] };
     for (const p of prefixes) {
       const all = rows
         .filter((r) => r.cost <= p.cost)
@@ -98,7 +101,7 @@ export function rankRings(scenarios, full) {
       if (group[0].key === all[0].key) guarded++;
       last = { short: rank(p.direct), group, all };
     }
-    for (const k of prefixes.at(-1).band) expanded.add(k);
+    for (const k of prefixes.at(-1)?.band ?? []) expanded.add(k);
     for (const r of Object.values(last).flat()) required.add(r.key);
     return {
       realm,
@@ -107,7 +110,7 @@ export function rankRings(scenarios, full) {
       direct,
       guarded,
       thresholds: prefixes.length,
-      band: prefixes.at(-1).band.length,
+      band: prefixes.at(-1)?.band.length ?? 0,
       ...last,
     };
   });
