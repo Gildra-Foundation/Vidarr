@@ -112,7 +112,7 @@ export function coldModel(region, expanded = false) {
     keys: keys.sort(),
   };
 }
-function stage(model, name, keys, run) {
+export function stage(model, name, keys, run) {
   const start = performance.now();
   const unique = [...new Set(keys)].sort();
   assert.ok(unique.length && unique.every((k) => model.keys.includes(k)));
@@ -151,7 +151,7 @@ function stage(model, name, keys, run) {
   if (run) console.log({ name, n: unique.length, ms: performance.now() - start });
   return { scores, data };
 }
-function paired(screen, verification) {
+export function paired(screen, verification) {
   return new Map([...screen].map(([key, v]) => [key, [v, verification?.get(key)]]));
 }
 function select(region, model, screen) {
@@ -177,7 +177,7 @@ function select(region, model, screen) {
 
 // Candidate generation only sees measured probes and prices. The separate
 // exhaustive run is opened exclusively by the audit, after finalists are fixed.
-function hybrid(region, model, run, guard = false) {
+export function hybrid(region, model, run, guard = false) {
   const plan = projectionPlan(model);
   const probes = stage(
     model,
@@ -255,7 +255,7 @@ export function contenderBand(rows, visit) {
   }
   return frontier;
 }
-function auditBands(region, model, screen, oracle) {
+export function auditBands(region, model, screen, oracle) {
   const all = new Set();
   const measured = { ...model, scores: paired(screen) };
   const results = [];
