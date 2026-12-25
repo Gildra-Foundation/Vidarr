@@ -361,20 +361,28 @@ type DiscoveryInput = {
   fullMarket?: boolean;
 };
 
-function normalizeDiscoverySlots(entity: CatalogGearEntity, input: DiscoveryInput): GearCandidate[] {
+// Each continuation fixes its slot order. Cache only the compatible labels,
+// never item eligibility, character requirements or variant metadata.
+export function discoverySlotNormalizer(input: Pick<DiscoveryInput, "selectedSlots" | "context">) {
   const [firstSlot, ...otherSlots] = input.selectedSlots;
-  if (firstSlot === undefined) return [];
-  const first = normalizeGearCandidate(entity, input.context(firstSlot));
-  // The first candidate preserves unknown item/class facts and native mismatches.
-  // A known inventory type cannot become eligible in a different equipment slot.
-  const unverifiedSpecialization = first.rejectionReasons.includes("specialization_unverified");
-  const candidates = [first];
-  for (const slot of otherSlots) {
-    if (unverifiedSpecialization || auctionSummarySlotMatch(first.inventoryType, [slot]) !== false) {
-      candidates.push(normalizeGearCandidate(entity, input.context(slot)));
+  const byInventory = new Map<number, string[]>();
+  return (entity: CatalogGearEntity): GearCandidate[] => {
+    if (firstSlot === undefined) return [];
+    const first = normalizeGearCandidate(entity, input.context(firstSlot));
+    const candidates = [first];
+    if (!otherSlots.length) return candidates;
+    let remaining = otherSlots;
+    if (!first.rejectionReasons.includes("specialization_unverified")) {
+      let matched = byInventory.get(first.inventoryType);
+      if (!matched) {
+        matched = otherSlots.filter(slot => auctionSummarySlotMatch(first.inventoryType, [slot]) !== false);
+        byInventory.set(first.inventoryType, matched);
+      }
+      remaining = matched;
     }
-  }
-  return candidates;
+    for (const slot of remaining) candidates.push(normalizeGearCandidate(entity, input.context(slot)));
+    return candidates;
+  };
 }
 
 /** Persist cursors only after a whole batch succeeds, so cancellation is retryable. */
@@ -384,6 +392,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
     input.measure ? input.measure(stage, work) : work();
   state.catalogPriorityLevel = input.characterLevel;
   let prioritized = false;
+  const normalizeSlots = discoverySlotNormalizer(input);
   const initialCandidates = state.candidates.size;
   let warmCandidatesFirst = false;
   if (input.stopAfterNewCandidates && !state.itemCursor && !state.records.length && !state.variantKeys.length) {
@@ -439,7 +448,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
         const offer = state.offers.get(key)?.[0], entity = offer && state.entities.get(offer.itemId);
         if (!offer || !entity) return [];
         const synthetic = variantEntity(entity, offer);
-        const normalized = normalizeDiscoverySlots(synthetic, input);
+        const normalized = normalizeSlots(synthetic);
         rememberUnverifiedEligibility(state, entity.externalId, normalized);
         const slot = normalized.find(candidate => candidate.eligible)?.slotType;
         return slot ? [{ offer, entity, slot }] : [];
@@ -558,7 +567,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
         }
         const entity = variantEntity(probe.entity, probe.offer, metadata.requiredLevel, metadata.itemLevel);
         const candidates: GearCandidate[] = [];
-        for (const candidate of normalizeDiscoverySlots(entity, input)) {
+        for (const candidate of normalizeSlots(entity)) {
           if (candidate.itemClassId !== metadata.itemClassId || candidate.itemSubclassId !== metadata.itemSubclassId || candidate.inventoryType !== metadata.inventoryType) {
             state.rejectedVariants.add(key);
             continue;
@@ -599,7 +608,7 @@ export async function advanceAuctionGearDiscovery(state: AuctionGearDiscovery, i
         // details before treating missing equip fields as unknown gear data.
         if (knownNonGear(entity)) { state.entities.set(record.externalId, null); continue; }
         const offer = state.offers.get(state.itemVariants.get(entity.externalId)?.[0] ?? "")?.[0];
-        const normalized = normalizeDiscoverySlots(offer ? variantEntity(entity, offer) : entity, input);
+        const normalized = normalizeSlots(offer ? variantEntity(entity, offer) : entity);
         rememberUnverifiedEligibility(state, entity.externalId, normalized);
         if (!offer) { state.entities.set(entity.externalId, entity); continue; }
         const eligible = normalized.some(candidate => candidate.eligible);
