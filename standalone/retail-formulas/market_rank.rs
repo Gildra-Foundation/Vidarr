@@ -78,3 +78,83 @@ impl Profile {
             * (1. + b.mastery_points / 100.))
     }
 }
+
+/// Estimated change when a potion selects a different rating. The snapshot
+/// includes non-gear contributions at activation. Unknown transitions have
+/// no adjustment and still require combat verification.
+#[derive(Clone, Copy, Debug)]
+pub struct PotionResponse {
+    offset: [i64; 4],
+    from: (usize, usize),
+    to: (usize, usize),
+    factor: f64,
+}
+
+fn targets(ratings: [i64; 4]) -> (usize, usize) {
+    // 18428cd unique_gear::secondary_ratings prefers versatility on ties.
+    let high = (0..4).max_by_key(|&i| ratings[i]).unwrap();
+    let low = (0..4).rev().min_by_key(|&i| ratings[i]).unwrap();
+    (high, low)
+}
+
+impl PotionResponse {
+    pub fn new(
+        gear: &[i32; 46],
+        baseline: [i32; 4],
+        before: [i32; 4],
+        after: [i32; 4],
+        factor: f64,
+    ) -> Result<Self, Error> {
+        let from = targets(before.map(i64::from));
+        let to = targets(after.map(i64::from));
+        if from == to
+            || targets(baseline.map(i64::from)) != from
+            || !factor.is_finite()
+            || factor <= 0.
+        {
+            return Err(Error::Stats);
+        }
+        let offset = std::array::from_fn(|i| i64::from(baseline[i]) - i64::from(gear[27 + i]));
+        Ok(Self {
+            offset,
+            from,
+            to,
+            factor,
+        })
+    }
+    pub fn multiplier(&self, gear: &[i32; 46]) -> Option<f64> {
+        let pair = targets(std::array::from_fn(|i| {
+            self.offset[i] + i64::from(gear[27 + i])
+        }));
+        if pair == self.from {
+            Some(1.)
+        } else if pair == self.to {
+            Some(self.factor)
+        } else {
+            None
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn potion_uses_composite_ratings_and_checks_both_targets() {
+        assert_eq!(targets([10, 10, 10, 10]), (3, 3));
+        let mut gear = [0; 46];
+        gear[27..31].copy_from_slice(&[225, 163, 81, 0]);
+        let base = [225, 163, 246, 0];
+        let before = [246, 163, 246, 0];
+        let after = [247, 163, 246, 0];
+        assert!(PotionResponse::new(&gear, base, before, before, 1.).is_err());
+        assert!(PotionResponse::new(&gear, base, before, after, f64::NAN).is_err());
+        let response = PotionResponse::new(&gear, base, before, after, 1.19).unwrap();
+        gear[27] = 246;
+        assert_eq!(response.multiplier(&gear), Some(1.));
+        gear[27] = 247;
+        assert_eq!(response.multiplier(&gear), Some(1.19));
+        gear[30] = 200;
+        assert_eq!(response.multiplier(&gear), None);
+    }
+}
