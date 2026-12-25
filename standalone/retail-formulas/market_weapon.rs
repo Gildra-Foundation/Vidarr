@@ -44,7 +44,7 @@ impl WeaponTemplate {
         // The range expressions are evaluated in float before promotion.
         let min = (damage * f64::from(1. - self.spread / 2.)).floor();
         let max = (damage * f64::from(1. + self.spread / 2.) + 0.5).floor();
-        if max < 1. || max > f64::from(u32::MAX) {
+        if max > f64::from(u32::MAX) {
             return None;
         }
         Some(WeaponDamage {
@@ -62,7 +62,7 @@ mod tests {
     #[test]
     fn level_one_caster_dagger_cannot_supply_a_positive_damage_tooltip() {
         // M50, uncommon dagger. Both endpoints round to zero even with
-        // a positive unrounded DBC budget. SimC omits its weapon block.
+        // a positive unrounded DBC budget. Preserve both measurements.
         let dagger = WeaponTemplate {
             inventory: 13,
             subclass: 15,
@@ -70,7 +70,10 @@ mod tests {
             delay_ms: 1800,
             spread: 0.5,
         };
-        assert_eq!(dagger.damage([0.40364, 0.20182, 0., 0.]), None);
+        let rounded = dagger.damage([0.40364, 0.20182, 0., 0.]).unwrap();
+        assert_eq!((rounded.min, rounded.max, rounded.tooltip_dps), (0, 0, 0.));
+        assert_eq!(rounded.combat_dps, f64::from(0.20182_f32));
+        assert_eq!(dagger.damage([0.; 4]), None);
         let physical = WeaponTemplate { flags_2: 0, ..dagger };
         let damage = physical.damage([0.40364, 0.20182, 0., 0.]).unwrap();
         assert_eq!((damage.min, damage.max), (0, 1));
