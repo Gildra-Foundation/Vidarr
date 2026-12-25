@@ -108,3 +108,37 @@ test(
     assert.ok(result.after.max > result.before.max);
   },
 );
+test(
+  "budget-specific shortlists and actual purchase decisions agree with the verified reference",
+  native,
+  async () => {
+    const result = await auditUpdate(region, model, replay(), fixedPlans());
+    const totals = (rows) => ["thresholds", "plain", "exact"].map((k) => rows.reduce((n, r) => n + r[k], 0));
+    assert.deepEqual(totals(result.thresholds), [1094, 1070, 1094]);
+    assert.deepEqual(totals(result.thresholds.filter((r) => [11, 3676].includes(r.realm))), [652, 633, 652]);
+    assert.deepEqual([result.quality.all.over, result.quality.retained.over], [109, 68]);
+    assert.deepEqual(
+      result.budgets.map((b) => [b.eligible, b.hits, b.matches]),
+      [
+        [6, 6, 6],
+        [9, 9, 9],
+        [10, 10, 10],
+        [10, 10, 10],
+      ],
+    );
+    assert.equal(result.decision.length, 35);
+    assert.equal(result.decision.filter((d) => d.recommendations).length, 6);
+    assert.equal(result.decision.filter((d) => d.reasons?.includes("purchase_unresolved")).length, 24);
+    assert.equal(result.decision.filter((d) => d.reasons?.includes("equipped_unresolved")).length, 2);
+    for (const d of result.decision) {
+      const budget = result.budgets.find((b) => b.gold * 10000 === d.budgetCopper) ?? result.budgets.at(-1);
+      const scenario = budget.comparisons.find((c) => c.realm === d.realm && c.mode === d.mode);
+      assert.ok(scenario.eligible > 0);
+      if (d.recommendations) {
+        assert.equal(d.recommendations, 1);
+        assert.equal(d.purchase, scenario.expected.key);
+        assert.ok(scenario.expected.copper > 0 && scenario.expected.copper <= d.budgetCopper);
+      }
+    }
+  },
+);

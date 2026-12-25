@@ -271,13 +271,14 @@ export async function decisions(
       const market = region.realms.get(realm);
       Date.now = () => Date.parse(market.fetchedAt);
       const rows = rowsFor(market, region.prices, model);
-      for (const { mode, shortlist } of ranks) {
+      for (const { mode, shortlist, budgetCopper } of ranks) {
         const selected = shortlist.map(
           (k) =>
             rows
               .filter((r) => r.configuration.key === k)
               .sort((a, b) => a.cost - b.cost || a.auction - b.auction)[0],
         );
+        assert.ok(selected.every((r) => r.cost <= (budgetCopper ?? Infinity)));
         const profile = mode + ":" + confirmed.sha256;
         const recommendations = selected.map((r) => ({
           configuration: r.configuration,
@@ -288,7 +289,7 @@ export async function decisions(
         const saved = { market: market.id, profile, stage: { recommendations, reasons: [] }, validUntil: 0 };
         const calls = { finalist: [], confirm: [] };
         const context = {
-          input: { objective: "dps", budgetCopper: Math.max(...rows.map((r) => r.cost)) },
+          input: { objective: "dps", budgetCopper: budgetCopper ?? Math.max(...rows.map((r) => r.cost)) },
           market,
           profileFingerprint: profile,
           simulate: async (items, signal, owned, precision) => {
@@ -296,7 +297,9 @@ export async function decisions(
             const key = (items[0]?.variantKey ?? mode) + "/" + gem;
             calls[precision].push(key);
             return precision === "confirm"
-              ? nativeGearSimulationMeasurement(confirmed.scores[key])
+              ? confirmed.measured
+                ? confirmed.measured.get(key)
+                : nativeGearSimulationMeasurement(confirmed.scores[key])
               : model.scores.get(key)[1];
           },
         };
@@ -312,6 +315,9 @@ export async function decisions(
         output.push({
           realm,
           mode,
+          ...(budgetCopper !== undefined
+            ? { budgetCopper, purchase: decision?.stage.recommendations[0]?.configuration.key }
+            : {}),
           confirmed: calls.confirm.length,
           reasons: decision?.stage.reasons,
           recommendations: decision?.stage.recommendations.length ?? 0,

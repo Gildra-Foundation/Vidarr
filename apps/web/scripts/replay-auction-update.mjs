@@ -76,7 +76,7 @@ export function budgetTrial(model, h, plans, run = false) {
   const confirmed = new Map([...reference, ...checked]);
   const missing = uniqueKeys(rows).filter((k) => !confirmed.has(k));
   if (missing.length) for (const [k, v] of stage(model, "confirm", missing, run).scores) confirmed.set(k, v);
-  return { rows, all, oracle, confirmed, reference };
+  return { rows, all, oracle, confirmed, reference, lower };
 }
 function leader(row, scores) {
   const control = row.mode + "/0",
@@ -108,15 +108,25 @@ export function quality(h, oracle) {
   };
 }
 export async function auditUpdate(region, model, h, plans) {
-  const { rows, all, oracle, confirmed, reference } = budgetTrial(model, h, plans);
+  const { rows, all, oracle, confirmed, reference, lower } = budgetTrial(model, h, plans);
   const bands = auditBands(region, model, h.refined, oracle);
   const plain = rankRegion(region, { ...model, scores: paired(h.refined, oracle) }).flatMap((s) => s.ranks);
   const thresholds = bands.results.map((r, i) => {
     assert.equal(r.thresholds, plain[i].thresholds);
     return { ...r, plain: plain[i].hits };
   });
-  const scored = { ...model, scores: paired(new Map([...h.refined, ...h.short]), h.short) };
-  const decision = await decisions(region, h.summary, h.confirm, scored);
+  const scored = { ...model, scores: paired(new Map([...h.refined, ...lower]), lower) };
+  const summary = [...region.realms].map(([realm]) => ({
+    realm,
+    ranks: rows
+      .filter((r) => r.realm === realm && r.shortlist.length)
+      .map((r) => ({
+        mode: r.mode,
+        shortlist: r.shortlist,
+        budgetCopper: r.gold === null ? Math.max(...r.costs.values()) : r.gold * 10000,
+      })),
+  }));
+  const decision = await decisions(region, summary, { sha256: model.sha256, measured: confirmed }, scored);
   const budgets = plans.map((plan) => {
     const selected = rows.filter((r) => r.gold === plan.gold);
     const comparisons = selected.map((r) => {
