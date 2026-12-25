@@ -5,11 +5,13 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 )
@@ -67,10 +69,66 @@ func checkDeckDrivers(t *testing.T, e *SimCEngine, in SimulationInput) {
 	}
 }
 
+// M41 plans predate the paired replay and have no build manifest.
+// M47 writes one in both directories before either process is started.
+func checkMarketBuild(dir, binary, phase string) error {
+	data, err := os.ReadFile(filepath.Join(dir, "build.sha256"))
+	if os.IsNotExist(err) && phase != "holdout" && !(phase == "confirm" && filepath.Base(dir) == "confirmed") {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	f, err := os.Open(binary)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	digest := sha256.New()
+	if _, err = io.Copy(digest, f); err != nil {
+		return err
+	}
+	fields := strings.Fields(string(data))
+	if len(fields) == 0 || fields[0] != fmt.Sprintf("%x", digest.Sum(nil)) {
+		return fmt.Errorf("simulator differs from staged %s build", phase)
+	}
+	return nil
+}
+
+func TestMarketBuildManifest(t *testing.T) {
+	dir := t.TempDir()
+	binary := filepath.Join(dir, "simc")
+	if err := os.WriteFile(binary, []byte("original"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if checkMarketBuild(dir, binary, "holdout") == nil || checkMarketBuild(dir, binary, "confirm") != nil {
+		t.Fatal("missing manifest handling")
+	}
+	paired := filepath.Join(dir, "confirmed")
+	if err := os.Mkdir(paired, 0700); err != nil {
+		t.Fatal(err)
+	}
+	if checkMarketBuild(paired, binary, "confirm") == nil {
+		t.Fatal("unguarded paired replay")
+	}
+	for _, data := range []string{"original", "different"} {
+		manifest := fmt.Sprintf("%x  simc\n", sha256.Sum256([]byte(data)))
+		if err := os.WriteFile(filepath.Join(paired, "build.sha256"), []byte(manifest), 0600); err != nil {
+			t.Fatal(err)
+		}
+		if (checkMarketBuild(paired, binary, "confirm") == nil) != (data == "original") {
+			t.Fatal("unexpected manifest result")
+		}
+	}
+}
+
 func TestAuctionMarketReplay(t *testing.T) {
 	dir, binary, phase := os.Getenv("GILDRA_ROLE_MARKET"), os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_ROLE_PHASE")
 	if dir == "" || binary == "" || phase == "" {
 		t.Skip("requires staged role market replay")
+	}
+	if err := checkMarketBuild(dir, binary, phase); err != nil {
+		t.Fatal(err)
 	}
 	admit := variantProbeSlots(5)
 	for _, row := range auctionArmoryControls(t) {
