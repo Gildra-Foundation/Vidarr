@@ -79,3 +79,61 @@ for (const snapshot of ["eu-20261225-0022", "us-20261225-0018"]) {
     }
   });
 }
+
+test("later EU prices and availability use the old screening cache with an independent full reference", async () => {
+  const root = directory("eu-20261225-0622");
+  const manifest = (dir) => JSON.parse(readFileSync(join(dir, "manifest.json")));
+  const earlier = manifest(euRoot),
+    later = manifest(root);
+  for (const current of later.files) {
+    const prior = earlier.files.find((f) => f.id === current.id);
+    assert.ok(Date.parse(current.sourceUpdatedAt) > Date.parse(prior.sourceUpdatedAt));
+    assert.notEqual(current.sha256, prior.sha256);
+  }
+  const cold = data(euRoot, "legacy"),
+    held = data(root, "holdout");
+  const results = await replayModern(root, "holdout");
+  assert.deepEqual(
+    results.map((r) => r.spec),
+    [72, 251],
+  );
+  for (const r of results) {
+    assert.equal(
+      Object.values(r.counts).reduce((a, b) => a + b, 0),
+      565,
+    );
+    assert.equal(r.counts.admitted, 463);
+    assert.equal(r.states, 521);
+    assert.equal(r.legacy.lots, 7);
+    assert.equal(
+      r.markets.reduce((n, m) => n + m[1], 0),
+      220,
+    );
+    assert.equal(r.cacheHits.screen + r.cacheHits["retained-screen"], 383);
+    assert.equal(r.runs.screen + r.runs["retained-screen"], 20);
+    assert.equal(r.runs.full + r.runs["retained-full"], 403);
+    assert.deepEqual(r.distinct, { hits: r.spec === 72 ? 282 : 268, thresholds: 286 });
+    for (const [, hits, total] of r.thresholds) assert.equal(hits, total);
+    for (const stage of ["screen", "retained-screen", "full", "retained-full"]) {
+      const key = "trinkets-" + r.spec + "." + stage + ".json";
+      const before = cold[key].scores,
+        after = held[key].scores;
+      const common = Object.keys(after).filter((k) => Object.hasOwn(before, k));
+      assert.equal(common.length, stage.startsWith("retained") ? 38 : 419);
+      for (const k of common) assert.deepEqual(before[k], after[k]);
+    }
+    assert.equal(r.decisions.length, 4);
+    for (const d of r.decisions) {
+      assert.ok(d.hit && d.sameWinner && d.samePurchase && d.sameStatus && d.sameAlternatives, JSON.stringify(d));
+      assert.deepEqual(d.actual.buy, []);
+      if (d.control === "MID2") {
+        assert.deepEqual(d.actual.reasons, []);
+        assert.equal(d.actual.price, 0);
+      } else {
+        assert.deepEqual(d.actual.reasons, ["purchase_unresolved"]);
+        assert.equal(d.actual.price, d.realm === 1925 ? 7999800 : 8451900);
+        assert.ok(d.actual.alternatives.length >= 2);
+      }
+    }
+  }
+});
