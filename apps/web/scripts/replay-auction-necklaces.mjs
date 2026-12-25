@@ -1,4 +1,8 @@
-import { scaledTrinketControl, scaledTrinketVariant } from "../lib/wow/auctionTrinketBudget.ts";
+import {
+  matchesTrinketCurve,
+  scaledTrinketControl,
+  scaledTrinketVariant,
+} from "../lib/wow/auctionTrinketBudget.ts";
 import { scaledNeckControl, scaledNeckVariant } from "../lib/wow/auctionNeckBudget.ts";
 import assert from "node:assert/strict";
 import { hash } from "node:crypto";
@@ -170,7 +174,7 @@ function auditPairedSlot(region, dir, catalogDir, specId, name, slot, slotType, 
     dir,
     catalogDir,
     scaled,
-    variantCheck: scaledTrinketVariant,
+    variantCheck: scaled === "service" ? scaledTrinketVariant : matchesTrinketCurve,
     context: {
       ...context,
       slotType,

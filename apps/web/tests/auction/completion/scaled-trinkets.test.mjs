@@ -7,7 +7,11 @@ import { gunzipSync } from "node:zlib";
 import { assertScaledDiscovery } from "./scaled-discovery.mjs";
 import { readMarket } from "../../../scripts/replay-auction-region.mjs";
 import { catalogRestrictions } from "../../../scripts/replay-auction-necklaces.mjs";
-import { scaledTrinketControl, scaledTrinketVariant } from "../../../lib/wow/auctionTrinketBudget.ts";
+import {
+  matchesTrinketCurve,
+  scaledTrinketControl,
+  scaledTrinketVariant,
+} from "../../../lib/wow/auctionTrinketBudget.ts";
 import { auctionVariantKey } from "../../../lib/wow/auctionItemVariant.ts";
 
 const root = fileURLToPath(new URL("./fixtures/us-20261225-0018", import.meta.url));
@@ -65,3 +69,13 @@ for (const fullMarket of [true, false])
   test("trinket discovery rejects a corrupted suffix independently, fullMarket=" + fullMarket, () =>
     assertScaledDiscovery({ offers, id, entity, ref, facts, engine, slot: "TRINKET_1", fullMarket }),
   );
+
+test("an inverted tuning range cannot qualify a simulated level-one trinket for purchase", () => {
+  const shell = region.realms.get(3693).offers.find((o) => o.auctionId === 1861917828);
+  assert.equal(shell.itemId, 67152);
+  const native = facts.get(auctionVariantKey(shell));
+  assert.equal(native.itemLevel, 1);
+  assert.deepEqual(native.nativeContentTuningV1, [1828, 1]);
+  assert.ok(matchesTrinketCurve(shell, native));
+  assert.ok(!scaledTrinketVariant(shell, native));
+});

@@ -137,7 +137,7 @@ export function scaledTrinketControl(
 
 // Only the drop and tuning modifiers are mechanical inputs for these lists.
 // No inferred drop level, extra effects, sockets or missing controls.
-export function scaledTrinketVariant(offer: AuctionOffer, n: ResolvedAuctionVariant | undefined) {
+export function matchesTrinketCurve(offer: AuctionOffer, n: ResolvedAuctionVariant | undefined) {
   const host = hosts[offer.itemId];
   if (
     !host ||
@@ -170,4 +170,11 @@ export function scaledTrinketVariant(offer: AuctionOffer, n: ResolvedAuctionVari
   }
   const level = levelAt(host.track, cap ? Math.min(drop, cap) : drop);
   return matches(offer, n, host, level, extra);
+}
+
+// SimC clamps even when the maximum is below the minimum. Retain the
+// numerical check for offline comparisons but withhold these live offers.
+const inverted = new Set<number>(budget.inverted);
+export function scaledTrinketVariant(offer: AuctionOffer, n: ResolvedAuctionVariant | undefined) {
+  return !offer.modifiers.some((m) => m.type === 28 && inverted.has(m.value)) && matchesTrinketCurve(offer, n);
 }

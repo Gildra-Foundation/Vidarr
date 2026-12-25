@@ -140,10 +140,14 @@ def generate(source):
 
     _, rating, stamina = read("sc_scale_data").split("// Trinket Multiplier")
     caps = [-1] * (max(row[0] for row in integers(read("content_tuning"))) + 1)
-    for k, _, _, _, cap, _ in integers(read("content_tuning")):
+    inverted = []
+    for k, _, _, minimum, cap, _ in integers(read("content_tuning")):
+        if 0 < cap < minimum:
+            inverted.append(k)
         caps[k] = max(0, cap)
     return dict(
         caps=caps,
+        inverted=inverted,
         hosts=hosts,
         tracks=tracks,
         suffix=suffix,
