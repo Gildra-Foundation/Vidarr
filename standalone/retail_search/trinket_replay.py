@@ -123,12 +123,16 @@ def combat(binary, profile, root, spec, stage):
     variants = {v["key"]: v for v in data["variants"]}
     n, seed = {
         "check": (2, 34000),
+        "trace": (100, 34001),
         "screen": (100, 34001),
         "full": (750, 34002),
+        "guard": (750, 34002),
         "confirm": (2000, 34003),
     }[stage.removeprefix("retained-")]
     keys = data["keys"]
-    if stage.startswith("retained-") or stage == "confirm":
+    if stage == "trace":
+        keys = [key for key in keys if "" in key.split("+")]
+    if stage.startswith("retained-") or stage in ("confirm", "guard"):
         extra = json.loads((root / f"trinkets-{spec}.retained.json").read_bytes())
         if (
             extra != sorted(set(extra))
@@ -140,8 +144,9 @@ def combat(binary, profile, root, spec, stage):
         ):
             raise ValueError("invalid retained slots")
         keys = extra if stage.startswith("retained-") else keys + extra
-    if stage == "confirm":
-        chosen = json.loads((root / f"trinkets-{spec}.keys.json").read_bytes())
+    if stage in ("confirm", "guard"):
+        suffix = "guard-keys" if stage == "guard" else "keys"
+        chosen = json.loads((root / f"trinkets-{spec}.{suffix}.json").read_bytes())
         if (
             chosen != sorted(set(chosen))
             or "+" not in chosen
@@ -191,10 +196,35 @@ def combat(binary, profile, root, spec, stage):
                 != sorted(change.get("bonusIds", []))
             ):
                 raise ValueError((k, actual["encoded_item"]))
+        if stage == "trace":
+            hosts = {gear[s]["id"] for s in ("trinket1", "trinket2", "main_hand")}
+            result["actions"] = [
+                [
+                    a["item_id"],
+                    a["id"],
+                    a["name"],
+                    a["num_executes"]["mean"],
+                    a.get("portion_aps", {}).get("mean", 0),
+                ]
+                for a in actor["stats"]
+                if a.get("item_id") in hosts
+                and a.get("num_executes", {}).get("mean", 0) > 0
+            ]
+            result["buffs"] = [
+                [b["spell"], b["name"], b["start_count"], b["uptime"]]
+                for b in actor["buffs"]
+                if b.get("spell")
+                and b.get("start_count", 0) > 0
+                and b.get("uptime", 0) > 0
+            ]
         return k, result
 
     with ThreadPoolExecutor(5) as pool:
         scores = dict(pool.map(sample, keys))
+    if stage == "trace":
+        base = {b[0] for b in scores["+"]["buffs"]}
+        for row in scores.values():
+            row["buffs"] = [b for b in row["buffs"] if b[0] not in base]
     return dict(sha256=proof, scores=scores)
 
 

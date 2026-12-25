@@ -39,34 +39,45 @@ export function measurements(dir, plan, name, keys) {
 export function screenRings(plan, screen) {
   return plan.markets.flatMap((m) =>
     controls.map((control) => {
-      const rows = m.rows
-        .map((r) => {
-          const key = control === "+" ? r.key : empty(r.key);
-          const configuration = { key, status: "priced", itemsCopper: r.cost, totalCopper: r.cost };
-          return { ...r, key, configuration, scores: [screen.get(key)] };
-        })
-        .sort((a, b) => a.cost - b.cost);
-      const shortlist = marketDpsShortlist();
-      const prefixes = [];
-      contenderBand(rows, (band, cost) => {
-        prefixes.push({ cost, band });
-      });
-      let i = 0;
-      for (const p of prefixes) {
-        while (i < rows.length && rows[i].cost <= p.cost) {
-          const r = rows[i++],
-            simulation = r.scores[0];
-          shortlist.offer(r.configuration, () => ({ ...r, simulation }), simulation);
-        }
-        p.direct = shortlist.best.map((r) => r.key);
-      }
-      return { realm: m.realm, gold: m.gold, control, rows, prefixes };
+      return screenPurchases(
+        m,
+        control,
+        m.rows.map((r) => ({ ...r, key: control === "+" ? r.key : empty(r.key) })),
+        screen,
+      );
     }),
   );
 }
+export function screenPurchases(m, control, purchases, screen) {
+  assert.ok(screen.has(control));
+  assert.equal(new Set(purchases.map((r) => r.key)).size, purchases.length);
+  const rows = purchases
+    .map((r) => {
+      const key = r.key;
+      assert.ok(screen.has(key));
+      const configuration = { key, status: "priced", itemsCopper: r.cost, totalCopper: r.cost };
+      return { ...r, key, configuration, scores: [screen.get(key)] };
+    })
+    .sort((a, b) => a.cost - b.cost);
+  const shortlist = marketDpsShortlist();
+  const prefixes = [];
+  contenderBand(rows, (band, cost) => {
+    prefixes.push({ cost, band });
+  });
+  let i = 0;
+  for (const p of prefixes) {
+    while (i < rows.length && rows[i].cost <= p.cost) {
+      const r = rows[i++],
+        simulation = r.scores[0];
+      shortlist.offer(r.configuration, () => ({ ...r, simulation }), simulation);
+    }
+    p.direct = shortlist.best.map((r) => r.key);
+  }
+  return { realm: m.realm, gold: m.gold, control, rows, prefixes };
+}
 export function rankRings(scenarios, full) {
-  const required = new Set(controls);
-  const expanded = new Set(controls);
+  const required = new Set(scenarios.map((s) => s.control));
+  const expanded = new Set(required);
   const results = scenarios.map(({ realm, gold, control, rows, prefixes }) => {
     const byKey = new Map(rows.map((r) => [r.key, r]));
     const rank = (keys) =>
