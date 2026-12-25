@@ -687,6 +687,7 @@ export function auctionGearDiscoveryCoverage(state: AuctionGearDiscovery) {
     if (state.scannedItems.has(id)) itemsScanned++;
     if (state.detailedItems.has(id)) itemsDetailed++;
   }
+  let effectCoverageGaps = 0;
   let rejected = 0, variantsResolved = 0, supportedModifierLots = 0;
   // Mutually exclusive physical lot counts, independent of slot multiplicity.
   const lots = { overBudget: state.snapshotLots == null ? null : state.snapshotLots - state.affordableLots,
@@ -707,7 +708,13 @@ export function auctionGearDiscoveryCoverage(state: AuctionGearDiscovery) {
     else if (state.catalogMissing.has(id) || state.catalogUnmatched.has(id)) lots.missingCatalog += count;
     else if (state.rejectedReferences.has(id) && !state.equippedVerifiedVariants?.has(key)) lots.referenceFailed += count;
     else if (state.rejectedVariants.has(key)) lots.variantFailed += count;
-    else if (state.candidates.get(key)?.length) lots.matched += count;
+    else if (state.candidates.get(key)?.length) {
+      lots.matched += count;
+      // Count physical lots once, even if a ring can occupy either slot.
+      // Keep them in the SimC search but disclose incomplete effect evidence.
+      const status = state.candidates.get(key)![0].variants?.[0]?.resolution?.nativeEffectStatus;
+      if (status && status !== "registered" && status !== "empty") effectCoverageGaps += count;
+    }
     else if (state.eligibilityUnverifiedItems.has(id)) lots.eligibilityUnknown += count;
     // A summary excluded the slot, details ruled out the item, or the
     // processed variant failed a known requirement (e.g. minimum level).
@@ -735,6 +742,7 @@ export function auctionGearDiscoveryCoverage(state: AuctionGearDiscovery) {
     variantsResolved, variantsRejected: rejected,
     referenceItemsVerified: [...state.verifiedReferences].filter(id => currentIds.has(id)).length, referenceItemsRejected: referenceRejected,
     catalogItemsMissing: catalogMissing, catalogUnmatchedItemIds: catalogUnmatched, eligibilityUnverifiedItems, discoveryComplete,
-    dataComplete: discoveryComplete && balanced && !lots.pending && !lots.unclassified && !state.unsupportedModifierLots && !rejected && !referenceRejected && !catalogMissing && !catalogUnmatched && !eligibilityUnverifiedItems,
+    ...(effectCoverageGaps ? { effectCoverageGaps } : {}),
+    dataComplete: discoveryComplete && !effectCoverageGaps && balanced && !lots.pending && !lots.unclassified && !state.unsupportedModifierLots && !rejected && !referenceRejected && !catalogMissing && !catalogUnmatched && !eligibilityUnverifiedItems,
   };
 }

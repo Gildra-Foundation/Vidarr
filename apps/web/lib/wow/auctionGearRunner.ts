@@ -1154,7 +1154,12 @@ export function restoreAuctionGearContext(data: ReturnType<typeof snapshotAuctio
   // could have passed without comparing weapon damage to the public preview.
   const retryWeaponReference = !savedDiscovery.weaponReferenceRevision && [...(savedDiscovery.verifiedReferences ?? [])]
     .some(id => savedDiscovery.references.get(id)?.weapon);
-  const discovery = savedDiscovery.socketMetadataRevision === 3 && !retryEquippedReference && !retryProfessionEquipment && !retryWeaponReference ? savedDiscovery
+  // Old snapshots only distinguished proven empty items. Reprobe retained
+  // v3 candidates once if they were missing native handler evidence.
+  const retryEffects = [...savedDiscovery.candidates.values()].some(candidates =>
+    candidates.some(c => c.variants.some(v => v.resolution?.metadataVersion === 3 &&
+      !v.resolution.nativeNoItemEffects && !v.resolution.nativeEffectStatus)));
+  const discovery = savedDiscovery.socketMetadataRevision === 3 && !retryEffects && !retryEquippedReference && !retryProfessionEquipment && !retryWeaponReference ? savedDiscovery
     : createAuctionGearDiscovery({ ...data.market, offers: [...data.discovery.offers.values()].flat() }, data.input.budgetCopper);
   discovery.equippedReferenceRevision = 1;
   discovery.weaponReferenceRevision = 1;

@@ -1,0 +1,68 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { nativeEffectStatus } from "../../../lib/wow/auctionNativeEffects.ts";
+import { auctionVariantKey, resolvedAuctionVariant } from "../../../lib/wow/auctionItemVariant.ts";
+import { auctionGearCoverageReasons } from "../../../lib/wow/auctionGearCoverage.ts";
+import { harness, offer, market } from "../reliability/market-harness.mjs";
+
+const engine = "SimulationCraft 1210-01 · 18428cd";
+const effect = (spellId, trigger = 1) => ({ spellId, trigger, group: 0, cooldownMs: -1, groupCooldownMs: -1 });
+const driver = (spellId, kind = 0, source = 0) => ({ spellId, kind, source, triggerSpellId: 0 });
+const trace = (spells, handlers) => ({ nativeItemEffectsV1: { spells, handlers } });
+test("handlers must match every declared item effect with multiplicity and activation", () => {
+  const status = (spells, handlers) => nativeEffectStatus(trace(spells, handlers), engine);
+  assert.equal(status([effect(42, 0)], [driver(42, 1)]), "registered");
+  assert.equal(status([effect(42)], [driver(42, 1)]), "unmatched");
+  assert.equal(status([effect(42)], [driver(42, 0, 1)]), "unmatched");
+  assert.equal(status([effect(42), effect(42)], [driver(42)]), "missing");
+  assert.equal(status([effect(42)], []), "missing");
+  assert.equal(status([effect(42)], [driver(42), driver(43)]), "unmatched");
+  assert.equal(status([effect(226221, 5)], []), "unmatched");
+  assert.equal(status([effect(1244254)], [driver(1244253)]), "registered");
+  assert.equal(status([effect(1244254, 0)], [driver(1244253, 1)]), "unmatched");
+  assert.equal(nativeEffectStatus(trace([effect(42)], [driver(42)]), "another build"), "unknown");
+  assert.equal(nativeEffectStatus({ nativeNoItemEffects: true, ...trace([], []) }, engine), "unknown");
+});
+
+test("incomplete effects keep lots in the search but prevent full coverage until sold", async () => {
+  const h = await harness(),
+    api = h.discovery;
+  const d = api.createAuctionGearDiscovery(market([offer(), offer(1, 2)]), 1000);
+  for (let i = 0; i < 5 && !api.auctionGearDiscoveryComplete(d); i++)
+    await api.advanceAuctionGearDiscovery(d, h.discoveryInput);
+  const key = auctionVariantKey(offer());
+  const candidates = d.candidates.get(key);
+  assert.ok(candidates.length);
+  const variant = resolvedAuctionVariant(
+    offer(),
+    {
+      key,
+      itemId: offer().itemId,
+      itemLevel: 100,
+      requiredLevel: 1,
+      metadataVersion: 3,
+      enhancements: {
+        status: "verified",
+        socketCount: 0,
+        socketColors: [0, 0, 0],
+        socketBonusId: 0,
+        requiredProfessionId: 0,
+        requiredProfessionRank: 0,
+      },
+      stats: {},
+      ...trace([effect(42)], []),
+    },
+    engine,
+  );
+  for (const c of candidates) c.variants = [variant];
+  const result = api.auctionGearDiscoveryCoverage(d);
+  assert.equal(result.dataComplete, false);
+  assert.equal(result.discoveryComplete, true);
+  assert.equal(result.lots.matched, 2);
+  assert.equal(result.effectCoverageGaps, 2);
+  assert.equal(result.balanced, true);
+  for (const lang of ["en", "ru"])
+    assert.equal(auctionGearCoverageReasons(result, false, lang)[0].key, "effectCoverageGaps");
+  api.refreshAuctionGearDiscovery(d, market([]));
+  assert.equal(api.auctionGearDiscoveryCoverage(d).dataComplete, true);
+});

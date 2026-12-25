@@ -1,3 +1,4 @@
+import { nativeEffectStatus, type NativeEffectTrace } from "./auctionNativeEffects";
 import { hash } from "node:crypto";
 import type { AuctionOffer } from "./auctionMarket";
 import type { GearCandidateVariant, GearEnhancementMetadata } from "./gearCandidates";
@@ -36,6 +37,7 @@ export type ResolvedAuctionVariant = {
   appliedStatsV1?: number[];
   nativeIgnoredRingUseV1?: number[];
   nativeNoItemEffects?: boolean;
+  nativeItemEffectsV1?: NativeEffectTrace;
   metadataVersion?: number;
   enhancements?: GearEnhancementMetadata;
   key: string;
@@ -57,6 +59,7 @@ export type ResolvedAuctionVariant = {
 export function resolvedAuctionVariant(offer: AuctionOffer, resolved: ResolvedAuctionVariant, engine: string): GearCandidateVariant {
   if (resolved.error || resolved.key !== auctionVariantKey(offer) || resolved.itemId !== offer.itemId || !Number.isInteger(resolved.itemLevel) || resolved.itemLevel < 1 || !Number.isInteger(resolved.requiredLevel) || resolved.requiredLevel < 0 || resolved.requiredLevel > 90 || !engine.startsWith("SimulationCraft")) throw new Error("item_variant_unverified");
   const enhancements = validatedAuctionEnhancementMetadata(resolved);
+  const registration = nativeEffectStatus(resolved, engine);
   return {
     key: resolved.key,
     itemLevel: resolved.itemLevel,
@@ -89,7 +92,8 @@ export function resolvedAuctionVariant(offer: AuctionOffer, resolved: ResolvedAu
         ? { appliedStatsV1: [...resolved.appliedStatsV1] } : {}),
       ...(Array.isArray(resolved.nativeIgnoredRingUseV1) && resolved.nativeIgnoredRingUseV1.length === offer.bonusIds.length &&
         resolved.nativeIgnoredRingUseV1.every((bonus, index) => bonus === offer.bonusIds[index]) ? { nativeIgnoredRingUseV1: true } : {}),
-      ...(resolved.nativeNoItemEffects === true ? { nativeNoItemEffects: true } : {}),
+      ...(registration === "empty" ? { nativeNoItemEffects: true } : {}),
+      ...(resolved.metadataVersion === 3 ? { nativeEffectStatus: registration } : {}),
       ...(resolved.metadataVersion !== undefined ? { metadataVersion: resolved.metadataVersion, enhancements } : {}),
       ...(validAuctionWeapon(resolved.weapon) ? { weapon: { ...resolved.weapon } } : {}),
       ...(resolved.effectsVerified === true && Array.isArray(resolved.effects) && resolved.effects.every(effect =>
