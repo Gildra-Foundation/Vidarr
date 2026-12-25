@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 from .market_metadata import COVERAGE, reconcile
+from .market_donors import load_raw
 
 TABLES = ("one_hand", "one_hand_caster", "two_hand", "two_hand_caster")
 
@@ -53,7 +54,7 @@ def load(dbc):
     return templates, budgets
 
 
-def export(root, build, dbc, out, partial):
+def export(root, build, dbc, out, partial, blades=None, controls=None):
     templates, budgets = load(dbc)
     counts = {}
 
@@ -93,12 +94,35 @@ def export(root, build, dbc, out, partial):
                 spread,
                 *bucket,
                 *(weapon[k] for k in ("minDamage", "maxDamage", "speedSeconds", "dps")),
+                *([weapon["combatDps"]] if blades else []),
                 file=out,
             )
             c["projected"] += 1
 
         return visit
 
+    if blades:
+
+        def collect(name, req, row):
+            if name not in counts:
+                handlers[name] = profile(name, None)
+            handlers[name](req, row, "native_resolved")
+            return (row["itemLevel"], row["quality"], row.get("weapon"))
+
+        handlers = {}
+        coverage = Counter()
+        cache = load_raw(
+            blades,
+            root,
+            controls,
+            build,
+            partial,
+            collect,
+            weapons=True,
+            coverage=coverage,
+        )
+        coverage["resolved_unique_including_controls"] = len(cache)
+        return counts, coverage
     with COVERAGE.open() as f:
         rows = reconcile(root, build, csv.DictReader(f), partial, profile)
     if len(rows) != 80:
@@ -113,13 +137,19 @@ if __name__ == "__main__":
     p.add_argument("source", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--partial", action="store_true")
+    p.add_argument("--combat", nargs=2, type=Path, metavar=("BLADES", "CONTROLS"))
     args = p.parse_args()
     with args.binary.open("rb") as f:
         build = file_digest(f, "sha256").hexdigest()
     tmp = args.output.with_suffix(".tmp")
     with tmp.open("w") as out:
         counts, coverage = export(
-            args.root, build, args.source / "engine/dbc/generated", out, args.partial
+            args.root,
+            build,
+            args.source / "engine/dbc/generated",
+            out,
+            args.partial,
+            *(args.combat or ()),
         )
     tmp.replace(args.output)
     args.output.with_suffix(".json").write_text(

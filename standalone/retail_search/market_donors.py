@@ -16,7 +16,7 @@ def identity(request):
     )
 
 
-def plans(source, controls):
+def plans(source, controls, weapons=False):
     seen = set()
     for region in ("eu-20261225-0622", "us-20261225-0018"):
         for _, slug, *_ in actors():
@@ -31,6 +31,8 @@ def plans(source, controls):
                 raise ValueError("control drift or duplicate variant")
             selected = [control]
             for r in rows:
+                if weapons and r["itemClassId"] != 2:
+                    continue
                 key = identity(r)
                 if key not in seen:
                     seen.add(key)
@@ -46,22 +48,25 @@ if __name__ == "__main__":
     p.add_argument("source", type=Path)
     p.add_argument("controls", type=Path)
     p.add_argument("target", type=Path)
+    p.add_argument("--weapons", action="store_true")
     args = p.parse_args()
     args.target.mkdir()
     total = 0
-    for name, raw in plans(args.source, args.controls):
+    for name, raw in plans(args.source, args.controls, args.weapons):
         (args.target / (name + ".input.json")).write_bytes(raw)
         total += len(json.loads(raw)["variants"])
     print(total)
 
 
-def load_raw(root, source, controls, build, partial, visit):
+def load_raw(
+    root, source, controls, build, partial, visit, weapons=False, coverage=None
+):
     """Only import model inputs. No actor's applied vector enters the shared cache."""
     from hashlib import sha256
     from .market_metadata import page_status
 
     cache = {}
-    for name, raw in plans(source, controls):
+    for name, raw in plans(source, controls, weapons):
         if (root / (name + ".input.json")).read_bytes() != raw:
             raise ValueError("donor plan changed")
         digest = sha256(raw).hexdigest()
@@ -78,7 +83,7 @@ def load_raw(root, source, controls, build, partial, visit):
                 raise ValueError("conflicting raw input on control")
 
         for i in range(0, len(rows), 64):
-            page_status(
+            statuses = page_status(
                 root / (name + ".pages") / f"{i:05d}.json",
                 rows[i : i + 64],
                 digest,
@@ -88,4 +93,6 @@ def load_raw(root, source, controls, build, partial, visit):
                 record,
                 raw_version=2,
             )
+            if coverage is not None:
+                coverage.update(statuses)
     return cache
