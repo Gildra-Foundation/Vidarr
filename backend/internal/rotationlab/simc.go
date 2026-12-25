@@ -394,6 +394,11 @@ func (e *SimCEngine) profileForInput(input SimulationInput, tempDir string) (str
 }
 
 func serializeGearChange(change GearChange) string {
+	// An explicit placeholder replaces the DBC name in item_t::init.
+	// Both trinket.N.is.NAME and named use_item actions depend on that name.
+	if change.Slot == "trinket1" || change.Slot == "trinket2" {
+		return serializeGearItem(change, "")
+	}
 	return serializeGearItem(change, "gildra_candidate")
 }
 

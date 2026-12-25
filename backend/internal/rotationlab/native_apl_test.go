@@ -65,7 +65,7 @@ func TestNativeGearAPLLeavesMaintainedItemActionsAndConditionsIntact(t *testing.
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(profile), "trinket1=gildra_candidate,id=194872,source=local,bonus_id=6652") {
+	if !strings.Contains(string(profile), "trinket1=,id=194872,source=local,bonus_id=6652") {
 		t.Fatalf("exact replacement was not retained: %s", profile)
 	}
 	// No explicit list means SimC builds the specialization's maintained APL,
