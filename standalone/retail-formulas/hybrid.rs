@@ -1,0 +1,85 @@
+//! Primary attributes on an unenhanced auction item at level 90. The four
+//! hybrid fields are already scaled and rounded, before spec conversion.
+//! This reproduces the pinned SimC report, not combat model availability.
+
+const MASKS: &[(u16, [u8; 3])] = include!("hybrid_table.rs");
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ItemAttributes {
+    /// Strength, agility, intellect.
+    pub fixed: [u32; 3],
+    /// AGI/INT, STR/AGI, STR/INT, STR/AGI/INT.
+    pub hybrid: [u32; 4],
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct NativeConversion([u8; 3]);
+
+impl NativeConversion {
+    /// Resolve once per profile. No string lookup or allocation per item.
+    pub fn for_spec(spec: u16) -> Option<Self> {
+        let i = MASKS.binary_search_by_key(&spec, |row| row.0).ok()?;
+        Some(Self(MASKS[i].1))
+    }
+
+    /// The unsupported Mistweaver actor discards the universal stat in
+    /// 18428cd. Retain the diagnostic value but never infer a combat gain.
+    pub fn universal_supported(self) -> bool {
+        self.0.iter().any(|mask| mask & 8 != 0)
+    }
+
+    pub fn project(self, item: ItemAttributes) -> Option<[u32; 3]> {
+        let mut out = item.fixed;
+        for (attr, mut mask) in out.iter_mut().zip(self.0) {
+            while mask != 0 {
+                *attr = attr.checked_add(item.hybrid[mask.trailing_zeros() as usize])?;
+                mask &= mask - 1;
+            }
+        }
+        Some(out)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn converts_each_hybrid_component_at_most_once() {
+        assert_eq!(MASKS.len(), 40);
+        assert!(MASKS.windows(2).all(|pair| pair[0].0 < pair[1].0));
+        for &(id, [a, b, c]) in MASKS {
+            assert_eq!(a & b | a & c | b & c, 0);
+            assert!(a | b | c < 16);
+            assert_eq!(
+                NativeConversion::for_spec(id)
+                    .unwrap()
+                    .universal_supported(),
+                id != 270
+            );
+        }
+        assert_eq!(NativeConversion::for_spec(0), None);
+    }
+
+    #[test]
+    fn off_primary_stats_follow_the_actor_rules() {
+        let item = ItemAttributes {
+            fixed: [5, 6, 7],
+            hybrid: [1, 2, 4, 8],
+        };
+        let project = |spec| NativeConversion::for_spec(spec).unwrap().project(item);
+        assert_eq!(project(72), Some([19, 6, 7]));
+        assert_eq!(project(262), Some([5, 8, 20]));
+        assert_eq!(project(263), Some([5, 17, 11]));
+        assert_eq!(project(270), Some([5, 9, 11]));
+        assert_eq!(project(1480), Some([5, 6, 20]));
+        let too_large = ItemAttributes {
+            fixed: [u32::MAX, 0, 0],
+            ..item
+        };
+        assert_eq!(
+            NativeConversion::for_spec(72).unwrap().project(too_large),
+            None
+        );
+    }
+}
