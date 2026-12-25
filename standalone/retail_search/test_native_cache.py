@@ -89,3 +89,26 @@ class NativeCache(unittest.TestCase):
         before = cache.engine_id(self.path)
         self.path.write_bytes(b"engine2")
         self.assertNotEqual(before, cache.engine_id(self.path))
+
+    def test_repeat_requires_cache_hits_and_fresh_finalists(self):
+        import json
+        from .modern_trinkets import check_repeat
+
+        cold, warm = self.path.parent / "cold", self.path.parent / "warm"
+        cold.mkdir()
+        warm.mkdir()
+        for spec in (72, 251):
+            for stage in cache.PHASES | {"selected", "oracle"}:
+                name = f"trinkets-{spec}.{stage}.json"
+                score = dict(scores={"+": self.score}, simulations=1, cacheHits=0)
+                (cold / name).write_text(json.dumps(score))
+                if stage in cache.PHASES:
+                    score.update(simulations=0, cacheHits=1)
+                (warm / name).write_text(json.dumps(score))
+        self.assertEqual(len(check_repeat(cold, warm)), 16)
+        final = warm / "trinkets-72.selected.json"
+        original = json.loads(final.read_text())
+        for change in (dict(cacheHits=1, simulations=0), dict(scores={})):
+            final.write_text(json.dumps({**original, **change}))
+            with self.assertRaisesRegex(ValueError, "mismatch"):
+                check_repeat(cold, warm)
