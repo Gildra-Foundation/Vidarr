@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { archive, readMarket } from "../../../scripts/replay-auction-region.mjs";
 import { auditNecks, counts, catalogRestrictions } from "../../../scripts/replay-auction-necklaces.mjs";
-import { checkScaling } from "../../../scripts/replay-auction-necklace-combat.mjs";
+import { checkScaling, replayNecks } from "../../../scripts/replay-auction-necklace-combat.mjs";
 
 const region = readMarket();
 test("every neck lot has a unique realm receipt identity and one admission decision", () => {
@@ -37,4 +37,46 @@ test("every neck lot has a unique realm receipt identity and one admission decis
   assert.equal(Math.max(...levels.values()), 328);
   proof.configs[321]++;
   assert.throws(() => checkScaling(input, variants, proof), assert.AssertionError);
+});
+
+test("replay native shortlists for every admitted necklace at each distinct price", async () => {
+  const result = await replayNecks(region);
+  assert.deepEqual(
+    result.summary.map((s) => s.receipts),
+    [98, 461],
+  );
+  assert.equal(result.scores, 733);
+  assert.equal(result.failures, 0);
+  assert.deepEqual(
+    result.summary.flatMap((s) => s.ranks.map((r) => [r.thresholds, r.hits, r.first, r.keep])),
+    [
+      [47, 47, 47, 0],
+      [49, 49, 49, 5],
+      [140, 140, 135, 0],
+      [142, 142, 142, 13],
+    ],
+  );
+  assert.deepEqual(
+    result.sensitivity.map((s) => [s.lots, ...s.delta.map(Math.round)]),
+    [
+      [3, 4325, 1971],
+      [18, 5689, 3335],
+    ],
+  );
+  assert.equal(result.confirmation.length, 4);
+  assert.equal(result.decisions.length, 4);
+  assert.deepEqual(
+    result.confirmation.map((r) => r.retained),
+    [true, true, false, true],
+  );
+  assert.ok(result.confirmation.every((r) => !r.clear));
+  for (const d of result.decisions) {
+    assert.deepEqual(d.reasons, ["purchase_unresolved"]);
+    assert.equal(d.recommendations, 0);
+  }
+  for (const entry of result.summary)
+    for (const rank of entry.ranks) {
+      assert.equal(rank.shortlist.length, 5);
+      assert.ok(rank.thresholds > 0);
+    }
 });
