@@ -149,15 +149,22 @@ impl LevelTables {
         Ok(value.round() as i32)
     }
 
-    fn apply(&self, id: i32, s: &mut State, depth: u8) -> Result<(), LevelError> {
+    fn apply(
+        &self,
+        id: i32,
+        s: &mut State,
+        depth: u8,
+        visit: &mut impl FnMut(i32, i32, i32) -> Result<(), LevelError>,
+    ) -> Result<(), LevelError> {
         if depth >= 16 {
             return Err(LevelError::Unsupported);
         }
         for &[t, a, b, c, d] in self.bonuses.get(&id).ok_or(LevelError::UnknownBonus)? {
+            visit(t, a, b)?;
             match t {
                 3 => s.quality = a,
                 8 => s.required += a,
-                50 => self.apply(a, s, depth + 1)?,
+                50 => self.apply(a, s, depth + 1, visit)?,
                 49 | 51 => {
                     let &[curve, offset, base, era, required] =
                         self.configs.get(&a).ok_or(LevelError::MissingConfig)?;
@@ -224,7 +231,7 @@ impl LevelTables {
     }
     pub fn scale(&self, input: LevelInput<'_>) -> Result<ItemScaling, LevelError> {
         let template = *self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
-        self.scale_template(input, template)
+        self.scale_template(input, template, &mut |_, _, _| Ok(()))
     }
 
     /// The caller still needs to check usability, stats, effects, and enhancements.
@@ -233,6 +240,16 @@ impl LevelTables {
         weapons: &WeaponTables,
         input: LevelInput<'_>,
     ) -> Result<BareBudget, LevelError> {
+        self.budget_with(weapons, input, |_, _, _| Ok(()))
+    }
+
+    /// Stat allocations follow the exact same recursive, ordered traversal.
+    pub(crate) fn budget_with(
+        &self,
+        weapons: &WeaponTables,
+        input: LevelInput<'_>,
+        mut visit: impl FnMut(i32, i32, i32) -> Result<(), LevelError>,
+    ) -> Result<BareBudget, LevelError> {
         let template = *self.items.get(&input.item).ok_or(LevelError::UnknownItem)?;
         let Template {
             class,
@@ -240,7 +257,7 @@ impl LevelTables {
             inventory,
             ..
         } = template;
-        let scaling = self.scale_template(input, template)?;
+        let scaling = self.scale_template(input, template, &mut visit)?;
         let armor = ArmorInput {
             level: scaling.level.into(),
             quality: scaling.quality.into(),
@@ -273,6 +290,7 @@ impl LevelTables {
         &self,
         input: LevelInput<'_>,
         template: Template,
+        visit: &mut impl FnMut(i32, i32, i32) -> Result<(), LevelError>,
     ) -> Result<ItemScaling, LevelError> {
         let Template {
             level,
@@ -315,7 +333,7 @@ impl LevelTables {
         }
         sorted.sort_unstable();
         for &(_, id) in sorted.iter() {
-            self.apply(id, &mut s, 0)?;
+            self.apply(id, &mut s, 0, visit)?;
         }
         let bare = modern
             && sorted.is_empty()
