@@ -1,3 +1,4 @@
+import { confirmedTrinketSwap } from "./auctionTrinketPurchase";
 import { marketRingIdentity } from "./auctionGearRingMirrors";
 import { gearNumbers, numericField } from "./auctionGearCore";
 import type { AuctionGearContext } from "./auctionGearRunner";
@@ -151,6 +152,10 @@ export async function refineEnhancementLeaders(saved: AuctionEnhancementLeaders,
     if (confirmation.rows.length !== remaining.rows.length) throw new Error("invalid_simulation_result");
     control = confirmation.baseline;
     remaining = contenders(ranked(confirmation.rows),control);
+    if (!remaining.equipped && confirmedTrinketSwap(remaining.rows,confirmation.rows,control)) {
+      return {...saved,validUntil:0,stage:{...saved.stage,recommendations:[remaining.rows[0]],
+        comparablePurchases:undefined,reasons:[...(saved.stage.reasons ?? []),"trinket_order_unresolved"]}};
+    }
   }
   if (!remaining.rows.length) return;
   if (remaining.equipped || remaining.rows.length !== 1) {

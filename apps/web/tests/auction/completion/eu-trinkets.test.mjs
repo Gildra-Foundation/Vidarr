@@ -153,3 +153,120 @@ test("the guarded path selects five before loading exhaustive scores and confirm
     assert.equal(unequal, 12);
   }
 });
+import { verifyMarketCandidates } from "../../../lib/wow/auctionGearMarketFinal.ts";
+import { auctionGearPurchase } from "../../../lib/wow/auctionGearPlanner.ts";
+import { receiptChecker } from "../../../scripts/replay-auction-receipt.mjs";
+import { confirmedTrinketSwap } from "../../../lib/wow/auctionTrinketPurchase.ts";
+
+test("the verified market can settle the shopping list while leaving slot order open", async () => {
+  const engine = "SimulationCraft 1210-01 · 18428cd",
+    slots = ["TRINKET_1", "TRINKET_2"];
+  for (const plan of plans) {
+    const { checked, keys, finalists } = guardedPurchases(dir, plan);
+    const verified = trinketScores(dir, plan, "hybrid", keys);
+    for (const { realm, control, best } of finalists) {
+      const offers = plan.markets.find((m) => m.realm === realm).offers;
+      const check = receiptChecker(region.realms.get(realm).offers, region.prices);
+      const options = offers.flatMap((o) =>
+        slots.map((slotType) => ({
+          ...o,
+          id: [o.auctionId, slotType, o.variantKey].join(":"),
+          candidate: { ...o.candidate, slotType },
+        })),
+      );
+      const byId = new Map(options.map((o) => [o.id, o]));
+      const recommendations = best.map((row) => {
+        let i = 0;
+        const picks = row.keys.flatMap((k, j) =>
+          k ? [byId.get([row.auctions[i++], slots[j], k].join(":"))] : [],
+        );
+        return {
+          optionIds: picks.map((o) => o.id),
+          purchases: picks.map(auctionGearPurchase),
+          simulation: { engine, ...row.scores[0] },
+          configuration: {
+            ...row.configuration,
+            consumables: [],
+            slots: picks.map((o) => ({
+              slotType: o.candidate.slotType,
+              variantKey: o.variantKey,
+              enchantId: 0,
+              gemIds: [],
+            })),
+          },
+        };
+      });
+      const now = new Date().toISOString(),
+        profile = plan.input.profile,
+        budgetCopper = 12500000;
+      const context = {
+        profileFingerprint: profile,
+        market: { id: realm, sourceUpdatedAt: now },
+        specId: plan.input.spec,
+        currentBySlot: new Map(),
+        character: { region: "eu", level: 90 },
+        input: { budgetCopper, objective: "dps" },
+        async simulate(picks, signal, owned, mode) {
+          const key = slots
+            .map(
+              (slot, i) => picks.find((o) => o.candidate.slotType === slot)?.variantKey ?? control.split("+")[i],
+            )
+            .join("+");
+          const score = (mode === "confirm" ? verified : checked).get(key);
+          assert.ok(score, key);
+          return { ...score, engine, confidence: 95, iterations: mode === "confirm" ? 2000 : 750 };
+        },
+      };
+      const screened = {
+        candidates: { market: realm, profile, validUntil: 0, stage: { recommendations, reasons: [] } },
+        reasons: new Set(),
+      };
+      const decision = await verifyMarketCandidates(
+        context,
+        options,
+        screened,
+        new AbortController().signal,
+        async () => ({ prices: {}, fetchedAt: now, sourceUpdatedAt: now }),
+      );
+      if (control === "+") {
+        assert.equal(decision.recommendations.length, 0);
+        continue;
+      }
+      assert.deepEqual(decision.reasons, ["trinket_order_unresolved"]);
+      assert.equal(decision.recommendations.length, 1);
+      const [winner] = decision.recommendations;
+      assert.equal(winner.simulation.iterations, 2000);
+      assert.deepEqual(
+        winner.purchases.map((p) => p.itemId),
+        [245829, 245750],
+      );
+      const { itemsCopper, totalCopper } = winner.configuration;
+      assert.ok(
+        check({
+          budgetCopper,
+          result: { itemsCopper, totalCopper, purchases: winner.purchases, enhancement: winner },
+        }).exact,
+      );
+      const reverse = structuredClone(winner);
+      for (const p of [...reverse.purchases, ...reverse.configuration.slots])
+        p.slotType = slots[1 - slots.indexOf(p.slotType)];
+      const base = { ...winner.simulation, ...verified.get(control) };
+      const pair = [winner, reverse];
+      assert.equal(confirmedTrinketSwap(pair, pair, base), true);
+      for (const change of [
+        (r) => r.purchases[0].auctionId++,
+        (r) => r.purchases[0].quantity++,
+        (r) => r.configuration.consumables.push({}),
+        (r) => (r.simulation.iterations = 750),
+        (r) => (r.simulation.simcModelWarningV1 = true),
+        (r) => (r.configuration.slots[0].enchantId = 1),
+        (r) => (r.simulation.dps = base.dps),
+      ]) {
+        const changed = structuredClone(pair);
+        change(changed[1]);
+        assert.equal(confirmedTrinketSwap(changed, changed, base), false);
+      }
+      assert.equal(confirmedTrinketSwap(pair, [...pair, structuredClone(winner)], base), false);
+    }
+  }
+});

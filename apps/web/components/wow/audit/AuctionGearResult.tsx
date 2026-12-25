@@ -100,6 +100,9 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
       ? selected.key === recommended?.key && !selected.comparison.simcModelWarningV1 ? t("Рекомендуемый комплект", "Recommended loadout") : t("Выбранный комплект", "Selected loadout")
       : t("Подтверждённого улучшения нет", "No confirmed upgrade")}</h4>
     {selected.comparison.simcModelWarningV1 ? modelNotice : null}
+    {stage?.reasons?.includes("trinket_order_unresolved") && selected.key === recommended?.key ?
+      <p className={styles.note}>{t("Оба порядка аксессуаров дают прирост DPS. Разница между ними в пределах погрешности.",
+        "Both trinket orders improve DPS. The difference between them is within the margin of error.")}</p> : null}
     {stale ? <p role="status" className={styles.staleResult}>{t("Цены устарели. Обновите комплект перед покупкой.", "Prices are out of date. Refresh the loadout before buying.")}</p> : null}
     <dl className={styles.decisionMetrics}>
       <div data-auction-primary-cost><dt>{selected.totalCopper !== null ? t("Стоимость комплекта", "Loadout cost") : t("Стоимость вещей", "Equipment cost")}</dt>
