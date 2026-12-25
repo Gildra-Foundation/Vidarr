@@ -1,0 +1,27 @@
+diff --git a/engine/sim/sim.cpp b/engine/sim/sim.cpp
+index 46c4a15..c1eac46 100644
+--- a/engine/sim/sim.cpp
++++ b/engine/sim/sim.cpp
+@@ -2986,3 +2986,21 @@ void sim_t::register_actor_initializers()
+   register_actor_initializer( INIT_ACTOR_CREATE_ACTIONS, []( player_t* p ) {
+-    if ( p->validate_actor() )
++    // Two unsupported combat specializations can still initialize their own
++    // items for the worker's single-iteration, wait-only metadata report.
++    const auto item_probe = []( const player_t* actor ) {
++      if ( actor->specialization() != MONK_MISTWEAVER && actor->specialization() != PALADIN_HOLY )
++        return false;
++      const auto* slots = std::getenv( "GILDRA_VARIANT_REPORT_SLOTS" );
++      const auto& players = actor->sim->player_no_pet_list;
++      if ( !slots || actor->sim->iterations != 1 || actor->sim->max_time != timespan_t::from_seconds( 1 ) )
++        return false;
++      const auto names = util::string_split<util::string_view>( slots, "," );
++      if ( names.size() != players.size() )
++        return false;
++      for ( size_t i = 0; i < players.size(); ++i )
++        if ( players[ i ]->name_str != fmt::format( "gildra_variant_{}", i ) ||
++             players[ i ]->action_list_str != "wait,sec=1" || util::parse_slot_type( names[ i ] ) == SLOT_INVALID )
++          return false;
++      return true;
++    };
++    if ( item_probe( p ) || p->validate_actor() )
+       p->create_actions();

@@ -8,7 +8,7 @@ RUN apt-get update \
 WORKDIR /src/simc
 COPY infra/simc/gear-metadata.patch infra/simc/batch-initialization.patch infra/simc/auction-armor-reads.patch /tmp/
 FROM simc-toolchain AS simc-build
-COPY infra/simc/modern-base.patch infra/simc/market-tuning.patch /tmp/
+COPY infra/simc/modern-base.patch infra/simc/market-tuning.patch infra/simc/item-probes.patch /tmp/
 ARG SIMC_REF
 RUN git init \
     && git remote add origin https://github.com/simulationcraft/simc.git \
@@ -16,7 +16,7 @@ RUN git init \
     && git checkout --detach FETCH_HEAD \
     && git apply --check /tmp/gear-metadata.patch /tmp/batch-initialization.patch /tmp/auction-armor-reads.patch \
     && git apply /tmp/gear-metadata.patch /tmp/batch-initialization.patch /tmp/auction-armor-reads.patch \
-    && git apply /tmp/modern-base.patch /tmp/market-tuning.patch \
+    && git apply /tmp/modern-base.patch /tmp/market-tuning.patch /tmp/item-probes.patch \
     && make -C engine release -j4 SC_NO_NETWORKING=1
 
 # Restrict spell indexing and the profile-guided layout to a separate
