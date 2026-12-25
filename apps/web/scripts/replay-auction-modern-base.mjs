@@ -8,7 +8,8 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import { archive, readMarket } from "./replay-auction-region.mjs";
 import { counts } from "./replay-auction-necklaces.mjs";
 import { trinketPlan } from "./replay-auction-trinkets.mjs";
-import { shortlist, trinketScores, trinketTrial } from "./replay-auction-trinket-combat.mjs";
+import { rankRings } from "./replay-auction-ring-combat.mjs";
+import { distinctBand, shortlist, trinketScores, trinketTrial } from "./replay-auction-trinket-combat.mjs";
 import { distinctFinalists, compareTrinketDecisions } from "./replay-auction-trinket-finalists.mjs";
 
 const specs = [72, 251];
@@ -184,6 +185,58 @@ function compareScaledLots(plan, previous, trace, screen) {
   };
 }
 
+// Rebuild the eligible market after excluding inverted tuning ranges. Reuse
+// only measurements from the corresponding phase of M37/M38. Never fill
+// missing shortlist scores with the exhaustive branch.
+async function serviceComparison(root, market, spec, baseline, previous, trial, screen, confirmed) {
+  const plan = trinketPlan(market, baseline, spec, root, 1250, "service");
+  assert.equal(plan.prior, previous.prior);
+  const old = trinketTrial(baseline, previous);
+  const checked = new Map(trial.checked);
+  for (const [k, v] of old.checked) {
+    if (checked.has(k)) assert.deepEqual(checked.get(k), v);
+    checked.set(k, v);
+  }
+  const scores = new Map(confirmed);
+  for (const stage of ["selected", "oracle"]) {
+    for (const [k, v] of trinketScores(baseline, previous, stage, old[stage].keys)) {
+      if (scores.has(k)) assert.deepEqual(scores.get(k), v);
+      scores.set(k, v);
+    }
+  }
+  const { expanded, guard, fill } = distinctBand(plan, screen);
+  const measured = new Map(
+    [...guard, ...fill].map((k) => {
+      assert.ok(checked.has(k), k);
+      return [k, checked.get(k)];
+    }),
+  );
+  const selected = distinctFinalists(plan, expanded, measured, true);
+  const { scenarios } = shortlist(plan, screen, true);
+  const oracle = distinctFinalists(plan, scenarios, trial.full, false);
+  const ranking = rankRings(scenarios, trial.full);
+  for (const [stage, finalists] of [
+    ["selected", selected],
+    ["oracle", oracle],
+  ]) {
+    const available = new Set([...trial[stage].keys, ...old[stage].keys]);
+    for (const k of finalists.keys) assert.ok(available.has(k) && scores.has(k), k);
+  }
+  return {
+    counts: counts(plan.lots),
+    states: plan.input.keys.length + plan.extra.length,
+    options: plan.markets.reduce((n, m) => n + m.options, 0),
+    distinct: distinctHits(plan, screen, trial.full),
+    thresholds: ranking.results.map(({ direct, guarded, thresholds }) => [direct, guarded, thresholds]),
+    decisions: await compareTrinketDecisions(
+      market,
+      plan,
+      { selected, oracle, ranking, checked: measured, full: trial.full },
+      scores,
+    ),
+  };
+}
+
 export async function auditModern(root, dir, baseline, scaled = false) {
   const market = readMarket(root);
   const reports = [];
@@ -251,7 +304,12 @@ export async function auditModern(root, dir, baseline, scaled = false) {
     reports.push({
       spec,
       changed,
-      ...(scaled ? { scaled: compareScaledLots(plan, previous, trace, short) } : {}),
+      ...(scaled
+        ? {
+            scaled: compareScaledLots(plan, previous, trace, short),
+            service: await serviceComparison(root, market, spec, baseline, previous, trial, short, confirmed),
+          }
+        : {}),
       ...(baseline ? { tarot: verifyTarot(dir, plan, short, trace) } : {}),
       gaps: driverGaps(market, plan, read(dir, "trinkets-" + spec + ".effects.json")),
       distinct: distinctHits(plan, short, trial.full),
