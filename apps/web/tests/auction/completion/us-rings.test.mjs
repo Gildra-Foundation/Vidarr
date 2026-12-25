@@ -124,3 +124,23 @@ test("an independent 2000-iteration run distinguishes two missed purchases from 
     ),
   );
 });
+test("five distinct bare purchases improve coverage but do not recover both misses without expanded checks", async () => {
+  const { distinctTrial } = await import("../../../scripts/replay-auction-ring-distinct.mjs");
+  const { ranking, confirmed, missing } = distinctTrial(plan, dir);
+  assert.deepEqual([ranking.keys.length, missing.length], [69, 13]);
+  for (const [k, v] of measurements(dir + "/distinct", plan, "confirm", missing)) confirmed.set(k, v);
+  const results = compareRings(ranking, confirmed);
+  assert.equal(
+    results.reduce((n, r) => n + r.direct, 0),
+    66,
+  );
+  assert.equal(
+    results.reduce((n, r) => n + r.guarded, 0),
+    104,
+  );
+  assert.deepEqual(
+    results.filter((r) => !r.samePurchase).map((r) => r.realm),
+    [127, 1151],
+  );
+  assert.ok(results.every((r) => r.groupMatch));
+});
