@@ -128,9 +128,9 @@ class DiverseShortlist:
         return sorted(chosen, key=lambda x: x[0])
 
 
-def scored(folder):
+def scored(folder, scores=None):
     previous = None
-    with (folder / "scores.txt").open() as f:
+    with (scores or folder / "scores.txt").open() as f:
         for key, row in receipts(folder / "rust.candidates.jsonl"):
             spec = row["name"].split(".")[1]
             if spec != previous:
@@ -144,10 +144,10 @@ def scored(folder):
             raise ValueError("trailing scores")
 
 
-def select(folder, output, diverse=False):
-    # No combat results, reference or comparison data are inputs.
+def select(folder, output, diverse=False, scores=None):
+    # No target purchase DPS is used in selection.
     groups = defaultdict(DiverseShortlist if diverse else Shortlist)
-    for key, row, ratio in scored(folder):
+    for key, row, ratio in scored(folder, scores):
         groups[key[:2]].offer(row, ratio)
     with output.open("w") as out:
         for (name, realm), group in sorted(groups.items()):
@@ -193,7 +193,7 @@ class Comparison:
         ]
 
 
-def report(folder, root, cache, output, mode, diverse=False):
+def report(folder, root, cache, output, mode, diverse=False, scores=None):
     minima, requests = audit(folder)
     by_slot = {
         (c["spec"], c["key"], c["slot"]): c for c in cases(root, requests.values())
@@ -216,7 +216,7 @@ def report(folder, root, cache, output, mode, diverse=False):
     def verify(row):
         return score(proof(job_for(by_slot, row, row["purchases"])))
 
-    for key, row, ratio in scored(folder):
+    for key, row, ratio in scored(folder, scores):
         if mode != "all" and row["total"] != minima[key]:
             continue
         if (
@@ -287,6 +287,7 @@ if __name__ == "__main__":
             cmd.add_argument(key, type=lambda s: Path(s).resolve())
         if fn in (select, report):
             cmd.add_argument("--diverse", action="store_true")
+            cmd.add_argument("--scores", type=Path)
         if fn == report:
             cmd.add_argument(
                 "--mode",
