@@ -173,47 +173,7 @@ func runSocketStreams(t *testing.T, followup bool) {
 					t.Parallel()
 					input := ownedGemInput(t, actor, id)
 					input.Precision = run.precision
-					e := SimCEngine{binary: binary, auctionBinary: binary}
-					temp := t.TempDir()
-					profile, err := e.profileForInput(input, temp)
-					if err != nil {
-						t.Fatal(err)
-					}
-					report := filepath.Join(temp, "result.json")
-					args := e.arguments(input, report, profile)
-					if args == nil {
-						t.Fatal("invalid combat input")
-					}
-					var params []string
-					for _, arg := range args {
-						if !strings.HasPrefix(arg, "seed=") && !strings.HasPrefix(arg, "iterations=") {
-							params = append(params, arg)
-						}
-					}
-					params = append(params, fmt.Sprintf("seed=%d", run.seed), fmt.Sprintf("iterations=%d", run.iterations))
-					ctx, cancel := context.WithTimeout(context.Background(), 180*time.Second)
-					defer cancel()
-					cmd := exec.CommandContext(ctx, binary, params...)
-					cmd.Dir = filepath.Dir(profile)
-					stderr := new(bytes.Buffer)
-					cmd.Stderr = stderr
-					if err := cmd.Run(); err != nil {
-						t.Fatalf("%v %s", err, stderr)
-					}
-					warning, err := auctionStderrWarning(stderr.Bytes())
-					if err != nil || warning {
-						t.Fatalf("invalid model %v %s", err, stderr)
-					}
-					data, err := os.ReadFile(report)
-					if err != nil {
-						t.Fatal(err)
-					}
-					n := run.iterations
-					result, err := parseSimulationBatchBudgets(input, data, 1, n, n, false)
-					if err != nil {
-						t.Fatal(err)
-					}
-					scores[i] = result[0]
+					scores[i] = independentAuctionMeasurement(t, binary, input, run.seed, run.iterations)
 				})
 			}
 		})
@@ -236,4 +196,49 @@ func runSocketStreams(t *testing.T, followup bool) {
 			t.Fatal(err)
 		}
 	}
+}
+
+func independentAuctionMeasurement(t *testing.T, binary string, input SimulationInput, seed, iterations int) batchMeasurement {
+	t.Helper()
+	e := SimCEngine{binary: binary, auctionBinary: binary}
+	temp := t.TempDir()
+	profile, err := e.profileForInput(input, temp)
+	if err != nil {
+		t.Fatal(err)
+	}
+	report := filepath.Join(temp, "result.json")
+	args := e.arguments(input, report, profile)
+	if args == nil {
+		t.Fatal("invalid combat input")
+	}
+	var params []string
+	for _, arg := range args {
+		if !strings.HasPrefix(arg, "seed=") && !strings.HasPrefix(arg, "iterations=") {
+			params = append(params, arg)
+		}
+	}
+	params = append(params, fmt.Sprintf("seed=%d", seed), fmt.Sprintf("iterations=%d", iterations))
+	ctx, cancel := context.WithTimeout(context.Background(), 180*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, binary, params...)
+	cmd.Dir = filepath.Dir(profile)
+	stderr := new(bytes.Buffer)
+	cmd.Stderr = stderr
+	if err := cmd.Run(); err != nil {
+		t.Fatalf("%v %s", err, stderr)
+	}
+	warning, err := auctionStderrWarning(stderr.Bytes())
+	if err != nil || warning {
+		t.Fatalf("invalid model %v %s", err, stderr)
+	}
+	data, err := os.ReadFile(report)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := iterations
+	result, err := parseSimulationBatchBudgets(input, data, 1, n, n, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return result[0]
 }

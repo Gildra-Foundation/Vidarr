@@ -251,10 +251,11 @@ func emptyNeckInput(t *testing.T, fixture eversongInput, actor SimulationInput) 
 	return empty
 }
 
-func TestRegionConfirmation(t *testing.T) { confirmRegionalScores(t, "region") }
-func TestNeckConfirmation(t *testing.T)   { confirmRegionalScores(t, "neck") }
+func TestRegionConfirmation(t *testing.T) { confirmRegionalScores(t, "region", false) }
+func TestNeckConfirmation(t *testing.T)   { confirmRegionalScores(t, "neck", false) }
 
-func confirmRegionalScores(t *testing.T, name string) {
+func TestNeckIndependent(t *testing.T) { confirmRegionalScores(t, "neck", true) }
+func confirmRegionalScores(t *testing.T, name string, independent bool) {
 	binary, dir := os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_REGION_REPLAY")
 	if binary == "" || dir == "" {
 		t.Skip("requires prepared regional finalists and native SimC")
@@ -295,6 +296,10 @@ func confirmRegionalScores(t *testing.T, name string) {
 					t.Fatal("unknown configuration")
 				}
 				input.Precision = auctionConfirmPrecision
+				if independent {
+					scores[i] = independentAuctionMeasurement(t, binary, input, 1729012800+i, 10000)
+					return
+				}
 				score, err := engine.Simulate(context.Background(), input)
 				if err != nil {
 					t.Fatal(err)
@@ -316,6 +321,9 @@ func confirmRegionalScores(t *testing.T, name string) {
 	data, err := json.Marshal(out)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if independent {
+		name += ".independent"
 	}
 	if err = os.WriteFile(filepath.Join(dir, name+".confirm.json"), data, 0600); err != nil {
 		t.Fatal(err)
