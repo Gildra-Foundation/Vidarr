@@ -1,0 +1,1002 @@
+index,commit,category,subject
+1,6c55ab9,M,Fury: Record the Mountain Thane prototype and Elkardia benchmarks
+2,39d8357,M,Fury: Compare gear rankings with SimC across 40 loadouts
+3,b480515,S,Fury: Refine Bloodbath queue timing and validate DPS gains for 37 swaps
+4,88cef88,R,"Fury: Extract level 81 talent trees, ranks, spellbook and linked effects from SimC"
+5,5db9118,R,"Fury: Define events and formulas for talents, both hero trees, spellbook and runes"
+6,13cba28,R,Fury: Compile 177 rule variants to Rust and validate inputs and references
+7,e04d463,R,Fury: Handle the second Bladestorm variant and Thunder Blast modifiers
+8,8723907,R,Fury: Verify 19 Elkardia coefficients and seven hero tree modifiers against SimC
+9,1c48bec,R,Fury: Export a searchable catalog and per-rank CSV
+10,e59de08,R,Fury: Normalize CSV line endings for Git diffs
+11,332c767,R,Fury: Compute rage costs and timings from haste and charge categories
+12,a280912,M,"Fury: Document experiment history, validation procedure and model limitations"
+13,8b8d195,R,Fury: Recheck three baseline profiles with independent seeds
+14,42bdbb1,M,"Fury: Record errors for Elkardia, MID1 and MID2 after the Bloodbath fix"
+15,4a8e80a,R,Fury: Generate typed formula calls without string lookups in the combat loop
+16,0d71e85,M,"Fury: Use catalog damage, resource and timing formulas in Mountain Thane"
+17,270777b,R,"Fury: Read hero tree, equipment and runes from the precombat snapshot"
+18,64055ed,S,"Fury: Implement single-target Slayer with procs, dual wielding and MID set bonuses"
+19,c4e152a,S,"Fury: Test Slayer priorities, shared hand cooldown and set bonus changes"
+20,57e0506,S,Fury: Validate actions from both rotations against SimC
+21,369124a,S,Fury: Replay simulations offline and verify damage totals by action
+22,218f2ff,S,"Fury: Record rotation benchmarks for Elkardia, MID1 and MID2"
+23,6f693ba,S,Fury: Benchmark both rotations separately from profile preparation
+24,f1eebdf,S,Fury: Record simulation and preparation times for three profiles
+25,1fabc7b,M,Fury: Cache item effects and evaluate prepared loadouts without SimC
+26,fca7717,R,"Fury: Test starting stats, cache versions and gear swaps"
+27,3c4746b,M,Fury: Separate SimC references from offline speed and DPS measurements
+28,2cb6c32,M,Fury: Verify cached inputs and damage totals on replay
+29,4ca936d,M,Fury: Record offline performance and DPS errors for three profiles
+30,046284c,R,"Fury: Fix Hunt, jewelry and Venomcursed penalty scaling"
+31,a0bf3b4,M,"Fury: Account for rune stacks, overlapping buffs, armor and hasted Rend ticks"
+32,5454bcd,M,Fury: Separate new runs from baseline reports and change random seeds
+33,74abaa1,M,Fury: Document error sources and repeat DPS and performance checks
+34,ff15176,M,"Fury: Compare loadouts, upgraded rings and close finalists"
+35,d3644b7,R,Fury: Measure DPS gain errors and compare rankings against SimC uncertainty
+36,538516f,R,Fury: Retest close Elkardia and MID2 pairs with independent samples
+37,59cdf67,M,Fury: Record gain errors and gear choices across 33 loadouts and retest finalists
+38,9797170,M,Fury: Model changing Rite ratings and apply Frenzy before computing haste
+39,0832ad3,M,Fury: Prepare 351 loadouts and run SimC and two Rust versions independently
+40,3883c83,M,"Fury: Validate gain errors, finalists and both weapon swaps"
+41,fa49a23,R,Fury: Isolate weapon effects with fixed rings and retest outliers
+42,965919e,M,Fury: Record the 351-loadout sweep and repeat finalist and outlier tests
+43,c2c1fa0,M,Docs: Update Fury experiment references after correcting Git attribution
+44,535c470,M,Fury: benchmark a Rust top-five shortlist against a full SimC search
+45,b8b8d61,R,"Fury: audit top-five selection, SimC rechecks and elapsed times"
+46,1b01c12,M,Fury: record hybrid search timings and verified winners for 351 loadouts
+47,c216ff0,R,"Retail: extract talent entries, rank curves and spell effects for all 40 specializations"
+48,415f74e,R,Retail: resolve hero access through tree selectors and retain mastery flags
+49,c5019c8,R,Retail: evaluate ranked talent and spell effects in Rust without SimC
+50,91c800e,R,Retail: infer fractional and time units from direct SimC talent reads
+51,53eb034,R,Retail: publish searchable rank formulas and per-spec coverage
+52,e012c15,R,"Fury: compose Enrage, cooldown reset and damage terms from ranked talents"
+53,e4a38e6,R,"Document Retail formula coverage, limitations and combat validation steps"
+54,ff07c32,R,Fury: apply the Spite passive override after rank scaling
+55,f44313a,S,Add a phase-based combat timeline with independent actors and event metrics
+56,ac17e7d,R,Fury: precompute direct strikes and validate both hands against live SimC traces
+57,3f003b9,M,Fury: propagate Enrage probabilities on the shared encounter timeline
+58,fd748a4,M,"Document encounter timing, state ownership and metric boundaries"
+59,6bcac14,S,Record Fury two-action DPS checks against 30000 simulated fights
+60,bf44aca,R,"Compile cooldowns, charges, aura durations and global cooldowns for all Retail spells"
+61,03f6cf2,S,Track extended periodic effects without restarting their tick cadence
+62,0b98c94,M,"Prepare Fury hand power, crit, mastery and hasted timers from combat inputs"
+63,a8c46af,R,Capture seven independent SimC references for Reckless Abandon and stat changes
+64,21a4710,R,Resolve critical bonus modifiers only for affected spell IDs
+65,2bdd309,S,"Fury: model Reckless Abandon, Enrage uptime and dynamic Bloodbath ticks"
+66,ef19a63,S,Evaluate independent combat inputs in deterministic parallel batches
+67,a3ba80a,M,Benchmark hybrid ranking on unseen equal-budget secondary stat permutations
+68,cde61f6,M,"Report Fury damage, buff uptime and upgrade errors across seven scenarios"
+69,8be522b,M,"Record matched Fury finalists, stat delta accuracy and end-to-end search times"
+70,ac3a8fb,R,Predefine the sequential SimC finalist protocol and held-out rating grid
+71,1fd6017,R,Pool independent SimC batches and narrow close finals with adjusted confidence checks
+72,ca58ec1,R,Normalize SimC population variance before pooling and check returned seeds
+73,9ff75fc,R,Compare adaptive and fixed SimC finals on the three cached Fury gear grids
+74,31d361d,R,Verify adaptive selection on a held-out equal-budget rating grid
+75,35ba667,R,"Replay normalized finalist samples and audit shortlist, seeds and stopping decisions"
+76,3a5ebc7,R,"Record matched adaptive and fixed SimC winners for Elkardia, MID1 and MID2"
+77,fea3741,R,Save the held-out rating search with both SimC verification budgets
+78,1b49da0,S,Give each Monte Carlo trial a reproducible stream independent of worker assignment
+79,2c45313,R,Compile unambiguous resource costs and delayed spell triggers from Retail data
+80,3fedbf1,S,Separate Fury action scheduling from shared hit and uptime resolution
+81,d2300f3,R,Capture resource and damage references for a Fury rotation with Rampage
+82,74ee2f7,S,Fury: simulate weapon swings and rage while integrating Enrage and delayed Rampage hits
+83,99db8d5,M,Report adaptive verification costs separately from hybrid search speed
+84,eeb8220,S,Document rage-loop validation and remaining Retail acceptance checks
+85,7e1db88,R,Freeze a mixed-weapon Fury search grid and cache static weapon inputs
+86,2af0b8d,S,Accumulate reproducible Monte Carlo means and standard errors without retaining trajectories
+87,82c430f,R,Route prepared candidates through a shared top-five search with full fallback
+88,b49a5e9,S,Score weapon permutations and secondary ratings with the Fury rage loop
+89,a101bf5,M,Connect cached Fury weapon scoring to adaptive and exhaustive verification
+90,7ba3107,R,Extract default action lists and expose missing policies across all Retail specs
+91,bdc2c32,R,Compile numeric SimC conditions with prebound inputs and lazy boolean evaluation
+92,c3ffbbf,M,"Replay Fury screening errors, hand choices and all three finalist decisions"
+93,e4b795d,R,Check numeric expression syntax across all exported Retail priority lists
+94,d36f8af,M,"Bind priority lists, variable assignments and conditional action branches before combat"
+95,9a78db7,R,Probe missing DPS lists and distinguish profile-dependent output from unsupported actors
+96,ed32dab,M,Bind action-local operands and skip unavailable skills before evaluating their conditions
+97,f5c9bf8,S,Drive the Fury rage simulation from the shared priority evaluator and its SimC control profile
+98,79f121c,M,Record priority coverage and mixed-weapon search limits in the Retail plan
+99,749629a,R,Capture category and internal cooldowns with unpadded SimC field names
+100,546708b,R,Expose raw proc percentages and distinct cooldown timers to Rust
+101,388fd3c,S,"Track shared charges, sequential recharge and partial refunds on the combat clock"
+102,fdb94fe,R,Capture ten independent SimC baselines for Fury charge and reset talents
+103,317776c,S,"Resolve Fury charge procs, Enrage-dependent refunds and queued strikes in priority order"
+104,94b630b,R,Freeze a held-out mixed-weapon search for the three charge talents
+105,6134a11,S,"Compare charge talent damage, casts, rage and buff uptime against SimC"
+106,45b8113,M,Pass selected talent entries to both screening engines and audit paired search grids
+107,07e54b8,R,Specify an independent tie check before exhaustive finalists are known
+108,ee6b5ea,R,Measure independent confidence intervals for close gear finalists
+109,e96dbed,S,Replay 46 observed SimC cooldown events across shared Fury attacks
+110,6f1977f,R,Archive the untouched 96-candidate gear search and independent finalist samples
+111,b5f10f6,S,Separate Monte Carlo seed sensitivity from the original ranking benchmark
+112,6e18c19,M,Report the resolved finalist gap and comparable fixed-budget search cost
+113,27b15c0,R,Capture Slayer priority references restricted to the charge control action set
+114,9e56885,M,Document the independent high-sample diagnostic without replacing screening measurements
+115,2698aca,S,Use observed Enrage expiry and live Slayer priorities for the Fury control loop
+116,e6376f0,R,Record Whirlwind casts and damage in six Slayer priority comparisons
+117,fa32c57,S,Schedule Whirlwind hand impacts and apply empowered rage gains in Slayer priorities
+118,69be910,M,Document conditional Enrage decisions and verified Slayer action coverage
+119,0149f6f,M,Track real proc rates with capped bad-luck protection and internal cooldowns
+120,39f8477,S,Expose fixed-duration boss health across combat phase boundaries
+121,b6e8643,R,"Compile ranged costs, stack limits and base real proc rates from Live spell data"
+122,9b91a5f,R,Capture paired Execute hand damage and rage references for six Fury builds
+123,e886309,R,Freeze an independent 144-set gear search with Execute and Sudden Death
+124,65ecf72,S,"Resolve Execute health gates, rage, both hands and Sudden Death in Slayer combat"
+125,e1b1284,S,"Verify Execute damage, resource conservation and proc uptime across twelve cases"
+126,347d904,M,Run the same Execute priority list in candidate scoring and independent SimC searches
+127,8d40692,R,Replay independent tie diagnostics for both Fury searches
+128,bac5944,M,Document Execute mechanics and independent Fury control errors
+129,52419b0,R,Distinguish elapsed time ratios from resolved winner agreement in Fury audits
+130,27f8824,M,Share Fury bleed preparation and dynamic tick multipliers
+131,7787fdc,M,Reuse a single weapon-only Slayer fixture across talent controls
+132,6c17d2d,S,"Resolve Odyn’s Fury synchronous weapon hits, Enrage and periodic damage"
+133,75f6f88,M,Record agreement on all 72 weapon pairs and five finalists in the Execute holdout
+134,7ae715e,R,Confirm the Execute finalist gap and account for tie resolution time
+135,1777796,R,Capture direct and periodic Odyn damage in eight independent SimC controls
+136,f3f71be,S,"Validate both Odyn weapon hands, bleed cadence and damage in short and long fights"
+137,9ba3e20,S,Check reproducibility of archived Rust scores without launching SimC
+138,7f58ab9,S,Recheck the original Fury grid after queue changes and verify its revised shortlist
+139,679b35b,R,Resolve the updated baseline tie with fresh independent SimC samples
+140,a9ed5ec,S,Schedule fixed-count periodic hits independently of class action locks
+141,fdbcb45,R,"Capture Bladestorm, Storm Bolt and Slayer talent controls across two fight lengths"
+142,9de2ce6,M,Calibrate increasing proc probabilities from mean rates and exclude attempts during cooldown
+143,13d6273,R,Resolve granted hero starter talents from specialization data
+144,4e1acfd,R,Include the automatic Slayer strike count and Executioner uptime in reference data
+145,7df252e,R,Define a 192-set holdout for the expanded Slayer rotation before scoring
+146,052835a,R,Extract Live missile velocities for 167 spells and expose them in Rust
+147,dcb512b,S,"Simulate Bladestorm, Storm Bolt and Slayer procs in the Fury priority loop"
+148,63dc5fd,S,"Compare both Bladestorm hands, projectile hits and Slayer strikes with SimC"
+149,622d54f,M,Score and verify the full controlled Slayer list across 192 weapon and rating configurations
+150,8005644,R,Split close SimC finals across idle workers without changing the combat budget
+151,e9852eb,R,Specify equal-budget comparisons for splitting the final pair across workers
+152,33e9cec,R,Benchmark and replay equal-budget SimC runs for three close Fury pairs
+153,10a4c91,M,Specify a paired replay and independent noise check after the timer update
+154,f1a2da5,S,"Track asynchronous aura stacks, overflow expirations and active time"
+155,bdfe51a,M,Archive the 192-set Slayer search and quantify the unresolved top pair
+156,372a24b,R,Index class and active hero starter grants and audit all 80 specialization trees
+157,108e0fe,R,Verify the Slayer holdout leader with a fresh 80000-fight pair comparison
+158,58ab906,R,Report final-pair runtime and winner agreement with four SimC processes
+159,3c5bfd4,S,Round hasted periodic intervals to match Live Bladestorm impact times
+160,dd66827,S,Advance independent Executioner timers and compare observed buff uptime
+161,25b4952,R,Document optional SimC final splitting and audit behavior
+162,f3e0f64,S,Recheck the Slayer ranking at two sample sizes after timer corrections
+163,0ad98cc,S,"Document Slayer combat mechanics, trace checks and residual DPS bias"
+164,a33131e,R,Capture twelve independent Slayer talent references including Execute and Reap the Storm
+165,4c61984,S,"Model Show No Mercy, Overwhelming Blades, Imminent Demise and Reap the Storm in Fury combat"
+166,a01d7d6,M,Define unseen Slayer gear permutations and audit split finalist checks
+167,aac9785,M,Validate the Execute child name emitted by SimC for Reap the Storm
+168,8d07cc0,R,Traverse nested SimC actions when checking Slayer procs
+169,7a3bac9,R,Measure normalized gear gains and separate screening losses from unresolved finals
+170,a9ae908,R,Capture paired Live damage sources for the Fury-specific Slayer’s Malice mask
+171,2d9d02c,R,Record accepted and rejected talent strings from 94 bundled SimC raid profiles
+172,0e8d03d,S,"Pin Slayer damage ordering, expiry boundaries and hasted pulse rounding"
+173,392d46b,R,Apply the Fury mask of Slayer's Malice to both hands at build time
+174,0894910,M,Report Slayer controls and the independent 144-set hybrid search
+175,983b2cb,R,Reimport both hero starter exports for every specialization in Live SimC
+176,c0779d5,R,Decode Retail talent loadouts in Rust with ordered tiers and active hero selection
+177,06b9e99,R,Import numeric Omnium selections and inspect the three Vidarr Fury builds offline
+178,ab32956,S,Reproduce Storm Bolt target snapshots and retain the prior 192-set baseline
+179,541fc80,R,Capture six native Fury opening references without a SimC action override
+180,b9b1f0b,R,Document loadout compatibility checks and unsupported profile fields
+181,47a43b4,S,Distinguish Storm Bolt launches from impacts at the encounter cutoff
+182,32e2681,R,Share player area scaling with split damage and soft and global target caps
+183,6946f7e,R,Capture Bladestorm pulse damage and rage across seven Live target counts
+184,045b84d,R,Extend both cutoff samples to forty thousand combats without changing seeds
+185,80657a6,S,"Run the Human Slayer opener with precombat stance, Charge and projectile accounting"
+186,60db8da,S,Document native Fury pull timing and cutoff validation
+187,e615a1a,S,Resolve Bladestorm sweeps per enemy with persistent Overwhelmed timers
+188,0154661,M,Describe target scaling and the scope of the multi-enemy Bladestorm checks
+189,5511b4d,S,Consume Opportunist after both Raging Blow and Crushing Blow hands resolve
+190,d8134d8,R,Capture ten native SimC references for background attacks and Opportunist
+191,0cecaaa,S,Use one explicit Slayer test builder for native and restricted action lists
+192,3f50b12,S,Run Unhinged attacks before odd Bladestorm sweeps and share Bloodbath effects
+193,2abbff4,M,Benchmark a disjoint 150-second gear grid with the native Slayer opener
+194,6cabe97,S,Preserve swing and charge progress across haste transitions with Live rounding
+195,fdff898,M,Record the 144-set native search and resolve the two finalists independently
+196,497cfd4,S,Verify Bladestorm across two add waves with reused SimC enemy names
+197,934c8c6,S,Model Overwhelming Rage and Frothing Berserker with overflow and refund controls
+198,2e5de16,S,Isolate Opportunist on paired combat paths and document rare bleed variance
+199,dc99393,S,"Apply Violent Euphoria to swings, recharge, GCD and Sudden Death after Bladestorm"
+200,c1e2bd6,M,Check haste and rage talents together at independent durations and ratings
+201,b3d6ddc,S,Keep an auto attack due at the instant a haste buff expires
+202,cc5e7ee,M,"Document Slayer timing, resource checks and unresolved gear search criteria"
+203,a02175f,S,Preserve the final pulse deadline when haste changes mid-channel
+204,15063e6,R,Capture twelve native Slayer references for overlapping haste windows
+205,5023749,S,Adjust Bladestorm intervals and odd Unhinged attacks across haste transitions
+206,019bc02,S,Track asynchronous Frenzy stacks and sample Enrage expiry when haste drives the rotation
+207,f07cd95,S,Cache only cooldown and proc rate per Execute haste combination
+208,2b6d5b6,M,Define a disjoint 120-second native gear search with three haste effects
+209,550ee74,R,Bound DPS loss among independently confirmed finalists without declaring noisy wins
+210,bf29c31,S,"Document haste ordering, Unhinged ticks and twelve Slayer controls"
+211,291f1a9,S,Queue overlapping delayed impacts without dropping simultaneous hits
+212,446d0bf,M,Report the 144-set haste search and retain both statistically plausible leaders
+213,18a0dce,R,Extract Live rating coefficients and diminishing return curves for level 90
+214,2ed5880,S,Preserve pending Rampage hits across short global cooldowns
+215,3193203,R,Share racial rounding and rating conversion between Fury searches and controls
+216,51a58e4,R,"Capture native controls for Fresh Meat, Focus in Chaos and Surge of Adrenaline"
+217,f2a66dd,R,Verify paired rating changes across 38 Live specs and record two unsupported actors
+218,39e9f58,S,Apply Fresh Meat to the first qualifying hit and subsequent Enrage rolls
+219,42796eb,S,Resolve Focus in Chaos hit tables and Surge of Adrenaline swing changes
+220,b2b60d1,S,Check native swing damage and uptime for individual and combined Fury talents
+221,187d9f9,S,Exercise the combined Fury rotation through secondary rating breakpoints
+222,762b025,R,"Explain shared rating units, validation coverage and unsupported Live specs"
+223,76c6965,M,Correct the combined resource controls for rounded Human ratings
+224,237d928,M,"Record the verified Fury effects, rating coverage and next MID2 checks"
+225,7f68434,S,Preserve rolling damage and partial pandemic ticks in the combat scheduler
+226,7f96c29,R,Capture isolated and combined Fury bleed references from SimulationCraft
+227,f9bff4c,R,Compile periodic leech damage from AP and SP coefficients across classes
+228,b607915,S,"Model Cold Steel, Bloodborne and rolling Deep Wounds in Slayer combat"
+229,4c40bee,M,Define an independent 144-set weapon and rating search with Fury bleeds
+230,bf21b0b,M,Report the 144-set bleed search and bound losses among six finalists
+231,f05f519,R,Check shared spell modifiers across aliases and off-hand attacks at plan creation
+232,c98ea98,S,Share the bleed control loadout across Fury integration tests
+233,3fc7bf9,M,Recheck high residuals and close finalists with independent simulation samples
+234,5d3c917,R,Capture ranked Critical Thinking and Executioner’s Wrath controls from SimC
+235,56cc71c,R,Apply ranked Critical Thinking to both hands of Raging Blow and Crushing Blow
+236,5da417e,S,Apply extra Execute rage and check Executioner’s Wrath at each Rampage impact
+237,4aebd60,S,Verify ranked strike damage and Rampage timing against eight paired controls
+238,b447db6,M,Refine uncertain model shortlists using a fresh independent sample
+239,78917a1,M,Set up a second model pass before mandatory top-five SimC verification
+240,c556a83,M,Record full shortlist overlap after refining 15 close Fury candidates
+241,1ad2b28,M,Pass explicit specialization ranks to batch scoring and SimC verification
+242,39cd592,R,Capture SimC references for every Rampaging Berserker progression step
+243,7cbe29d,S,"Track Berserk strength stacks, Rampage costs and Recklessness across four talent steps"
+244,5771efc,M,Freeze a disjoint 192-set search for ranked Fury talents and two-pass screening
+245,d83a59a,S,Document stack timing and twelve ranked Rampage comparisons
+246,96f9dc8,M,Report the held-out 192-set search and independently confirmed winner
+247,f1bd39b,M,Compile supported Slayer talent exports once and apply the actual strike and Executioner ranks
+248,6def2ed,M,Replay all 192 candidates from the exported talent string as a second input path
+249,177f30c,R,Archive SimC exports with independent targets for sixteen Slayer controls
+250,9e00e64,S,Apply War Machine before rounding and Anger Management before rage refunds
+251,958a6bb,R,"Verify imported talent ranks, MID2 specialization parity and unsupported loadouts"
+252,14750ae,R,Expose missing and unsupported Slayer nodes for real profile audits
+253,04633f4,M,Document imported combat coverage and isolate class talent effects
+254,b49b390,S,Support haste changes between periodic hits while preserving pending tick weights
+255,d4aef55,S,Track Wild Strikes crit procs and stance speed separately from rotational haste
+256,cf5f1f2,S,Apply hasted Rend from the first main-hand Whirlwind hit for Storm of Blood
+257,bcffa82,M,Apply Fury class damage and critical modifiers and reduce Storm Bolt cooldown
+258,0e4ded6,R,Convert armor to strength and apply Battlefield Commander to both hand power totals
+259,43acad0,R,"Capture 28 SimC controls for Fury class ranks, armor and secondary stats"
+260,bcf05de,M,Benchmark the imported MID1 tree on an independent 96-candidate gear grid
+261,829bc1f,M,"Check MID1 talent export, DPS gains, proc uptime and damage sources against SimC"
+262,3199528,M,Document class talent controls and limits of the MID1 comparison
+263,951222a,R,Generate class and race base attributes for every level 90 specialization
+264,25a920a,R,Prepare Human and Pandaren candidates from profile race and supplied gear stats
+265,a23558e,R,Validate the MID1 Pandaren rating response and reject unsupported profile inputs
+266,9ef58ed,R,Record matched Pandaren controls and the gear input format
+267,516a9cc,M,Archive the MID1 shortlist and enable independent finalist confirmation
+268,196887e,R,Separate cached slot metadata from live equipped MID1 and MID2 stat references
+269,d61434d,R,Resolve plate specialization and validate unbuffed stats for two complete Fury sets
+270,9133315,R,Confirm candidate 59 against 57 in independent 40000-fight samples
+271,4af293f,R,Floor strength after armor and Berserk before rounding weapon attack power
+272,352babe,M,Replay 288 scores and the refined shortlist against archived SimC finals
+273,0282f73,M,"Report MID1 selection accuracy, confirmation cost and timing limitations"
+274,28da3d7,R,Document equipped snapshot validation and unresolved combat effects
+275,b33a325,M,Refresh armor and Pandaren checks after the strength flooring correction
+276,a9303cb,R,Generate both Midnight season tier sets and spell effects for all 40 specializations
+277,c6aa9de,R,Isolate plate and tier bonuses in twelve paired SimC weapon comparisons
+278,18c64ad,M,Apply full plate strength and both Rage of the Night Ender bonuses in Fury combat
+279,c780991,M,"Screen cached plate, jewelry and weapon candidates with mandatory SimC finalist checks"
+280,793e15f,R,"Capture MID2 set controls with fixed ancestry, Slayer talents and weapon swaps"
+281,8310ede,R,Measure gear gain errors across matched single-slot swaps in sparse grids
+282,c598245,M,"Model Jade Warlord strike modifiers, Recklessness extensions and temporary critical stacks"
+283,389f1ee,R,Extract Voidclaw proc rate and level-scaled Shadow damage from Live spell queries
+284,1133f1d,M,Document isolated tier comparisons and component tolerances for Fury
+285,cd7db22,R,Record independent Voidclaw damage and activation counts in four plate loadouts
+286,1ea178c,S,Apply haste-scaled Voidclaw effects on landed swings with an independent trial stream
+287,370f38b,M,Report matched gear swaps and exhaustive results for the 192-candidate plate search
+288,e71259b,R,Verify unresolved plate finalists on four independent 40000-trial samples
+289,0fd4db1,R,Extract level-specific Arcanoweave wearer stats and proc timing into the offline cache
+290,72f6856,R,Capture eight independent Arcanoweave controls with matched plate and glove loadouts
+291,b762d0b,S,Expose queued stack applications separately from expirations for aura procs
+292,ac6c754,S,Apply Arcanoweave strength across Berserk stacks using independent aura and periodic proc trials
+293,656f707,M,Screen 216 real plate and jewelry combinations with per-slot effect metadata
+294,9d9fb82,R,Generate shared PvE critical damage multipliers for Dwarves and both Eyes of the Eagle ranks
+295,dbd75d5,M,"Apply global crit multipliers to Fury attacks, periodic damage and item procs without changing hit chances"
+296,da17ce1,R,Allow independent finalist comparisons on effect-enabled searches
+297,1729914,M,Accept per-candidate ring enchants alongside weapon and plate effect inputs
+298,b03af4f,R,Validate offline item identity and encode socketed MID1 rings for batch ranking
+299,a9b48b0,M,"Document Arcanoweave uptime, paired gains and remaining callback limitations"
+300,bc3f517,R,Predefine an independent precision check for all gear rows exceeding the DPS threshold
+301,c5d5a31,M,Define a higher precision hybrid run with additional trials for the shared baseline
+302,8d145fe,M,Record the 216-loadout effect search including the five DPS misses
+303,706d132,R,Measure mixed ring enchant ranks on the Pandaren MID1 and Dwarf MID2 talent profiles
+304,d53f827,M,"Verify critical damage, unchanged proc histories and enchant gains in eight Fury battles"
+305,efa85ce,R,Report fresh 20000-trial checks and simultaneous intervals for all five outliers
+306,0983d25,S,Compare the higher trial budget against the same exhaustive SimC gear screen
+307,d970593,R,Collect ten matched Fury weapon enchant controls with uptime and refresh counts
+308,451a9c0,R,Generate both ranks of haste and mastery enchants and merge duplicate RPPM drivers before rounding
+309,0af6cf1,S,Retiming Fury swings and cooldowns on haste procs and switching prepared mastery damage tables
+310,723001d,R,Capture MID1 native weapon swaps and isolate both raid Hunt outcomes
+311,64ed3d3,R,"Extract Darkmoon Hunt item scaling, proc timing and raid distribution"
+312,44f9644,S,Keep queued actions advancing after late haste procs truncate a cooldown
+313,69bd51e,S,Resolve raid Hunt once per fight and compose crit and mastery proc states
+314,c476391,M,Screen native MID1 weapons offline and verify five finalists with SimC
+315,6ecf375,M,Extract MID1 trinket rules and track Heart decay and Gaze strength windows
+316,fa12a6a,M,Audit the MID1 weapon shortlist against an independent exhaustive search
+317,29a5096,R,Record isolated MID1 trinket effects and six full weapon controls
+318,9482cef,S,Expire each Alnscorned Essence stack on its own twelve-second timer
+319,c11f18d,S,Compose Gaze strength and Heart crit with Fury buffs on the full MID1 profile
+320,a10531b,M,Import both native trinkets for sixteen-slot MID1 searches
+321,83a5ed7,M,Validate hand order and effect identities and replay both MID1 gear searches
+322,967ecf0,R,Cross-check both weapon slots and enchant ranks against SimC inputs
+323,b2a6405,M,Record full-slot MID1 hybrid and exhaustive finalist samples
+324,5fd59c8,R,Isolate MID2 Rite enchant ranks and track each secondary uptime in SimC
+325,2506d7f,M,Extract Rite rules and model shared procs with overlapping secondary buffs
+326,20ba52e,M,Document full MID1 accuracy and the measured cost of verifying five finalists
+327,d8ae09a,S,"Apply overlapping Rite bonuses to Fury clocks, crit, mastery and versatility"
+328,c035498,M,Report MID2 Rite controls and remaining equipment coverage
+329,8846e60,R,Capture MID2 weapon and Bite of Zuljan damage and proc counts independently
+330,6872ecc,M,Extract Bite of Zuljan rules and separate projectile snapshots from poison timers
+331,34832a9,R,Extract Hunter’s Ritual Stone and expose its active ratings to Rite selection
+332,ada3ed7,M,Count landed Venomfang bursts and exclude canceled end-of-fight executions
+333,554dc9e,S,Compose Ritual Stone with Rite and resolve Bite of Zuljan in Fury combat
+334,0f99d24,R,Measure Ulatek activation windows across fight lengths and weapon swaps
+335,303d940,M,"Extract Ulatek item rules and track cooldown, strength stacks and delayed strikes"
+336,bf501e6,S,Use Voracious Heart of Ulatek with Recklessness and compose stacked strength
+337,b81e221,R,Pair full MID2 weapon changes with and without the native Omnium selection
+338,e9d8a7d,M,Extract MID2 armor and Omnium effects and track asynchronous mastery stacks
+339,8760043,M,Compose native MID2 gear axes and apply noncritical Omnium damage
+340,cb5c5c5,M,Import the native MID2 snapshot and audit weapon searches with the supported rune selection
+341,77c7a7b,M,Record the independent MID2 exhaustive search and hybrid top five
+342,385e4d4,M,"Report MID2 component validation, independent ranking and speed limits"
+343,4e4c85b,R,Extract and validate per-socket rating changes across both equipped profiles
+344,d32bf06,R,Freeze full equipment gem and weapon grids with independent adaptive SimC verification
+345,91bd0fd,M,Load timed movement and target schedules before evaluating equipment batches
+346,9c0499f,S,Allow in-range Fury movement and verify identical damage events across phase boundaries
+347,c01b3b0,M,Record isolated hybrid and exhaustive searches for 64 gem and weapon combinations
+348,d72637f,R,Resolve the shared MID2 finalist tie with independent SimC samples
+349,d366235,M,"Report gear selection accuracy, timing and uncertainty after independent confirmation"
+350,80cd652,S,Compare in-range movement on both Slayer profiles with native SimC raid events
+351,ea2092c,M,Document movement controls and remaining encounter validation work
+352,89800b0,R,"Capture native Fury movement, Charge and interrupted swing controls at three distances"
+353,d3d6a92,S,"Model Fury contact recovery, Double Time recharge and independent hand restarts"
+354,37de28d,S,Run matching repeated approaches in offline equipment screening and SimC verification
+355,1c221df,R,Capture per-hand Whirlwind damage across target caps and transient adds
+356,f58fe50,M,Share Whirlwind damage and rage rules across single-target and multi-target casts
+357,ef75735,M,Audit movement controls and compare hybrid and exhaustive MID2 approach searches
+358,b95706a,M,Record five-way confirmation and freeze one independent 40000-trial comparison for the remaining pair
+359,1bb010e,S,Reject movement schedules that drift from the SimC reference clock
+360,3fcb896,R,Confirm the MID2 approach winner on independent fixed-budget SimC runs
+361,9d0c656,S,"Report contact accuracy, confirmation costs and remaining AoE coverage"
+362,6b7ac73,R,Extract specialization-qualified SimC spells and infer the Whirlwind aura percentage
+363,25f2fee,R,Capture 24 multi-target Slayer priority controls from pinned Live SimC
+364,09ce7e3,S,"Dispatch Slayer AoE and apply Whirlwind stacks, secondary weapon strikes and per-target Bloodbath"
+365,a39a44b,S,Verify Slayer priority switches and target turnover across three add waves
+366,1be6150,S,"Pin Whirlwind refresh, expiry and secondary target limits"
+367,f2854cd,R,Record Storm of Blood damage for fixed groups and add waves in Live SimC
+368,9cfd07f,S,Track Storm of Blood Rend cadence and expiration per Whirlwind target
+369,2debb87,M,Document Slayer group and wave accuracy and remaining equipped coverage
+370,5a91954,R,"Measure Execute, Sudden Death and Deep Wounds in 32 Live Slayer group fights"
+371,3aa065c,S,Share Execute cleave charges across hands and track rolling Deep Wounds per enemy
+372,e3ea1fc,R,Capture Slayer hero damage and proc counts by group size and add schedule
+373,3d4f0fb,M,Separate Rampage and Execute Reap the Storm sources in SimC references
+374,56a265c,S,Allow Unrelenting Onslaught to apply Overwhelmed without Bladestorm
+375,482da5e,S,Resolve both Reap the Storm triggers with shared cooldown and per-target Overwhelmed
+376,34a129c,S,Repeat the two largest Slayer wave errors with independent seeds and four times the trials
+377,0cb4297,M,Report Execute and Slayer wave accuracy and document the missing Rampage trigger
+378,1109d20,R,"Capture Slayer cooldowns, Odyn damage and Unhinged casts for 24 multi-target fights"
+379,0dce1b6,S,Snapshot Odyn's Fury bleed scaling and affected enemy identities at cast time
+380,20b9bf9,S,Route Bladestorm and Odyn strikes to active enemies and isolate Unhinged attacks
+381,f370d34,S,Cache the next secondary bleed tick and prune target state only on phase boundaries
+382,bfc4b42,S,Add opt-in equipped AoE diagnostics and compare eighteen MID gear variants
+383,29a3f6a,S,Validate Slayer cooldowns through target turnover and increase samples for noisy bleed controls
+384,9fd8215,S,Use the named Slayer build in the Charge timing test
+385,71ca9ec,M,Chain Perfected Guillotine and resolve Venomfang ticks and bursts per poisoned victim
+386,8f35080,S,"Apply dynamic strength, versatility and Bloodborne to secondary bleeds"
+387,d790457,M,Run independent hybrid and exhaustive five-target gear searches for equipped Slayer
+388,e68f977,M,Document Slayer cooldown controls and the effect of larger samples on bleed error
+389,3e44801,M,"Record five-target MID1 winner, final samples and exhaustive gear search timing"
+390,a8a17de,R,Support independent SimC tie checks for five-target MID2 finalists
+391,cda113c,M,Record five-target MID2 searches and unresolved SimC finalists
+392,04272f8,R,Save 60000 fresh SimC fights for the three surviving MID2 candidates
+393,1903b5d,M,"Report equipped multi-target accuracy, finalist uncertainty and end-to-end timings"
+394,85bc527,M,Run two-target gear searches with isolated seeds and validated phase inputs
+395,6f75ce5,M,"Align effect, charge and stack checks with the expanded Live spell extract"
+396,89a1175,R,Compile base cast times separately from global cooldowns for all Retail spells
+397,f08a47e,R,Capture Marksmanship focus and missile traces for eight Live controls
+398,25af471,S,"Model Marksmanship focus, casts and overlapping missiles on the shared encounter clock"
+399,ea6e668,M,Save paired two-target MID1 searches with independently verified shortlists
+400,774faf3,R,Use Live weapon multipliers without dividing normalized values twice
+401,3446aa6,R,Record 60000 independent Live fights with uneven ratings and two more bows
+402,10a2f94,S,Schedule background Auto Shot and verify independent bow and rating swaps
+403,eed8b2a,R,Accept explicit analytic expectations in the shared screen while retaining SimC finals
+404,186df9e,M,Save two-target MID2 simulations and unresolved finalist sets
+405,f79e4e0,S,Rank 96 Marksmanship candidates from static inputs and verify five through SimC
+406,426e096,M,Save matched Marksmanship finalists and complete 96-candidate timings
+407,18ff5bd,M,"Report two-target gear errors, unresolved winners and verification costs"
+408,13e2519,M,"Document Marksmanship formulas, verification limits and reproducible searches"
+409,481517e,S,Carry flat cooldown reductions across sequential charge timers
+410,b0b8ec3,R,Bind Hunter cooldown and mark chance units to their Live effects
+411,12f7c0e,R,Capture native Sentinel priorities and shot counts for two decoded talent builds
+412,2355208,S,"Model native Sentinel Aimed Shot queues, Precise Shots and expected mark damage"
+413,ba9ac9a,S,Benchmark native Sentinel builds with isolated seeds and a 192-candidate rating grid
+414,a92a0e3,S,Round bow swing times and check native shot and focus timestamps against SimC
+415,a853007,M,"Check native talent routing, isolated seeds and offline model inputs"
+416,242fdfe,M,Record matched native Precise Shots searches across 192 candidates
+417,a085707,M,Record Critical Precision searches and unresolved finalists
+418,bd65706,S,Refresh the original Marks benchmark after correcting swing rounding
+419,f5f5833,R,Confirm the remaining Critical Precision contenders with 120000 fresh fights
+420,2f4f19c,S,"Report native Sentinel timing, shortlist accuracy and independent confirmation costs"
+421,b5e811a,R,Capture Rapid Fire and Take Aim traces and default channel lag samples
+422,73fec02,R,Compile Rapid Fire pulse count and Take Aim cooldown reduction from Live data
+423,eb0f2a6,S,Simulate Rapid Fire channels and Take Aim charge reductions on the shared clock
+424,a12d0d4,S,Use reproducible parallel channel trials in Sentinel gear searches
+425,e0f0224,R,Audit independent finalist confirmations per Sentinel talent build
+426,5ee1447,M,Record Rapid Fire gear ranking and independent top-five checks
+427,5e05c9e,M,Record Take Aim gear ranking and independent top-five checks
+428,3ba07a0,R,Confirm both Rapid Fire finalist pairs with independent 40000-fight samples
+429,911324e,S,Expose incremental sample moments for shared combat trajectories
+430,ea83919,S,Share Sentinel timelines across candidates with identical combat timing
+431,08a1b7d,S,Measure shared trajectory speed while preserving every score and finalist sample
+432,c651f49,M,"Report channel validation, gear ranking, shared timings and tie costs"
+433,ee3a9fd,R,Capture native Sentinel traces and independent DPS samples for No Scope and Unload
+434,2b8f057,R,Predeclare extended SimC rounds for close Sentinel finalists and reuse prior samples
+435,25e89a7,S,Track overlapping Sentinel marks and both Unload shots around No Scope channels
+436,5ecd718,R,Compare extended SimC finals on identical archived shortlists and matched seeds
+437,aacbea9,M,Record paired gear searches for Sentinel with No Scope
+438,6ee04c7,M,Record paired gear searches for Sentinel with Unload
+439,4958b09,M,Record paired gear searches for Sentinel with No Scope and Unload
+440,d8ac04a,S,Measure cumulative SimC verification on three archived Sentinel shortlists
+441,edbb3e5,M,"Document Sentinel mark probabilities, gear outcomes and cumulative finalist costs"
+442,ac09e5f,R,Capture native Lock and Load controls and define a separate Sentinel search grid
+443,881181f,S,Model Lock and Load on auto impacts and replay native proc sequences
+444,35c67e2,R,Reserve independent confirmation seeds for Lock and Load finalists
+445,4d1bb67,M,Record the Lock and Load shortlist against a 192-option SimC search
+446,d8dff76,R,Compare both remaining Lock and Load finalists on fresh SimC samples
+447,0aabfeb,M,"Report Lock and Load validation, shortlist overlap and independent finalist costs"
+448,aea76b9,R,Capture Trueshot controls and define independent Marksmanship gear samples
+449,99b1111,S,Retime Sentinel cooldowns and snapshot critical damage during Trueshot
+450,cdbe58d,M,Measure Trueshot shortlist accuracy and verification cost on 192 options
+451,816c802,R,Check three Trueshot contenders with independent SimC samples
+452,5fbc3bf,S,"Document Trueshot timing, gear accuracy and unresolved finalist intervals"
+453,0347577,R,Capture Tensile Bowstring traces and share control selection across Sentinel fixtures
+454,64d4710,R,Record exhaustive Tensile Bowstring search and reserve fresh confirmation seeds
+455,9212c81,S,Resolve queued Aimed Shots on charge resets and apply Tensile Bowstring at cast and release
+456,33c2d72,R,Measure common-seed variance on close SimC finalists and a matched haste control
+457,0553a3e,M,Verify the Tensile Bowstring shortlist and compare its three remaining candidates
+458,92252a1,S,Rebenchmark Lock and Load and Trueshot after queue timing corrections
+459,9ba221f,R,Validate paired SimC rows identically before and after JSON serialization
+460,82888ef,R,Record matched SimC batches for equal and different haste comparisons
+461,196a842,M,Report Tensile Bowstring results and the effect of common seeds on finalist variance
+462,4f11927,R,Capture repeated Trueshot activations and Calling the Shots gear controls
+463,1386e0b,S,Apply the flat Calling the Shots cooldown modifier and verify four Trueshot casts
+464,d3a3018,M,Compare Calling the Shots shortlists on 192 bow and rating combinations
+465,38cdd26,R,Test common SimC seeds on six five-way swaps with fixed and changing haste
+466,ee2e36d,M,Evaluate offline DPS and swap gains on matched Sentinel groups
+467,f63136c,R,Archive 480000 SimC fights in matched five-way blocks
+468,0602a76,R,Record independent confirmation of the two Calling the Shots leaders
+469,ca94b3b,S,Document Calling the Shots timing and measured variance across six shortlists
+470,4411031,M,Add auditable paired SimC elimination with simultaneous Student thresholds
+471,1e66b5b,S,Benchmark matched top-five verification and check both shortlists on fresh SimC blocks
+472,5134045,R,Record fixed-haste SimC and independent hybrid baselines for Lock and Load and Tensile Bowstring
+473,509ae94,M,Record fixed-haste Calling the Shots search baselines
+474,6d3a532,R,"Check rating grids, seed allocation and unresolved holdout comparisons"
+475,472f477,S,Measure paired finalist elimination on three fixed-haste Sentinel searches
+476,271d20d,R,Confirm paired winners against union shortlists using fresh fixed-budget SimC runs
+477,d666fdb,S,Batch SimC paired trials by matching deterministic iteration IDs across candidates
+478,6af8df3,S,Record process counts and elapsed time for packed SimC verification
+479,243ec93,S,"Document paired verification timings, holdout outcomes and audit limitations"
+480,efdf076,R,Separate ranking from verification and define three variable-haste gear searches
+481,4698ab1,S,Group SimC finalists by haste and rerun divergent chunks on independent seeds
+482,94ff395,M,Archive three variable-haste model and exhaustive screens across 288 options
+483,f356c1a,M,Compare identical SimC final rules across variable-haste reference and Rust shortlists
+484,de904c6,R,Recheck the union of mixed-haste finalists on fresh SimC blocks
+485,1c5f7f6,R,Capture isolated and combined Sentinel passive talent controls
+486,4d8ff45,R,Apply four rank-aware Marksmanship passives across normal and Trueshot snapshots
+487,afe060c,M,Run mixed-haste selection and holdouts for the combined passive build
+488,1b972a8,M,Evaluate the combined passive build on 96 options and seven holdout finalists
+489,a842f8a,R,Check passive spell modifiers and both Unmatched Precision ranks
+490,8c77d0b,M,"Report mixed-haste timings, passive accuracy and shortlist uncertainty"
+491,90fe350,R,Capture native Focused Aim and Surging Shots controls and reset timelines
+492,4eb632c,S,Sample exponential waits for combat reaction delays
+493,e39c066,M,Benchmark three variable-haste reset builds against exhaustive SimC screens
+494,0e04191,S,Model Focused Aim consumption and Surging Shots resets with reaction time
+495,3795e50,M,Record top-five finals and independent finalist comparisons for reset builds
+496,eb9c9bb,M,"Document reset timing, gear accuracy and uncertainty across three searches"
+497,1f2b393,R,Capture Focus Fire controls and per-missile multipliers from native SimC
+498,f1a03f4,R,Add exhaustive mixed-haste SimC screens with and without Focused Aim alongside Focus Fire
+499,4d432ca,M,Replay finalist variance across disjoint SimC streams with fixed candidates
+500,1de936c,S,Snapshot Focus Fire damage on each Rapid Fire tick and verify 20000-fight samples
+501,1084cdf,S,Record Focus Fire shortlist timings and independent SimC comparisons
+502,dfe5a6d,S,Measure four repeat finals for the same mixed-haste top five
+503,8f3f003,S,Share replayable proc streams across combat models
+504,4054098,R,Separate Windrunner Quiver procs from auto impacts in native control traces
+505,7cd07e5,M,Apply Windrunner Quiver damage and channel procs to the shared Lock and Load state
+506,d6885b8,R,Count top-five misses and ties and bound retention on independent cohorts
+507,ef550d1,M,Audit both Windrunner Quiver searches and summarize resolved retention across grids
+508,e5bb757,R,Inspect archived SimC actors with legacy padding and validated Omnium fields
+509,6c24cd8,R,Cross-check both Windrunner Quiver finalist sets with independent SimC samples
+510,7aaf4d6,M,"Report missile checks, finalist variation and four mixed-haste searches"
+511,68a89c9,R,Capture Take Aim rank controls and Sentinel variants without Critical Precision
+512,3a683f6,M,Model both Take Aim damage ranks and marginal mark consumption per Rapid Fire channel
+513,73df9f5,R,Benchmark full Take Aim on two independent rating grids
+514,87144dd,M,Record Take Aim verification and independent finalist uncertainty
+515,c89f536,R,"Capture Explosive Shot ticks, extended duration and free recasts in Sentinel controls"
+516,bb3ac9c,S,"Simulate Explosive Shot, Precision Detonation and Unstable Trigger with rolling damage"
+517,af102d1,R,Isolate baseline noise and compare one-axis gear changes on three Sentinel grids
+518,512bfd1,M,Verify the free Explosive Shot recast across 96 gear combinations
+519,8d0adfd,R,Record independent forty-thousand-fight baseline checks
+520,8c11fa7,S,Retime exhaustive Take Aim screens without competing test loads
+521,5e8d1c2,R,Expose talent coverage gaps for Sentinel and Slayer through the offline loadout inspector
+522,9c68021,M,"Report Take Aim and Explosive Shot results, baseline sensitivity and remaining MID2 gaps"
+523,f5269ec,R,Capture Sentinel Kill Shot and Quick Draw controls from pinned SimC
+524,489cbae,R,Define two variable haste searches and independent 40000-fight baselines
+525,b1db95a,S,"Model execute-range Kill Shot, queued buff consumption and Quick Draw channels"
+526,f9edd9f,R,Track Kill Shot and Quick Draw in the MID2 talent audit
+527,41b71d4,M,Record paired SimC finals and baseline sensitivity for 192 Sentinel combinations
+528,464a391,M,"Document execute-phase accuracy, finalist ties and remaining Sentinel work"
+529,c65655b,R,Capture Volley and Salvo timing and shot counts from Live SimC
+530,a68020f,R,Define variable haste grids and separate reference baselines for Volley and Salvo
+531,56b27f4,S,Model timed Volley pulses and rolling Salvo impacts in Sentinel scoring
+532,e81acca,R,Audit Volley and Salvo coverage against the archived MID2 hunter
+533,4bc10e7,S,Allow explicit SimC worker limits while preserving paired decisions
+534,c614c1d,M,Record full and hybrid Volley searches with fresh finalist comparisons
+535,c74f899,R,Add independent SimC samples for three Sentinel damage modifiers
+536,f0a96dc,M,"Calculate Unerring Vision, Bulletstorm and Penetrating Shots in Rust"
+537,33fec32,R,Extend the MID2 talent audit through Penetrating Shots
+538,62486e0,S,Split channel reference suites by fixture and read counts by column name
+539,d940f3f,R,Reserve the Penetrating Shots gear grid and independent baseline
+540,8c0c9e4,S,"Compare four, five and eight SimC workers against the same 94000 fights"
+541,eb8424c,M,Report Volley accuracy and fixed-seed SimC concurrency results
+542,7952fba,M,Verify Penetrating Shots gear selection against full SimC and independent finalists
+543,d90a478,R,Explain critical damage order and confirmed Penetrating Shots winner
+544,0fde16a,R,Collect 30 Sentinel references for both Small Game Hunter ranks and mark interactions
+545,3fc0dc1,M,"Apply Small Game Hunter ranks, Bulletstorm charges and Feathered Frenzy marks"
+546,88226a6,R,Identify the two remaining MID2 specialization entries and classify Tenacious for DPS
+547,a83728c,M,"Document Sentinel coverage, control bias and next proc checks"
+548,36089c5,R,Capture Bullseye stacks and Master Marksman residual applications from Live SimC
+549,d55972a,R,Reserve the combined proc gear grid and independent baseline
+550,80389e7,S,Model Bullseye snapshots and delayed Master Marksman bleeds in Sentinel searches
+551,c25ce33,R,Verify every selected MID2 Marksmanship specialization rank against the supported build
+552,9ad086e,S,Measure Sentinel model bias across three random streams on 48 fixed controls
+553,8dd89cc,M,Record matched Sentinel shortlists and fresh SimC checks for 96 gear combinations
+554,1a5d987,M,"Document Sentinel proc coverage, repeatability and verification cost"
+555,ee1afb6,R,Compare nine Sentinel damage sources against fresh SimC samples
+556,fca4922,R,Capture individual Hunter class ranks and the full MID2 class tree in SimC
+557,d583bd2,R,Export class-tree Sentinel traces over six distances and durations
+558,d9f5561,M,"Apply Hunter class ratings, shot bonuses and health-dependent residual damage"
+559,8764ed6,R,Reserve a separate mixed gear search for the MID2 Hunter class tree
+560,9571a5f,M,Verify all MID2 class ranks and isolate utility talents on identical combat streams
+561,2dc024b,M,Record the class-tree hybrid benchmark and independent finalist checks
+562,bdb9ea6,R,Capture seven Sentinel hero selections and a queued Rapid Fire regression
+563,ac23ae6,M,"Model Sentinel mark bonuses, extended Trueshot and Invigorating Pulse"
+564,4e6d918,S,Preserve the selected Hunter action during the cooldown queue window
+565,4ae79f9,S,Recompute queue-sensitive screens and retain verified unchanged SimC shortlists
+566,a9b623f,R,Define a held-out rating grid for seven Sentinel hero selections
+567,f8f50a4,S,Audit unchanged SimC finals across the queue correction
+568,40b5e45,M,"Verify Sentinel hero modifiers, batch equivalence and outstanding MID2 talents"
+569,8ba16c6,S,Benchmark the queued Sentinel rotation and confirm the new finalist order
+570,d6f05f2,S,Refresh model bias measurements after preserving queued actions
+571,2eb229b,R,"Capture Stargazer grants, residuals and source damage on independent seeds"
+572,9c955b9,S,Track asynchronous Stargazer applications and evaluate the critical bonus at impact
+573,02d5252,S,Separate critical chance at missile release from Trueshot damage at impact
+574,89a9fd2,S,Measure residual bias after evaluating critical damage at impact
+575,5e09c35,R,Hold out a higher haste grid for Stargazer validation
+576,5a89452,S,Update impact-aware rankings with unchanged ordered SimC finalists
+577,959e85c,M,Validate the Stargazer shortlist and winner on independent SimC samples
+578,2d458f8,S,Separate crit-dependent SimC streams before sampling four Hunter finals
+579,dbfd78b,M,"Repeat changed mixed SimC finals, holdouts and four reset trials"
+580,1e040f5,R,Recheck the reordered Calling and Tensile finalists with SimC
+581,bda4af4,S,Audit ranked candidates and reused finals across the impact correction
+582,607eb98,S,Replay both grouping policies from the clean screening result
+583,e638755,S,Measure eight haste and crit grouped SimC finals on fixed shortlists
+584,0728747,M,"Report Hunter source checks, shortlist stability and grouping limits"
+585,79655ad,R,Capture simultaneous Sentinel marks and nine damage sources with Moon's Blessing
+586,5682fc1,S,Couple Moon's Blessing marks to Aimed Shot recharge and verify the resulting timeline
+587,5dde955,R,Reserve a separate Moon's Blessing grid for both SimC verification policies
+588,f67e206,R,Capture Lunar Storm damage and mark grants in six SimC traces and source controls
+589,ac0b467,M,Verify Moon's Blessing rankings and both SimC finals on 96 candidates
+590,31ef63a,S,Schedule Lunar Storm on marked impacts with independent pulse snapshots
+591,ae9332d,R,Set aside a high haste comparison for Lunar Storm
+592,3b8272b,R,Audit Lunar Storm sample output and capture Rapid Fire residual applications
+593,18f23e4,M,Verify Lunar Storm finalists and the additional candidate on a fresh stream
+594,9b6ec0a,S,Track Sanctified Armaments alongside Master Marksman in chronological order
+595,eeacc62,R,Capture Chakram bounces with and without Radiant Edge and validate nested SimC sources
+596,c07a8ae,S,"Model Moonlight Chakram, Radiant Edge and the extended Sentinel cast window"
+597,e083204,R,Reserve a search grid for the complete MID2 Sentinel talent selection
+598,e9f56f5,M,Confirm the full Sentinel talent shortlist on a new rating grid
+599,ea6476b,R,Measure fourteen SimC damage sources and isolate Self-Mending on identical streams
+600,ba33a18,R,Check control selection across all five new Sentinel variants
+601,55af03e,S,Model MID2 Omnium rune triggers and mastery snapshots for Sentinel
+602,19db9ac,M,Keep Omnium selections distinct through offline screening and SimC confirmation
+603,715e65c,R,Reserve a separate Omnium grid and independent finalist streams
+604,550085e,M,"Document Sentinel formulas, rune validation and paired gear searches"
+605,d941564,M,Record the 96-candidate Omnium comparison and retain the unresolved reference tie
+606,ef63cc3,M,Verify both Omnium shortlists with haste and crit grouping
+607,a537c08,M,Report the independent Omnium finalist check and end-to-end speed limits
+608,c723c81,R,Capture Dwarf Sentinel rune controls and verify outgoing damage without Self-Mending
+609,0bc8a3d,R,Add independent SimC samples for each Dwarf rune control
+610,05d76df,S,Count mastery applications only after the delayed rune grant occurs
+611,2c00b2c,R,Apply racial attributes and Might of the Mountain to Sentinel critical damage
+612,f2d2449,M,Record Dwarf repeat results and next MID2 equipment checks
+613,cfbbd0c,R,Extract static MID2 Hunter gear and reserve eight bow comparisons without oil
+614,4e3cff5,R,Capture fourteen damage sources for eight independent SimC bow controls
+615,ff09ab8,S,"Model Venomcursed bow timing, in-flight crit changes and independent batch trajectories"
+616,e59fa9f,S,Expose offline Dwarf bow scoring and per-source diagnostics
+617,2aedc47,M,Verify mixed bow searches against independently seeded SimC top-five finals
+618,0a68700,S,Separate periodic rune rolls from Venomcursed aura and action triggers
+619,f21f946,R,Isolate Skulking Viper thresholds with real set items and fixed total ratings
+620,d690eea,R,Record fixed-rating two-piece Sentinel source controls
+621,e5676a2,R,Scale two level-344 Venomcursed effects before truncating ratings
+622,9423909,R,Audit the shared breastplate and weapon effect in five-piece controls
+623,8ee0d14,S,Combine Venomcursed sources and preserve queued shots across simultaneous haste changes
+624,7374ac4,S,Resolve Skulking Viper thresholds and reaction time on Explosive Shot cooldown resets
+625,01f1dc8,M,Pass equipped tier items and shared Venomcursed sources through hybrid scoring
+626,3f32e19,M,Compare two-piece and five-piece bow shortlists against full SimC screens
+627,a0707c5,S,Refresh the baseline hybrid control after preserving same-tick bow swings
+628,a7d0b9e,R,Reject malformed item caches and inconsistent bow search records
+629,5578b9b,M,"Document bow controls, cooldown bias and end-to-end finalist costs"
+630,e2d1c9b,R,Capture eight native five-piece controls with the Aqirbane Reliquary equipped
+631,3974807,R,Extract jewelry scaling and combine Venomcursed ratings before rounding
+632,7be7e8e,M,"Apply the combined necklace, armor and bow proc to Sentinel trajectories"
+633,706b3db,M,Score Aqirbane Reliquary and audit the seven-bow field without the incumbent
+634,7574b75,M,Verify the necklace shortlist with fresh SimC finalists
+635,769560e,R,Record the three-way unresolved SimC final without Caustic Repose
+636,e8811a8,R,Extract the Hunter mail agility multiplier from spell 86538
+637,977cf01,S,"Prepare overlapping Arcanoweave and Venomcursed states with mail, diamond and ring effects"
+638,e19f6cb,M,Share damage diagnostics and finalist audits between bow and armor comparisons
+639,0853544,R,Test twelve native armor slots and six ring enchant combinations on eight bows
+640,f5fb465,S,Save the direct per-candidate armor search before critical multiplier reuse
+641,18985cd,S,Keep ungrouped armor estimates as an independent numerical regression control
+642,5fa0e24,S,Reuse per-trial critical damage endpoints for equivalent ring loadouts
+643,4847be3,S,Check all 48 optimized means and uncertainties against the direct trial baseline
+644,1e4490c,M,"Validate the mail slots, Arcanoweave bonus and control grid against native gear"
+645,67b8a3a,S,Replay smaller per-candidate trial budgets against a fixed exhaustive reference
+646,ac4996b,R,Record three independent finalist samples at 2400 model trials
+647,544f37c,M,"Report the armor controls, unresolved finalists and measured trial budget tradeoffs"
+648,107d0cc,R,Capture Arcane Mastery on both bow ranks with native socketed mail
+649,61b0954,R,Record separately seeded Genius Insight diagnostics for sixteen loadouts
+650,3b71acb,S,Snapshot Arcane Mastery and rune stacks before rating conversion for each shot
+651,3dcace7,S,Audit mastery proc timing and rank selection across mixed bow candidates
+652,8a367ff,M,Verify both Arcane Mastery ranks against a full 24-candidate SimC search
+653,24106aa,R,"Check native trinket IDs, shared set membership and damage sources in Sentinel controls"
+654,2c16e7f,S,Share Guillotine proc rolls and preserve class-specific Ulatek projectile payloads
+655,3af2c2d,R,Save native Guillotine and dual trinket damage and uptime controls
+656,d52f4c2,S,Resolve Sentinel trinkets at launch and impact with stacked primary stat snapshots
+657,acd01ca,S,Expose trinket damage and proc diagnostics to the offline weapon scorer
+658,9441483,M,"Audit trinket uptime, independent repeats and hybrid shortlists for Sentinel"
+659,cd5bc2c,M,Record independent top-five checks for eight fully equipped Sentinel bows
+660,6fc0a67,M,"Reject drift in Sentinel enchant ranks, proc counts and trinket controls"
+661,3f16aab,R,Repeat all eight dual trinket controls at 32000 fights per bow
+662,6c32307,M,"Document Sentinel accuracy, Arcanoweave outlier and measured shortlist costs"
+663,980b549,R,Check stock MID2 talents and runes against the controlled Sentinel build
+664,a02f42b,R,Capture stock Sentinel controls and compare actions on identical seed streams
+665,edb5f9c,R,Extract permanent consumable bonuses from isolated stock profile runs
+666,36a43ca,R,Save stock consumable controls and four independent Arcanoweave repeats
+667,cf50222,M,Score cumulative consumables offline and audit starting stats and proc deviations
+668,d107f3c,S,Measure paired screening budgets with nine independent executions of the SimC final
+669,8329ad8,S,Test 400-trial screening and exact ring reuse across 48 fully equipped candidates
+670,cd833a2,R,Guard consumable control identity and search completeness
+671,7520917,S,Verify 1200 trials against the same 48-gear reference with three seeds
+672,41ef896,R,Extract static item vectors across all MID profiles and check native gear totals
+673,ffac28b,R,Archive 94 profile gear snapshots with item effects and tuning flags
+674,d329e36,R,Cover eight missing specializations with explicitly synthetic gear controls
+675,4410fe8,R,Compile spec-bound item snapshots and update all 46 fields per slot swap in Rust
+676,fec8fa5,R,Capture native necklace substitutions for 100 gear profiles
+677,13a507f,R,Validate offline Rust item swaps against all 40 spec controls
+678,bf30b5c,M,Report stock consumable validation and time versus accuracy across both grids
+679,a49a9d6,R,"Document cross-spec item support, rejections and remaining combat coverage"
+680,5e42b89,R,"Define roles, resources and initial mechanic scope for all forty specializations"
+681,98cfae1,R,"Compile a typed specialization registry with talent, spell, priority and gear lookups"
+682,53ea7e2,M,Route talent audits and both existing combat builders through the roster
+683,4c6ff95,R,"Expose specialization outlines, APL candidates and talent routing from the Rust registry"
+684,1bf09a2,R,Fall back to the full external search when a specialization or loadout is unsupported
+685,96adcdf,R,Exercise external screening and five SimC finalists on six Fire Mage loadouts
+686,a2d51ca,S,Check that one Sentinel scoring batch still requires all five finalists
+687,38ed57f,R,"Document specialization coverage, routing limits and reproducible checks"
+688,51f26ef,R,Record 272 independent first-hit traces across four caster sets and necklace swaps
+689,5fc0dbe,R,Include label-based spell targets in the pinned Live effect graph
+690,24ab090,R,Extract Wizardry and Mysticism armor bonuses during Live data refresh
+691,4a1f48d,R,"Resolve Fireball and Mind Blast from equipped stats, class passives and projectile timing"
+692,bfe4234,R,Capture repeated Fireball and Mind Blast series at four haste ratings
+693,f6dc92d,M,Share timed casts and closed-form expected direct damage across caster controls
+694,b500c46,R,Record independent Shadow Bolt controls for Affliction and Demonology
+695,a7553fc,M,Support overlapping Shadow Bolts and specialization-specific damage modifiers
+696,928d135,M,Check haste gain error against each specialization baseline
+697,7bdc683,R,Separate raw caster inputs from experiment fixtures
+698,5ed544e,R,Expose an offline direct spell calculator for static encounters
+699,1b3fe2d,R,Capture four Frostbolt series with a fixed mastery rating
+700,cbc10c7,R,Resolve Frostbolt impact coefficients and mastery from its linked spell
+701,0b06989,M,"Document isolated spell accuracy, reproducible controls and rotation limits"
+702,42bbe7f,M,Capture complete caster action states and independently seeded total DPS controls
+703,f0cdbad,M,Compile sparse proc and resource transitions with conditional hit and tick distributions
+704,e3d4b5d,R,Archive ten independent SimC controls for stock and unenchanted chests
+705,2c237c3,S,"Simulate complete MID2 caster action chains and integrate direct, periodic and pet damage"
+706,f529320,M,Record phase extrapolation errors and freeze a fresh caster holdout
+707,79c8cd3,M,Capture fresh full-actor control fights for phase-aware transitions
+708,f734198,S,Sample phase destinations and absorbing combat ends without extrapolating actions
+709,d6b0ec6,M,"Match actor DPS by profile digest, seed, specialization and enchant variant"
+710,c8b51a5,S,Preserve phase-aware results and predefine the Fire sampling check
+711,9474714,M,"Test caster states, periodic damage, summons and strict comparison pairing"
+712,8147c17,M,Allow per-build log budgets and publish complete calibration files atomically
+713,22b523d,R,Save final independent stock and enchant holdouts for five casters
+714,9fb01d8,M,Expand the Sunfury transition sample to 2048 complete fights
+715,a00bab9,S,Reuse sampled rotations across paired enchants and expose action and damage breakdowns
+716,cd1969c,M,Gate offline caster regression on full actor DPS and enchant deltas
+717,1bb646b,M,"Report total caster DPS, calibration dependence and limits of the paired enchant test"
+718,e2d28ae,R,Refresh the standalone server WebAssembly kernel for compact market keys
+719,6559d88,R,"Validate live SimC build, player, encounter and gear for external scoring"
+720,9089ec8,R,Price equipped ring gem alternatives from exact regional auction stock
+721,96ddba6,R,Exercise full SimC screening and independent finalist checks on ring purchases
+722,37e1fa7,R,Record and replay 47 full SimC purchase screens with independent top-five checks
+723,f1f7785,R,Separate Augmentation personal DPS from synthetic SimC allies
+724,4bb32a9,R,Diagnose the eight specializations without stock MID profiles
+725,f62236c,R,Expose raw SimC reports for item metadata checks before combat scoring
+726,e2b27cb,R,Feed exact realm ring variants into the Rust-backed auction assembly and check each bill
+727,e070ffb,R,Score web planner selections with SimC and reconcile every feasible ring pair independently
+728,7a6cf7a,R,Confirm a significant whole-lot upgrade on a deliberately weakened Fury control
+729,311a8c3,R,Audit 449 SimC loadouts against exhaustive purchases across 32 specializations
+730,4a859a8,R,Pin cohort profiles and expose independent seeds for ring replay
+731,647ff4f,R,Recheck Frost Death Knight with 1500 samples per loadout and independent finals
+732,947af6a,R,Include the equipped baseline in adaptive SimC elimination without dropping finalists
+733,8c903af,R,Measure adaptive Frost ring verification against the fixed-budget purchase
+734,a7698a2,R,"Price bare, partial and enhanced ring purchases during full SimC traversal"
+735,7066db2,R,Reconcile all 39 joint Frost ring purchases with exhaustive socket and enchant choices
+736,c98970f,R,Estimate purchase gains on independent samples of survivors and equipped gear
+737,136fed0,R,Verify that inconclusive enhanced Fury purchases retain equipped gear
+738,a71921a,M,Pass native standard errors to Rust once and replay archived ring margins
+739,a4f8f1d,R,Replay every archived ring plan with independent SimC samples
+740,cc800e4,R,Audit every screened purchase and its independent SimC confirmation stream
+741,5107407,R,Replay checkpointed interactive screens with fresh SimC streams and audit every purchase
+742,61f8045,R,"Enumerate mixed weapon, armor, trinket and gem receipts with independent SimC samples"
+743,a4e30ac,R,Probe affordable MID2 set thresholds before streaming the remaining market
+744,feb84a3,R,Measure MID2 set gains and losses across three controlled armor markets
+745,1f1e22d,R,Verify tier finalists and cache isolation after stock and equipment changes
+746,4faae02,R,Enumerate owned and replacement ring receipts against shared commodity depth
+747,691b611,R,Verify mixed and commodity-only shopping decisions with independent SimC samples
+748,c95ed55,R,Benchmark competing ring upgrades with independent and shared SimulationCraft seeds
+749,5743307,R,Recheck close first-pass leaders alongside the five highest market scores
+750,6e6954c,R,Add a checked multiplicative DPS response estimator and batch driver
+751,1bbf7a2,R,Replay 532 Frost Mage and Fury ring configurations against exhaustive SimC controls
+752,17f4570,R,Calibrate ring responses without reading rankings and verify all three Rust shortlists
+753,a1963cf,R,Detect transfer failures and remeasure retained hunter ring combinations
+754,64a017c,M,Audit the Fury cutoff tie with independent paired simulation streams
+755,2abe53a,R,Check target counts and scripted encounter events in the offline SimC adapter
+756,07871a2,R,Reserve five purchase slots alongside a separately measured equipped baseline
+757,6df8743,R,Validate a two-pull DungeonRoute and reject unverified fight styles in roster runs
+758,c3bf87f,R,Probe the eight missing personal DPS profiles with explicit starter talent controls
+759,e9f3df7,R,Audit 240 spec and encounter combinations with independent purchase finals and baseline replay
+760,4149a5f,R,Replay 864 physical ring measurements and record their native model warnings
+761,ed66ad4,R,Exercise native Armory imports and five ring finalists across 35 specializations
+762,9fc7ea8,R,Compare experimental Armory finalists against individual SimC measurements on one and five targets
+763,8db153a,R,Fit bounded socket rating responses with a streaming least-squares model
+764,1257fa5,R,Extract native gem stat deltas and spell drivers from pinned SimC and prepare six profile comparisons
+765,7026038,R,Resolve Midnight gem colors and critical damage in the shared Rust socket model
+766,f81cdb3,R,Apply specialization armor eligibility and ranked Armored to the Teeth to socket stat changes
+767,edf7e21,R,Replay equipped and empty socket decisions with armor-aware diamond estimates
+768,c0f497b,R,Compare physical MID2 ring changes against independently seeded SimC runs
+769,9a91c46,R,Verify measured Frost and Fury ring swaps with host-bound ratings and priced supplies
+770,1ebb3d4,R,Cross-check enhanced EU ring finalists and quantify selection noise across SimC seeds
+771,b906830,R,Run an independent SimC seed across every distinct EU ring receipt
+772,767f729,R,Share identical native ring requests without coalescing market receipts
+773,b6b4433,R,Verify active trinket drivers and enumerate occupied EU slot replacements with exact receipts
+774,114f086,R,Trace trinket procs and compare ordered purchases against an independent equipped control
+775,cfcd816,R,Independently verify guarded trinket finalists against the complete admitted market
+776,897e421,M,Time full trinket confirmation independently of the hybrid finalist union
+777,d47c468,R,Reuse identical ordered SimC requests within each trinket stage and validate every receipt
+778,12f93fe,R,Verify PvE set 1458 and distinct trinket finalists against occupied EU gear
+779,78f7156,R,Reproduce the double squish of Darkmoon Deck Blood against a live US variant
+780,dc46716,R,Preserve audited Midnight trinket levels in native metadata and combat
+781,abd83bd,R,Measure distinct trinket finalists and exhaustive controls in independent native runs
+782,5b36d2c,R,Compare Prophecy Tarot against a single-effect native control in both slots
+783,331d7e6,R,Admit measured Tarot variants only in the verified single-target replay
+784,bb7a131,R,Validate paired slot scores and compare expanded markets against archived M36 controls
+785,37bfb7c,R,"Reject drift in Tarot control builds, gear, actions and buffs"
+786,b41e7ec,R,"Extract Live trinket allocation budgets, tuning caps and type 51 curves"
+787,ad070c9,R,Track scaled trinket admissions against the unchanged Tarot baseline
+788,28d5505,R,Withhold inconsistent tuning ranges from live purchase discovery
+789,e8e1bc0,R,Extract legacy drop curves and pre-squish trinket levels from pinned Live data
+790,497606c,M,Cache exact offline screening requests without bypassing native finalists
+791,9f06c48,R,Compare legacy market scores against the eligible subset of the M38 archive
+792,74a46c9,M,Rebuild warm shortlists and verify all native scores against a cold run
+793,82b97ec,R,Require an uncached exhaustive branch for the later EU snapshot
+794,c3a09bc,M,Skip trinket screening on complete exact cache coverage and recheck finalists live
+795,bfd7957,R,Reconcile native item pages with physical offers and preserve unresolved counts
+796,6a676ea,R,Distinguish zero-level item rejections from missing probe results
+797,30f267a,R,Isolate Frost DK main-hand probes from default off-hand weapons
+798,2dc34e9,R,Audit native market metadata for all forty specializations independently of DPS support
+799,4cbd997,R,Extract native hybrid stat conversions for forty specs and project primary attributes in Rust
+800,7fa2ca4,R,Account for paladins discarding fixed off-primary attributes
+801,0e991de,R,Stream verified auction attributes through a bounded Rust projection benchmark
+802,7346b37,R,"Reprobe rejected, filtered and conflicting stat rows on a separate simulator build"
+803,fa9cc3e,R,Reproduce pinned SimC legacy socket contributions before primary attribute conversion
+804,522d1e6,R,Verify socket metadata and publish matched primary attribute counts by market and spec
+805,efe323e,R,Extract all legacy socket stat contributions from isolated SimC enchant probes
+806,e0aecc6,R,Calculate native armor and project bare items into the full applied stat layout
+807,3ca2774,R,Reuse exact bare item inputs across actors and audit all 46 applied stats
+808,cea1d8f,R,Project weapon speed and damage from DBC templates and level budgets
+809,d0c3404,R,Cross-check unrounded DPS against fresh weapon-only native probes
+810,de6ba3b,R,Replay flagged market variants per specialization and reconcile effect coverage by realm
+811,39f24f9,R,Report missing native weapon damage even when a reference tooltip is available
+812,3f7435a,R,Compare 226221 against an isolated SimC control for exact market variants
+813,cb32d96,R,Validate both Radiance slots against real US listings and native combat buffs
+814,13c6144,R,Resolve sub-half damage in Rust and compare all M51 weapon omissions
+815,46e0fc3,R,Reconcile cached weapon parameters against independent character pages and offer counts
+816,74714d6,R,Compute signed market item levels from offline DBC curves and ordered bonus lists
+817,989b4bf,R,"Derive item quality, required level and combat weapon damage from raw market inputs"
+818,67e2803,R,"Combine offline scaling with armor, slot and weapon resolution for bare gear"
+819,a39e462,R,Reject incomplete scaling cohorts and malformed armor observations
+820,3003571,R,Publish complete trinket holdout results and distinguish statistically separated purchases
+821,d76c945,R,Scale bare item stats from DBC allocation slots with ordered bonuses and crafted substitutions
+822,a012aa6,R,Compile allocation tables and verify raw and applied attributes across all market profiles
+823,e3fd6cf,R,Stream standalone market item resolutions directly from auction plans
+824,6382222,R,Audit standalone market output against native attributes and combat weapon records
+825,a6afd26,R,"Resolve equipment restrictions, sockets and item spells alongside market stats"
+826,25b2fe2,R,Keep built-in spell slots only for items with effects
+827,9d59d55,R,Compare offline equipment and spell records against paired M49 and M51 exports
+828,9ce17ec,R,Identify market set bonuses missing from the pinned simulator by realm and actor
+829,1346a53,R,Cross-check equipped items and set thresholds on both market client builds
+830,3f8166c,R,Validate multi-item receipts and simulate equal-price alternatives with matching profiles
+831,f0af36c,R,Confirm the largest equal-cost DPS gap on a separate SimC seed
+832,ba03ace,R,"Schedule exact combat fallback for minimum-price, component and full-set trials"
+833,16999c2,R,Resolve default weapon oil from active talents and expose a static Rust ranking score
+834,e9174d6,R,Keep five distinct Rust-ranked configurations per realm and measure actual SimC loss
+835,8f371f4,R,Confirm missed purchases and frozen finalists on separate SimC seeds
+836,1ac4d88,R,Isolate potion breakpoints and equipped trinket effects in paired combat controls
+837,02218ac,R,Compare bounded shortlist diversity by equipped item IDs and slots
+838,821a138,M,Apply optional potion responses to composite rating transitions in Rust
+839,af1b758,M,Replay isolated potion controls and measure combined shortlist recall
+840,f89f4ec,R,Exclude previously simulated purchases across realms from the holdout audit
+841,b747643,R,Compare verified purchases and keeping baseline gear on a shared combat seed
+842,943deb5,R,Verify equipped slots for both metadata-only healer profiles and isolate donor receipts
+843,23f4543,R,Check retained set members against the final simulated equipment
+844,6558ae5,R,Reconcile all forty equipment streams and report gaps by specialization and realm
+845,bd5c66c,R,Repeat the two largest shortlist gains and the sole loss on a fresh seed
+846,fdecc08,R,Compile cross-build set bonuses into level-scaled Rust formulas with explicit effect gaps
+847,a5c690d,R,Replay gained bonuses on all affordable receipts and validate each stat channel
+848,39e0898,R,Verify retained set pieces and active thresholds against native SimC reports
+849,581c7a3,R,Measure joint tier losses on unchanged gear and replay shortlist scores
+850,f3e10ce,R,Generate conditional set effects and scope Holy Shock modifiers to combat payloads
+851,36f33c2,R,Verify conditional modifiers and residual unknown effects on all M62 purchases
+852,66a90c8,R,Repeat every changed tier-aware finalist decision on an independent seed
+853,a4edca8,R,Summarize five independent repeats of all changed M64 decisions
+854,6559ab5,R,Resample closely ranked SimC finalists and pool independent battles
+855,ed08ef5,M,Compile scoped spell modifiers and track per-actor and per-target set events
+856,d26a665,M,Check conditional event traces and unresolved bonuses across all M62 receipts
+857,3b0cefe,R,Measure joint Fury trinket loss without double-counting the weapon set
+858,6030b0c,R,Reconcile all Fury auction slots with regional gem and enchant quotes
+859,eb3b677,M,Feed verified Fury auction swaps into the Slayer rotation with both weapon oils and plate IDs
+860,3243fc0,R,Replay every admitted Fury slot replacement in deduplicated SimC batches
+861,1f2e283,M,"Preserve Fury weapon, wrist and trinket procs until their hosts are replaced"
+862,dfe0ab3,M,Compare slot pairs and quoted Fury enhancements against native shortlists
+863,dce7307,R,Validate distinct finalists and all single upgrades on positive Fury hosts with seeded SimC
+864,f82136c,M,Report Fury gain error separately from top-five and keep-gear decisions
+865,aab5101,M,Run Fury ranking and seeded top-five verification in a single market replay
+866,f3520a1,R,Isolate Fury raid and consumable contributions in nineteen native combat controls
+867,99efeec,R,Isolate Bloodlust response across paired native Fury auction swaps
+868,ed9f085,S,"Apply timed Bloodlust to Fury cooldowns, swings and stacked haste clocks"
+869,379dcd8,M,Compare haste-sensitive Fury auction swaps with paired Bloodlust controls
+870,bb4c03f,R,Convert explicit era-one drops to Midnight levels before allocating auction stats
+871,14160e1,R,Cross-check all 210 bonus 10382 auction levels against three LibBonusId builds
+872,8bdd265,R,Pair corrected Fury allocations with the matching SimC build and independent seed checks
+873,22c1644,R,Recheck six Fury swaps and 84 joint purchases after correcting item budgets
+874,429b67d,M,Time fresh Fury screening and identical-depth native finals with process-tree memory
+875,a8f8844,M,Generate budgeted multi-slot Fury controls from independent Rust rankings
+876,aa5c921,R,Report purchase agreement separately from exact top-five swap recall
+877,2e50ccb,R,Pin both rounds of each Fury replay to one audited native build
+878,39b308b,R,Screen 472 repriced weapon enchants and confirm every mana control in SimC
+879,9c8d198,M,Rebuild and simulate 35 verified Fury purchases spanning three to sixteen slots
+880,b8f13ab,S,Test deeper Rust ranking and independent native fights for the union of finalists
+881,b75e9a7,R,Isolate passive raid modifiers across eight paired Fury loadouts in SimC
+882,f4b5cf7,R,Extract Hunter’s Mark and validate all three raid vulnerability school masks
+883,2e2c9c9,R,Separate Skyfury mastery and repeat swing effects in paired Fury controls
+884,00de11f,M,"Apply raid power, versatility and school-specific target effects to Fury"
+885,04a87f5,M,Measure passive raid response and gear gain errors separately for Fury
+886,d6ac0d7,R,Derive Fury provision stats and potion timing from pinned DBC inputs and native traces
+887,0e96e31,R,Isolate Fury Venomcursed procs and verify six auction swaps in SimC
+888,7a2091d,R,Probe twelve auction snapshots on the original level-81 Thane and cross-check higher item levels
+889,5e04849,R,Verify the unchanged Thane baseline and held-item limits across two DB2 builds
+890,a186e58,R,Simulate 971 joint Thane controls and independently recheck all five finalists per snapshot
+891,3e48f3b,M,Model Skyfury mastery and same-hand extra swings with a shared cooldown
+892,c3cb3c5,M,Compare Skyfury swing counts and gear responses with native raid controls
+893,c9d6353,R,Compile validated Fury provision stats and potion timings into Rust constants
+894,05127d4,M,Track retained Venomcursed drivers independently on Fury auction swaps
+895,59168f3,M,Compare Fury Venomcursed driver responses and auction swaps with SimC
+896,c9cbf9c,M,"Combine Dwarf raid provisions with plate, trinket and Berserker strength before rounding"
+897,7546223,M,Measure raid and provision response on eight paired Fury loadouts
+898,9b42623,R,Keep native raid joint controls separate from the archived Fury comparison
+899,b2019d0,M,Use matched raid settings and the same SimC build in Fury market screening and finals
+900,db83005,R,Route Fury auction variants with unmodelled item effects to native scoring
+901,8c7dd1f,R,Screen every unresolved Fury host in SimC and compare gains against matched baselines
+902,f7887f5,R,Reconstruct an anonymized level-90 Slayer from matching archived gear and combat reports
+903,60b64ac,R,Verify Phoenix Oil stat deltas below the SimC level warning in both Fury weapon slots
+904,7967d5c,R,Validate the archived Slayer baseline in SimC and expose five tier stat discrepancies
+905,7f5622e,R,Preselect two effect-free market controls per slot independently of combat scores
+906,5a54e9d,S,Share exact Fury fights across inert plate variants while preserving every receipt
+907,d490dba,M,Audit every guarded swap against independent pure Rust and SimC screens
+908,215e47a,M,Recheck distinct Fury finalists with independent native controls for all three screens
+909,023ed43,M,Integrate a bounded second pass into the guarded Fury picker with a shared worker budget
+910,4b16052,M,Measure the two-pass picker and extend the independently seeded native final
+911,54ad81c,S,Balance the first Fury pass against concurrent native fallback without changing final depth
+912,c61511b,M,Track per-finalist gain errors and the missed cloak under a shorter Rust screen
+913,e26fdbf,M,Admit Improved Whirlwind in imported Slayer rotations and verify its rage cap
+914,7b52473,R,Scale Venomfang and Guillotine independently at each checked host level
+915,d196d67,M,Track delayed Focus of Ulatek stacks and overlap haste on the archived Keeper trinket
+916,a34815b,R,Add Mag’har Fury attributes and Ancestral Call rating selection
+917,0843e54,R,Cross-check five Jade Warlord allocations against Armory and five client builds
+918,8fe9411,S,Retime Fury attacks on Focus stacks with weapon enchant and raid haste
+919,5a5ad72,R,Reproduce Armory ratings on the original Slayer and isolate their SimC impact
+920,600491d,M,"Recompute Ancestral Call candidates, haste clocks and rating gains per loadout"
+921,f04dff6,R,Isolate Keeper procs and stack bonuses on both archived Slayer rating controls
+922,3f961ff,R,Verify Ancestral Call on archived Slayer DB2 and Armory ratings in SimC
+923,712a69a,R,Encode the archived Mag'har Slayer from exact Armory items and retained effect levels
+924,425c436,M,"Pair archived Slayer DPS, racial choices and Focus uptime against six native controls"
+925,0bc443c,R,"Reprobe 11,277 raw market variants on the archived level-90 Horde Slayer"
+926,8a84ecb,R,Reconcile eligible Slayer lots with native stats and exact M69 equipment constraints
+927,f4d2208,R,Screen and confirm exact Armory Slayer overrides in fresh SimC fights
+928,44c7586,R,Preserve exact Slayer placement costs and separate native-only equipment from static combat inputs
+929,7540633,R,Verify retained Slayer socket and ring upgrades against regional stock and native item stats
+930,b1aa6e2,R,Report full Slayer market intake and reproducible joint purchase checks
+931,c3e8e67,R,Reprice joint socket and ring purchases and verify positive Slayer gains in fresh paired fights
+932,0f0f9fb,R,Collapse all affordable Slayer jewelry bundles to exact cheapest static vectors and seed by weights
+933,5735e25,R,Audit excluded Slayer lots and reconcile legacy auction levels across three addon builds
+934,93a3a75,R,"Construct price-backed Slayer pairs, deep loadouts and joint enhancement challenges"
+935,3064fc2,M,Score complete Fury outfits with native fallback and independently confirm each realm top five
+936,1c00358,S,Hoist static Execute and aura lookups out of Fury haste tables
+937,c700664,S,Share immutable Fury priorities by available actions and validate the opening once
+938,fe2c1e2,R,Trace disputed Slayer item levels to individual auction lots
+939,2a5e1c4,R,Audit all enhanced Slayer stat vectors and document stock-backed jewelry upgrades
+940,7c01dd0,S,Benchmark Fury setup and verify identical scores across archived profiles
+941,c57d86b,M,Recheck positive offers and slot controls independently from the short Fury screen
+942,7adef2d,M,Balance the Fury native fallback batches without changing combat samples
+943,3db962d,R,"Recheck close Fury recommendations on an independent 6,000-fight seed"
+944,d8830ce,S,Measure fresh Slayer stage timings and verify unchanged scores after worker rebalancing
+945,95bc1e7,R,Rebuild Slayer equipment and jewelry directly from compressed auction snapshots
+946,1b530ef,M,Check raw market timings against every prepared Fury input and decision
+947,751b4ce,R,Resolve bare Slayer auction items from static Rust tables before native fallback
+948,b3f084c,R,Join Rust item vectors with fresh native exceptions and check every physical market field
+949,f41c7e9,R,Run cold Fury allocation benchmarks independently of archived item answers
+950,30113d7,R,Scale auction items for the requested player level independently of drop level
+951,9b6cf60,R,Share verified item allocation transport across Fury profiles
+952,63e6ca0,R,Pair native Slayer finalists across independent seeds and bound DPS differences
+953,9fa93bb,R,Share combat rating conversion across pinned player levels
+954,b19f286,R,Resolve level 81 Fury auction items with native effect and receipt fallback
+955,a275cde,R,"Audit Thane item allocations, disputed levels and joint receipts against M81"
+956,a454ec3,R,Compute Blood Elf Mountain Thane snapshots and per-hand attack power at level 81
+957,121dcf8,M,Run uncached Slayer combat and original lot checks in one market session
+958,7e52894,M,Verify Mountain Thane snapshots against native buffed stats and attack traces
+959,643e91b,R,Overlap the equipped Slayer control with standalone finalists under one worker limit
+960,d228f96,M,Compare native and hybrid rankings with identical auction and statistic inputs
+961,4924864,R,Validate distinct enhancement hosts on bounded parallel SimC workers
+962,108f2d2,R,Keep legal ring pairs when a single replacement conflicts with equipped gear
+963,01160a6,R,Share native probe capacity and schedule independent auction and finalist work concurrently
+964,28783a5,R,"Pin the native Mountain Thane opening, rage trace, proc counts and damage sources"
+965,29aa93c,M,Measure Rust and native screening times separately before joining their rankings
+966,74c1b59,M,Verify parallel cold runs against full native rankings and pinned market receipts
+967,b5daf4a,R,Stream all affordable two-slot replacements and audit shortlist coverage per market
+968,80038c6,M,Reprice missed two-slot seeds and compare their DPS on independent native and Rust runs
+969,c74150c,M,Recheck hashed outfits and the largest short-run errors with independent combat seeds
+970,09dbe37,R,"Stream affordable pair frontiers by combat response, price and effect coverage"
+971,883f367,R,Pin two external client table extracts for disputed Fury auction levels
+972,43c061c,R,Optimize a coupled sixteen-slot gear projection with a shared budget and retained enhancements
+973,c0bb89c,S,Run the archived level 81 Mountain Thane through the shared Fury event loop
+974,13c2c8d,S,Capture ordered Slayer events and exact damage bits across encounter boundaries
+975,889474b,M,Re-equip joint auction proposals in combat before refining and confirming the top five
+976,e67c589,R,Extract public Blizzard preview controls for disputed fixed bonuses
+977,e8bd8cb,S,Balance joint screening workers using measured native and Rust CPU costs
+978,798f81a,R,Reconstruct both disputed Fury level estimates and isolate unverified scaling rules
+979,14cead4,S,Compare release CPU and ordered outputs at the Slayer market screen depth
+980,42529cc,S,Reuse Fury effect deadlines between events and skip inactive damage checks
+981,e1a7e6e,M,"Expose reproducible Thane action, resource and damage controls for equipment rows"
+982,e883dae,M,Rebuild joint auction decisions from physical receipts and both combat streams
+983,20c6bdc,M,Recheck the union of both joint searches and separate shortlist loss from final selection error
+984,bfaf918,R,Verify incoming jewelry controls against fresh native Slayer item statistics
+985,c1dd450,M,"Apply active Enrage mastery, Conductivity and same-tick potion scaling to Thane attacks"
+986,c6945b0,M,Verify the Mountain Thane opener and full DPS on twelve archived market purchases
+987,8c4d240,M,Rank distinct static jewelry baskets from fresh local Slayer stat responses
+988,48c048f,M,Measure Thane shortlist coverage and gain errors on all archived Fury 81 finalists
+989,3dbc21f,R,Challenge both prior jewelry shortlists with complete native checks of the expanded basket sample
+990,2ec9eaf,R,Verify exact Slayer item spells against matched M70 controls
+991,869ad41,M,Recheck the union of Thane shortlists and measure equipped baseline error
+992,0f2ca1c,R,Resolve verified inactive Slayer effects after final equipment changes
+993,8fa79d2,R,Trace lost SimC leaders through each shortlist cutoff and final decision
+994,5132adf,M,Route verified inactive loadouts to Rust without changing auction receipts
+995,c269cea,M,Validate migrated scores and reconcile passive routes with the full joint replay
+996,0451f5e,R,Audit inactive-effect coverage on the frozen M90 market receipts
+997,e525da4,S,Re-simulate the joint semifinalists at higher precision and compare both top fives
+998,2d47801,S,Expose an optional thousand-fight refinement while keeping native confirmation mandatory
+999,1f86f9b,R,Measure shortlist stability and decision loss on an independent jewelry sample
+1000,fe4f05a,S,Check long Rust basket rankings against both independent simulation samples
+1001,e66f5b7,M,Recheck close jewelry alternatives alongside every original finalist and the equipped actor
