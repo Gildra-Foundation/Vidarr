@@ -40,19 +40,19 @@ struct State {
     debt: Ms,
 }
 
-struct Cycle {
-    gcd_ms: Ms,
-    gcd_us: u64,
-    duration_us: u64,
-    recharge: Ms,
-    ready_debt: Ms,
-    enrage: f64,
-    extension_us: [u64; 2],
-    bt_crit: f64,
-    bt_critical_factor: f64,
-    bt_hit: [f64; 2],
-    rb_mean: [f64; 2],
-    refund: [f64; 2],
+pub(super) struct StrikeTerms {
+    pub(super) gcd_ms: Ms,
+    pub(super) gcd_us: u64,
+    pub(super) duration_us: u64,
+    pub(super) recharge: Ms,
+    pub(super) ready_debt: Ms,
+    pub(super) enrage: f64,
+    pub(super) extension_us: [u64; 2],
+    pub(super) bt_crit: f64,
+    pub(super) bt_critical_factor: f64,
+    pub(super) bt_hit: [f64; 2],
+    pub(super) rb_mean: [f64; 2],
+    pub(super) refund: [f64; 2],
 }
 
 impl Fury {
@@ -72,19 +72,49 @@ impl Fury {
                 id => return Err(Failure::UnsupportedTalent(id)),
             }
         }
+        let stats = self.precombat(race, items, full_plate)?;
+        self.strike_terms(race, &stats, weapon_dps)?.rates()
+    }
+
+    /// Compiled once for a fixed set of buffs. Branch policies supply their
+    /// own readiness and resource conditions.
+    pub(super) fn strike_terms(
+        &self,
+        race: &str,
+        stats: &super::equipped::Precombat,
+        weapon_dps: [f64; 2],
+    ) -> Result<StrikeTerms, Failure> {
         if weapon_dps.iter().any(|d| !d.is_finite() || *d <= 0.) {
             return Err(Error::Stats.into());
         }
-        let stats = self.precombat(race, items, full_plate)?;
         let critical = if race == "dwarf" {
             CriticalDamage::mountain()
         } else {
             CriticalDamage::default()
         };
         // player_t::composite_weapon_attack_power_by_type, Live 18428cd.
-        let [mh, oh] = weapon_dps.map(|d| stats.attack_power + (6. * d).trunc());
+        let factor = self.power_factor();
+        let [mh, oh] =
+            weapon_dps.map(|d| (stats.strength * factor + (6. * d).trunc() * factor).round());
         let rank = |id| self.entry(id).map_or(0, |t| t.rank());
-        let plan = StrikePlan::prepare(mh, oh, stats.mastery_points, rank(112266), rank(112299))?;
+        let extra_mastery = if self.entry(119112).is_some() {
+            super::raw(184362, 5)
+        } else {
+            0.
+        };
+        let plan = StrikePlan::prepare(
+            mh,
+            oh,
+            stats.mastery_points + extra_mastery,
+            rank(112266),
+            rank(112299),
+        )?;
+        let dual = match self.entry(112240) {
+            Some(t) => shared_modifier(&[23881, 96103, 85384], |s| {
+                t.effects().find_map(|e| e.amount_factor(s, false))
+            })?,
+            None => 1.,
+        };
         let bt = spell(23881).ok_or(Error::Entry)?.timing;
         let rb = spell(85288).ok_or(Error::Entry)?.timing;
         let gcd_ms = bt.gcd_ms.ok_or(Error::Entry)?;
@@ -124,8 +154,9 @@ impl Fury {
             None => 1.,
         };
         let rb_factor = 1. + (stats.crit + extra).min(1.) * critical.bonus() * bonus;
-        let hit = |id, active| plan.direct(id, active).unwrap() * (1. + stats.damage_versatility);
-        Cycle {
+        let hit =
+            |id, active| plan.direct(id, active).unwrap() * (1. + stats.damage_versatility) * dual;
+        Ok(StrikeTerms {
             gcd_ms,
             gcd_us: (gcd * 1000.).round() as u64,
             duration_us: duration * 1000,
@@ -146,12 +177,11 @@ impl Fury {
             }),
             refund: [false, true]
                 .map(|active| self.reset_chance(Strike::RagingBlow, active).unwrap()),
-        }
-        .rates()
+        })
     }
 }
 
-impl Cycle {
+impl StrikeTerms {
     // Each term is (probability, net recharge cost, casts). A refund leaves
     // partial progress on the older charge intact.
     fn charge_law(&self, debt: Ms, active: bool) -> [(f64, Ms, f64); 2] {
