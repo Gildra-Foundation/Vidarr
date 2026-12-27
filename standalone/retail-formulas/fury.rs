@@ -153,3 +153,4 @@ impl StrikePlan {
 }
 
 pub mod equipped;
+pub mod analytical;

@@ -20,6 +20,7 @@ pub struct Precombat {
     pub attack_power: f64,
     pub crit: f64,
     pub attack_haste: f64,
+    pub mastery_points: f64,
     pub mastery: f64,
     pub damage_versatility: f64,
 }
@@ -79,6 +80,7 @@ impl Fury {
             attack_power,
             crit: 0.05 + bonuses.crit + self.raw(112248, 1) / 100.,
             attack_haste: ((1. + bonuses.haste) * (1. + self.raw(112224, 1) / 100.)).recip(),
+            mastery_points: 8. + bonuses.mastery_points,
             mastery: (8. + bonuses.mastery_points) * mastery / 100.,
             damage_versatility: bonuses.damage_versatility,
         })
