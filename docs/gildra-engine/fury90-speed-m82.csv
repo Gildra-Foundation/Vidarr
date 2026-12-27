@@ -1,0 +1,4 @@
+mode,workers,placements_s,prepare_s,screen_s,refine_s,confirm_s,total_s,speedup,sampled_tree_rss_bytes,refined,finalists
+split,6,608.4744,7.688,67.6656,18.0098,18.9822,720.8201,1.0,1107128320,47,14
+hybrid,6,0.0,7.3454,56.1768,2.0447,17.0609,82.6278,8.7237,1056063488,40,11
+balanced,6,0.0,6.5193,47.5853,1.8133,16.0039,71.9218,10.0223,1056382976,40,11
