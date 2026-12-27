@@ -1,0 +1,82 @@
+//! Static controls shared with the independent verifier. No report inputs.
+use retail_formulas::{
+    armor::Armor,
+    fury::{equipped::ItemStats, priority::Branch, rotation::Grid, Fury},
+    stock::Weapon,
+};
+fn main() {
+    let grid = match std::env::args().nth(1).as_deref() {
+        Some("exact") => Grid::Exact,
+        Some("5") => Grid::Five,
+        Some("2") => Grid::Two,
+        None | Some("1") => Grid::One,
+        _ => panic!("expected rage grid 1, 2, 5 or exact"),
+    };
+    let weapon = |min: f64, max: f64| Weapon {
+        min,
+        max,
+        speed: 3.6,
+        dps: (min + max) / 2. / 3.6,
+    };
+    let fury = Fury::new(&[
+        (112182, 1),
+        (112216, 1),
+        (112261, 1),
+        (112265, 1),
+        (112259, 1),
+        (112277, 1),
+        (112268, 1),
+        (112299, 2),
+        (112255, 1),
+        (112272, 1),
+        (119112, 1),
+    ])
+    .unwrap();
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps");
+    for (profile, race, strength, ratings, main, off) in [
+        (
+            "low",
+            "pandaren",
+            1300.,
+            [600., 1000., 1000., 100.],
+            weapon(300., 420.),
+            weapon(270., 378.),
+        ),
+        (
+            "high",
+            "dwarf",
+            2100.,
+            [1000., 1170., 1000., 260.],
+            weapon(450., 630.),
+            weapon(360., 504.),
+        ),
+    ] {
+        let items = [ItemStats {
+            strength,
+            ratings,
+            ..Default::default()
+        }];
+        for (name, branch) in [("slayer", Branch::Slayer), ("thane", Branch::Thane)] {
+            let start = std::time::Instant::now();
+            let r = fury
+                .rotation(
+                    branch,
+                    race,
+                    &items,
+                    false,
+                    [&main, &off],
+                    Armor::RAID_90,
+                    grid,
+                )
+                .unwrap_or_else(|e| panic!("{profile}/{name}: {e:?}"));
+            eprintln!(
+                "{profile} {name} {:.3} ms",
+                start.elapsed().as_secs_f64() * 1000.
+            );
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6}",
+            r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
+            r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
+            r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps);
+        }
+    }
+}
