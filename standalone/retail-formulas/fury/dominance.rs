@@ -70,6 +70,37 @@ fn constant(p: f64) -> Result<(f64, u8), Error> {
 }
 
 impl Dominance {
+    /// 32 failure counts plus one lockout after a successful fourth
+    /// Rampage hit. Fixed GCD, so that lockout has just one possible
+    /// duration. Reject a changed DBC law rather than truncating it.
+    pub(super) fn kernel(
+        &self,
+        action: Action,
+        gcd_ms: Ms,
+    ) -> Result<crate::markov::conditional::Kernel<33>, Error> {
+        const LOCK: usize = 32;
+        if usize::from(self.cap) != LOCK || gcd_ms < self.rampage_delay_ms || gcd_ms < self.icd_ms {
+            return Err(Error::Stats);
+        }
+        let lock = self.icd_ms.saturating_sub(gcd_ms - self.rampage_delay_ms);
+        let mut kernel = crate::markov::conditional::Kernel {
+            chance: [0.; 33],
+            miss: [0; 33],
+            reset: 0,
+        };
+        for k in 0..=LOCK {
+            let (failures, remaining) = if k == LOCK { (0, lock) } else { (k as u8, 0) };
+            let [miss, hit] = self.outcomes(failures, remaining, action, gcd_ms)?;
+            if miss.icd_ms != 0 || (hit.icd_ms != 0 && hit.icd_ms != lock) {
+                return Err(Error::Stats);
+            }
+            kernel.chance[k] = hit.probability;
+            kernel.miss[k] = miss.failures;
+            kernel.reset = if hit.icd_ms > 0 { LOCK as u8 } else { 0 };
+        }
+        Ok(kernel)
+    }
+
     /// Distribution (n, P[N=n]) from a fresh counter, including the
     /// successful attempt. Intervening blocked impacts are not attempts.
     pub fn attempt_distribution(&self) -> impl Iterator<Item = (u8, f64)> + '_ {

@@ -149,3 +149,17 @@ fn dominance_adds_damage_without_modifying_a_rotation_that_has_no_execute() {
     close(r.generated, base.generated);
     assert!(calc(Branch::Thane, Grid::Five, &[(117411, 1)], Armor::RAID_90).is_err());
 }
+
+#[test]
+fn conditional_slayer_matches_expanded_99325_row_control() {
+    // Independent Rust balance from c2d41d2, with the PRD counter and ICD
+    // explicitly in the base state. These are rounded regression outputs,
+    // never inputs to the model.
+    let r = calc(Branch::Slayer, Grid::Five, &[(117411, 1)], Armor::RAID_90).unwrap();
+    assert!(r.residual < 1e-11);
+    assert_eq!((r.states, r.transitions), (3264, 20868));
+    assert!((r.dps - 16916.696864).abs() < 1e-6);
+    assert!((r.slayer_dps - 3398.500124).abs() < 1e-6);
+    close(r.slayer_per_second, 0.10824989);
+    close(r.enrage_uptime, 0.66070906);
+}
