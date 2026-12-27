@@ -34,7 +34,7 @@ pub(super) struct Plan {
     enrage_offset: usize,
     euphoria_offset: usize,
     pub clocks: Vec<Clock>,
-    pub armor_offset: usize,
+    pub gear_offset: usize,
     pub ritual_offset: usize,
     pub enchant_offset: usize,
 }
@@ -148,7 +148,7 @@ impl Plan {
             enrage_offset,
             euphoria_offset,
             clocks,
-            armor_offset: 0,
+            gear_offset: 0,
             ritual_offset: 0,
             enchant_offset: 0,
         })
@@ -157,7 +157,7 @@ impl Plan {
 pub(super) struct State {
     pub frenzy: Option<TimedStacks>,
     pub index: usize,
-    pub armor: usize,
+    pub gear: usize,
     lust_event: Ms,
     pub ritual_end: Ms,
     pub enchant_end: Ms,
@@ -174,7 +174,7 @@ impl State {
         Self {
             frenzy: plan.and_then(|p| p.frenzy).map(StackRule::start),
             index: 0,
-            armor: 0,
+            gear: 0,
             lust_event: plan
                 .and_then(|p| p.bloodlust)
                 .map_or(Ms::MAX, |(b, _)| b.start()),
@@ -272,7 +272,7 @@ impl Fighter<'_> {
         });
         let index = count
             + lust
-            + state.armor * plan.armor_offset
+            + state.gear * plan.gear_offset
             + plan.ritual_offset * usize::from(state.ritual_end != Ms::MAX)
             + plan.enchant_offset * usize::from(state.enchant_end != Ms::MAX)
             + plan.enrage_offset * usize::from(state.enrage_end != Ms::MAX)
@@ -372,4 +372,51 @@ fn delayed_lust_retimes_pending_attacks_without_losing_enrage() {
     assert_eq!(actor.speed.next(), 48_000);
     assert!(actor.swings[1].abs_diff(46_300) <= 1);
     assert!(actor.rotation.bt.abs_diff(46_300) <= 1);
+}
+
+#[test]
+fn focus_prepares_each_stack_with_weapon_and_bloodlust() {
+    use crate::{fury::controlled::ProbeRace, trinkets::keeper};
+    let slayer =
+        super::SlayerTalents::from_profile(include_str!("../../../../fury-poc/inputs/MID1.simc"))
+            .unwrap();
+    let (stats, ap) = ProbeRace::Dwarf
+        .stats(1000., [800., 760., 1300., 220.], [120.; 2])
+        .unwrap();
+    let weapons = [Weapon {
+        speed_ms: 3600,
+        average: 432.,
+    }; 2];
+    let prepare = |level| {
+        slayer.prepare_with_raid(
+            stats,
+            ap,
+            weapons,
+            2300.,
+            super::PlateSlots([1, 2, 3, 4, 5, 6, 7, 8]),
+            super::EquipmentEffects {
+                weapon_enchants: [None, Some(7983)],
+                keeper_level: Some(level),
+                ..Default::default()
+            },
+            crate::raid::Raid {
+                bloodlust: Some(crate::raid::Bloodlust::at(0).unwrap()),
+                ..Default::default()
+            },
+        )
+    };
+    assert!(prepare(keeper::LEVEL - 1).is_err());
+    let plan = prepare(keeper::LEVEL).unwrap();
+    let s = plan.speed.as_ref().unwrap();
+    assert_eq!(s.gear_offset, 2 * s.enchant_offset);
+    assert_eq!(s.clocks.len(), 2 * (keeper::CAP + 1) * s.gear_offset);
+    for lust in [0, s.clocks.len() / 2] {
+        let clock = |n: usize, ench: usize| {
+            s.clocks[lust + n * s.gear_offset + ench * s.enchant_offset].multiplier
+        };
+        for n in 1..=keeper::CAP {
+            assert!(clock(n, 1) < clock(n, 0));
+            assert!(clock(n, 0) < clock(n - 1, 0));
+        }
+    }
 }

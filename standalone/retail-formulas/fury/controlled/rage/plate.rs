@@ -1,7 +1,7 @@
 //! Single-target plate control with static stats and two equipped weapons.
 //! Passive modifiers are resolved before starting any trajectory.
 use super::{spell, CombatStats, RagePlan, SlayerTalents, Weapon};
-use crate::{tier, Error, Spell};
+use crate::{tier, trinkets::keeper, Error, Spell};
 
 /// Eight plate slot IDs, ordered head, shoulders, chest, wrists, hands,
 /// waist, legs and feet. Only known static stats may be supplied. The
@@ -294,6 +294,23 @@ impl SlayerTalents {
         }
         let rite = crate::RITE.amount(effects.weapon_enchants)?;
         let ritual = effects.ritual_level.is_some();
+        if let Some(level) = effects.keeper_level {
+            // The checked Focus configuration allows a rating enchant and
+            // Guillotine. Other combinations need additional independent axes.
+            if level != keeper::LEVEL
+                || plan.speed.is_none()
+                || venom
+                || ritual
+                || rite.is_some()
+                || effects.ulatek_level.is_some()
+                || effects.trinkets.iter().any(Option::is_some)
+                || effects.hunt.is_some()
+                || self.area_probe
+            {
+                return Err(Error::Entry);
+            }
+            plan.keeper = true;
+        }
         let rules = if rite.is_some() || ritual || venom {
             if effects.hunt.is_some()
                 || effects.trinkets.iter().any(Option::is_some)
@@ -373,7 +390,16 @@ impl SlayerTalents {
             }));
         }
         let haste = rite.or_else(|| rules.haste.map(|r| r.rating));
-        for mask in 1..if venom { 24 } else { 4 } {
+        // For each resolved gear state prepare haste both with and without
+        // a weapon proc. Speed changes then need only a table lookup.
+        let gear_states = if plan.keeper {
+            keeper::CAP + 1
+        } else if venom {
+            6
+        } else {
+            1
+        };
+        for mask in 1..4 * gear_states {
             if (mask & 1 != 0 && haste.is_none()) || (mask & 2 != 0 && !ritual) {
                 continue;
             }
@@ -383,13 +409,18 @@ impl SlayerTalents {
                 } else {
                     0.
                 };
-            let mut faster = boost(stats, 1, amount + crate::mid2::delta(1, mask / 4))?;
+            let gear = if plan.keeper {
+                keeper::rating(mask / 4)
+            } else {
+                crate::mid2::delta(1, mask / 4)
+            };
+            let mut faster = boost(stats, 1, amount + gear)?;
             if self.build.entry(112224).is_some() {
                 faster.haste = (1. + faster.haste) * (1. + self.build.raw(112224, 1) / 100.) - 1.;
             }
             let speed = plan.speed.as_mut().ok_or(Error::Entry)?;
             if mask == 4 {
-                speed.armor_offset = speed.clocks.len();
+                speed.gear_offset = speed.clocks.len();
             }
             if mask == 1 {
                 speed.enchant_offset = speed.clocks.len();
@@ -479,6 +510,7 @@ pub struct EquipmentEffects {
     pub venomcursed: crate::mid2::Venomcursed,
     pub opening_potion: bool,
     pub ulatek_level: Option<u32>,
+    pub keeper_level: Option<u32>,
     pub ritual_level: Option<u32>,
     pub venomfang_level: Option<u32>,
     pub guillotine_level: Option<u32>,

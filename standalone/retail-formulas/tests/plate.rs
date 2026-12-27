@@ -222,6 +222,7 @@ fn prepare(
     let effects = EquipmentEffects {
         venomcursed: Default::default(),
         opening_potion: false,
+        keeper_level: None,
         mid2,
         ulatek_level: ulatek.then_some(344),
         ritual_level: venom.then_some(331),

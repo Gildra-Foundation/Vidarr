@@ -404,6 +404,7 @@ pub struct RagePlan {
     heart: Option<[Vec<f64>; 2]>,
     gaze: Option<Vec<Vec<berserk::Scale>>>,
     ulatek: Option<plate::UlatekProfile>,
+    keeper: bool,
     zuljan: Option<crate::zuljan::Equipped>,
     glove: Option<plate::Glove>,
     lining: Option<plate::Lining>,
@@ -555,6 +556,7 @@ impl RagePlan {
             gaze: None,
             glove: None,
             ulatek: None,
+            keeper: false,
             zuljan: None,
             lining: None,
             potion: None,
@@ -788,6 +790,10 @@ impl RagePlan {
                 .ulatek
                 .as_ref()
                 .map(|_| crate::trinkets::Ulatek::new(seed, trial)),
+            keeper: self
+                .keeper
+                .then(|| crate::trinkets::keeper::Keeper::new(seed, trial)),
+            keeper_ms: 0,
             zuljan: self.zuljan.map(|z| z.start(seed, trial)),
             glove_timer: Default::default(),
             glove_rng: Stream::new(seed ^ 0x564f4944434c4157, trial),
@@ -848,6 +854,8 @@ pub struct Fighter<'a> {
     pub haste_proc: Option<crate::enchants::Proc>,
     pub ulatek: Option<crate::trinkets::Ulatek>,
     pub zuljan: Option<crate::zuljan::State>,
+    pub keeper: Option<crate::trinkets::keeper::Keeper>,
+    pub keeper_ms: Ms,
     glove_timer: retail_combat::rppm::RealPpm,
     glove_rng: Stream,
     contact: Option<contact::Contact>,
@@ -1087,9 +1095,10 @@ impl Actor for Fighter<'_> {
             || self.pending.next_event() == Some(now)
             || (self.storm.active() && self.storm.next(Ms::MAX) == now);
         self.rotation.rb.advance(now)?;
-        let gear = self.mid2.as_ref().map_or(0, |a| a.coord(now, 1));
-        if self.speed.next() == now || self.speed.armor != gear {
-            self.speed.armor = gear;
+        let focus = self.keeper.as_mut().map_or(0, |k| k.stacks(now));
+        let gear = self.mid2.as_ref().map_or(focus, |a| a.coord(now, 1));
+        if self.speed.next() == now || self.speed.gear != gear {
+            self.speed.gear = gear;
             self.update_speed(now)?;
         }
         if p.focus && self.swings.contains(&now) && self.rotation.states.len() > 1 {
@@ -1139,12 +1148,14 @@ impl Actor for Fighter<'_> {
             })?;
         }
         let mut item_hit = false;
+        let mut poison_hit = false;
         if let Some(z) = &mut self.zuljan {
             let mul = vers
                 * common
                     .critical
                     .expected((base_crit + self.rotation.jade_crit(now)).min(1.));
             item_hit = z.resolve_pack(now, mul, enemies, |target, spell, amount| {
+                poison_hit |= matches!(spell, 1306635 | 1306639);
                 out.emit(Event {
                     source: 0,
                     target,
@@ -1957,6 +1968,11 @@ impl Actor for Fighter<'_> {
                 u.attempt(now, haste, rule.damage * mul, 5.)?;
             }
         }
+        if let Some(keeper) = &mut self.keeper {
+            if landed || direct || item_hit || poison_hit {
+                keeper.attempt(now)?;
+            }
+        }
         weapon_event |= item_hit;
         if self.mastery_proc.is_some()
             || self.haste_proc.is_some()
@@ -2031,8 +2047,8 @@ impl Actor for Fighter<'_> {
                 }
             }
             let gear = a.coord(now, 1);
-            if gear != self.speed.armor {
-                self.speed.armor = gear;
+            if gear != self.speed.gear {
+                self.speed.gear = gear;
                 self.update_speed(now)?;
             }
         }
@@ -2060,6 +2076,7 @@ impl Actor for Fighter<'_> {
         };
         let next = self.contact.as_ref().map_or(next, |c| next.min(c.next()));
         let next = self.mid2.as_ref().map_or(next, |a| next.min(a.next(now)));
+        let next = self.keeper.as_ref().map_or(next, |k| next.min(k.next()));
         let next = self.ulatek.as_ref().map_or(next, |u| next.min(u.next()));
         let next = self.zuljan.as_ref().map_or(next, |z| next.min(z.next()));
         let next = self.berserk.as_ref().map_or(next, |b| next.min(b.next()));
@@ -2070,6 +2087,9 @@ impl Actor for Fighter<'_> {
                 .next(next.min(self.speed.next()).min(self.bleeds.next())),
         )?;
         let until = event.unwrap_or(w.end).min(w.end);
+        if focus > 0 {
+            self.keeper_ms += until - now;
+        }
         if let Some(a) = &mut self.mid2 {
             a.legs.account(now, until);
             a.neck.account(now, until);
