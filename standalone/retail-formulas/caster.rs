@@ -1,11 +1,10 @@
-//! First casts on gear and repeated direct casts with static ratings.
+//! Direct damage and critical expectations with static ratings.
 //! No chosen talents, proc timeline or full DPS routing.
+use crate::Ms;
 use crate::{
     critical::CriticalDamage, ratings::Attributes, roster, spell, stock::Gear, Error, Op, Stats,
     Value,
 };
-use retail_combat::Ms;
-use std::collections::VecDeque;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Snapshot {
@@ -219,124 +218,5 @@ impl Direct {
     }
     pub fn expected(self) -> f64 {
         self.hit * self.stats.critical.expected(self.stats.crit)
-    }
-}
-
-use retail_combat::{Actor, Error as CombatError, Event, Kind, Output, Sink, Unit, Window};
-
-/// Direct-only, fixed-rating dwarf controls. No linked spells or resource spenders.
-pub struct Series {
-    cast: Direct,
-    source: Unit,
-    ready: Ms,
-    casting: Option<(Ms, Unit)>,
-    missiles: VecDeque<(Ms, Unit)>,
-    executes: u32,
-}
-
-impl Series {
-    /// Level 90, no equipment effects, armor bonus or chosen talents.
-    /// Ratings and bonus intellect are raw inputs before conversion.
-    pub fn dwarf(
-        spec: u16,
-        bonus_intellect: u32,
-        ratings: crate::ratings::Ratings,
-        yards: u32,
-        source: Unit,
-    ) -> Result<Self, Error> {
-        let intellect = (Attributes::base(spec, 3)?.intellect as u32)
-            .checked_add(bonus_intellect)
-            .ok_or(Error::Overflow)?;
-        let stats = ratings.convert([1.; 4])?;
-        let cast = Direct::prepare(
-            spec,
-            Snapshot {
-                intellect,
-                power: intellect.into(),
-                cast_speed: 1. / (1. + stats.haste),
-                crit: (0.05 + stats.crit).min(1.),
-                mastery_points: 8. + stats.mastery_points,
-                versatility: stats.damage_versatility,
-                critical: CriticalDamage::mountain(),
-            },
-            yards,
-        )?;
-        Ok(Self {
-            cast,
-            source,
-            ready: 0,
-            casting: None,
-            missiles: VecDeque::new(),
-            executes: 0,
-        })
-    }
-
-    pub fn cast(&self) -> Direct {
-        self.cast
-    }
-    pub fn executes(&self) -> u32 {
-        self.executes
-    }
-    /// Exact time integral for uninterrupted casts and a persistent target.
-    /// The encounter is half-open. A shot arriving exactly at the end misses.
-    pub fn stationary_damage(&self, duration: Ms) -> f64 {
-        let first = self.cast.cast + self.cast.flight;
-        let period = self.cast.gcd.max(self.cast.cast + self.cast.cooldown);
-        if duration <= first {
-            0.
-        } else {
-            (1 + (duration - first - 1) / period) as f64 * self.cast.expected()
-        }
-    }
-}
-
-impl Actor for Series {
-    fn step<S: Sink>(
-        &mut self,
-        now: Ms,
-        w: &Window<'_>,
-        out: &mut Output<'_, S>,
-    ) -> Result<Option<Ms>, CombatError> {
-        let target = match w.phase.enemies.as_slice() {
-            [] => None,
-            [t] => Some(*t),
-            _ => return Err(CombatError::Unsupported),
-        };
-        let after = |ms| now.checked_add(ms).ok_or(CombatError::Duration);
-        if let Some((end, t)) = self.casting {
-            if w.phase.moving || target != Some(t) {
-                self.casting = None;
-            } else if end == now {
-                self.casting = None;
-                self.ready = self.ready.max(after(self.cast.cooldown)?);
-                self.executes = self.executes.checked_add(1).ok_or(CombatError::Duration)?;
-                // Flight time is constant for this series, so arrival order is FIFO.
-                self.missiles.push_back((after(self.cast.flight)?, t));
-            }
-        }
-        if let Some(&(impact, t)) = self.missiles.front() {
-            if target != Some(t) {
-                self.missiles.clear();
-            } else if now == impact {
-                self.missiles.pop_front();
-                out.emit(Event {
-                    source: self.source,
-                    target: t,
-                    spell: self.cast.spell,
-                    kind: Kind::Damage,
-                    amount: self.cast.expected(),
-                })?;
-            }
-        }
-        let mut wake = self.missiles.front().map(|x| x.0);
-        if let Some(t) = target.filter(|_| !w.phase.moving) {
-            if self.casting.is_none() && self.ready <= now {
-                self.casting = Some((after(self.cast.cast)?, t));
-                self.ready = after(self.cast.gcd)?;
-            }
-            let next = self.casting.map_or(self.ready, |x| x.0);
-            wake = Some(wake.map_or(next, |u| u.min(next)));
-        }
-        Ok(wake)
     }
 }

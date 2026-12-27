@@ -1,21 +1,20 @@
 //! Level-90 effect primitives. Activation, event timing and stacking belong to the caller.
 pub mod apl;
 pub mod caster;
-pub mod caster_rotation;
+pub mod expression;
 pub mod hybrid;
+pub mod loadout;
 pub mod maghar;
 pub mod market_allocations;
-pub mod market_gear;
 pub mod market_events;
+pub mod market_gear;
 pub mod market_level;
 pub mod market_rank;
 pub mod market_set;
 pub mod market_stats;
 pub mod market_weapon;
-pub mod loadout;
 pub mod raid;
 pub mod ratings;
-pub mod response;
 pub mod roster;
 pub mod sockets;
 pub mod stock;
@@ -210,9 +209,7 @@ impl Bound {
             Resource => self.base / e.divisor,
             Multiplier => 1. + self.base * e.passive_scale / 100.,
             Seconds => self.base / 1000.,
-            Fraction | HealthFraction | ResourceFraction | CritChance | Leech => {
-                self.base / 100.
-            }
+            Fraction | HealthFraction | ResourceFraction | CritChance | Leech => self.base / 100.,
             Flat | WeaponFraction => self.base,
         };
         if v.is_finite() {
@@ -378,7 +375,8 @@ pub mod critical;
 pub mod enchants;
 pub mod fury;
 pub mod mid2;
-pub mod marks;
+/// Milliseconds in the static spell and equipment tables.
+pub type Ms = u64;
 pub mod trinkets;
 pub mod zuljan;
 

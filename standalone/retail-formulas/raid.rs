@@ -1,7 +1,7 @@
 //! Shared timing for raid effects. Durations and magnitudes come from the
 //! pinned spell catalog. Actors decide which clocks consume each effect.
+use crate::Ms;
 use crate::{spell, Error, Lifetime};
-use retail_combat::Ms;
 
 #[derive(Clone, Copy, Default)]
 pub struct Raid {
@@ -17,13 +17,13 @@ pub struct Raid {
 /// Flat additions are applied after rating conversion, including on re-proc.
 #[derive(Clone, Copy, Default)]
 pub struct Bonuses {
-    pub(crate) attack_power: f64,
-    pub(crate) versatility: f64,
-    pub(crate) mastery_points: f64,
+    pub attack_power: f64,
+    pub versatility: f64,
+    pub mastery_points: f64,
 }
 
 #[derive(Clone, Copy)]
-pub(crate) struct Vulnerability {
+pub struct Vulnerability {
     pub physical: f64,
     pub magic: f64,
 }
@@ -45,7 +45,7 @@ impl Raid {
         skyfury: Skyfury::Off,
     };
 
-    pub(crate) fn prepare(self) -> Result<(Bonuses, Vulnerability), Error> {
+    pub fn prepare(self) -> Result<(Bonuses, Vulnerability), Error> {
         fn effect(id: u32, enabled: bool) -> Result<f64, Error> {
             if !enabled {
                 return Ok(0.);
@@ -99,7 +99,7 @@ fn separate_player_bonuses_and_target_schools() {
 pub struct Bloodlust {
     start: Ms,
     end: Ms,
-    pub(crate) factor: f64,
+    pub factor: f64,
 }
 
 impl Bloodlust {
@@ -173,13 +173,13 @@ pub enum Skyfury {
 }
 
 #[derive(Clone, Copy)]
-pub(crate) struct ExtraSwings {
-    chance: f64,
-    cooldown: Ms,
+pub struct ExtraSwings {
+    pub chance: f64,
+    pub cooldown: Ms,
 }
 
 impl Skyfury {
-    pub(crate) fn repeats(self) -> Result<Option<ExtraSwings>, Error> {
+    pub fn repeats(self) -> Result<Option<ExtraSwings>, Error> {
         if !matches!(self, Self::Full | Self::RepeatsOnly) {
             return Ok(None);
         }
@@ -191,46 +191,4 @@ impl Skyfury {
         }
         Ok(Some(ExtraSwings { chance, cooldown }))
     }
-}
-
-pub struct SwingState {
-    ready: Ms,
-    rng: retail_combat::trials::Stream,
-    pub procs: [u32; 2],
-}
-
-impl SwingState {
-    pub(crate) fn new(seed: u64, trial: u64) -> Self {
-        Self {
-            ready: 0,
-            rng: retail_combat::trials::Stream::new(seed ^ 462854, trial),
-            procs: [0; 2],
-        }
-    }
-
-    /// One shared ICD starts on success, never on a miss or a failed roll.
-    pub(crate) fn trigger(&mut self, rule: ExtraSwings, now: Ms, hand: usize) -> bool {
-        if now < self.ready || !self.rng.roll(rule.chance) {
-            return false;
-        }
-        self.ready = now + rule.cooldown;
-        self.procs[hand] += 1;
-        true
-    }
-}
-
-#[test]
-fn shared_repeat_icd_does_not_consume_a_failed_roll() {
-    let mut rule = Skyfury::Full.repeats().unwrap().unwrap();
-    assert_eq!((rule.cooldown, rule.chance), (100, 0.2));
-    assert!(Skyfury::MasteryOnly.repeats().unwrap().is_none());
-    let mut state = SwingState::new(1, 1);
-    rule.chance = 0.;
-    assert!(!state.trigger(rule, 0, 0));
-    rule.chance = 1.;
-    assert!(state.trigger(rule, 1, 1));
-    assert!(!state.trigger(rule, 1, 1));
-    assert!(!state.trigger(rule, 100, 0));
-    assert!(state.trigger(rule, 101, 0));
-    assert_eq!(state.procs, [1, 1]);
 }

@@ -14,15 +14,14 @@ impl Deck {
         }
     }
 
-    pub(crate) fn mode(self) -> Hunt {
+    pub fn mode(self) -> Hunt {
         self.0
     }
 }
 
 // M70 dbc/generated, level 220. Class -7, effect 1245921.
 // The creature type is fixed per trial, not rolled on each refresh.
-pub(crate) const RATING: f64 =
-    (123.95352936_f32 as f64 * 1.243891307 * 0.909298 + 0.001) as u32 as f64;
+pub const RATING: f64 = (123.95352936_f32 as f64 * 1.243891307 * 0.909298 + 0.001) as u32 as f64;
 
 #[test]
 fn one_verified_level_and_shared_trigger() {

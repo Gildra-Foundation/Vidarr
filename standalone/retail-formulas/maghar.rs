@@ -1,8 +1,8 @@
 //! Mag'har Orc, Live 69587, level 90. The Fury APL casts Ancestral Call
-//! after Charge and before Recklessness. The scheduler owns the roll and expiry.
+//! after Charge and before Recklessness. The two eligible ratings are equally likely.
 
 use crate::Error;
-use retail_combat::Ms;
+use crate::Ms;
 
 /// Spell 274738 has no GCD. Buffs 274739..=274742 share one duration.
 pub const COOLDOWN_MS: Ms = 120_000;
@@ -29,14 +29,11 @@ pub fn top_two(ratings: [f64; 4]) -> Result<[usize; 2], Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::critical::CriticalDamage;
-    use crate::fury::controlled::ProbeRace;
+    use crate::ratings::Ratings;
     use crate::ratings::{Attributes, MAGHAR_ORC};
 
     #[test]
     fn maghar_base_attributes_and_neutral_secondary_ratings() {
-        let race = ProbeRace::from_profile("race=maghar_orc\nlevel=90\nspec=fury").unwrap();
-        assert_eq!(race, ProbeRace::MagharOrc);
         assert_eq!(
             Attributes::base(72, MAGHAR_ORC).unwrap(),
             Attributes {
@@ -46,13 +43,13 @@ mod tests {
                 intellect: 421,
             }
         );
-        let (stats, ap) = race.stats(0., [460., 440., 460., 540.], [1., 2.]).unwrap();
-        assert_eq!((ap, stats.main_ap, stats.off_ap), (623., 629., 635.));
-        assert_eq!(stats.critical, CriticalDamage::default());
-        assert_eq!(stats.crit, 0.05 + 0.1);
-        assert_eq!(stats.haste, 0.1);
-        assert_eq!(stats.mastery_points, 18.);
-        assert_eq!(stats.versatility, 0.1);
+        let b = Ratings::secondary([460., 440., 460., 540.])
+            .convert([1.; 4])
+            .unwrap();
+        assert_eq!(
+            [b.crit, b.haste, b.mastery_points, b.damage_versatility],
+            [0.1, 0.1, 10., 0.1]
+        );
     }
 
     #[test]

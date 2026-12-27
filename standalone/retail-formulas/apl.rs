@@ -1,6 +1,6 @@
 //! Compile action priorities once. The caller binds operands, action-specific
 //! options and availability to its actor implementation.
-use retail_combat::expression::{Error, Expression};
+use crate::expression::{Error, Expression};
 use std::collections::HashMap;
 
 #[derive(Debug)]

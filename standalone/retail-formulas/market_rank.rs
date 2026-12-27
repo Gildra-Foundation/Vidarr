@@ -1,5 +1,5 @@
 //! Static score for prioritizing level 90 market candidates, not a combat
-//! prediction. Effects, tier bonuses and rotation changes need simulation.
+//! prediction. Resolve effects, set bonuses and rotations in the full model.
 use crate::{
     loadout::Loadout,
     ratings::{Attributes, Ratings},
