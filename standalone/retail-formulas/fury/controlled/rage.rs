@@ -3,6 +3,7 @@
 use super::{CombatStats, Plan, Rotation, StrikeFamily};
 use crate::{spell, Cost, Op, Stats, Value};
 use retail_combat::{trials::Stream, Actor, Error, Event, Kind, Ms, Output, Sink, Unit, Window};
+use std::sync::{LazyLock, OnceLock};
 
 #[derive(Clone, Copy)]
 pub struct Weapon {
@@ -90,7 +91,14 @@ enum Action {
     Strike(StrikeFamily, bool),
 }
 
-fn priority() -> Result<crate::apl::Policy<Action>, crate::Error> {
+type Priority = crate::apl::Policy<Action>;
+
+fn priority() -> Result<&'static Priority, crate::Error> {
+    static DEFAULT: LazyLock<Result<Priority, crate::Error>> = LazyLock::new(compile_priority);
+    DEFAULT.as_ref().map_err(|_| crate::Error::Entry)
+}
+
+fn compile_priority() -> Result<Priority, crate::Error> {
     // White swings are scheduled independently. Reject profile changes that
     // would invalidate the queue or add an unimplemented action.
     let mut lines = include_str!("../../tests/rage.simc")
@@ -106,6 +114,60 @@ fn priority() -> Result<crate::apl::Policy<Action>, crate::Error> {
     }
     crate::apl::Policy::from_rows(rows, "default", |_, _| None, |name, _| attack(name))
         .map_err(|_| crate::Error::Entry)
+}
+
+/// The embedded Slayer APL and operand bindings are constant. Only these
+/// four action switches affect compilation. Per-fight state stays in Fighter.
+fn slayer_priority(switches: [bool; 4]) -> Result<&'static Priority, crate::Error> {
+    static POLICIES: [OnceLock<Option<Priority>>; 16] = [const { OnceLock::new() }; 16];
+    let index = switches
+        .iter()
+        .fold(0, |key, &on| 2 * key + usize::from(on));
+    POLICIES[index]
+        .get_or_init(|| {
+            let [storm, odyn, execute, whirlwind] = switches;
+            crate::apl::Policy::prepare(
+                72,
+                "slayer",
+                |_, key| SLAYER_INPUTS.iter().position(|&s| s == key),
+                |name, opts| {
+                    if !opts.is_empty() {
+                        None
+                    } else {
+                        match name {
+                            "bladestorm" if storm => Some(Action::Blade),
+                            "storm_bolt" if storm => Some(Action::Bolt),
+                            "odyns_fury" if odyn => Some(Action::Odyn),
+                            "execute" if execute => Some(Action::Execute),
+                            "whirlwind" if whirlwind => Some(Action::Whirlwind),
+                            "bladestorm" | "execute" | "odyns_fury" | "whirlwind"
+                            | "storm_bolt" => Some(Action::Omitted),
+                            _ => attack(name),
+                        }
+                    }
+                },
+            )
+            .ok()
+        })
+        .as_ref()
+        .ok_or(crate::Error::Entry)
+}
+
+#[test]
+fn slayer_policy_reuses_only_identical_action_switches() {
+    let mut pointers = std::collections::HashSet::new();
+    for mask in 0..16 {
+        let switches = std::array::from_fn(|i| mask & (1 << i) != 0);
+        let policy = slayer_priority(switches).unwrap();
+        assert!(pointers.insert(std::ptr::from_ref(policy)));
+        assert!(std::ptr::eq(policy, slayer_priority(switches).unwrap()));
+        let action = policy
+            .choose(&mut [0.; SLAYER_INPUTS.len()], |a| {
+                matches!(a, Action::Execute)
+            })
+            .unwrap();
+        assert_eq!(action.is_some(), switches[2]);
+    }
 }
 
 fn attack(name: &str) -> Option<Action> {
@@ -421,7 +483,7 @@ pub struct RagePlan {
     speed: Option<speed::Plan>,
     slayer: Option<slayer::Plan>,
     blows: BlowPlan,
-    priority: crate::apl::Policy<Action>,
+    priority: &'static Priority,
     cleave: Option<cleave::Rules>,
     common: Plan,
     hands: [Hand; 2],
@@ -713,29 +775,12 @@ impl RagePlan {
     /// Reorder only the actions of tests/rage.simc by the Live Slayer list.
     /// This explicit experiment is not a full Slayer character.
     pub fn slayer_control(mut self, include_whirlwind: bool) -> Result<Self, crate::Error> {
-        self.priority = crate::apl::Policy::prepare(
-            72,
-            "slayer",
-            |_, key| SLAYER_INPUTS.iter().position(|&s| s == key),
-            |name, opts| {
-                if !opts.is_empty() {
-                    None
-                } else {
-                    match name {
-                        "bladestorm" if self.storm.is_some() => Some(Action::Blade),
-                        "storm_bolt" if self.storm.is_some() => Some(Action::Bolt),
-                        "odyns_fury" if self.odyn.is_some() => Some(Action::Odyn),
-                        "execute" if self.execute.is_some() => Some(Action::Execute),
-                        "whirlwind" if include_whirlwind => Some(Action::Whirlwind),
-                        "bladestorm" | "execute" | "odyns_fury" | "whirlwind" | "storm_bolt" => {
-                            Some(Action::Omitted)
-                        }
-                        _ => attack(name),
-                    }
-                }
-            },
-        )
-        .map_err(|_| crate::Error::Entry)?;
+        self.priority = slayer_priority([
+            self.storm.is_some(),
+            self.odyn.is_some(),
+            self.execute.is_some(),
+            include_whirlwind,
+        ])?;
         self.slayer_control = true;
         Ok(self)
     }
@@ -1503,7 +1548,7 @@ impl Actor for Fighter<'_> {
                 let policy = if multi {
                     &p.cleave.as_ref().unwrap().policy
                 } else {
-                    &p.priority
+                    p.priority
                 };
                 let selected = policy
                     .choose(&mut slots, |action| match action {
