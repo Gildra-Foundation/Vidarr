@@ -59,3 +59,18 @@ test("two identical gems require stock on two distinct eligible hosts", () => {
     assert.throws(() => baskets(bytes, gear, () => market));
   }
 });
+
+test("the session supplement extends existing purchases without overlapping combat keys", async () => {
+  const { basketRows } = await import("../../../scripts/verify-auction-fury90-gems.mjs");
+  const encoded = rows => Buffer.from(rows.map(row => JSON.stringify(row) + "\n").join(""));
+  const check = (rows, existing = [], overrides = {}) => {
+    const bytes = encoded(rows);
+    return basketRows(bytes, { sha256:hash("sha256", bytes), count:rows.length, ...overrides }, existing);
+  };
+  assert.deepEqual(check([plan], [{ ...plan, realm:2 }]), [plan]);
+  assert.throws(() => check([plan], [plan]), /duplicate retained/);
+  assert.throws(() => check([plan,plan]), /duplicate retained/);
+  assert.throws(() => check([{ ...plan, parts:[["NECK","new",7,11]] }]), /equipment purchase/);
+  assert.throws(() => check([plan], [], { count:2 }));
+  assert.throws(() => check([plan], [], { sha256:"bad" }));
+});

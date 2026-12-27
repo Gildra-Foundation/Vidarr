@@ -67,18 +67,66 @@ export function extensionRows(bytes, manifest) {
   return rows;
 }
 
+// Shared by the standalone M96 verifier and the optional session supplement.
+export function retainedEquipment(plan) {
+  assert.deepEqual(plan.parts, [], "equipment purchase");
+  assert.equal(plan.cost, 0, "equipment cost");
+  return { cost: 0 };
+}
+
+export function retainedBasket(plan) {
+  retainedEquipment(plan);
+  assert.ok(Array.isArray(plan.enhancements) && plan.enhancements.length, "empty basket");
+  for (const entry of plan.enhancements) {
+    assert.ok(Array.isArray(entry) && entry.length === 4, "invalid enhancement");
+    assert.ok(["NECK", "FINGER_1", "FINGER_2"].includes(entry[0]), "invalid host");
+  }
+}
+
+export function receiptLines(bytes) {
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  const result = [];
+  for (let start = 0; start < bytes.length;) {
+    const lf = bytes.indexOf(10, start);
+    const line = bytes.subarray(start, lf < 0 ? bytes.length : lf);
+    start += line.length + 1;
+    const plan = JSON.parse(decoder.decode(line));
+    const summary = { receipt:hash("sha256", line), index:result.length, total:plan.total };
+    result.push({ plan, summary });
+  }
+  return result;
+}
+
+export function basketRows(bytes, manifest, existing) {
+  assert.equal(hash("sha256", bytes), manifest.sha256);
+  const rows = receiptLines(bytes).map(v => v.plan);
+  assert.equal(rows.length, manifest.count);
+  const key = row => JSON.stringify([row.snapshot,row.realm,row.commands]);
+  const seen = new Set(existing.map(key));
+  for (const row of rows) {
+    retainedBasket(row);
+    const id = key(row);
+    assert.ok(!seen.has(id), "duplicate retained basket");
+    seen.add(id);
+  }
+  return rows;
+}
+
 export function equippedGear(folder) {
   const raw = readFileSync(join(folder,"gems/gear.json"));
   assert.equal(hash("sha256",raw),"8800b290347d9a5e4fabc1886f750380352bbb181d2dba02af40889657b119bb");
   return JSON.parse(raw);
 }
 
-export function audit(folder, file, sources = load(join(folder,"market")), extension = null) {
+export function audit(folder, file, sources = load(join(folder,"market")), extension = null, baskets = null) {
   const bytes = readFileSync(file);
   assert.equal(hash("sha256",bytes),"485b932eb642a5e96a858d9f2f28662b8a11b46094fe9ac73eee9e554ab6f4fd");
   const offers = bytes.toString().trim().split("\n").map((s) => JSON.parse(s));
   if (extension) {
     for (const row of extensionRows(readFileSync(extension.path), extension)) offers.push(row);
+  }
+  if (baskets) {
+    for (const row of basketRows(readFileSync(baskets.path), baskets, offers)) offers.push(row);
   }
   const byMarket = new Map();
   for (const row of offers) {
