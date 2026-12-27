@@ -60,3 +60,40 @@ class ThaneAllocations(unittest.TestCase):
                     results[0]["encoded_item"], encoded_item(self.change, {2})
                 )
                 self.assertEqual(results[1:], [None, None])
+
+    def test_receipt_must_retain_all_actor_fields_and_native_effects(self):
+        from .fury81_allocation_audit import verify
+
+        line = answer().replace("slayer", "thane")
+        item = fury_allocations.decode(line, 0, self.change, "thane")
+        item.update(
+            name="gildra_candidate", encoded_item=encoded_item(self.change, set())
+        )
+        row = dict(change=self.change, item=item)
+        self.assertEqual(verify(self.change, row, row, line, 0)["route"], "static")
+        for field in ("encoded_item", "gildra_applied_stats_v1", "socket_colors"):
+            changed = dict(row, item=dict(item, **{field: None}))
+            with self.assertRaisesRegex(ValueError, "native mismatch"):
+                verify(self.change, row, changed, line, 0)
+        spells = [555, 1, 0, -1, -1]
+        effect = dict(
+            row,
+            item=dict(
+                item,
+                gildra_no_item_effects=False,
+                gildra_item_spells_v1=spells,
+                gildra_item_handlers_v1=[555, 2, 3, 4],
+            ),
+        )
+        wire = line + " " + " ".join(map(str, spells))
+        self.assertEqual(
+            verify(self.change, effect, effect, wire, 0)["route"], "effects"
+        )
+        with self.assertRaisesRegex(ValueError, "incomplete fallback"):
+            verify(
+                self.change,
+                effect,
+                dict(row, item=dict(effect["item"], gildra_item_handlers_v1=[])),
+                wire,
+                0,
+            )
