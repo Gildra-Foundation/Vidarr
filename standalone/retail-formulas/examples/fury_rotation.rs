@@ -1,7 +1,12 @@
 //! Static controls shared with the independent verifier. No report inputs.
 use retail_formulas::{
     armor::Armor,
-    fury::{equipped::ItemStats, priority::Branch, rotation::Grid, Fury},
+    fury::{
+        equipped::ItemStats,
+        priority::Branch,
+        rotation::{Grid, Target},
+        Fury,
+    },
     stock::Weapon,
 };
 fn main() {
@@ -18,10 +23,11 @@ fn main() {
         speed: 3.6,
         dps: (min + max) / 2. / 3.6,
     };
-    let heroes = match std::env::args().nth(2).as_deref() {
-        None => false,
-        Some("--heroes") => true,
-        _ => panic!("expected --heroes"),
+    let (heroes, execute) = match std::env::args().nth(2).as_deref() {
+        None => (false, false),
+        Some("--heroes") => (true, false),
+        Some("--execute") => (false, true),
+        _ => panic!("expected --heroes or --execute"),
     };
     let entries = [
         (112182, 1),
@@ -36,7 +42,12 @@ fn main() {
         (112272, 1),
         (119112, 1),
     ];
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps");
+    let extra = if execute {
+        ",execute_phase,execute_per_s,execute_spend,execute_dps"
+    } else {
+        ""
+    };
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -82,7 +93,10 @@ fn main() {
                     &items,
                     false,
                     [&main, &off],
-                    Armor::RAID_90,
+                    Target {
+                        armor: Armor::RAID_90,
+                        health_pct: if execute { 15. } else { 100. },
+                    },
                     grid,
                 )
                 .unwrap_or_else(|e| panic!("{profile}/{name}: {e:?}"));
@@ -90,7 +104,15 @@ fn main() {
                 "{profile} {name} {:.3} ms",
                 start.elapsed().as_secs_f64() * 1000.
             );
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}",
+            let extra = if execute {
+                format!(
+                    ",1,{:.8},{:.8},{:.6}",
+                    r.execute_per_second, r.execute_spend, r.execute_dps
+                )
+            } else {
+                String::new()
+            };
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
