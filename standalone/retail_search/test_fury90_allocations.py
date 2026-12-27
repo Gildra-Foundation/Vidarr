@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from . import fury90_allocations as allocations
+from . import fury_allocations as allocations, fury90_allocations as slayer
 from .fury90_inputs import static
 from .fury90_market_join import compatible
 
@@ -31,7 +31,7 @@ class SlayerAllocations(unittest.TestCase):
     def test_static_item_and_set_combat_are_distinct(self):
         for set_id in (0, 10):
             line = answer(set_id=set_id)
-            item = allocations.decode(line, 0, self.change)
+            item = allocations.decode(line, 0, self.change, "slayer")
             self.assertTrue(compatible(line.split(), item))
             self.assertEqual(item["socket_colors"], [7, 6, 0])
             self.assertEqual(item["id"], 42)
@@ -40,11 +40,13 @@ class SlayerAllocations(unittest.TestCase):
 
     def test_weapon_uses_combat_dps_and_missing_native_damage_is_probed(self):
         line = answer(weapon=(1, 3, 2, 1, 1.125))
-        item = allocations.decode(line, 0, self.change)
+        item = allocations.decode(line, 0, self.change, "slayer")
         self.assertTrue(compatible(line.split(), item))
         self.assertEqual(item["gildra_weapon"]["dps"], 1.125)
         for weapon in [(0, 0, 1.8, 0, 0.2), (1, 3, 2, 1, "NaN")]:
-            self.assertIsNone(allocations.decode(answer(weapon), 0, self.change))
+            self.assertIsNone(
+                allocations.decode(answer(weapon), 0, self.change, "slayer")
+            )
 
     def test_unknowns_and_all_item_spells_need_native(self):
         for line in [
@@ -54,26 +56,26 @@ class SlayerAllocations(unittest.TestCase):
             answer() + " 1244254 1 0 -1 -1",
             answer(set_id=10) + " 345229 1 0 -1 -1",
         ]:
-            self.assertIsNone(allocations.decode(line, 0, self.change))
+            self.assertIsNone(allocations.decode(line, 0, self.change, "slayer"))
         with self.assertRaisesRegex(ValueError, "response order"):
-            allocations.decode(answer(), 1, self.change)
+            allocations.decode(answer(), 1, self.change, "slayer")
         with self.assertRaisesRegex(ValueError, "constraints"):
-            allocations.decode(answer()[:-1] + "3", 0, self.change)
+            allocations.decode(answer()[:-1] + "3", 0, self.change, "slayer")
 
     def test_no_item_cache_and_exact_request_order(self):
         root = Path("empty")
         folder = root / "raw"
         exe = root / "market_allocations"
         variants = [self.change, dict(self.change, contextId=7)]
-        with patch.object(allocations, "changes", return_value=variants), patch.object(
+        with patch.object(slayer, "changes", return_value=variants), patch.object(
             allocations,
             "digest",
             side_effect=lambda p: allocations.TABLES[str(p.relative_to(root))],
         ), patch.object(allocations.subprocess, "run") as run:
             run.return_value.stdout = answer() + "\n72 slayer 1 fallback Unsupported\n"
-            result = allocations.resolve(root, folder, exe)
+            result = slayer.resolve(root, folder, exe)
             self.assertEqual(
-                result, [allocations.decode(answer(), 0, self.change), None]
+                result, [allocations.decode(answer(), 0, self.change, "slayer"), None]
             )
             self.assertEqual(run.call_args.args[0][0], exe)
             self.assertIn("--gear", run.call_args.args[0])
@@ -83,7 +85,7 @@ class SlayerAllocations(unittest.TestCase):
             )
             run.return_value.stdout = answer()
             with self.assertRaises(ValueError):
-                allocations.resolve(root, folder, exe)
+                slayer.resolve(root, folder, exe)
         with patch.object(allocations, "digest", return_value="wrong build"):
             with self.assertRaisesRegex(ValueError, "unverified allocation table"):
-                allocations.resolve(root, folder, exe)
+                allocations.allocation_rows(root, exe, variants, "slayer", 90)
