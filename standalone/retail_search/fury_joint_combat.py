@@ -1,4 +1,4 @@
-"""Rebuild complete verified M71 gear before each fight, including both hands."""
+"""Rebuild M71 joint controls, optionally using the M76 native raid model."""
 
 import argparse
 from hashlib import sha256
@@ -14,6 +14,9 @@ from .fury_slot_combat import build, profile
 from .fury_rank import score, retained, SQUISH_ANSWERS
 from .fury_report import write
 from .market_effects import digest
+
+TRIALS = 750
+SEED = 181003
 
 
 def purchases(folder):
@@ -39,9 +42,8 @@ def purchases(folder):
             yield r, check
 
 
-def run(root, exe, output, workers):
-    folder = root / "m71"
-    rows = list(purchases(folder))
+def run(root, exe, output, workers, *, native_raid=False):
+    rows = list(purchases(root / "m71"))
     counts = Counter(r["realm"] for r, _ in rows)
     if len(counts) != 7 or set(counts.values()) != {5}:
         raise ValueError("incomplete joint controls")
@@ -49,22 +51,30 @@ def run(root, exe, output, workers):
     if digest(answers) != SQUISH_ANSWERS:
         raise ValueError("unexpected allocations")
     encode = build(root / "m60/coated.txt", answers)
-    lines = [retained(encode([]), [])]
+    lines = [retained(encode([]), [], venom=native_raid)]
     for r, _ in rows:
         changes = [(slot, key) for slot, key, *_ in r["parts"]]
-        lines.append(retained(encode(changes), changes))
+        lines.append(retained(encode(changes), changes, venom=native_raid))
+    folder = root / ("m76/joint" if native_raid else "m71")
+    folder.mkdir(exist_ok=True, parents=True)
     actor = folder / "actor.simc"
     actor.write_text(profile())
+    options = dict(raid="combined,skyfury", provisions=True) if native_raid else {}
     start = time.monotonic()
-    base, *scores = score(exe, actor, lines, 750, workers, bloodlust=True)
+    base, *scores = score(exe, actor, lines, TRIALS, workers, bloodlust=True, **options)
     ready = time.monotonic()
     commands = [r["commands"] for r, _ in rows]
     confirm(
-        root, folder, 750, workers, 181003, commands=commands, version=Native.ENCHANTS
+        root, folder, TRIALS, workers, SEED, commands=commands, version=Native.ENCHANTS
     )
     print("rust_fights", ready - start, "simc_fights", time.monotonic() - ready)
+    checked = {}
     with (folder / "confirm.jsonl").open() as f:
-        checked = {tuple(x["cmd"]): x for x in map(json.loads, f)}
+        for check in map(json.loads, f):
+            cmd = tuple(check["cmd"])
+            if cmd in checked or check["n"] != TRIALS or check["seed"] != SEED:
+                raise ValueError("unexpected confirmation")
+            checked[cmd] = check
     if set(checked) != {()} | set(map(tuple, commands)):
         raise ValueError("unverified loadout")
     native = checked[()]["dps"]
@@ -91,6 +101,13 @@ def run(root, exe, output, workers):
                 receipt=receipt["receipt"],
             )
         )
+        if native_raid:
+            error = 100 * (rust / reference - 1)
+            report[-1].update(
+                dps_error_pct=round(error, 5),
+                abs_dps_error_pct=round(abs(error), 5),
+                abs_dps_error=round(abs(rust - reference), 2),
+            )
     write(output, report)
 
 
@@ -99,4 +116,9 @@ if __name__ == "__main__":
     for arg in ("root", "exe", "output"):
         p.add_argument(arg, type=lambda s: Path(s).resolve())
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument(
+        "--native-raid",
+        action="store_true",
+        help="enable passive raid effects, Skyfury, provisions and Venomcursed drivers",
+    )
     run(**vars(p.parse_args()))
