@@ -161,3 +161,4 @@ pub mod sustain;
 pub mod priority;
 pub mod whirlwind;
 mod weapon_window;
+pub mod thunder;
