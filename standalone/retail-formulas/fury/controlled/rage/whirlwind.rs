@@ -142,3 +142,15 @@ impl Actor for WhirlwindCast {
         Ok(self.queue.next_event())
     }
 }
+
+// The original Slayer tree contains Improved Whirlwind. Live 12.1 gives
+// three rage plus one per target, capped at five (tests/whirlwind_aoe.csv).
+#[test]
+fn imported_slayer_keeps_improved_whirlwind() {
+    let tree = super::SlayerTalents::from_profile("talents=CgEASWsDSHNyPDXnbxuIhH3ZdDAAAAAAgGDzMmZ2MzMzMDjZmZGzYmlZmxMzMbmZmBAAixy2ALgJYGmAzwGwMDjNAAYmhxYYMYM").unwrap();
+    assert!(tree.build.entry(112298).is_some());
+    let plan = Plan::prepare(&tree.build, CombatStats::probe(), 1.);
+    assert_eq!(plan.rage(1), 4.);
+    assert_eq!(plan.rage(5), 8.);
+    assert_eq!(plan.rage(10), 8.);
+}

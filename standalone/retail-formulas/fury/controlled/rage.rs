@@ -204,7 +204,7 @@ impl BlowPlan {
     }
 }
 
-/// Validated talent input for the stationary Human Slayer rotation. Gear,
+/// Validated talent input for the stationary Slayer rotation. Gear,
 /// encounter and race must still be checked separately by the caller.
 pub struct SlayerTalents {
     build: super::Fury,
@@ -477,7 +477,7 @@ impl RagePlan {
             112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
             | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076 | 112275
             | 112267 | 112272 | 136449 | 112270 | 112271 | 136451 | 112296 | 136453 | 137004
-            | 137003 | 137002 | 136075 | 112185 | 134032 => slayer,
+            | 137003 | 137002 | 136075 | 112185 | 134032 | 112298 => slayer,
             _ => false,
         }
     }
