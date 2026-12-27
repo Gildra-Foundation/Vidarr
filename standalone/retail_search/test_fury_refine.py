@@ -29,6 +29,14 @@ class SecondPass(unittest.TestCase):
         with self.assertRaises(ValueError):
             distinct(rows, model, native, 6)
 
+    def test_predictions_preserve_engine_and_baseline(self):
+        from .fury_adaptive_audit import errors
+
+        candidate = dict(offer(5, 70), ratio=1.02)
+        controls = {(): {"dps": 200}, ("5",): {"dps": 203}}
+        [row] = errors({42: [candidate]}, controls, {"5": ("native_handler",)})
+        self.assertEqual((row["engine"], row["gain_error_pp"]), ("simc", 0.5))
+
     def test_equal_dps_is_not_an_exact_hit(self):
         arms = {"native": {1: [offer(2, 20)]}, "hybrid": {1: [offer(3, 10)]}}
         checks = {

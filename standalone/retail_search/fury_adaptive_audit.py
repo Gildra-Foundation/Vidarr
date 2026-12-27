@@ -34,6 +34,31 @@ def samples(path, depth, seed):
     return checks
 
 
+def errors(groups, checks, fallback):
+    base = checks[()]["dps"]
+    seen = {}
+    for realm, rows in groups.items():
+        for position, r in enumerate(rows[:5], 1):
+            (cmd,) = r["commands"]
+            value = checks[cmd,]["dps"]
+            slot, key, auction, price, item = r["parts"][0]
+            if seen.setdefault(cmd, r["ratio"]) != r["ratio"]:
+                raise ValueError("inconsistent prediction")
+            yield dict(
+                realm=realm,
+                position=position,
+                slot=slot,
+                key=key,
+                item=item,
+                auction=auction,
+                cost_copper=price,
+                engine="simc" if cmd in fallback else "rust",
+                predicted_pp=round(100 * (r["ratio"] - 1), 6),
+                reference_pp=round(100 * (value / base - 1), 6),
+                gain_error_pp=round(100 * (r["ratio"] - value / base), 6),
+            )
+
+
 def audit(root, exe, docs, run, balanced=False):
     stage = "m80" if balanced else "m79"
     initial = 7 if balanced else 10
@@ -84,6 +109,10 @@ def audit(root, exe, docs, run, balanced=False):
         if set(extra) != missing | {()} or extra[()] != checks[()]:
             raise ValueError("new native baseline drift")
         checks.update(extra)
+    fallback = json.loads((folder / "fallback/reasons.json").read_bytes())
+    write(
+        docs / f"fury-predictions-{stage}.csv", list(errors(adaptive, checks, fallback))
+    )
     report = list(evaluate(arms, checks))
     write(docs / f"fury-union-{stage}.csv", report)
     write(docs / f"fury-times-{stage}.csv", [timing])
