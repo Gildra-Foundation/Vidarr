@@ -1,0 +1,133 @@
+tree,hero,node,kind,entry,rank,max_rank,granted_in_tree,name,spell,static_status,static_terms,apl_talent_lines,two_strikes_accepts,two_strikes_scope,dps_evidence
+Warrior,,90325,single,112182,1,1,True,Berserker Stance,386196,mixed,#1 Multiplier(1+(15.0)/100) | #2 Unresolved(raw(-10.0)) | #3 Unresolved(raw(-10.0)) | #4 Unresolved(raw(-10.0)) | #5 Unresolved(raw(-10.0)) | #6 Unresolved(raw(3.0)),,False,,не проверено
+Warrior,,90326,single,112183,1,1,False,Impending Victory,202168,numeric,#1 Damage(0.0+0.59*AP),,False,,не проверено
+Warrior,,90328,single,112185,1,1,False,War Machine,262231,links,#1 ProcLink(262232) | #2 Unresolved(raw(10.0)) | #3 Unresolved(raw(20.0)) | #4 Unresolved(raw(50.0)),,False,,не проверено
+Warrior,,90331,single,112188,1,1,False,Rallying Cry,97462,raw,#1 Unresolved(raw(10.0)) | #2 Unresolved(raw(50.0)),,False,,не проверено
+Warrior,,90332,single,112190,1,1,False,Second Wind,29838,raw,#1 Unresolved(raw(5000.0)),,False,,не проверено
+Warrior,,90337,single,112198,1,1,False,Storm Bolt,107570,mixed,#1 Damage(0.0+0.285*AP) | #2 Unresolved(raw(0.0)),,False,,не проверено
+Warrior,,90343,single,112205,1,1,False,Thunder Clap,6343,mixed,#1 Damage(0.0+2.3568*AP) | #2 Unresolved(raw(0.0)) | #3 Unresolved(raw(30.0)) | #4 Resource(0.0/10 rage) | #5 Unresolved(raw(5.0)),,False,,не проверено
+Warrior,,90344,single,112206,1,1,False,Fast Footwork,382260,raw,#1 Unresolved(raw(5.0)),,False,,не проверено
+Warrior,,90346,single,112208,1,1,False,Heroic Leap,6544,raw,#1 Unresolved(raw(0.0)) | #2 Unresolved(raw(5.0)),,False,,не проверено
+Warrior,,90347,single,112209,1,1,False,Barbaric Training,383082,numeric,#1 Multiplier(1+(10.0)/100) | #2 Multiplier(1+(5.0)/100) | #3 Multiplier(1+(0.0)/100) | #4 Multiplier(1+(0.0)/100) | #5 Multiplier(1+(10.0)/100) | #6 Multiplier(1+(5.0)/100) | #7 Multiplier(1+(10.0)/100) | #8 Multiplier(1+(5.0)/100),,False,,не проверено
+Warrior,,90348,choice,112211,1,1,False,Berserker Shout,384100,links,#1 Unresolved(raw(100.0)) | #2 Unresolved(raw(0.0)) | #3 Unresolved(raw(0.0)) | #4 Unresolved(raw(0.0)) | #5 Trigger(384102) | #6 Trigger(1219209),,False,,не проверено
+Warrior,,90348,choice,112210,1,1,False,Fearless,1271925,numeric,#1 Multiplier(1+(-50.0)/100),,False,,не проверено
+Warrior,,90351,choice,112215,1,1,False,Wrecking Throw,384110,links,#1 Trigger(394354),,False,,не проверено
+Warrior,,90351,choice,112214,1,1,False,Shattering Throw,64382,links,#1 Trigger(64380) | #2 Trigger(394352),,False,,не проверено
+Warrior,,90352,single,112216,1,1,False,Frothing Berserker,392792,numeric,#1 Fraction(10.0/100) | #2 Fraction(10.0/100) | #3 Fraction(50.0/100),,False,,не проверено
+Warrior,,90353,single,112217,1,1,False,Pain and Gain,382549,links,#1 ProcLink(382551),,False,,не проверено
+Warrior,,90355,single,112219,1,1,False,Bounding Stride,202163,numeric,#1 Flat(-15000.0) | #2 Flat(-15000.0),,False,,не проверено
+Warrior,,90360,single,112224,1,2,False,Wild Strikes,382946,mixed,#1 Multiplier(1+(1.0)/100) | #2 Unresolved(raw(10.0)),,True,Скорость атак и глобальный кулдаун,изменение в контроле двух атак
+Warrior,,90360,single,112224,2,2,False,Wild Strikes,382946,mixed,#1 Multiplier(1+(2.0)/100) | #2 Unresolved(raw(20.0)),,True,Скорость атак и глобальный кулдаун,изменение в контроле двух атак
+Warrior,,90366,single,112233,1,2,False,Armored to the Teeth,384124,raw,#1 Unresolved(raw(0.0)) | #2 Unresolved(raw(5.0)) | #3 Unresolved(raw(2.0)),,True,Сила от брони,изменение в контроле двух атак
+Warrior,,90366,single,112233,2,2,False,Armored to the Teeth,384124,raw,#1 Unresolved(raw(0.0)) | #2 Unresolved(raw(10.0)) | #3 Unresolved(raw(4.0)),,True,Сила от брони,изменение в контроле двух атак
+Warrior,,90368,single,112235,1,2,False,Reinforced Plates,382939,mixed,#1 Multiplier(1+(5.0)/100) | #2 Unresolved(raw(5.0)),,True,Броня для Armored to the Teeth,изменение в контроле двух атак
+Warrior,,90368,single,112235,2,2,False,Reinforced Plates,382939,mixed,#1 Multiplier(1+(10.0)/100) | #2 Unresolved(raw(10.0)),,True,Броня для Armored to the Teeth,изменение в контроле двух атак
+Warrior,,90371,single,112238,1,1,False,Leeching Strikes,382258,numeric,#1 Leech(3.0/100),,False,,не проверено
+Warrior,,90373,single,112240,1,2,False,Dual Wield Specialization,382900,mixed,#1 Multiplier(1+(3.0)/100) | #2 Multiplier(1+(3.0)/100) | #3 Multiplier(1+(3.0)/100) | #4 Unresolved(raw(2.0)),,False,,не проверено
+Warrior,,90373,single,112240,2,2,False,Dual Wield Specialization,382900,mixed,#1 Multiplier(1+(6.0)/100) | #2 Multiplier(1+(6.0)/100) | #3 Multiplier(1+(6.0)/100) | #4 Unresolved(raw(4.0)),,False,,не проверено
+Warrior,,90374,single,112241,1,1,False,Rumbling Earth,275339,mixed,#1 Unresolved(raw(3.0)) | #2 Unresolved(raw(15.0)) | #3 Flat(6.0),,False,,не проверено
+Warrior,,90375,single,112242,1,1,False,Shockwave,46968,mixed,#1 Damage(0.0+0.2*AP) | #2 Unresolved(raw(0.0)),,False,,не проверено
+Warrior,,90378,single,112245,1,1,False,Overwhelming Rage,382767,numeric,#1 Flat(300.0),,False,,не проверено
+Warrior,,90380,single,112247,1,1,False,Champion's Spear,376079,links,#1 Trigger(376080) | #2 Trigger(376081),,False,,не проверено
+Warrior,,90381,single,112248,1,2,False,Cruel Strikes,392777,numeric,#1 CritChance(1.0/100) | #2 Multiplier(1+(5.0)/100),,True,Шанс критического удара,изменение в контроле двух атак
+Warrior,,90381,single,112248,2,2,False,Cruel Strikes,392777,numeric,#1 CritChance(2.0/100) | #2 Multiplier(1+(10.0)/100),,True,Шанс критического удара,изменение в контроле двух атак
+Warrior,,90382,single,112249,1,1,False,Double Time,103827,numeric,#1 Flat(1.0) | #2 Flat(-3000.0),,False,,не проверено
+Warrior,,90385,single,112253,1,1,False,Spell Reflection,23920,links,#1 Unresolved(raw(100.0)) | #2 Trigger(385391),,False,,не проверено
+Warrior,,92538,single,114644,1,1,True,Defensive Stance,386208,mixed,#1 Multiplier(1+(-15.0)/100) | #2 Multiplier(1+(-10.0)/100) | #3 Multiplier(1+(0.0)/100) | #4 Unresolved(raw(0.0)) | #5 Unresolved(raw(20.0)) | #6 Unresolved(raw(15.0)),,False,,не проверено
+Warrior,,95956,single,118850,1,1,False,Honed Reflexes,391271,mixed,#1 Multiplier(1+(-10.0)/100) | #2 Multiplier(1+(-10.0)/100) | #3 Multiplier(1+(-10.0)/100) | #4 Multiplier(1+(-10.0)/100) | #5 ProcLink(1271964),,False,,не проверено
+Warrior,,95959,single,118853,1,1,False,Crackling Thunder,203201,numeric,#1 Multiplier(1+(50.0)/100) | #2 Flat(-20.0),,False,,не проверено
+Warrior,,108542,single,134031,1,1,False,Stance Mastery,1280961,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Warrior,,108543,single,134032,1,1,False,Anger Management,152278,raw,#1 Unresolved(raw(20.0)) | #2 Unresolved(raw(20.0)) | #3 Unresolved(raw(20.0)),,False,,не проверено
+Warrior,,108544,single,134033,1,1,False,Battlefield Commander,424742,numeric,#1 Multiplier(1+(100.0)/100) | #2 Flat(-15000.0) | #3 Multiplier(1+(100.0)/100) | #4 Flat(2.0) | #5 Flat(3000.0) | #6 Fraction(3.0/100),,False,,не проверено
+Warrior,,108674,choice,134214,1,1,False,Intervene,3411,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Warrior,,108674,choice,134213,1,1,False,Interpose,1244088,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Warrior,,108685,single,134225,1,1,False,Resonant Voice,1243660,numeric,#1 Multiplier(1+(20.0)/100),,False,,не проверено
+Warrior,,108686,single,134226,1,1,False,Crushing Force,382764,numeric,#1 Multiplier(1+(5.0)/100) | #2 Flat(5.0) | #3 Multiplier(1+(5.0)/100) | #4 Flat(5.0) | #5 Multiplier(1+(5.0)/100) | #6 Multiplier(1+(5.0)/100),,False,,не проверено
+Warrior,,108705,choice,134254,1,1,False,Intimidating Shout,5246,raw,#1 Unresolved(raw(0.0)) | #3 Unresolved(raw(-70.0)) | #4 Unresolved(raw(7.0)) | #6 Unresolved(raw(-70.0)) | #7 Unresolved(raw(7.0)),,False,,не проверено
+Warrior,,108705,choice,136627,1,1,False,Piercing Howl,12323,links,#1 Unresolved(raw(-70.0)) | #2 Trigger(1244157),,False,,не проверено
+Warrior,,110118,single,136625,1,1,False,Javelineer,1271948,numeric,#1 Flat(5.0) | #2 Multiplier(1+(20.0)/100),,False,,не проверено
+Warrior,,110119,single,136626,1,1,False,Field Dressing,1271926,mixed,#1 Multiplier(1+(3.0)/100) | #2 Unresolved(raw(10.0)),,False,,не проверено
+Warrior,,110654,single,137472,1,1,False,Storm of Blood,1299025,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Fury,,90387,single,112255,1,1,False,Wrath and Fury,392936,numeric,#1 Fraction(10.0/100) | #2 Multiplier(1+(15.0)/100),102,True,Урон Raging Blow и возврат заряда под Enrage,изменение в контроле двух атак
+Fury,,90388,single,119139,1,1,False,Reckless Abandon,396749,numeric,#1 Flat(500.0),,False,,не проверено
+Fury,,90390,single,112259,1,1,False,Improved Raging Blow,383854,numeric,#1 Flat(1.0),,True,Запас и возврат зарядов Raging Blow,изменение в контроле двух атак
+Fury,,90391,single,112260,1,1,False,Rampaging Ruin,1265357,raw,#1 Unresolved(raw(5.0)),,False,,не проверено
+Fury,,90392,single,112261,1,1,False,Bloodthirst,23881,numeric,#1 Damage(0.0+4.24203*AP) | #2 Resource(80.0/10 rage) | #3 Fraction(30.0/100),,False,,не проверено
+Fury,,90394,single,112263,1,1,False,Warpaint,208154,numeric,#1 Flat(-10.0),,False,,не проверено
+Fury,,90395,single,112264,1,1,False,Enraged Regeneration,184364,numeric,#1 Multiplier(1+(-30.0)/100) | #2 Flat(20.0),,False,,не проверено
+Fury,,90396,single,112265,1,1,False,Raging Blow,85288,mixed,#1 Fraction(25.0/100) | #2 Resource(120.0/10 rage) | #3 Trigger(96103) | #4 Trigger(85384),,False,,не проверено
+Fury,,90397,single,112266,1,2,False,Spite,383852,numeric,#1 Multiplier(1+(2.5)/100) | #2 Multiplier(1+(2.5)/100),,True,Множитель прямого урона обеих атак,изменение в контроле двух атак
+Fury,,90397,single,112266,2,2,False,Spite,383852,numeric,#1 Multiplier(1+(5.0)/100) | #2 Multiplier(1+(5.0)/100),,True,Множитель прямого урона обеих атак,изменение в контроле двух атак
+Fury,,90398,choice,112267,1,1,False,Frenzied Enrage,383848,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Fury,,90398,choice,119112,1,1,False,Powerful Enrage,440277,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Fury,,90399,single,112268,1,1,False,Fresh Meat,215568,numeric,#1 Flat(15.0),,True,Шанс Enrage от Bloodthirst без первого удара по цели,изменение в контроле двух атак
+Fury,,90401,single,112270,1,1,False,Bloodborne,385703,links,#1 ProcLink(1265406),,False,,не проверено
+Fury,,90402,single,112271,1,1,False,"Cold Steel, Hot Blood",383959,links,#1 ProcLink(383978),,False,,не проверено
+Fury,,90403,single,112272,1,1,False,Focus in Chaos,383486,raw,#1 Unresolved(raw(1.0)),,False,,не проверено
+Fury,,90405,single,112274,1,1,False,Bloodcraze,393950,links,#1 ProcLink(393951),,False,,не проверено
+Fury,,90406,single,112275,1,1,False,Frenzy,335077,raw,#1 Unresolved(raw(2.0)),,False,,не проверено
+Fury,,90407,single,112276,1,1,False,Hack and Slash,383877,links,#1 ProcLink(383873),,False,,не проверено
+Fury,,90408,single,112277,1,1,False,Rampage,184367,links,#1 Unresolved(raw(4.0)) | #2 Trigger(184707) | #3 Trigger(184709) | #4 Trigger(201364) | #5 Trigger(201363) | #6 Trigger(1299944),,False,,не проверено
+Fury,,90410,single,112279,1,1,False,Massacre,206315,raw,#1 Unresolved(raw(280735.0)) | #2 Unresolved(raw(35.0)) | #3 Unresolved(raw(1500.0)) | #4 Unresolved(raw(330325.0)),139,False,,не проверено
+Fury,,90412,single,112281,1,1,False,Recklessness,1719,mixed,#1 Unresolved(raw(50.0)) | #2 Unresolved(raw(0.0)) | #3 Resource(0.0/10 rage) | #4 Flat(20.0) | #5 Multiplier(1+(50.0)/100) | #6 Multiplier(1+(50.0)/100) | #7 Multiplier(1+(50.0)/100) | #8 Multiplier(1+(50.0)/100) | #9 Multiplier(1+(50.0)/100) | #10 Multiplier(1+(50.0)/100) | #11 Unresolved(raw(335097.0)) | #12 Unresolved(raw(335096.0)) | #13 Multiplier(1+(20.0)/100) | #14 Flat(0.0) | #15 Multiplier(1+(0.0)/100),20 21,False,,не проверено
+Fury,,90415,choice,112285,1,1,False,Avatar,107574,mixed,#1 Multiplier(1+(20.0)/100) | #2 Resource(0.0/10 rage) | #3 Multiplier(1+(20.0)/100) | #4 Multiplier(1+(20.0)/100) | #5 Unresolved(raw(30.0)) | #6 Unresolved(raw(-5.0)) | #7 Unresolved(raw(5.0)) | #8 Multiplier(1+(-3.0)/100) | #9 Multiplier(1+(50.0)/100) | #10 Multiplier(1+(-50.0)/100),,False,,не проверено
+Fury,,90415,choice,112284,1,1,False,Bladestorm,227847,links,#1 ProcLink(50622) | #2 Unresolved(raw(0.0)) | #3 Unresolved(raw(0.0)),,False,,не проверено
+Fury,,90421,single,112292,1,2,False,Deft Experience,383295,numeric,#1 Flat(5.0) | #2 Seconds(500.0/1000),,True,Крит Bloodthirst и продление Enrage с учётом крита,изменение в контроле двух атак
+Fury,,90421,single,112292,2,2,False,Deft Experience,383295,numeric,#1 Flat(10.0) | #2 Seconds(1000.0/1000),,True,Крит Bloodthirst и продление Enrage с учётом крита,изменение в контроле двух атак
+Fury,,90425,single,112296,1,2,False,Critical Thinking,383297,numeric,#1 Flat(5.0) | #2 Multiplier(1+(5.0)/100),,True,Шанс и дополнительный урон крита Raging Blow,изменение в контроле двух атак
+Fury,,90425,single,112296,2,2,False,Critical Thinking,383297,numeric,#1 Flat(10.0) | #2 Multiplier(1+(10.0)/100),,True,Шанс и дополнительный урон крита Raging Blow,изменение в контроле двух атак
+Fury,,90427,single,112298,1,1,False,Improved Whirlwind,12950,raw,#1 Unresolved(raw(0.0)),70 113,False,,не проверено
+Fury,,90428,single,112299,1,2,False,Cruelty,392931,numeric,#1 Multiplier(1+(5.0)/100),,True,Урон обеих атак под Enrage,изменение в контроле двух атак
+Fury,,90428,single,112299,2,2,False,Cruelty,392931,numeric,#1 Multiplier(1+(10.0)/100),,True,Урон обеих атак под Enrage,изменение в контроле двух атак
+Fury,,90429,single,112300,1,1,False,Improved Execute,316402,mixed,#1 Multiplier(1+(-100.0)/100) | #2 Unresolved(raw(-200.0)) | #3 Flat(200.0),,False,,не проверено
+Fury,,90430,single,112301,1,1,False,Sudden Death,29725,raw,#1 Unresolved(raw(40.0)),,False,,не проверено
+Fury,,109962,single,136447,1,1,False,Ragedrinker,1265356,links,#1 ProcLink(1265403) | #2 ProcLink(1283442),,False,,не проверено
+Fury,,109963,single,136448,1,1,False,Vicious Contempt,383885,numeric,#1 Fraction(25.0/100),,False,,не проверено
+Fury,,109964,single,136449,1,1,False,Surge of Adrenaline,1265359,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Fury,,109965,single,136450,1,1,False,Kill or Be Killed,1265361,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Fury,,109966,single,136451,1,1,False,Deep Wounds,1261060,links,#1 ProcLink(262115),99,False,,не проверено
+Fury,,109967,choice,136452,1,1,False,Meat Cleaver,280392,mixed,#1 Fraction(50.0/100) | #2 Unresolved(raw(3.0)),,False,,не проверено
+Fury,,109967,choice,137487,1,1,False,Carving Blades,1300463,mixed,#1 Fraction(50.0/100) | #2 Unresolved(raw(1.0)),,False,,не проверено
+Fury,,109968,single,136453,1,1,False,Executioner's Wrath,1265570,mixed,#1 Flat(50.0) | #2 ProcLink(1265575),,False,,не проверено
+Fury,,109969,single,136454,1,1,False,Scent of Blood,1265355,links,#1 ProcLink(1265399),,False,,не проверено
+Fury,,110203,single,136735,1,1,False,Odyn's Fury,385059,mixed,#1 Trigger(385060) | #2 Trigger(385061) | #3 Trigger(385062) | #4 Trigger(385061) | #5 Resource(200.0/10 rage) | #6 Unresolved(raw(8.0)),,False,,не проверено
+Fury,,110330,single,136890,1,1,False,Invigorating Fury,383468,mixed,#1 Flat(3000.0) | #2 Unresolved(raw(10.0)),,False,,не проверено
+Fury,,110412,tiered,137004,1,1,False,Rampaging Berserker,1269308,mixed,#1 Multiplier(1+(10.0)/100) | #2 ProcLink(1269349),,False,,не проверено
+Fury,,110412,tiered,137003,1,2,False,Rampaging Berserker,1269309,raw,#1 Unresolved(raw(-150.0)) | #2 Unresolved(raw(5.0)),,False,,не проверено
+Fury,,110412,tiered,137003,2,2,False,Rampaging Berserker,1269309,raw,#1 Unresolved(raw(-300.0)) | #2 Unresolved(raw(10.0)),,False,,не проверено
+Fury,,110412,tiered,137002,1,1,False,Rampaging Berserker,1269310,mixed,#1 Multiplier(1+(50.0)/100) | #2 Unresolved(raw(3.0)),,False,,не проверено
+Slayer,60,94784,single,117381,1,1,False,Show No Mercy,444771,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Slayer,60,94786,choice,117383,1,1,False,Culling Cyclone,444778,numeric,#1 Fraction(20.0/100),,False,,не проверено
+Slayer,60,94786,choice,123409,1,1,False,Brutal Finish,446085,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Slayer,60,94787,choice,117384,1,1,False,Fierce Followthrough,444773,links,#1 ProcLink(458689),,False,,не проверено
+Slayer,60,94787,choice,123770,1,1,False,Opportunist,444774,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Slayer,60,94788,single,117385,1,1,False,Imminent Demise,444769,mixed,#1 Unresolved(raw(3.0)) | #2 Fraction(100.0/100) | #3 Unresolved(raw(100.0)),,False,,не проверено
+Slayer,60,94795,choice,117392,1,1,False,Relentless Pursuit,444776,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Slayer,60,94795,choice,123408,1,1,False,Vicious Agility,444777,raw,#1 Unresolved(raw(5.0)) | #2 Unresolved(raw(2.0)),,False,,не проверено
+Slayer,60,94801,single,117398,1,1,False,Slayer's Malice,444779,numeric,#1 Multiplier(1+(15.0)/100) | #2 Multiplier(1+(15.0)/100),,False,,не проверено
+Slayer,60,94809,single,117406,1,1,False,Reap the Storm,444775,mixed,#1 Unresolved(raw(8.0)) | #2 Unresolved(raw(3.0)) | #3 Fraction(20.0/100) | #4 Fraction(20.0/100),,False,,не проверено
+Slayer,60,94810,single,117407,1,1,False,Overwhelming Blades,444772,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Slayer,60,94813,single,117410,1,1,False,Death Drive,444770,raw,#1 Unresolved(raw(15.0)),,False,,не проверено
+Slayer,60,94814,single,117411,1,1,True,Slayer's Dominance,444767,mixed,#1 Unresolved(raw(15.0)) | #2 Fraction(25.0/100),42 43,False,,не проверено
+Slayer,60,94820,single,117417,1,1,False,Unrelenting Onslaught,444780,mixed,#1 Unresolved(raw(5.0)) | #2 Unresolved(raw(1.0)) | #3 Unresolved(raw(446035.0)) | #4 Multiplier(1+(20.0)/100),,False,,не проверено
+Slayer,60,109815,single,136074,1,1,False,Unhinged,386628,mixed,#1 Unresolved(raw(2.0)) | #2 Fraction(100.0/100),,False,,не проверено
+Slayer,60,109816,single,136075,1,1,False,Deadly Focus,1270718,numeric,#1 Flat(6000.0),,False,,не проверено
+Slayer,60,109817,single,136076,1,1,False,Violent Euphoria,1270717,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Mountain Thane,61,94785,single,117382,1,1,False,Thunder Blast,435607,numeric,#1 Fraction(35.0/100) | #2 Multiplier(1+(40.0)/100) | #3 Flat(10.0),,False,,не проверено
+Mountain Thane,61,94792,choice,117389,1,1,False,Gathering Clouds,436201,numeric,#1 Multiplier(1+(30.0)/100),,False,,не проверено
+Mountain Thane,61,94792,choice,118834,1,1,False,Thorim's Might,436152,numeric,#1 Flat(30.0) | #2 Multiplier(1+(25.0)/100),,False,,не проверено
+Mountain Thane,61,94797,choice,117394,1,1,False,Flashing Skies,437079,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Mountain Thane,61,94797,choice,118833,1,1,False,Snap Induction,456270,links,#1 ProcLink(435615),,False,,не проверено
+Mountain Thane,61,94798,choice,117395,1,1,False,Keep Your Feet on the Ground,438590,mixed,#1 ProcLink(438591) | #2 Multiplier(1+(-2.0)/100),,False,,не проверено
+Mountain Thane,61,94798,choice,118836,1,1,False,Steadfast as the Peaks,434970,numeric,#1 Multiplier(1+(5.0)/100),,False,,не проверено
+Mountain Thane,61,94800,single,117397,1,1,False,Ground Current,436148,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
+Mountain Thane,61,94803,single,117400,1,1,True,Lightning Strikes,434969,numeric,#1 Fraction(25.0/100) | #2 Fraction(30.0/100),44 45,False,,не проверено
+Mountain Thane,61,94805,single,117402,1,1,False,Avatar of the Storm,437134,mixed,#1 Unresolved(raw(2.0)) | #2 Fraction(10.0/100) | #3 Unresolved(raw(4.0)) | #4 Flat(2.0),,False,,не проверено
+Mountain Thane,61,94807,single,117404,1,1,False,Burst of Power,437118,links,#1 ProcLink(437121),,False,,не проверено
+Mountain Thane,61,94808,single,117405,1,1,False,Strength of the Mountain,437068,numeric,#1 Multiplier(1+(15.0)/100) | #2 Flat(-5.0) | #3 Flat(-5.0) | #4 Multiplier(1+(25.0)/100),,False,,не проверено
+Mountain Thane,61,94816,single,117413,1,1,False,Crashing Thunder,436707,numeric,#1 Multiplier(1+(5.0)/100) | #2 Multiplier(1+(5.0)/100) | #3 Multiplier(1+(5.0)/100) | #4 Multiplier(1+(10.0)/100) | #5 Flat(80.0) | #6 Multiplier(1+(-100.0)/100) | #7 Flat(10.0) | #8 Flat(5.0),,False,,не проверено
+Mountain Thane,61,94817,choice,117414,1,1,False,Storm Bolts,436162,mixed,#1 Flat(2.0) | #2 Unresolved(raw(2.0)) | #3 Flat(10000.0),,False,,не проверено
+Mountain Thane,61,94817,choice,118835,1,1,False,Storm Shield,438597,raw,#1 Unresolved(raw(3.0)),,False,,не проверено
+Mountain Thane,61,109809,single,136068,1,1,False,Capacitance,1270724,numeric,#1 Seconds(2000.0/1000),,False,,не проверено
+Mountain Thane,61,109810,single,136069,1,1,False,Conductivity,1270723,numeric,#1 Multiplier(1+(10.0)/100) | #2 Multiplier(1+(10.0)/100),,False,,не проверено
+Mountain Thane,61,109811,single,136070,1,1,False,Storm Surge,275336,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
