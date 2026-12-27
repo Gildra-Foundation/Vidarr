@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { correctedVariant, enchantStatus, verifyRechecks } from "../../../scripts/audit-auction-fury-correction.mjs";
+import {
+  addAlternatives,
+  correctedVariant,
+  enchantStatus,
+  verifyRechecks,
+} from "../../../scripts/audit-auction-fury-correction.mjs";
 import { createExactCommodityPriceCache } from "../../../lib/wow/auctionGearCost.ts";
 
 function weapon() {
@@ -105,4 +110,40 @@ test("recheck commands and levels together and never approve rejected enchants o
   verifyRechecks([row, bare], [base, result, { ...base, cmd: bare.commands, levels: bare.levels }]);
   assert.equal(row.status, "rechecked");
   assert.equal(bare.status, "reject_enchant");
+});
+
+test("export only newly eligible, fully revalidated commands and reject conflicting charges", () => {
+  const out = new Map();
+  const original = {
+    realm: 127,
+    parts: [["MAIN_HAND", "key", 100, 300, 224636]],
+    ratio: 1.1,
+    consumable: { slot: "MAIN_HAND", simulationId: 8689, itemId: 273072, price: 600, hostPrice: 300 },
+  };
+  const host = { commands: ["main_hand=...,id=224636"], cost: 300 };
+  const previous = [{ simulationId: 250, consumableItemId: 38780 }];
+  const next = { simulationId: 249, itemId: 38779, cost: 400 };
+  const quoted = [next, { simulationId: 250, itemId: 38780, cost: 600 }];
+  let checks = 0;
+  const check = (row) => {
+    checks++;
+    assert.equal(row.ratio, undefined);
+    assert.deepEqual(row.parts, original.parts);
+    assert.deepEqual(row.commands, ["main_hand=...,id=224636,enchant_id=249"]);
+    assert.equal(row.consumable.itemId, 38779);
+    assert.equal(row.consumable.price, 100);
+    return { cost: row.cost };
+  };
+  addAlternatives(out, original, host, quoted, previous, check);
+  addAlternatives(out, original, host, quoted, previous, check);
+  assert.equal(out.size, 1);
+  assert.equal(checks, 1);
+  assert.throws(() => addAlternatives(out, original, host, [{ ...next, cost: 401 }], previous, check), /conflicting/);
+  assert.throws(
+    () =>
+      addAlternatives(new Map(), original, host, quoted, previous, () => {
+        throw Error("stale price");
+      }),
+    /stale price/,
+  );
 });

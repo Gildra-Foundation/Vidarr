@@ -84,7 +84,32 @@ export function enchantStatus(v, q, quotes) {
   return { coverageGaps, alternatives };
 }
 
-export function inspectMarket({ snapshot, market, prices, records, native }, answers) {
+// Keep the M66 purchase format, but no inherited DPS, seed or ranking. Many
+// rejected scrolls lead to the same replacement on one physical weapon.
+export function addAlternatives(out, original, host, alternatives, oldChoices, check) {
+  const { realm, parts, consumable } = original;
+  for (const { simulationId, itemId, cost } of alternatives) {
+    if (oldChoices.some((c) => c.simulationId === simulationId && c.consumableItemId === itemId)) continue;
+    const commands = [host.commands[0] + ",enchant_id=" + simulationId];
+    const row = {
+      realm,
+      kind: "enchant",
+      commands,
+      parts,
+      cost,
+      consumable: { ...consumable, simulationId, itemId, price: cost - host.cost },
+    };
+    const key = JSON.stringify([realm, commands]);
+    if (out.has(key)) {
+      assert.deepEqual(out.get(key), row, "conflicting replacement receipts");
+      continue;
+    }
+    assert.equal(check(row).cost, cost);
+    out.set(key, row);
+  }
+}
+
+export function inspectMarket({ snapshot, market, prices, records, native }, answers, replacements) {
   const current = new Map();
   const check = furyReceiptChecker(market, prices, records, current);
   const quotes = createExactCommodityPriceCache(prices);
@@ -104,6 +129,10 @@ export function inspectMarket({ snapshot, market, prices, records, native }, ans
       // separately and never turn it into a valid receipt for the old enchant.
       const cmd = row.commands[0].replace(/,enchant_id=\d+$/, "");
       purchase = { ...row, commands: [cmd], kind: "single", cost: q.hostPrice, consumable: undefined };
+      if (replacements) {
+        const oldChoices = enhancementOptions(native.get(q.key)).enchantChoices;
+        addAlternatives(replacements, row, purchase, rejected.alternatives, oldChoices, check);
+      }
     }
     const checked = check(purchase);
     assert.deepEqual([checked.lost, checked.gained], [old.lost, old.gained]);
@@ -141,12 +170,18 @@ export function verifyRechecks(rows, simulations) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [pages, folder, rust, rechecks] = process.argv.slice(2);
-  assert.ok(pages && folder && rust, "expected M49 catalog, M66 receipts, M69 answers.txt, optional recheck.jsonl");
+  const args = process.argv.slice(2);
+  const replacements = args.at(-1) === "--alternatives" ? new Map() : null;
+  if (replacements) args.pop();
+  const [pages, folder, rust, rechecks] = args;
+  assert.ok(
+    pages && folder && rust && args.length <= 4,
+    "expected M49 catalog, M66 receipts, M69 answers.txt [recheck.jsonl] [--alternatives]",
+  );
   const answers = await readAnswers(rust);
   const digest = createHash("sha256");
   const rows = replay(pages, folder, (context) => {
-    const inspect = inspectMarket(context, answers);
+    const inspect = inspectMarket(context, answers, replacements);
     return (row, old) => {
       digest.update(JSON.stringify(old) + "\n");
       return inspect(row, old);
@@ -161,5 +196,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         .split("\n")
         .map((line) => JSON.parse(line)),
     );
-  for (const row of rows) console.log(JSON.stringify(row));
+  for (const row of replacements ? replacements.values() : rows) console.log(JSON.stringify(row));
 }
