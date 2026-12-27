@@ -128,7 +128,32 @@ struct Effect {
     bolt: bool,
 }
 
-const TERMS: usize = 19;
+// Name every reward in one layout so extending the state law cannot
+// silently move the damage or count for another ability.
+#[derive(Clone, Copy)]
+enum Reward {
+    WeaponDps,
+    BloodthirstDps,
+    RagingBlowDps,
+    RampageDps,
+    WhirlwindDps,
+    BloodthirstPerSecond,
+    RagingBlowPerSecond,
+    RampagePerSecond,
+    WhirlwindPerSecond,
+    EnrageUptime,
+    IdleFraction,
+    Generated,
+    Spent,
+    Refunded,
+    Wasted,
+    ClapDps,
+    ClapPerSecond,
+    LightningDps,
+    LightningPerSecond,
+    Count,
+}
+const TERMS: usize = Reward::Count as usize;
 impl Model {
     fn choose(&self, s: State) -> Result<Option<Action>, Failure> {
         let t = &self.strikes;
@@ -303,13 +328,33 @@ impl Model {
         let t = &self.strikes;
         let zero = Rage::default();
         let (index, grant, spend) = match action {
-            Some(Action::Bloodthirst) => (Some(1), self.bt_gain, zero),
-            Some(Action::RagingBlow) => (Some(2), self.rb_gain, zero),
-            Some(Action::Rampage) => (Some(3), zero, self.cost),
-            Some(Action::Whirlwind) => (Some(4), self.whirlwind[0].rage, zero),
+            Some(Action::Bloodthirst) => (
+                Some((Reward::BloodthirstDps, Reward::BloodthirstPerSecond)),
+                self.bt_gain,
+                zero,
+            ),
+            Some(Action::RagingBlow) => (
+                Some((Reward::RagingBlowDps, Reward::RagingBlowPerSecond)),
+                self.rb_gain,
+                zero,
+            ),
+            Some(Action::Rampage) => (
+                Some((Reward::RampageDps, Reward::RampagePerSecond)),
+                zero,
+                self.cost,
+            ),
+            Some(Action::Whirlwind) => (
+                Some((Reward::WhirlwindDps, Reward::WhirlwindPerSecond)),
+                self.whirlwind[0].rage,
+                zero,
+            ),
             Some(Action::ThunderClap) => {
                 let c = self.clap.ok_or(Error::Entry)?[0];
-                (Some(15), c.rage, c.cost)
+                (
+                    Some((Reward::ClapDps, Reward::ClapPerSecond)),
+                    c.rage,
+                    c.cost,
+                )
             }
             None => (None, zero, zero),
             _ => return Err(Error::Entry.into()),
@@ -353,18 +398,18 @@ impl Model {
                 .balance(s.rage, spend, gain)?
                 .ok_or(Error::Stats)?;
             let mut rewards = [0.; TERMS];
-            rewards[0] = autos * self.physical;
-            if let Some(i) = index {
-                rewards[i] = effect.damage * self.physical;
-                rewards[if i == 15 { 16 } else { i + 4 }] = 1.;
-                rewards[17] = effect.lightning_damage;
-                rewards[18] = f64::from(effect.bolt);
+            rewards[Reward::WeaponDps as usize] = autos * self.physical;
+            if let Some((damage, count)) = index {
+                rewards[damage as usize] = effect.damage * self.physical;
+                rewards[count as usize] = 1.;
+                rewards[Reward::LightningDps as usize] = effect.lightning_damage;
+                rewards[Reward::LightningPerSecond as usize] = f64::from(effect.bolt);
             } else {
-                rewards[10] = seconds;
+                rewards[Reward::IdleFraction as usize] = seconds;
             }
-            rewards[9] = enraged;
-            rewards[12] = spend.points();
-            rewards[13] = effect.returned.points();
+            rewards[Reward::EnrageUptime as usize] = enraged;
+            rewards[Reward::Spent as usize] = spend.points();
+            rewards[Reward::Refunded as usize] = effect.returned.points();
             for (incoming, p) in law {
                 if p == 0. {
                     continue;
@@ -373,8 +418,9 @@ impl Model {
                     .rage
                     .balance(balance.remaining, zero, incoming)?
                     .ok_or(Error::Stats)?;
-                rewards[11] = incoming.points() + grant.points() + effect.bonus_gain.points();
-                rewards[14] = balance.wasted.points() + total.wasted.points();
+                rewards[Reward::Generated as usize] =
+                    incoming.points() + grant.points() + effect.bonus_gain.points();
+                rewards[Reward::Wasted as usize] = balance.wasted.points() + total.wasted.points();
                 for (rage, w) in self.grid.project(total.remaining)? {
                     if w == 0. {
                         continue;
@@ -532,8 +578,25 @@ impl Fury {
             (0., 0., 0.)
         };
         let r = base.rates;
-        let [weapon_dps, bloodthirst_dps, raging_blow_dps, rampage_dps, whirlwind_dps, bloodthirst_per_second, raging_blow_per_second, rampage_per_second, whirlwind_per_second, enrage_uptime, idle_fraction, generated, spent, refunded, wasted, clap_dps, clap_per_second, lightning_dps, lightning_per_second] =
-            r.per_second;
+        let weapon_dps = r.per_second[Reward::WeaponDps as usize];
+        let bloodthirst_dps = r.per_second[Reward::BloodthirstDps as usize];
+        let raging_blow_dps = r.per_second[Reward::RagingBlowDps as usize];
+        let rampage_dps = r.per_second[Reward::RampageDps as usize];
+        let whirlwind_dps = r.per_second[Reward::WhirlwindDps as usize];
+        let bloodthirst_per_second = r.per_second[Reward::BloodthirstPerSecond as usize];
+        let raging_blow_per_second = r.per_second[Reward::RagingBlowPerSecond as usize];
+        let rampage_per_second = r.per_second[Reward::RampagePerSecond as usize];
+        let whirlwind_per_second = r.per_second[Reward::WhirlwindPerSecond as usize];
+        let enrage_uptime = r.per_second[Reward::EnrageUptime as usize];
+        let idle_fraction = r.per_second[Reward::IdleFraction as usize];
+        let generated = r.per_second[Reward::Generated as usize];
+        let spent = r.per_second[Reward::Spent as usize];
+        let refunded = r.per_second[Reward::Refunded as usize];
+        let wasted = r.per_second[Reward::Wasted as usize];
+        let clap_dps = r.per_second[Reward::ClapDps as usize];
+        let clap_per_second = r.per_second[Reward::ClapPerSecond as usize];
+        let lightning_dps = r.per_second[Reward::LightningDps as usize];
+        let lightning_per_second = r.per_second[Reward::LightningPerSecond as usize];
         if (generated + refunded - spent - wasted).abs() > 1e-7 {
             return Err(Failure::Chain(markov::Error::NonUniqueOrIllConditioned));
         }
