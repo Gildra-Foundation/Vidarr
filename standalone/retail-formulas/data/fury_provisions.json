@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "build": "12.1.0.69587",
+  "spec": 72,
+  "level": 90,
+  "race": "dwarf",
+  "food_strength": 50,
+  "augmentation_strength": 25,
+  "flask_mastery_rating": 165,
+  "potion_strength": 695,
+  "potion_duration_ms": 30000,
+  "potion_cooldown_ms": 300000,
+  "potion_condition": "target.time_to_die>300|buff.recklessness.up|target.time_to_die<25",
+  "inputs": {
+    "player_scale": 131.0804863,
+    "item_level": 295,
+    "item_budget": 249.31483459472656,
+    "trinket_cr": 0.97043908,
+    "epsilon": 0.001,
+    "food": {
+      "spell": 1219179,
+      "index": 2,
+      "coefficient": 0.381445
+    },
+    "augmentation": {
+      "spell": 1264426,
+      "index": 1,
+      "coefficient": 0.1915
+    },
+    "flask": {
+      "spell": 1235108,
+      "index": 1,
+      "coefficient": 0.681974
+    },
+    "potion": {
+      "spell": 1236616,
+      "index": 1,
+      "coefficient": 2.78764
+    }
+  },
+  "sources": [
+    "18428cd:engine/class_modules/sc_warrior.cpp:8687-8780",
+    "engine/class_modules/apl/apl_warrior.cpp:42,58",
+    "engine/player/consumable.cpp:473-492,613,753-770,917-936",
+    "engine/player/unique_gear_midnight.cpp:73,114-140,5905",
+    "engine/dbc/spell_data.cpp:316-415",
+    "engine/dbc/sc_item_data.cpp:1169-1189,1778-1819",
+    "engine/buff/buff.cpp:3400-3444,3603-3620",
+    "engine/buff/buff.hpp:494",
+    "engine/dbc/generated/sc_scale_data.inc:337,1902",
+    "engine/dbc/generated/rand_prop_points.inc:297"
+  ]
+}

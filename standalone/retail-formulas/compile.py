@@ -3,9 +3,11 @@
 import json
 import re
 from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path
 import sys
 from rating_data import emit_ratings
+from source import BUILD, LEVEL, REVISION
 from stock_compile import emit_items
 from caster_data import emit_cloth
 from specialization_data import emit_roster
@@ -221,12 +223,63 @@ def delay(e):
     return int(ms)
 
 
+def emit_fury_provisions(data, manifest, line):
+    profile = dict(
+        version=1,
+        build=BUILD,
+        level=LEVEL,
+        spec=72,
+        race="dwarf",
+        potion_duration_ms=30000,
+        potion_cooldown_ms=300000,
+        potion_condition="target.time_to_die>300|buff.recklessness.up|target.time_to_die<25",
+    )
+    if (
+        (manifest["build"], manifest["revision"], manifest["level"])
+        != (BUILD, REVISION, LEVEL)
+        or manifest["specs"].get("72") != [1, "WARRIOR_FURY"]
+        or not data.get("sources")
+        or not data["sources"][0].startswith(REVISION + ":")
+    ):
+        raise ValueError("Incompatible Fury provision snapshot")
+    for key, expected in profile.items():
+        if type(data.get(key)) is not type(expected) or data[key] != expected:
+            raise ValueError(f"Unsupported Fury provision {key}")
+
+    # Pin the M75 spell/effect IDs, coefficients and budgets independently
+    # of the rounded results. Even a changed coefficient can round identically.
+    inputs = data.get("inputs")
+    canonical = json.dumps(inputs, sort_keys=True, separators=(",", ":")).encode()
+    if sha256(canonical).hexdigest() != (
+        "c18c4aef017e5dd634220fd81bb9741bb600d97a1ddfbaaf0b676b9a817e5dbf"
+    ):
+        raise ValueError("Changed Fury provision scaling inputs")
+    scales = {
+        "food_strength": inputs["player_scale"],
+        "augmentation_strength": inputs["player_scale"],
+        "flask_mastery_rating": inputs["item_budget"] * inputs["trinket_cr"],
+        "potion_strength": inputs["item_budget"],
+    }
+    for name, scale in scales.items():
+        coefficient = inputs[name.split("_")[0]]["coefficient"]
+        value = int(coefficient * scale + inputs["epsilon"])
+        if type(data.get(name)) is not int or data[name] != value:
+            raise ValueError(f"Inconsistent Fury provision {name}")
+    for name in scales:
+        line(f"pub const FURY_{name.upper()}:f64={data[name]}.0;")
+    for name in ("potion_duration_ms", "potion_cooldown_ms"):
+        line(f"pub const FURY_{name.upper()}:u64={data[name]};")
+
+
 def emit(out):
     manifest, spells, talents, book = catalog()
 
     def line(s):
         print(s, file=out)
 
+    emit_fury_provisions(
+        json.loads((ROOT / "fury_provisions.json").read_text()), manifest, line
+    )
     sockets = read("sockets")
     ids = [row["id"] for row in sockets]
     if len(ids) != 75 or ids != sorted(set(ids)):
