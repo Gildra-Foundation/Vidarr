@@ -3,6 +3,7 @@
 //! uniformly sampled time. Rewards can include damage, counts and buff seconds.
 use std::collections::BTreeMap;
 mod sparse;
+pub mod iterative;
 
 pub struct Outcome<S, const N: usize> {
     pub next: S,
