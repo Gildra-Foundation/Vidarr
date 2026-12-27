@@ -4,7 +4,7 @@ use retail_formulas::{
     fury::{
         equipped::ItemStats,
         priority::Branch,
-        rotation::{Grid, Target},
+        rotation::{Grid, Resolution, Target},
         Fury,
     },
     stock::Weapon,
@@ -23,11 +23,27 @@ fn main() {
         speed: 3.6,
         dps: (min + max) / 2. / 3.6,
     };
-    let (heroes, execute) = match std::env::args().nth(2).as_deref() {
-        None => (false, false),
-        Some("--heroes") => (true, false),
-        Some("--execute") => (false, true),
-        _ => panic!("expected --heroes or --execute"),
+    let mut heroes = false;
+    let mut execute = false;
+    let mut weapon_bins = 1u8;
+    for arg in std::env::args().skip(2) {
+        match arg.as_str() {
+            "--heroes" if !execute => heroes = true,
+            "--execute" if !heroes => execute = true,
+            other => {
+                weapon_bins = other
+                    .strip_prefix("--bins=")
+                    .expect("expected --heroes, --execute or --bins=N")
+                    .parse()
+                    .expect("invalid weapon bins")
+            }
+        }
+    }
+    let bin_header = if weapon_bins == 1 { "" } else { ",weapon_bins" };
+    let bin_value = if weapon_bins == 1 {
+        String::new()
+    } else {
+        format!(",{weapon_bins}")
     };
     let entries = [
         (112182, 1),
@@ -47,7 +63,7 @@ fn main() {
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}");
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{bin_header}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -97,7 +113,10 @@ fn main() {
                         armor: Armor::RAID_90,
                         health_pct: if execute { 15. } else { 100. },
                     },
-                    grid,
+                    Resolution {
+                        rage: grid,
+                        weapon_bins,
+                    },
                 )
                 .unwrap_or_else(|e| panic!("{profile}/{name}: {e:?}"));
             eprintln!(
@@ -112,7 +131,7 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{bin_value}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
