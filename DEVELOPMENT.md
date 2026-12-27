@@ -117,7 +117,7 @@ Known upstream discrepancy — the [farm source test](apps/web/scripts/test-farm
 
 - **Performance** — [Rust benchmarks](packages/gear-core/benchmarks) · [Forever runs](scripts/forever-auction/benchmarks) · [Retail runs](apps/web/tests/auction/performance) · [UI measurements](docs/performance)
 - **Validation** — [Rust migration](docs/reports/rust-gear/2026-12-20.md) · [Combat reports](docs/reports/auction-combat) · [Forever accuracy](docs/forever) · [Archived results](reports/README.md)
-- **Engineering** — [Engine plan](docs/gildra-engine) · [Rotation measurements](docs/gildra-engine/2026-12-21-rotations.md) · [Release history](docs/gear-releases.md)
+- **Engineering** — [Engine plan](docs/gildra-engine) · [Rotation measurements](https://github.com/Gildra-Foundation/Vidarr/blob/4b219e81b6771452c2402866046ca5c30f51c266/docs/gildra-engine/2026-12-21-rotations.md) · [Release history](docs/gear-releases.md)
 - **Provenance** — [Gildra source revision](https://github.com/Gildra-Foundation/Gildra/tree/f65e491d19790a21199a5501722d1d8be1df0347) · [Source audit](reports/source-audit.md) · [Branch comparison](reports/history/README.md) · [Historical sources](https://github.com/Gildra-Foundation/Vidarr/tree/history/gear-picker)
 
 Some engineering reports and historical documents are in Russian.
