@@ -18,7 +18,7 @@ RUNS = [
 ]
 
 
-def pair(profile, branch, hero, grid, step):
+def pair(profile, branch, hero, grid, step, execute=False):
     """Four 100 DPS sources plus WW, TC or procs where applicable."""
     slayer = branch == "slayer"
     parts = dict(
@@ -31,6 +31,8 @@ def pair(profile, branch, hero, grid, step):
         tc=100 if hero and not slayer else 0,
         lightning=100 if hero and not slayer else 0,
     )
+    if execute:
+        parts["execute"] = 100
     total = sum(parts.values())
     diff = step if profile == "low" else -step
     # Change BT damage only. A positive or negative error should survive.
@@ -50,6 +52,12 @@ def pair(profile, branch, hero, grid, step):
         spent=8.0,
         wasted=0.16,
     )
+    if execute:
+        # A cast every ten seconds at the minimum or maximum rage cost.
+        cost = 2 if slayer else 4
+        pred.update(
+            execute_phase=1, execute_spend=cost, spent=8 + cost, generated=8 + cost
+        )
     for name, value in parts.items():
         pred[f"{name}_dps"] = value + (diff if name == "bt" else 0.0)
         if name != "auto":
@@ -65,7 +73,7 @@ def pair(profile, branch, hero, grid, step):
         seconds=1200,
         seed=301901,
         simc_enrage_fraction=0.5,
-        actor_sha256=sha256(actor(profile, branch, hero).encode()).hexdigest(),
+        actor_sha256=sha256(actor(profile, branch, hero, execute).encode()).hexdigest(),
     )
     sources = dict(
         auto_attack_mh=60,
@@ -83,6 +91,9 @@ def pair(profile, branch, hero, grid, step):
             lightning_strike_raging_blow=parts["lightning"] * 0.6,
             lightning_strike_thunder_clap=parts["lightning"] * 0.4,
         )
+    if execute:
+        ref.update(execute_phase=1)
+        sources["execute"] = 100
     for name, value in sources.items():
         ref[f"simc_{name}_dps"] = value
         ref[f"simc_{name}_per_s"] = 0.1 if value else 0.0
@@ -101,22 +112,26 @@ class Audit(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
+        self.manifest = self.folder / "measurements.csv"
+        self.populate(RUNS)
+
+    def populate(self, runs):
         self.tables = {}
         refs = {}
-        for name, grid, step in RUNS:
+        for name, grid, step in runs:
             hero = name.startswith("heroes-")
+            execute = name.startswith("execute-")
             rows = [
-                pair(p, b, hero, grid, step)
+                pair(p, b, hero, grid, step, execute)
                 for b in ("slayer", "thane")
                 for p in ("low", "high")
             ]
             self.tables[name] = [r for r, _ in rows]
-            if name in ("base-1.csv", "heroes-5.csv"):
-                filename = "heroes-reference.csv" if hero else "base-reference.csv"
+            if name in ("base-1.csv", "heroes-5.csv", "execute-1.csv"):
+                filename = name.split("-")[0] + "-reference.csv"
                 # References may be reordered. Matching by row number would fail.
                 refs[filename] = [r for _, r in reversed(rows)]
         self.tables.update(refs)
-        self.manifest = self.folder / "measurements.csv"
 
     def save(self):
         manifest = []
@@ -180,32 +195,90 @@ class Audit(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "pair"):
                 audit(self.folder)
 
-    def test_rehashed_inconsistencies(self):
-        # Rebuild the digest table so only the internal checks can detect a change.
-        for filename, change, reason in [
-            ("base-5.csv", dict(heroes=1), "hero mode"),
-            ("base-exact.csv", dict(grid="One"), "grid"),
-            ("base-2.csv", dict(generated=10), "rage balance"),
-            ("base-1.csv", dict(tc_per_s=1), "tc rate"),
-            ("heroes-reference.csv", dict(simc_whirlwind_per_s=1), "whirlwind rate"),
-            ("heroes-5.csv", dict(rampage_per_s=0.2), "rage spend"),
-            ("base-1.csv", dict(auto_dps=1), "predicted damage"),
-            ("base-reference.csv", dict(simc_dps=10), "reference damage"),
-            ("heroes-reference.csv", dict(error_pct=500 / 600), "signed error"),
-            ("heroes-reference.csv", dict(actor_sha256="wrong"), "actor hash"),
-            ("heroes-reference.csv", dict(simc_se="inf"), "non-finite"),
-            ("base-reference.csv", dict(n=299), "settings"),
-            (
-                "base-reference.csv",
-                dict(dps=395, error_pct=-1.25),
-                "does not match base-1",
-            ),
-            (
-                "heroes-reference.csv",
-                dict(dps=599, error_pct=-100 / 600),
-                "does not match heroes-5",
-            ),
+    def test_execute_controls_and_grids(self):
+        self.populate([("execute-5.csv", "Five", 5), ("execute-1.csv", "One", 1)])
+        rows = self.save()
+        result = audit(self.folder)
+        self.assertNotIn("base_vs_exact", result)
+        self.assertEqual(result["overall"]["mae_dps"], 1.0)
+        self.assertEqual(
+            result["controls"]["execute-1.csv"]["reference"], "execute-reference.csv"
+        )
+        diff = result["execute_vs_one"]["execute-5.csv"]
+        self.assertEqual(diff["mae_dps"], 4.0)
+        self.assertEqual(diff["cases"]["low/slayer"]["components"]["execute"], 0.0)
+        self.assertAlmostEqual(diff["peak_pct"], 400 / 499)
+        for bad in [
+            rows[1:],
+            [rows[0], rows[2], rows[1]],
+            rows + [dict(rows[0], file="base-1.csv")],
         ]:
+            write(self.manifest, bad)
+            with self.assertRaises(ValueError):
+                audit(self.folder)
+
+    def test_rehashed_execute_inconsistencies(self):
+        self.populate([("execute-5.csv", "Five", 5), ("execute-1.csv", "One", 1)])
+        self.reject_changes(
+            [
+                ("execute-5.csv", dict(execute_phase=0), "execute phase"),
+                ("execute-1.csv", dict(execute_per_s=0.11), "execute cost"),
+                ("execute-1.csv", dict(execute_per_s=0.049), "execute cost"),
+                ("execute-1.csv", dict(execute_spend=2.1), "rage spend"),
+                ("execute-1.csv", dict(refunded=0.2, wasted=0.2), "rage refund"),
+                ("execute-5.csv", dict(wasted=0.2), "rage balance"),
+                ("execute-5.csv", dict(execute_dps=110), "predicted damage"),
+                (
+                    "execute-reference.csv",
+                    dict(simc_execute_dps=120),
+                    "reference damage",
+                ),
+                ("execute-reference.csv", dict(simc_execute_per_s=0), "execute rate"),
+                ("execute-reference.csv", dict(execute_phase=0), "execute phase"),
+                ("execute-reference.csv", dict(heroes=1), "columns"),
+                (
+                    "execute-reference.csv",
+                    dict(dps=495, error_pct=-1),
+                    "does not match execute-1",
+                ),
+            ]
+        )
+
+    def test_rehashed_inconsistencies(self):
+        self.reject_changes(
+            [
+                ("base-5.csv", dict(heroes=1), "hero mode"),
+                ("base-exact.csv", dict(grid="One"), "grid"),
+                ("base-2.csv", dict(generated=10), "rage balance"),
+                ("base-1.csv", dict(tc_per_s=1), "tc rate"),
+                (
+                    "heroes-reference.csv",
+                    dict(simc_whirlwind_per_s=1),
+                    "whirlwind rate",
+                ),
+                ("heroes-5.csv", dict(rampage_per_s=0.2), "rage spend"),
+                ("base-1.csv", dict(auto_dps=1), "predicted damage"),
+                ("base-reference.csv", dict(simc_dps=10), "reference damage"),
+                ("heroes-reference.csv", dict(error_pct=500 / 600), "signed error"),
+                ("heroes-reference.csv", dict(actor_sha256="wrong"), "actor hash"),
+                ("heroes-reference.csv", dict(simc_se="inf"), "non-finite"),
+                ("base-reference.csv", dict(n=299), "settings"),
+                (
+                    "base-reference.csv",
+                    dict(dps=395, error_pct=-1.25),
+                    "does not match base-1",
+                ),
+                (
+                    "heroes-reference.csv",
+                    dict(dps=599, error_pct=-100 / 600),
+                    "does not match heroes-5",
+                ),
+            ]
+        )
+
+    def reject_changes(self, changes):
+        # Rebuild the digest table so only the internal checks can detect a change.
+        for filename, change, reason in changes:
             with self.subTest(change=change):
                 rows = self.tables[filename]
                 original = rows[0]

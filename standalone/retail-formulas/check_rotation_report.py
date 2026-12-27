@@ -2,7 +2,8 @@
 
 The manifest records process order. File digests check consistency with that
 manifest, not an external timestamp or a signature of the manifest itself.
-All comparisons use only matching (profile, branch) pairs.
+All comparisons use only matching (profile, branch) pairs. Pass the directory
+of an Execute run to compare its two grids at fixed 15% health.
 """
 
 import argparse
@@ -22,10 +23,13 @@ GRIDS = {
     "base-2.csv": "Two",
     "base-1.csv": "One",
     "heroes-5.csv": "Five",
+    "execute-5.csv": "Five",
+    "execute-1.csv": "One",
 }
 REFERENCES = {
     "base-reference.csv": "base-1.csv",
     "heroes-reference.csv": "heroes-5.csv",
+    "execute-reference.csv": "execute-1.csv",
 }
 COMPONENTS = {
     "auto": ("auto_attack_mh", "auto_attack_oh"),
@@ -64,13 +68,16 @@ def number(text, label):
 def manifest(folder):
     columns = {"file", "seconds", "max_rss_kib", "sha256"}
     measurements = {}
-    files = set(GRIDS) | set(REFERENCES)
     data = (folder / "measurements.csv").read_bytes()
-    for row in rows(data, "measurements", columns):
+    entries = list(rows(data, "measurements", columns))
+    execute = any(row["file"].startswith("execute-") for row in entries)
+    files = {f for f in (*GRIDS, *REFERENCES) if f.startswith("execute-") == execute}
+    predictions = files & GRIDS.keys()
+    for row in entries:
         name = row["file"]
         require(name in files and name not in measurements, f"invalid file {name}")
         require(
-            name in GRIDS or GRIDS.keys() <= measurements.keys(),
+            name in predictions or predictions <= measurements.keys(),
             "reference before predictions",
         )
         seconds = number(row["seconds"], name)
@@ -83,21 +90,25 @@ def manifest(folder):
     return measurements
 
 
-def schema(reference, heroes):
+def schema(reference, heroes, sources):
     keys = {"profile", "branch", "dps"}
+    if "execute" in sources:
+        keys.add("execute_phase")
+        if not reference:
+            keys.add("execute_spend")
     if not reference:
         keys.update(
             "heroes grid states links residual enrage idle generated refunded spent wasted".split()
         )
-        keys.update(f"{name}_dps" for name in COMPONENTS)
-        keys.update(f"{name}_per_s" for name in COMPONENTS if name != "auto")
+        keys.update(f"{name}_dps" for name in sources)
+        keys.update(f"{name}_per_s" for name in sources if name != "auto")
     else:
         keys.update(
             "simc_dps error_pct simc_se simc_enrage_fraction n seconds seed actor_sha256".split()
         )
         if heroes:
             keys.update(("simc_executioner_fraction", "heroes"))
-        for key, names in COMPONENTS.items():
+        for key, names in sources.items():
             if heroes or key not in HERO_ONLY:
                 keys.update(
                     f"simc_{name}_{unit}" for name in names for unit in ("dps", "per_s")
@@ -105,17 +116,43 @@ def schema(reference, heroes):
     return keys
 
 
+def check_rage(r, label):
+    # Each rate or amount rounds to 8 places. Compare in rage/second
+    # to avoid magnifying rounding errors at low cast rates.
+    balance = r["generated"] + r["refunded"] - r["spent"] - r["wasted"]
+    require(abs(balance) <= 2.01e-8, f"{label} rage balance")
+    spend = r.get("execute_spend", 0.0)
+    if "execute_per_s" in r:
+        rate = r["execute_per_s"]
+        require(
+            20 * rate - 1.06e-7 <= spend <= 40 * rate + 2.06e-7,
+            f"{label} execute cost",
+        )
+    # Crashing Thunder makes Thunder Clap free. Only Rampage can
+    # proc Frothing Berserker (20% chance to refund 10%).
+    rampage = r["spent"] - spend
+    require(
+        abs(rampage - 80 * r["rampage_per_s"]) <= 4.11e-7,
+        f"{label} rage spend",
+    )
+    require(abs(r["refunded"] - 0.02 * rampage) <= 5.3e-9, f"{label} rage refund")
+
+
 def cases(name, data):
     heroes = name.startswith("heroes-")
+    execute = name.startswith("execute-")
+    sources = {**COMPONENTS, "execute": ("execute",)} if execute else COMPONENTS
     reference = name in REFERENCES
     found = {}
-    for row in rows(data, name, schema(reference, heroes)):
+    for row in rows(data, name, schema(reference, heroes, sources)):
         pair = row.pop("profile"), row.pop("branch")
         label = f"{name} {'/'.join(pair)}"
         require(pair in CASES and pair not in found, f"{label} invalid pair")
         require(row.pop("heroes", "0") == str(int(heroes)), f"{label} hero mode")
+        if execute:
+            require(row.pop("execute_phase") == "1", f"{label} execute phase")
         if reference:
-            digest = sha256(actor(*pair, heroes).encode()).hexdigest()
+            digest = sha256(actor(*pair, heroes, execute).encode()).hexdigest()
             require(row.pop("actor_sha256") == digest, f"{label} actor hash")
             require(
                 (row["n"], row["seconds"], row["seed"]) == ("300", "1200", str(SEED)),
@@ -138,7 +175,7 @@ def cases(name, data):
             )
             components = {
                 k: fsum(r.get(f"simc_{n}_dps", 0) for n in names)
-                for k, names in COMPONENTS.items()
+                for k, names in sources.items()
             }
             require(
                 abs(fsum(components.values()) - r["simc_dps"]) <= 1e-7,
@@ -151,24 +188,14 @@ def cases(name, data):
                 r["enrage"] <= 1 and r["idle"] <= 1 and r["residual"] <= 1e-10,
                 f"{label} state bounds",
             )
-            components = {k: r[f"{k}_dps"] for k in COMPONENTS}
-            # Eight components and their sum round to 6 places. The four
-            # terms in the rage balance each round to 8 places.
+            components = {k: r[f"{k}_dps"] for k in sources}
+            # Each damage component and the total round to 6 places.
+            damage_tol = (len(components) + 1) * 5e-7 + 1e-8
             require(
-                abs(fsum(components.values()) - r["dps"]) <= 4.51e-6,
+                abs(fsum(components.values()) - r["dps"]) <= damage_tol,
                 f"{label} predicted damage",
             )
-            balance = r["generated"] + r["refunded"] - r["spent"] - r["wasted"]
-            require(abs(balance) <= 2.01e-8, f"{label} rage balance")
-            # These controls only spend on Rampage. Crashing Thunder makes
-            # Thunder Clap free. The refund is 20% of 10% of each spend.
-            require(
-                abs(r["spent"] - 80 * r["rampage_per_s"]) <= 4.06e-7,
-                f"{label} rage spend",
-            )
-            require(
-                abs(r["refunded"] - 0.02 * r["spent"]) <= 5.2e-9, f"{label} rage refund"
-            )
+            check_rage(r, label)
         for key, value in components.items():
             active = {
                 "ww": pair[1] == "slayer",
@@ -178,7 +205,7 @@ def cases(name, data):
             }.get(key, True)
             require((value > 0) == active, f"{label} {key} damage scope")
             if reference:
-                for ability in COMPONENTS[key]:
+                for ability in sources[key]:
                     if active or f"simc_{ability}_per_s" in r:
                         require(
                             (r[f"simc_{ability}_per_s"] > 0) == active,
@@ -201,7 +228,7 @@ def differences(predicted, baseline):
         result["/".join(pair)] = dict(
             dps=delta,
             pct=100 * delta / right["total"],
-            components={k: left["parts"][k] - right["parts"][k] for k in COMPONENTS},
+            components={k: left["parts"][k] - right["parts"][k] for k in left["parts"]},
         )
     return result
 
@@ -226,6 +253,8 @@ def audit(folder):
     comparisons = {}
     combined = {}
     for ref, source in REFERENCES.items():
+        if ref not in groups:
+            continue
         for pair in CASES:
             require(
                 groups[ref][pair]["dps"] == groups[source][pair]["dps"],
@@ -239,16 +268,19 @@ def audit(folder):
             time_ratio=measurements[ref]["seconds"] / measurements[source]["seconds"],
         )
         combined.update({f"{source}/{k}": v for k, v in delta.items()})
-    grids = {}
-    for name in ("base-1.csv", "base-2.csv", "base-5.csv"):
-        delta = differences(groups[name], groups["base-exact.csv"])
-        grids[name] = dict(**summarize(delta), cases=delta)
-    return dict(
-        measurements=measurements,
-        controls=comparisons,
-        overall=summarize(combined),
-        base_vs_exact=grids,
+    report = dict(
+        measurements=measurements, controls=comparisons, overall=summarize(combined)
     )
+    if "execute-1.csv" in groups:
+        key, baseline, names = "execute_vs_one", "execute-1.csv", ("execute-5.csv",)
+    else:
+        key, baseline = "base_vs_exact", "base-exact.csv"
+        names = ("base-1.csv", "base-2.csv", "base-5.csv")
+    report[key] = {}
+    for name in names:
+        delta = differences(groups[name], groups[baseline])
+        report[key][name] = dict(**summarize(delta), cases=delta)
+    return report
 
 
 def show(report):
@@ -256,7 +288,9 @@ def show(report):
     for name, row in report["measurements"].items():
         print(f"{name:<22} {row['seconds']:10.6f} с  {row['max_rss_kib']:8d} КиБ")
     print("Средняя и максимальная абсолютная ошибка, включая профиль с пиком")
-    for name, row in [*report["controls"].items(), ("Все 8", report["overall"])]:
+    controls = report["controls"]
+    total = len(CASES) * len(controls)
+    for name, row in [*controls.items(), (f"Все {total}", report["overall"])]:
         print(
             f"{name:<22} {row['mae_pct']:.6f}%  {row['peak_pct']:.6f}%  {row['worst']}  MAE {row['mae_dps']:.3f} DPS"
         )
@@ -264,9 +298,11 @@ def show(report):
     for name, row in report["controls"].items():
         print(f"{name:<22} {row['time_ratio']:.3f}×")
     print("Отклонения от SimC по источникам, DPS модели минус DPS SimC")
+    execute = "execute_vs_one" in report
+    columns = [*COMPONENTS, "execute"] if execute else COMPONENTS
     print(
         f"{'контроль':<27} {'ошибка':>11} {'всего':>9}",
-        *(f"{k:>9}" for k in COMPONENTS),
+        *(f"{k:>9}" for k in columns),
     )
     for name, row in report["controls"].items():
         for key, case in row["cases"].items():
@@ -274,8 +310,15 @@ def show(report):
                 f"{name+' '+key:<27} {case['pct']:+10.6f}% {case['dps']:+9.3f}",
                 *(f"{v:+9.3f}" for v in case["components"].values()),
             )
-    print("Базовые сетки относительно exact, среднее и пиковое абсолютное расхождение")
-    for name, row in report["base_vs_exact"].items():
+    if execute:
+        print("Execute, шаг 5 относительно 1, среднее и пиковое абсолютное расхождение")
+        grids = report["execute_vs_one"]
+    else:
+        print(
+            "Базовые сетки относительно exact, среднее и пиковое абсолютное расхождение"
+        )
+        grids = report["base_vs_exact"]
+    for name, row in grids.items():
         print(
             f"{name:<22} {row['mae_pct']:.6f}%  {row['peak_pct']:.6f}%  {row['worst']}"
         )
@@ -287,7 +330,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--json",
         action="store_true",
-        help="Include per-component differences for every base grid",
+        help="Include per-component differences for each grid",
     )
     args = parser.parse_args()
     try:
