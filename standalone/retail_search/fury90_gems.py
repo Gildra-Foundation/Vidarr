@@ -97,11 +97,12 @@ class Choice:
     def strength(self):
         return sum(v.strength for v in self.selected)
 
-    def apply(self, owned):
-        result = owned.copy()
+    def apply(self, owned, replacements=None):
+        replacements = replacements or {}
+        result = owned | replacements
         for v in self.selected:
             item = result[v.slot]
-            if item.ident != hosts()[v.slot][0]:
+            if v.slot not in replacements and item.ident != hosts()[v.slot][0]:
                 raise ValueError("changed enhancement host")
             result[v.slot] = replace(
                 item,

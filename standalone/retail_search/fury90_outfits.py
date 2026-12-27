@@ -18,11 +18,21 @@ class Outfit:
     enhancements: Choice | None = None
 
     @cached_property
-    def commands(self):
-        cmds = [p.command for p in self.picks]
+    def slots(self):
+        cmds = {p.slot: p.command for p in self.picks}
+        if len(cmds) != len(self.picks):
+            raise ValueError("duplicate replacement")
         if self.enhancements:
-            cmds.extend(self.enhancements.commands)
-        return tuple(sorted(cmds))
+            from .fury90_gems import hosts
+
+            for v in self.enhancements.selected:
+                cmds.setdefault(v.slot, hosts()[v.slot][1])
+                cmds[v.slot] += f",{v.kind}_id={v.id}"
+        return cmds
+
+    @cached_property
+    def commands(self):
+        return tuple(sorted(self.slots.values()))
 
     @cached_property
     def cost(self):
@@ -33,9 +43,12 @@ class Outfit:
     def inputs(self, owned):
         if any(p.item is None for p in self.picks):
             return None
+        replacements = {p.slot: p.item for p in self.picks}
         if self.enhancements:
-            owned = self.enhancements.apply(owned)
-        return line(owned, {p.slot: p.item for p in self.picks})
+            gear = self.enhancements.apply(owned, replacements)
+            replacements = {slot: gear[slot] for slot in replacements}
+            owned = gear
+        return line(owned, replacements)
 
     def receipt(self, scope):
         snapshot, realm = scope
@@ -46,11 +59,13 @@ class Outfit:
             cost=sum(p[-1] for p in self.parts),
         )
 
-    def verify(self, root, scope, base):
+    def verify(self, root, scope, base, *, catalog=None):
         price, parts = quote(base, self.picks)
         if self.parts != parts or self.cost > BUDGET:
             raise ValueError("receipt mismatch")
-        if (
+        if catalog is not None:
+            catalog.verify(self, price)
+        elif (
             self.enhancements
             and combine(
                 root, scope[0], [self.enhancements], [p.slot for p in self.picks], price
@@ -174,10 +189,8 @@ def pools(root):
 
 
 def verify_levels(outfit, score):
-    expected = {p.command: p.level for p in outfit.picks}
-    if outfit.enhancements:
-        levels = {"neck": 295, "finger1": 321, "finger2": 292}
-        for cmd in outfit.enhancements.commands:
-            expected[cmd] = levels[cmd.split("=", 1)[0]]
+    levels = {"NECK": 295, "FINGER_1": 321, "FINGER_2": 292}
+    levels.update({p.slot: p.level for p in outfit.picks})
+    expected = {cmd: levels[s] for s, cmd in outfit.slots.items()}
     if score["levels"] != [expected[cmd] for cmd in outfit.commands]:
         raise ValueError("equipped level mismatch")
