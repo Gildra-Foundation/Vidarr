@@ -23,20 +23,8 @@ fn main() -> io::Result<()> {
             }
         }
         let m = Modifiers::compile(&ids, level).unwrap();
-        let mut t = Timers::default();
-        let mut target = TargetTimers::default();
-        for event in [
-            Event::DispersionUsed,
-            Event::CrusaderStrikeHit,
-            Event::SnaredOrRooted,
-        ] {
-            m.apply(&mut t, &mut target, 0, event).unwrap();
-        }
-        let speed = m.movement_factor(&t);
-        let strength = m.strength_bonus(&t);
-        let power = m
-            .apply(&mut t, &mut target, 5000, Event::DirectDamageTaken)
-            .unwrap();
+        let speed = m.movement_factor(0);
+        let strength = m.strength_bonus(0);
         write!(
             out,
             "{} {} {} {} {} {}",
@@ -44,8 +32,8 @@ fn main() -> io::Result<()> {
             unknown.len(),
             speed,
             strength,
-            power.holy_power,
-            power.runic_power
+            m.holy_power(None),
+            m.runic_power(5000)
         )?;
         for id in unknown {
             write!(out, " {id}")?;

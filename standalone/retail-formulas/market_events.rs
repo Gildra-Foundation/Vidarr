@@ -1,6 +1,6 @@
 //! Conditional bonuses on specific spells or qualifying combat events.
 //! The caller decides set activation, immunity, resource caps and hit eligibility.
-//! Keep one Timers per actor and one TargetTimers per affected enemy.
+//! Evaluate elapsed-time effects independently, with no mutable combat clock.
 use crate::{market_set::item_scale, Error};
 
 #[derive(Debug, Clone, Copy)]
@@ -36,35 +36,6 @@ pub struct Modifiers {
     runic: (f64, u64, u64),
     fear: u64,
     slow: (f64, u64),
-}
-#[derive(Default, Debug)]
-pub struct Timers {
-    last: u64,
-    speed_until: u64,
-    strength_until: u64,
-    holy_ready: u64,
-    next_tick: Option<u64>,
-    tick_end: u64,
-}
-#[derive(Default, Debug)]
-pub struct TargetTimers {
-    fear_until: u64,
-    slow_until: u64,
-}
-#[derive(Debug, Clone, Copy)]
-pub enum Event {
-    DispersionUsed,
-    CrusaderStrikeHit,
-    DirectDamageTaken,
-    SnaredOrRooted,
-    VampiricTouchDispelled,
-    FlametongueHit,
-    Advance,
-}
-#[derive(Default, Debug, PartialEq)]
-pub struct Gains {
-    pub holy_power: i32,
-    pub runic_power: f64,
 }
 #[derive(Debug, Default, PartialEq)]
 pub struct SpellDelta {
@@ -142,68 +113,47 @@ impl Modifiers {
             feline_bonus
         }
     }
-    /// Advance in chronological order. Resource ticks at the boundary precede
-    /// the next trigger. A refresh restarts the period and does not stack.
-    pub fn apply(
-        &self,
-        t: &mut Timers,
-        target: &mut TargetTimers,
-        now: u64,
-        event: Event,
-    ) -> Result<Gains, Error> {
-        if now < t.last || now > u64::MAX - 60000 {
-            return Err(Error::Entry);
-        }
-        t.last = now;
-        let mut gains = Gains::default();
-        while let Some(at) = t.next_tick {
-            if at > now {
-                break;
-            }
-            gains.runic_power += self.runic.0;
-            let next = at + self.runic.1;
-            t.next_tick = (next <= t.tick_end).then_some(next);
-        }
-        match event {
-            Event::DispersionUsed => t.speed_until = now + self.speed.1,
-            Event::CrusaderStrikeHit => t.strength_until = now + self.strength.1,
-            Event::DirectDamageTaken if now >= t.holy_ready => {
-                gains.holy_power = self.holy.0;
-                t.holy_ready = now + self.holy.1;
-            }
-            Event::SnaredOrRooted if self.runic.1 > 0 => {
-                t.next_tick = Some(now + self.runic.1);
-                t.tick_end = now + self.runic.2;
-            }
-            Event::VampiricTouchDispelled => target.fear_until = now + self.fear,
-            Event::FlametongueHit => target.slow_until = now + self.slow.1,
-            _ => {}
-        }
-        Ok(gains)
+    /// Cumulative gain after one snare. A refresh starts another interval.
+    pub fn runic_power(&self, elapsed_ms: u64) -> f64 {
+        let (amount, period, duration) = self.runic;
+        amount * elapsed_ms.min(duration).checked_div(period).unwrap_or(0) as f64
     }
-    pub fn movement_factor(&self, t: &Timers) -> f64 {
-        if t.last < t.speed_until {
+
+    /// The first eligible hit has no preceding trigger.
+    pub fn holy_power(&self, since_trigger_ms: Option<u64>) -> i32 {
+        if since_trigger_ms.is_some_and(|t| t < self.holy.1) {
+            0
+        } else {
+            self.holy.0
+        }
+    }
+
+    pub fn movement_factor(&self, since_dispersion_ms: u64) -> f64 {
+        if since_dispersion_ms < self.speed.1 {
             1. + self.speed.0
         } else {
             1.
         }
     }
-    pub fn strength_bonus(&self, t: &Timers) -> f64 {
-        if t.last < t.strength_until {
+
+    pub fn strength_bonus(&self, since_strike_ms: u64) -> f64 {
+        if since_strike_ms < self.strength.1 {
             self.strength.0
         } else {
             0.
         }
     }
-    pub fn target_speed_factor(&self, t: &Timers, target: &TargetTimers) -> f64 {
-        if t.last < target.slow_until {
+
+    pub fn target_speed_factor(&self, since_flametongue_ms: u64) -> f64 {
+        if since_flametongue_ms < self.slow.1 {
             1. + self.slow.0
         } else {
             1.
         }
     }
-    pub fn feared(&self, t: &Timers, target: &TargetTimers) -> bool {
-        t.last < target.fear_until
+
+    pub fn feared(&self, since_dispel_ms: u64) -> bool {
+        since_dispel_ms < self.fear
     }
 }
 
@@ -231,63 +181,28 @@ mod tests {
         assert!(Modifiers::compile(&[100956], 90).is_err());
     }
     #[test]
-    fn resource_timers_and_expiry() {
-        use Event::*;
+    fn resource_bounds_are_independent_of_query_order() {
         let m = Modifiers::compile(&[31829, 61257, 131633, 92711], 90).unwrap();
-        let mut t = Timers::default();
-        let mut a = TargetTimers::default();
-        assert_eq!(
-            m.apply(&mut t, &mut a, 0, DirectDamageTaken)
-                .unwrap()
-                .holy_power,
-            1
-        );
-        for event in [CrusaderStrikeHit, DispersionUsed, SnaredOrRooted] {
-            m.apply(&mut t, &mut a, 0, event).unwrap();
-        }
-        assert_eq!(m.movement_factor(&t), 1.6);
-        assert_eq!(
-            m.apply(&mut t, &mut a, 999, Advance).unwrap().runic_power,
-            0.
-        );
-        assert_eq!(
-            m.apply(&mut t, &mut a, 1000, Advance).unwrap().runic_power,
-            3.
-        );
-        assert_eq!(
-            m.apply(&mut t, &mut a, 5000, Advance).unwrap().runic_power,
-            12.
-        );
-        assert_eq!(m.movement_factor(&t), 1.);
-        assert!(m.strength_bonus(&t) > 0.);
-        assert_eq!(
-            m.apply(&mut t, &mut a, 7999, DirectDamageTaken).unwrap(),
-            Gains::default()
-        );
-        assert_eq!(m.strength_bonus(&t), 0.);
-        assert_eq!(
-            m.apply(&mut t, &mut a, 8000, DirectDamageTaken)
-                .unwrap()
-                .holy_power,
-            1
-        );
-        assert!(m.apply(&mut t, &mut a, 7999, Advance).is_err());
+        assert_eq!(m.holy_power(None), 1);
+        assert_eq!(m.holy_power(Some(8000)), 1);
+        assert_eq!(m.holy_power(Some(7999)), 0);
+        assert_eq!(m.runic_power(5000), 15.);
+        assert_eq!(m.runic_power(u64::MAX), 15.);
+        assert_eq!(m.runic_power(999), 0.);
+        assert_eq!(m.runic_power(1000), 3.);
+        assert_eq!(Modifiers::default().runic_power(1000), 0.);
+        assert_eq!(m.movement_factor(0), 1.6);
+        assert_eq!(m.movement_factor(5000), 1.);
+        assert!(m.strength_bonus(5000) > 0.);
+        assert_eq!(m.strength_bonus(7999), 0.);
     }
     #[test]
-    fn target_state_is_independent() {
-        use Event::*;
+    fn target_conditions_have_independent_durations() {
         let m = Modifiers::compile(&[131554, 131556, 61256, 29171, 23218], 90).unwrap();
-        let mut t = Timers::default();
-        let (mut a, mut b) = (TargetTimers::default(), TargetTimers::default());
-        m.apply(&mut t, &mut a, 0, FlametongueHit).unwrap();
-        m.apply(&mut t, &mut b, 1500, VampiricTouchDispelled)
-            .unwrap();
-        assert_eq!(m.target_speed_factor(&t, &a), 0.5);
-        assert_eq!(m.target_speed_factor(&t, &b), 1.);
-        assert!(!m.feared(&t, &a));
-        m.apply(&mut t, &mut a, 3000, Advance).unwrap();
-        assert!(m.feared(&t, &b));
-        assert_eq!(m.target_speed_factor(&t, &a), 1.);
+        assert!(m.feared(1500));
+        assert!(!m.feared(u64::MAX));
+        assert_eq!(m.target_speed_factor(1500), 0.5);
+        assert_eq!(m.target_speed_factor(3000), 1.);
         assert_eq!(m.focus_per_second(4.), 5.);
         assert_eq!(m.crit(0.99), 1.);
         assert_eq!(m.form_speed_bonus(true, true, 0.2), 0.2);
