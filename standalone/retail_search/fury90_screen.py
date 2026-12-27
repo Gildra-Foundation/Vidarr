@@ -165,7 +165,13 @@ def execute(binary, out, lines, batch):
         yield path
 
 
-def run(root, out, commands, n, seed, workers, batch):
+def batch_width(count, workers, balance=False):
+    """Keep 64 as the hard cap. Avoid an almost empty last worker wave."""
+    waves = max(1, math.ceil(count / (workers * 64))) if balance else 1
+    return max(1, min(64, math.ceil(count / (workers * waves))))
+
+
+def run(root, out, commands, n, seed, workers, batch, *, balance=False):
     if n < 2 or seed <= 0 or workers < 1:
         raise ValueError("invalid combat sample")
     binary = Native.ENCHANTS.executable(root.resolve())
@@ -258,7 +264,7 @@ def run(root, out, commands, n, seed, workers, batch):
                     raise ValueError("profileset child seed drift")
             return output
 
-    size = max(1, min(64, math.ceil(len(jobs) / workers)))
+    size = batch_width(len(jobs), workers, balance)
     tmp = out / "scores.tmp"
     with tmp.open("x") as f, ThreadPoolExecutor(max_workers=workers) as pool:
 
@@ -276,8 +282,8 @@ def run(root, out, commands, n, seed, workers, batch):
     return scores
 
 
-def screen(root, out, commands, n, seed, workers):
-    return run(root, out, commands, n, seed, workers, True)
+def screen(root, out, commands, n, seed, workers, *, balance=False):
+    return run(root, out, commands, n, seed, workers, True, balance=balance)
 
 
 def confirm(root, out, commands, n, seed, workers):

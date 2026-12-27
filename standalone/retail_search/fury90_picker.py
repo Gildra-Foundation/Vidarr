@@ -72,7 +72,7 @@ def ratios(jobs, scores):
     return {k: row["dps"] / row["base"] for k, row in scores.items() if k}
 
 
-def predict(root, out, jobs, exe, workers, n):
+def predict(root, out, jobs, exe, workers, n, *, balance=False):
     raw, owned = control()
     out.mkdir()
     actor = out / "actor.simc"
@@ -87,6 +87,11 @@ def predict(root, out, jobs, exe, workers, n):
             inputs[key] = value
     nw = max(1, workers // 2) if fallback and workers > 1 else 0
 
+    if balance and nw:
+        # M82: the 852 exceptional variants took substantially longer on
+        # three native workers than the other 16,677 took on three Rust workers.
+        nw = min(workers - 1, (2 * workers + 2) // 3)
+
     def native():
         return (
             ratios(
@@ -98,6 +103,7 @@ def predict(root, out, jobs, exe, workers, n):
                     max(20, n),
                     SCREEN_SEED,
                     max(1, nw),
+                    balance=balance,
                 ),
             )
             if fallback
@@ -149,8 +155,8 @@ def native(root, out, jobs, workers, bare):
     return ratios(singles, initial) | ratios(extra, result)
 
 
-def run(root, out, exe, workers, bare):
-    if workers < 1 or (exe and bare):
+def run(root, out, exe, workers, bare, balance=False):
+    if workers < 1 or (exe and bare) or (balance and not exe):
         raise ValueError("workers or mode")
     start = perf_counter()
     out.mkdir(parents=True)
@@ -158,7 +164,7 @@ def run(root, out, exe, workers, bare):
     ready = perf_counter()
     print("prepared", len(jobs), ready - start, flush=True)
     first = (
-        predict(root, out / "first", jobs, exe, workers, 10)
+        predict(root, out / "first", jobs, exe, workers, 10, balance=balance)
         if exe
         else native(root, out, jobs, workers, bare)
     )
@@ -203,7 +209,11 @@ def run(root, out, exe, workers, bare):
                 )
     end = perf_counter()
     info = dict(
-        mode="hybrid" if exe else "split" if bare else "native",
+        mode=(
+            "balanced"
+            if balance
+            else "hybrid" if exe else "split" if bare else "native"
+        ),
         workers=workers,
         offers=sum(map(len, groups.values())),
         jobs=len(jobs),
@@ -225,6 +235,11 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument(
+        "--balance",
+        action="store_true",
+        help="M82 hybrid only, allocate two thirds of the workers to native fallbacks",
+    )
     group = p.add_mutually_exclusive_group()
     group.add_argument(
         "--exe", type=Path, help="fresh hybrid, otherwise independent native run"

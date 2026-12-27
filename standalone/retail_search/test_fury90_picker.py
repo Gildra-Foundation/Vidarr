@@ -88,3 +88,17 @@ class Outfits(unittest.TestCase):
             sim.return_value = {(): dict(base, dps=101)}
             with self.assertRaises(ValueError):
                 native(*args)
+
+    def test_batch_shapes(self):
+        from .fury90_screen import batch_width
+
+        self.assertEqual(batch_width(852, 4), 64)
+        self.assertEqual(batch_width(852, 4, True), 54)
+        for workers in (1, 2, 4, 6, 8):
+            for count in (0, 1, 255, 256, 257, 800, 852, 15794):
+                width = batch_width(count, workers, True)
+                self.assertTrue(1 <= width <= 64)
+                self.assertLessEqual(
+                    (count + width - 1) // width,
+                    workers * max(1, -(-count // (64 * workers))),
+                )
