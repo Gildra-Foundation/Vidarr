@@ -5,10 +5,13 @@ import { hash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { hostChoices } from "./incoming-auction-fury90.mjs";
-import { slotName } from "./replay-auction-fury81.mjs";
-import { region } from "./replay-auction-fury90-gems.mjs";
+import { hostChoices, resolveHost } from "./incoming-auction-fury90.mjs";
+import { budget, slotName } from "./replay-auction-fury81.mjs";
+import { choices, region, verify } from "./replay-auction-fury90-gems.mjs";
 import { load } from "./select-auction-fury90.mjs";
+import { receiptChecker } from "./replay-auction-receipt.mjs";
+import { checker } from "./verify-auction-fury90.mjs";
+import { command, equippedGear, receiptLines, retainedCommand } from "./verify-auction-fury90-gems.mjs";
 
 const jewelry = ["NECK", "FINGER_1", "FINGER_2"];
 
@@ -74,8 +77,91 @@ export function incomingCatalog(folder, sources) {
   return catalog(metadata(folder), sources);
 }
 
+// Rebuild commands and eligibility from the final hosts. Do not read the
+// exported catalog, selected group's entries, or any prices from Python.
+export function checkMixed(plan, { gear, retained, candidate, incoming, prices, equipment, receipt }) {
+  const { snapshot, realm, parts, cost, total, enhancements } = plan;
+  assert.ok(Number.isSafeInteger(total) && total > cost && total <= budget, "combined budget");
+  assert.equal(equipment({ snapshot, realm, parts, cost }).cost, cost);
+  const commands = new Map(), changed = new Map();
+  const purchases = parts.map(([slotType, variantKey, auctionId, lotCostCopper]) => {
+    const c = candidate.get(variantKey);
+    const slot = slotName(slotType);
+    changed.set(slotType, c);
+    commands.set(slot, command(slot, c.change));
+    return { slotType, variantKey, auctionId, lotCostCopper, itemId:c.change.itemId, quantity:1 };
+  });
+
+  // One commodity can occur on both purchased and retained hosts. First
+  // prove every assignment independently, then reserve the total quantity.
+  const allowed = new Map();
+  let incomingCount = 0;
+  const upgrades = enhancements.map(entry => {
+    assert.ok(Array.isArray(entry) && entry.length === 4 && jewelry.includes(entry[0]));
+    const [host, kind, id, item] = entry, slot = slotName(host);
+    const c = changed.get(host);
+    const goods = c ? incoming(host, c) : retained;
+    const match = goods.entries?.find(e => e.id === id && e.kind === kind && e.item === item && e.slots.includes(slot));
+    assert.ok(match, "enhancement not allowed on final host");
+    if (c) incomingCount++;
+    else if (!commands.has(slot)) commands.set(slot, retainedCommand(gear, slot));
+    commands.set(slot, commands.get(slot) + "," + kind + "_id=" + id);
+    const key = JSON.stringify([kind,id,item]);
+    if (!allowed.has(key)) allowed.set(key, { ...match, slots:[] });
+    const combined = allowed.get(key);
+    assert.equal(combined.category, match.category);
+    combined.slots.push(slot);
+    return [slot,kind,id,item];
+  });
+  assert.ok(incomingCount, "missing enhanced incoming jewelry");
+  assert.deepEqual([...commands.values()].sort(), plan.commands);
+  const consumables = verify({ entries:[...allowed.values()] }, prices, { cost:total - cost, parts:upgrades });
+  const result = { purchases, itemsCopper:cost, totalCopper:total, enhancement:{ configuration:{ consumables } } };
+  assert.ok(receipt({ result, budgetCopper:budget }).exact, "combined purchase mismatch");
+}
+
+export function incomingReceipts(folder, sources, bytes, manifest) {
+  if (manifest) assert.equal(hash("sha256",bytes), manifest.sha256);
+  const entries = receiptLines(bytes);
+  if (manifest) assert.equal(entries.length, manifest.count);
+  const pending = new Map(), seen = new Set();
+  for (const { plan } of entries) {
+    const key = JSON.stringify([plan.snapshot,plan.realm]);
+    const id = JSON.stringify([key,plan.commands]);
+    assert.ok(!seen.has(id), "duplicate incoming proposal");
+    seen.add(id);
+    if (!pending.has(key)) pending.set(key, []);
+    pending.get(key).push(plan);
+  }
+  const gear = equippedGear(folder), slots = choices(gear), items = metadata(folder);
+  for (const { source, row } of sources) {
+    const key = JSON.stringify([row.snapshot,row.realm]);
+    if (!pending.has(key)) continue;
+    const { prices } = source;
+    const cache = new Map();
+    const context = {
+      gear, prices, retained:region(slots, prices),
+      candidate:new Map(row.candidates.map(c => [c.key,c])),
+      equipment:checker(row, source, prices), receipt:receiptChecker(source.offers, prices),
+      incoming(host, c) {
+        const tag = JSON.stringify([host,c.key]);
+        if (!cache.has(tag)) cache.set(tag, resolveHost(host, itemFor(items,c), prices));
+        return cache.get(tag);
+      },
+    };
+    for (const plan of pending.get(key)) checkMixed(plan, context);
+    pending.delete(key);
+  }
+  assert.equal(pending.size, 0, "unknown incoming market");
+  return entries.map(e => e.summary);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const folder = process.argv[2];
+  const [folder, file] = process.argv.slice(2);
   const sources = load(join(folder,"market"));
-  console.log(JSON.stringify(incomingCatalog(folder, sources)));
+  if (file) {
+    for (const result of incomingReceipts(folder, sources, readFileSync(file))) {
+      console.log(JSON.stringify(result));
+    }
+  } else console.log(JSON.stringify(incomingCatalog(folder, sources)));
 }

@@ -119,6 +119,7 @@ export function verify(goods, prices, receipt) {
   const result = { purchases: [], itemsCopper: 0, totalCopper: receipt.cost,
     enhancement: { configuration: { consumables } } };
   assert.ok(receiptChecker([], prices)({ result, budgetCopper: budget }).exact);
+  return consumables;
 }
 
 export function regionalCatalog(gear, sources, receipts = []) {

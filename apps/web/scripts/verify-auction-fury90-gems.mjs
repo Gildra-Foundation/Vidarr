@@ -9,7 +9,7 @@ import { load } from "./select-auction-fury90.mjs";
 import { checker } from "./verify-auction-fury90.mjs";
 import { choices, region, verify } from "./replay-auction-fury90-gems.mjs";
 
-function command(slot, change) {
+export function command(slot, change) {
   const { itemId, contextId, bonusIds, modifiers } = change;
   const mods = new Map(modifiers.map((m) => [m.type, m.value]));
   assert.equal(mods.size, modifiers.length);
@@ -22,6 +22,12 @@ function command(slot, change) {
   if (stats.length) fields.push("crafted_stats=" + stats.join("/"));
   if (bonusIds.length) fields.push("bonus_id=" + bonusIds.join("/"));
   return fields.join(",");
+}
+
+export function retainedCommand(gear, slot) {
+  const { name, encoded_item: raw } = gear[slot];
+  assert.ok(raw.startsWith(name + ",id="));
+  return slot + "=" + raw.slice(name.length);
 }
 
 export function replay(row, gear, changes, goods, prices, equipment) {
@@ -38,11 +44,7 @@ export function replay(row, gear, changes, goods, prices, equipment) {
   const upgrades = enhancements.map(([host, kind, id, item]) => {
     const slot = slotName(host);
     assert.ok(!replaced.has(slot), "enhancement host replaced");
-    if (!retained.has(slot)) {
-      const { name, encoded_item: raw } = gear[slot];
-      assert.ok(raw.startsWith(name + ",id="));
-      retained.set(slot, slot + "=" + raw.slice(name.length));
-    }
+    if (!retained.has(slot)) retained.set(slot, retainedCommand(gear, slot));
     retained.set(slot, retained.get(slot) + "," + kind + "_id=" + id);
     return [slot, kind, id, item];
   });
