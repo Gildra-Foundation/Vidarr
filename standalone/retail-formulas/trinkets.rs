@@ -1,5 +1,6 @@
 //! Item-local timelines. The combat module supplies eligible events and
 //! reads active stacks without scheduling idle ticks for passive effects.
+pub mod hunt;
 pub mod keeper;
 
 use crate::{enchants::Proc, ESSENCE_CAP, ESSENCE_DURATION, GAZE, GAZE_ICD, HEART};

@@ -463,6 +463,7 @@ pub struct RagePlan {
     rune_factor: f64,
     rating_profiles: Vec<Option<Box<plate::RatingProfile>>>,
     hunt: Option<crate::enchants::Hunt>,
+    hunt_deck: bool,
     rite: Option<plate::RiteProfile>,
     heart: Option<[Vec<f64>; 2]>,
     gaze: Option<Vec<Vec<berserk::Scale>>>,
@@ -615,6 +616,7 @@ impl RagePlan {
             mid2: None,
             rune_factor: 1.,
             hunt: None,
+            hunt_deck: false,
             rite: None,
             heart: None,
             gaze: None,
@@ -1162,6 +1164,7 @@ impl Fighter<'_> {
             self.rotation.temporary_crit = 0.;
             if now > 0 && now < crate::maghar::DURATION_MS {
                 match stat {
+                    0 if p.hunt_deck => mask |= 4,
                     0 => self.rotation.temporary_crit = call.crit,
                     1 => {
                         haste_offset = if p.keeper {
@@ -1188,7 +1191,8 @@ impl Fighter<'_> {
         }
         if let Some((mastery, hunt)) = &self.hunt_proc {
             if now < hunt.end {
-                mask |= if *mastery { 2 } else { 4 };
+                let boost = if *mastery { 2 } else { 4 };
+                mask |= if p.hunt_deck { boost << 2 } else { boost };
             }
         }
         let boosted = mask

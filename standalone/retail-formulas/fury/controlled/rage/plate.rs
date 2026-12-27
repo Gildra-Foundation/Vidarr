@@ -182,6 +182,17 @@ impl SlayerTalents {
         effects: EquipmentEffects,
         raid: crate::raid::Raid,
     ) -> Result<RagePlan, Error> {
+        if effects.hunt_deck.is_some()
+            && !(raid.battle_shout
+                && raid.mark_of_the_wild
+                && raid.mystic_touch
+                && raid.hunters_mark
+                && raid.chaos_brand
+                && matches!(raid.skyfury, crate::raid::Skyfury::Full)
+                && raid.bloodlust.is_some_and(|b| b.start() == 0))
+        {
+            return Err(Error::Entry);
+        }
         if self.area_probe && raid.hunters_mark {
             // Secondary enemies must not inherit the primary target's mark.
             return Err(Error::Entry);
@@ -292,6 +303,25 @@ impl SlayerTalents {
                 1. + stats.versatility,
             )?);
         }
+        if effects.hunt_deck.is_some()
+            && (!effects.opening_potion
+                || !matches!(
+                    stats.rating_source,
+                    Some((_, super::super::ProbeRace::MagharOrc))
+                )
+                || effects.hunt.is_some()
+                || effects.mid2.is_some()
+                || effects.ulatek_level.is_some()
+                || effects.arcanoweave_level.is_some()
+                || effects.voidclaw_level.is_some()
+                || effects.ring_enchants != [None, None]
+                || effects.weapon_enchants != [None, Some(7983)]
+                || effects.guillotine_level.is_some_and(|l| l != 318)
+                || effects.venomfang_level != Some(334)
+                || self.area_probe)
+        {
+            return Err(Error::Entry);
+        }
         let rite = crate::RITE.amount(effects.weapon_enchants)?;
         let ritual = effects.ritual_level.is_some();
         if let Some(level) = effects.keeper_level {
@@ -366,9 +396,11 @@ impl SlayerTalents {
         } else {
             crate::enchants::Pair::prepare(effects.weapon_enchants)?
         };
-        plan.hunt = effects.hunt;
+        plan.hunt = effects.hunt.or_else(|| effects.hunt_deck.map(|d| d.mode()));
+        plan.hunt_deck = effects.hunt_deck.is_some();
         // Low bit is the mastery enchant. Hunt grants either mastery (2) or crit (4).
         let profiles = match plan.mid2 {
+            None if plan.hunt_deck => 22,
             None => 6,
             Some((false, _)) => 24,
             Some((true, _)) => 24 * (crate::MID2.cap + 1),
@@ -383,7 +415,25 @@ impl SlayerTalents {
                 };
                 active = boost(active, 2, amount)?;
             }
-            if mask >= 2 && plan.ancestral.is_some() {
+            if plan.hunt_deck {
+                // Bits 2/4 select Ancestral mastery/crit. Bits 8/16 select
+                // Hunt mastery/crit. The archived haste enchant runs on a
+                // separate clock. Bit 1 is reserved for mastery enchants.
+                let choices = &plan.ancestral.as_ref().ok_or(Error::Entry)?.choices;
+                match mask & 6 {
+                    0 => (),
+                    2 if choices.contains(&2) => active = boost(active, 2, crate::maghar::RATING)?,
+                    4 if choices.contains(&0) => active = boost(active, 0, crate::maghar::RATING)?,
+                    _ => continue,
+                }
+                if mask & 24 != 0 {
+                    active = boost(
+                        active,
+                        if mask & 8 != 0 { 2 } else { 0 },
+                        crate::trinkets::hunt::RATING,
+                    )?;
+                }
+            } else if mask >= 2 && plan.ancestral.is_some() {
                 if mask > 3 || !plan.ancestral.as_ref().unwrap().choices.contains(&2) {
                     continue;
                 }
@@ -557,6 +607,7 @@ pub struct EquipmentEffects {
     pub trinkets: [Option<(u32, u32)>; 2],
     pub ring_enchants: [Option<u32>; 2],
     pub hunt: Option<crate::enchants::Hunt>,
+    pub hunt_deck: Option<crate::trinkets::hunt::Deck>,
     pub weapon_enchants: [Option<u32>; 2],
     pub voidclaw_level: Option<u32>,
     pub arcanoweave_level: Option<u32>,
@@ -785,4 +836,78 @@ fn ancestral_call_resolves_updated_top_two_before_building_clocks() {
         default.without_ancestral_call().start(8, 0).ancestral_stat,
         None
     );
+}
+
+#[test]
+fn hunt_deck_crosses_ancestral_and_enchant_but_rejects_embellishment() {
+    use crate::{
+        enchants::Hunt,
+        fury::controlled::ProbeRace,
+        raid::{Bloodlust, Raid, Skyfury},
+        trinkets::hunt::Deck,
+    };
+    let slayer = SlayerTalents::from_profile("talents=CgEASWsDSHNyPDXnbxuIhH3ZdDAAAAAAgGDzMmZ2MzMzMDjZmZGzYmlZmxMzMbmZmBAAixy2ALgJYGmAzwGwMDjNAAYmhxYYMYM").unwrap();
+    // Make crit a possible opening choice and cross a diminishing-return tier.
+    let (stats, ap) = ProbeRace::MagharOrc
+        .stats(1700., [1375., 800., 1420., 120.], [141.94444, 125.69444])
+        .unwrap();
+    let prepare = |effects| {
+        slayer.prepare_with_raid(
+            stats,
+            ap,
+            [511., 452.5].map(|average| Weapon {
+                speed_ms: 3600,
+                average,
+            }),
+            2167.,
+            PlateSlots([
+                271456, 271454, 271459, 272262, 271457, 159442, 271455, 268260,
+            ]),
+            effects,
+            Raid {
+                bloodlust: Some(Bloodlust::at(0).unwrap()),
+                skyfury: Skyfury::Full,
+                ..Raid::PASSIVES
+            },
+        )
+    };
+    let config = EquipmentEffects {
+        hunt_deck: Some(Deck::checked(245829, 220, &[13669], Hunt::Raid).unwrap()),
+        keeper_level: Some(321),
+        weapon_enchants: [None, Some(7983)],
+        venomfang_level: Some(334),
+        opening_potion: true,
+        ..Default::default()
+    };
+    assert!(prepare(EquipmentEffects {
+        hunt: Some(Hunt::Raid),
+        ..config
+    })
+    .is_err());
+    let plan = prepare(config).unwrap();
+    assert_eq!(plan.ancestral.as_ref().unwrap().choices, [2, 0]);
+    let mask = 16 + 4;
+    let combined = plan.rating_profiles[mask - 1].as_ref().unwrap();
+    let expected = boost(stats, 0, crate::maghar::RATING + 140.).unwrap().crit;
+    assert!((combined.common.crit - plan.common.crit - (expected - stats.crit)).abs() < 1e-12);
+    assert_eq!(combined.mastery, plan.mastery);
+    assert!(plan.rating_profiles[mask].is_none());
+    let mastery = plan.rating_profiles[8 + 2 - 1].as_ref().unwrap().mastery;
+    assert!(mastery > combined.mastery);
+    let encounter = retail_combat::Encounter::new(vec![retail_combat::Phase {
+        duration: 120000,
+        enemies: vec![1],
+        moving: false,
+        in_melee: true,
+    }])
+    .unwrap();
+    let mut seen = [[false; 3]; 2];
+    for trial in 0..64 {
+        let mut actor = plan.start(171301, trial);
+        assert!(encounter.dps(&mut actor).unwrap() > 0.);
+        let (mastery, state) = actor.hunt_proc.unwrap();
+        seen[usize::from(mastery)][actor.ancestral_stat.unwrap()] = true;
+        assert!(state.starts > 0 && state.uptime <= 120000);
+    }
+    assert_eq!(seen, [[true, false, true]; 2]);
 }
