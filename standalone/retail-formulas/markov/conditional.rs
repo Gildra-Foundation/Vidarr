@@ -21,6 +21,15 @@ pub struct Additional {
     pub residual: f64,
 }
 
+/// Stationary mass by base row and counter, together with the conditional
+/// law that was checked by the solver. All fields are tied to the same graph.
+pub struct Joint<'a, const K: usize> {
+    pub rates: Additional,
+    pub(crate) mass: Vec<[f64; K]>,
+    pub(crate) laws: Vec<&'a Kernel<K>>,
+    pub(crate) edges: &'a [(u32, u32, f64)],
+}
+
 impl<S: Copy, const N: usize> Balance<S, N> {
     /// Each row selects a kernel and the conditional reward for a success.
     /// The success reward may depend on i but not the counter itself.
@@ -29,6 +38,15 @@ impl<S: Copy, const N: usize> Balance<S, N> {
         kernels: &[Kernel<K>],
         select: impl Fn(S) -> Result<(usize, f64), E>,
     ) -> Result<Additional, E> {
+        Ok(self.joint(kernels, select)?.rates)
+    }
+
+    /// Retain the joint law for observables depending on prior successes.
+    pub fn joint<'a, const K: usize, E: From<Error>>(
+        &'a self,
+        kernels: &'a [Kernel<K>],
+        select: impl Fn(S) -> Result<(usize, f64), E>,
+    ) -> Result<Joint<'a, K>, E> {
         if K == 0
             || K > 256
             || kernels.iter().any(|q| {
@@ -105,10 +123,15 @@ impl<S: Copy, const N: usize> Balance<S, N> {
                 if !events_per_second.is_finite() || !reward_per_second.is_finite() {
                     return Err(Error::NonFiniteRate.into());
                 }
-                return Ok(Additional {
-                    events_per_second,
-                    reward_per_second,
-                    residual,
+                return Ok(Joint {
+                    mass: x,
+                    laws: rows.into_iter().map(|(q, _)| q).collect(),
+                    edges: &self.edges,
+                    rates: Additional {
+                        events_per_second,
+                        reward_per_second,
+                        residual,
+                    },
                 });
             }
             std::mem::swap(&mut x, &mut rhs);

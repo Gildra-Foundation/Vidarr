@@ -6,6 +6,7 @@ mod sparse;
 pub mod iterative;
 pub mod rates;
 pub mod conditional;
+pub mod window;
 
 pub struct Outcome<S, const N: usize> {
     pub next: S,
