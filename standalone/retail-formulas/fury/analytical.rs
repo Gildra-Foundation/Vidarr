@@ -123,7 +123,7 @@ impl Fury {
             })?,
             None => 1.,
         };
-        let rb_factor = wrath * (1. + (stats.crit + extra).min(1.) * critical.bonus() * bonus);
+        let rb_factor = 1. + (stats.crit + extra).min(1.) * critical.bonus() * bonus;
         let hit = |id, active| plan.direct(id, active).unwrap() * (1. + stats.damage_versatility);
         Cycle {
             gcd_ms,
@@ -139,8 +139,11 @@ impl Fury {
             bt_crit: (stats.crit + self.raw(112292, 1) / 100.).min(1.),
             bt_critical_factor: critical.expected(1.),
             bt_hit: [false, true].map(|active| hit(23881, active)),
-            rb_mean: [false, true]
-                .map(|active| (hit(96103, active) + hit(85384, active)) * rb_factor),
+            rb_mean: [false, true].map(|active| {
+                // sc_warrior.cpp:1105,7834. Effect 2 is registered only during Enrage.
+                let conditional = if active { wrath } else { 1. };
+                (hit(96103, active) + hit(85384, active)) * rb_factor * conditional
+            }),
             refund: [false, true]
                 .map(|active| self.reset_chance(Strike::RagingBlow, active).unwrap()),
         }

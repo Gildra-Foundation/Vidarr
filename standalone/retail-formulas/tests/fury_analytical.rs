@@ -112,3 +112,18 @@ fn static_rating_changes_are_deterministic_and_unknown_effects_are_rejected() {
         Err(Failure::Formula(Error::Stats))
     );
 }
+
+#[test]
+fn wrath_damage_requires_enrage_even_when_the_refund_is_disabled() {
+    // One charge without Improved Raging Blow isolates the damage modifier.
+    // The following RB sees the most recent BT proc with probability 0.30.
+    let f = Fury::new(&[(112255, 1)]).unwrap();
+    let r = f.two_strikes("pandaren", &[], false, [100., 90.]).unwrap();
+    let base = f64::from(Attributes::base(72, 24).unwrap().strength);
+    let plan = StrikePlan::prepare(base + 600., base + 540., 8., 0, 0).unwrap();
+    let both = |active| plan.direct(96103, active).unwrap() + plan.direct(85384, active).unwrap();
+    close(
+        r.raging_blow_dps,
+        (0.7 * both(false) + 0.3 * both(true) * 1.15) * 1.05 / 9.,
+    );
+}
