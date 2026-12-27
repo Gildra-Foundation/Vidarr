@@ -171,9 +171,11 @@ def batch_width(count, workers, balance=False):
     return max(1, min(64, math.ceil(count / (workers * waves))))
 
 
-def run(root, out, commands, n, seed, workers, batch, *, balance=False):
+def run(root, out, commands, n, seed, workers, batch, *, balance=False, overlap=False):
     if n < 2 or seed <= 0 or workers < 1:
         raise ValueError("invalid combat sample")
+    if batch and overlap:
+        raise ValueError("equipped overlap is for standalone confirmation only")
     binary = Native.ENCHANTS.executable(root.resolve())
     Native.ENCHANTS.verify(binary)
     lines, equipped, consumes = profile()
@@ -212,10 +214,14 @@ def run(root, out, commands, n, seed, workers, batch, *, balance=False):
         with execute(binary, out, text + options, batch) as path:
             return json.loads((path / "report.json").read_bytes())
 
-    control = standalone({})
-    baseline = evaluate(control, equipped, None)
-    original = control["sim"]["players"][0]["gear"]
-    final_seed = control["sim"]["options"]["seed"]
+    def control():
+        report = standalone({})
+        baseline = evaluate(report, equipped, None)
+        sim = report["sim"]
+        return baseline, sim["players"][0]["gear"], sim["options"]["seed"]
+
+    if not overlap:
+        baseline, original, final_seed = control()
     scores = {}
 
     def single(job):
@@ -267,6 +273,15 @@ def run(root, out, commands, n, seed, workers, batch, *, balance=False):
     size = batch_width(len(jobs), workers, balance)
     tmp = out / "scores.tmp"
     with tmp.open("x") as f, ThreadPoolExecutor(max_workers=workers) as pool:
+        early = {}
+        if overlap:
+            # The caller runs equipped. Start at most workers - 1 independent
+            # fights alongside it. Validate the control before scoring any job.
+            early = {
+                job: pool.submit(standalone, requested[job])
+                for job in jobs[: workers - 1]
+            }
+            baseline, original, _ = control()
 
         def save(part):
             for job, value in part.items():
@@ -275,8 +290,14 @@ def run(root, out, commands, n, seed, workers, batch, *, balance=False):
             f.flush()
 
         save({(): baseline})
-        pages = [jobs[i : i + size] for i in range(0, len(jobs), size)]
-        for part in (pool.map(group, pages) if batch else pool.map(single, jobs)):
+        if batch:
+            pages = [jobs[i : i + size] for i in range(0, len(jobs), size)]
+            rest = pool.map(group, pages)
+        else:
+            rest = pool.map(single, jobs[len(early) :])
+            for job, future in early.items():
+                save({job: evaluate(future.result(), requested[job], original)})
+        for part in rest:
             save(part)
     tmp.rename(out / "scores.jsonl")
     return scores
@@ -286,5 +307,5 @@ def screen(root, out, commands, n, seed, workers, *, balance=False):
     return run(root, out, commands, n, seed, workers, True, balance=balance)
 
 
-def confirm(root, out, commands, n, seed, workers):
-    return run(root, out, commands, n, seed, workers, False)
+def confirm(root, out, commands, n, seed, workers, *, overlap=False):
+    return run(root, out, commands, n, seed, workers, False, overlap=overlap)

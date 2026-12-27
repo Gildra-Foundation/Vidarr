@@ -2,6 +2,7 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -174,3 +175,68 @@ class FuryArmoryScreen(TestCase):
                 with self.assertRaises(ValueError):
                     self.call(fn, out, True)
                 self.assertFalse((out / "scores.jsonl").exists())
+
+    def test_overlap_preserves_results_and_submission_order(self):
+        first = (SHOULDER, RING)
+        second = (RING, SHOULDER)
+        commands = [first, (), first, second]
+        equipped_started = Event()
+        candidate_done = Event()
+        calls = []
+
+        @contextmanager
+        def delayed_control(binary, out, lines, batch):
+            candidate = RING in lines
+            calls.append(candidate)
+            if candidate:
+                self.assertTrue(equipped_started.wait(5))
+            else:
+                equipped_started.set()
+                self.assertTrue(candidate_done.wait(5))
+            with self.fake_reports()(binary, out, lines, batch) as path:
+                yield path
+            if candidate:
+                candidate_done.set()
+
+        with TemporaryDirectory() as tmp, patch.object(native.Native, "verify"):
+            root = Path(tmp)
+            with patch.object(native, "execute", self.fake_reports()):
+                expected = native.confirm(root, root / "plain", commands, 5, 42, 2)
+                serial = native.confirm(
+                    root, root / "serial", commands, 5, 42, 1, overlap=True
+                )
+            with patch.object(native, "execute", delayed_control):
+                actual = native.confirm(
+                    root, root / "parallel", commands, 5, 42, 2, overlap=True
+                )
+            self.assertCountEqual(calls, [False, True, True])
+            self.assertEqual(list(actual), [(), first, second])
+            self.assertEqual(actual, expected)
+            self.assertEqual(serial, expected)
+            self.assertEqual(
+                (root / "plain/scores.jsonl").read_bytes(),
+                (root / "parallel/scores.jsonl").read_bytes(),
+            )
+
+    def test_overlap_checks_both_control_and_early_job_before_publication(self):
+        for fail_candidate in (False, True):
+
+            @contextmanager
+            def drift(binary, out, lines, batch):
+                emit = self.fake_reports(drift=(RING in lines) == fail_candidate)
+                with emit(binary, out, lines, batch) as path:
+                    yield path
+
+            with TemporaryDirectory() as tmp, patch.object(
+                native.Native, "verify"
+            ), patch.object(native, "execute", drift):
+                out = Path(tmp) / "failed"
+                with self.assertRaisesRegex(ValueError, "unexpected native fight"):
+                    native.confirm(
+                        out.parent, out, [(SHOULDER, RING)], 5, 42, 2, overlap=True
+                    )
+                self.assertFalse((out / "scores.jsonl").exists())
+
+    def test_batch_does_not_allow_overlap(self):
+        with self.assertRaisesRegex(ValueError, "standalone"):
+            native.run(None, None, [], 5, 42, 2, True, overlap=True)
