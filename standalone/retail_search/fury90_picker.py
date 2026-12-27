@@ -109,18 +109,23 @@ def resolved(plan, owned, passive):
     return candidate
 
 
-def predict(root, out, jobs, exe, workers, n, *, balance=False, passive=None):
+def predict(
+    root, out, jobs, exe, workers, n, *, balance=False, passive=None, hunt=None
+):
     raw, owned = control()
     out.mkdir()
     actor = out / "actor.simc"
     actor.write_text(raw)
     inputs = {(): line(owned, {})}
     fallback = {}
-    recovered = 0
+    recovered = decks = 0
     for key, plan in jobs.items():
         candidate = resolved(plan, owned, passive)
         recovered += candidate is not plan
         value = candidate.inputs(owned)
+        if value is None and hunt is not None:
+            value = hunt.inputs(plan, owned)
+            decks += value is not None
         if value is None:
             fallback[key] = plan
         else:
@@ -178,6 +183,8 @@ def predict(root, out, jobs, exe, workers, n, *, balance=False, passive=None):
     )
     if passive is not None:
         times["recovered"] = recovered
+    if hunt is not None:
+        times["hunt"] = decks
     (out / "screen-times.json").write_text(json.dumps(times, indent=2) + "\n")
     with (out / "rust.jsonl").open("x") as f:
         for key, dps in zip(inputs, values, strict=True):
@@ -225,7 +232,10 @@ def run(
     refinement=200,
     planner=None,
     incoming=False,
+    hunt=False,
 ):
+    if hunt and not (passive and pairs and exe):
+        raise ValueError("Hunt requires a joint hybrid with passive checks")
     if (planner and not pairs) or (incoming and not planner):
         raise ValueError("host pricing requires a joint search and a basket planner")
     if refinement not in (200, 1000) or (refinement != 200 and not (exe and pairs)):
@@ -247,11 +257,24 @@ def run(
         from .fury90_passive import Passive
 
         policy = Passive(root)
+    deck = None
+    if hunt:
+        from .fury90_hunt import Hunt
+
+        deck = Hunt(root)
     ready = perf_counter()
     print("prepared", len(jobs), ready - start, flush=True)
     first = (
         predict(
-            root, out / "first", jobs, exe, workers, 10, balance=balance, passive=policy
+            root,
+            out / "first",
+            jobs,
+            exe,
+            workers,
+            10,
+            balance=balance,
+            passive=policy,
+            hunt=deck,
         )
         if exe
         else native(root, out, jobs, workers, bare)
@@ -282,6 +305,7 @@ def run(
                     10,
                     balance=balance,
                     passive=policy,
+                    hunt=deck,
                 )
                 if exe
                 else native(root, out / "joint", extra, workers, None)
@@ -302,7 +326,14 @@ def run(
     print("refining", len(flatten(top)), mid - ready, flush=True)
     second = (
         predict(
-            root, out / "second", flatten(top), exe, workers, refinement, passive=policy
+            root,
+            out / "second",
+            flatten(top),
+            exe,
+            workers,
+            refinement,
+            passive=policy,
+            hunt=deck,
         )
         if exe
         else ratios(

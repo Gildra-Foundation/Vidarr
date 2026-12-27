@@ -79,6 +79,31 @@ class Outfits(unittest.TestCase):
             self.assertEqual(list(sim.call_args.args[2]), [plan.commands])
             self.assertEqual(sim.call_args.args[3], 20)
 
+    def test_hunt_requires_a_supported_whole_outfit(self):
+        import json
+        from unittest.mock import Mock
+
+        deck = Outfit((pick("TRINKET_1", 1),), ())
+        pair = Outfit((*deck.picks, pick("HEAD", 2)), ())
+        jobs = {p.commands: p for p in (deck, pair)}
+        hunt = Mock()
+        hunt.inputs.side_effect = ["with-deck", None]
+        with TemporaryDirectory() as d, patch(
+            "retail_search.fury90_picker.score", return_value=[100, 103]
+        ) as rust, patch("retail_search.fury90_picker.screen") as sim:
+            out = Path(d) / "out"
+            sim.return_value = {
+                (): dict(base=100, dps=100),
+                pair.commands: dict(dps=85, base=100, levels=[100, 100]),
+            }
+            result = predict(Path(d), out, jobs, Path("exe"), 1, 10, hunt=hunt)
+            self.assertEqual(result, {deck.commands: 1.03, pair.commands: 0.85})
+            self.assertEqual(list(rust.call_args.args[2])[-1], "with-deck")
+            self.assertEqual(list(sim.call_args.args[2]), [pair.commands])
+            self.assertEqual(
+                json.loads((out / "screen-times.json").read_bytes())["hunt"], 1
+            )
+
     def test_split_reference_compares_control_fields_without_serialization_key(self):
         import json
         from .fury90_picker import native

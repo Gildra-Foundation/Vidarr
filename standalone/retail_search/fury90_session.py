@@ -66,7 +66,10 @@ def run(
     refinement=200,
     planner=None,
     incoming=False,
+    hunt=False,
 ):
+    if hunt and not (passive and pairs and exe):
+        raise ValueError("Hunt requires a joint hybrid with passive checks")
     if (planner and not pairs) or (incoming and not planner):
         raise ValueError("host pricing requires a joint search and a basket planner")
     if refinement not in (200, 1000) or (refinement != 200 and not (exe and pairs)):
@@ -87,6 +90,8 @@ def run(
         label = "joint-passive"
     if planner:
         label += "-mixed" if incoming else "-baskets"
+    if hunt:
+        label += "-hunt"
     durations = dict(mode=label if exe else label + "-native", workers=workers)
 
     def stage(key, task, *args, **kwargs):
@@ -140,6 +145,7 @@ def run(
             refinement=refinement,
             planner=planner,
             incoming=incoming,
+            hunt=hunt,
         )
         durations["to_choice_s"] = perf_counter() - start
         stage("receipts_s", exchange, proc, "verify-incoming" if incoming else "verify")
@@ -188,5 +194,10 @@ if __name__ == "__main__":
         "--incoming",
         action="store_true",
         help="also optimize upgrades on purchased jewelry",
+    )
+    p.add_argument(
+        "--hunt",
+        action="store_true",
+        help="use verified Hunt inputs with a compatible combat binary",
     )
     run(**vars(p.parse_args()))

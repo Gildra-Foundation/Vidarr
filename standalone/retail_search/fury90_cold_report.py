@@ -38,6 +38,7 @@ def execute(
     passive=False,
     planner=None,
     incoming=False,
+    hunt=False,
     refinement=200,
 ):
     import psutil
@@ -53,6 +54,8 @@ def execute(
     ]
     if planner:
         cmd.extend(["--planner", planner])
+    if hunt:
+        cmd.append("--hunt")
     if incoming:
         cmd.append("--incoming")
     if refinement != 200:
