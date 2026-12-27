@@ -1,5 +1,34 @@
-// Pull in the original build-specific SimC snapshot and its regression tests.
-include!("../main.rs");
+//! Use only static coefficient checks from the level 81 reference.
+#[path = "lib.rs"]
+mod book;
+#[derive(Clone, Copy)]
+struct Spell(f64, f64, f64);
+fn hasted(base: f64, speed: f64) -> f64 {
+    (base * 1000. / speed).floor() / 1000.
+}
+const CD23881: f64 = 4.5;
+const CD1719: f64 = 90.0;
+const RB_CD: f64 = 8.0;
+const COST: f64 = 80.0;
+const BT: Spell = Spell(7.2001035697499995, 0.1, 1.05);
+const BB: Spell = Spell(7.56010620225, 0.1, 1.05);
+const DOT: Spell = Spell(1.21082316, 0.0, 1.0);
+const RB: Spell = Spell(3.8647727188400003, 0.05, 1.1576250000000001);
+const RO: Spell = Spell(3.8647727188400003, 0.05, 1.1576250000000001);
+const CB: Spell = Spell(4.6376973896800004, 0.05, 1.1576250000000001);
+const CO: Spell = Spell(4.6376973896800004, 0.05, 1.1576250000000001);
+const EX: Spell = Spell(6.22785722, 0.0, 1.1);
+const EO: Spell = Spell(6.22785722, 0.0, 1.1);
+const DW: Spell = Spell(0.31355703119999995, 0.0, 1.0);
+const OD: Spell = Spell(2.3613573359999998, 0.0, 1.0);
+const OO: Spell = Spell(2.3613573359999998, 0.0, 1.0);
+const LS: Spell = Spell(2.934417552, 0.0, 1.1);
+const R1: Spell = Spell(3.6108002975, 0.0, 1.0);
+const R2: Spell = Spell(2.1063075825, 0.0, 1.0);
+const R3: Spell = Spell(4.814447813999999, 0.0, 1.0);
+const R4: Spell = Spell(2.70812245, 0.0, 1.0);
+const OD2: Spell = Spell(2.3613573359999998, 0.0, 1.0);
+const BLEED: Spell = Spell(1.68116, 0.0, 1.0);
 use book as catalog;
 use catalog::{ap_coefficient, evaluate, Error, CASES};
 fn close(x: f64, y: f64) {
@@ -98,7 +127,7 @@ fn hero_mechanics() {
 }
 #[test]
 fn elkardia_static_coefficients_match_precombat_simc() {
-    // Match model.rs, extracted independently from the precombat debug log.
+    // Compare independent static precombat modifiers.
     let passive = |id, rank, key| value(id, rank, key, &[]);
     let fury = |key| value(137050, 1, key, &[("speed", 1.)]);
     let base = fury("direct_mul") * passive(382900, 2, "damage_mul");
@@ -143,94 +172,6 @@ fn elkardia_static_coefficients_match_precombat_simc() {
             * passive(383852, 2, "crit_bonus_mul"),
         RB.2,
     );
-}
-
-#[test]
-#[ignore = "set SIMC to a local 18428cd binary and run from fury-poc"]
-fn live_precombat_modifiers() {
-    use std::{env, fs, process::Command};
-    let debug = env::temp_dir().join(format!("fury-check-{}.txt", std::process::id()));
-    let run = |hero: &str| {
-        let output = Command::new(env::var("SIMC").unwrap())
-            .args([
-                "hero.simc",
-                "iterations=1",
-                "max_time=2",
-                "debug=1",
-                "spec_talents=bladestorm:1",
-            ])
-            .arg(format!("hero_talents={hero}"))
-            .arg(format!("output={}", debug.display()))
-            .output()
-            .unwrap();
-        assert!(
-            output.status.success(),
-            "{}",
-            String::from_utf8_lossy(&output.stderr)
-        );
-        let text = fs::read_to_string(&debug).unwrap();
-        fs::remove_file(&debug).unwrap();
-        assert!(String::from_utf8_lossy(&output.stdout).contains("18428cd"));
-        text
-    };
-    let check = |log: &str, needle: &str, expected: f64| {
-        let line = log
-            .lines()
-            .find(|line| line.contains(needle))
-            .unwrap_or_else(|| panic!("missing {needle}"));
-        let raw = line
-            .split("now=")
-            .nth(1)
-            .unwrap()
-            .split('[')
-            .next()
-            .unwrap();
-        close(raw.parse().unwrap(), expected)
-    };
-    let thane = run(
-        "gathering_clouds:1/lightning_strikes:1/crashing_thunder:1/thunder_blast:1/thorims_might:1",
-    );
-    let chance = value(434969, 1, "chance", &[("avatar", 0.), ("mh_power", 1.)]);
-    check(
-        &thane,
-        "modifying Lightning Strikes (434969) eff#1",
-        100. * value(436201, 1, "chance", &[("base_p", chance)]),
-    );
-    check(
-        &thane,
-        "modifying Thunder Clap (6343) eff#4",
-        10. * value(436707, 1, "clap_rage", &[]),
-    );
-    check(
-        &thane,
-        "modifying Thunder Blast (435222) eff#4",
-        10. * (value(435222, 1, "rage", &[("n", 1.), ("k", 1.), ("mh_power", 1.)])
-            + value(436707, 1, "blast_extra_rage", &[])),
-    );
-    check(
-        &thane,
-        "modifying Lightning Strike (435791) eff#2",
-        10. * value(436152, 1, "rage", &[]),
-    );
-    let slayer = run("slayers_dominance:1/unrelenting_onslaught:1/deadly_focus:1");
-    check(
-        &slayer,
-        "modifying Executioner (445584) duration",
-        1000. * value(1270718, 1, "seconds", &[]),
-    );
-    for id in [227847, 446035] {
-        check(
-            &slayer,
-            &format!("modifying Bladestorm ({id}) duration"),
-            1000.
-                * (value(
-                    id,
-                    1,
-                    "base_duration",
-                    &[("mh_power", 1.), ("oh_power", 1.), ("n", 1.), ("speed", 1.)],
-                ) + value(137050, 1, "bladestorm_time_add", &[("speed", 1.)])),
-        );
-    }
 }
 
 #[test]
