@@ -56,3 +56,59 @@ class FuryScreen(unittest.TestCase):
             retained("1\n", [("TRINKET_1", "a"), ("MAIN_HAND", "b"), ("WRIST", "c")]),
             "1 0 344 0 331 0\n",
         )
+
+    def test_refuse_pre_correction_budgets_and_engine(self):
+        from .fury_rank import run as rank
+        from .fury_screen import run as screen
+        from unittest.mock import patch
+
+        out = self.root / "rank"
+        (self.root / "m69").mkdir()
+        (self.root / "m69/answers.txt").write_text("stale")
+        with patch("retail_search.fury_rank.profile", return_value=""):
+            with self.assertRaisesRegex(ValueError, "unverified market allocations"):
+                rank(None, self.root, out, 20, 1, squish=True)
+        with self.assertRaisesRegex(ValueError, "wrong binary"):
+            screen(
+                self.root / "m69/answers.txt", self.root, out, [], 20, 1, 1, squish=True
+            )
+
+    def test_weapon_budget_includes_oil_and_both_rolls(self):
+        from .fury_drop_report import verify_stats
+
+        stats = [0] * 46
+        stats[27] = 5
+        row = [
+            "72",
+            "name",
+            "key",
+            "stats",
+            78,
+            70,
+            2,
+            "2",
+            4,
+            13,
+            0,
+            *stats,
+            22,
+            29,
+            2.6,
+            9.81,
+            9.86658,
+        ]
+        stats[27:29] = [21, 16]
+        weapon = dict(minDamage=22, maxDamage=29, speedSeconds=2.6, dps=9.86658)
+        gear = dict(
+            ilevel=78,
+            required_level=70,
+            quality=2,
+            unknown_bonus_count=0,
+            gildra_applied_stats_v1=stats,
+            gildra_weapon=weapon,
+        )
+        verify_stats(row, gear)
+        with self.assertRaisesRegex(ValueError, "weapon mismatch"):
+            verify_stats(row, dict(gear, gildra_weapon=dict(weapon, maxDamage=28)))
+        with self.assertRaisesRegex(ValueError, "incorrect stats"):
+            verify_stats(row, dict(gear, ilevel=532))
