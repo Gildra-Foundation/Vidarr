@@ -51,3 +51,24 @@ class ArchivedSlayer(unittest.TestCase):
         next(i for i in gear if i["slot"]["type"] == "OFF_HAND")["enchantments"].clear()
         with self.assertRaisesRegex(ValueError, "enchantment"):
             self.profile()
+
+    def test_native_rating_drift_and_missing_item_proc(self):
+        from .fury90_native import compare
+
+        _, items, _ = extract(self.raw, self.trees, self.reports)
+        actor = self.reports[0]["sim"]["players"][0]
+        head = actor["gear"]["head"]
+        self.assertEqual(
+            compare("head", items["head"], head),
+            dict(armory=[124, 0, 67, 0], simc=[133, 58, 0, 0]),
+        )
+        head["ilevel"] += 1
+        with self.assertRaisesRegex(ValueError, "head"):
+            compare("head", items["head"], head)
+        trinket = actor["gear"]["trinket1"]
+        trinket["gildra_item_spells_v1"] = [1292065, 1, 0, -1, -1]
+        trinket["gildra_item_handlers_v1"] = [1292065, 0, 0, 0]
+        self.assertIsNone(compare("trinket1", items["trinket1"], trinket))
+        trinket["gildra_item_handlers_v1"].clear()
+        with self.assertRaisesRegex(ValueError, "trinket1"):
+            compare("trinket1", items["trinket1"], trinket)
