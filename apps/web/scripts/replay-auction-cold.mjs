@@ -1,9 +1,3 @@
-import {
-  projectionPlan,
-  projectNecks,
-  competitiveNecks,
-  projectionErrors,
-} from "./replay-auction-neck-response.mjs";
 import { rankRegion, rowsFor, confirmRegion, decisions } from "./replay-auction-region-combat.mjs";
 import { marketDpsShortlist } from "../lib/wow/auctionGearMarketFinal.ts";
 
@@ -131,15 +125,9 @@ export function stage(model, name, keys, run) {
   assert.equal(data.sha256, model.sha256);
   assert.deepEqual(Object.keys(data.scores).sort(), unique);
   const expected = {
-    probe: 100,
-    retry: 100,
     screen: 100,
-    short: 750,
-    guard: 750,
-    guardconfirm: 2000,
     oracle: 750,
     additional: 750,
-    confirm: 2000,
     oracleconfirm: 2000,
   }[name];
   const scores = new Map(
@@ -178,65 +166,14 @@ function select(region, model, screen) {
   return { summary, keys: [...keys].sort() };
 }
 
-// Candidate generation only sees measured probes and prices. The separate
-// exhaustive run is opened exclusively by the audit, after finalists are fixed.
-export function hybrid(region, model, run, guard = false) {
-  const plan = projectionPlan(model);
-  const probes = stage(
-    model,
-    "probe",
-    model.keys.filter((k) => !plan.predicted.has(k)),
-    run,
-  ).scores;
-  const { estimates, rustMs } = projectNecks(plan, (k) => probes.get(k).dps);
-  const screen = new Map([...probes, ...estimates]);
-  const { retry, active } = competitiveNecks(region, model, paired(screen), plan.predicted);
-  assert.deepEqual([...active].sort(), model.keys);
-  const retries = retry.size ? stage(model, "retry", [...retry], run).scores : new Map();
-  const refined = new Map([...screen, ...retries]);
-  const { summary, keys } = select(region, model, refined);
-  const expanded = new Set(keys);
-  if (guard) {
-    for (const entry of summary) {
-      const rows = rowsFor(region.realms.get(entry.realm), region.prices, { ...model, scores: paired(refined) });
-      for (const row of entry.ranks) {
-        const eligible = rows.filter((r) => r.auction || row.mode === "equipped");
-        const band = contenderBand(eligible);
-        row.candidates = [...new Set([...row.shortlist, ...band])];
-        for (const key of row.candidates) expanded.add(key);
-      }
-    }
-  }
-  const short = stage(model, guard ? "guard" : "short", [...expanded], run).scores;
-  if (guard) {
-    for (const entry of summary) {
-      const rows = rowsFor(region.realms.get(entry.realm), region.prices, { ...model, scores: paired(refined) });
-      for (const row of entry.ranks) {
-        const best = marketDpsShortlist();
-        for (const r of rows) {
-          const id = r.configuration.key;
-          if (!row.candidates.includes(id)) continue;
-          const simulation = short.get(id);
-          best.offer(r.configuration, () => ({ ...r, simulation }), simulation);
-        }
-        row.shortlist = best.best.map((r) => r.configuration.key);
-        assert.equal(row.shortlist.length, 5);
-      }
-    }
-  }
-  const finalKeys = summary.flatMap((s) => s.ranks.flatMap((r) => [r.mode + "/0", ...r.shortlist]));
-  const confirm = stage(model, guard ? "guardconfirm" : "confirm", finalKeys, run).data;
-  return { summary, keys, probes, estimates, screen, retries, refined, short, confirm, rustMs };
-}
 function full(region, model, run) {
   const oracle = stage(model, "oracle", model.keys, run).scores;
   const { summary, keys } = select(region, model, oracle);
   const confirm = stage(model, "oracleconfirm", keys, run).data;
   return { summary, keys, oracle, confirm };
 }
-// Offline sensitivity test: which configurations can still lead if short
-// simulations and estimates err in opposite directions? Compute the candidate
-// band without access to the oracle. The margin is heuristic, not a CI proof.
+// Offline sensitivity check for differences between SimC runs.
+// The margin is a heuristic, not a confidence interval.
 export function contenderBand(rows, visit) {
   // A single budget needs only the final frontier. The exhaustive audit
   // visits intermediate budgets without retaining their candidate lists.
@@ -315,106 +252,20 @@ export function auditBands(region, model, screen, oracle) {
   }
   return { results, distinct: all.size };
 }
-export async function compareGuard(region, model) {
-  const g = hybrid(region, model, false, true);
-  const f = full(region, model, false);
-  for (const [key, value] of g.short) assert.deepEqual(value, f.oracle.get(key));
-  const scored = { ...model, scores: paired(new Map([...g.refined, ...g.short]), g.short) };
-  const confirmed = confirmRegion(region, g.summary, g.confirm, scored);
-  const reference = confirmRegion(region, f.summary, f.confirm, scored);
-  const decision = await decisions(region, g.summary, g.confirm, scored);
-  return {
-    checked: g.short.size,
-    confirmed: Object.keys(g.confirm.scores).length,
-    candidateCounts: g.summary.flatMap((s) => s.ranks.map((r) => r.candidates.length)),
-    matches: confirmed.map((r, i) => r.leader === reference[i].leader),
-    gaps: confirmed.map((r, i) => reference[i].dps - r.dps),
-    decision,
-  };
-}
+// Compare separate native SimC runs on the same set of historical receipts.
 export async function auditCold(region, model) {
-  const h = hybrid(region, model, false);
-  const f = full(region, model, false);
-  for (const [key, value] of h.short) assert.deepEqual(value, f.oracle.get(key));
-  const direct = stage(model, "screen", model.keys, false).scores;
-  for (const [key, value] of [...h.probes, ...h.retries]) assert.deepEqual(value, direct.get(key));
-  const native = rankRegion(region, { ...model, scores: paired(direct, f.oracle) });
-  const directErrors = projectionErrors(
-    direct,
-    (id) => direct.get(id).dps,
-    (id) => f.oracle.get(id).dps,
-  );
-  // Counterfactual cost of promoting the same preselected retries straight
-  // to 750. The key set comes from the screening run, never the oracle.
-  const promoted = new Map(h.screen);
-  for (const key of h.retries.keys()) promoted.set(key, f.oracle.get(key));
-  const stronger = rankRegion(region, { ...model, scores: paired(promoted, f.oracle) });
-  const before = rankRegion(region, { ...model, scores: paired(h.screen, f.oracle) });
-  const scored = { ...model, scores: paired(h.refined, f.oracle) };
+  const { oracle, confirm } = full(region, model, false);
+  const screen = stage(model, "screen", model.keys, false).scores;
+  const native = rankRegion(region, { ...model, scores: paired(screen, oracle) });
+  const scored = { ...model, scores: paired(oracle, oracle) };
   const summary = rankRegion(region, scored);
-  const compact = (s) => s.flatMap((r) => r.ranks.map((x) => [r.realm, x.mode, x.shortlist]));
-  assert.deepEqual(compact(summary), compact(h.summary));
-  const verified = confirmRegion(region, summary, h.confirm, scored);
-  const oracleSummary = rankRegion(region, { ...model, scores: paired(f.oracle, f.oracle) });
-  assert.deepEqual(compact(oracleSummary), compact(f.summary));
-  const all = confirmRegion(region, oracleSummary, f.confirm, scored);
-  for (const [key, value] of Object.entries(f.confirm.scores))
-    if (Object.hasOwn(h.confirm.scores, key)) assert.deepEqual(value, h.confirm.scores[key]);
-  const decision = await decisions(region, summary, h.confirm, {
-    ...model,
-    scores: paired(new Map([...h.refined, ...h.short]), h.short),
-  });
-  const errors = projectionErrors(
-    h.estimates,
-    (id) => h.probes.get(id).dps,
-    (id) => f.oracle.get(id).dps,
-  );
-  const mean = (key) => errors.reduce((s, e) => s + e[key], 0) / errors.length;
-  const retained = errors.filter((e) => !h.retries.has(e.id));
-  const match = verified.map((v, i) => v.leader === all[i].leader);
-  const shortlistMatch = compact(summary).map(
-    ([, , ids], i) => ids.includes(all[i].leader) || all[i].leader === all[i].mode + "/0",
-  );
   return {
-    band: auditBands(region, model, h.refined, f.oracle),
-    lots: counts(model.lots),
-    match,
-    shortlistMatch,
-    directMax: Math.max(...directErrors.map((e) => e.error)),
-    directOver: directErrors.filter((e) => e.error > 0.5).length,
-    retained: retained.length,
-    retainedMax: Math.max(...retained.map((e) => e.error)),
+    band: auditBands(region, model, screen, oracle),
     receipts: summary.map((s) => s.receipts),
-    variants: model.variants.size,
-    admitted: model.candidates.size,
-    total: model.keys.length,
-    probes: h.probes.size,
-    estimated: errors.length,
-    retry: h.retries.size,
-    finalists: h.keys.length,
-    fullFinalists: f.keys.length,
-    oracleWinners: oracleSummary.flatMap((s) => s.ranks.map((r) => r.winner?.key ?? r.mode + "/0")),
-    rustMs: h.rustMs,
-    max: Math.max(...errors.map((e) => e.error)),
-    over: errors.filter((e) => e.error > 0.5).length,
-    mae: [mean("empty"), mean("equipped")],
-    ranks: summary.flatMap((s, i) =>
-      s.ranks.map((r, j) => ({
-        realm: s.realm,
-        mode: r.mode,
-        thresholds: r.thresholds,
-        promoted: stronger[i].ranks[j].hits,
-        native: native[i].ranks[j].hits,
-        before: before[i].ranks[j].hits,
-        hits: r.hits,
-        first: r.first,
-        keep: r.keep,
-        loss: r.worstLoss,
-      })),
-    ),
-    verified,
-    all,
-    decision,
+    ranks: native.flatMap((s) => s.ranks),
+    oracleWinners: summary.flatMap((s) => s.ranks.map((r) => r.winner?.key ?? r.mode + "/0")),
+    verified: confirmRegion(region, summary, confirm, scored),
+    decision: await decisions(region, summary, confirm, scored),
   };
 }
 export function expandedCoverage(region, model, run = false) {
@@ -442,14 +293,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (mode === "profile") {
     save("cold.input", model.input);
     console.log(model.keys.length, counts(model.lots));
-  } else if (mode === "compare") console.log(JSON.stringify(await compareGuard(region, model)));
-  else if (mode === "audit") console.log(JSON.stringify(await auditCold(region, model)));
+  } else if (mode === "audit") console.log(JSON.stringify(await auditCold(region, model)));
   else {
     assert.ok(process.env.GILDRA_REPLAY_BIN && process.env.GILDRA_ROTATION_SIMC);
     save("cold.input", model.input);
     if (mode === "additional") console.log(expandedCoverage(region, model, true));
-    else if (mode === "guard") hybrid(region, model, true, true);
-    else if (mode === "hybrid") hybrid(region, model, true);
     else if (mode === "full") full(region, model, true);
     else if (mode === "oracle" || mode === "screen") stage(model, mode, model.keys, true);
     else if (mode === "finish") {
