@@ -1,0 +1,233 @@
+"""Time a fresh hybrid or native search over identical physical outfits."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+import json
+from pathlib import Path
+from time import perf_counter
+
+from .fury90_combat import control, line
+from .fury90_outfits import Outfit, pools, verify_levels
+from .fury90_screen import screen, confirm
+from .fury_rank import score
+
+SCREEN_SEED = 207121
+FINAL_SEED = 181003
+
+
+def emit(f, row):
+    print(json.dumps(row, separators=(",", ":")), file=f)
+
+
+def collect(root, out):
+    groups = {}
+    jobs = {}
+    with (out / "offers.jsonl").open("x") as f, (out / "gear.jsonl").open(
+        "x"
+    ) as receipts:
+        for scope, base, rows in pools(root):
+            groups[scope] = rows
+            for key, plan in rows.items():
+                if len(plan.picks) > 1 or plan.enhancements:
+                    plan.verify(root, scope, base)
+                    if plan.picks:
+                        print(json.dumps(plan.receipt(scope)), file=receipts)
+                jobs.setdefault(key, plan)
+                emit(
+                    f,
+                    dict(
+                        **plan.receipt(scope),
+                        commands=key,
+                        total=plan.cost,
+                        enhancements=(
+                            plan.enhancements.parts if plan.enhancements else ()
+                        )
+                    ),
+                )
+    if len(groups) != 12:
+        raise ValueError("unverified realm")
+    return groups, jobs
+
+
+def shortlist(groups, ratios, n):
+    def rank(rows, key):
+        return -ratios[key], rows[key].cost, key
+
+    return {
+        scope: {k: rows[k] for k in sorted(rows, key=lambda key: rank(rows, key))[:n]}
+        for scope, rows in groups.items()
+    }
+
+
+def flatten(groups):
+    return {k: v for rows in groups.values() for k, v in rows.items()}
+
+
+def ratios(jobs, scores):
+    if scores.keys() != jobs.keys() | {()}:
+        raise ValueError("incomplete SimC results")
+    for key, plan in jobs.items():
+        verify_levels(plan, scores[key])
+    return {k: row["dps"] / row["base"] for k, row in scores.items() if k}
+
+
+def predict(root, out, jobs, exe, workers, n):
+    raw, owned = control()
+    out.mkdir()
+    actor = out / "actor.simc"
+    actor.write_text(raw)
+    inputs = {(): line(owned, {})}
+    fallback = {}
+    for key, plan in jobs.items():
+        value = plan.inputs(owned)
+        if value is None:
+            fallback[key] = plan
+        else:
+            inputs[key] = value
+    nw = max(1, workers // 2) if fallback and workers > 1 else 0
+
+    def native():
+        return (
+            ratios(
+                fallback,
+                screen(
+                    root,
+                    out / "fallback",
+                    fallback,
+                    max(20, n),
+                    SCREEN_SEED,
+                    max(1, nw),
+                ),
+            )
+            if fallback
+            else {}
+        )
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(native) if nw else None
+        values = score(
+            exe,
+            actor,
+            inputs.values(),
+            n,
+            workers - nw,
+            bloodlust=True,
+            raid="combined,skyfury",
+            provisions=True,
+        )
+        predictions = future.result() if nw else native()
+    with (out / "rust.jsonl").open("x") as f:
+        for key, dps in zip(inputs, values, strict=True):
+            emit(f, dict(commands=key, dps=dps, base=values[0], n=n))
+            if key:
+                predictions[key] = dps / values[0]
+    if predictions.keys() != jobs.keys():
+        raise ValueError("incomplete hybrid results")
+    print("hybrid", n, "Rust", len(inputs) - 1, "SimC", len(fallback), flush=True)
+    return predictions
+
+
+def native(root, out, jobs, workers, bare):
+    # The independent bare run can be attached for an offline comparison.
+    # This mode is always marked as split and excluded from fresh timings.
+    if not bare:
+        return ratios(
+            jobs, screen(root, out / "screen", jobs, 20, SCREEN_SEED, workers)
+        )
+    with (bare / "scores.jsonl").open() as f:
+        initial = {tuple(r.pop("commands")): r for r in map(json.loads, f)}
+    singles = {
+        k: v for k, v in jobs.items() if len(v.picks) == 1 and not v.enhancements
+    }
+    if any(v["seed"] != SCREEN_SEED or v["n"] != 20 for v in initial.values()):
+        raise ValueError("invalid native sample")
+    extra = {k: v for k, v in jobs.items() if k not in singles}
+    result = screen(root, out / "extra", extra, 20, SCREEN_SEED, workers)
+    if initial[()] != result[()]:
+        raise ValueError("different equipped control")
+    return ratios(singles, initial) | ratios(extra, result)
+
+
+def run(root, out, exe, workers, bare):
+    if workers < 1 or (exe and bare):
+        raise ValueError("workers or mode")
+    start = perf_counter()
+    out.mkdir(parents=True)
+    groups, jobs = collect(root, out)
+    ready = perf_counter()
+    print("prepared", len(jobs), ready - start, flush=True)
+    first = (
+        predict(root, out / "first", jobs, exe, workers, 10)
+        if exe
+        else native(root, out, jobs, workers, bare)
+    )
+    mid = perf_counter()
+    top = shortlist(groups, first, 16)
+    print("refining", len(flatten(top)), mid - ready, flush=True)
+    second = (
+        predict(root, out / "second", flatten(top), exe, workers, 200)
+        if exe
+        else ratios(
+            flatten(top),
+            screen(root, out / "second", flatten(top), 200, SCREEN_SEED, workers),
+        )
+    )
+    finalists = shortlist(top, second, 5)
+    selected = flatten(finalists)
+    rank = perf_counter()
+    print("confirming", len(selected), rank - mid, flush=True)
+    scores = confirm(root, out / "final", selected, 750, FINAL_SEED, workers)
+    final = ratios(selected, scores)
+    with (out / "choices.jsonl").open("x") as f:
+        for scope, rows in finalists.items():
+            if len(rows) != 5:
+                raise ValueError("incomplete top five")
+            winner = min(
+                [(), *rows],
+                key=lambda k: (-final.get(k, 1), rows[k].cost if k else 0, k),
+            )
+            for i, (k, v) in enumerate([((), Outfit((), ())), *rows.items()]):
+                emit(
+                    f,
+                    dict(
+                        **v.receipt(scope),
+                        total=v.cost,
+                        commands=k,
+                        rank=i,
+                        selected=k == winner,
+                        first=first.get(k, 1),
+                        second=second.get(k, 1),
+                        **{a: b for a, b in scores[k].items() if a != "commands"}
+                    ),
+                )
+    end = perf_counter()
+    info = dict(
+        mode="hybrid" if exe else "split" if bare else "native",
+        workers=workers,
+        offers=sum(map(len, groups.values())),
+        jobs=len(jobs),
+        refined=len(flatten(top)),
+        finalists=len(selected),
+        prepare=ready - start,
+        screen=mid - ready,
+        refine=rank - mid,
+        confirm=end - rank,
+        total=end - start,
+        offers_sha256=sha256((out / "offers.jsonl").read_bytes()).hexdigest(),
+    )
+    (out / "run.json").write_text(json.dumps(info, indent=2) + "\n")
+    print(info, flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("root", type=Path)
+    p.add_argument("out", type=Path)
+    p.add_argument("--workers", type=int, default=6)
+    group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--exe", type=Path, help="fresh hybrid, otherwise independent native run"
+    )
+    group.add_argument("--bare", type=Path, help="offline native comparison only")
+    run(**vars(p.parse_args()))

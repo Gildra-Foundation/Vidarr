@@ -1,0 +1,90 @@
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from .fury90_import import SLOTS
+from .fury90_inputs import Placement
+from .fury90_outfits import Outfit, fixed, verify_levels
+from .fury90_picker import predict, ratios, shortlist
+
+
+def pick(slot, n, cost=1):
+    return Placement(
+        slot,
+        str(n),
+        f"{slot}=item{n}",
+        100,
+        ((cost, n),),
+        dict(itemId=n, uniqueEquipped=True),
+        None,
+    )
+
+
+class Outfits(unittest.TestCase):
+    def test_pairs_and_all_depths(self):
+        offers = [pick(slot, i) for i, slot in enumerate(SLOTS, 1)]
+        rows = list(fixed([], offers))
+        self.assertEqual(len([v for v in rows if len(v.picks) == 2]), 120)
+        self.assertEqual(set(len(v.picks) for v in rows), set(range(1, 17)))
+        self.assertEqual(max(v.cost for v in rows), 16)
+        self.assertTrue(all(v.inputs(None) is None for v in rows))
+
+    def test_preserve_exact_level_order(self):
+        picks = pick("NECK", 1), pick("CHEST", 2)
+        outfit = Outfit(picks, ())
+        self.assertEqual(outfit.commands, ("CHEST=item2", "NECK=item1"))
+        verify_levels(outfit, dict(levels=[100, 100]))
+        with self.assertRaises(ValueError):
+            verify_levels(outfit, dict(levels=[100, 90]))
+        with self.assertRaises(ValueError):
+            ratios({outfit.commands: outfit}, {(): dict(dps=100, base=100)})
+
+    def test_cost_tie_and_stock(self):
+        rows = {}
+        for i in range(1, 6):
+            offer = pick("HEAD", i)
+            o = Outfit((offer,), (("HEAD", str(i), i, i),))
+            rows[o.commands] = o
+        scores = {k: (0.8 if i == 0 else 0.9) for i, k in enumerate(rows)}
+        self.assertEqual(list(shortlist({0: rows}, scores, 2)[0]), list(rows)[1:3])
+
+    def test_route_entire_outfit_to_native(self):
+        plan = Outfit((pick("HEAD", 1), pick("NECK", 2)), ())
+        with TemporaryDirectory() as d, patch(
+            "retail_search.fury90_picker.score", return_value=[99999]
+        ) as rust, patch("retail_search.fury90_picker.screen") as sim:
+            sim.return_value = {
+                (): dict(base=100, dps=100),
+                plan.commands: dict(dps=85, base=100, levels=[100, 100]),
+            }
+            result = predict(
+                Path(d), Path(d) / "out", {plan.commands: plan}, Path("exe"), 1, 10
+            )
+            self.assertEqual(result, {plan.commands: 0.85})
+            self.assertEqual(len(rust.call_args.args[2]), 1)
+            self.assertEqual(list(sim.call_args.args[2]), [plan.commands])
+            self.assertEqual(sim.call_args.args[3], 20)
+
+    def test_split_reference_compares_control_fields_without_serialization_key(self):
+        import json
+        from .fury90_picker import native
+
+        plan = Outfit((pick("HEAD", 1),), ())
+        base = dict(n=20, seed=207121, base=100, dps=100, levels=[])
+        with TemporaryDirectory() as d, patch(
+            "retail_search.fury90_picker.screen"
+        ) as sim:
+            path = Path(d) / "scores.jsonl"
+            path.write_text(
+                json.dumps(dict(base, commands=[]))
+                + "\n"
+                + json.dumps(dict(base, commands=plan.commands, dps=80, levels=[100]))
+                + "\n"
+            )
+            sim.return_value = {(): base}
+            args = (Path(d), Path(d), {plan.commands: plan}, 2, Path(d))
+            self.assertEqual(native(*args), {plan.commands: 0.8})
+            sim.return_value = {(): dict(base, dps=101)}
+            with self.assertRaises(ValueError):
+                native(*args)
