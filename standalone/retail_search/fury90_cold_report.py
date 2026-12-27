@@ -12,13 +12,22 @@ from .fury90_audit import OFFERS, read_scores, reference
 from .fury90_benchmark import peak
 from .fury_report import write
 
+RECEIPTS = "02f1ee62c74b40d90308c37a7098548dd675ed06c70b98b0057cd16136849417"
+NATIVE = ("native", "session-native", "parallel-native")
 MODES = (("m83", "hybrid"), ("m83-reference", "native"), ("m84", "allocations"))
 
 
-SESSION_MODES = (("m85", "session"), ("m85-reference", "session-native"))
+SESSION_MODES = (
+    ("m85-reference", "session-native"),
+    ("m85", "session"),
+    ("m88", "parallel"),
+)
+PARALLEL_MODES = (("m88-reference", "parallel-native"), ("m88", "parallel"))
 
 
-def execute(root, name, exe, workers, allocations=None, *, session=False):
+def execute(
+    root, name, exe, workers, allocations=None, *, session=False, parallel=False
+):
     import psutil
 
     cmd = [
@@ -30,6 +39,8 @@ def execute(root, name, exe, workers, allocations=None, *, session=False):
         "--workers",
         str(workers),
     ]
+    if parallel:
+        cmd.append("--parallel")
     if exe:
         cmd.extend(["--exe", exe])
     if allocations:
@@ -61,7 +72,7 @@ def execute(root, name, exe, workers, allocations=None, *, session=False):
 
 def verify(cold, prepared, mode):
     result = cold / "picker"
-    native = mode in ("native", "session-native")
+    native = mode in NATIVE
     original = prepared / ("reference" if native else "balanced")
     if sha256((result / "offers.jsonl").read_bytes()).hexdigest() != OFFERS:
         raise ValueError("unexpected market")
@@ -74,7 +85,13 @@ def verify(cold, prepared, mode):
         same(cold / "m82" / path, prepared / path)
     base = prepared / "market"
     check = cold / "m82/market"
-    if mode in ("allocations", "session", "session-native"):
+    if mode in (
+        "allocations",
+        "session",
+        "session-native",
+        "parallel",
+        "parallel-native",
+    ):
         from .fury90_fast import crosscheck, check_eligible
 
         check_eligible(base / "eligible.jsonl", check / "eligible.jsonl")
@@ -83,7 +100,7 @@ def verify(cold, prepared, mode):
         for path in ("eligible.jsonl", "metadata.jsonl"):
             same(check / path, base / path)
     files = ["offers.jsonl", "final/scores.jsonl", "choices.jsonl"]
-    if mode in ("hybrid", "allocations", "session"):
+    if mode in ("hybrid", "allocations", "session", "parallel"):
         files.extend(
             ("first/rust.jsonl", "first/fallback/scores.jsonl", "second/rust.jsonl")
         )
@@ -106,12 +123,11 @@ def report(root, output, modes=MODES):
         row = json.loads((folder / "cold.json").read_text())
         if (
             row["mode"] != mode
-            or (folder / "receipts.csv").read_bytes()
-            != (root / "m83/receipts.csv").read_bytes()
+            or sha256((folder / "receipts.csv").read_bytes()).hexdigest() != RECEIPTS
         ):
             raise ValueError("incomparable runs")
         rows.append({**row, "tree_rss_bytes": peak(root, name)})
-    (native,) = [row for row in rows if row["mode"] in ("native", "session-native")]
+    (native,) = [row for row in rows if row["mode"] in NATIVE]
     if any(v["workers"] != native["workers"] for v in rows):
         raise ValueError("different worker counts")
     for row in rows:
@@ -139,13 +155,20 @@ if __name__ == "__main__":
         type=Path,
         help="Rust market_allocations example for the M84 run",
     )
-    p.add_argument(
+    mode_group = p.add_mutually_exclusive_group()
+    mode_group.add_argument(
         "--session",
         action="store_true",
         help="M85 single intake with identical fresh metadata on both paths",
     )
+    mode_group.add_argument(
+        "--parallel", action="store_true", help="M88 on both native and hybrid paths"
+    )
     args = p.parse_args()
-    modes = SESSION_MODES if args.session else MODES
+    modes = (
+        PARALLEL_MODES if args.parallel else SESSION_MODES if args.session else MODES
+    )
+    session = args.session or args.parallel
     if args.exe:
         if not args.allocations:
             p.error("--allocations is required to launch fresh runs")
@@ -153,9 +176,10 @@ if __name__ == "__main__":
             execute(
                 args.root,
                 name,
-                None if mode in ("native", "session-native") else args.exe,
+                None if mode in NATIVE else args.exe,
                 args.workers,
-                args.allocations if args.session or mode == "allocations" else None,
-                session=args.session,
+                args.allocations if session or mode == "allocations" else None,
+                session=session,
+                parallel=mode.startswith("parallel"),
             )
     report(args.root, args.output, modes)
