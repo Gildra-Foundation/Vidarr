@@ -18,6 +18,17 @@ class SecondPass(unittest.TestCase):
         self.assertEqual([r["cost"] for r in selected.values()], [1, 3, 6])
         self.assertEqual(len(rows), 7)
 
+    def test_native_variants_never_merge_with_stat_twins(self):
+        from .fury_guard_refine import distinct
+
+        rows = [offer(n, n * 100) for n in range(1, 7)]
+        model = {"1": "a", "2": "a", "5": "b", "6": "c"}
+        native = {"3": ("native_handler",), "4": ("native_spell",)}
+        picked = distinct(rows, model, native, 5)
+        self.assertEqual([x["cost"] for x in picked], [100, 300, 400, 500, 600])
+        with self.assertRaises(ValueError):
+            distinct(rows, model, native, 6)
+
     def test_equal_dps_is_not_an_exact_hit(self):
         arms = {"native": {1: [offer(2, 20)]}, "hybrid": {1: [offer(3, 10)]}}
         checks = {
