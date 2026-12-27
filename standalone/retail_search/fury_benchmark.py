@@ -111,11 +111,11 @@ if __name__ == "__main__":
         p.add_argument(arg, type=lambda s: Path(s).resolve())
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--native-raid", action="store_true")
-    p.add_argument("--mode", choices=["hybrid", "native", "guarded"])
+    p.add_argument("--mode", choices=["hybrid", "native", "guarded", "adaptive"])
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=False)
-    if a.mode == "guarded":
-        pick(a.root, a.out, a.exe, a.workers)
+    if a.mode in ("guarded", "adaptive"):
+        pick(a.root, a.out, a.exe, a.workers, adaptive=a.mode == "adaptive")
     elif a.mode == "hybrid":
         pick(a.root, a.out, a.exe, a.workers, m69=not a.native_raid, m76=a.native_raid)
     elif a.mode == "native":

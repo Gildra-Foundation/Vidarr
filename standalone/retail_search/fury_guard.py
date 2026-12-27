@@ -6,6 +6,7 @@ import math
 import time
 
 from .fury_build import Native
+from .fury_combinations import order
 from .fury_coverage import coverage
 from .fury_rank import score, retained, SQUISH_ANSWERS
 from .fury_screen import run as screen, offers
@@ -47,7 +48,119 @@ def merge(model, dps, fallback, checks):
     return combined
 
 
-def run(root, out, exe, workers):
+def compute(
+    root,
+    exe,
+    actor,
+    directory,
+    model,
+    fallback,
+    workers,
+    rust_trials,
+    native_trials,
+    native_workers,
+):
+    # A single worker handles the native jobs first. Otherwise both paths
+    # run concurrently within the same overall worker budget.
+    native = max(1, min(native_workers, workers - 1)) if fallback else 0
+
+    def verify():
+        if not fallback:
+            return {}
+        screen(
+            Native.ENCHANTS.executable(root),
+            root / "m52/actors/fury-warrior",
+            directory,
+            ([cmd] for cmd in fallback),
+            native_trials,
+            207121,
+            native,
+            version=Native.ENCHANTS,
+        )
+        return results(directory)
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(verify)
+        if workers == 1:
+            future.result()
+        dps = score(
+            exe,
+            actor,
+            list(model.values()),
+            rust_trials,
+            max(1, workers - native),
+            bloodlust=True,
+            raid="combined,skyfury",
+            provisions=True,
+        )
+        combined = merge(model, dps, fallback, future.result())
+    return combined
+
+
+def distinct(rows, model, fallback, breadth):
+    # Among identical model inputs the first row is the cheapest one,
+    # since ranking sorts by score then price. Keep native variants apart.
+    seen = set()
+    chosen = []
+    for r in rows:
+        (cmd,) = r["commands"]
+        key = ("native", cmd) if cmd in fallback else ("rust", model[cmd])
+        if key in seen:
+            continue
+        seen.add(key)
+        chosen.append(r)
+        if len(chosen) == breadth:
+            break
+    if len(chosen) != breadth or breadth < 5:
+        raise ValueError("insufficient distinct controls")
+    return chosen
+
+
+def refine(root, exe, folder, workers, actor, groups, model, fallback):
+    BREADTH = 16
+    DEPTH = 200
+    selected = {
+        realm: distinct(group, model, fallback, BREADTH)
+        for realm, group in groups.items()
+    }
+    keys = dict.fromkeys(r["commands"][0] for group in selected.values() for r in group)
+    chosen = {"": model[""]} | {cmd: model[cmd] for cmd in keys if cmd in model}
+    extra = {cmd: fallback[cmd] for cmd in keys if cmd in fallback}
+    print(
+        "commands",
+        len(chosen) - 1,
+        "lines",
+        len(set(chosen.values())),
+        "fallback",
+        len(extra),
+        flush=True,
+    )
+    values = compute(
+        root,
+        exe,
+        actor,
+        folder / "fallback",
+        chosen,
+        extra,
+        workers,
+        DEPTH,
+        DEPTH,
+        min(len(extra), workers // 2),
+    )
+
+    def rerank(row):
+        dps, base = values[row["commands"][0]]
+        return dict(row, ratio=dps / base)
+
+    ranked = {
+        realm: sorted(map(rerank, group), key=order)
+        for realm, group in selected.items()
+    }
+    (folder / "ranked.json").write_text(json.dumps(ranked, indent=2) + "\n")
+    return ranked
+
+
+def run(root, out, exe, workers, *, adaptive=False):
     start = time.monotonic()
     if workers < 1:
         raise ValueError("need a worker")
@@ -65,38 +178,20 @@ def run(root, out, exe, workers):
     directory.mkdir(exist_ok=False)
     (directory / "reasons.json").write_text(json.dumps(fallback, indent=2) + "\n")
     prepared = time.monotonic()
-    native = max(1, workers // 3) if fallback else 0
+    depth = 10 if adaptive else 20
+    combined = compute(
+        root,
+        exe,
+        actor,
+        directory,
+        model,
+        fallback,
+        workers,
+        depth,
+        20,
+        workers // (2 if adaptive else 3),
+    )
 
-    def verify():
-        if not fallback:
-            return {}
-        screen(
-            Native.ENCHANTS.executable(root),
-            root / "m52/actors/fury-warrior",
-            directory,
-            ([cmd] for cmd in fallback),
-            20,
-            207121,
-            native,
-            version=Native.ENCHANTS,
-        )
-        return results(directory)
-
-    with ThreadPoolExecutor(max_workers=1) as pool:
-        future = pool.submit(verify)
-        if workers == 1:
-            future.result()
-        dps = score(
-            exe,
-            actor,
-            list(model.values()),
-            20,
-            max(1, workers - native),
-            bloodlust=True,
-            raid="combined,skyfury",
-            provisions=True,
-        )
-        combined = merge(model, dps, fallback, future.result())
     with (out / "rank.jsonl").open("w") as f:
         for cmd, row in rows:
             print(json.dumps([cmd, row, *combined[cmd]]), file=f)
@@ -106,7 +201,8 @@ def run(root, out, exe, workers):
         native_commands=len(fallback),
         prepare_s=prepared - start,
         ranking_s=time.monotonic() - start,
-        screen_trials=20,
+        rust_trials=depth,
+        native_trials=20,
         incoming_host_effects_checked=True,
         market_enhancements_searched=False,
         minimum_ilevel_for_oil=120,
@@ -116,3 +212,4 @@ def run(root, out, exe, workers):
     )
     (out / "coverage.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(summary, flush=True)
+    return actor, model, fallback

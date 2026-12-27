@@ -10,42 +10,20 @@ from pathlib import Path
 import time
 
 from .fury_build import Native
-from .fury_combinations import order, singletons
+from .fury_combinations import singletons
 from .fury_comparison import verified
 from .fury_confirm import run as confirm
 from .fury_coverage import coverage
-from .fury_guard import merge, route
-from .fury_rank import score, SQUISH_ANSWERS
+from .fury_guard import refine, route
+from .fury_rank import SQUISH_ANSWERS
 from .fury_report import write
-from .fury_screen import offers, run as screen
+from .fury_screen import offers
 from .fury_slot_combat import build, profile
 from .fury_union import evaluate
-from .fury_verify import results
 from .market_effects import digest
 
-BREADTH = 16
-DEPTH = 200
 FINAL = 2000
 SEED = 316157
-
-
-def distinct(rows, model, fallback, breadth):
-    # Among identical model inputs the first row is the cheapest one,
-    # since ranking sorts by score then price. Keep native variants apart.
-    seen = set()
-    chosen = []
-    for r in rows:
-        (cmd,) = r["commands"]
-        key = ("native", cmd) if cmd in fallback else ("rust", model[cmd])
-        if key in seen:
-            continue
-        seen.add(key)
-        chosen.append(r)
-        if len(chosen) == breadth:
-            break
-    if len(chosen) != breadth or breadth < 5:
-        raise ValueError("insufficient distinct controls")
-    return chosen
 
 
 def second_pass(root, exe, folder, workers):
@@ -59,57 +37,7 @@ def second_pass(root, exe, folder, workers):
     actor = folder / "actor.simc"
     actor.write_text(profile())
     groups = singletons(root / "m77/guarded/rank.jsonl")
-    selected = {
-        realm: distinct(group, model, fallback, BREADTH)
-        for realm, group in groups.items()
-    }
-    keys = dict.fromkeys(r["commands"][0] for group in selected.values() for r in group)
-    chosen = {"": model[""]} | {cmd: model[cmd] for cmd in keys if cmd in model}
-    extra = {cmd: fallback[cmd] for cmd in keys if cmd in fallback}
-    print(
-        "commands",
-        len(chosen) - 1,
-        "lines",
-        len(set(chosen.values())),
-        "fallback",
-        len(extra),
-        flush=True,
-    )
-    dps = score(
-        exe,
-        actor,
-        list(chosen.values()),
-        DEPTH,
-        workers,
-        bloodlust=True,
-        raid="combined,skyfury",
-        provisions=True,
-    )
-    checks = {}
-    if extra:
-        screen(
-            Native.ENCHANTS.executable(root),
-            root / "m52/actors/fury-warrior",
-            folder / "fallback",
-            ([cmd] for cmd in extra),
-            DEPTH,
-            207121,
-            workers,
-            version=Native.ENCHANTS,
-        )
-        checks = results(folder / "fallback")
-    values = merge(chosen, dps, extra, checks)
-
-    def rerank(row):
-        dps, base = values[row["commands"][0]]
-        return dict(row, ratio=dps / base)
-
-    ranked = {
-        realm: sorted(map(rerank, group), key=order)
-        for realm, group in selected.items()
-    }
-    (folder / "ranked.json").write_text(json.dumps(ranked, indent=2) + "\n")
-    return ranked
+    return refine(root, exe, folder, workers, actor, groups, model, fallback)
 
 
 def run(root, exe, output, workers):

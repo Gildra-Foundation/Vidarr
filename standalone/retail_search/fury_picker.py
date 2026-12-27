@@ -62,16 +62,18 @@ def decisions(groups, checks):
         )
 
 
-def main(root, out, exe, workers, legacy=False, *, m69=False, m76=False):
-    if sum((legacy, m69, m76)) > 1:
+def main(
+    root, out, exe, workers, legacy=False, *, m69=False, m76=False, adaptive=False
+):
+    if sum((legacy, m69, m76, adaptive)) > 1:
         raise ValueError("select one historical revision")
     version = Native.ARCHIVE if legacy else (Native.DROPS if m69 else Native.ENCHANTS)
     version.verify(version.executable(root))
     start = time.monotonic()
     if version == Native.ENCHANTS and not m76:
-        from .fury_guard import run
+        from .fury_guard import refine, run
 
-        run(root, out, exe, workers)
+        actor, model, fallback = run(root, out, exe, workers, adaptive=adaptive)
     else:
         rank(
             exe,
@@ -88,6 +90,10 @@ def main(root, out, exe, workers, legacy=False, *, m69=False, m76=False):
         len({r["parts"][0][0] for r in rows}) != 16 for rows in groups.values()
     ):
         raise ValueError("incomplete market coverage")
+    if adaptive:
+        folder = out / "refine"
+        folder.mkdir(exist_ok=False)
+        groups = refine(root, exe, folder, workers, actor, groups, model, fallback)
     ready = time.monotonic()
     confirm(
         root,
@@ -121,5 +127,10 @@ if __name__ == "__main__":
         "--m76",
         action="store_true",
         help="measure the raw model without incoming effect fallback",
+    )
+    p.add_argument(
+        "--adaptive",
+        action="store_true",
+        help="Revisit 16 distinct inputs before the native final",
     )
     main(**vars(p.parse_args()))

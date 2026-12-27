@@ -19,7 +19,7 @@ class SecondPass(unittest.TestCase):
         self.assertEqual(len(rows), 7)
 
     def test_native_variants_never_merge_with_stat_twins(self):
-        from .fury_guard_refine import distinct
+        from .fury_guard import distinct
 
         rows = [offer(n, n * 100) for n in range(1, 7)]
         model = {"1": "a", "2": "a", "5": "b", "6": "c"}

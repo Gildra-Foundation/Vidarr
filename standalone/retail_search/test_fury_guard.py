@@ -40,3 +40,32 @@ class NativeGuard(unittest.TestCase):
         self.assertEqual(
             merge({"": "base", "a": "one"}, [10, 12], {}, {}), {"a": (12, 10)}
         )
+
+    def test_worker_limit_and_distinct_depths(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        from .fury_guard import compute
+
+        for workers in (1, 6):
+            with patch(
+                "retail_search.fury_guard.score", return_value=[100, 102]
+            ) as rust, patch("retail_search.fury_guard.screen") as simc, patch(
+                "retail_search.fury_guard.results", return_value={("p",): (105, 100, 1)}
+            ):
+                values = compute(
+                    Path("."),
+                    "exe",
+                    "actor",
+                    Path("out"),
+                    {"": "a", "x": "b"},
+                    {"p": ("native_spell",)},
+                    workers,
+                    10,
+                    20,
+                    3,
+                )
+                self.assertEqual(values["p"], (105, 100))
+                self.assertEqual(rust.call_args.args[3:5], (10, max(1, workers - 3)))
+                self.assertEqual(
+                    simc.call_args.args[4:7], (20, 207121, min(3, workers))
+                )
