@@ -146,6 +146,7 @@ fn main() {
         .next_if(|a| a == "--approach")
         .map(|_| args.next().unwrap().parse::<f64>().unwrap());
     let diagnostics = args.next_if(|a| a == "--contact-metrics").is_some();
+    let effect_counts = args.next_if(|a| a == "--effect-counts").is_some();
     let sky_counts = args.next_if(|a| a == "--sky-counts").is_some();
     let details = args.next_if(|a| a == "--spell-dps").is_some();
     let area_probe = args.next_if(|arg| arg == "--area-probe").is_some();
@@ -184,6 +185,7 @@ fn main() {
             }
         }
     }
+    let skip_call = args.next_if(|a| a == "--skip-call").is_some();
     let provisions = args.next_if(|arg| arg == "--provisions").is_some();
     let mid2 = args.next_if(|a| a == "--mid2").is_some();
     let market = args.next_if(|arg| arg == "--market-effects").is_some();
@@ -238,18 +240,26 @@ fn main() {
         .collect::<Result<_, _>>()
         .unwrap();
     retail_formulas::select(72, &entries).expect("Incompatible talent entries");
+    if race == ProbeRace::MagharOrc {
+        assert!(
+            market && seconds == 120 && !phases && !area_probe && approach.is_none(),
+            "Only a stationary single-use Ancestral Call is checked"
+        );
+    }
+    assert!(!skip_call || race == ProbeRace::MagharOrc);
+    assert!(!effect_counts || !(diagnostics || sky_counts || details));
     if provisions {
         assert!(
             market
                 && !mid2
                 && !equipped
-                && race == ProbeRace::Dwarf
+                && matches!(race, ProbeRace::Dwarf | ProbeRace::MagharOrc)
                 && seconds == 120
                 && !phases
                 && !area_probe
                 && approach.is_none()
                 && seconds * 1000 < retail_formulas::FURY_POTION_COOLDOWN_MS,
-            "Provisions require the stationary Dwarf market control"
+            "Provisions require a stationary market control"
         );
     }
     let rows: Vec<([f64; 14], Option<([u32; 8], EquipmentEffects)>)> = io::stdin()
@@ -268,6 +278,16 @@ fn main() {
                 let mut effects = EquipmentEffects::default();
                 if market {
                     effects.opening_potion = provisions;
+                    // Extended market rows add one haste trinket and an
+                    // off-hand enchant after the seven original effect fields.
+                    if values.len() == 31 {
+                        assert!(
+                            matches!(values[29], 0. | 321.) && matches!(values[30], 0. | 7983.)
+                        );
+                        effects.keeper_level = (values[29] != 0.).then_some(321);
+                        effects.weapon_enchants[1] = (values[30] != 0.).then_some(7983);
+                        values.truncate(29);
+                    }
                     if provisions {
                         assert_eq!(values.len(), 29, "Missing armor drivers");
                     }
@@ -282,22 +302,19 @@ fn main() {
                         }
                     }
                     assert_eq!(values.len(), 27);
-                    // Resolved levels of retained effects in the M52 control.
-                    // Zero disables an effect when its host is replaced.
-                    let mut flags = [false; 5];
-                    for ((flag, n), expected) in flags
-                        .iter_mut()
-                        .zip(values.drain(22..))
-                        .zip([344., 344., 344., 331., 331.])
-                    {
-                        assert!(n == 0. || n == expected, "Unexpected market effect level");
-                        *flag = n != 0.;
-                    }
-                    effects.ulatek_level = flags[0].then_some(344);
-                    effects.guillotine_level = flags[1].then_some(344);
-                    effects.venomfang_level = flags[2].then_some(344);
-                    effects.ritual_level = flags[3].then_some(331);
-                    effects.arcanoweave_level = flags[4].then_some(331);
+                    let level = |n: f64, allowed: &[u32]| {
+                        assert!(
+                            n == 0. || allowed.iter().any(|&v| n == f64::from(v)),
+                            "Unexpected market effect level"
+                        );
+                        (n != 0.).then_some(n as u32)
+                    };
+                    effects.ulatek_level = level(values[22], &[344]);
+                    effects.guillotine_level = level(values[23], &[318, 344]);
+                    effects.venomfang_level = level(values[24], &[334, 344]);
+                    effects.ritual_level = level(values[25], &[331]);
+                    effects.arcanoweave_level = level(values[26], &[331]);
+                    values.truncate(22);
                 }
                 if equipped {
                     let level = |n: f64| {
@@ -409,6 +426,11 @@ fn main() {
             raid,
         )
         .map_err(|_| retail_combat::Error::Unsupported)?;
+        let plan = if skip_call {
+            plan.without_ancestral_call()
+        } else {
+            plan
+        };
         let plan = if let Some(yards) = approach {
             plan.with_approach(yards)
                 .map_err(|_| retail_combat::Error::Unsupported)?
@@ -436,6 +458,16 @@ fn main() {
                 counters[1] += u64::from(actor.white_swings);
                 counters[2] += actor.rampages as u64;
             }
+            if effect_counts {
+                if let Some(k) = &actor.keeper {
+                    counters[0] += u64::from(k.starts);
+                    counters[1] += u64::from(k.refreshes);
+                    counters[2] += actor.keeper_ms;
+                }
+                if let Some(i) = actor.ancestral_stat {
+                    swings[i] += 1;
+                }
+            }
             if sky_counts {
                 for hand in 0..2 {
                     swings[hand * 2] += u64::from(actor.skyfury.procs[hand]);
@@ -449,6 +481,16 @@ fn main() {
     .unwrap();
     for pos in positions {
         let (s, counters, parts, swings) = &scores[pos];
+        if effect_counts {
+            let [starts, refreshes, ms] = (*counters).map(|v| v as f64 / trials as f64);
+            let uptime = ms / (seconds as f64 * 10.);
+            let [crit, haste, mastery, vers] = *swings;
+            println!(
+                "{:.9} {:.9} {} {starts} {refreshes} {uptime} {crit} {haste} {mastery} {vers}",
+                s.mean, s.se, s.count
+            );
+            continue;
+        }
         if sky_counts {
             let [mh, main, oh, off] = (*swings).map(|n| n as f64 / trials as f64);
             println!(
