@@ -191,6 +191,14 @@ impl LevelTables {
                     };
                     let target = if t == 49 && era < 2 { SQUISH } else { curve };
                     s.level = self.curve(target, level)? + offset;
+                    // Configuration 296 returns a pre-Midnight item budget.
+                    // An absent drop level cannot be inferred from the template.
+                    if t == 51 && era == 1 {
+                        if s.drop <= 0 {
+                            return Err(LevelError::Unsupported);
+                        }
+                        s.level = self.curve(SQUISH, s.level)?;
+                    }
                     s.scaled = true;
                 }
                 48 => {
@@ -482,6 +490,66 @@ p 16520 21 17";
             .unwrap()
             .required,
             20
+        );
+    }
+
+    #[test]
+    fn only_legacy_drop_configs_squish_the_result_after_the_offset() {
+        let db = LevelTables::parse(&format!(
+            "{RAW}
+b 10382 51 296 0 0 0
+s 296 71408 0 0 1 0
+p 71408 70 408
+p 71408 77 532
+p 71408 78 538
+p 71408 79 545
+p 92181 342 70
+p 92181 571 80
+t 800 70
+b 901 51 297 0 0 0
+s 297 71408 0 0 2 0
+b 902 51 298 0 0 0
+s 298 71408 -130 0 1 0"
+        ))
+        .unwrap();
+        let base = LevelInput {
+            item: 33428,
+            drop_level: 78,
+            tuning: 2872,
+            bonuses: &[10382],
+            crafted_or_redirected: false,
+        };
+        for (drop_level, expected) in [(70, 73), (77, 78), (78, 79), (79, 79)] {
+            let item = db.scale(LevelInput { drop_level, ..base }).unwrap();
+            assert_eq!((item.level, item.required), (expected, 20));
+        }
+        assert_eq!(
+            db.level(LevelInput {
+                tuning: 800,
+                ..base
+            }),
+            Ok(73)
+        );
+        assert_eq!(
+            db.level(LevelInput {
+                drop_level: 0,
+                ..base
+            }),
+            Err(LevelError::Unsupported)
+        );
+        assert_eq!(
+            db.level(LevelInput {
+                bonuses: &[901],
+                ..base
+            }),
+            Ok(538)
+        );
+        assert_eq!(
+            db.level(LevelInput {
+                bonuses: &[902],
+                ..base
+            }),
+            Ok(73)
         );
     }
 
