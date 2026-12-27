@@ -248,3 +248,86 @@ class Verification(unittest.TestCase):
         p["stats"][3]["children"][0]["id"] = 1
         with self.assertRaises(ValueError):
             check.reference(r, "low", "thane", 300, 1200, True)
+
+    def test_require_execute_signature_without_heroes(self):
+        rows = ["profile,branch,dps,heroes,execute_phase"]
+        rows.extend(f"{p},{b},5,0,1" for p, b in check.CASES)
+        source = "\n".join(rows)
+        self.assertEqual(len(check.predictions(io.StringIO(source), execute=True)), 4)
+        with self.assertRaises(ValueError):
+            check.predictions(io.StringIO(source))
+        with self.assertRaises(ValueError):
+            check.actor("low", "slayer", heroes=True, execute=True)
+        for invalid in (
+            source.replace(",0,1", ",0,0", 1),
+            source.replace(",0,1", ",1,1", 1),
+            source.replace(",execute_phase", "").replace(",0,1", ",0"),
+        ):
+            with self.assertRaises(ValueError):
+                check.predictions(io.StringIO(invalid), execute=True)
+
+    def test_execute_preserves_base_actor_and_apl_order(self):
+        for profile, branch in check.CASES:
+            actor = check.actor(profile, branch, execute=True)
+            base, target = actor.split("enemy=")
+            self.assertEqual(
+                target, "execute_target_15\nenemy_fixed_health_percentage=15\n"
+            )
+            self.assertEqual(
+                "".join(
+                    line
+                    for line in base.splitlines(keepends=True)
+                    if not line.startswith("actions+=/execute")
+                ),
+                check.actor(profile, branch),
+            )
+            order = [a.split(",")[0] for a in check.actions(branch, execute=True)]
+            self.assertEqual(order.count("execute"), 5 if branch == "slayer" else 2)
+            self.assertEqual(
+                order.index("execute") < order.index("raging_blow"), branch == "slayer"
+            )
+
+    def test_execute_uses_parent_counts_and_reconciles_both_hands(self):
+        r = report()
+        r["sim"]["targets"][0]["name"] = "execute_target_15"
+        player = r["sim"]["players"][0]
+        dps = player["collected_data"]["dps"]
+        dps["mean"] = 7
+        hands = [
+            dict(name="execute_mainhand", id=280849, compound_amount=800),
+            dict(name="execute_offhand", id=163558, compound_amount=400),
+        ]
+        player["stats"].append(
+            dict(
+                name="execute",
+                id=5308,
+                num_executes={"mean": 30},
+                compound_amount=1200,
+                children=hands,
+            )
+        )
+
+        def verify():
+            return check.reference(r, "low", "slayer", 300, 1200, execute=True)
+
+        result = verify()
+        self.assertEqual(result["simc_execute_per_s"], 0.025)
+        self.assertEqual(result["simc_execute_dps"], 1)
+        self.assertEqual(
+            sum(v for k, v in result.items() if k.endswith("_dps") and k != "simc_dps"),
+            result["simc_dps"],
+        )
+        player["stats"] = [s for s in player["stats"] if s["name"] != "rampage"]
+        with self.assertRaises(ValueError):
+            verify()
+        dps["mean"] = 6
+        self.assertEqual(verify()["simc_rampage_per_s"], 0)
+        for bad in [
+            [hands[0]],
+            hands + [hands[0]],
+            [hands[0], dict(hands[1], id=280849)],
+            [hands[0], dict(hands[1], compound_amount=399)],
+        ]:
+            player["stats"][-1]["children"] = bad
+            with self.assertRaises(ValueError):
+                verify()

@@ -5,6 +5,8 @@ Then run python3 verify_fury_rotation.py expected.csv > comparison.csv.
 Use --heroes only with a CSV marked heroes=1. The default accepts old files
 without that field or an explicit heroes=0. Hero controls report Lightning
 Strike separately, removing its damage from Raging Blow and Thunder Clap.
+Use --execute for the base talents at fixed 15% health and execute_phase=1.
+Execute uses parent cast counts and includes the damage of both hands once.
 """
 
 import argparse
@@ -51,10 +53,18 @@ HERO_ATTACKS = ("slayers_strike", "thunder_clap", *LIGHTNING)
 SEED = 301901
 
 
-def actions(branch, heroes=False):
+def check_mode(heroes, execute):
+    if heroes and execute:
+        raise ValueError("the execute phase requires the base talents")
+
+
+def actions(branch, heroes=False, execute=False):
+    check_mode(heroes, execute)
     if branch not in BRANCHES:
         raise ValueError("unknown branch")
     allowed = ATTACKS + (("thunder_clap",) if heroes and branch == "thane" else ())
+    if execute:
+        allowed += ("execute",)
     with (ROOT / "apl.tsv").open() as stream:
         for r in csv.DictReader(stream, delimiter="\t"):
             if r["spec"] == "72" and r["list"] == branch and r["action"] in allowed:
@@ -76,7 +86,7 @@ HANDS = ("auto_attack_mh", "auto_attack_oh")
 CASES = [(p, b) for p in PROFILES for b in BRANCHES]
 
 
-def actor(profile, branch, heroes=False):
+def actor(profile, branch, heroes=False, execute=False):
     race, stats, weapons = PROFILES[profile]
 
     def entries(tree):
@@ -105,8 +115,11 @@ def actor(profile, branch, heroes=False):
         "actions.precombat=snapshot_stats",
         "actions.precombat+=/berserker_stance,toggle=on",
         "actions=auto_attack,sync_weapons=1",
-        *(f"actions+=/{a}" for a in actions(branch, heroes)),
+        *(f"actions+=/{a}" for a in actions(branch, heroes, execute)),
     ]
+    if execute:
+        # This is an option on the enemy, not on the active warrior.
+        lines.extend(["enemy=execute_target_15", "enemy_fixed_health_percentage=15"])
     return "\n".join(lines) + "\n"
 
 
@@ -213,7 +226,28 @@ def verify_actor(p, profile, branch, heroes=False):
     return uptime
 
 
-def reference(report, profile, branch, n, seconds, heroes=False):
+def verify_execute(parent):
+    # sc_warrior.cpp execute_fury_t. Background children carry the hits,
+    # while num_executes on the 5308 parent counts the decisions.
+    check(parent, id=5308)
+    children = parent["children"]
+    hits = {hit["name"]: hit for hit in children}
+    if len(children) != 2 or set(hits) != {"execute_mainhand", "execute_offhand"}:
+        raise ValueError("unexpected Execute hands")
+    check(hits["execute_mainhand"], id=280849)
+    check(hits["execute_offhand"], id=163558)
+    if not (
+        parent["num_executes"]["mean"] > 0
+        and all(hit["compound_amount"] > 0 for hit in children)
+        and isclose(
+            sum(hit["compound_amount"] for hit in children), parent["compound_amount"]
+        )
+    ):
+        raise ValueError("invalid Execute damage or cast count")
+
+
+def reference(report, profile, branch, n, seconds, heroes=False, execute=False):
+    check_mode(heroes, execute)
     check(report, git_revision="18428cd", no_networking=True)
     s = report["sim"]
     check(s["options"], **settings(n, seconds))
@@ -224,6 +258,8 @@ def reference(report, profile, branch, n, seconds, heroes=False):
         raise ValueError("unexpected raid modifiers")
     (target,) = s["targets"]
     check(target, level=93)
+    if execute:
+        check(target, name="execute_target_15")
     check(target["collected_data"]["buffed_stats"]["stats"], armor=1470)
     (p,) = s["players"]
     uptime = verify_actor(p, profile, branch, heroes)
@@ -242,10 +278,18 @@ def reference(report, profile, branch, n, seconds, heroes=False):
         available.remove("whirlwind")
     if heroes:
         available.add("slayers_strike" if branch == "slayer" else "thunder_clap")
+    if execute:
+        available.add("execute")
+        # SimC omits unused actions. Slayer can spend all rage on Execute
+        # without casting Rampage. The total must still reconcile below.
+        if branch == "slayer" and "rampage" not in by_name:
+            available.remove("rampage")
     if set(by_name) != available | {"berserker_stance", "bloodthirst_heal"} or len(
         by_name
     ) != len(p["stats"]):
         raise ValueError("unexpected action set")
+    if execute:
+        verify_execute(by_name["execute"])
     if not isclose(
         sum(by_name[a]["compound_amount"] for a in available) / seconds, mean
     ):
@@ -263,7 +307,10 @@ def reference(report, profile, branch, n, seconds, heroes=False):
                 by_name[child] = proc
                 damage[child] = proc["compound_amount"]
                 damage[parent] -= damage[child]
-    for name in HANDS + ATTACKS + (HERO_ATTACKS if heroes else ()):
+    additional = HERO_ATTACKS if heroes else ()
+    if execute:
+        additional = ("execute",)
+    for name in HANDS + ATTACKS + additional:
         amount = damage.get(name, 0.0)
         count = by_name[name]["num_executes"]["mean"] if name in damage else 0.0
         if not (0 <= amount < float("inf") and 0 <= count < float("inf")):
@@ -273,7 +320,8 @@ def reference(report, profile, branch, n, seconds, heroes=False):
     return values
 
 
-def predictions(stream, heroes=False):
+def predictions(stream, heroes=False, execute=False):
+    check_mode(heroes, execute)
     reader = csv.DictReader(stream)
     names = reader.fieldnames or []
     if len(set(names)) != len(names) or not {"profile", "branch", "dps"}.issubset(
@@ -285,6 +333,8 @@ def predictions(stream, heroes=False):
         key = row["profile"], row["branch"]
         if row.get("heroes", "0") != str(int(heroes)):
             raise ValueError(f"hero mode mismatch for {key}")
+        if row.get("execute_phase", "0") != str(int(execute)):
+            raise ValueError(f"execute phase mismatch for {key}")
         dps = float(row["dps"] or "nan")
         if key not in CASES or key in results or not isfinite(dps) or dps <= 0:
             raise ValueError(f"invalid prediction for {key}")
@@ -294,14 +344,21 @@ def predictions(stream, heroes=False):
     return results
 
 
-def compare(expected, binary, n, seconds, heroes=False):
+def compare(expected, binary, n, seconds, heroes=False, execute=False):
+    check_mode(heroes, execute)
     with binary.open("rb") as f:
         if file_digest(f, "sha256").hexdigest() != PIN:
             raise ValueError("expected the pinned M70 executable")
     for profile, branch in CASES:
-        text = actor(profile, branch, heroes)
+        text = actor(profile, branch, heroes, execute)
         observed = reference(
-            native(binary, text, n, seconds), profile, branch, n, seconds, heroes
+            native(binary, text, n, seconds),
+            profile,
+            branch,
+            n,
+            seconds,
+            heroes,
+            execute,
         )
         dps = expected[profile, branch]
         yield dict(
@@ -315,6 +372,7 @@ def compare(expected, binary, n, seconds, heroes=False):
             seed=SEED,
             actor_sha256=sha256(text.encode()).hexdigest(),
             **({"heroes": 1} if heroes else {}),
+            **({"execute_phase": 1} if execute else {}),
         )
 
 
@@ -322,7 +380,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("predictions", type=Path)
     parser.add_argument("--simc", type=Path, default=SIMC)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--execute",
+        action="store_true",
+        help="Require execute_phase=1 at fixed 15%% target health",
+    )
+    mode.add_argument(
         "--heroes", action="store_true", help="Require a hero prediction set"
     )
     parser.add_argument("--iterations", type=int, default=300)
@@ -331,10 +395,15 @@ if __name__ == "__main__":
     if args.iterations < 2 or not 900 <= args.seconds <= 1800:
         parser.error("need at least two iterations, 900–1800 seconds")
     with args.predictions.open() as f:
-        expected = predictions(f, args.heroes)
+        expected = predictions(f, args.heroes, args.execute)
     rows = list(
         compare(
-            expected, args.simc.resolve(), args.iterations, args.seconds, args.heroes
+            expected,
+            args.simc.resolve(),
+            args.iterations,
+            args.seconds,
+            args.heroes,
+            args.execute,
         )
     )
     out = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator="\n")
