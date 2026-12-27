@@ -22,7 +22,7 @@ import {
 import limits from "../data/wow/auction-enhancements/equipment-limits.json" with { type: "json" };
 import db from "../tests/auction/completion/fixtures/role-equipment-m57.json" with { type: "json" };
 
-const budgetCopper = 12500000;
+export const budgetCopper = 12500000;
 const fixtures = "tests/auction/completion/fixtures";
 const spec = "fury-warrior";
 const specId = 72;
@@ -92,12 +92,7 @@ function command(slotType, { itemId, contextId, bonusIds, modifiers }, q) {
   return fields.join(",");
 }
 
-function enhancement(q, v, purchase, realm, kind) {
-  const { variantKey: key, slotType: slot, auctionId, lotCostCopper: hostPrice } = purchase;
-  assert.deepEqual(
-    [q.realm, q.key, q.slot, q.auctionId, q.hostPrice, q.kind, q.sockets, q.socket],
-    [realm, key, slot, auctionId, hostPrice, kind, v.enhancements.socketCount, kind === "gem" ? 0 : -1],
-  );
+export function enhancementOptions(v) {
   const options = resolveExactEnhancements(
     {
       ...v,
@@ -109,6 +104,16 @@ function enhancement(q, v, purchase, realm, kind) {
     { level: 90, faction: "ALLIANCE" },
   );
   assert.ok(options.verified, "unknown enhancement metadata");
+  return options;
+}
+
+function enhancement(q, v, purchase, realm, kind) {
+  const { variantKey: key, slotType: slot, auctionId, lotCostCopper: hostPrice } = purchase;
+  assert.deepEqual(
+    [q.realm, q.key, q.slot, q.auctionId, q.hostPrice, q.kind, q.sockets, q.socket],
+    [realm, key, slot, auctionId, hostPrice, kind, v.enhancements.socketCount, kind === "gem" ? 0 : -1],
+  );
+  const options = enhancementOptions(v);
   const choices = kind === "gem" ? options.gemChoices[q.socket] : options.enchantChoices;
   const choice = choices?.find(
     (c) => c.kind === kind && c.simulationId === q.simulationId && c.consumableItemId === q.itemId,
@@ -199,7 +204,7 @@ export function furyReceiptChecker(market, prices, records, native) {
   };
 }
 
-function replay(pages, folder) {
+export function replay(pages, folder, inspect) {
   const inputs = ["extra", "upgrades"].flatMap((source, i) => {
     const rows = JSON.parse(readFileSync(join(folder, source + ".json")));
     assert.equal(rows.length, i === 0 ? 649 : 64);
@@ -215,10 +220,12 @@ function replay(pages, folder) {
     const native = nativeIndex(pages, snapshot);
     for (const [realm, market] of region.realms) {
       const check = furyReceiptChecker(market, region.prices, records, native);
+      const compare = inspect?.({ snapshot, market, prices: region.prices, records, native });
       for (const { source, index, row } of inputs)
         if (row.realm === realm) {
           try {
-            verified.push({ snapshot, source, index, receipt: hash("sha256", JSON.stringify(row)), ...check(row) });
+            const receipt = { snapshot, source, index, receipt: hash("sha256", JSON.stringify(row)), ...check(row) };
+            verified.push(compare ? compare(row, receipt) : receipt);
           } catch (error) {
             throw new Error(source + "[" + index + "] " + error.message, { cause: error });
           }
