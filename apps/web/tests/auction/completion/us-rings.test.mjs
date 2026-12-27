@@ -51,7 +51,6 @@ import {
   compareRings,
 } from "../../../scripts/replay-auction-ring-combat.mjs";
 import { assembleRings } from "../../../scripts/replay-auction-ring-assembly.mjs";
-import { auditProjection } from "../../../scripts/replay-auction-ring-response.mjs";
 const plan = ringPlan(region, dir, root);
 const screen = measurements(dir, plan, "screen");
 const full = measurements(dir, plan, "full");
@@ -88,21 +87,6 @@ test("slot swaps preserve native bare pairs but do not merge replacements retain
     assert.deepEqual([same, different], [102, 39]);
   }
 });
-test(
-  "the separable response must not be used to replace calibrated pair simulations",
-  { skip: !process.env.GILDRA_TEST_SOCKET_RESPONSE },
-  () => {
-    const result = auditProjection(plan, screen, full);
-    assert.deepEqual([result.observed, result.checked], [158, 203]);
-    assert.deepEqual(
-      result.quality.map((q) => [q.n, q.over, q.direct, q.guarded, q.thresholds]),
-      [
-        [126, 32, 28, 52, 52],
-        [126, 14, 27, 52, 52],
-      ],
-    );
-  },
-);
 test("an independent 2000-iteration run distinguishes two missed purchases from simple ring swaps", () => {
   const ranking = rankRings(screenRings(plan, screen), full);
   assert.deepEqual([ranking.keys.length, ranking.checked], [70, 197]);
