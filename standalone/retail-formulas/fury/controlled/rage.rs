@@ -1148,6 +1148,13 @@ impl Fighter<'_> {
         // The opening swing and Charge precede Ancestral Call at t=0.
         // Subsequent events use the selected rating until its expiry.
         let mut haste_offset = 0;
+        if THANE {
+            if let Some(multiplier) = hero.as_deref().unwrap().darkness_at(now) {
+                mask = 1;
+                haste_offset = 1;
+                vers = multiplier;
+            }
+        }
         if let (Some(call), Some(stat)) = (&p.ancestral, self.ancestral_stat) {
             if w.encounter_end > crate::maghar::COOLDOWN_MS || !w.phase.in_melee {
                 return Err(Error::Unsupported);
@@ -1211,11 +1218,14 @@ impl Fighter<'_> {
                 .frenzy
                 .as_ref()
                 .is_some_and(|s| s.next_application() == Some(now));
-        let mut eligible =
-            (self.ritual.is_some() || p.lining.is_some() || p.hunt.is_some() || p.gaze.is_some())
-                && (self.deadlines.bleed == now
-                    || self.rotation.dot.as_ref().and_then(|d| d.next_tick()) == Some(now)
-                    || stack_event);
+        let mut eligible = (THANE
+            || self.ritual.is_some()
+            || p.lining.is_some()
+            || p.hunt.is_some()
+            || p.gaze.is_some())
+            && (self.deadlines.bleed == now
+                || self.rotation.dot.as_ref().and_then(|d| d.next_tick()) == Some(now)
+                || stack_event);
         let mut weapon_event = stack_event
             || self.pending.next_event() == Some(now)
             || (self.storm.active() && self.deadlines.storm == now);
@@ -1959,7 +1969,7 @@ impl Fighter<'_> {
             self.gain(p.gain[family] * if empowered { p.ability_bonus } else { 1. });
         }
         if THANE && special {
-            let result = hero.unwrap().resolve(
+            let result = hero.as_deref_mut().unwrap().resolve(
                 now,
                 before_cast,
                 empowered,
@@ -2253,6 +2263,22 @@ impl Fighter<'_> {
                 self.update_speed(now)?;
             }
         }
+        let darkness_end = if THANE {
+            let hero = hero.unwrap();
+            if (landed
+                || direct
+                || eligible
+                || self.execute.procs != before.3
+                || self.rotation.reck_until != before.4)
+                && hero.attempt_darkness(now)?
+            {
+                self.speed.gear = 1;
+                self.update_speed(now)?;
+            }
+            hero.expiry(now)
+        } else {
+            Ms::MAX
+        };
         // The action pass already ran. A late haste proc can truncate the
         // final millisecond of a queued cooldown (MID1, seed 7700782,
         // trial 8418). Wake on the next tick without moving the cooldown.
@@ -2294,7 +2320,8 @@ impl Fighter<'_> {
             .min(self.deadlines.speed)
             .min(self.deadlines.bleed)
             .min(self.deadlines.storm)
-            .min(self.deadlines.poison);
+            .min(self.deadlines.poison)
+            .min(darkness_end);
         let event = self.rotation.finish(now, w, next)?;
         let until = event.unwrap_or(w.end).min(w.end);
         if focus > 0 {

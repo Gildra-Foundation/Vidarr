@@ -109,6 +109,22 @@ impl Thane {
         Battle::prepare(&self.0, self.prepare(gear, Buffs::FULL)?)
     }
 
+    /// Only for the held 251883 at level 133. M70 grants one rating
+    /// in each secondary stat, unlike the tooltip's highest-stat text.
+    pub fn battle_with_darkness(&self, gear: Equipment) -> Result<Battle, Error> {
+        let mut battle = self.battle(gear)?;
+        let mut active = gear;
+        for rating in &mut active.ratings {
+            *rating = rating.checked_add(1).ok_or(Error::Overflow)?;
+        }
+        battle.enable_darkness(
+            &self.0,
+            self.prepare(gear, Buffs::FULL)?,
+            self.prepare(active, Buffs::FULL)?,
+        )?;
+        Ok(battle)
+    }
+
     pub fn prepare(&self, gear: Equipment, buffs: Buffs) -> Result<Snapshot, Error> {
         for hand in gear.hands {
             if !(1_000..=6_000).contains(&hand.speed_ms)

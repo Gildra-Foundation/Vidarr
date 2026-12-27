@@ -25,6 +25,11 @@ fn main() {
     let actor = Thane::from_profile(&text).expect("unsupported profile");
     let seed = args.next().expect("seed").parse().unwrap();
     let n: u64 = args.next().expect("trials").parse().unwrap();
+    let darkness = match args.next().as_deref() {
+        None => false,
+        Some("--looming-darkness") => true,
+        _ => panic!("unsupported trinket"),
+    };
     assert!(args.next().is_none() && n >= 2);
     let control = Encounter::new(vec![Phase {
         duration: 120000,
@@ -37,7 +42,15 @@ fn main() {
         let line = row.unwrap();
         let mut fields = line.split_whitespace();
         assert_eq!(fields.next(), Some("full"));
-        let battle = actor.battle(thane_common::equipment(fields)).unwrap();
+        let gear = thane_common::equipment(fields);
+        let battle = if darkness {
+            actor.battle_with_darkness(gear)
+        } else {
+            actor.battle(gear)
+        }
+        .unwrap();
+        let mut procs = 0u64;
+        let mut uptime = 0u64;
         let mut damage = Damage::default();
         let mut dps = Accumulator::default();
         let mut casts = BTreeMap::<_, u64>::new();
@@ -49,6 +62,10 @@ fn main() {
             damage.total = 0.;
             control.run(&mut player, &mut damage).unwrap();
             dps.push(damage.total / 120.).unwrap();
+            if let Some((count, time)) = player.darkness() {
+                procs += u64::from(count);
+                uptime += time;
+            }
             let base = player.fighter();
             spent += base.gained - base.rage;
             rage += base.gained;
@@ -70,6 +87,13 @@ fn main() {
         }
         for (name, amount) in [("gained", rage), ("spent", spent), ("overflow", overflow)] {
             println!("rage {name} {:.8}", amount / scale);
+        }
+        if darkness {
+            println!(
+                "darkness {} {}",
+                procs as f64 / scale,
+                uptime as f64 / scale
+            );
         }
         println!("total {} {} {}", total.mean, total.se, total.count);
     }

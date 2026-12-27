@@ -57,6 +57,7 @@ pub struct Battle {
 }
 
 struct Rules {
+    darkness: Option<f64>,
     lightning: f64,
     lightning_critical: f64,
     chance: f64,
@@ -165,6 +166,7 @@ impl Battle {
             * (1. + build.raw(136069, 1) / 100.);
         let burst = spell(437121).ok_or(PrepareError::Entry)?;
         let rules = Rules {
+            darkness: None,
             lightning,
             // Conductivity #2 amplifies only the critical damage bonus.
             lightning_critical: 1. + build.raw(136069, 2) / 100.,
@@ -196,12 +198,47 @@ impl Battle {
         };
         Ok(Self { base, rules })
     }
+    pub(crate) fn enable_darkness(
+        &mut self,
+        build: &Fury,
+        normal: Snapshot,
+        mut active: Snapshot,
+    ) -> Result<(), PrepareError> {
+        // All damage sources use the same versatility ratio. Do not bake
+        // it into the precomputed strikes a second time.
+        let ratio = (1. + active.combat.versatility) / (1. + normal.combat.versatility);
+        active.combat.versatility = normal.combat.versatility;
+        let boosted = Self::prepare(build, active)?.base;
+        let clock = self.base.speed.as_mut().ok_or(PrepareError::Entry)?;
+        clock.gear_offset = clock.clocks.len();
+        clock
+            .clocks
+            .extend(boosted.speed.ok_or(PrepareError::Entry)?.clocks);
+        self.base
+            .rating_profiles
+            .push(Some(Box::new(plate::RatingProfile {
+                common: boosted.common,
+                mastery: boosted.mastery,
+                bleeds: boosted.bleeds,
+                odyn: boosted.odyn,
+            })));
+        self.rules.darkness = Some(ratio);
+        Ok(())
+    }
+
     pub fn start(&self, seed: u64, trial: u64, trace: bool) -> Player<'_> {
         Player {
             base: self.base.start(seed, trial),
             hero: State {
                 rules: &self.rules,
                 trace: trace.then(Vec::new),
+                darkness: self.rules.darkness.map(|_| Darkness {
+                    timer: Default::default(),
+                    rng: Stream::new(seed ^ 1253327, trial),
+                    end: 0,
+                    procs: 0,
+                    uptime: 0,
+                }),
                 scent: 0,
                 scent_end: 0,
                 drinker_end: 0,
@@ -219,6 +256,9 @@ pub struct Player<'a> {
 }
 
 impl Player<'_> {
+    pub fn darkness(&self) -> Option<(u32, Ms)> {
+        self.hero.darkness.as_ref().map(|d| (d.procs, d.uptime))
+    }
     pub fn trace(&self) -> Option<&[Decision]> {
         self.hero.trace.as_deref()
     }
@@ -255,7 +295,16 @@ pub struct Decision {
     pub rage: f64,
 }
 
+struct Darkness {
+    timer: retail_combat::rppm::RealPpm,
+    rng: Stream,
+    end: Ms,
+    procs: u32,
+    uptime: Ms,
+}
+
 pub(super) struct State<'a> {
+    darkness: Option<Darkness>,
     rules: &'a Rules,
     trace: Option<Vec<Decision>>,
     scent: u16,
@@ -291,6 +340,33 @@ pub(super) struct Outcome {
 }
 
 impl State<'_> {
+    pub fn darkness_at(&self, now: Ms) -> Option<f64> {
+        self.rules
+            .darkness
+            .filter(|_| now < self.darkness.as_ref().unwrap().end)
+    }
+    pub fn expiry(&self, now: Ms) -> Ms {
+        self.darkness
+            .as_ref()
+            .filter(|d| now < d.end)
+            .map_or(Ms::MAX, |d| d.end)
+    }
+    pub fn attempt_darkness(&mut self, now: Ms) -> Result<bool, Error> {
+        let Some(d) = self.darkness.as_mut() else {
+            return Ok(false);
+        };
+        // SimC 18428cd driver 1253327, trigger 1253325 on held item
+        // 251883 at ilvl 133. Reapplication refreshes, never stacks.
+        if d.timer.attempt(now, 2., 0, true, |p| d.rng.roll(p))? {
+            d.procs += 1;
+            let until = (now + 10_000).min(120_000);
+            d.uptime += until - d.end.max(now);
+            d.end = until;
+            return Ok(true);
+        }
+        Ok(false)
+    }
+
     pub fn inputs(&self, now: Ms, slots: &mut [f64]) {
         slots[4] = f64::from(self.rules.deep_wounds);
         slots[6] = f64::from(self.rules.wrath);
