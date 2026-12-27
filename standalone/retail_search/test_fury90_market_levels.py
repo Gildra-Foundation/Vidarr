@@ -1,5 +1,9 @@
 """Small synthetic rule checks. The integration replay requires three addon archives."""
 
+import csv
+import gzip
+from pathlib import Path
+import tempfile
 import unittest
 
 from .fury90_market_levels import (
@@ -9,6 +13,7 @@ from .fury90_market_levels import (
     prepare,
     request,
     underflow,
+    write_disputes,
 )
 
 
@@ -70,3 +75,65 @@ class LevelAudit(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "review rejected equipment"):
             measure(*batch, ["lvl"], self.db)
+
+    def test_only_disputes_are_exported_and_joined_to_lots(self):
+        record = {"snapshot": "s", "realm": 1}
+        counts = {"eligible": 3}
+        columns = ["a", "b", "c"]
+        raw = dict(
+            record,
+            admitted=[],
+            counts=dict(outsideGearCatalog=0, equip_requirements_unverified=0),
+        )
+        batch = prepare(
+            raw,
+            dict(record, candidates=[], counts=counts),
+            dict(record, requirements=[], excluded={}),
+            {},
+        )
+        common = dict(
+            request(dict(itemId=1, bonusIds=[101], modifiers=[]), dict(ilevel=80)),
+            eligible=True,
+            source=dict(
+                key="auction:v",
+                lot=[3, 100, 1],
+                slots=["HEAD"],
+                change=dict(contextId=22, modifiers=[]),
+            ),
+        )
+        batch[1].extend(
+            [
+                dict(common, a=80, b=80, c=80),
+                dict(common, a=564, b=564, c=564),
+                dict(common, a=81, b=82, c=80),
+            ]
+        )
+        summary, details = measure(*batch, columns, self.db)
+        self.assertEqual(
+            (summary["exact"], summary["curve92181"], summary["other"]), (1, 1, 1)
+        )
+        with tempfile.TemporaryDirectory() as root:
+            a, b = Path(root) / "a.gz", Path(root) / "b.gz"
+            write_disputes(a, details)
+            write_disputes(b, details)
+            self.assertEqual(a.read_bytes(), b.read_bytes())
+            with gzip.open(a, "rt") as handle:
+                (lot,) = csv.DictReader(handle)
+            self.assertEqual(
+                [
+                    lot[k]
+                    for k in (
+                        "snapshot",
+                        "realm",
+                        "auction",
+                        "variantKey",
+                        "contextId",
+                        "drop",
+                        "native",
+                        *columns,
+                    )
+                ],
+                ["s", "1", "3", "auction:v", "22", "", "80", "81", "82", "80"],
+            )
+            with self.assertRaisesRegex(ValueError, "duplicate disputed auction"):
+                write_disputes(b, details * 2)

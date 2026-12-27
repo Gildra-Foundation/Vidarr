@@ -2,7 +2,9 @@
 
 import argparse
 import csv
+import gzip
 from hashlib import sha256
+import io
 import json
 from math import floor
 from pathlib import Path
@@ -118,11 +120,14 @@ def prepare(market, eligible, extra, meta):
         or not all(v["restrictions"][0] > 0 for v in req)
     ):
         raise ValueError("unaccounted catalog restriction")
-    valid = {v["key"] for v in eligible["candidates"]}
+    valid = {
+        (v["key"], tuple(lot)) for v in eligible["candidates"] for lot in v["lots"]
+    }
     rows = [
         dict(
             request(v["change"], meta[json.dumps(v["change"])]),
-            eligible=v["key"] in valid,
+            eligible=(v["key"], tuple(v["lot"])) in valid,
+            source=v,
         )
         for v in market["admitted"]
     ]
@@ -155,7 +160,42 @@ def prepare(market, eligible, extra, meta):
     )
 
 
+def disputed_lot(record, row, columns):
+    src = row["source"]
+    auction, price, quantity = src["lot"]
+    change = src["change"]
+    return dict(
+        snapshot=record["snapshot"],
+        realm=record["realm"],
+        auction=auction,
+        variantKey=src["key"],
+        itemId=row["item"],
+        contextId=change["contextId"],
+        bonusIds="/".join(map(str, row["bonuses"])),
+        modifiers="/".join(f"{m['type']}={m['value']}" for m in change["modifiers"]),
+        drop=row["drop"],
+        tuning=row["tuning"],
+        slots="/".join(src["slots"]),
+        priceCopper=price,
+        quantity=quantity,
+        native=row["native"]["ilevel"],
+        **{k: row[k] for k in columns},
+    )
+
+
+def write_disputes(path, lots):
+    if len({(r["snapshot"], r["realm"], r["auction"]) for r in lots}) != len(lots):
+        raise ValueError("duplicate disputed auction")
+    with path.open("wb") as target, gzip.GzipFile(
+        filename="", mode="wb", fileobj=target, mtime=0
+    ) as compressed, io.TextIOWrapper(compressed, encoding="utf-8", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=lots[0].keys(), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(lots)
+
+
 def measure(record, rows, counts, columns, db):
+    disputes = []
     for row in rows:
         values = [row[k] for k in columns]
         high = max(values)
@@ -188,16 +228,17 @@ def measure(record, rows, counts, columns, db):
                 record["curve92181"] += 1
                 record["maxCurveNative"] = max(record["maxCurveNative"], level)
             else:
-                record["other"] += 1
+                disputes.append(disputed_lot(record, row, columns))
                 record["otherDropMissing"] += row["drop"] is None
                 record["addonDrift"] += len(set(values)) > 1
                 record["maxOtherNative"] = max(record["maxOtherNative"], level)
                 record["maxOtherAddon"] = max(record["maxOtherAddon"], high)
+    record["other"] = len(disputes)
     if record["eligible"] != counts["eligible"] or record["underflow"] + record[
         "tuningGap"
     ] != counts.get("unresolved", 0):
         raise ValueError("missing lots")
-    return record
+    return record, disputes
 
 
 def audit(folder, inputs, bonuses):
@@ -221,7 +262,10 @@ def audit(folder, inputs, bonuses):
     ]
     all_rows = [r for _, batch, _ in batches for r in batch]
     columns = [replay(all_rows, inputs, *b) for b in BUILDS]
-    rows = [measure(*batch, columns, db) for batch in batches]
+    rows, disputes = zip(*(measure(*batch, columns, db) for batch in batches))
+    write_disputes(
+        folder / "level-disputes.csv.gz", [lot for group in disputes for lot in group]
+    )
     with (folder / "level-risk.csv").open("w", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()

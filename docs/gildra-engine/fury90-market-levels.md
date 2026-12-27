@@ -13,6 +13,10 @@
 
 Сверка не проверяет подсказки клиента Blizzard, достоверность отсутствующего уровня выпадения, эффекты, DPS и выгодность сочетаний предметов. Более низкий уровень сам по себе не исключает прирост DPS.
 
+## Поиск спорного лота
+
+[Архив CSV](fury90-market-levels-disputed.csv.gz) содержит 6 985 строк из колонки `other` и 4 285 разных `variantKey`. Для всех строк проверено совпадение ID предмета, контекста, бонусов, модификаторов, цены и количества с исходным аукционом. Ключ строки — `snapshot`, `realm` и `auction`. В файле `apps/web/tests/auction/completion/fixtures/<snapshot>/<realm>.json.gz` номер `auction` соответствует полю `auctions[].id`. Ключ варианта может повторяться у разных продавцов и на разных снимках. Слоты, бонусы и модификаторы разделены знаком `/`. Пустые `drop` или `tuning` означают отсутствие модификатора. В колонке `native` указан уровень M70, в трёх колонках `tsm` — уровни версий LibBonusId.
+
 ## Воспроизведение
 
 Из корня репозитория после [подготовки M82](fury90-market.md). В `D` остаются файлы raw, metadata и eligible в формате JSONL. Для `inputs` подготовить три ревизии Lua и таблицу масштабирования по [инструкции M68](../../standalone/retail_search/market_drop_check.py) с cbor2 6.3.0 и lupa 2.9. Таблица бонусов берётся из SimC `18428cd3902412abc8ee274d19567d603e674e66`. Входные JSONL, обе таблицы SimC и исходники с данными аддона проверяются по SHA-256.
@@ -25,4 +29,5 @@ cd ../../standalone
 python3 -m unittest retail_search.test_fury90_market_levels retail_search.test_fury90_market
 python3 -m retail_search.fury90_market_levels "$D" "$inputs" "$W/m70/simc/engine/dbc/generated/item_bonus.inc"
 cmp "$D/level-risk.csv" ../docs/gildra-engine/fury90-market-levels.csv
+cmp "$D/level-disputes.csv.gz" ../docs/gildra-engine/fury90-market-levels-disputed.csv.gz
 ```
