@@ -27,7 +27,7 @@ def retained(line, changes):
     )
 
 
-def score(exe, actor, lines, trials, workers, active=True):
+def score(exe, actor, lines, trials, workers, active=True, *, bloodlust=False):
     unique = dict.fromkeys(lines)
     data = subprocess.run(
         [
@@ -37,6 +37,7 @@ def score(exe, actor, lines, trials, workers, active=True):
             "171301",
             "--native",
             "120",
+            *(["--bloodlust-ms", "0"] if bloodlust else []),
             "--market-effects" if active else "--plate-stats",
             actor,
         ],
@@ -54,7 +55,7 @@ def score(exe, actor, lines, trials, workers, active=True):
     return [scores[line] for line in lines]
 
 
-def run(exe, root, out, trials, workers, active=True):
+def run(exe, root, out, trials, workers, active=True, *, bloodlust=False):
     start = time.monotonic()
     out.mkdir(exist_ok=True, parents=True)
     actor = out / "actor.simc"
@@ -75,7 +76,9 @@ def run(exe, root, out, trials, workers, active=True):
         add(cmd, [(row[3], row[1])])
         rows.append((cmd, row))
     prepared = time.monotonic()
-    dps = score(exe, actor, list(lines.values()), trials, workers, active)
+    dps = score(
+        exe, actor, list(lines.values()), trials, workers, active, bloodlust=bloodlust
+    )
     scores = dict(zip(lines, dps, strict=True))
     with (out / "rank.jsonl").open("w") as f:
         for cmd, row in rows:
@@ -99,4 +102,5 @@ if __name__ == "__main__":
     p.add_argument("--trials", type=int, default=80)
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--bare", action="store_false", dest="active")
+    p.add_argument("--bloodlust", action="store_true")
     run(**vars(p.parse_args()))
