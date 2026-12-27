@@ -23,20 +23,19 @@ pub(super) struct Clock {
     rate: f64,
 }
 impl Clock {
-    pub fn prepare(speed: f64, build: &Fury) -> Self {
-        let sd = spell(29725).unwrap();
-        let execute = spell(5308).unwrap();
-        let rate = sd.real_ppm.unwrap();
-        // This profile has no tier gear, so the set modifier is inactive.
-        let rate = if build.entry(112301).is_some() {
-            rate.base * if rate.haste { speed } else { 1. }
+    /// Sudden Death and the base cooldown depend on talents, not on the
+    /// individual haste combinations in the speed table.
+    pub fn factory(build: &Fury) -> impl Fn(f64) -> Self {
+        let sd = spell(29725).unwrap().real_ppm.unwrap();
+        let base = if build.entry(112301).is_some() {
+            sd.base
         } else {
             0.
         };
-        let cd = execute.timing.cooldown_ms.unwrap() as f64 - build.raw(112279, 3);
-        Self {
+        let cd = spell(5308).unwrap().timing.cooldown_ms.unwrap() as f64 - build.raw(112279, 3);
+        move |speed| Self {
             cooldown: (cd / speed) as Ms,
-            rate,
+            rate: base * if sd.haste { speed } else { 1. },
         }
     }
 }
@@ -81,7 +80,7 @@ impl Plan {
             } else {
                 20.
             },
-            clock: Clock::prepare(1. + stats.haste, build),
+            clock: Clock::factory(build)(1. + stats.haste),
             minimum: base,
             maximum: base + extra,
             wrath_duration,

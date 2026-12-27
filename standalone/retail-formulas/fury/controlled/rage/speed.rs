@@ -51,6 +51,7 @@ fn factory(
     };
     let bt = spell(23881).unwrap().timing;
     let rb = spell(85288).unwrap().timing;
+    let execute = execute::Clock::factory(build);
     move |rate: f64| {
         let interval = |ms: Ms| (ms as f64 / rate) as Ms;
         Clock {
@@ -59,7 +60,7 @@ fn factory(
             gcd: interval(bt.gcd_ms.unwrap()).max(750),
             bt: interval(bt.cooldown_ms.unwrap()),
             rb: interval(rb.charges.unwrap().recharge_ms),
-            execute: execute::Clock::prepare(rate, build),
+            execute: execute(rate),
         }
     }
 }
@@ -123,17 +124,18 @@ impl Plan {
         } else {
             0
         };
-        let mut clocks = Vec::new();
+        let enrages = 1 + usize::from(enrage_offset > 0);
+        let euphorias = 1 + usize::from(duration.is_some());
+        let mut clocks = Vec::with_capacity(stacks * enrages * euphorias);
         let make_clock = factory(weapons, rates, build);
         let per_stack = build.raw(112275, 1) / 100.;
         let factor = |id| 1. + super::super::super::raw(id, 1) / 100.;
-        for eup in 0..=usize::from(duration.is_some()) {
-            for enr in 0..=usize::from(has(112267)) {
+        let enrage = [1., factor(184362)];
+        let euphoria = [1., factor(1270731)];
+        for &eup in &euphoria[..euphorias] {
+            for &enr in &enrage[..enrages] {
                 for count in 0..stacks {
-                    let rate = (1. + stats.haste)
-                        * (1. + per_stack * count as f64)
-                        * if enr == 1 { factor(184362) } else { 1. }
-                        * if eup == 1 { factor(1270731) } else { 1. };
+                    let rate = (1. + stats.haste) * (1. + per_stack * count as f64) * enr * eup;
                     clocks.push(make_clock(rate));
                 }
             }
