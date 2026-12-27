@@ -405,6 +405,7 @@ pub struct RagePlan {
     gaze: Option<Vec<Vec<berserk::Scale>>>,
     ulatek: Option<plate::UlatekProfile>,
     keeper: bool,
+    ancestral: Option<plate::Ancestral>,
     zuljan: Option<crate::zuljan::Equipped>,
     glove: Option<plate::Glove>,
     lining: Option<plate::Lining>,
@@ -557,6 +558,7 @@ impl RagePlan {
             glove: None,
             ulatek: None,
             keeper: false,
+            ancestral: None,
             zuljan: None,
             lining: None,
             potion: None,
@@ -746,6 +748,12 @@ impl RagePlan {
         }
     }
 
+    /// Diagnostic counterpart of SimC skip_actions=ancestral_call.
+    pub fn without_ancestral_call(mut self) -> Self {
+        self.ancestral = None;
+        self
+    }
+
     pub fn start(&self, seed: u64, trial: u64) -> Fighter<'_> {
         let mut rng = Stream::new(seed, trial);
         let swings = [0, rng.delay(50, 25, 10, self.hands[1].interval / 2)];
@@ -794,6 +802,10 @@ impl RagePlan {
                 .keeper
                 .then(|| crate::trinkets::keeper::Keeper::new(seed, trial)),
             keeper_ms: 0,
+            ancestral_stat: self
+                .ancestral
+                .as_ref()
+                .map(|a| a.choices[usize::from(Stream::new(seed ^ 274738, trial).roll(0.5))]),
             zuljan: self.zuljan.map(|z| z.start(seed, trial)),
             glove_timer: Default::default(),
             glove_rng: Stream::new(seed ^ 0x564f4944434c4157, trial),
@@ -856,6 +868,7 @@ pub struct Fighter<'a> {
     pub zuljan: Option<crate::zuljan::State>,
     pub keeper: Option<crate::trinkets::keeper::Keeper>,
     pub keeper_ms: Ms,
+    pub ancestral_stat: Option<usize>,
     glove_timer: retail_combat::rppm::RealPpm,
     glove_rng: Stream,
     contact: Option<contact::Contact>,
@@ -1044,6 +1057,30 @@ impl Actor for Fighter<'_> {
             .and_then(|a| a.rune.as_mut())
             .is_some_and(|r| r.advance(now));
         let mut vers = 1.;
+        // The opening swing and Charge precede Ancestral Call at t=0.
+        // Subsequent events use the selected rating until its expiry.
+        let mut haste_offset = 0;
+        if let (Some(call), Some(stat)) = (&p.ancestral, self.ancestral_stat) {
+            if w.encounter_end > crate::maghar::COOLDOWN_MS || !w.phase.in_melee {
+                return Err(Error::Unsupported);
+            }
+            self.rotation.temporary_crit = 0.;
+            if now > 0 && now < crate::maghar::DURATION_MS {
+                match stat {
+                    0 => self.rotation.temporary_crit = call.crit,
+                    1 => {
+                        haste_offset = if p.keeper {
+                            crate::trinkets::keeper::CAP + 1
+                        } else {
+                            1
+                        }
+                    }
+                    2 => mask |= 2,
+                    3 => vers = call.versatility,
+                    _ => return Err(Error::Unsupported),
+                }
+            }
+        }
         if let Some(rule) = &p.rite {
             let flags = |i: usize| {
                 4 * self.mid2.as_ref().map_or(0, |a| a.coord(now, i))
@@ -1096,7 +1133,7 @@ impl Actor for Fighter<'_> {
             || (self.storm.active() && self.storm.next(Ms::MAX) == now);
         self.rotation.rb.advance(now)?;
         let focus = self.keeper.as_mut().map_or(0, |k| k.stacks(now));
-        let gear = self.mid2.as_ref().map_or(focus, |a| a.coord(now, 1));
+        let gear = haste_offset + self.mid2.as_ref().map_or(focus, |a| a.coord(now, 1));
         if self.speed.next() == now || self.speed.gear != gear {
             self.speed.gear = gear;
             self.update_speed(now)?;
@@ -2071,6 +2108,15 @@ impl Actor for Fighter<'_> {
             .map_or(next, |t| t.min(next));
         let next = if p.cleave.is_some() {
             next.min(self.cleave.next())
+        } else {
+            next
+        };
+        let next = if self.ancestral_stat == Some(1) && now < crate::maghar::DURATION_MS {
+            next.min(if now == 0 {
+                1
+            } else {
+                crate::maghar::DURATION_MS
+            })
         } else {
             next
         };

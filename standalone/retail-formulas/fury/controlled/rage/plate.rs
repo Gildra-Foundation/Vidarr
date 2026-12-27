@@ -311,6 +311,26 @@ impl SlayerTalents {
             }
             plan.keeper = true;
         }
+        if let Some((raw, super::super::ProbeRace::MagharOrc)) = stats.rating_source {
+            // Other rating drivers can change the leading two at cast time.
+            // Keep these combinations on the native path until validated.
+            if plan.speed.is_none()
+                || venom
+                || ritual
+                || rite.is_some()
+                || effects.hunt.is_some()
+                || effects.trinkets.iter().any(Option::is_some)
+                || self.area_probe
+            {
+                return Err(Error::Entry);
+            }
+            plan.ancestral = Some(Ancestral {
+                choices: crate::maghar::top_two(raw)?,
+                crit: boost(stats, 0, crate::maghar::RATING)?.crit - stats.crit,
+                versatility: (1. + boost(stats, 3, crate::maghar::RATING)?.versatility)
+                    / (1. + stats.versatility),
+            });
+        }
         let rules = if rite.is_some() || ritual || venom {
             if effects.hunt.is_some()
                 || effects.trinkets.iter().any(Option::is_some)
@@ -363,7 +383,12 @@ impl SlayerTalents {
                 };
                 active = boost(active, 2, amount)?;
             }
-            if mask >= 2 && ritual {
+            if mask >= 2 && plan.ancestral.is_some() {
+                if mask > 3 || !plan.ancestral.as_ref().unwrap().choices.contains(&2) {
+                    continue;
+                }
+                active = boost(active, 2, crate::maghar::RATING)?;
+            } else if mask >= 2 && ritual {
                 if mask > 3 {
                     continue;
                 }
@@ -399,7 +424,16 @@ impl SlayerTalents {
         } else {
             1
         };
-        for mask in 1..4 * gear_states {
+        let haste_choices = if plan
+            .ancestral
+            .as_ref()
+            .is_some_and(|a| a.choices.contains(&1))
+        {
+            2
+        } else {
+            1
+        };
+        for mask in 1..4 * gear_states * haste_choices {
             if (mask & 1 != 0 && haste.is_none()) || (mask & 2 != 0 && !ritual) {
                 continue;
             }
@@ -409,10 +443,16 @@ impl SlayerTalents {
                 } else {
                     0.
                 };
+            let index = mask / 4;
+            let source = index % gear_states;
             let gear = if plan.keeper {
-                keeper::rating(mask / 4)
+                keeper::rating(source)
             } else {
-                crate::mid2::delta(1, mask / 4)
+                crate::mid2::delta(1, source)
+            } + if index >= gear_states {
+                crate::maghar::RATING
+            } else {
+                0.
             };
             let mut faster = boost(stats, 1, amount + gear)?;
             if self.build.entry(112224).is_some() {
@@ -591,6 +631,12 @@ fn boost(stats: CombatStats, index: usize, amount: f64) -> Result<CombatStats, E
     Ok(boosted)
 }
 
+pub(super) struct Ancestral {
+    pub choices: [usize; 2],
+    pub crit: f64,
+    pub versatility: f64,
+}
+
 pub(super) struct RiteProfile {
     pub ratings: [f64; 4],
     pub amount: f64,
@@ -683,4 +729,60 @@ fn same_stats_may_only_collapse_inert_plate_ids() {
     effects.venomcursed.legs = true;
     effects.arcanoweave_level = Some(331);
     assert_eq!(key(ids, effects), [0, 0, 0, 4, 0, 0, 7, 0]);
+}
+
+#[test]
+fn ancestral_call_resolves_updated_top_two_before_building_clocks() {
+    use crate::fury::controlled::ProbeRace;
+    let build =
+        SlayerTalents::from_profile(include_str!("../../../../fury-poc/inputs/MID1.simc")).unwrap();
+    let prepare = |ratings| {
+        let (stats, ap) = ProbeRace::MagharOrc
+            .stats(1000., ratings, [120.; 2])
+            .unwrap();
+        build
+            .prepare_with_effects(
+                stats,
+                ap,
+                [Weapon {
+                    speed_ms: 3600,
+                    average: 432.,
+                }; 2],
+                2300.,
+                PlateSlots([1, 2, 3, 4, 5, 6, 7, 8]),
+                EquipmentEffects {
+                    weapon_enchants: [None, Some(7983)],
+                    keeper_level: Some(keeper::LEVEL),
+                    ..Default::default()
+                },
+            )
+            .unwrap()
+    };
+    let default = prepare([751., 707., 1161., 309.]);
+    let armory = prepare([599., 976., 1174., 181.]);
+    assert_eq!(default.ancestral.as_ref().unwrap().choices, [2, 0]);
+    assert_eq!(armory.ancestral.as_ref().unwrap().choices, [2, 1]);
+    assert_eq!(
+        armory.speed.as_ref().unwrap().clocks.len(),
+        2 * default.speed.as_ref().unwrap().clocks.len()
+    );
+    let fight = retail_combat::Encounter::new(vec![retail_combat::Phase {
+        duration: 120000,
+        enemies: vec![1],
+        moving: false,
+        in_melee: true,
+    }])
+    .unwrap();
+    let mut rolled = [false; 4];
+    for trial in 0..16 {
+        let mut fighter = armory.start(8, trial);
+        rolled[fighter.ancestral_stat.unwrap()] = true;
+        assert!(fight.dps(&mut fighter).unwrap() > 0.);
+        assert!(fighter.speed.gear <= keeper::CAP);
+    }
+    assert_eq!(rolled, [false, true, true, false]);
+    assert_eq!(
+        default.without_ancestral_call().start(8, 0).ancestral_stat,
+        None
+    );
 }
