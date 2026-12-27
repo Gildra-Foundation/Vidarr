@@ -1,0 +1,14 @@
+--- a/engine/dbc/sc_item_data.cpp
++++ b/engine/dbc/sc_item_data.cpp
+@@ -257,6 +257,11 @@
+         item.parsed.data.level = as<int>(
+             util::round( curve_point_value( *item.player->dbc, offset_entry.curve_id, scaling_entry.item_level ) ) );
+       item.parsed.data.level += offset_entry.offset;
++      // Type 51 can return a pre-Midnight level (e.g. configuration 296).
++      // Era zero already supplies current levels, unlike the type 49 rule.
++      if ( scaling_entry.squish_era_id == 1 && item.parsed.drop_level > 0 )
++        item.parsed.data.level = as<int>( util::round(
++            curve_point_value( *item.player->dbc, SQUISH_CURVE_MIDNIGHT, item.parsed.data.level ) ) );
+       item.parsed.has_midnight_scaling = true;
+       // SCALE_CONFIG_2 changes item level using the drop level; it does not
+       // replace the template's required level (source ItemBonus type 51).
