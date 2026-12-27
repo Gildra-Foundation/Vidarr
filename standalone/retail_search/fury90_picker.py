@@ -25,7 +25,7 @@ def record(scope, key, plan):
         **plan.receipt(scope),
         commands=key,
         total=plan.cost,
-        enhancements=plan.enhancements.parts if plan.enhancements else ()
+        enhancements=plan.enhancements.parts if plan.enhancements else (),
     )
 
 
@@ -221,8 +221,11 @@ def run(
     *,
     overlap=False,
     pairs=None,
-    passive=False
+    passive=False,
+    refinement=200,
 ):
+    if refinement not in (200, 1000) or (refinement != 200 and not (exe and pairs)):
+        raise ValueError("extended refinement requires the joint hybrid path")
     if workers < 1 or (exe and bare) or (balance and not exe) or (pairs and bare):
         raise ValueError("workers or mode")
     start = perf_counter()
@@ -279,7 +282,9 @@ def run(
     top = shortlist(groups, first, 16)
     print("refining", len(flatten(top)), mid - ready, flush=True)
     second = (
-        predict(root, out / "second", flatten(top), exe, workers, 200, passive=policy)
+        predict(
+            root, out / "second", flatten(top), exe, workers, refinement, passive=policy
+        )
         if exe
         else ratios(
             flatten(top),
@@ -313,7 +318,7 @@ def run(
                         selected=k == winner,
                         first=first.get(k, 1),
                         second=second.get(k, 1),
-                        **{a: b for a, b in scores[k].items() if a != "commands"}
+                        **{a: b for a, b in scores[k].items() if a != "commands"},
                     ),
                 )
     end = perf_counter()
@@ -337,6 +342,7 @@ def run(
     )
     if extension:
         info["extension"] = extension
+        info["refinement"] = refinement
     (out / "run.json").write_text(json.dumps(info, indent=2) + "\n")
     print(info, flush=True)
 

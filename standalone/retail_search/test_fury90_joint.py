@@ -65,10 +65,15 @@ class JointStage(TestCase):
                     6,
                     None,
                     pairs="pairs",
+                    refinement=1000 if use_rust else 200,
                 )
                 calls = rust.call_args_list if use_rust else sim.call_args_list
                 self.assertEqual([len(c.args[2]) for c in calls], [20, 1, 16])
                 self.assertIn(pair.commands, calls[-1].args[2])
+                self.assertEqual(
+                    calls[-1].args[5] if use_rust else calls[-1].args[3],
+                    1000 if use_rust else 200,
+                )
                 self.assertEqual(len(final.call_args.args[2]), 5)
                 self.assertEqual(final.call_args.args[3], 750)
                 results = list(

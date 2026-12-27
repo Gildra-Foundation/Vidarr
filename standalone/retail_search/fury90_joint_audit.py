@@ -40,10 +40,10 @@ def read(path, n, seed):
     return rows
 
 
-def checked(folder, jobs, hybrid, second=False, policy=None):
+def checked(folder, jobs, hybrid, second=False, policy=None, refinement=200):
     if not hybrid:
         path = folder / "scores.jsonl" if second else folder / "screen/scores.jsonl"
-        native = read(path, 200 if second else 20, SCREEN_SEED)
+        native = read(path, refinement if second else 20, SCREEN_SEED)
         ratios(jobs, native)
         return native, {}
     fallback = {k: v for k, v in jobs.items() if any(p.item is None for p in v.picks)}
@@ -60,13 +60,13 @@ def checked(folder, jobs, hybrid, second=False, policy=None):
             fallback
         ):
             raise ValueError("unverified fallback transition")
-    rust = read(folder / "rust.jsonl", 200 if second else 10, None)
+    rust = read(folder / "rust.jsonl", refinement if second else 10, None)
     if rust.keys() != (jobs.keys() - fallback.keys()) | {()}:
         raise ValueError("missing or unsupported Rust job")
     path = folder / "fallback/scores.jsonl"
     if bool(fallback) != path.exists():
         raise ValueError("incorrect fallback branch")
-    native = read(path, 200 if second else 20, SCREEN_SEED) if fallback else {}
+    native = read(path, refinement if second else 20, SCREEN_SEED) if fallback else {}
     if native:
         ratios(fallback, native)
     return native, rust
@@ -217,8 +217,11 @@ def verify(root, name, exe, hybrid, *, passive=False):
     first.update(relative(a, b))
     receipt_coverage(market, groups)
     refined = shortlist(groups, first, 16)
+    refinement = info.get("refinement", 200)
+    if refinement not in (200, 1000) or (not hybrid and refinement != 200):
+        raise ValueError("unexpected refinement depth")
     second = relative(
-        *checked(folder / "second", flatten(refined), hybrid, True, policy)
+        *checked(folder / "second", flatten(refined), hybrid, True, policy, refinement)
     )
     finalists = shortlist(refined, second, 5)
     final = read(folder / "final/scores.jsonl", 750, FINAL_SEED)

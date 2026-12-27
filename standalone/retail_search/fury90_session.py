@@ -63,7 +63,10 @@ def run(
     parallel=False,
     pairs=None,
     passive=False,
+    refinement=200,
 ):
+    if refinement not in (200, 1000) or (refinement != 200 and not (exe and pairs)):
+        raise ValueError("extended refinement requires the joint hybrid path")
     if passive and not (exe and pairs):
         raise ValueError("passive checks require the joint hybrid path")
     if workers < 2:
@@ -128,6 +131,7 @@ def run(
             overlap=parallel,
             pairs=pairs,
             passive=passive,
+            refinement=refinement,
         )
         durations["to_choice_s"] = perf_counter() - start
         stage("receipts_s", exchange, proc, "verify")
@@ -155,5 +159,12 @@ if __name__ == "__main__":
         "--passive",
         action="store_true",
         help="verify inactive set and spell links before opting into Rust combat",
+    )
+    p.add_argument(
+        "--refinement",
+        type=int,
+        choices=(200, 1000),
+        default=200,
+        help="fights on each top-16 joint hybrid command before native confirmation",
     )
     run(**vars(p.parse_args()))
