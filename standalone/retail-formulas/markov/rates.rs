@@ -33,8 +33,25 @@ impl Sum {
 
 pub fn stationary<S: Ord + Copy, E: From<Error>, const N: usize>(
     origin: S,
-    mut law: impl FnMut(S) -> Result<Vec<Outcome<S, N>>, E>,
+    law: impl FnMut(S) -> Result<Vec<Outcome<S, N>>, E>,
 ) -> Result<Rates<N>, E> {
+    Ok(balance(origin, law)?.rates)
+}
+
+/// Retain the joint flow for additional rewards which cannot influence the
+/// base transition law. Each state and edge remains indexed in discovery order.
+pub struct Balance<S, const N: usize> {
+    pub rates: Rates<N>,
+    pub(crate) states: Vec<S>,
+    pub(crate) mass: Vec<f64>,
+    pub(crate) edges: Vec<(u32, u32, f64)>,
+    pub(crate) mean_seconds: f64,
+}
+
+pub fn balance<S: Ord + Copy, E: From<Error>, const N: usize>(
+    origin: S,
+    mut law: impl FnMut(S) -> Result<Vec<Outcome<S, N>>, E>,
+) -> Result<Balance<S, N>, E> {
     let mut ids = BTreeMap::from([(origin, 0u32)]);
     let mut states = vec![origin];
     let mut edges: Vec<(u32, u32, f64)> = Vec::new();
@@ -82,20 +99,19 @@ pub fn stationary<S: Ord + Copy, E: From<Error>, const N: usize>(
         means.push((seconds, rewards));
     }
     let n = states.len();
-    drop(states);
     drop(ids);
     let links = edges.iter().map(|&(i, j, p)| (i as usize, j as usize, p));
     let pi = iterative::solve(n, links)?;
     let mut incoming = vec![Sum::default(); n];
     let transitions = edges.len();
-    for (i, j, p) in edges {
+    for &(i, j, p) in &edges {
         incoming[j as usize].add(pi[i as usize] * p);
     }
     let mut mass = Sum::default();
     let mut residual = Sum::default();
     let mut duration = Sum::default();
     let mut rewards = [Sum::default(); N];
-    for ((prob, flow), (seconds, conditional)) in pi.into_iter().zip(incoming).zip(means) {
+    for ((prob, flow), (seconds, conditional)) in pi.iter().copied().zip(incoming).zip(means) {
         if !prob.is_finite() || prob < 0. {
             return Err(Error::NonUniqueOrIllConditioned.into());
         }
@@ -116,11 +132,17 @@ pub fn stationary<S: Ord + Copy, E: From<Error>, const N: usize>(
     {
         return Err(Error::NonFiniteRate.into());
     }
-    Ok(Rates {
-        states: n,
-        transitions,
-        per_second,
-        residual: residual.total,
+    Ok(Balance {
+        states,
+        mass: pi,
+        edges,
+        mean_seconds: duration.total,
+        rates: Rates {
+            states: n,
+            transitions,
+            per_second,
+            residual: residual.total,
+        },
     })
 }
 
