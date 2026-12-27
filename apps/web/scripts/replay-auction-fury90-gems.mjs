@@ -17,7 +17,7 @@ const gems = new Map(
     .trim().split("\n").map((line) => JSON.parse(line)).map((r) => [r.id, r]),
 );
 
-function choices(gear) {
+export function choices(gear) {
   assert.equal(Object.keys(gear).length, 16);
   assert.equal(catalog.build, "12.1.0.69587");
   assert.ok(catalog.simcRevision.startsWith("18428cd"));
@@ -69,7 +69,7 @@ export function quote(prices, item, quantity) {
   return exactCommodityCost(ladder, quantity);
 }
 
-function region(slots, prices) {
+export function region(slots, prices) {
   const entries = new Map(), coverage = [];
   for (const [slot, choices] of Object.entries(slots)) {
     for (const kind of ["gem", "enchant"]) {
