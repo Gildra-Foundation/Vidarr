@@ -63,7 +63,7 @@ def audit(root, out, cases):
         validate(plan, raw, json.loads(receipt), i)
 
 
-def direct(out, jobs, exe, workers, n):
+def direct(out, jobs, exe, workers, n, *, seed=171301):
     raw, owned = control()
     actor = out / "actor.simc"
     actor.write_text(raw)
@@ -81,6 +81,7 @@ def direct(out, jobs, exe, workers, n):
         bloodlust=True,
         raid="combined,skyfury",
         provisions=True,
+        seed=seed,
     )
     return dict(zip(inputs, values, strict=True))
 

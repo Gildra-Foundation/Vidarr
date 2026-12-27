@@ -119,3 +119,43 @@ class PairReceipts(TestCase):
         ):
             with self.assertRaises(ValueError):
                 validate(plan, raw, receipt | change, 2)
+
+
+class LongPairControls(TestCase):
+    def test_hash_selection_is_independent_of_error_and_overlap_not_rerun(self):
+        from .fury90_pair_long import sample
+
+        errors = {f"{i:02}": (-1) ** i * i for i in range(34)}
+        selection = sample(errors)
+        self.assertEqual(selection["22"], "both")
+        self.assertEqual(len(selection), 34)
+        errors["00"] = 120
+        self.assertEqual(
+            [k for k, v in sample(errors).items() if v != "largest"],
+            sorted(errors)[:23],
+        )
+
+    def test_compare_unique_commands_on_their_own_equipped_baselines(self):
+        from .fury90_pair_long import short
+
+        row = dict(
+            old_commands="a",
+            old_rust="90",
+            old_simc="45",
+            equipped_rust="100",
+            equipped_simc="50",
+            new_rust="",
+        )
+        self.assertEqual(short([row, row]), {"a": 0})
+        with self.assertRaises(ValueError):
+            short([row, dict(row, old_simc="40")])
+
+    def test_explicit_control_seed_reaches_rust_unchanged(self):
+        from unittest.mock import patch
+        from .fury_rank import score
+
+        with patch("retail_search.fury_rank.subprocess.run") as rust:
+            rust.return_value.stdout = "123 0 2\n"
+            for args, expected in (({}, 171301), ({"seed": 290321}, 290321)):
+                self.assertEqual(score("rage", "actor", ["one\n"], 2, 1, **args), [123])
+                self.assertEqual(rust.call_args.args[0][3], str(expected))

@@ -41,7 +41,8 @@ def score(
     *,
     bloodlust=False,
     raid=None,
-    provisions=False
+    provisions=False,
+    seed=171301,
 ):
     unique = dict.fromkeys(lines)
     data = subprocess.run(
@@ -49,7 +50,7 @@ def score(
             exe,
             str(workers),
             str(trials),
-            "171301",
+            str(seed),
             "--native",
             "120",
             *(["--bloodlust-ms", "0"] if bloodlust else []),
