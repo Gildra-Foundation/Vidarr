@@ -109,3 +109,32 @@ fn no_silent_fallback_for_missing_recklessness() {
         Failure::UnsupportedTalent(112281)
     );
 }
+
+#[test]
+fn thane_procs_are_counted_once_and_bypass_physical_armor() {
+    let extra = [(112205, 1), (117400, 1), (117413, 1), (117389, 1)];
+    let r = calc(Branch::Thane, Grid::Five, &extra, Armor::RAID_90).unwrap();
+    let bare = calc(
+        Branch::Thane,
+        Grid::Five,
+        &extra,
+        Armor {
+            effective_armor: 0.,
+            ..Armor::RAID_90
+        },
+    )
+    .unwrap();
+    close(
+        r.lightning_per_second,
+        (r.raging_blow_per_second + r.clap_per_second) * 0.325,
+    );
+    close(r.lightning_dps, bare.lightning_dps);
+    close(
+        r.dps - r.lightning_dps,
+        (bare.dps - bare.lightning_dps) * 0.70,
+    );
+    assert!(r.clap_dps > 0. && r.lightning_dps > 0.);
+    close(r.spent, 80. * r.rampage_per_second);
+    close(r.spent + r.wasted, r.refunded + r.generated);
+    assert!(calc(Branch::Slayer, Grid::Five, &extra, Armor::RAID_90).is_err());
+}

@@ -9,6 +9,7 @@ use super::{
     priority::{Action, Branch, Conditions, Priority},
     rage::{Rage, RageRules},
     rampage::Rampage,
+    thunder::{LightningStrike, ThunderClap, ThunderState},
     weapon_window::WeaponWindow,
     whirlwind::{Whirlwind, WhirlwindState},
     Fury, Strike,
@@ -33,6 +34,10 @@ pub struct RotationRates {
     pub raging_blow_dps: f64,
     pub rampage_dps: f64,
     pub whirlwind_dps: f64,
+    pub clap_dps: f64,
+    pub lightning_dps: f64,
+    pub clap_per_second: f64,
+    pub lightning_per_second: f64,
     pub bloodthirst_per_second: f64,
     pub raging_blow_per_second: f64,
     pub rampage_per_second: f64,
@@ -82,6 +87,7 @@ struct State {
     rage: Rage,
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
     bt: Ms,
+    clap: Ms,
     debt: Ms,
     enrage: u64,
     hack: u64,
@@ -101,6 +107,8 @@ struct Model {
     rb_gain: Rage,
     wrath: bool,
     physical: f64,
+    clap: Option<[ThunderClap; 2]>,
+    lightning: [LightningStrike; 2],
 }
 
 #[derive(Clone, Copy, Default)]
@@ -111,9 +119,12 @@ struct Effect {
     debt: Ms,
     hack: u64,
     returned: Rage,
+    bonus_gain: Rage,
+    lightning_damage: f64,
+    bolt: bool,
 }
 
-const TERMS: usize = 15;
+const TERMS: usize = 19;
 impl Model {
     fn choose(&self, s: State) -> Result<Option<Action>, Failure> {
         let t = &self.strikes;
@@ -132,6 +143,9 @@ impl Model {
                     Action::RagingBlow => s.debt <= t.ready_debt,
                     Action::Rampage => s.rage >= self.cost,
                     Action::Whirlwind => true,
+                    Action::ThunderClap => self
+                        .clap
+                        .is_some_and(|c| s.clap == 0 && s.rage >= c[0].cost),
                     _ => false,
                 },
             )
@@ -170,6 +184,7 @@ impl Model {
             }
             Some(Action::RagingBlow) => {
                 let damage = t.rb_mean[up]
+                    * self.lightning[up].raging_blow_multiplier
                     * if s.hack > 0 {
                         self.rampage.hack_multiplier
                     } else {
@@ -196,6 +211,9 @@ impl Model {
                         damage: self.rampage.expected_damage(),
                         enrage: 1000 * self.rampage.enrage_ms,
                         returned: Rage::from_points(outcome.refund)?,
+                        bonus_gain: Rage::default(),
+                        lightning_damage: 0.,
+                        bolt: false,
                         debt: s
                             .debt
                             .saturating_sub(u64::from(outcome.restored_charges) * t.recharge),
@@ -217,8 +235,33 @@ impl Model {
                     .sum();
                 effects[0] = Effect { damage, ..same };
             }
+            Some(Action::ThunderClap) => {
+                let clap = self.clap.ok_or(Error::Entry)?[up];
+                effects[0] = Effect {
+                    damage: clap.damage,
+                    ..same
+                };
+            }
             None => effects[0] = same,
             _ => return Err(Error::Entry.into()),
+        }
+        // A single Lightning check on the parent. Its rage, if any, belongs
+        // only to the same conditional branch as the unmitigated damage.
+        if matches!(action, Some(Action::RagingBlow | Action::ThunderClap)) {
+            let proc = self.lightning[up];
+            if proc.chance > 0. {
+                for i in 0..2 {
+                    let e = effects[i];
+                    effects[i + 2] = Effect {
+                        probability: e.probability * proc.chance,
+                        bonus_gain: proc.rage,
+                        lightning_damage: proc.damage,
+                        bolt: true,
+                        ..e
+                    };
+                    effects[i].probability *= 1. - proc.chance;
+                }
+            }
         }
         Ok(effects)
     }
@@ -232,13 +275,27 @@ impl Model {
             Some(Action::RagingBlow) => (Some(2), self.rb_gain, zero),
             Some(Action::Rampage) => (Some(3), zero, self.cost),
             Some(Action::Whirlwind) => (Some(4), self.whirlwind[0].rage, zero),
+            Some(Action::ThunderClap) => {
+                let c = self.clap.ok_or(Error::Entry)?[0];
+                (Some(15), c.rage, c.cost)
+            }
             None => (None, zero, zero),
             _ => return Err(Error::Entry.into()),
         };
         // In the restricted Thane list no filler may be legal. Compare again
         // at the first strike cooldown. A mid-gap auto grant can then be late.
+        let clap = if action == Some(Action::ThunderClap) {
+            self.clap.ok_or(Error::Entry)?[0].base_cooldown_ms
+        } else {
+            s.clap
+        };
         let delta = if index.is_none() {
-            s.bt.min(s.debt.saturating_sub(t.ready_debt))
+            let strikes = s.bt.min(s.debt.saturating_sub(t.ready_debt));
+            if s.clap > 0 && self.clap.is_some_and(|c| s.rage >= c[0].cost) {
+                strikes.min(s.clap)
+            } else {
+                strikes
+            }
         } else {
             t.gcd_ms
         };
@@ -256,7 +313,9 @@ impl Model {
             }
             let enraged = effect.enrage.min(micros) as f64 / 1e6;
             let (autos, law) = self.autos.terms(seconds, enraged)?;
-            let gain = if spend > zero { effect.returned } else { grant };
+            let gain = Rage::from_points(
+                grant.points() + effect.returned.points() + effect.bonus_gain.points(),
+            )?;
             let balance = self
                 .rage
                 .balance(s.rage, spend, gain)?
@@ -265,7 +324,9 @@ impl Model {
             rewards[0] = autos * self.physical;
             if let Some(i) = index {
                 rewards[i] = effect.damage * self.physical;
-                rewards[i + 4] = 1.;
+                rewards[if i == 15 { 16 } else { i + 4 }] = 1.;
+                rewards[17] = effect.lightning_damage;
+                rewards[18] = f64::from(effect.bolt);
             } else {
                 rewards[10] = seconds;
             }
@@ -280,7 +341,7 @@ impl Model {
                     .rage
                     .balance(balance.remaining, zero, incoming)?
                     .ok_or(Error::Stats)?;
-                rewards[11] = incoming.points() + grant.points();
+                rewards[11] = incoming.points() + grant.points() + effect.bonus_gain.points();
                 rewards[14] = balance.wasted.points() + total.wasted.points();
                 for (rage, w) in self.grid.project(total.remaining)? {
                     if w == 0. {
@@ -290,6 +351,7 @@ impl Model {
                         next: State {
                             rage,
                             bt: bt.saturating_sub(delta),
+                            clap: clap.saturating_sub(delta),
                             debt: effect.debt.saturating_sub(delta),
                             enrage: effect.enrage.saturating_sub(micros),
                             hack: effect.hack.saturating_sub(micros),
@@ -323,6 +385,12 @@ impl Fury {
                 112182 | 112185 | 112216 | 112233 | 112235 | 112240 | 112245 | 112248 | 112255
                 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276 | 112277
                 | 112292 | 112296 | 112298 | 112299 | 119112 | 134031 | 134033 => (),
+                112205 if branch == Branch::Thane => (),
+                117400 | 117413 | 117389 | 118834
+                    if branch == Branch::Thane && self.entry(117400).is_some() =>
+                {
+                    ()
+                }
                 id => return Err(Failure::UnsupportedTalent(id)),
             }
         }
@@ -375,7 +443,20 @@ impl Fury {
         for (i, delay) in ww_delay.iter_mut().enumerate() {
             *delay = u64::from(ww_terms.get(i + 3).ok_or(Error::Entry)?.delay_ms) * 1000;
         }
+        let thunder = |enraged| ThunderState {
+            enraged,
+            ..Default::default()
+        };
+        let bolt = |active| self.lightning_strikes(&stats, dps, critical, thunder(active));
+        let clap = if self.entry(112205).is_some() {
+            let cast = |active| self.thunder_clap(&stats, dps, critical, thunder(active));
+            Some([cast(false)?, cast(true)?])
+        } else {
+            None
+        };
         let model = Model {
+            lightning: [bolt(false)?, bolt(true)?],
+            clap,
             strikes,
             autos,
             rampage,
@@ -391,13 +472,23 @@ impl Fury {
             wrath: self.entry(112255).is_some(),
         };
         let r = markov::rates::stationary(State::default(), |s| model.row(s))?;
-        let [weapon_dps, bloodthirst_dps, raging_blow_dps, rampage_dps, whirlwind_dps, bloodthirst_per_second, raging_blow_per_second, rampage_per_second, whirlwind_per_second, enrage_uptime, idle_fraction, generated, spent, refunded, wasted] =
+        let [weapon_dps, bloodthirst_dps, raging_blow_dps, rampage_dps, whirlwind_dps, bloodthirst_per_second, raging_blow_per_second, rampage_per_second, whirlwind_per_second, enrage_uptime, idle_fraction, generated, spent, refunded, wasted, clap_dps, clap_per_second, lightning_dps, lightning_per_second] =
             r.per_second;
         if (generated + refunded - spent - wasted).abs() > 1e-7 {
             return Err(Failure::Chain(markov::Error::NonUniqueOrIllConditioned));
         }
         Ok(RotationRates {
-            dps: weapon_dps + bloodthirst_dps + raging_blow_dps + rampage_dps + whirlwind_dps,
+            clap_dps,
+            clap_per_second,
+            lightning_dps,
+            lightning_per_second,
+            dps: clap_dps
+                + lightning_dps
+                + weapon_dps
+                + bloodthirst_dps
+                + raging_blow_dps
+                + rampage_dps
+                + whirlwind_dps,
             states: r.states,
             transitions: r.transitions,
             residual: r.residual,
