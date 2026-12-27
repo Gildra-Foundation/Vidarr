@@ -50,3 +50,30 @@ class Gems(TestCase):
         stats[45] = 1
         with self.assertRaises(ValueError):
             verify(gear, socketed, quote([GEM]))
+
+
+class GemProbePages(TestCase):
+    def test_exact_host_coverage_and_failure_in_parallel(self):
+        from unittest.mock import patch
+        from . import fury90_gems_probe as runner
+
+        choices = list(range(230))
+
+        with patch.object(
+            runner, "probe", side_effect=lambda *args: iter(args[-1])
+        ) as probe, patch.object(runner, "verify") as verify:
+            runner.check(None, None, None, {}, choices, workers=2)
+            self.assertEqual(
+                sorted(len(call.args[-1]) for call in probe.call_args_list),
+                [38, 48, 48, 48, 48],
+            )
+            self.assertEqual(
+                sorted(
+                    (call.args for call in verify.call_args_list),
+                    key=lambda row: row[1],
+                ),
+                [({}, i, i) for i in choices],
+            )
+            probe.side_effect = lambda *args: iter(args[-1][1:])
+            with self.assertRaises(ValueError):
+                runner.check(None, None, None, {}, choices, workers=2)

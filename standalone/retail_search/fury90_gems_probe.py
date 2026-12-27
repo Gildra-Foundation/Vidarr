@@ -1,6 +1,7 @@
 """M82. Check each static offer on its actual retained host before ranking."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -99,14 +100,24 @@ def verify(base, actual, choice):
         raise ValueError(f"unverified stat or equipment change: {choice.parts}")
 
 
-def check(binary, folder, actor, gear, choices):
-    for i in range(0, len(choices), 48):
-        page = choices[i : i + 48]
+def check(binary, folder, actor, gear, choices, *, workers=1):
+    if workers < 1:
+        raise ValueError("one or more workers required")
+    pages = [choices[i : i + 48] for i in range(0, len(choices), 48)]
+
+    def validate(page):
         for c, native in zip(page, probe(binary, folder, actor, page), strict=True):
             verify(gear, native, c)
 
+    if workers == 1:
+        for page in pages:
+            validate(page)
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(validate, pages))
 
-def run(root, output=OUTPUT, *, fetch_catalog=catalog):
+
+def run(root, output=OUTPUT, *, fetch_catalog=catalog, workers=1):
     folder = root / "m82/gems"
     folder.mkdir(exist_ok=True, parents=True)
     binary = Native.ENCHANTS.executable(root)
@@ -137,7 +148,7 @@ def run(root, output=OUTPUT, *, fetch_catalog=catalog):
             )
         for v in offers(region):
             unique[v.key] = Choice((v,), v.units[0])
-    check(binary, folder, actor, gear, list(unique.values()))
+    check(binary, folder, actor, gear, list(unique.values()), workers=workers)
     print("verified single host commands", len(unique), flush=True)
     (folder / "verified.json").write_bytes(raw)
     write(output, coverage)
