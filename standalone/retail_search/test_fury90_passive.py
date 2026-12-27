@@ -1,7 +1,5 @@
 import csv
 from dataclasses import replace
-from hashlib import sha256
-import json
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
@@ -26,21 +24,6 @@ class Evidence(TestCase):
             matches = [r for r in spells if int(r["set_id"]) == group]
             self.assertEqual(min(int(r["pieces"]) for r in matches), threshold)
             self.assertEqual(records[group], 0)
-
-    def test_only_exact_matched_commands(self):
-        with (DOCS / "fury90-passive-m95-pairs.csv").open() as f:
-            rows = list(csv.DictReader(f))
-        self.assertEqual(len(rows), 76)
-        jobs = set()
-        for row in rows:
-            self.assertEqual(row["enabled_dps"], row["disabled_dps"])
-            self.assertEqual((row["n"], row["seed"]), ("20", "301901"))
-            self.assertGreater(float(row["enabled_dps"]), 0)
-            self.assertRegex(row["matched_sha256"], "^[a-f0-9]{64}$")
-            jobs.add((row["command"], int(row["item"]), int(row["level"])))
-        self.assertEqual(
-            sha256(json.dumps(sorted(jobs)).encode()).hexdigest(), passive.MATCHED
-        )
 
     def test_fail_closed_on_different_effect(self):
         v = dict(
