@@ -34,7 +34,9 @@ def node(script, output, *args):
         )
 
 
-def run(root, out, exe, workers):
+def run(root, out, exe, workers, allocations=None):
+    if allocations and not exe:
+        raise ValueError("Rust allocation replay requires a hybrid picker")
     if workers < 2:
         raise ValueError("two or more workers required")
     start = perf_counter()
@@ -55,10 +57,15 @@ def run(root, out, exe, workers):
     with ThreadPoolExecutor(max_workers=1) as pool:
         jewelry = pool.submit(stage, gems, out, out / "gem-coverage.csv")
         intake = stage(node, "replay-auction-fury90", market / "raw.jsonl")
-        metadata = stage(probe, out, market, workers - 1)
-        # M69 contributes only diagnostic match flags. Every item vector
-        # and every eligible level comes from the fresh M70 probe above.
-        links = stage(join, root, market)
+        if allocations:
+            from .fury90_fast import ownership, probe as local
+
+            metadata = stage(local, root, market, workers - 1, allocations)
+            links = stage(ownership, market)
+        else:
+            # M69 contributes only diagnostic match flags on the original M83 path.
+            metadata = stage(probe, out, market, workers - 1)
+            links = stage(join, root, market)
         select = stage(node, "select-auction-fury90", market / "eligible.jsonl", market)
         commodity = jewelry.result()
     ready = perf_counter()
@@ -72,7 +79,7 @@ def run(root, out, exe, workers):
         node, "verify-auction-fury90-gems", out / "receipts.csv", out / "m82", offers
     )
     durations = dict(
-        mode="hybrid" if exe else "native",
+        mode="allocations" if allocations else "hybrid" if exe else "native",
         workers=workers,
         read_s=intake,
         stats_s=metadata,
@@ -94,5 +101,10 @@ if __name__ == "__main__":
     for name in ("root", "out"):
         p.add_argument(name, type=lambda s: Path(s).resolve())
     p.add_argument("--exe", type=Path)
+    p.add_argument(
+        "--allocations",
+        type=Path,
+        help="Rust market_allocations with fresh SimC exceptions",
+    )
     p.add_argument("--workers", type=int, default=6)
     run(**vars(p.parse_args()))

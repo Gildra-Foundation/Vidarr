@@ -1,4 +1,4 @@
-"""Measure both raw snapshot paths and require identical decisions to prepared M82."""
+"""Measure raw snapshot paths and require identical decisions to prepared M82."""
 
 import argparse
 from hashlib import sha256
@@ -12,10 +12,10 @@ from .fury90_audit import OFFERS, read_scores, reference
 from .fury90_benchmark import peak
 from .fury_report import write
 
-MODES = (("m83", "balanced"), ("m83-reference", "reference"))
+MODES = (("m83", "hybrid"), ("m83-reference", "native"), ("m84", "allocations"))
 
 
-def execute(root, name, exe, workers):
+def execute(root, name, exe, workers, allocations=None):
     import psutil
 
     cmd = [
@@ -29,6 +29,8 @@ def execute(root, name, exe, workers):
     ]
     if exe:
         cmd.extend(["--exe", exe])
+    if allocations:
+        cmd.extend(["--allocations", allocations])
     with (root / f"{name}.rss").open("x") as rss, (root / f"{name}.log").open(
         "x"
     ) as log, subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT) as proc:
@@ -56,7 +58,7 @@ def execute(root, name, exe, workers):
 
 def verify(cold, prepared, mode):
     result = cold / "picker"
-    original = prepared / mode
+    original = prepared / ("reference" if mode == "native" else "balanced")
     if sha256((result / "offers.jsonl").read_bytes()).hexdigest() != OFFERS:
         raise ValueError("unexpected market")
 
@@ -64,19 +66,24 @@ def verify(cold, prepared, mode):
         if a.read_bytes() != b.read_bytes():
             raise ValueError(f"{a.name} changed")
 
-    for path in (
-        "market/raw.jsonl",
-        "market/eligible.jsonl",
-        "market/metadata.jsonl",
-        "gems/verified.json",
-    ):
+    for path in ("market/raw.jsonl", "gems/verified.json"):
         same(cold / "m82" / path, prepared / path)
+    base = prepared / "market"
+    check = cold / "m82/market"
+    if mode == "allocations":
+        from .fury90_fast import crosscheck, check_eligible
+
+        check_eligible(base / "eligible.jsonl", check / "eligible.jsonl")
+        crosscheck(base / "metadata.jsonl", check / "metadata.jsonl")
+    else:
+        for path in ("eligible.jsonl", "metadata.jsonl"):
+            same(check / path, base / path)
     files = ["offers.jsonl", "final/scores.jsonl", "choices.jsonl"]
-    if mode == "balanced":
+    if mode in ("hybrid", "allocations"):
         files.extend(
             ("first/rust.jsonl", "first/fallback/scores.jsonl", "second/rust.jsonl")
         )
-    elif mode == "reference":
+    elif mode == "native":
         # The split run interleaves placements and joint outfits differently.
         if read_scores(result / "screen/scores.jsonl") != reference(prepared):
             raise ValueError("cold native scores changed")
@@ -93,16 +100,16 @@ def report(root, output):
         folder = root / name
         verify(folder, root / "m82", mode)
         row = json.loads((folder / "cold.json").read_text())
+        if (
+            row["mode"] != mode
+            or (folder / "receipts.csv").read_bytes()
+            != (root / "m83/receipts.csv").read_bytes()
+        ):
+            raise ValueError("incomparable runs")
         rows.append({**row, "tree_rss_bytes": peak(root, name)})
-    hybrid, native = rows
-    if (
-        hybrid["mode"] != "hybrid"
-        or native["mode"] != "native"
-        or hybrid["workers"] != native["workers"]
-        or (root / "m83/receipts.csv").read_bytes()
-        != (root / "m83-reference/receipts.csv").read_bytes()
-    ):
-        raise ValueError("incomparable runs")
+    native = rows[1]
+    if any(v["workers"] != native["workers"] for v in rows):
+        raise ValueError("different worker counts")
     for row in rows:
         for metric in ("combat_search_s", "to_choice_s", "full_s"):
             row[metric[:-2] + "_speedup"] = native[metric] / row[metric]
@@ -123,10 +130,21 @@ if __name__ == "__main__":
     p.add_argument(
         "--exe", type=Path, help="launch both in fresh directories before reporting"
     )
+    p.add_argument(
+        "--allocations",
+        type=Path,
+        help="Rust market_allocations example for the M84 run",
+    )
     args = p.parse_args()
     if args.exe:
+        if not args.allocations:
+            p.error("--allocations is required to launch all three runs")
         for name, mode in MODES:
             execute(
-                args.root, name, args.exe if mode == "balanced" else None, args.workers
+                args.root,
+                name,
+                args.exe if mode != "native" else None,
+                args.workers,
+                args.allocations if mode == "allocations" else None,
             )
     report(args.root, args.output)
