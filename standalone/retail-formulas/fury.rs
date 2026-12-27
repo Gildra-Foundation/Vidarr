@@ -160,3 +160,4 @@ pub mod rampage;
 pub mod sustain;
 pub mod priority;
 pub mod whirlwind;
+mod weapon_window;
