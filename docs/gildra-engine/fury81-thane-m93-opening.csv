@@ -1,0 +1,11 @@
+index,simc_ms,rust_ms,simc_action,rust_action,simc_rage,rust_rage
+0,0,0,auto_attack,auto_attack,0.0,0.0
+1,0,0,charge,charge,7.6,0.0
+2,0,0,recklessness,recklessness,27.6,20.0
+3,0,0,potion,potion,77.6,70.0
+4,0,0,rampage,rampage,77.6,70.0
+5,977,978,bloodbath,bloodbath,39.0,30.7
+6,1956,1955,rampage,crushing_blow,51.0,42.7
+7,2934,2933,crushing_blow,rampage,29.5,89.2
+8,3911,3912,bloodbath,bloodbath,47.5,39.2
+9,4888,4887,rampage,rampage,76.6,68.3
