@@ -1,6 +1,6 @@
 use super::*;
 
-fn owned() -> Equipment {
+pub(in crate::fury) fn owned() -> Equipment {
     Equipment {
         strength: 277,
         armor: 404,
@@ -169,4 +169,36 @@ fn battle_requires_stationary_single_target_and_full_plate() {
     assert!(actions[5].ms.abs_diff(977) < 10);
     assert_eq!(actions[4].rage, actions[1].rage + 70.);
     assert!(actions.iter().all(|d| (0.0..=100.0).contains(&d.rage)));
+}
+
+#[test]
+fn potion_precedes_first_rampage_child() {
+    use retail_combat::{Encounter, Event, Ms, Phase, Sink};
+    #[derive(Default)]
+    struct FirstHit(f64);
+    impl Sink for FirstHit {
+        fn record(&mut self, ms: Ms, e: Event) {
+            if ms == 0 && e.spell == 184707 {
+                self.0 += e.amount;
+            }
+        }
+    }
+    let battle = Thane::from_profile(ARCHIVE)
+        .unwrap()
+        .battle(owned())
+        .unwrap();
+    let mut first = FirstHit::default();
+    let control = Encounter::new(vec![Phase {
+        duration: 120000,
+        enemies: vec![1],
+        moving: false,
+        in_melee: true,
+    }])
+    .unwrap();
+    control
+        .run(&mut battle.start(301901, 0, false), &mut first)
+        .unwrap();
+    // M70 logs 6029.162915 at AP 1517 before armor and the crit roll.
+    let expected = 6029.162915 * (971. / 1496.) * (1. + 0.5442808946193324);
+    assert!((first.0 - expected).abs() < 0.001, "{}", first.0);
 }

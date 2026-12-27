@@ -58,6 +58,7 @@ pub struct Battle {
 
 struct Rules {
     lightning: f64,
+    lightning_critical: f64,
     chance: f64,
     chance_bonus: f64,
     lightning_rage: f64,
@@ -80,7 +81,12 @@ struct Rules {
 }
 
 impl Battle {
-    pub(crate) fn prepare(build: &Fury, s: Snapshot) -> Result<Self, PrepareError> {
+    pub(crate) fn prepare(build: &Fury, mut s: Snapshot) -> Result<Self, PrepareError> {
+        // sc_warrior.cpp:9607. Powerful Enrage adds mastery points only
+        // inside the Enrage branches. The static snapshot stays unchanged.
+        if build.entry(119112).is_some() {
+            s.combat.mastery_points += raw(184362, 5);
+        }
         // Storm Bolt is learned but is absent from the Thane list. Do not
         // enter Slayer's Bladestorm-specific validation or policy.
         let mut base = RagePlan::from_build(s.combat, s.strength_before_floor, s.weapons, build)?;
@@ -91,7 +97,7 @@ impl Battle {
         base.speed = Some(speed::Plan::prepare(s.combat, s.weapons, build)?);
         base.slayer_control = true; // observe Enrage expiry when Rampage is ready
         if [
-            117400, 117402, 117404, 117405, 118834, 136447, 136454, 136735,
+            117400, 117402, 117404, 117405, 118834, 136069, 136447, 136454, 136735,
         ]
         .iter()
         .any(|id| build.entry(*id).is_none())
@@ -155,10 +161,13 @@ impl Battle {
         // 435791 is Nature damage. Direct Fury aura #1 and label #11 both
         // apply. Avoid the physical armor term on this child.
         let lightning = Part::direct(435791, false, s.combat, 1. + s.combat.versatility).base
-            * (1. + raw(137050, 11) / 100.);
+            * (1. + raw(137050, 11) / 100.)
+            * (1. + build.raw(136069, 1) / 100.);
         let burst = spell(437121).ok_or(PrepareError::Entry)?;
         let rules = Rules {
             lightning,
+            // Conductivity #2 amplifies only the critical damage bonus.
+            lightning_critical: 1. + build.raw(136069, 2) / 100.,
             chance: build.raw(117400, 1) / 100.,
             chance_bonus: build.raw(117400, 2) / 100.,
             lightning_rage: build.raw(118834, 1) / 10.,
@@ -278,7 +287,7 @@ impl Modifiers {
 pub(super) struct Outcome {
     pub rage: f64,
     pub reset: bool,
-    pub lightning: Option<f64>,
+    pub lightning: Option<(f64, f64)>,
 }
 
 impl State<'_> {
@@ -291,7 +300,8 @@ impl State<'_> {
     }
     pub fn buffs(&self, now: Ms) -> Modifiers {
         let r = self.rules;
-        let scent = if now < self.scent_end { self.scent } else { 0 };
+        // Scent stacks count empowered strikes, not the damage multiple.
+        let scent = now < self.scent_end && self.scent > 0;
         Modifiers {
             avatar: if now < self.avatar_end { r.avatar } else { 1. },
             blow: if now < self.drinker_end {
@@ -373,7 +383,10 @@ impl State<'_> {
         } else if matches!(strike, Some(RagingBlow)) || executing {
             let avatar = now < self.avatar_end;
             if rng.roll(r.chance * if avatar { 1. + r.chance_bonus } else { 1. }) {
-                result.lightning = Some(r.lightning * if avatar { r.avatar } else { 1. });
+                result.lightning = Some((
+                    r.lightning * if avatar { r.avatar } else { 1. },
+                    r.lightning_critical,
+                ));
                 result.rage = r.lightning_rage;
                 if rng.roll(r.burst_chance) {
                     self.burst = r.burst_cap;
@@ -386,4 +399,40 @@ impl State<'_> {
         }
         Ok(result)
     }
+}
+
+#[test]
+fn active_mastery_and_scent_charges_match_impact_modifiers() {
+    use crate::fury::thane::Thane;
+    let actor = Thane::from_profile(include_str!("../../../../fury-poc/hero.simc")).unwrap();
+    let battle = actor.battle(crate::fury::thane::tests::owned()).unwrap();
+    assert!((battle.base.mastery - 0.7632793711400924).abs() < 1e-12);
+    assert_eq!(battle.rules.lightning_critical, 1.1);
+    let mut player = battle.start(301901, 0, false);
+    let state = &mut player.hero;
+    let mut rng = Stream::new(1, 1);
+    let mut cast = |now, rampage: bool| {
+        let strike = (!rampage).then_some(StrikeFamily::Bloodthirst);
+        state
+            .resolve(
+                now,
+                80.,
+                false,
+                strike,
+                rampage,
+                false,
+                false,
+                Some(true),
+                1.,
+                &mut rng,
+            )
+            .unwrap();
+        state.buffs(now)
+    };
+    assert_eq!(cast(0, true).blood, 1.1);
+    assert_eq!(cast(1000, true).blood, 1.1);
+    assert_eq!(cast(2000, false).blood, 1.1);
+    assert_eq!(cast(3000, false).blood, 1.);
+    assert_eq!(state.buffs(6999).blow, 1.1);
+    assert_eq!(state.buffs(7000).blow, 1.);
 }

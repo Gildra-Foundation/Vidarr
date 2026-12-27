@@ -1975,14 +1975,15 @@ impl Fighter<'_> {
                 self.rotation.bt = now;
             }
             self.gain(result.rage);
-            if let Some(base) = result.lightning {
+            if let Some((base, bonus)) = result.lightning {
                 out.emit(Event {
                     source: 0,
                     target,
                     kind: Kind::Damage,
                     spell: 435791,
                     amount: base
-                        * damage_factor(empowered)
+                        * (1. + crit * common.critical.bonus() * bonus)
+                        * (1. + active * mastery)
                         * scale.main
                         * vers
                         * p.vulnerability.magic
@@ -2074,6 +2075,13 @@ impl Fighter<'_> {
                 p.whirlwind.factor(enemies.len(), enemies.len())?
             } else {
                 1.
+            };
+            // On the checked Thane opener the first Rampage child lands
+            // after the potion at 0 ms. Charge and the white hit precede it.
+            let scale = if THANE && now == 0 {
+                p.potion.as_ref().unwrap().scale(0, None, false)
+            } else {
+                scale
             };
             let amount = part.base
                 * aoe
