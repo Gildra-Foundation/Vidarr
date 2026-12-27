@@ -40,7 +40,9 @@ def read(path, n, seed):
     return rows
 
 
-def checked(folder, jobs, hybrid, second=False, policy=None, refinement=200):
+def checked(
+    folder, jobs, hybrid, second=False, policy=None, refinement=200, *, hunt=None
+):
     if not hybrid:
         path = folder / "scores.jsonl" if second else folder / "screen/scores.jsonl"
         native = read(path, refinement if second else 20, SCREEN_SEED)
@@ -55,10 +57,15 @@ def checked(folder, jobs, hybrid, second=False, policy=None, refinement=200):
         fallback = {
             k: v for k, v in fallback.items() if policy.resolve(v, owned) is None
         }
+        passive_count = raw - len(fallback)
         stats = json.loads((folder / "screen-times.json").read_bytes())
-        if stats["native_jobs"] != len(fallback) or stats["recovered"] != raw - len(
-            fallback
-        ):
+        if hunt:
+            fallback = {
+                k: v for k, v in fallback.items() if hunt.inputs(v, owned) is None
+            }
+            if stats["hunt"] != raw - passive_count - len(fallback):
+                raise ValueError("unverified Hunt transition")
+        if stats["native_jobs"] != len(fallback) or stats["recovered"] != passive_count:
             raise ValueError("unverified fallback transition")
     rust = read(folder / "rust.jsonl", refinement if second else 10, None)
     if rust.keys() != (jobs.keys() - fallback.keys()) | {()}:
@@ -158,7 +165,35 @@ def baseline(folder):
     return rust, native
 
 
-def verify(root, name, exe, hybrid, *, passive=False):
+AXES = "d4559c341de752ee17294a0fe2aaa7f31ab4c61540a6a98aaa8422562a6fedc6"
+
+
+def supplements(market, folder, path, groups, jobs, info):
+    from .fury90_enhanced_search import extend
+    from .fury90_mixed import Mixed
+
+    if digest(folder / "axes.csv") != AXES:
+        raise ValueError("different equipment response")
+    with (folder / "axes.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    weights = tuple(int(r["milli_dps"]) for r in rows)
+    manifest = extend(market, path, groups, jobs, weights)
+    if manifest != info["baskets"]:
+        raise ValueError("different proposed baskets")
+    return Mixed(market, path, weights, float(rows[0]["base"]))
+
+
+def without_incoming(market, groups, rows):
+    from .fury90_enhanced_search import check_receipts
+
+    check_receipts(market)
+    ordinary = {s: dict(v) for s, v in groups.items()}
+    for row in rows:
+        ordinary[row["snapshot"], row["realm"]].pop(tuple(row["commands"]))
+    return ordinary
+
+
+def verify(root, name, exe, hybrid, *, passive=False, mixed=False, hunt=False):
     market = root / name
     folder = market / "picker"
     times = json.loads((market / "cold.json").read_bytes())
@@ -170,44 +205,81 @@ def verify(root, name, exe, hybrid, *, passive=False):
         from .fury90_passive import Passive
 
         policy = Passive(market)
-    if (
-        times["mode"]
-        != ("joint-passive" if passive else "joint" if hybrid else "joint-native")
-        or times["workers"] != info["workers"]
-    ):
+    mode = "joint-passive" if passive else "joint"
+    if mixed:
+        mode += "-mixed"
+    deck = None
+    if hunt:
+        from .fury90_hunt import Hunt
+
+        if not passive:
+            raise ValueError("Hunt requires passive verification")
+        deck = Hunt(market)
+        mode += "-hunt"
+    if not hybrid:
+        mode += "-native"
+    if times["mode"] != mode or times["workers"] != info["workers"]:
         raise ValueError("inconsistent benchmark")
     if digest(folder / "offers.jsonl") != OFFERS or info["offers_sha256"] != OFFERS:
         raise ValueError("missing reference pool")
     if hybrid:
         original_paths = baseline(root / "m90-hybrid/picker" if passive else folder)
+    elif mixed:
+        original = root / "m90-reference/picker/screen/scores.jsonl"
+        if digest(original) != ORIGINAL_NATIVE:
+            raise ValueError("modified native baseline")
     elif digest(folder / "screen/scores.jsonl") != ORIGINAL_NATIVE:
         raise ValueError("initial native screen changed")
     with TemporaryDirectory() as tmp:
         path = Path(tmp)
         groups, jobs = collect(market, path)
-        native, rust = checked(
-            folder / "first" if hybrid else folder, jobs, hybrid, policy=policy
+        old_jobs = set(jobs)
+        upgrades = (
+            supplements(market, folder, path, groups, jobs, info) if mixed else None
         )
+        native, rust = checked(
+            folder / "first" if hybrid else folder,
+            jobs,
+            hybrid,
+            policy=policy,
+            hunt=deck,
+        )
+        if mixed and not hybrid:
+            previous = read_scores(original)
+            if previous.keys() != old_jobs | {()} or any(
+                native[k] != v for k, v in previous.items()
+            ):
+                raise ValueError("previous native jobs changed")
         if passive:
             a, b = map(read_scores, original_paths)
             if (
                 any(rust.get(k) != row for k, row in a.items())
-                or any(b.get(k) != row for k, row in native.items())
-                or (rust.keys() - a.keys()) != (b.keys() - native.keys())
+                or any(
+                    b.get(k) != row
+                    for k, row in native.items()
+                    if not k or k in old_jobs
+                )
+                or ((rust.keys() & old_jobs) - a.keys()) != (b.keys() - native.keys())
             ):
                 raise ValueError("an unaffected screen changed")
         first = relative(native, rust)
         original = {s: set(v) for s, v in groups.items()}
-        extra, manifest = augment(market, path, groups, first, exe)
-        for file in ("offers.jsonl", "coverage.csv", "additional.jsonl"):
+        extra, manifest = augment(market, path, groups, first, exe, mixed=upgrades)
+        files = ["offers.jsonl", "coverage.csv", "additional.jsonl"]
+        if mixed:
+            if info["incoming"] != upgrades.manifest:
+                raise ValueError("different incoming proposals")
+            files.extend(["baskets.jsonl", "incoming.jsonl"])
+        for file in files:
             if digest(path / file) != digest(folder / file):
                 raise ValueError(f"joint replay differs in {file}")
     additional = {s: v.keys() - original[s] for s, v in groups.items()}
-    if sum(map(len, additional.values())) != manifest["count"]:
+    new_count = manifest["count"] + (len(upgrades.rows) if mixed else 0)
+    if sum(map(len, additional.values())) != new_count:
         raise ValueError("inconsistent joint counts")
     if any(info["extension"][k] != v for k, v in manifest.items()):
         raise ValueError("incorrect joint manifest")
-    a, b = checked(folder / "joint", extra, hybrid, policy=policy)
+    a, b = checked(folder / "joint", extra, hybrid, policy=policy, hunt=deck)
     for stream, part in ((native, a), (rust, b)):
         if (stream.keys() & part.keys()) - {()} or (
             stream and part and stream[()] != part[()]
@@ -215,13 +287,27 @@ def verify(root, name, exe, hybrid, *, passive=False):
             raise ValueError("duplicate or inconsistent joint controls")
         stream.update(part)
     first.update(relative(a, b))
-    receipt_coverage(market, groups)
+    receipt_coverage(
+        market, without_incoming(market, groups, upgrades.rows) if mixed else groups
+    )
     refined = shortlist(groups, first, 16)
+    if mixed:
+        from .fury90_enhanced_search import retain
+
+        retain(refined, groups)
     refinement = info.get("refinement", 200)
     if refinement not in (200, 1000) or (not hybrid and refinement != 200):
         raise ValueError("unexpected refinement depth")
     second = relative(
-        *checked(folder / "second", flatten(refined), hybrid, True, policy, refinement)
+        *checked(
+            folder / "second",
+            flatten(refined),
+            hybrid,
+            True,
+            policy,
+            refinement,
+            hunt=deck,
+        )
     )
     finalists = shortlist(refined, second, 5)
     final = read(folder / "final/scores.jsonl", 750, FINAL_SEED)
@@ -244,7 +330,7 @@ def verify(root, name, exe, hybrid, *, passive=False):
         added_combat_s=info["extension"]["combat_s"],
         confirm_s=info["confirm"],
         new_jobs=len(extra),
-        new_receipts=manifest["count"],
+        new_receipts=new_count,
     )
     return Search(
         groups,

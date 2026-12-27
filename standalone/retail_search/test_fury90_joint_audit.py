@@ -52,6 +52,28 @@ class Replay(TestCase):
         with self.assertRaises(ValueError):
             checked(self.root, {}, True)
 
+    def test_deck_transition_must_match_the_replayed_job(self):
+        from unittest.mock import Mock
+
+        policy = Mock()
+        policy.resolve.return_value = None
+        deck = Mock()
+        deck.inputs.return_value = "with-deck"
+        plan = Outfit((pick("TRINKET_1", 1),), ())
+        jobs = {plan.commands: plan}
+        (self.root / "rust.jsonl").write_text(
+            "\n".join(
+                json.dumps(dict(commands=k, dps=10, base=10, n=10))
+                for k in ((), plan.commands)
+            )
+        )
+        times = self.root / "screen-times.json"
+        times.write_text(json.dumps(dict(native_jobs=0, recovered=0, hunt=1)))
+        checked(self.root, jobs, True, policy=policy, hunt=deck)
+        times.write_text(json.dumps(dict(native_jobs=0, recovered=1, hunt=0)))
+        with self.assertRaises(ValueError):
+            checked(self.root, jobs, True, policy=policy, hunt=deck)
+
     def test_rebuild_ranks_including_equipped_on_ties(self):
         path = self.root / "choices.jsonl"
         scope = ("EU", 3)
