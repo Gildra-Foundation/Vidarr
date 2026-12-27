@@ -221,6 +221,7 @@ fn prepare(
     let (stats, ap) = race.stats(strength, ratings, dps).unwrap();
     let effects = EquipmentEffects {
         venomcursed: Default::default(),
+        opening_potion: false,
         mid2,
         ulatek_level: ulatek.then_some(344),
         ritual_level: venom.then_some(331),

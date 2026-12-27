@@ -32,7 +32,16 @@ def retained(line, changes, *, venom=False):
 
 
 def score(
-    exe, actor, lines, trials, workers, active=True, *, bloodlust=False, raid=None
+    exe,
+    actor,
+    lines,
+    trials,
+    workers,
+    active=True,
+    *,
+    bloodlust=False,
+    raid=None,
+    provisions=False
 ):
     unique = dict.fromkeys(lines)
     data = subprocess.run(
@@ -45,6 +54,7 @@ def score(
             "120",
             *(["--bloodlust-ms", "0"] if bloodlust else []),
             *(["--raid", raid] if raid else []),
+            *(["--provisions"] if provisions else []),
             "--market-effects" if active else "--plate-stats",
             actor,
         ],

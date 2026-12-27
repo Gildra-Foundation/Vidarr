@@ -209,6 +209,16 @@ impl SlayerTalents {
         } else {
             crate::ARCANOWEAVE.4
         };
+        if effects.opening_potion {
+            if effects.trinkets.iter().any(Option::is_some) || native || self.area_probe {
+                return Err(Error::Entry);
+            }
+            plan.potion = Some(OpeningPotion::prepare(
+                plan.berserk.as_ref().ok_or(Error::Entry)?,
+                effects.ulatek_level.is_some(),
+                effects.arcanoweave_level.map(|_| lining),
+            ));
+        }
         if let Some(level) = effects.ulatek_level {
             let u = &crate::ULATEK;
             if level != u.level
@@ -437,6 +447,7 @@ impl SlayerTalents {
 pub struct EquipmentEffects {
     pub mid2: Option<bool>,
     pub venomcursed: crate::mid2::Venomcursed,
+    pub opening_potion: bool,
     pub ulatek_level: Option<u32>,
     pub ritual_level: Option<u32>,
     pub venomfang_level: Option<u32>,
@@ -543,4 +554,53 @@ fn versatility_aura_survives_rating_proc_without_entering_dr() {
     let buffed = boost(stats, 3, 200.).unwrap();
     assert_eq!(buffed.versatility, direct.versatility + 0.03);
     assert_eq!(buffed.rating_source, direct.rating_source);
+}
+
+/// Light's Potential after the opening auto attack and Charge. Only the
+/// stationary 120 s control has a checked zero-time Recklessness use.
+/// Combine strength sources before flooring and applying AP modifiers.
+pub(super) struct OpeningPotion {
+    scales: Vec<Vec<super::berserk::Scale>>,
+    stride: usize,
+}
+
+impl OpeningPotion {
+    fn prepare(curve: &super::berserk::Plan, ulatek: bool, lining: Option<f64>) -> Self {
+        // Column zero is no trinket. Column one is an active trinket
+        // with zero additional stacks, which also grants primary stat.
+        let stride = if ulatek { crate::ULATEK.cap + 2 } else { 1 };
+        let rows = if lining.is_some() { 2 } else { 1 };
+        let scales = (0..rows * stride)
+            .map(|i| {
+                let heart = (i % stride)
+                    .checked_sub(1)
+                    .map_or(0., |n| crate::ULATEK.strength(n));
+                let wrist = if i >= stride { lining.unwrap() } else { 0. };
+                curve.with_strength(
+                    (crate::FURY_POTION_STRENGTH + heart + wrist)
+                        * crate::fury::equipped::plate_factor(true),
+                )
+            })
+            .collect();
+        Self { scales, stride }
+    }
+    pub(super) fn up(now: u64) -> bool {
+        now > 0 && now < crate::FURY_POTION_DURATION_MS
+    }
+    pub(super) fn scale(
+        &self,
+        stacks: usize,
+        heart: Option<usize>,
+        wrist: bool,
+    ) -> super::berserk::Scale {
+        self.scales[usize::from(wrist) * self.stride + heart.map_or(0, |n| n + 1)][stacks]
+    }
+}
+
+#[test]
+fn potion_is_applied_after_charge_and_expires_before_the_next_hit() {
+    assert!(!OpeningPotion::up(0));
+    assert!(OpeningPotion::up(1));
+    assert!(OpeningPotion::up(crate::FURY_POTION_DURATION_MS - 1));
+    assert!(!OpeningPotion::up(crate::FURY_POTION_DURATION_MS));
 }

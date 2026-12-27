@@ -407,6 +407,7 @@ pub struct RagePlan {
     zuljan: Option<crate::zuljan::Loadout>,
     glove: Option<plate::Glove>,
     lining: Option<plate::Lining>,
+    potion: Option<plate::OpeningPotion>,
     charge: Option<opening::Charge>,
     slayer_control: bool,
     focus: bool,
@@ -556,6 +557,7 @@ impl RagePlan {
             ulatek: None,
             zuljan: None,
             lining: None,
+            potion: None,
             priority: priority()?,
             cleave: None,
             charge: None,
@@ -1110,7 +1112,10 @@ impl Actor for Fighter<'_> {
                 let base = state.advance(plan, now)?;
                 let lining = self.insight.as_ref().is_some_and(|s| now < s.end);
                 let stacks = self.gaze.as_mut().map_or(0, |g| g.stacks(now));
-                if let Some(n) = self.ulatek.as_ref().and_then(|u| u.active(now)) {
+                let heart = self.ulatek.as_ref().and_then(|u| u.active(now));
+                if let Some(potion) = p.potion.as_ref().filter(|_| plate::OpeningPotion::up(now)) {
+                    potion.scale(state.count(), heart, lining)
+                } else if let Some(n) = heart {
                     p.ulatek.as_ref().unwrap().scales
                         [n + usize::from(lining) * (crate::ULATEK.cap + 1)][state.count()]
                 } else if stacks > 0 {

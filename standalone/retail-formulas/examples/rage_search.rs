@@ -29,9 +29,17 @@ fn prepare(
     {
         return Err(retail_formulas::Error::Stats);
     }
+    let (strength, flask) = if plate.is_some_and(|(_, e)| e.opening_potion) {
+        (
+            retail_formulas::FURY_FOOD_STRENGTH + retail_formulas::FURY_AUGMENTATION_STRENGTH,
+            retail_formulas::FURY_FLASK_MASTERY_RATING,
+        )
+    } else {
+        (0., 0.)
+    };
     let (stats, ap) = race.stats(
-        mstr + ostr + added,
-        [crit, haste, mastery, vers],
+        mstr + ostr + added + strength,
+        [crit, haste, mastery + flask, vers],
         [mdps, odps],
     )?;
     let weapons = [
@@ -114,7 +122,8 @@ fn main() {
         210
     };
     assert!((1..=3600).contains(&seconds));
-    let fight = if args.next_if(|arg| arg == "--phases").is_some() {
+    let phases = args.next_if(|arg| arg == "--phases").is_some();
+    let fight = if phases {
         let path = args.next().expect("Expected phase schedule");
         let text = std::fs::read_to_string(path).expect("Cannot read phase schedule");
         let schedule = retail_combat::scenario::parse(&text).expect("Invalid phase schedule");
@@ -175,6 +184,7 @@ fn main() {
             }
         }
     }
+    let provisions = args.next_if(|arg| arg == "--provisions").is_some();
     let mid2 = args.next_if(|a| a == "--mid2").is_some();
     let market = args.next_if(|arg| arg == "--market-effects").is_some();
     let trinkets = args.next_if(|arg| arg == "--trinket-effects").is_some();
@@ -228,6 +238,20 @@ fn main() {
         .collect::<Result<_, _>>()
         .unwrap();
     retail_formulas::select(72, &entries).expect("Incompatible talent entries");
+    if provisions {
+        assert!(
+            market
+                && !mid2
+                && !equipped
+                && race == ProbeRace::Dwarf
+                && seconds == 120
+                && !phases
+                && !area_probe
+                && approach.is_none()
+                && seconds * 1000 < retail_formulas::FURY_POTION_COOLDOWN_MS,
+            "Provisions require the stationary Dwarf market control"
+        );
+    }
     let rows: Vec<([f64; 14], Option<([u32; 8], EquipmentEffects)>)> = io::stdin()
         .lock()
         .lines()
@@ -243,6 +267,10 @@ fn main() {
             let ids = plate.then(|| {
                 let mut effects = EquipmentEffects::default();
                 if market {
+                    effects.opening_potion = provisions;
+                    if provisions {
+                        assert_eq!(values.len(), 29, "Missing armor drivers");
+                    }
                     if values.len() == 29 {
                         for (flag, n) in
                             [&mut effects.venomcursed.legs, &mut effects.venomcursed.neck]
