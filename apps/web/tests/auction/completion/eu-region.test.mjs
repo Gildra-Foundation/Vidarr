@@ -55,7 +55,6 @@ test("verify all 191859 original regional listings against exact WASM level cost
 
 test(
   "a full-price update reuses combat only for identical changes and rejects uncertain upgrades",
-  { skip: !process.env.GILDRA_TEST_SOCKET_RESPONSE },
   async () => {
     const { summary, trials, changed } = replayRegion(region);
     assert.equal(changed, 75);
@@ -88,8 +87,13 @@ test(
       assert.deepEqual(d.reasons, ["purchase_unresolved"]);
     }
     assert.deepEqual(
-      trials.map((t) => t.hit),
-      [59, 58, 64, 58],
+      trials.map(({ source, target, hit }) => [source, target, hit]),
+      [
+        ["original", "confirm", 43],
+        ["original", "second", 51],
+        ["first", "confirm", 53],
+        ["first", "second", 55],
+      ],
     );
     assert.throws(
       () => confirmRegion(region, summary, { sha256: "another market", scores: {} }),

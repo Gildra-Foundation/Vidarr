@@ -1,4 +1,3 @@
-import { projectOwnedSockets } from "./replay-auction-diamonds.mjs";
 import { refineEnhancementLeaders } from "../lib/wow/auctionEnhancementLeaders.ts";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -357,11 +356,10 @@ export function replayRegion(region) {
   };
   const trials = [];
   for (const source of ["original", "first"]) {
-    const mixed = projectOwnedSockets(refreshed, streams[source]);
     for (const target of ["confirm", "second"]) {
       const { prices, hit, first, worstLoss, significantLosses, mae, maxError } = compareStreams(
         refreshed,
-        mixed,
+        streams[source],
         streams[target],
       );
       trials.push({ source, target, prices, hit, first, worstLoss, significantLosses, mae, maxError });

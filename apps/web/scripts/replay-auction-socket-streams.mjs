@@ -1,15 +1,11 @@
-// Fixed Eversong snapshot. The Rust estimator receives only the declared
-// calibration probes and rating vectors, never the validation DPS.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 import { socketDomain } from "./replay-auction-socket-pairs.mjs";
 import { midnightGemRating90 } from "../lib/wow/auctionMidnightGemRatings.ts";
 import { nativeGearSimulationMeasurement, compareGearSimulationResults } from "../lib/wow/gearSimulation.ts";
 
 const fixture = new URL("../tests/auction/completion/fixtures/eversong/", import.meta.url);
-const calibration = Array.from({ length: 16 }, (_, i) => 240888 + 2 * i);
 const rating = (id) => midnightGemRating90(id)?.ratings;
 export function readStream(
   domain,
@@ -123,77 +119,6 @@ export function recheckMiss(domain, streams) {
   return { budget, best, leader, delta: gap.deltaDps, significant: gap.uncertainty.significant };
 }
 
-export function projectRatings(domain, source, targets) {
-  const ids = Object.keys(domain.quotes.prices).map(Number).filter(rating);
-  assert.equal(ids.length, 64);
-  const probe = calibration.map((id) => [...rating(id), source.get(0).dps, source.get(id).dps].join(" "));
-  const input = [...probe, "fit", ...ids.map((id) => [...rating(id), 1].join(" "))].join("\n") + "\n";
-  const exe = fileURLToPath(
-    new URL("../../../standalone/retail-formulas/target/release/examples/socket_response", import.meta.url),
-  );
-  const estimates = execFileSync(exe, [], { input, encoding: "utf8" }).trim().split("\n").map(Number);
-  assert.equal(estimates.length, ids.length);
-  const factors = new Map(ids.map((id, i) => [id, estimates[i]]));
-  const mixed = new Map(source);
-  for (const [id, factor] of factors)
-    if (!calibration.includes(id)) mixed.set(id, { dps: source.get(0).dps * factor });
-  const tests = [];
-  for (const [name, target] of Object.entries(targets)) {
-    const errors = ids
-      .filter((id) => !calibration.includes(id))
-      .map((id) => {
-        const actual = target.get(id).dps;
-        return {
-          gain: 100 * Math.abs(factors.get(id) - actual / target.get(0).dps),
-          error: 100 * Math.abs(mixed.get(id).dps / actual - 1),
-        };
-      });
-    tests.push({
-      name,
-      hidden: errors.length,
-      mae: errors.reduce((s, v) => s + v.gain, 0) / errors.length,
-      maxError: Math.max(...errors.map((v) => v.error)),
-      market: compareStreams(domain, mixed, target),
-    });
-  }
-  return { tests, factors, mixed };
-}
-
-export function transferRatings(domain, factors) {
-  // A joint replacement also occurs in the empty-slot control. Use one
-  // observation per mechanical loadout and exclude the calibration host.
-  const hosts = new Map();
-  for (const { items } of domain.choices) {
-    if (!items.length) continue;
-    const key = items
-      .slice()
-      .sort((a, b) => a.candidate.slotType.localeCompare(b.candidate.slotType))
-      .map((o) => o.variantKey)
-      .join("+");
-    const neck = items.some((o) => o.candidate.slotType === "NECK");
-    const kind = neck ? (items.length === 2 ? "empty" : domain.mode) : "owned";
-    if (domain.mode === "empty" && (!neck || items.length === 2)) continue;
-    const prefix = kind + ":" + key + "/";
-    if (!domain.gems.has(prefix + calibration[0])) continue;
-    hosts.set(prefix, domain.scores.finalist[domain.mode].get(key).dps);
-  }
-  let total = 0,
-    maxError = 0,
-    count = 0,
-    above = 0;
-  for (const [prefix, bare] of hosts) {
-    for (const [id, factor] of factors) {
-      const actual = domain.gems.get(prefix + id).dps;
-      const error = 100 * Math.abs((bare * factor) / actual - 1);
-      total += (100 * Math.abs(bare * factor - actual)) / domain.baseline.dps;
-      maxError = Math.max(maxError, error);
-      if (error > 0.5) above++;
-      count++;
-    }
-  }
-  return { mode: domain.mode, hosts: hosts.size, count, mae: total / count, maxError, above };
-}
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const domain = socketDomain("equipped");
   const streams = streamInputs(domain);
@@ -209,10 +134,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(a, b, JSON.stringify(compareStreams(domain, streams[a], streams[b])));
   }
   console.log("followup", JSON.stringify(recheckMiss(domain, streams)));
-  const empty = socketDomain("empty");
-  for (const source of ["original", "first"]) {
-    const { tests, factors } = projectRatings(domain, streams[source], streams);
-    console.log("mixed", source, JSON.stringify(tests));
-    for (const d of [domain, empty]) console.log("transfer", source, JSON.stringify(transferRatings(d, factors)));
-  }
 }

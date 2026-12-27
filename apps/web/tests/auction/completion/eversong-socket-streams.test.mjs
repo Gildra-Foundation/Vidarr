@@ -6,8 +6,6 @@ import {
   readStream,
   streamInputs,
   recheckMiss,
-  projectRatings,
-  transferRatings,
 } from "../../../scripts/replay-auction-socket-streams.mjs";
 
 const domain = socketDomain("equipped");
@@ -46,24 +44,3 @@ test("wrong stream, precision and incomplete samples cannot enter the comparison
   assert.throws(() => readStream(domain, 1729012402, 2000, raw), assert.AssertionError);
   assert.throws(() => readStream(domain, 1729012401, 2000), assert.AssertionError);
 });
-
-test(
-  "Rust socket response holds back 48 direct gems and excludes special effects",
-  { skip: !process.env.GILDRA_TEST_SOCKET_RESPONSE },
-  () => {
-    const empty = socketDomain("empty");
-    for (const source of ["original", "first"]) {
-      const { tests, factors } = projectRatings(domain, streams[source], streams);
-      assert.equal(factors.size, 64);
-      assert.ok(!factors.has(240983));
-      assert.equal(transferRatings(domain, factors).count, 1856);
-      assert.equal(transferRatings(empty, factors).count, 256);
-      for (const target of tests.filter((t) => ["confirm", "second"].includes(t.name))) {
-        assert.equal(target.hidden, 48);
-        assert.ok(target.mae < 0.2 && target.maxError < 0.5);
-        assert.equal(target.market.winner, 240983);
-        assert.ok(target.market.hit < 66);
-      }
-    }
-  },
-);

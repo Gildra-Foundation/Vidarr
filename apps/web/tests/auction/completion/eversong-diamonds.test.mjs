@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkProfiles, replayDiamonds } from "../../../scripts/replay-auction-diamonds.mjs";
+import { checkProfiles } from "../../../scripts/replay-auction-diamonds.mjs";
 
 test("hybrid stats agree with six native profiles and the priced gem catalog", () => {
   const profiles = checkProfiles();
@@ -21,26 +21,3 @@ test("hybrid stats agree with six native profiles and the priced gem catalog", (
     }
   }
 });
-
-test(
-  "Rust projects four unseen diamonds per profile and verifies purchases including the empty socket",
-  { skip: !process.env.GILDRA_TEST_SOCKET_RESPONSE },
-  () => {
-    const { results, markets } = replayDiamonds();
-    for (const row of results) {
-      assert.equal(row.first, 11);
-      assert.equal(row.hits, 11);
-      assert.equal(row.winner, row.original);
-      assert.equal(row.empty.prices, 11);
-      assert.equal(row.empty.hit, 11);
-      assert.equal(row.empty.first, 11);
-      assert.ok(row.empty.winners.length >= 3);
-      assert.ok(row.maxError < 0.5 && row.mae < 0.2);
-    }
-    assert.deepEqual(
-      markets.map((row) => row.hit),
-      [56, 59, 60, 60],
-    );
-    for (const row of markets) assert.ok(row.maxError < 0.5 && row.mae < 0.2 && row.significantLosses === 0);
-  },
-);
