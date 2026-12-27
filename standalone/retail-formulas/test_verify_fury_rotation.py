@@ -1,10 +1,13 @@
 """Contract checks for the external verifier. No SimC installation required."""
 
 import io
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+import measure_fury_rotation as measure
 import verify_fury_rotation as check
 
 
@@ -257,7 +260,11 @@ class Verification(unittest.TestCase):
         with self.assertRaises(ValueError):
             check.predictions(io.StringIO(source))
         with self.assertRaises(ValueError):
-            check.actor("low", "slayer", heroes=True, execute=True)
+            check.predictions(io.StringIO(source), heroes=True, execute=True)
+        combined = source.replace(",0,1", ",1,1")
+        self.assertEqual(
+            len(check.predictions(io.StringIO(combined), heroes=True, execute=True)), 4
+        )
         for invalid in (
             source.replace(",0,1", ",0,0", 1),
             source.replace(",0,1", ",1,1", 1),
@@ -266,9 +273,11 @@ class Verification(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check.predictions(io.StringIO(invalid), execute=True)
 
-    def test_execute_preserves_base_actor_and_apl_order(self):
-        for profile, branch in check.CASES:
-            actor = check.actor(profile, branch, execute=True)
+    def test_execute_preserves_actor_and_apl_order(self):
+        for profile, branch, heroes in [
+            (p, b, h) for p, b in check.CASES for h in (False, True)
+        ]:
+            actor = check.actor(profile, branch, heroes, execute=True)
             base, target = actor.split("enemy=")
             self.assertEqual(
                 target, "execute_target_15\nenemy_fixed_health_percentage=15\n"
@@ -279,15 +288,18 @@ class Verification(unittest.TestCase):
                     for line in base.splitlines(keepends=True)
                     if not line.startswith("actions+=/execute")
                 ),
-                check.actor(profile, branch),
+                check.actor(profile, branch, heroes),
             )
-            order = [a.split(",")[0] for a in check.actions(branch, execute=True)]
+            order = [
+                a.split(",")[0] for a in check.actions(branch, heroes, execute=True)
+            ]
             self.assertEqual(order.count("execute"), 5 if branch == "slayer" else 2)
             self.assertEqual(
                 order.index("execute") < order.index("raging_blow"), branch == "slayer"
             )
 
-    def test_execute_uses_parent_counts_and_reconciles_both_hands(self):
+    @staticmethod
+    def with_execute():
         r = report()
         r["sim"]["targets"][0]["name"] = "execute_target_15"
         player = r["sim"]["players"][0]
@@ -306,6 +318,12 @@ class Verification(unittest.TestCase):
                 children=hands,
             )
         )
+
+        return r, player, hands
+
+    def test_execute_uses_parent_counts_and_reconciles_both_hands(self):
+        r, player, hands = self.with_execute()
+        dps = player["collected_data"]["dps"]
 
         def verify():
             return check.reference(r, "low", "slayer", 300, 1200, execute=True)
@@ -331,3 +349,102 @@ class Verification(unittest.TestCase):
             player["stats"][-1]["children"] = bad
             with self.assertRaises(ValueError):
                 verify()
+
+    def test_execute_preserves_only_two_weapon_hits_on_thane(self):
+        r, player, hands = self.with_execute()
+        player.update(name="low_thane", talents=check.HERO_TALENTS["thane"])
+        hands[0]["compound_amount"] -= 300
+        for parent in player["stats"]:
+            if parent["name"] == "whirlwind":
+                parent["name"] = "thunder_clap"
+            if parent["name"] in ("execute", "thunder_clap", "raging_blow"):
+                parent.setdefault("children", []).append(
+                    dict(
+                        name="lightning_strike_" + parent["name"],
+                        id=435791,
+                        compound_amount=300,
+                        num_executes={"mean": 3},
+                    )
+                )
+
+        def verify():
+            return check.reference(r, "low", "thane", 300, 1200, True, True)
+
+        result = verify()
+        self.assertEqual(result["simc_execute_dps"], 0.75)
+        self.assertEqual(result["simc_lightning_strike_execute_dps"], 0.25)
+        self.assertEqual(result["simc_lightning_strike_execute_per_s"], 0.0025)
+        self.assertEqual(result["simc_executioner_mean_stacks"], 0.0)
+        self.assertEqual(
+            sum(v for k, v in result.items() if k.endswith("_dps") and k != "simc_dps"),
+            result["simc_dps"],
+        )
+        hands.append(hands[-1])
+        with self.assertRaises(ValueError):
+            verify()
+        hands.pop()
+        hands[-1]["id"] = 1
+        with self.assertRaises(ValueError):
+            verify()
+
+    def test_execute_executioner_stack_seconds_and_zero_aura_delay(self):
+        r, player, _ = self.with_execute()
+        player["talents"] = check.HERO_TALENTS["slayer"]
+        player["stats"].append(
+            dict(
+                name="slayers_strike", compound_amount=1200, num_executes={"mean": 150}
+            )
+        )
+        player["collected_data"]["dps"]["mean"] = 8
+        timeline = dict(mean=1800 / 1201, min=0, max=1.5, data=[1.5] * 1200 + [0])
+        player["buffs"].append(
+            dict(name="executioner", spell=445584, uptime=80, stack_uptime=timeline)
+        )
+
+        def verify():
+            return check.reference(r, "low", "slayer", 300, 1200, True, True)
+
+        result = verify()
+        self.assertEqual(result["simc_executioner_mean_stacks"], 1.5)
+        self.assertEqual(result["simc_executioner_fraction"], 0.8)
+        self.assertEqual(result["simc_lightning_strike_execute_dps"], 0)
+        timeline["max"] = 6
+        with self.assertRaisesRegex(ValueError, "stack uptime"):
+            verify()
+        timeline["max"] = 1.5
+        r["sim"]["options"]["default_aura_delay"] = 0.01
+        with self.assertRaisesRegex(ValueError, "default_aura_delay"):
+            verify()
+
+    def test_measure_saves_both_grids_before_verifying_one(self):
+        calls = []
+
+        def fake(command, path):
+            calls.append((command, path.name))
+            if command[0] == "model":
+                rows = ["profile,branch,dps,heroes,execute_phase"]
+                rows.extend(f"{p},{b},5,1,1" for p, b in check.CASES)
+                path.write_text("\n".join(rows))
+            return {"file": path.name}
+
+        with TemporaryDirectory() as work, patch.object(
+            measure, "measure", side_effect=fake
+        ):
+            folder = Path(work) / "new"
+            measure.run("model", "reference", folder, heroes=True, execute=True)
+            self.assertEqual(
+                [name for _, name in calls],
+                [
+                    "heroes-execute-5.csv",
+                    "heroes-execute-1.csv",
+                    "heroes-execute-reference.csv",
+                ],
+            )
+            self.assertEqual(calls[0][0], ["model", "5", "--heroes", "--execute"])
+            self.assertEqual(calls[1][0], ["model", "1", "--heroes", "--execute"])
+            self.assertEqual(
+                calls[2][0][-4:],
+                ["reference", "--heroes", "--execute", folder / "heroes-execute-1.csv"],
+            )
+            with self.assertRaises(FileExistsError):
+                measure.run("model", "reference", folder, heroes=True, execute=True)

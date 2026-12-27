@@ -35,22 +35,25 @@ def measure(command, output):
     )
 
 
-def run(binary, simc, folder, execute=False):
+def run(binary, simc, folder, execute=False, heroes=False):
     if not sys.platform.startswith("linux"):
         raise RuntimeError("RSS units for this measurement require Linux")
+    if heroes and not execute:
+        raise ValueError("the default series already includes heroes")
     folder.mkdir(parents=True, exist_ok=False)
     measurements = []
     controls = []
-    batches = [("base", ["exact", "5", "2", "1"]), ("heroes", ["5"])]
+    batches = [("base", ["exact", "5", "2", "1"], []), ("heroes", ["5"], ["--heroes"])]
     if execute:
-        batches = [("execute", ["5", "1"])]
-    for label, grids in batches:
-        flags = [f"--{label}"] if label != "base" else []
+        flags = ["--heroes", "--execute"] if heroes else ["--execute"]
+        label = "heroes-execute" if heroes else "execute"
+        batches = [(label, ["5", "1"], flags)]
+    for label, grids, flags in batches:
         for grid in grids:
             path = folder / f"{label}-{grid}.csv"
             measurements.append(measure([binary, grid, *flags], path))
             with path.open() as stream:
-                predictions(stream, label == "heroes", execute)
+                predictions(stream, "--heroes" in flags, execute)
         controls.append((label, flags, path))
     verifier = Path(__file__).with_name("verify_fury_rotation.py").resolve()
     for label, flags, path in controls:
@@ -70,7 +73,22 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="new directory for this measurement")
     parser.add_argument("--simc", type=Path, default=SIMC)
     parser.add_argument(
-        "--execute", action="store_true", help="Measure only the 15% health phase"
+        "--execute", action="store_true", help="Measure only the 15%% health phase"
+    )
+    parser.add_argument(
+        "--heroes",
+        action="store_true",
+        help="With --execute, enable hero talents at 15%% health",
     )
     args = parser.parse_args()
-    run(args.binary.resolve(), args.simc.resolve(), args.output.resolve(), args.execute)
+    if args.heroes and not args.execute:
+        parser.error(
+            "--heroes requires --execute. The default series already includes heroes"
+        )
+    run(
+        args.binary.resolve(),
+        args.simc.resolve(),
+        args.output.resolve(),
+        args.execute,
+        args.heroes,
+    )

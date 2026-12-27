@@ -4,8 +4,9 @@ First save the CSV emitted by the independent Rust example fury_rotation.
 Then run python3 verify_fury_rotation.py expected.csv > comparison.csv.
 Use --heroes only with a CSV marked heroes=1. The default accepts old files
 without that field or an explicit heroes=0. Hero controls report Lightning
-Strike separately, removing its damage from Raging Blow and Thunder Clap.
-Use --execute for the base talents at fixed 15% health and execute_phase=1.
+Strike separately, removing its damage from each triggering ability.
+Use --execute for fixed 15% health and execute_phase=1. Add --heroes to
+include Lightning Strike on Execute or check Executioner's mean stacks.
 Execute uses parent cast counts and includes the damage of both hands once.
 """
 
@@ -49,17 +50,11 @@ STATS = (
 ATTACKS = ("bloodthirst", "raging_blow", "rampage", "whirlwind")
 HEROES = {"slayer": {117411: 1}, "thane": {117400: 1, 117413: 1, 117389: 1}}
 LIGHTNING = ("lightning_strike_raging_blow", "lightning_strike_thunder_clap")
-HERO_ATTACKS = ("slayers_strike", "thunder_clap", *LIGHTNING)
+EXECUTE_LIGHTNING = "lightning_strike_execute"
 SEED = 301901
 
 
-def check_mode(heroes, execute):
-    if heroes and execute:
-        raise ValueError("the execute phase requires the base talents")
-
-
 def actions(branch, heroes=False, execute=False):
-    check_mode(heroes, execute)
     if branch not in BRANCHES:
         raise ValueError("unknown branch")
     allowed = ATTACKS + (("thunder_clap",) if heroes and branch == "thane" else ())
@@ -226,16 +221,37 @@ def verify_actor(p, profile, branch, heroes=False):
     return uptime
 
 
-def verify_execute(parent):
+def executioner_stacks(player, seconds):
+    # SimC buff.cpp::update_stack_uptime_array accumulates stack-seconds.
+    # The array mean includes a possibly empty bucket at the time limit.
+    # Use only aggregate statistics, normalizing by actual fight length.
+    (aura,) = [buff for buff in player["buffs"] if buff["name"] == "executioner"]
+    check(aura, spell=445584)
+    timeline = aura["stack_uptime"]
+    stacks = timeline["mean"] * len(timeline["data"]) / seconds
+    uptime = aura["uptime"] / 100
+    if not (
+        0 < uptime <= 1
+        and uptime - 1e-8 <= stacks <= 5 * uptime + 1e-8
+        and 0 <= timeline["min"] <= timeline["mean"] <= timeline["max"] <= 5 + 1e-8
+    ):
+        raise ValueError("invalid Executioner stack uptime")
+    return stacks
+
+
+def verify_execute(parent, lightning):
     # sc_warrior.cpp execute_fury_t. Background children carry the hits,
     # while num_executes on the 5308 parent counts the decisions.
     check(parent, id=5308)
     children = parent["children"]
     hits = {hit["name"]: hit for hit in children}
-    if len(children) != 2 or set(hits) != {"execute_mainhand", "execute_offhand"}:
-        raise ValueError("unexpected Execute hands")
-    check(hits["execute_mainhand"], id=280849)
-    check(hits["execute_offhand"], id=163558)
+    expected = {"execute_mainhand": 280849, "execute_offhand": 163558}
+    if lightning:
+        expected[EXECUTE_LIGHTNING] = 435791
+    if len(children) != len(expected) or hits.keys() != expected.keys():
+        raise ValueError("unexpected Execute children")
+    for name, spell in expected.items():
+        check(hits[name], id=spell)
     if not (
         parent["num_executes"]["mean"] > 0
         and all(hit["compound_amount"] > 0 for hit in children)
@@ -247,7 +263,6 @@ def verify_execute(parent):
 
 
 def reference(report, profile, branch, n, seconds, heroes=False, execute=False):
-    check_mode(heroes, execute)
     check(report, git_revision="18428cd", no_networking=True)
     s = report["sim"]
     check(s["options"], **settings(n, seconds))
@@ -289,27 +304,34 @@ def reference(report, profile, branch, n, seconds, heroes=False, execute=False):
     ) != len(p["stats"]):
         raise ValueError("unexpected action set")
     if execute:
-        verify_execute(by_name["execute"])
+        verify_execute(by_name["execute"], heroes and branch == "thane")
     if not isclose(
         sum(by_name[a]["compound_amount"] for a in available) / seconds, mean
     ):
         raise ValueError("damage accounting mismatch")
     values = dict(simc_dps=mean, simc_se=se, simc_enrage_fraction=uptime["enrage"])
     damage = {name: by_name[name]["compound_amount"] for name in available}
+    additional = ()
     if heroes:
         values["simc_executioner_fraction"] = uptime.get("executioner", 0.0)
+        lightning = LIGHTNING
+        if execute:
+            lightning += (EXECUTE_LIGHTNING,)
+            values["simc_executioner_mean_stacks"] = (
+                executioner_stacks(p, seconds) if branch == "slayer" else 0.0
+            )
+        additional = ("slayers_strike", "thunder_clap", *lightning)
         if branch == "thane":
             # Never include these procs both in the parent and as a separate hit.
-            for child in LIGHTNING:
+            for child in lightning:
                 parent = child.removeprefix("lightning_strike_")
                 (proc,) = [v for v in by_name[parent]["children"] if v["id"] == 435791]
                 check(proc, name=child)
                 by_name[child] = proc
                 damage[child] = proc["compound_amount"]
                 damage[parent] -= damage[child]
-    additional = HERO_ATTACKS if heroes else ()
     if execute:
-        additional = ("execute",)
+        additional += ("execute",)
     for name in HANDS + ATTACKS + additional:
         amount = damage.get(name, 0.0)
         count = by_name[name]["num_executes"]["mean"] if name in damage else 0.0
@@ -321,7 +343,6 @@ def reference(report, profile, branch, n, seconds, heroes=False, execute=False):
 
 
 def predictions(stream, heroes=False, execute=False):
-    check_mode(heroes, execute)
     reader = csv.DictReader(stream)
     names = reader.fieldnames or []
     if len(set(names)) != len(names) or not {"profile", "branch", "dps"}.issubset(
@@ -345,7 +366,6 @@ def predictions(stream, heroes=False, execute=False):
 
 
 def compare(expected, binary, n, seconds, heroes=False, execute=False):
-    check_mode(heroes, execute)
     with binary.open("rb") as f:
         if file_digest(f, "sha256").hexdigest() != PIN:
             raise ValueError("expected the pinned M70 executable")
@@ -380,13 +400,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("predictions", type=Path)
     parser.add_argument("--simc", type=Path, default=SIMC)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument(
+    parser.add_argument(
         "--execute",
         action="store_true",
         help="Require execute_phase=1 at fixed 15%% target health",
     )
-    mode.add_argument(
+    parser.add_argument(
         "--heroes", action="store_true", help="Require a hero prediction set"
     )
     parser.add_argument("--iterations", type=int, default=300)
