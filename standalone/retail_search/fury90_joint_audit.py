@@ -40,13 +40,26 @@ def read(path, n, seed):
     return rows
 
 
-def checked(folder, jobs, hybrid, second=False):
+def checked(folder, jobs, hybrid, second=False, policy=None):
     if not hybrid:
         path = folder / "scores.jsonl" if second else folder / "screen/scores.jsonl"
         native = read(path, 200 if second else 20, SCREEN_SEED)
         ratios(jobs, native)
         return native, {}
     fallback = {k: v for k, v in jobs.items() if any(p.item is None for p in v.picks)}
+    if policy is not None:
+        from .fury90_combat import control
+
+        _, owned = control()
+        raw = len(fallback)
+        fallback = {
+            k: v for k, v in fallback.items() if policy.resolve(v, owned) is None
+        }
+        stats = json.loads((folder / "screen-times.json").read_bytes())
+        if stats["native_jobs"] != len(fallback) or stats["recovered"] != raw - len(
+            fallback
+        ):
+            raise ValueError("unverified fallback transition")
     rust = read(folder / "rust.jsonl", 200 if second else 10, None)
     if rust.keys() != (jobs.keys() - fallback.keys()) | {()}:
         raise ValueError("missing or unsupported Rust job")
@@ -137,30 +150,52 @@ class Search:
     times: dict
 
 
-def verify(root, name, exe, hybrid):
+def baseline(folder):
+    rust = folder / "first/rust.jsonl"
+    native = folder / "first/fallback/scores.jsonl"
+    if digest(rust) != ORIGINAL_RUST or digest(native) != ORIGINAL_FALLBACK:
+        raise ValueError("initial hybrid screen changed")
+    return rust, native
+
+
+def verify(root, name, exe, hybrid, *, passive=False):
     market = root / name
     folder = market / "picker"
     times = json.loads((market / "cold.json").read_bytes())
     info = json.loads((folder / "run.json").read_bytes())
+    policy = None
+    if passive:
+        if not hybrid:
+            raise ValueError("passive checks require a hybrid stream")
+        from .fury90_passive import Passive
+
+        policy = Passive(market)
     if (
-        times["mode"] != ("joint" if hybrid else "joint-native")
+        times["mode"]
+        != ("joint-passive" if passive else "joint" if hybrid else "joint-native")
         or times["workers"] != info["workers"]
     ):
         raise ValueError("inconsistent benchmark")
     if digest(folder / "offers.jsonl") != OFFERS or info["offers_sha256"] != OFFERS:
         raise ValueError("missing reference pool")
     if hybrid:
-        if (
-            digest(folder / "first/rust.jsonl") != ORIGINAL_RUST
-            or digest(folder / "first/fallback/scores.jsonl") != ORIGINAL_FALLBACK
-        ):
-            raise ValueError("initial hybrid screen changed")
+        original_paths = baseline(root / "m90-hybrid/picker" if passive else folder)
     elif digest(folder / "screen/scores.jsonl") != ORIGINAL_NATIVE:
         raise ValueError("initial native screen changed")
     with TemporaryDirectory() as tmp:
         path = Path(tmp)
         groups, jobs = collect(market, path)
-        native, rust = checked(folder / "first" if hybrid else folder, jobs, hybrid)
+        native, rust = checked(
+            folder / "first" if hybrid else folder, jobs, hybrid, policy=policy
+        )
+        if passive:
+            a, b = map(read_scores, original_paths)
+            if (
+                any(rust.get(k) != row for k, row in a.items())
+                or any(b.get(k) != row for k, row in native.items())
+                or (rust.keys() - a.keys()) != (b.keys() - native.keys())
+            ):
+                raise ValueError("an unaffected screen changed")
         first = relative(native, rust)
         original = {s: set(v) for s, v in groups.items()}
         extra, manifest = augment(market, path, groups, first, exe)
@@ -172,7 +207,7 @@ def verify(root, name, exe, hybrid):
         raise ValueError("inconsistent joint counts")
     if any(info["extension"][k] != v for k, v in manifest.items()):
         raise ValueError("incorrect joint manifest")
-    a, b = checked(folder / "joint", extra, hybrid)
+    a, b = checked(folder / "joint", extra, hybrid, policy=policy)
     for stream, part in ((native, a), (rust, b)):
         if (stream.keys() & part.keys()) - {()} or (
             stream and part and stream[()] != part[()]
@@ -182,7 +217,9 @@ def verify(root, name, exe, hybrid):
     first.update(relative(a, b))
     receipt_coverage(market, groups)
     refined = shortlist(groups, first, 16)
-    second = relative(*checked(folder / "second", flatten(refined), hybrid, True))
+    second = relative(
+        *checked(folder / "second", flatten(refined), hybrid, True, policy)
+    )
     finalists = shortlist(refined, second, 5)
     final = read(folder / "final/scores.jsonl", 750, FINAL_SEED)
     ratios(flatten(finalists), final)
