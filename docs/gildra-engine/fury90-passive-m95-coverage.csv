@@ -1,0 +1,10 @@
+stage,source,commands,multiple_equipment,with_enhancements
+first,fallback,545,212,22
+first,legacy,74,2,0
+first,medallion,136,118,24
+first,set,97,15,0
+joint,fallback,717,717,265
+joint,legacy,163,163,2
+joint,legacy+set,7,7,6
+joint,medallion,38,38,16
+joint,set,234,234,10
