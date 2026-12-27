@@ -4,6 +4,7 @@
 use std::collections::BTreeMap;
 mod sparse;
 pub mod iterative;
+pub mod rates;
 
 pub struct Outcome<S, const N: usize> {
     pub next: S,

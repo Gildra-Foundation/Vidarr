@@ -1,0 +1,160 @@
+//! Compact reward system for rotations with many states. Compile each row
+//! once. Store only successor mass and the row's conditional mean rewards.
+//! This is exact for additive rates, even if damage and duration both depend
+//! on the destination. There is no assumption of independence.
+use super::{iterative, Error, Outcome, TOL};
+use std::collections::BTreeMap;
+
+#[derive(Debug)]
+pub struct Rates<const N: usize> {
+    pub states: usize,
+    pub transitions: usize,
+    pub per_second: [f64; N],
+    pub residual: f64,
+}
+
+// Storage limits are hard failures, never probability cutoffs.
+const MAX_STATES: usize = 500_000;
+const MAX_LINKS: usize = 6_000_000;
+
+#[derive(Clone, Copy, Default)]
+struct Sum {
+    total: f64,
+    lost: f64,
+}
+impl Sum {
+    fn add(&mut self, value: f64) {
+        let v = value - self.lost;
+        let next = self.total + v;
+        self.lost = (next - self.total) - v;
+        self.total = next;
+    }
+}
+
+pub fn stationary<S: Ord + Copy, E: From<Error>, const N: usize>(
+    origin: S,
+    mut law: impl FnMut(S) -> Result<Vec<Outcome<S, N>>, E>,
+) -> Result<Rates<N>, E> {
+    let mut ids = BTreeMap::from([(origin, 0u32)]);
+    let mut states = vec![origin];
+    let mut edges: Vec<(u32, u32, f64)> = Vec::new();
+    let mut means = Vec::new();
+    while means.len() < states.len() {
+        let i = means.len();
+        let outcomes = law(states[i])?;
+        let mut total = 0.;
+        let mut seconds = 0.;
+        let mut rewards = [0.; N];
+        let first = edges.len();
+        for edge in outcomes {
+            let p = edge.probability;
+            if !(0. ..=1.).contains(&p)
+                || !edge.seconds.is_finite()
+                || edge.seconds <= 0.
+                || edge.rewards.iter().any(|r| !r.is_finite())
+            {
+                return Err(Error::InvalidLaw.into());
+            }
+            if p == 0. {
+                continue;
+            }
+            total += p;
+            seconds += p * edge.seconds;
+            for (r, value) in rewards.iter_mut().zip(edge.rewards) {
+                *r += p * value;
+            }
+            let j = *ids.entry(edge.next).or_insert_with(|| {
+                states.push(edge.next);
+                (states.len() - 1) as u32
+            });
+            if let Some((_, _, mass)) = edges[first..].iter_mut().find(|e| e.1 == j) {
+                *mass += p;
+            } else {
+                edges.push((i as u32, j, p));
+                if states.len() > MAX_STATES || edges.len() > MAX_LINKS {
+                    return Err(Error::TooManyStates.into());
+                }
+            }
+        }
+        if (total - 1.).abs() > TOL {
+            return Err(Error::InvalidLaw.into());
+        }
+        means.push((seconds, rewards));
+    }
+    let n = states.len();
+    drop(states);
+    drop(ids);
+    let links = edges.iter().map(|&(i, j, p)| (i as usize, j as usize, p));
+    let pi = iterative::solve(n, links)?;
+    let mut incoming = vec![Sum::default(); n];
+    let transitions = edges.len();
+    for (i, j, p) in edges {
+        incoming[j as usize].add(pi[i as usize] * p);
+    }
+    let mut mass = Sum::default();
+    let mut residual = Sum::default();
+    let mut duration = Sum::default();
+    let mut rewards = [Sum::default(); N];
+    for ((prob, flow), (seconds, conditional)) in pi.into_iter().zip(incoming).zip(means) {
+        if !prob.is_finite() || prob < 0. {
+            return Err(Error::NonUniqueOrIllConditioned.into());
+        }
+        mass.add(prob);
+        residual.add((prob - flow.total).abs());
+        duration.add(seconds * prob);
+        for (sum, r) in rewards.iter_mut().zip(conditional) {
+            sum.add(prob * r);
+        }
+    }
+    if (mass.total - 1.).abs() > TOL || residual.total > 1e-10 {
+        return Err(Error::NonUniqueOrIllConditioned.into());
+    }
+    let per_second = rewards.map(|s| s.total / duration.total);
+    if duration.total <= 0.
+        || !duration.total.is_finite()
+        || per_second.iter().any(|x| !x.is_finite())
+    {
+        return Err(Error::NonFiniteRate.into());
+    }
+    Ok(Rates {
+        states: n,
+        transitions,
+        per_second,
+        residual: residual.total,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn collapsing_equal_destinations_preserves_joint_rewards() {
+        let law = |s: usize| {
+            let term = |probability, seconds, damage| Outcome {
+                next: 1 - s,
+                probability,
+                seconds,
+                rewards: [damage, 1.],
+            };
+            if s == 0 {
+                vec![term(0.75, 1., 10.), term(0.25, 9., 90.)]
+            } else {
+                vec![term(1., 2., 50.)]
+            }
+        };
+        let reference = super::super::stationary(0, law).unwrap();
+        let r = stationary(0, |s| Ok::<_, Error>(law(s))).unwrap();
+        assert_eq!((r.states, r.transitions), (2, 2));
+        for (x, y) in r.per_second.into_iter().zip(reference.rates) {
+            assert!((x - y).abs() < 1e-12);
+        }
+        assert!((r.per_second[0] - 16.).abs() < 1e-12);
+    }
+    #[test]
+    fn invalid_and_missing_mechanics_are_errors() {
+        let err = stationary::<usize, Error, 1>(0, |_| Ok(vec![])).unwrap_err();
+        assert_eq!(err, Error::InvalidLaw);
+        let err = stationary::<usize, Error, 1>(0, |_| Err(Error::NonFiniteRate)).unwrap_err();
+        assert_eq!(err, Error::NonFiniteRate);
+    }
+}
