@@ -106,7 +106,7 @@ def check(binary, folder, actor, gear, choices):
             verify(gear, native, c)
 
 
-def run(root):
+def run(root, output=OUTPUT):
     folder = root / "m82/gems"
     folder.mkdir(exist_ok=True, parents=True)
     binary = Native.ENCHANTS.executable(root)
@@ -140,7 +140,7 @@ def run(root):
     check(binary, folder, actor, gear, list(unique.values()))
     print("verified single host commands", len(unique), flush=True)
     (folder / "verified.json").write_bytes(raw)
-    write(OUTPUT, coverage)
+    write(output, coverage)
 
 
 if __name__ == "__main__":

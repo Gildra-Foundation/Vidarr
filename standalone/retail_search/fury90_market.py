@@ -26,7 +26,7 @@ def changes(folder):
     return list(variants.values())
 
 
-def probe(root, folder):
+def probe(root, folder, workers=2):
     start = perf_counter()
     binary = Native.ENCHANTS.executable(root)
     Native.ENCHANTS.verify(binary)
@@ -34,7 +34,7 @@ def probe(root, folder):
     requests = changes(folder)
     pages = [requests[i : i + 64] for i in range(0, len(requests), 64)]
     tmp = folder / "metadata.tmp"
-    with ThreadPoolExecutor(max_workers=2) as pool, tmp.open("w") as f:
+    with ThreadPoolExecutor(max_workers=workers) as pool, tmp.open("w") as f:
         for i, results in enumerate(
             pool.map(lambda p: batch(binary, template, p), pages), 1
         ):
