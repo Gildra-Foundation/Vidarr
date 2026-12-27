@@ -1,7 +1,7 @@
 // One immutable realm/commodity intake per cold search. Only the original
 // offers are consulted for stock and price validation after combat.
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
@@ -55,7 +55,11 @@ export async function session(root, commands, threads = 0) {
       scopes = selectPrepared(scopes, selector(market));
       save(join(market, "eligible.jsonl"), lines(scopes.map((s) => s.row)));
     } else {
-      const receipt = audit(folder, join(root, "picker/offers.jsonl"), scopes);
+      const manifest = join(root, "picker/run.json");
+      const extra = existsSync(manifest) && JSON.parse(readFileSync(manifest)).extension;
+      const path = join(root, "picker/additional.jsonl");
+      assert.equal(existsSync(path), Boolean(extra), "incomplete joint search");
+      const receipt = audit(folder, join(root, "picker/offers.jsonl"), scopes, extra && { ...extra, path });
       save(join(root, "receipts.csv"), receipt);
     }
     console.log(stage);

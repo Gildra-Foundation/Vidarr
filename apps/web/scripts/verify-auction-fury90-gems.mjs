@@ -51,10 +51,29 @@ export function replay(row, gear, changes, goods, prices, equipment) {
   else assert.equal(total, cost);
 }
 
-export function audit(folder, file, sources = load(join(folder,"market"))) {
+// Additional proposals depend on the freshly measured first-pass responses.
+// Verify their transport separately, then replay each as strictly as M82.
+export function extensionRows(bytes, manifest) {
+  assert.equal(hash("sha256",bytes),manifest.sha256);
+  const rows = bytes.toString().trim().split("\n").map((s) => JSON.parse(s));
+  assert.equal(rows.length,manifest.count);
+  const seen = new Set();
+  for (const {snapshot,realm,commands,parts} of rows) {
+    assert.ok(parts.length >= 1 && parts.length <= 16);
+    const key = JSON.stringify([snapshot,realm,commands]);
+    assert.ok(!seen.has(key),"duplicate joint proposal");
+    seen.add(key);
+  }
+  return rows;
+}
+
+export function audit(folder, file, sources = load(join(folder,"market")), extension = null) {
   const bytes = readFileSync(file);
   assert.equal(hash("sha256",bytes),"485b932eb642a5e96a858d9f2f28662b8a11b46094fe9ac73eee9e554ab6f4fd");
   const offers = bytes.toString().trim().split("\n").map((s) => JSON.parse(s));
+  if (extension) {
+    for (const row of extensionRows(readFileSync(extension.path), extension)) offers.push(row);
+  }
   const byMarket = new Map();
   for (const row of offers) {
     const key = JSON.stringify([row.snapshot, row.realm]);

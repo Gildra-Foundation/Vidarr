@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { verify } from "./replay-auction-fury90-gems.mjs";
-import { replay } from "./verify-auction-fury90-gems.mjs";
+import { hash } from "node:crypto";
+import { replay, extensionRows } from "./verify-auction-fury90-gems.mjs";
 
 test("regional gem receipts charge all tiers and prevent duplicate or ineligible hosts", () => {
   const entries = [{ kind: "gem", id: 240874, item: 240874, slots: ["neck", "finger1", "finger2"] }];
@@ -33,4 +34,15 @@ test("joint replay checks the combined budget, retained hosts and exact combat c
   assert.throws(() => check({ ...plan, total:12500001 }));
   assert.throws(() => check({ ...plan, commands:plan.commands.slice(1) }));
   assert.throws(() => check({ ...plan, parts:[["NECK","key",2,123]] }), /host replaced/);
+});
+
+test("joint proposals require the measured rows in order and distinct commands per market", () => {
+  const row = { snapshot:"x", realm:1, commands:["one"], parts:[[]] };
+  const bytes = Buffer.from([row,{...row,realm:2}].map((r) => JSON.stringify(r)).join("\n"));
+  const manifest = {sha256:hash("sha256",bytes),count:2};
+  assert.equal(extensionRows(bytes,manifest).length,2);
+  assert.throws(() => extensionRows(bytes,{...manifest,count:1}));
+  assert.throws(() => extensionRows(bytes.subarray(1),manifest));
+  const dupe = Buffer.from([row,row].map((r)=>JSON.stringify(r)).join("\n"));
+  assert.throws(() => extensionRows(dupe,{sha256:hash("sha256",dupe),count:2}),/duplicate/);
 });
