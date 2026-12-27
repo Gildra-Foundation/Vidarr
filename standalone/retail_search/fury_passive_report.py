@@ -49,12 +49,12 @@ def controls(path, gear):
     return ref
 
 
-def compare(sample, ref):
+def compare(sample, ref, baseline="lust"):
     for (name, mode), dps in sample.items():
         native = ref[name, mode]
         error = 100 * (dps / native - 1)
         gain = 100 * (dps / sample["base", mode] - native / ref["base", mode])
-        response = 100 * (dps / sample[name, "lust"] - native / ref[name, "lust"])
+        response = 100 * (dps / sample[name, baseline] - native / ref[name, baseline])
         yield dict(
             case=name,
             mode=mode,
