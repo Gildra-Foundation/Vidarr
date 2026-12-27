@@ -25,12 +25,16 @@ def catalog():
     talents = read("talents")
     book = read("book")
     if (
-        len(spells) != 5742
+        len(spells) != 5743
         or len(talents) != 3435
         or manifest["revision"] != "18428cd"
         or manifest["level"] != 90
     ):
         raise ValueError("Unexpected snapshot")
+    for key, mask in [(113746, 1), (1490, 126), (259556, 127)]:
+        effect = spells[key]["effects"][0]
+        if effect["aura"] != 87 or int(effect["misc"], 16) != mask:
+            raise ValueError(f"Unexpected raid vulnerability mask for {key}")
     return manifest, spells, talents, book
 
 

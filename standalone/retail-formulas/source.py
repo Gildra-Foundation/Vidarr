@@ -125,6 +125,8 @@ def tier_sets(dbc):
 def fetch(sim, dbc):
     _, talents, books = inventory(dbc)
     pending = {i for t in talents for i in t[7:10]} | {i for b in books for i in b[3:5]}
+    # Raid-wide vulnerability supplied by player_t, outside the Hunter spellbook.
+    pending.add(259556)
     pending.update(i for ids in module_links(dbc).values() for i in ids)
     pending.update(row[k] for row in tier_sets(dbc) for k in ("2", "4"))
     seen = {0}
