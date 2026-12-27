@@ -5,6 +5,10 @@ One talent row is one (entry, rank), including alternative choices. APL rows
 group equal commands, counting source lines, never casts. Static expressions
 use report.py's operation vocabulary. They do not prove an effect is modeled.
 The companion test exercises every rank against the compiled two_strikes API.
+Priority means a guard can be evaluated given external state and readiness.
+Rotation lists name actions enabled in the single-target state law. A reward
+field names a direct damage source, never an additional total to add to DPS.
+Talent admission checks only the input filter, not full mechanic coverage.
 """
 
 import argparse
@@ -43,6 +47,58 @@ STRIKES = {
     "bloodthirst": "Урон до брони раз в три глобальных кулдауна и шанс Enrage",
     "raging_blow": "Урон обеих рук до брони и баланс зарядов",
 }
+
+# Static review of Fury::rotation and its component formulas. Distinguish
+# inputs rejected by its guard from effects active only in a specific state.
+# The separate two-strike control accepts Wild Strikes, this model does not.
+COMMON = {
+    **{entry: text for entry, text in CONTROL.items() if entry != 112224},
+    112182: "При выборе стойки множитель урона автоатак",
+    112185: "Дополнительная ярость от автоатак",
+    112216: "Вероятность возврата ярости после Rampage",
+    112240: "Урон с двумя оружиями",
+    112245: "Предел ярости",
+    112261: "Обязательная атака. Крит и шанс Enrage",
+    112265: "Обязательная атака. Две руки и восстановление зарядов",
+    112272: "Попадание автоатак под Enrage",
+    112276: "Восстановление зарядов и усиление Raging Blow после Rampage",
+    112277: "Обязательная атака. Расход ярости и Enrage",
+    112298: "В Slayer дополнительная ярость Whirlwind по одной цели. Урон по соседним целям не связан",
+    119112: "Мастерство под Enrage",
+    134031: "Скорость автоатак в Berserker Stance",
+    134033: "Множитель силы атаки",
+}
+SLAYER = {117411: "Slayer's Strike от Bloodthirst, Raging Blow и Rampage. Без Execute"}
+THANE = {
+    112205: "Thunder Clap по одной цели при наличии ярости и готовности",
+    117400: "Lightning Strike от Raging Blow и доступного Thunder Clap",
+    117413: "С Lightning Strikes меняет затраты, приток ярости и урон Thunder Clap",
+    117389: "С Lightning Strikes меняет шанс молнии",
+    118834: "С Lightning Strikes меняет ярость от молнии и урон Raging Blow",
+}
+ROTATION = COMMON | SLAYER | THANE
+PRIORITY_LISTS = ("slayer", "slayer_aoe", "thane", "thane_aoe")
+# Model::choose supplies legality only for these five actions. The priority
+# list itself selects the subset occurring on each single-target branch.
+CASTS = {
+    "bloodthirst": "bloodthirst_dps",
+    "raging_blow": "raging_blow_dps",
+    "rampage": "rampage_dps",
+    "whirlwind": "whirlwind_dps",
+    "thunder_clap": "clap_dps",
+}
+PROCS = {117411: "slayer_dps", 117400: "lightning_dps"}
+
+
+def rotation_lists(entry):
+    if entry in COMMON:
+        return "slayer thane"
+    if entry in SLAYER:
+        return "slayer"
+    if entry in THANE:
+        return "thane"
+    return ""
+
 
 # The class spellbook contains both the generic and replacement spells.
 # Resolve the Fury replacements. Thunder Blast 435607 is the talent, not
@@ -119,6 +175,21 @@ def action_rows(groups, spells, talents):
                 and token(name) != action
             ):
                 raise ValueError(f"Different spell for {action}")
+        bound = [r for r in lines if r["list"] in PRIORITY_LISTS]
+        lists = [key for key in PRIORITY_LISTS if any(r["list"] == key for r in bound)]
+        single = [
+            key for key in lists if key in ("slayer", "thane") and action in CASTS
+        ]
+        selected = [r for r in bound if r["list"] in single]
+        # The restricted rotation leaves Avatar and Recklessness off.
+        # Mark their required positive guards, without trying to infer the
+        # reachability of other rows from a name or from the priority order.
+        blocked = [
+            r["line"]
+            for r in selected
+            if "|" not in r["options"]
+            and re.match(r"^if=buff\.(avatar|recklessness)\.up(?:&|$)", r["options"])
+        ]
         yield dict(
             action=action,
             name=name,
@@ -128,7 +199,24 @@ def action_rows(groups, spells, talents):
             lines=len(lines),
             apl_sources=" ".join(f"{r['list']}@{r['line']}" for r in lines),
             two_strikes=STRIKES.get(action, ""),
-            apl_priority_evaluated="no",
+            apl_priority_evaluated="yes" if bound else "no",
+            priority_lists=" ".join(lists),
+            priority_lines=len(bound),
+            priority_if_lines=sum(r["options"].startswith("if=") for r in bound),
+            rotation_lists=" ".join(single),
+            rotation_action_lines=" ".join(r["line"] for r in selected),
+            rotation_inactive_buff_lines=" ".join(blocked),
+            rotation_reward=(
+                "weapon_dps" if action == "auto_attack" else CASTS.get(action, "")
+            ),
+            rotation_note={
+                "auto_attack": "Обе руки отдельно от выбора действия",
+                "berserker_stance": "Фиксируется талантом. Переключение стойки не моделируется",
+                "thunder_clap": "Требует таланта Thunder Clap",
+            }.get(
+                action,
+                "Только выбор по внешнему состоянию" if bound and not single else "",
+            ),
         )
 
 
@@ -174,10 +262,19 @@ def tables():
                     apl_talent_lines=" ".join(conditions.get(token(name), ())),
                     two_strikes_accepts=entry in CONTROL,
                     two_strikes_scope=CONTROL.get(entry, ""),
+                    rotation_admission=rotation_lists(entry),
+                    rotation_scope=ROTATION.get(entry, ""),
+                    rotation_reward=PROCS.get(
+                        entry, CASTS.get(token(name), "") if entry in ROTATION else ""
+                    ),
                     dps_evidence=(
                         "изменение в контроле двух атак"
                         if entry in CONTROL
-                        else "не проверено"
+                        else (
+                            "отдельный вклад ранга не проверен"
+                            if entry in ROTATION
+                            else "не проверено"
+                        )
                     ),
                 )
             )

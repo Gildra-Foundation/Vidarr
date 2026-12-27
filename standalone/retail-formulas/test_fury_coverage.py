@@ -96,8 +96,75 @@ class Inventory(unittest.TestCase):
             dict(warrior=19, racial=6, external=1, item=1, consumable=1, control=4),
         )
         self.assertEqual(sum(r["lines"] for r in self.commands.values()), 121)
-        self.assertTrue(
-            all(r["apl_priority_evaluated"] == "no" for r in self.commands.values())
+
+    def test_priority_binding_is_distinct_from_rotation_availability(self):
+        actions = self.commands
+        priority = [r for r in actions.values() if r["apl_priority_evaluated"] == "yes"]
+        self.assertEqual(len(priority), 14)
+        self.assertEqual(sum(r["priority_lines"] for r in priority), 78)
+        self.assertEqual(sum(r["priority_if_lines"] for r in priority), 34)
+        for group, count in (
+            ("slayer", 11),
+            ("thane", 11),
+            ("slayer_aoe", 12),
+            ("thane_aoe", 12),
+        ):
+            self.assertEqual(
+                sum(group in r["priority_lists"].split() for r in priority), count
+            )
+        self.assertEqual(
+            {
+                key: r["rotation_lists"]
+                for key, r in actions.items()
+                if r["rotation_lists"]
+            },
+            {
+                "bloodthirst": "slayer thane",
+                "raging_blow": "slayer thane",
+                "rampage": "slayer thane",
+                "whirlwind": "slayer",
+                "thunder_clap": "thane",
+            },
+        )
+        self.assertEqual(
+            sum(len(r["rotation_action_lines"].split()) for r in priority), 17
+        )
+        self.assertEqual(
+            actions["rampage"]["rotation_inactive_buff_lines"], "49 50 53 92"
+        )
+        self.assertEqual(actions["thunder_clap"]["rotation_inactive_buff_lines"], "102")
+        for key in ("execute", "thunder_blast", "recklessness"):
+            self.assertEqual(actions[key]["apl_priority_evaluated"], "yes")
+            self.assertFalse(actions[key]["rotation_reward"])
+        self.assertEqual(actions["auto_attack"]["apl_priority_evaluated"], "no")
+        self.assertEqual(actions["auto_attack"]["rotation_reward"], "weapon_dps")
+
+    def test_direct_and_conditional_rewards(self):
+        admitted = [r for r in self.talents if r["rotation_admission"]]
+        self.assertEqual(len(admitted), 38)
+        self.assertEqual(len({r["entry"] for r in admitted}), 30)
+        self.assertTrue(all(r["rotation_scope"] for r in admitted))
+        self.assertFalse(any(r["rotation_admission"] for r in self.extra))
+        by_entry = {r["entry"]: r for r in self.talents}
+        self.assertEqual(by_entry[117411]["rotation_reward"], "slayer_dps")
+        self.assertEqual(by_entry[117400]["rotation_reward"], "lightning_dps")
+        self.assertEqual(by_entry[117389]["rotation_admission"], "thane")
+        self.assertFalse(by_entry[117389]["rotation_reward"])
+        self.assertTrue(by_entry[112224]["two_strikes_accepts"])
+        self.assertFalse(by_entry[112224]["rotation_admission"])
+        fields = {r["rotation_reward"] for r in [*admitted, *self.commands.values()]}
+        self.assertEqual(
+            fields - {""},
+            {
+                "weapon_dps",
+                "bloodthirst_dps",
+                "raging_blow_dps",
+                "rampage_dps",
+                "whirlwind_dps",
+                "clap_dps",
+                "lightning_dps",
+                "slayer_dps",
+            },
         )
 
     @unittest.skipUnless(
@@ -106,7 +173,8 @@ class Inventory(unittest.TestCase):
     def test_compiled_rank_support(self):
         """Check the public API without relying on Rust source formatting."""
         cases = "\n".join(
-            f"{r['entry']} {r['rank']} {int(r['two_strikes_accepts'])}"
+            f"{r['entry']} {r['rank']} {int(r['two_strikes_accepts'])} "
+            f"{int('slayer' in r['rotation_admission'])} {int('thane' in r['rotation_admission'])}"
             for r in self.talents + self.extra
         )
         with TemporaryDirectory() as directory:
@@ -147,13 +215,34 @@ class Inventory(unittest.TestCase):
 # Each allowed entry must actually change one of the two predicted damages
 # relative to the preceding rank, with any prerequisite effect held fixed.
 PROBE = """
-use retail_formulas::fury::{Fury, analytical::Failure, equipped::ItemStats};
+use retail_formulas::{armor::Armor, stock::Weapon, Error};
+use retail_formulas::fury::{Fury, analytical::Failure, equipped::ItemStats,
+                           priority::{Branch, Priority}, rotation::Grid};
 use std::io::{self, BufRead};
 fn main() {
+    for branch in [Branch::Slayer, Branch::Thane] {
+        Priority::prepare(branch).unwrap(); // compiles both single and multi-target lists
+    }
+    let weapon = Weapon { min: 300., max: 420., speed: 3.6, dps: 100. };
     let gear = ItemStats { armor: 2000., ..Default::default() };
     for line in io::stdin().lock().lines() {
         let v: Vec<u32> = line.unwrap().split_whitespace().map(|x| x.parse().unwrap()).collect();
         let (id, rank) = (v[0], v[1] as u8);
+        // Each probe omits at least two of the three mandatory actions.
+        // Entries passing the input guard must reach the missing-action
+        // error. The probe never solves a full rotation or claims rank DPS.
+        for (i, branch) in [Branch::Slayer, Branch::Thane].into_iter().enumerate() {
+            let mut selected = vec![(id, rank)];
+            if branch == Branch::Thane && matches!(id, 117389 | 117413 | 118834) {
+                selected.push((117400, 1));
+            }
+            let error = Fury::new(&selected).unwrap()
+                .rotation(branch, "pandaren", &[gear], true, [&weapon, &weapon], Armor::RAID_90, Grid::Five)
+                .unwrap_err();
+            let expected = if v[3+i] == 1 { Failure::Formula(Error::Entry) }
+                           else { Failure::UnsupportedTalent(id) };
+            assert_eq!(error, expected, "{branch:?} {id}/{rank}");
+        }
         let rates = |r| {
             let mut talents = match id {
                 112235 => vec![(112233, 1)], // Armor -> Strength

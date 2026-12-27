@@ -1,16 +1,16 @@
-tree,hero,node,kind,entry,rank,max_rank,granted_in_tree,name,spell,static_status,static_terms,apl_talent_lines,two_strikes_accepts,two_strikes_scope,dps_evidence
-Hero selector,60,99852,selector,123389,1,1,False,Slayer,,,,,False,,не проверено
-Hero selector,61,99852,selector,123392,1,1,False,Mountain Thane,,,,,False,,не проверено
-Omnium,,110271,choice,136814,1,1,False,Rune of Overload,1279614,raw,#1 Unresolved(raw(100.0)),,False,,не проверено
-Omnium,,110271,choice,136824,1,1,False,Rune of Residual Energy,1279615,raw,#1 Unresolved(raw(100.0)),,False,,не проверено
-Omnium,,110271,choice,136826,1,1,False,Rune of Echoes,1279616,raw,#1 Unresolved(raw(50.0)),,False,,не проверено
-Omnium,,110272,choice,136815,1,1,False,Rune of Critical Power,1279609,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
-Omnium,,110272,choice,136821,1,1,False,Rune of Burning Haste,1279610,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
-Omnium,,110272,choice,136818,1,1,False,Rune of Masterful Cunning,1279612,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
-Omnium,,110272,choice,136820,1,1,False,Rune of the Versatile Warrior,1279613,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
-Omnium,,110273,single,136817,1,1,False,Rune of Lingering,1287555,raw,#1 Unresolved(raw(0.0)),,False,,не проверено
-Omnium,,110274,choice,136819,1,1,False,Rune of Self-Mending,1279603,raw,#1 Unresolved(raw(75.0)),,False,,не проверено
-Omnium,,110274,choice,136816,1,1,False,Rune of Void-Tainted Shell,1279604,raw,#1 Unresolved(raw(10.0)),,False,,не проверено
-Omnium,,110274,choice,136823,1,1,False,Rune of Lynxlike Reflexes,1279605,links,#1 ProcLink(1287978),,False,,не проверено
-Omnium,,110275,choice,136825,1,1,False,Rune of Void-Touched Orbs,1279596,links,#1 ProcLink(1287425) | #2 Unresolved(raw(0.0)) | #3 Unresolved(raw(0.0)),,False,,не проверено
-Omnium,,110275,choice,136822,1,1,False,Rune of Unleashed Fire,1279599,raw,#1 Unresolved(raw(0.0)) | #2 Unresolved(raw(0.0)) | #3 Unresolved(raw(0.0)),,False,,не проверено
+tree,hero,node,kind,entry,rank,max_rank,granted_in_tree,name,spell,static_status,static_terms,apl_talent_lines,two_strikes_accepts,two_strikes_scope,rotation_admission,rotation_scope,rotation_reward,dps_evidence
+Hero selector,60,99852,selector,123389,1,1,False,Slayer,,,,,False,,,,,не проверено
+Hero selector,61,99852,selector,123392,1,1,False,Mountain Thane,,,,,False,,,,,не проверено
+Omnium,,110271,choice,136814,1,1,False,Rune of Overload,1279614,raw,#1 Unresolved(raw(100.0)),,False,,,,,не проверено
+Omnium,,110271,choice,136824,1,1,False,Rune of Residual Energy,1279615,raw,#1 Unresolved(raw(100.0)),,False,,,,,не проверено
+Omnium,,110271,choice,136826,1,1,False,Rune of Echoes,1279616,raw,#1 Unresolved(raw(50.0)),,False,,,,,не проверено
+Omnium,,110272,choice,136815,1,1,False,Rune of Critical Power,1279609,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
+Omnium,,110272,choice,136821,1,1,False,Rune of Burning Haste,1279610,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
+Omnium,,110272,choice,136818,1,1,False,Rune of Masterful Cunning,1279612,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
+Omnium,,110272,choice,136820,1,1,False,Rune of the Versatile Warrior,1279613,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
+Omnium,,110273,single,136817,1,1,False,Rune of Lingering,1287555,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
+Omnium,,110274,choice,136819,1,1,False,Rune of Self-Mending,1279603,raw,#1 Unresolved(raw(75.0)),,False,,,,,не проверено
+Omnium,,110274,choice,136816,1,1,False,Rune of Void-Tainted Shell,1279604,raw,#1 Unresolved(raw(10.0)),,False,,,,,не проверено
+Omnium,,110274,choice,136823,1,1,False,Rune of Lynxlike Reflexes,1279605,links,#1 ProcLink(1287978),,False,,,,,не проверено
+Omnium,,110275,choice,136825,1,1,False,Rune of Void-Touched Orbs,1279596,links,#1 ProcLink(1287425) | #2 Unresolved(raw(0.0)) | #3 Unresolved(raw(0.0)),,False,,,,,не проверено
+Omnium,,110275,choice,136822,1,1,False,Rune of Unleashed Fire,1279599,raw,#1 Unresolved(raw(0.0)) | #2 Unresolved(raw(0.0)) | #3 Unresolved(raw(0.0)),,False,,,,,не проверено

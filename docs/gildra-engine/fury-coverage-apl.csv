@@ -1,33 +1,33 @@
-action,name,category,spell,static_status,lines,apl_sources,two_strikes,apl_priority_evaluated
-snapshot_stats,Снимок характеристик,control,,,1,precombat@10,,no
-berserker_stance,Berserker Stance,warrior,386196,mixed,1,precombat@11,,no
-variable,Переменная,control,,,18,precombat@12 precombat@13 precombat@14 precombat@15 precombat@16 precombat@17 precombat@18 precombat@19 precombat@20 precombat@21 precombat@22 precombat@23 precombat@24 precombat@25 variables@137 variables@138 variables@139 variables@140,,no
-auto_attack,Attack,warrior,88163,raw,1,default@28,,no
-charge,Charge,warrior,100,mixed,1,default@29,,no
-heroic_leap,Heroic Leap,warrior,6544,raw,1,default@30,,no
-potion,Зелье,consumable,,,1,default@31,,no
-pummel,Pummel,warrior,6552,raw,1,default@32,,no
-call_action_list,Вызов списка,control,,,2,default@33 default@34,,no
-lights_judgment,Light's Judgment,racial,255647,,1,default@35,,no
-bag_of_tricks,Bag of Tricks,racial,312411,,1,default@36,,no
-berserking,Berserking,racial,26297,,1,default@37,,no
-blood_fury,Blood Fury,racial,20572,,1,default@38,,no
-fireblood,Fireblood,racial,265221,,1,default@39,,no
-ancestral_call,Ancestral Call,racial,274738,,1,default@40,,no
-invoke_external_buff,Power Infusion,external,10060,mixed,1,default@41,,no
-run_action_list,Переход к списку,control,,,4,default@42 default@43 default@44 default@45,,no
-recklessness,Recklessness,warrior,1719,mixed,4,slayer@47 slayer_aoe@71 thane@85 thane_aoe@107,,no
-rampage,Rampage,warrior,184367,links,14,slayer@48 slayer@49 slayer@50 slayer@53 slayer@59 slayer@65 slayer_aoe@73 thane@87 thane@92 thane@97 thane_aoe@109 thane_aoe@114 thane_aoe@117 thane_aoe@124,,no
-bladestorm,Bladestorm,warrior,227847,links,2,slayer@51 slayer_aoe@74,,no
-execute,Execute,warrior,5308,mixed,10,slayer@52 slayer@56 slayer@60 slayer@61 slayer@63 slayer_aoe@75 slayer_aoe@79 thane@99 thane@103 thane_aoe@123,,no
-crushing_blow,Crushing Blow,warrior,335097,mixed,6,slayer@54 slayer_aoe@77 thane@90 thane@94 thane_aoe@116 thane_aoe@119,,no
-odyns_fury,Odyn's Fury,warrior,385059,mixed,6,slayer@55 slayer@58 slayer@62 slayer_aoe@76 thane@101 thane_aoe@106,,no
-bloodbath,Bloodbath,warrior,335096,mixed,5,slayer@57 slayer_aoe@78 thane@88 thane@91 thane_aoe@115,,no
-raging_blow,Raging Blow,warrior,85288,mixed,6,slayer@64 slayer_aoe@80 thane@95 thane@100 thane_aoe@122 thane_aoe@126,Урон обеих рук до брони и баланс зарядов,no
-bloodthirst,Bloodthirst,warrior,23881,numeric,4,slayer@66 slayer_aoe@81 thane@98 thane_aoe@120,Урон до брони раз в три глобальных кулдауна и шанс Enrage,no
-whirlwind,Whirlwind,warrior,190411,links,4,slayer@67 slayer_aoe@70 slayer_aoe@82 thane_aoe@127,,no
-storm_bolt,Storm Bolt,warrior,107570,mixed,2,slayer@68 slayer_aoe@83,,no
-avatar,Avatar,warrior,107574,mixed,3,slayer_aoe@72 thane@86 thane_aoe@108,,no
-thunder_blast,Thunder Blast,warrior,435222,mixed,7,thane@89 thane@93 thane@96 thane_aoe@110 thane_aoe@111 thane_aoe@112 thane_aoe@121,,no
-thunder_clap,Thunder Clap,warrior,6343,mixed,5,thane@102 thane@104 thane_aoe@113 thane_aoe@118 thane_aoe@125,,no
-use_item,Применение предмета,item,,,5,trinkets@129 trinkets@131 trinkets@132 trinkets@133 trinkets@134,,no
+action,name,category,spell,static_status,lines,apl_sources,two_strikes,apl_priority_evaluated,priority_lists,priority_lines,priority_if_lines,rotation_lists,rotation_action_lines,rotation_inactive_buff_lines,rotation_reward,rotation_note
+snapshot_stats,Снимок характеристик,control,,,1,precombat@10,,no,,0,0,,,,,
+berserker_stance,Berserker Stance,warrior,386196,mixed,1,precombat@11,,no,,0,0,,,,,Фиксируется талантом. Переключение стойки не моделируется
+variable,Переменная,control,,,18,precombat@12 precombat@13 precombat@14 precombat@15 precombat@16 precombat@17 precombat@18 precombat@19 precombat@20 precombat@21 precombat@22 precombat@23 precombat@24 precombat@25 variables@137 variables@138 variables@139 variables@140,,no,,0,0,,,,,
+auto_attack,Attack,warrior,88163,raw,1,default@28,,no,,0,0,,,,weapon_dps,Обе руки отдельно от выбора действия
+charge,Charge,warrior,100,mixed,1,default@29,,no,,0,0,,,,,
+heroic_leap,Heroic Leap,warrior,6544,raw,1,default@30,,no,,0,0,,,,,
+potion,Зелье,consumable,,,1,default@31,,no,,0,0,,,,,
+pummel,Pummel,warrior,6552,raw,1,default@32,,no,,0,0,,,,,
+call_action_list,Вызов списка,control,,,2,default@33 default@34,,no,,0,0,,,,,
+lights_judgment,Light's Judgment,racial,255647,,1,default@35,,no,,0,0,,,,,
+bag_of_tricks,Bag of Tricks,racial,312411,,1,default@36,,no,,0,0,,,,,
+berserking,Berserking,racial,26297,,1,default@37,,no,,0,0,,,,,
+blood_fury,Blood Fury,racial,20572,,1,default@38,,no,,0,0,,,,,
+fireblood,Fireblood,racial,265221,,1,default@39,,no,,0,0,,,,,
+ancestral_call,Ancestral Call,racial,274738,,1,default@40,,no,,0,0,,,,,
+invoke_external_buff,Power Infusion,external,10060,mixed,1,default@41,,no,,0,0,,,,,
+run_action_list,Переход к списку,control,,,4,default@42 default@43 default@44 default@45,,no,,0,0,,,,,
+recklessness,Recklessness,warrior,1719,mixed,4,slayer@47 slayer_aoe@71 thane@85 thane_aoe@107,,yes,slayer slayer_aoe thane thane_aoe,4,0,,,,,Только выбор по внешнему состоянию
+rampage,Rampage,warrior,184367,links,14,slayer@48 slayer@49 slayer@50 slayer@53 slayer@59 slayer@65 slayer_aoe@73 thane@87 thane@92 thane@97 thane_aoe@109 thane_aoe@114 thane_aoe@117 thane_aoe@124,,yes,slayer slayer_aoe thane thane_aoe,14,10,slayer thane,48 49 50 53 59 65 87 92 97,49 50 53 92,rampage_dps,
+bladestorm,Bladestorm,warrior,227847,links,2,slayer@51 slayer_aoe@74,,yes,slayer slayer_aoe,2,2,,,,,Только выбор по внешнему состоянию
+execute,Execute,warrior,5308,mixed,10,slayer@52 slayer@56 slayer@60 slayer@61 slayer@63 slayer_aoe@75 slayer_aoe@79 thane@99 thane@103 thane_aoe@123,,yes,slayer slayer_aoe thane thane_aoe,10,5,,,,,Только выбор по внешнему состоянию
+crushing_blow,Crushing Blow,warrior,335097,mixed,6,slayer@54 slayer_aoe@77 thane@90 thane@94 thane_aoe@116 thane_aoe@119,,yes,slayer slayer_aoe thane thane_aoe,6,2,,,,,Только выбор по внешнему состоянию
+odyns_fury,Odyn's Fury,warrior,385059,mixed,6,slayer@55 slayer@58 slayer@62 slayer_aoe@76 thane@101 thane_aoe@106,,yes,slayer slayer_aoe thane thane_aoe,6,2,,,,,Только выбор по внешнему состоянию
+bloodbath,Bloodbath,warrior,335096,mixed,5,slayer@57 slayer_aoe@78 thane@88 thane@91 thane_aoe@115,,yes,slayer slayer_aoe thane thane_aoe,5,1,,,,,Только выбор по внешнему состоянию
+raging_blow,Raging Blow,warrior,85288,mixed,6,slayer@64 slayer_aoe@80 thane@95 thane@100 thane_aoe@122 thane_aoe@126,Урон обеих рук до брони и баланс зарядов,yes,slayer slayer_aoe thane thane_aoe,6,2,slayer thane,64 95 100,,raging_blow_dps,
+bloodthirst,Bloodthirst,warrior,23881,numeric,4,slayer@66 slayer_aoe@81 thane@98 thane_aoe@120,Урон до брони раз в три глобальных кулдауна и шанс Enrage,yes,slayer slayer_aoe thane thane_aoe,4,0,slayer thane,66 98,,bloodthirst_dps,
+whirlwind,Whirlwind,warrior,190411,links,4,slayer@67 slayer_aoe@70 slayer_aoe@82 thane_aoe@127,,yes,slayer slayer_aoe thane_aoe,4,1,slayer,67,,whirlwind_dps,
+storm_bolt,Storm Bolt,warrior,107570,mixed,2,slayer@68 slayer_aoe@83,,yes,slayer slayer_aoe,2,2,,,,,Только выбор по внешнему состоянию
+avatar,Avatar,warrior,107574,mixed,3,slayer_aoe@72 thane@86 thane_aoe@108,,yes,slayer_aoe thane thane_aoe,3,0,,,,,Только выбор по внешнему состоянию
+thunder_blast,Thunder Blast,warrior,435222,mixed,7,thane@89 thane@93 thane@96 thane_aoe@110 thane_aoe@111 thane_aoe@112 thane_aoe@121,,yes,thane thane_aoe,7,4,,,,,Только выбор по внешнему состоянию
+thunder_clap,Thunder Clap,warrior,6343,mixed,5,thane@102 thane@104 thane_aoe@113 thane_aoe@118 thane_aoe@125,,yes,thane thane_aoe,5,3,thane,102 104,102,clap_dps,Требует таланта Thunder Clap
+use_item,Применение предмета,item,,,5,trinkets@129 trinkets@131 trinkets@132 trinkets@133 trinkets@134,,no,,0,0,,,,,
