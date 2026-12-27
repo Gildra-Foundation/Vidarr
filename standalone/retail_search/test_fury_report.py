@@ -24,3 +24,21 @@ class Verification(unittest.TestCase):
             self.log.write_text(json.dumps(self.base) + "\n" + json.dumps(row) + "\n")
             with self.assertRaises(ValueError):
                 confirmed(self.log)
+
+
+class Picker(unittest.TestCase):
+    def test_incomplete_or_suspect(self):
+        from .fury_picker import decisions
+
+        groups = {1: [dict(commands=["host"], parts=[["HEAD", "key", 6, 10, 7]])]}
+        base = dict(cmd=[], n=750, seed=1, dps=100)
+        with self.assertRaises(ValueError):
+            list(decisions(groups, [base]))
+        row = dict(base, cmd=["host"], dps=105, levels=[545], se=1)
+        result = list(decisions(groups, [base, row]))[0]
+        self.assertFalse(result["complete_market"])
+        self.assertEqual(result["status"], "verify_above_control_level")
+        self.assertEqual(
+            list(decisions(groups, [base, dict(row, dps=100)]))[0]["status"],
+            "keep_in_sample",
+        )
