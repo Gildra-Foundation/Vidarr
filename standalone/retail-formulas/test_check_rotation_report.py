@@ -1,0 +1,216 @@
+"""Generate small artificial reports. No stored results or simulation needed."""
+
+import csv
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from check_rotation_report import audit
+from verify_fury_rotation import actor
+
+RUNS = [
+    ("base-exact.csv", "Exact", 0),
+    ("base-1.csv", "One", 1),
+    ("base-5.csv", "Five", 5),
+    ("base-2.csv", "Two", 2),
+    ("heroes-5.csv", "Five", 5),
+]
+
+
+def pair(profile, branch, hero, grid, step):
+    """Four 100 DPS sources plus WW, TC or procs where applicable."""
+    slayer = branch == "slayer"
+    parts = dict(
+        auto=100,
+        bt=100,
+        rb=100,
+        rampage=100,
+        ww=100 if slayer else 0,
+        slayer=100 if hero and slayer else 0,
+        tc=100 if hero and not slayer else 0,
+        lightning=100 if hero and not slayer else 0,
+    )
+    total = sum(parts.values())
+    diff = step if profile == "low" else -step
+    # Change BT damage only. A positive or negative error should survive.
+    pred = dict(
+        profile=profile,
+        branch=branch,
+        dps=total + diff,
+        grid=grid,
+        heroes=int(hero),
+        states=20,
+        links=42,
+        residual=0.0,
+        enrage=0.5,
+        idle=0.0,
+        generated=8.0,
+        refunded=0.16,
+        spent=8.0,
+        wasted=0.16,
+    )
+    for name, value in parts.items():
+        pred[f"{name}_dps"] = value + (diff if name == "bt" else 0.0)
+        if name != "auto":
+            pred[f"{name}_per_s"] = 0.1 if value else 0.0
+    ref = dict(
+        profile=profile,
+        branch=branch,
+        dps=total + diff,
+        simc_dps=total,
+        simc_se=0.1,
+        error_pct=100 * diff / total,
+        n=300,
+        seconds=1200,
+        seed=301901,
+        simc_enrage_fraction=0.5,
+        actor_sha256=sha256(actor(profile, branch, hero).encode()).hexdigest(),
+    )
+    sources = dict(
+        auto_attack_mh=60,
+        auto_attack_oh=40,
+        bloodthirst=100,
+        raging_blow=100,
+        rampage=100,
+        whirlwind=parts["ww"],
+    )
+    if hero:
+        ref.update(heroes=1, simc_executioner_fraction=0.5 if slayer else 0.0)
+        sources.update(
+            slayers_strike=parts["slayer"],
+            thunder_clap=parts["tc"],
+            lightning_strike_raging_blow=parts["lightning"] * 0.6,
+            lightning_strike_thunder_clap=parts["lightning"] * 0.4,
+        )
+    for name, value in sources.items():
+        ref[f"simc_{name}_dps"] = value
+        ref[f"simc_{name}_per_s"] = 0.1 if value else 0.0
+    return pred, ref
+
+
+def write(path, rows):
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+class Audit(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        self.tables = {}
+        refs = {}
+        for name, grid, step in RUNS:
+            hero = name.startswith("heroes-")
+            rows = [
+                pair(p, b, hero, grid, step)
+                for b in ("slayer", "thane")
+                for p in ("low", "high")
+            ]
+            self.tables[name] = [r for r, _ in rows]
+            if name in ("base-1.csv", "heroes-5.csv"):
+                filename = "heroes-reference.csv" if hero else "base-reference.csv"
+                # References may be reordered. Matching by row number would fail.
+                refs[filename] = [r for _, r in reversed(rows)]
+        self.tables.update(refs)
+        self.manifest = self.folder / "measurements.csv"
+
+    def save(self):
+        manifest = []
+        for name, rows in self.tables.items():
+            path = self.folder / name
+            write(path, rows)
+            manifest.append(
+                dict(
+                    file=name,
+                    seconds=0.5,
+                    max_rss_kib=123,
+                    sha256=sha256(path.read_bytes()).hexdigest(),
+                )
+            )
+        write(self.manifest, manifest)
+        return manifest
+
+    def test_summary_and_differences(self):
+        self.save()
+        out = audit(self.folder)
+        self.assertAlmostEqual(out["controls"]["base-1.csv"]["mae_pct"], 0.225)
+        self.assertAlmostEqual(out["overall"]["peak_pct"], 500 / 600)
+        self.assertEqual(out["overall"]["mae_dps"], 3.0)
+        case = out["controls"]["heroes-5.csv"]["cases"]["high/thane"]
+        self.assertEqual(case["components"]["bt"], -5.0)
+        self.assertEqual(case["components"]["auto"], 0.0)
+        self.assertEqual(case["components"]["lightning"], 0.0)
+        self.assertEqual(out["base_vs_exact"]["base-2.csv"]["mae_dps"], 2.0)
+        self.assertEqual(out["measurements"]["base-reference.csv"]["max_rss_kib"], 123)
+        self.assertEqual(out["measurements"]["heroes-5.csv"]["seconds"], 0.5)
+
+    def test_manifest_order_and_scope(self):
+        rows = self.save()
+        for bad in [
+            rows[:-1],
+            rows + [rows[0]],
+            rows[:4] + [rows[-1]] + rows[4:-1],
+            [dict(rows[0], file="../other.csv"), *rows[1:]],
+            [dict(rows[0], seconds="nan"), *rows[1:]],
+            [dict(rows[0], max_rss_kib="0"), *rows[1:]],
+        ]:
+            write(self.manifest, bad)
+            with self.assertRaises(ValueError):
+                audit(self.folder)
+
+    def test_digest_precedes_parsing(self):
+        for row in self.save():
+            with self.subTest(file=row["file"]):
+                path = self.folder / row["file"]
+                original = path.read_bytes()
+                path.write_bytes(b"tampered")
+                with self.assertRaisesRegex(ValueError, "SHA256"):
+                    audit(self.folder)
+                path.write_bytes(original)
+
+    def test_missing_and_duplicate_pairs(self):
+        rows = self.tables["heroes-reference.csv"]
+        for bad in [rows[:-1], rows[:-1] + [rows[0]]]:
+            self.tables["heroes-reference.csv"] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "pair"):
+                audit(self.folder)
+
+    def test_rehashed_inconsistencies(self):
+        # Rebuild the digest table so only the internal checks can detect a change.
+        for filename, change, reason in [
+            ("base-5.csv", dict(heroes=1), "hero mode"),
+            ("base-exact.csv", dict(grid="One"), "grid"),
+            ("base-2.csv", dict(generated=10), "rage balance"),
+            ("base-1.csv", dict(tc_per_s=1), "tc rate"),
+            ("heroes-reference.csv", dict(simc_whirlwind_per_s=1), "whirlwind rate"),
+            ("heroes-5.csv", dict(rampage_per_s=0.2), "rage spend"),
+            ("base-1.csv", dict(auto_dps=1), "predicted damage"),
+            ("base-reference.csv", dict(simc_dps=10), "reference damage"),
+            ("heroes-reference.csv", dict(error_pct=500 / 600), "signed error"),
+            ("heroes-reference.csv", dict(actor_sha256="wrong"), "actor hash"),
+            ("heroes-reference.csv", dict(simc_se="inf"), "non-finite"),
+            ("base-reference.csv", dict(n=299), "settings"),
+            (
+                "base-reference.csv",
+                dict(dps=395, error_pct=-1.25),
+                "does not match base-1",
+            ),
+            (
+                "heroes-reference.csv",
+                dict(dps=599, error_pct=-100 / 600),
+                "does not match heroes-5",
+            ),
+        ]:
+            with self.subTest(change=change):
+                rows = self.tables[filename]
+                original = rows[0]
+                rows[0] = dict(original, **change)
+                self.save()
+                with self.assertRaisesRegex(ValueError, reason):
+                    audit(self.folder)
+                rows[0] = original
