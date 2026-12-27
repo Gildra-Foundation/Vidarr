@@ -1,4 +1,4 @@
-//! Bare level-90 market items, live 18428cd. No effects or eligibility inference.
+//! Bare market items, live 18428cd. No effects or eligibility inference.
 use crate::{
     market_stats::ArmorInput,
     market_weapon::{WeaponDamage, WeaponTables},
@@ -50,6 +50,7 @@ pub enum LevelError {
 #[derive(Clone, Copy)]
 pub struct LevelInput<'a> {
     pub item: i32,
+    pub player_level: i32,
     pub drop_level: i32,
     pub tuning: i32,
     pub crafted_or_redirected: bool,
@@ -67,6 +68,7 @@ struct State {
     level: i32,
     bonus: i32,
     scaled: bool,
+    player: i32,
     drop: i32,
     cap: i32,
     priority: i32,
@@ -222,7 +224,7 @@ impl LevelTables {
                 }
                 11 | 13 if b < s.priority && (t == 11 || s.drop > 0) => {
                     if d != 0 {
-                        s.level = self.curve(d, if t == 11 { 90 } else { s.drop })? + s.bonus;
+                        s.level = self.curve(d, if t == 11 { s.player } else { s.drop })? + s.bonus;
                     }
                     s.priority = b;
                 }
@@ -316,7 +318,10 @@ impl LevelTables {
                 .get(&input.tuning)
                 .ok_or(LevelError::UnknownTuning)?
         };
-        if !(0..=90).contains(&input.drop_level) || input.bonuses.len() > 64 {
+        if !(1..=90).contains(&input.player_level)
+            || !(0..=90).contains(&input.drop_level)
+            || input.bonuses.len() > 64
+        {
             return Err(LevelError::Unsupported);
         }
         let mut s = State {
@@ -324,6 +329,7 @@ impl LevelTables {
             quality,
             level,
             cap,
+            player: input.player_level,
             drop: input.drop_level,
             scaled: false,
             bonus: 0,
@@ -352,7 +358,7 @@ impl LevelTables {
             s.level = self.curve(SQUISH, s.level)?;
         }
         if curve != 0 && !player_scaling {
-            s.level = self.curve(curve, 90)? + s.bonus;
+            s.level = self.curve(curve, input.player_level)? + s.bonus;
         }
         if !(1..=1000).contains(&s.level) {
             return Err(LevelError::OutOfRange(s.level));
@@ -386,10 +392,74 @@ p 16520 16 11
 p 16520 16 12
 p 16520 21 17";
     #[test]
+    fn player_curves_are_separate_from_drop_curves_and_requirements() {
+        let db = LevelTables::parse(&format!(
+            "{RAW}
+i 501 20 701 0 90 2 4 1 5
+b 502 11 0 1 0 702
+b 503 13 0 1 0 702
+p 701 81 110
+p 701 90 200
+p 702 81 120
+p 702 90 210
+p 92181 0 0
+p 92181 210 210"
+        ))
+        .unwrap();
+        let base = LevelInput {
+            item: 501,
+            player_level: 81,
+            drop_level: 90,
+            tuning: 0,
+            bonuses: &[],
+            crafted_or_redirected: false,
+        };
+        assert_eq!(db.level(base), Ok(110));
+        assert_eq!(db.scale(base).unwrap().required, 90);
+        assert_eq!(
+            db.level(LevelInput {
+                player_level: 90,
+                ..base
+            }),
+            Ok(200)
+        );
+        assert_eq!(
+            db.level(LevelInput {
+                bonuses: &[502],
+                ..base
+            }),
+            Ok(120)
+        );
+        let drop = LevelInput {
+            item: 33428,
+            bonuses: &[503],
+            ..base
+        };
+        assert_eq!(db.level(drop), Ok(210));
+        assert_eq!(
+            db.level(LevelInput {
+                drop_level: 0,
+                ..drop
+            }),
+            Ok(30)
+        );
+        for player_level in [0, 91] {
+            assert_eq!(
+                db.level(LevelInput {
+                    player_level,
+                    ..base
+                }),
+                Err(LevelError::Unsupported)
+            );
+        }
+    }
+
+    #[test]
     fn scale_signed_before_converting_to_level() {
         let db = LevelTables::parse(RAW).unwrap();
         let input = LevelInput {
             item: 33428,
+            player_level: 90,
             drop_level: 20,
             tuning: 1695,
             bonuses: &[6657],
@@ -451,6 +521,7 @@ p 16520 21 17";
         .unwrap();
         let base = LevelInput {
             item: 33428,
+            player_level: 90,
             drop_level: 80,
             tuning: 2872,
             bonuses: &[900],
@@ -514,6 +585,7 @@ s 298 71408 -130 0 1 0"
         .unwrap();
         let base = LevelInput {
             item: 33428,
+            player_level: 90,
             drop_level: 78,
             tuning: 2872,
             bonuses: &[10382],

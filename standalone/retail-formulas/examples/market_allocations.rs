@@ -13,7 +13,15 @@ use std::{
 };
 fn main() {
     let start = Instant::now();
-    let mut args = std::env::args().skip(1);
+    let mut args = std::env::args().skip(1).peekable();
+    // A leading flag causes older binaries to reject this invocation instead
+    // of silently accepting the level-90 default.
+    let player_level = if args.next_if(|arg| arg == "--player-level").is_some() {
+        args.next().expect("player level").parse::<i32>().unwrap()
+    } else {
+        90
+    };
+    assert!((1..=90).contains(&player_level), "invalid player level");
     let mut load = || std::fs::read_to_string(args.next().unwrap()).unwrap();
     let levels = LevelTables::parse(&load()).expect("invalid level cache");
     let weapons = WeaponTables::parse(&load()).expect("invalid weapon cache");
@@ -67,6 +75,7 @@ fn main() {
         bonuses.extend((0..n).map(|_| read()));
         let input = LevelInput {
             item,
+            player_level,
             drop_level,
             tuning,
             crafted_or_redirected: false,

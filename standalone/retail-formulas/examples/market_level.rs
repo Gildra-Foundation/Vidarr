@@ -41,6 +41,7 @@ fn main() {
             &weapons,
             LevelInput {
                 item,
+                player_level: 90,
                 drop_level,
                 tuning,
                 crafted_or_redirected,
