@@ -1,0 +1,434 @@
+//! Single-target stationary action rates for a declared subset of Fury.
+//! The priority list is a function of resource and aura state. One row
+//! integrates all outcomes for that state, including conditional resource
+//! waste. No encounter duration, event queue or sampled action sequence.
+use super::{
+    analytical::{Failure, StrikeTerms},
+    auto_attacks::Active,
+    equipped::ItemStats,
+    priority::{Action, Branch, Conditions, Priority},
+    rage::{Rage, RageRules},
+    rampage::Rampage,
+    weapon_window::WeaponWindow,
+    whirlwind::{Whirlwind, WhirlwindState},
+    Fury, Strike,
+};
+use crate::{
+    armor::Armor,
+    critical::CriticalDamage,
+    markov::{self, Outcome},
+    spell,
+    stock::Weapon,
+    Error, Ms,
+};
+
+#[derive(Debug)]
+pub struct RotationRates {
+    pub states: usize,
+    pub transitions: usize,
+    pub residual: f64,
+    pub dps: f64,
+    pub weapon_dps: f64,
+    pub bloodthirst_dps: f64,
+    pub raging_blow_dps: f64,
+    pub rampage_dps: f64,
+    pub whirlwind_dps: f64,
+    pub bloodthirst_per_second: f64,
+    pub raging_blow_per_second: f64,
+    pub rampage_per_second: f64,
+    pub whirlwind_per_second: f64,
+    pub enrage_uptime: f64,
+    pub idle_fraction: f64,
+    pub generated: f64,
+    pub spent: f64,
+    pub refunded: f64,
+    pub wasted: f64,
+}
+
+impl From<markov::Error> for Failure {
+    fn from(value: markov::Error) -> Self {
+        Self::Chain(value)
+    }
+}
+
+/// Linear probability projection onto a rage grid. All points here divide
+/// the base cost and both caps. No random rounding or lost expected rage.
+#[derive(Clone, Copy, Debug)]
+pub enum Grid {
+    Exact,
+    One,
+    Two,
+    Five,
+}
+impl Grid {
+    fn project(self, rage: Rage) -> Result<[(Rage, f64); 2], Error> {
+        let step = match self {
+            Self::Exact => return Ok([(rage, 1.), (rage, 0.)]),
+            Self::One => 1.,
+            Self::Two => 2.,
+            Self::Five => 5.,
+        };
+        let x = rage.points() / step;
+        let upper = x.fract();
+        Ok([
+            (Rage::from_points(x.floor() * step)?, 1. - upper),
+            (Rage::from_points(x.ceil() * step)?, upper),
+        ])
+    }
+}
+
+#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
+struct State {
+    rage: Rage,
+    // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
+    bt: Ms,
+    debt: Ms,
+    enrage: u64,
+    hack: u64,
+}
+
+struct Model {
+    policy: Priority,
+    grid: Grid,
+    strikes: StrikeTerms,
+    autos: WeaponWindow,
+    rage: RageRules,
+    rampage: Rampage,
+    cost: Rage,
+    whirlwind: [Whirlwind; 2],
+    ww_delay: [u64; 6],
+    bt_gain: Rage,
+    rb_gain: Rage,
+    wrath: bool,
+    physical: f64,
+}
+
+#[derive(Clone, Copy, Default)]
+struct Effect {
+    probability: f64,
+    damage: f64,
+    enrage: u64,
+    debt: Ms,
+    hack: u64,
+    returned: Rage,
+}
+
+const TERMS: usize = 15;
+impl Model {
+    fn choose(&self, s: State) -> Result<Option<Action>, Failure> {
+        let t = &self.strikes;
+        self.policy
+            .choose(
+                Conditions {
+                    gcd: t.gcd_us as f64 / 1e6,
+                    rage: s.rage.points(),
+                    enrage_remains: s.enrage as f64 / 1e6,
+                    hack_and_slash: s.hack > 0,
+                    wrath_and_fury: self.wrath,
+                    ..Default::default()
+                },
+                |a| match a {
+                    Action::Bloodthirst => s.bt == 0,
+                    Action::RagingBlow => s.debt <= t.ready_debt,
+                    Action::Rampage => s.rage >= self.cost,
+                    Action::Whirlwind => true,
+                    _ => false,
+                },
+            )
+            .map_err(Failure::Priority)
+    }
+
+    fn effects(&self, s: State, action: Option<Action>) -> Result<[Effect; 4], Failure> {
+        let t = &self.strikes;
+        let up = usize::from(s.enrage > 0);
+        let same = Effect {
+            probability: 1.,
+            enrage: s.enrage,
+            debt: s.debt,
+            hack: s.hack,
+            ..Default::default()
+        };
+        let mut effects = [Effect::default(); 4];
+        match action {
+            Some(Action::Bloodthirst) => {
+                for (i, e) in effects.iter_mut().enumerate() {
+                    let crit = i & 1;
+                    let proc = i & 2 != 0;
+                    let active = if proc { t.duration_us } else { s.enrage };
+                    *e = Effect {
+                        probability: (if crit == 1 { t.bt_crit } else { 1. - t.bt_crit })
+                            * if proc { t.enrage } else { 1. - t.enrage },
+                        damage: t.bt_hit[up] * if crit == 1 { t.bt_critical_factor } else { 1. },
+                        enrage: if active > 0 {
+                            active + t.extension_us[crit]
+                        } else {
+                            0
+                        },
+                        ..same
+                    };
+                }
+            }
+            Some(Action::RagingBlow) => {
+                let damage = t.rb_mean[up]
+                    * if s.hack > 0 {
+                        self.rampage.hack_multiplier
+                    } else {
+                        1.
+                    };
+                effects[0] = Effect {
+                    probability: t.refund[up],
+                    damage,
+                    hack: 0,
+                    ..same
+                };
+                effects[1] = Effect {
+                    probability: 1. - t.refund[up],
+                    debt: s.debt + t.recharge,
+                    damage,
+                    hack: 0,
+                    ..same
+                };
+            }
+            Some(Action::Rampage) => {
+                for (e, outcome) in effects.iter_mut().zip(self.rampage.outcomes()) {
+                    *e = Effect {
+                        probability: outcome.probability,
+                        damage: self.rampage.expected_damage(),
+                        enrage: 1000 * self.rampage.enrage_ms,
+                        returned: Rage::from_points(outcome.refund)?,
+                        debt: s
+                            .debt
+                            .saturating_sub(u64::from(outcome.restored_charges) * t.recharge),
+                        hack: if outcome.hack_and_slash {
+                            1000 * self.rampage.hack_buff_ms
+                        } else {
+                            s.hack
+                        },
+                    };
+                }
+            }
+            Some(Action::Whirlwind) => {
+                // Later hand pairs can land outside the remaining Enrage window.
+                let damage = self
+                    .ww_delay
+                    .iter()
+                    .enumerate()
+                    .map(|(i, &delay)| self.whirlwind[usize::from(s.enrage > delay)].damage[i])
+                    .sum();
+                effects[0] = Effect { damage, ..same };
+            }
+            None => effects[0] = same,
+            _ => return Err(Error::Entry.into()),
+        }
+        Ok(effects)
+    }
+
+    fn row(&self, s: State) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
+        let action = self.choose(s)?;
+        let t = &self.strikes;
+        let zero = Rage::default();
+        let (index, grant, spend) = match action {
+            Some(Action::Bloodthirst) => (Some(1), self.bt_gain, zero),
+            Some(Action::RagingBlow) => (Some(2), self.rb_gain, zero),
+            Some(Action::Rampage) => (Some(3), zero, self.cost),
+            Some(Action::Whirlwind) => (Some(4), self.whirlwind[0].rage, zero),
+            None => (None, zero, zero),
+            _ => return Err(Error::Entry.into()),
+        };
+        // In the restricted Thane list no filler may be legal. Compare again
+        // at the first strike cooldown. A mid-gap auto grant can then be late.
+        let delta = if index.is_none() {
+            s.bt.min(s.debt.saturating_sub(t.ready_debt))
+        } else {
+            t.gcd_ms
+        };
+        let micros = (delta * t.gcd_us + t.gcd_ms / 2) / t.gcd_ms;
+        let seconds = micros as f64 / 1e6;
+        let bt = if action == Some(Action::Bloodthirst) {
+            3 * t.gcd_ms
+        } else {
+            s.bt
+        };
+        let mut row = Vec::with_capacity(16);
+        for effect in self.effects(s, action)? {
+            if effect.probability == 0. {
+                continue;
+            }
+            let enraged = effect.enrage.min(micros) as f64 / 1e6;
+            let (autos, law) = self.autos.terms(seconds, enraged)?;
+            let gain = if spend > zero { effect.returned } else { grant };
+            let balance = self
+                .rage
+                .balance(s.rage, spend, gain)?
+                .ok_or(Error::Stats)?;
+            let mut rewards = [0.; TERMS];
+            rewards[0] = autos * self.physical;
+            if let Some(i) = index {
+                rewards[i] = effect.damage * self.physical;
+                rewards[i + 4] = 1.;
+            } else {
+                rewards[10] = seconds;
+            }
+            rewards[9] = enraged;
+            rewards[12] = spend.points();
+            rewards[13] = effect.returned.points();
+            for (incoming, p) in law {
+                if p == 0. {
+                    continue;
+                }
+                let total = self
+                    .rage
+                    .balance(balance.remaining, zero, incoming)?
+                    .ok_or(Error::Stats)?;
+                rewards[11] = incoming.points() + grant.points();
+                rewards[14] = balance.wasted.points() + total.wasted.points();
+                for (rage, w) in self.grid.project(total.remaining)? {
+                    if w == 0. {
+                        continue;
+                    }
+                    row.push(Outcome {
+                        next: State {
+                            rage,
+                            bt: bt.saturating_sub(delta),
+                            debt: effect.debt.saturating_sub(delta),
+                            enrage: effect.enrage.saturating_sub(micros),
+                            hack: effect.hack.saturating_sub(micros),
+                        },
+                        probability: effect.probability * p * w,
+                        seconds,
+                        rewards,
+                    });
+                }
+            }
+        }
+        Ok(row)
+    }
+}
+
+/// A branch selects its APL. Talents are never inferred from the list name.
+/// This calculation deliberately rejects effects missing from the state law.
+impl Fury {
+    pub fn rotation(
+        &self,
+        branch: Branch,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        weapons: [&Weapon; 2],
+        target: Armor,
+        grid: Grid,
+    ) -> Result<RotationRates, Failure> {
+        for entry in &self.0 {
+            match entry.talent().entry {
+                112182 | 112185 | 112216 | 112233 | 112235 | 112240 | 112245 | 112248 | 112255
+                | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276 | 112277
+                | 112292 | 112296 | 112298 | 112299 | 119112 | 134031 | 134033 => (),
+                id => return Err(Failure::UnsupportedTalent(id)),
+            }
+        }
+        if [112261, 112265, 112277]
+            .iter()
+            .any(|id| self.entry(*id).is_none())
+        {
+            return Err(Error::Entry.into());
+        }
+        let stats = self.precombat(race, items, full_plate)?;
+        let dps = weapons.map(|w| w.dps);
+        let strikes = self.strike_terms(race, &stats, dps)?;
+        let critical = if race == "dwarf" {
+            CriticalDamage::mountain()
+        } else {
+            CriticalDamage::default()
+        };
+        let hands = |enraged| {
+            self.auto_attacks(
+                race,
+                &stats,
+                weapons,
+                Active {
+                    enraged,
+                    berserker_stance: self.entry(112182).is_some(),
+                    ..Default::default()
+                },
+            )
+        };
+        let autos = WeaponWindow::new(hands(false)?, hands(true)?)?;
+        let rampage = self.rampage(&stats, dps, critical, Default::default())?;
+        // A successful Hack and Slash has finished its short ICD by the next GCD.
+        if rampage.hack_icd_ms * 1000 > strikes.gcd_us {
+            return Err(Error::Stats.into());
+        }
+        let ww = |enraged| {
+            self.whirlwind(
+                &stats,
+                dps,
+                critical,
+                WhirlwindState {
+                    enraged,
+                    ..Default::default()
+                },
+            )
+        };
+        let rage = self.rage_rules(false)?;
+        let ww_terms = spell(190411).ok_or(Error::Entry)?.effects;
+        let mut ww_delay = [0; 6];
+        for (i, delay) in ww_delay.iter_mut().enumerate() {
+            *delay = u64::from(ww_terms.get(i + 3).ok_or(Error::Entry)?.delay_ms) * 1000;
+        }
+        let model = Model {
+            strikes,
+            autos,
+            rampage,
+            cost: Rage::from_points(rampage.cost)?,
+            physical: target.physical_factor()?,
+            grid,
+            policy: Priority::prepare(branch).map_err(Failure::Priority)?,
+            bt_gain: rage.strike(Strike::Bloodthirst)?,
+            rb_gain: rage.strike(Strike::RagingBlow)?,
+            rage,
+            whirlwind: [ww(false)?, ww(true)?],
+            ww_delay,
+            wrath: self.entry(112255).is_some(),
+        };
+        let r = markov::rates::stationary(State::default(), |s| model.row(s))?;
+        let [weapon_dps, bloodthirst_dps, raging_blow_dps, rampage_dps, whirlwind_dps, bloodthirst_per_second, raging_blow_per_second, rampage_per_second, whirlwind_per_second, enrage_uptime, idle_fraction, generated, spent, refunded, wasted] =
+            r.per_second;
+        if (generated + refunded - spent - wasted).abs() > 1e-7 {
+            return Err(Failure::Chain(markov::Error::NonUniqueOrIllConditioned));
+        }
+        Ok(RotationRates {
+            dps: weapon_dps + bloodthirst_dps + raging_blow_dps + rampage_dps + whirlwind_dps,
+            states: r.states,
+            transitions: r.transitions,
+            residual: r.residual,
+            weapon_dps,
+            bloodthirst_dps,
+            raging_blow_dps,
+            rampage_dps,
+            whirlwind_dps,
+            bloodthirst_per_second,
+            raging_blow_per_second,
+            rampage_per_second,
+            whirlwind_per_second,
+            enrage_uptime,
+            idle_fraction,
+            generated,
+            spent,
+            refunded,
+            wasted,
+        })
+    }
+}
+
+#[test]
+fn rage_projection_preserves_the_mean_for_every_input() {
+    for tick in 0..=2600 {
+        let points = tick as f64 / 20.;
+        for grid in [Grid::Exact, Grid::One, Grid::Two, Grid::Five] {
+            let terms = grid.project(Rage::from_points(points).unwrap()).unwrap();
+            let mean = terms.iter().map(|(r, p)| r.points() * p).sum::<f64>();
+            assert!((mean - points).abs() < 1e-12);
+            assert!(terms.iter().all(|(r, p)| r.points() <= 130. && *p >= 0.));
+        }
+    }
+}

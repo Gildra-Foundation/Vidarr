@@ -10,6 +10,7 @@ use crate::{critical::CriticalDamage, markov, shared_modifier, spell, Error, Lif
 pub enum Failure {
     UnsupportedTalent(u32),
     UnsupportedHaste,
+    Priority(crate::expression::Error),
     Formula(Error),
     Chain(markov::Error),
 }

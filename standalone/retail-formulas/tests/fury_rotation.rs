@@ -1,0 +1,111 @@
+use retail_formulas::{
+    armor::Armor,
+    fury::{
+        analytical::Failure,
+        equipped::ItemStats,
+        priority::Branch,
+        rotation::{Grid, RotationRates},
+        Fury,
+    },
+    stock::Weapon,
+};
+
+fn calc(
+    branch: Branch,
+    grid: Grid,
+    extra: &[(u32, u8)],
+    armor: Armor,
+) -> Result<RotationRates, Failure> {
+    let mut entries = vec![
+        (112182, 1),
+        (112216, 1),
+        (112261, 1),
+        (112265, 1),
+        (112259, 1),
+        (112277, 1),
+        (112268, 1),
+        (112299, 2),
+        (112255, 1),
+        (112272, 1),
+        (119112, 1),
+    ];
+    entries.extend_from_slice(extra);
+    let build = Fury::new(&entries).unwrap();
+    let mh = Weapon {
+        min: 300.,
+        max: 420.,
+        speed: 3.6,
+        dps: 100.,
+    };
+    let oh = Weapon {
+        min: 270.,
+        max: 378.,
+        speed: 3.6,
+        dps: 90.,
+    };
+    let stats = ItemStats {
+        strength: 1300.,
+        ratings: [600., 1000., 1000., 100.],
+        ..Default::default()
+    };
+    build.rotation(branch, "pandaren", &[stats], false, [&mh, &oh], armor, grid)
+}
+
+fn close(x: f64, y: f64) {
+    assert!((x - y).abs() < 1e-8, "{x} vs {y}");
+}
+
+#[test]
+fn shared_resource_law_matches_full_rate_balances_in_both_lists() {
+    for branch in [Branch::Slayer, Branch::Thane] {
+        let r = calc(branch, Grid::Five, &[], Armor::RAID_90).unwrap();
+        assert!(r.residual < 1e-11);
+        close(r.spent, 80. * r.rampage_per_second);
+        close(r.refunded, 8. * 0.20 * r.rampage_per_second);
+        close(r.generated + r.refunded - r.wasted, r.spent);
+        close(
+            r.dps,
+            r.weapon_dps + r.bloodthirst_dps + r.raging_blow_dps + r.rampage_dps + r.whirlwind_dps,
+        );
+        assert!(
+            r.weapon_dps > 0.
+                && r.rampage_per_second > 0.
+                && r.bloodthirst_per_second > 0.
+                && r.raging_blow_per_second > 0.
+        );
+        assert!((0. ..=1.).contains(&r.enrage_uptime));
+        if branch == Branch::Slayer {
+            assert!(r.whirlwind_per_second > 0.);
+            close(r.idle_fraction, 0.);
+        } else {
+            assert!(r.idle_fraction > 0.);
+            close(r.whirlwind_per_second, 0.);
+        }
+    }
+}
+
+#[test]
+fn target_armor_does_not_change_frequencies_or_rage() {
+    let normal = calc(Branch::Slayer, Grid::Five, &[], Armor::RAID_90).unwrap();
+    let naked = calc(
+        Branch::Slayer,
+        Grid::Five,
+        &[],
+        Armor {
+            effective_armor: 0.,
+            ..Armor::RAID_90
+        },
+    )
+    .unwrap();
+    close(normal.dps, naked.dps * 0.7);
+    close(normal.generated, naked.generated);
+    close(normal.enrage_uptime, naked.enrage_uptime);
+}
+
+#[test]
+fn no_silent_fallback_for_missing_recklessness() {
+    assert_eq!(
+        calc(Branch::Slayer, Grid::Five, &[(112281, 1)], Armor::RAID_90).unwrap_err(),
+        Failure::UnsupportedTalent(112281)
+    );
+}
