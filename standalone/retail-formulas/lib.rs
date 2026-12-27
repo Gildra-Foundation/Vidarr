@@ -5,6 +5,7 @@ pub mod expression;
 pub mod hybrid;
 pub mod loadout;
 pub mod maghar;
+pub mod markov;
 pub mod market_allocations;
 pub mod market_events;
 pub mod market_gear;
