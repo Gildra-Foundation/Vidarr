@@ -164,7 +164,7 @@ impl SlayerTalents {
         let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
         plan.mid2 = effects.mid2;
         plan.rune_factor = 1. + stats.versatility;
-        let lining = if native {
+        let lining = if effects.arcanoweave_level == Some(331) {
             f64::from(crate::MID2.lining)
         } else {
             crate::ARCANOWEAVE.4
@@ -173,7 +173,6 @@ impl SlayerTalents {
             let u = &crate::ULATEK;
             if level != u.level
                 || effects.trinkets.iter().any(Option::is_some)
-                || (!native && effects.arcanoweave_level.is_some())
                 || plan.speed.is_none()
             {
                 return Err(Error::Entry);
@@ -181,7 +180,11 @@ impl SlayerTalents {
             let curve = plan.berserk.as_ref().ok_or(Error::Entry)?;
             plan.ulatek = Some(UlatekProfile {
                 damage: u.damage * (1. - stats.armor_reduction) * (1. + stats.versatility),
-                scales: (0..=(if native { 2 * u.cap + 1 } else { u.cap }))
+                scales: (0..=(if effects.arcanoweave_level.is_some() {
+                    2 * u.cap + 1
+                } else {
+                    u.cap
+                }))
                     .map(|i| {
                         curve.with_strength(
                             (u.strength(i % (u.cap + 1)) + if i > u.cap { lining } else { 0. })
@@ -322,8 +325,10 @@ impl SlayerTalents {
         if let Some(level) = effects.arcanoweave_level {
             let (id, cached, rate, duration, _) = crate::ARCANOWEAVE;
             let primary = lining;
-            let cached = if native { 331 } else { cached };
-            if ids[3] != id || level != cached {
+            if level == 331 && effects.trinkets.iter().any(Option::is_some) {
+                return Err(Error::Entry);
+            }
+            if ids[3] != id || (level != cached && level != 331) {
                 return Err(Error::Entry);
             }
             let scales = plan

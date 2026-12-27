@@ -1,0 +1,102 @@
+"""Common random numbers for Fury market candidates. No SimC scores in ranking."""
+
+import argparse
+from pathlib import Path
+import json
+import subprocess
+import time
+from .fury_slot_combat import build, profile
+from .fury_screen import offers
+
+PROCS = {
+    "TRINKET_1": 344,
+    "TRINKET_2": 344,
+    "MAIN_HAND": 344,
+    "OFF_HAND": 331,
+    "WRIST": 331,
+}
+
+
+def retained(line, changes):
+    changed = {s for s, _ in changes}
+    return (
+        line.rstrip()
+        + " "
+        + " ".join(str(0 if s in changed else level) for s, level in PROCS.items())
+        + "\n"
+    )
+
+
+def score(exe, actor, lines, trials, workers, active=True):
+    unique = dict.fromkeys(lines)
+    data = subprocess.run(
+        [
+            exe,
+            str(workers),
+            str(trials),
+            "171301",
+            "--native",
+            "120",
+            "--market-effects" if active else "--plate-stats",
+            actor,
+        ],
+        input="".join(unique),
+        text=True,
+        stdout=subprocess.PIPE,
+        check=True,
+    )
+    scores = {}
+    for line, row in zip(unique, data.stdout.splitlines(), strict=True):
+        dps, _, n = row.split()
+        if int(n) != trials or not 0 < float(dps) < float("inf"):
+            raise ValueError("invalid trial")
+        scores[line] = float(dps)
+    return [scores[line] for line in lines]
+
+
+def run(exe, root, out, trials, workers, active=True):
+    start = time.monotonic()
+    out.mkdir(exist_ok=True, parents=True)
+    actor = out / "actor.simc"
+    actor.write_text(profile())
+    encode = build(root / "m60/coated.txt", root / "m56/answers.txt")
+    lines = {}
+    rows = []
+
+    def add(cmd, changes):
+        line = encode(changes)
+        if active:
+            line = retained(line, changes)
+        if lines.setdefault(cmd, line) != line:
+            raise ValueError("ambiguous simulator change")
+
+    add("", [])
+    for cmd, row in offers(root / "m49/catalog", root / "m62/staged/rust.jsonl"):
+        add(cmd, [(row[3], row[1])])
+        rows.append((cmd, row))
+    prepared = time.monotonic()
+    dps = score(exe, actor, list(lines.values()), trials, workers, active)
+    scores = dict(zip(lines, dps, strict=True))
+    with (out / "rank.jsonl").open("w") as f:
+        for cmd, row in rows:
+            print(json.dumps([cmd, row, scores[cmd], scores[""]]), file=f)
+    print(
+        len(rows),
+        len(lines),
+        len(set(lines.values())),
+        scores[""],
+        "prepare",
+        prepared - start,
+        "total",
+        time.monotonic() - start,
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    for arg in ("exe", "root", "out"):
+        p.add_argument(arg, type=Path)
+    p.add_argument("--trials", type=int, default=80)
+    p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--bare", action="store_false", dest="active")
+    run(**vars(p.parse_args()))

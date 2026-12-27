@@ -131,11 +131,12 @@ fn main() {
     let details = args.next_if(|a| a == "--spell-dps").is_some();
     let area_probe = args.next_if(|arg| arg == "--area-probe").is_some();
     let mid2 = args.next_if(|a| a == "--mid2").is_some();
+    let market = args.next_if(|arg| arg == "--market-effects").is_some();
     let trinkets = args.next_if(|arg| arg == "--trinket-effects").is_some();
     let weapons = mid2 || trinkets || args.next_if(|arg| arg == "--weapon-effects").is_some();
     let rings = weapons || args.next_if(|arg| arg == "--gear-effects").is_some();
     let equipped = rings || args.next_if(|arg| arg == "--plate-effects").is_some();
-    let plate = equipped || args.next_if(|arg| arg == "--plate-stats").is_some();
+    let plate = market || equipped || args.next_if(|arg| arg == "--plate-stats").is_some();
     let expanded = plate || args.next_if(|arg| arg == "--profile-stats").is_some();
     let mut race = ProbeRace::Human;
     let talents = if expanded || args.next_if(|arg| arg == "--talents").is_some() {
@@ -192,6 +193,25 @@ fn main() {
             }
             let ids = plate.then(|| {
                 let mut effects = EquipmentEffects::default();
+                if market {
+                    assert_eq!(values.len(), 27);
+                    // Resolved levels of retained effects in the M52 control.
+                    // Zero disables an effect when its host is replaced.
+                    let mut flags = [false; 5];
+                    for ((flag, n), expected) in flags
+                        .iter_mut()
+                        .zip(values.drain(22..))
+                        .zip([344., 344., 344., 331., 331.])
+                    {
+                        assert!(n == 0. || n == expected, "Unexpected market effect level");
+                        *flag = n != 0.;
+                    }
+                    effects.ulatek_level = flags[0].then_some(344);
+                    effects.guillotine_level = flags[1].then_some(344);
+                    effects.venomfang_level = flags[2].then_some(344);
+                    effects.ritual_level = flags[3].then_some(331);
+                    effects.arcanoweave_level = flags[4].then_some(331);
+                }
                 if equipped {
                     let level = |n: f64| {
                         assert!(n >= 0. && n <= u32::MAX as f64 && n.fract() == 0.);
