@@ -3085,3 +3085,46 @@ SIMC_SOURCE="$W/m70/simc" GILDRA_ROTATION_SIMC="$W/m70/simc/engine/simc" python3
 ```
 
 Далее сверить в парных контролях M68 пассивные Battle Shout, Mark of the Wild, Mystic Touch и Hunter’s Mark, включая порог здоровья цели. Затем Skyfury, эффекты расходников, масла на низких уровнях предметов и Venomcursed. Сохранить резервную проверку для механик без подтверждения. Нужен отдельный прогон на более слабых реальных персонажах и независимых снимках с выгодными покупками. В поиске остаётся совместить многопредметные замены с камнями и чарами, проверить все допустимые цены и остатки, реализовать полный резервный путь и замерить холодный и повторный подбор от исходных лотов.
+
+## M73–M76. Совпадение условий боя для Slayer
+
+Контроль M52 — синтетический дворф 90-го уровня с экипировкой и талантами из манифеста. Одна неподвижная цель, 120 с в ближнем бою, SimC 18428cd со сборкой M70. В парных проверках по 2 000 боёв на точку, SimC с seed 191009 и Rust с 171301. Для каждой замены сравниваем разницу двух относительных приростов от надетой экипировки. Отдельно меняем боевое условие при том же комплекте, чтобы отличить ошибку эффекта от ошибки базового DPS.
+
+| Проверка | Rust | SimC | Отклонение Rust |
+|---|---:|---:|---:|
+| M73, пять постоянных эффектов и Bloodlust | 205 241 | 209 618 | −2,088% |
+| M74, добавлен Skyfury | 214 614 | 218 895 | −1,956% |
+| M75, условия M73 без двух Venomcursed у обеих сторон | 205 241 | 205 332 | −0,044% |
+| M75, условия M73 с двумя Venomcursed у обеих сторон | 209 714 | 209 618 | +0,046% |
+| M76, все эти эффекты вместе | 219 287 | 218 895 | +0,179% |
+| M76, дополнительно еда, руна, настой и зелье | 240 298 | 240 309 | −0,005% |
+
+* [M73, SimC](fury-passive-simc-m73.csv) и [Rust](fury-passive-rust-m73.csv). Battle Shout входит в расчёт силы атаки обеих рук. Mark of the Wild прибавляется после перевода рейтингов. Mystic Touch и Chaos Brand различают школы урона. В этой ревизии Hunter’s Mark действует на основную цель весь бой. Проверка в engine/sim/sim.cpp и engine/player/player.cpp относится именно к этому SimC. Для нескольких целей этот режим закрыт.
+* [M74, SimC](fury-sky-simc-m74.csv), [атаки Rust](fury-sky-rust-m74.csv) и [замены](fury-raid-rust-m74.csv). Skyfury даёт две единицы искусности и шанс повторного удара той же рукой. Для рук общий кулдаун 100 мс. Среднее число повторов за бой составило 17,60 и 14,18 для Rust против 17,80 и 14,22 для SimC.
+* [M75, SimC](fury-venom-simc-m75.csv) и [Rust](fury-venom-rust-m75.csv). Эффекты на ногах 271878 и шее 268265 вместе добавили 4 286 DPS в SimC. При замене отключается только соответствующий источник. Шесть одиночных и парных покупок на ЕС 1403 и США 127 дали среднюю абсолютную ошибку прироста 0,089 п.п., максимум 0,147 п.п. Все шесть покупок снижали DPS.
+* [M76, расходники](fury-provisions-rust-m76.csv). Из данных игры получены 50 и 25 силы до бонуса лат, 165 рейтинга искусности и 695 силы на 30 с. Проверено применение зелья в начале боя после Charge и Recklessness. На семи заменах средняя абсолютная ошибка прироста 0,081 п.п. Совпадение исходного DPS теснее стандартной ошибки SimC в 186 DPS. Ошибка отклика на сами расходники достигает 0,269 п.п.
+* [M76, совместные покупки](fury-joint-raid-m76.csv). Заново рассчитали 35 заранее выбранных комплектов M71 на семи рынках, по 750 боёв, плюс контроль. Средняя абсолютная ошибка DPS 0,237%, наибольшая 1,752%. Для прироста средняя 0,091 п.п., максимум 0,255 п.п., 32 из 35 в пределах 0,2 п.п. Время этапов боёв 5,76 с у Rust и 43,69 с у SimC при параллельной нагрузке. Это проверка формул на 3–16 заменах. Все комплекты уступают надетому, лучший вариант из пяти на каждом рынке совпал. Эта выборка не измеряет полноту поиска.
+
+### Повтор M73–M76
+
+Из standalone с локальными артефактами M69–M71, переменной GILDRA_GEAR_WASM и корнем снимков W. Папка passive-reports содержит исходные отчёты для проверки ингредиентов. Повторный запуск парных контролей может использовать их повторно. В измерениях времени подбора используются новые каталоги.
+
+```bash
+D=../docs/gildra-engine
+B=retail-formulas/target/release/examples
+mkdir -p "$W/m73" "$W/m74" "$W/m75"
+python3 -m retail_search.fury_passive_reference "$W" "$W/m73/reference.csv"
+cmp "$W/m73/reference.csv" "$D/fury-passive-simc-m73.csv"
+python3 -m retail_search.fury_sky_reference "$W" "$W/m74/reference.csv"
+cmp "$W/m74/reference.csv" "$D/fury-sky-simc-m74.csv"
+python3 -m retail_search.fury_venom_reference "$W" "$W/m75/reference.csv"
+cmp "$W/m75/reference.csv" "$D/fury-venom-simc-m75.csv"
+python3 -m retail_search.fury_provisions "$W" "$W/m75/provisions.json"
+cmp "$W/m75/provisions.json" retail-formulas/data/fury_provisions.json
+cargo build --manifest-path retail-formulas/Cargo.toml --release --example rage_search
+python3 -m retail_search.fury_passive_report "$W" "$B/rage_search" "$W/m73/reference.csv" "$D/fury-passive-rust-m73.csv"
+python3 -m retail_search.fury_sky_report "$W" "$B/rage_search" "$D"
+python3 -m retail_search.fury_venom_report "$W" "$B/rage_search" "$D"
+python3 -m retail_search.fury_provision_report "$W" "$B/rage_search" "$D"
+python3 -m retail_search.fury_joint_combat "$W" "$B/rage_search" "$D/fury-joint-raid-m76.csv" --native-raid --workers 6
+```
