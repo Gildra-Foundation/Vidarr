@@ -133,6 +133,9 @@ fn dr_edges_and_invalid_totals() {
     );
 }
 
+/// SimC util::race_id(RACE_MAGHAR_ORC) (the client uses 36).
+pub const MAGHAR_ORC: u8 = 14;
+
 /// Live level-90 attributes before equipment, buffs or racial passives.
 /// Race indices follow SimC util::race_id, not a game client enum.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

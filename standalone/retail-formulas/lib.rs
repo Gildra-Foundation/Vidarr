@@ -3,6 +3,7 @@ pub mod apl;
 pub mod caster;
 pub mod caster_rotation;
 pub mod hybrid;
+pub mod maghar;
 pub mod market_allocations;
 pub mod market_gear;
 pub mod market_events;

@@ -25,6 +25,7 @@ pub enum ProbeRace {
     Human,
     Pandaren,
     Dwarf,
+    MagharOrc,
 }
 impl ProbeRace {
     pub fn from_profile(text: &str) -> Result<Self, crate::Error> {
@@ -42,6 +43,7 @@ impl ProbeRace {
         match field("race=")? {
             "human" => Ok(Self::Human),
             "dwarf" => Ok(Self::Dwarf),
+            "maghar_orc" => Ok(Self::MagharOrc),
             "pandaren" => Ok(Self::Pandaren),
             _ => Err(crate::Error::Entry),
         }
@@ -64,6 +66,7 @@ impl ProbeRace {
         let id = match self {
             Self::Human => 1,
             Self::Dwarf => 3,
+            Self::MagharOrc => crate::ratings::MAGHAR_ORC,
             Self::Pandaren => 24,
         };
         let ap = f64::from(crate::ratings::Attributes::base(72, id)?.strength) + strength;
@@ -97,7 +100,7 @@ impl CombatStats {
         let r = crate::ratings::Ratings::secondary(raw);
         let b = match race {
             ProbeRace::Human => r.human()?,
-            ProbeRace::Pandaren | ProbeRace::Dwarf => r.convert([1.; 4])?,
+            ProbeRace::Pandaren | ProbeRace::Dwarf | ProbeRace::MagharOrc => r.convert([1.; 4])?,
         };
         self.critical = if race == ProbeRace::Dwarf {
             CriticalDamage::mountain()
