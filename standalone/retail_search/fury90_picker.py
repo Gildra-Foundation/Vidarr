@@ -92,8 +92,11 @@ def predict(root, out, jobs, exe, workers, n, *, balance=False):
         # three native workers than the other 16,677 took on three Rust workers.
         nw = min(workers - 1, (2 * workers + 2) // 3)
 
+    times = {}
+
     def native():
-        return (
+        start = perf_counter()
+        values = (
             ratios(
                 fallback,
                 screen(
@@ -110,8 +113,12 @@ def predict(root, out, jobs, exe, workers, n, *, balance=False):
             else {}
         )
 
+        times["native_s"] = perf_counter() - start
+        return values
+
     with ThreadPoolExecutor(max_workers=1) as pool:
         future = pool.submit(native) if nw else None
+        start = perf_counter()
         values = score(
             exe,
             actor,
@@ -122,7 +129,16 @@ def predict(root, out, jobs, exe, workers, n, *, balance=False):
             raid="combined,skyfury",
             provisions=True,
         )
+        times["rust_s"] = perf_counter() - start
         predictions = future.result() if nw else native()
+    times.update(
+        rust_workers=workers - nw,
+        native_workers=max(1, nw) if fallback else 0,
+        concurrent=bool(nw),
+        native_jobs=len(fallback),
+        rust_jobs=len(inputs) - 1,
+    )
+    (out / "screen-times.json").write_text(json.dumps(times, indent=2) + "\n")
     with (out / "rust.jsonl").open("x") as f:
         for key, dps in zip(inputs, values, strict=True):
             emit(f, dict(commands=key, dps=dps, base=values[0], n=n))
