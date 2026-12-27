@@ -803,7 +803,14 @@ impl RagePlan {
     pub fn start(&self, seed: u64, trial: u64) -> Fighter<'_> {
         let mut rng = Stream::new(seed, trial);
         let swings = [0, rng.delay(50, 25, 10, self.hands[1].interval / 2)];
+        let speed = speed::State::new(self.speed.as_ref());
         Fighter {
+            deadlines: Deadlines {
+                speed: speed.next(),
+                bleed: Ms::MAX,
+                storm: Ms::MAX,
+                poison: Ms::MAX,
+            },
             plan: self,
             rotation: self.common.start(),
             heart: self
@@ -877,7 +884,7 @@ impl RagePlan {
             bleeds: self.bleeds.start(),
             odyn: self.odyn.as_ref().map(odyn::Plan::start),
             storm: storm::State::default(),
-            speed: speed::State::new(self.speed.as_ref()),
+            speed,
             euphoria_ms: 0,
             frenzy_ms: 0,
             surge_ms: 0,
@@ -896,7 +903,18 @@ impl RagePlan {
     }
 }
 
+// The end of a pass already determines each next event. Keep those
+// deadlines until the next pass so unrelated events need no timer scans.
+#[derive(Debug, PartialEq, Eq)]
+struct Deadlines {
+    speed: Ms,
+    bleed: Ms,
+    storm: Ms,
+    poison: Ms,
+}
+
 pub struct Fighter<'a> {
+    deadlines: Deadlines,
     plan: &'a RagePlan,
     pub rotation: Rotation<'a>,
     cleave: cleave::State,
@@ -989,6 +1007,15 @@ impl Fighter<'_> {
         self.slayer.imminent_ms
     }
 
+    fn next_deadlines(&self) -> Deadlines {
+        Deadlines {
+            speed: self.speed.next(),
+            bleed: self.bleeds.next(),
+            storm: self.storm.next(Ms::MAX),
+            poison: self.zuljan.as_ref().map_or(Ms::MAX, |z| z.next()),
+        }
+    }
+
     fn storm_hits(
         &mut self,
         now: Ms,
@@ -1067,6 +1094,7 @@ impl Fighter<'_> {
         out: &mut Output<'_, S>,
         mut hero: Option<&mut thane::State<'_>>,
     ) -> Result<Option<Ms>, Error> {
+        debug_assert_eq!(self.deadlines, self.next_deadlines());
         let p = self.plan;
         let enemies = &w.phase.enemies;
         let multi = enemies.len() > 1;
@@ -1185,16 +1213,16 @@ impl Fighter<'_> {
                 .is_some_and(|s| s.next_application() == Some(now));
         let mut eligible =
             (self.ritual.is_some() || p.lining.is_some() || p.hunt.is_some() || p.gaze.is_some())
-                && (self.bleeds.next() == now
+                && (self.deadlines.bleed == now
                     || self.rotation.dot.as_ref().and_then(|d| d.next_tick()) == Some(now)
                     || stack_event);
         let mut weapon_event = stack_event
             || self.pending.next_event() == Some(now)
-            || (self.storm.active() && self.storm.next(Ms::MAX) == now);
+            || (self.storm.active() && self.deadlines.storm == now);
         self.rotation.rb.advance(now)?;
         let focus = self.keeper.as_mut().map_or(0, |k| k.stacks(now));
         let gear = haste_offset + self.mid2.as_ref().map_or(focus, |a| a.coord(now, 1));
-        if self.speed.next() == now || self.speed.gear != gear {
+        if self.deadlines.speed == now || self.speed.gear != gear {
             self.speed.gear = gear;
             self.update_speed(now)?;
         }
@@ -1246,7 +1274,12 @@ impl Fighter<'_> {
         }
         let mut item_hit = false;
         let mut poison_hit = false;
-        if let Some(z) = &mut self.zuljan {
+        // Even without a tick, a phase change can remove poisoned targets.
+        if let Some(z) = self
+            .zuljan
+            .as_mut()
+            .filter(|_| now == w.start || self.deadlines.poison <= now)
+        {
             let mul = vers
                 * common
                     .critical
@@ -1440,7 +1473,7 @@ impl Fighter<'_> {
             }
         }
         self.rotation.bleed_factor = self.bleeds.factor(wounds, now);
-        if self.bleeds.next() == now {
+        if self.deadlines.bleed == now {
             let bonus = if now < self.rotation.reck_until {
                 p.common.abandon.as_ref().unwrap().bonus_crit + self.rotation.jade_crit(now)
             } else {
@@ -1507,13 +1540,15 @@ impl Fighter<'_> {
         };
         // Finish a due pulse before deciding which actions are locked.
         let empowered = now < self.rotation.reck_until;
-        self.storm_hits(
-            now,
-            empowered,
-            damage_factor(empowered),
-            enemies,
-            &mut emit_at,
-        )?;
+        if self.deadlines.storm <= now {
+            self.storm_hits(
+                now,
+                empowered,
+                damage_factor(empowered),
+                enemies,
+                &mut emit_at,
+            )?;
+        }
         // The current tick already scheduled its successor at the old rate.
         if background.is_some() {
             self.observe_enrage(now)?;
@@ -2245,14 +2280,14 @@ impl Fighter<'_> {
         let next = self.mid2.as_ref().map_or(next, |a| next.min(a.next(now)));
         let next = self.keeper.as_ref().map_or(next, |k| next.min(k.next()));
         let next = self.ulatek.as_ref().map_or(next, |u| next.min(u.next()));
-        let next = self.zuljan.as_ref().map_or(next, |z| next.min(z.next()));
         let next = self.berserk.as_ref().map_or(next, |b| next.min(b.next()));
-        let event = self.rotation.finish(
-            now,
-            w,
-            self.storm
-                .next(next.min(self.speed.next()).min(self.bleeds.next())),
-        )?;
+        self.deadlines = self.next_deadlines();
+        let next = next
+            .min(self.deadlines.speed)
+            .min(self.deadlines.bleed)
+            .min(self.deadlines.storm)
+            .min(self.deadlines.poison);
+        let event = self.rotation.finish(now, w, next)?;
         let until = event.unwrap_or(w.end).min(w.end);
         if focus > 0 {
             self.keeper_ms += until - now;

@@ -482,6 +482,15 @@ impl Rotation<'_> {
         background: Option<f64>,
         emit: &mut impl FnMut(u32, f64) -> Result<(), Error>,
     ) -> Result<(), Error> {
+        if strike.is_none()
+            && self
+                .dot
+                .as_ref()
+                .and_then(|d| d.next_tick())
+                .is_none_or(|t| t > now)
+        {
+            return Ok(());
+        }
         let p = self.plan;
         let empowered = now < self.reck_until;
         let extra = self.temporary_crit
