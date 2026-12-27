@@ -110,7 +110,17 @@ def resolved(plan, owned, passive):
 
 
 def predict(
-    root, out, jobs, exe, workers, n, *, balance=False, passive=None, hunt=None
+    root,
+    out,
+    jobs,
+    exe,
+    workers,
+    n,
+    *,
+    balance=False,
+    passive=None,
+    hunt=None,
+    expected=False,
 ):
     raw, owned = control()
     out.mkdir()
@@ -132,7 +142,9 @@ def predict(
             inputs[key] = value
     nw = max(1, workers // 2) if fallback and workers > 1 else 0
 
-    if balance and nw:
+    if nw and expected:
+        nw = workers - 1
+    elif balance and nw:
         nw = split_workers(workers, len(inputs) - 1, len(fallback))
 
     times = {}
@@ -162,20 +174,25 @@ def predict(
     with ThreadPoolExecutor(max_workers=1) as pool:
         future = pool.submit(native) if nw else None
         start = perf_counter()
-        values = score(
-            exe,
-            actor,
-            inputs.values(),
-            n,
-            workers - nw,
-            bloodlust=True,
-            raid="combined,skyfury",
-            provisions=True,
-        )
+        if expected:
+            from .fury90_expected import evaluate
+
+            values = evaluate(exe, actor, inputs.values())
+        else:
+            values = score(
+                exe,
+                actor,
+                inputs.values(),
+                n,
+                workers - nw,
+                bloodlust=True,
+                raid="combined,skyfury",
+                provisions=True,
+            )
         times["rust_s"] = perf_counter() - start
         predictions = future.result() if nw else native()
     times.update(
-        rust_workers=workers - nw,
+        rust_workers=1 if expected else workers - nw,
         native_workers=max(1, nw) if fallback else 0,
         concurrent=bool(nw),
         native_jobs=len(fallback),
@@ -188,12 +205,20 @@ def predict(
     (out / "screen-times.json").write_text(json.dumps(times, indent=2) + "\n")
     with (out / "rust.jsonl").open("x") as f:
         for key, dps in zip(inputs, values, strict=True):
-            emit(f, dict(commands=key, dps=dps, base=values[0], n=n))
+            emit(f, dict(commands=key, dps=dps, base=values[0], n=0 if expected else n))
             if key:
                 predictions[key] = dps / values[0]
     if predictions.keys() != jobs.keys():
         raise ValueError("incomplete hybrid results")
-    print("hybrid", n, "Rust", len(inputs) - 1, "SimC", len(fallback), flush=True)
+    print(
+        "formula" if expected else "hybrid",
+        0 if expected else n,
+        "Rust",
+        len(inputs) - 1,
+        "SimC",
+        len(fallback),
+        flush=True,
+    )
     return predictions
 
 
@@ -233,7 +258,12 @@ def run(
     planner=None,
     incoming=False,
     hunt=False,
+    expected=False,
 ):
+    if expected and (not exe or planner != exe or not incoming or not hunt):
+        raise ValueError(
+            "formula search requires one executable for all stages of a verified mixed search"
+        )
     if hunt and not (passive and pairs and exe):
         raise ValueError("Hunt requires a joint hybrid with passive checks")
     if (planner and not pairs) or (incoming and not planner):
@@ -249,7 +279,9 @@ def run(
     if planner:
         from .fury90_enhanced_search import prepare
 
-        baskets, weights, dps = prepare(root, out, groups, jobs, planner, workers)
+        baskets, weights, dps = prepare(
+            root, out, groups, jobs, planner, workers, expected=expected
+        )
     policy = None
     if passive:
         if not (exe and pairs):
@@ -275,6 +307,7 @@ def run(
             balance=balance,
             passive=policy,
             hunt=deck,
+            expected=expected,
         )
         if exe
         else native(root, out, jobs, workers, bare)
@@ -306,6 +339,7 @@ def run(
                     balance=balance,
                     passive=policy,
                     hunt=deck,
+                    expected=expected,
                 )
                 if exe
                 else native(root, out / "joint", extra, workers, None)
@@ -334,6 +368,7 @@ def run(
             refinement,
             passive=policy,
             hunt=deck,
+            expected=expected,
         )
         if exe
         else ratios(
@@ -390,6 +425,8 @@ def run(
         total=end - start,
         offers_sha256=sha256((out / "offers.jsonl").read_bytes()).hexdigest(),
     )
+    if expected:
+        info["mode"] = "formula"
     if baskets:
         info["baskets"] = baskets
     if incoming:

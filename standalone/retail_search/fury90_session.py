@@ -67,7 +67,12 @@ def run(
     planner=None,
     incoming=False,
     hunt=False,
+    expected=False,
 ):
+    if expected and (not exe or planner != exe or not incoming or not hunt):
+        raise ValueError(
+            "use slayer_expected for both scoring and planning with incoming, passive and Hunt"
+        )
     if hunt and not (passive and pairs and exe):
         raise ValueError("Hunt requires a joint hybrid with passive checks")
     if (planner and not pairs) or (incoming and not planner):
@@ -92,6 +97,8 @@ def run(
         label += "-mixed" if incoming else "-baskets"
     if hunt:
         label += "-hunt"
+    if expected:
+        label += "-formula"
     durations = dict(mode=label if exe else label + "-native", workers=workers)
 
     def stage(key, task, *args, **kwargs):
@@ -146,6 +153,7 @@ def run(
             planner=planner,
             incoming=incoming,
             hunt=hunt,
+            expected=expected,
         )
         durations["to_choice_s"] = perf_counter() - start
         stage("receipts_s", exchange, proc, "verify-incoming" if incoming else "verify")
@@ -199,5 +207,10 @@ if __name__ == "__main__":
         "--hunt",
         action="store_true",
         help="use verified Hunt inputs with a compatible combat binary",
+    )
+    p.add_argument(
+        "--expected",
+        action="store_true",
+        help="use direct expected DPS without simulating supported outfits",
     )
     run(**vars(p.parse_args()))

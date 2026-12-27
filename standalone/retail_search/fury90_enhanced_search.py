@@ -44,8 +44,8 @@ def extend(root, out, groups, jobs, weights):
     )
 
 
-def prepare(root, out, groups, jobs, planner, workers):
-    axes = list(response(out, planner, workers))
+def prepare(root, out, groups, jobs, planner, workers, *, expected=False):
+    axes = list(response(out, planner, workers, expected=expected))
     write(out / "axes.csv", axes)
     weights = tuple(r["milli_dps"] for r in axes)
     return extend(root, out, groups, jobs, weights), weights, axes[0]["base"]

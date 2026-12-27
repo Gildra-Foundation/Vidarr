@@ -23,22 +23,28 @@ def probe(owned, axis, step):
     return line({**owned, "NECK": updated}, {})
 
 
-def response(out, exe, workers):
+def response(out, exe, workers, *, expected=False):
     raw, owned = control()
     path = out / "sensitivity.simc"
     path.write_text(raw)
     probes = [(i, step) for i in range(len(AXES)) for step in STEPS]
-    baseline, *states = score(
-        exe,
-        path,
-        [line(owned, {}), *(probe(owned, i, d) for i, d in probes)],
-        500,
-        workers,
-        bloodlust=True,
-        raid="combined,skyfury",
-        provisions=True,
-        seed=182721,
-    )
+    inputs = [line(owned, {}), *(probe(owned, i, d) for i, d in probes)]
+    if expected:
+        from .fury90_expected import evaluate
+
+        baseline, *states = evaluate(exe, path, inputs)
+    else:
+        baseline, *states = score(
+            exe,
+            path,
+            inputs,
+            500,
+            workers,
+            bloodlust=True,
+            raid="combined,skyfury",
+            provisions=True,
+            seed=182721,
+        )
     results = dict(zip(probes, states, strict=True))
     for i, axis in enumerate(AXES):
         # Least squares through the actual equipped point, only positive
