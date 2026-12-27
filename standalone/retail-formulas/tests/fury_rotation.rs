@@ -4,7 +4,7 @@ use retail_formulas::{
         analytical::Failure,
         equipped::ItemStats,
         priority::Branch,
-        rotation::{Grid, RotationRates, Target},
+        rotation::{Grid, Resolution, RotationRates, Target},
         Fury,
     },
     stock::Weapon,
@@ -12,7 +12,7 @@ use retail_formulas::{
 
 fn calc(
     branch: Branch,
-    grid: Grid,
+    grid: impl Into<Resolution>,
     extra: &[(u32, u8)],
     armor: impl Into<Target>,
 ) -> Result<RotationRates, Failure> {
@@ -234,4 +234,33 @@ fn execute_checks_lightning_once_and_fails_closed_for_missing_executioner_stacks
     for pct in [0., 100.1, -1., f64::NAN] {
         assert!(calc(Branch::Thane, Grid::Five, &[], phase(pct)).is_err());
     }
+}
+
+#[test]
+fn phase_conditioning_preserves_the_stationary_resource_balance() {
+    let run = |weapon_bins| {
+        calc(
+            Branch::Slayer,
+            Resolution {
+                rage: Grid::Five,
+                weapon_bins,
+            },
+            &[],
+            phase(15.),
+        )
+    };
+    assert!(run(0).is_err());
+    let paired = run(2).unwrap();
+    let uniform = run(1).unwrap();
+    assert!(paired.states > uniform.states);
+    assert!(paired.rampage_per_second < uniform.rampage_per_second);
+    close(
+        paired.spent,
+        paired.execute_spend + 80. * paired.rampage_per_second,
+    );
+    close(
+        paired.generated + paired.refunded,
+        paired.spent + paired.wasted,
+    );
+    assert!(paired.residual < 1e-10);
 }

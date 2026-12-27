@@ -1,8 +1,8 @@
 //! Analytic marginalization of both weapon phases over a decision interval.
 //! Each hand's phase is uniform. Equal periods are synchronized. Different
-//! periods are treated as independent. Both phases are independent of the
-//! incoming state. This preserves unconditional swing rates but drops serial
-//! correlations. No swing trajectory is generated.
+//! periods are treated as independent. One bin drops serial correlation.
+//! More bins retain the joint law of resource and synchronized hand phase.
+//! No swing trajectory is generated.
 use super::{
     auto_attacks::{AutoAttacks, Hand, ResultKind},
     rage::Rage,
@@ -137,6 +137,96 @@ impl WeaponWindow {
             (None, self.multiple(seconds, enraged)?)
         };
         Ok((damage, short.into_iter().flatten().chain(long)))
+    }
+
+    /// Integrate over a uniform phase *within the current bin*. A window
+    /// spans x = seconds/period * bins bin widths. Translation of a unit
+    /// phase bin by x overlaps at most two successor bins. An Enrage
+    /// boundary can split one of these intervals again. All lengths are
+    /// calculated in integer microseconds to avoid spurious tiny edges.
+    pub(super) fn joint(
+        &self,
+        micros: u64,
+        enraged: u64,
+        phase: u8,
+        bins: u8,
+    ) -> Result<(f64, impl Iterator<Item = (Rage, f64, u8)>), Error> {
+        if phase >= bins || micros == 0 || enraged > micros {
+            return Err(Error::Stats);
+        }
+        let mut marginal = None;
+        let mut joint = Vec::new();
+        let mut damage = 0.;
+        if bins == 1 {
+            let (mean, law) = self.terms(micros as f64 / 1e6, enraged as f64 / 1e6)?;
+            marginal = Some(law);
+            damage = mean;
+        } else {
+            let [main, off] = self.hands;
+            if main.period != off.period {
+                return Err(Error::Stats);
+            }
+            let period = (main.period * 1e6).round() as u64;
+            let bins = u64::from(bins);
+            let phase = u64::from(phase);
+            let shift = micros.checked_mul(bins).ok_or(Error::Overflow)?;
+            let prefix = enraged * bins;
+            if period == 0 || period > u64::MAX / bins {
+                return Err(Error::Stats);
+            }
+            let mut cuts = [0, period - shift % period, period - prefix % period, period];
+            cuts.sort_unstable();
+            for pair in cuts.windows(2) {
+                let (l, r) = (pair[0], pair[1]);
+                if l == r {
+                    continue;
+                }
+                let position = |x: u64| phase + x / period + u64::from(l >= period - x % period);
+                let next = position(shift);
+                let active = position(prefix) / bins;
+                let plain = next / bins - active;
+                let p = (r - l) as f64 / period as f64;
+                let destination = (next % bins) as u8;
+                damage += p
+                    * main.period
+                    * (plain as f64 * self.damage_rate[0] + active as f64 * self.damage_rate[1]);
+                match plain + active {
+                    0 => joint.push((Rage::default(), p, destination)),
+                    1 => {
+                        for (gain, w) in self.single(main.period, active as f64 * main.period) {
+                            if w > 0. {
+                                joint.push((gain, p * w, destination));
+                            }
+                        }
+                    }
+                    n => {
+                        Rage::from_points(n as f64 * (main.gain + off.gain))?;
+                        let (a, b) = (
+                            main.hits(plain as usize, active as usize),
+                            off.hits(plain as usize, active as usize),
+                        );
+                        for (i, &m) in a.iter().enumerate() {
+                            for (j, &o) in b.iter().enumerate() {
+                                if m * o > 0. {
+                                    let gain = Rage::from_points(
+                                        i as f64 * main.gain + j as f64 * off.gain,
+                                    )?;
+                                    joint.push((gain, p * m * o, destination));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Ok((
+            damage,
+            marginal
+                .into_iter()
+                .flatten()
+                .map(|(r, p)| (r, p, 0))
+                .chain(joint),
+        ))
     }
 
     fn single(&self, seconds: f64, enraged: f64) -> [(Rage, f64); 4] {
@@ -320,5 +410,71 @@ mod tests {
             assert!(rates.residual < 1e-11);
             assert!((rates.generated - rates.spent - rates.wasted).abs() < 1e-9);
         }
+    }
+}
+
+#[cfg(test)]
+mod phase_tests {
+    use super::*;
+    fn synced() -> WeaponWindow {
+        let w = Weapon {
+            period: 3.6,
+            hit: [0.81, 1.],
+            gain: 4.,
+        };
+        WeaponWindow {
+            hands: [w, Weapon { gain: 2., ..w }],
+            damage_rate: [10., 15.],
+            gains: [0., 4., 2., 6.].map(|r| Rage::from_points(r).unwrap()),
+        }
+    }
+
+    #[test]
+    fn integrating_all_bins_recovers_the_uniform_phase_law() {
+        let w = synced();
+        for (micros, active) in [
+            (1_500_000, 0),
+            (1_234_567, 654_321),
+            (3_600_000, 3_600_000),
+            (9_200_000, 4_000_000),
+        ] {
+            let (mean, law) = w.terms(micros as f64 / 1e6, active as f64 / 1e6).unwrap();
+            let mut baseline = BTreeMap::<_, f64>::new();
+            for (r, p) in law {
+                *baseline.entry(r).or_default() += p;
+            }
+            for n in [1, 2, 7, 12, 24] {
+                let mut next = vec![0.; n as usize];
+                let mut diff = baseline.clone();
+                let mut damage = 0.;
+                for i in 0..n {
+                    let (value, law) = w.joint(micros, active, i, n).unwrap();
+                    damage += value / f64::from(n);
+                    for (r, p, j) in law {
+                        *diff.entry(r).or_default() -= p / f64::from(n);
+                        next[j as usize] += p;
+                    }
+                }
+                assert!(diff.values().all(|p| p.abs() < 1e-12));
+                assert!(next.iter().all(|p| (p - 1.).abs() < 1e-12));
+                assert!((damage - mean).abs() < 1e-10);
+            }
+        }
+    }
+
+    #[test]
+    fn synchronized_swings_move_mass_to_the_correct_bin() {
+        let w = synced();
+        let law = |i| {
+            w.joint(1_500_000, 1_500_000, i, 12)
+                .unwrap()
+                .1
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(law(0), vec![(Rage::default(), 1., 5)]);
+        assert_eq!(law(6), vec![(Rage::default(), 1., 11)]);
+        assert_eq!(law(7), vec![(Rage::from_points(6.).unwrap(), 1., 0)]);
+        assert!(w.joint(1, 0, 12, 12).is_err());
+        assert!(w.joint(1, 0, 0, 0).is_err());
     }
 }

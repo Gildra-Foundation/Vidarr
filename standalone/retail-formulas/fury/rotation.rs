@@ -89,6 +89,22 @@ pub enum Grid {
     Two,
     Five,
 }
+/// One weapon bin integrates over the entire swing period independently.
+/// Multiple bins keep phase and rage correlated across decisions, requiring
+/// synchronized equal-speed hands. The choice is explicit and deterministic.
+#[derive(Clone, Copy, Debug)]
+pub struct Resolution {
+    pub rage: Grid,
+    pub weapon_bins: u8,
+}
+impl From<Grid> for Resolution {
+    fn from(rage: Grid) -> Self {
+        Self {
+            rage,
+            weapon_bins: 1,
+        }
+    }
+}
 impl Grid {
     fn project(self, rage: Rage) -> Result<[(Rage, f64); 2], Error> {
         let step = match self {
@@ -108,6 +124,7 @@ impl Grid {
 
 #[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 struct State {
+    weapon_phase: u8,
     rage: Rage,
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
     bt: Ms,
@@ -121,6 +138,7 @@ struct State {
 struct Model {
     policy: Priority,
     grid: Grid,
+    weapon_bins: u8,
     strikes: StrikeTerms,
     autos: WeaponWindow,
     rage: RageRules,
@@ -442,7 +460,12 @@ impl Model {
                 continue;
             }
             let enraged = effect.enrage.min(micros) as f64 / 1e6;
-            let (autos, law) = self.autos.terms(seconds, enraged)?;
+            let (autos, law) = self.autos.joint(
+                micros,
+                effect.enrage.min(micros),
+                s.weapon_phase,
+                self.weapon_bins,
+            )?;
             let gain = Rage::from_points(
                 grant.points() + effect.returned.points() + effect.bonus_gain.points(),
             )?;
@@ -466,7 +489,7 @@ impl Model {
                 rewards[Reward::ExecuteSpend as usize] = spend.points();
             }
             rewards[Reward::Refunded as usize] = effect.returned.points();
-            for (incoming, p) in law {
+            for (incoming, p, weapon_phase) in law {
                 if p == 0. {
                     continue;
                 }
@@ -483,6 +506,7 @@ impl Model {
                     }
                     row.push(Outcome {
                         next: State {
+                            weapon_phase,
                             rage,
                             bt: bt.saturating_sub(delta),
                             clap: clap.saturating_sub(delta),
@@ -513,8 +537,12 @@ impl Fury {
         full_plate: bool,
         weapons: [&Weapon; 2],
         target: impl Into<Target>,
-        grid: Grid,
+        resolution: impl Into<Resolution>,
     ) -> Result<RotationRates, Failure> {
+        let Resolution {
+            rage: grid,
+            weapon_bins,
+        } = resolution.into();
         let target = target.into();
         if !(target.health_pct > 0. && target.health_pct <= 100.) {
             return Err(Error::Stats.into());
@@ -643,6 +671,7 @@ impl Fury {
             cost: Rage::from_points(rampage.cost)?,
             physical: target.armor.physical_factor()?,
             grid,
+            weapon_bins,
             policy: Priority::prepare(branch).map_err(Failure::Priority)?,
             bt_gain: rage.strike(Strike::Bloodthirst)?,
             rb_gain: rage.strike(Strike::RagingBlow)?,
