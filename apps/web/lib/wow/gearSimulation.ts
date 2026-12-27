@@ -9,7 +9,9 @@ export type GearSimulationScenario = "single-target" | "aoe" | "execute";
 // Independent of the stored editor schema. Bump when compiled action semantics change.
 export const gearPolicyCompiler = "simc-policy-v3";
 export const nativeGearSimulationContract = "native-apl-v1";
-export const nativeGearMeasurementContract = "native-dps-mean-v3";
+// Type 51 drop-level scaling now applies the Midnight squish to era 1.
+// The upstream SimC revision is unchanged, so exclude pre-fix measurements here.
+export const nativeGearMeasurementContract = "native-dps-mean-v4";
 export const auctionMeasurementContract = `${nativeGearMeasurementContract}:auction-100-750-caveats-v1`;
 
 /** Native gear ranking uses unrounded means/standard errors. An older worker

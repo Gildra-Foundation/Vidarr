@@ -71,7 +71,11 @@ test("precision checkpoint contracts reject legacy searches and remain incompati
   const seed = await run(directory, "precision-search-seed");
   assert.equal((await run(directory, "precision-search-read", seed)).legacySearchRejected, true);
 }));
-test("legacy completed results fail closed while nonce, cancellation ACK and search rate survive restart", () => isolated(async directory => {
+test("searches saved before drop-level squishing cannot resume with stale item metadata", () => isolated(async directory => {
+  const seed = await run(directory, "precision-search-seed", { beforeDropSquish: true });
+  assert.equal((await run(directory, "precision-search-read", seed)).legacySearchRejected, true);
+}));
+test("pre-squish and unversioned results fail closed while nonce, cancellation ACK and search rate survive restart", () => isolated(async directory => {
   const seed = await run(directory, "precision-results-seed");
   assert.equal((await run(directory, "precision-results-read", seed)).status, "passed");
 }));

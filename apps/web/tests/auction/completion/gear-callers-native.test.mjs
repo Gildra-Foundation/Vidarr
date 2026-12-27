@@ -131,6 +131,12 @@ test("native gear cache is versioned and cannot reuse a legacy custom-priority e
   assert.equal(gear.nativeGearSimulationContract, "native-apl-v1");
   const expected = createHash("sha256").update(JSON.stringify({ ...native, simulationContract: "native-apl-v1", measurementContract: gear.nativeGearMeasurementContract })).digest("hex");
   assert.equal(gear.gearComparisonFingerprint(native), expected, "native cache keys must include the explicit simulation semantics version");
+  for (const mode of ["native", "gear-policy"]) {
+    const input = { ...common, actionListMode: mode, change: { ...expectedChange, bonusIds: [10382], modifiers: [{ type: 9, value: 78 }] } };
+    const beforeSquish = createHash("sha256").update(JSON.stringify({ ...input, simulationContract: "native-apl-v1",
+      measurementContract: "native-dps-mean-v3", ...(mode === "gear-policy" ? { compiler: gear.gearPolicyCompiler } : {}) })).digest("hex");
+    assert.notEqual(gear.gearComparisonFingerprint(input), beforeSquish);
+  }
   assert.notEqual(gear.gearComparisonFingerprint(native), gear.gearComparisonFingerprint(legacy));
   assert.notEqual(gear.gearComparisonFingerprint(native), gear.gearComparisonFingerprint({ ...native, talentLoadout: "other-talents" }));
   assert.notEqual(gear.gearComparisonFingerprint(native), gear.gearComparisonFingerprint({ ...native, change: expectedChange }));
