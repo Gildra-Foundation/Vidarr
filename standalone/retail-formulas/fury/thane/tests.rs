@@ -202,3 +202,31 @@ fn potion_precedes_first_rampage_child() {
     let expected = 6029.162915 * (971. / 1496.) * (1. + 0.5442808946193324);
     assert!((first.0 - expected).abs() < 0.001, "{}", first.0);
 }
+
+#[test]
+fn looming_darkness_is_opt_in_and_counts_only_active_time() {
+    use retail_combat::{Encounter, Phase};
+    let actor = Thane::from_profile(ARCHIVE).unwrap();
+    let control = Encounter::new(vec![Phase {
+        duration: 120000,
+        enemies: vec![1],
+        moving: false,
+        in_melee: true,
+    }])
+    .unwrap();
+    let without = actor.battle(owned()).unwrap();
+    let mut plain = without.start(301901, 0, false);
+    control.dps(&mut plain).unwrap();
+    assert_eq!(plain.darkness(), None);
+    let battle = actor.battle_with_darkness(owned()).unwrap();
+    let mut total = 0;
+    for i in 0..64 {
+        let mut unit = battle.start(301901, i, false);
+        control.dps(&mut unit).unwrap();
+        let (procs, ms) = unit.darkness().unwrap();
+        assert!(ms <= 120000 && ms as u64 <= u64::from(procs) * 10000);
+        total += procs;
+    }
+    // Two RPPM with bad luck protection on a 120s single-target fight.
+    assert!((3 * 64..6 * 64).contains(&total));
+}
