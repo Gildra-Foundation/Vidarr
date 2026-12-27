@@ -9,6 +9,7 @@ use super::Offer;
 pub struct Signal {
     pub value: i64,
     pub class: usize,
+    pub catalog: u8,
 }
 
 #[derive(Clone, Copy)]
@@ -43,7 +44,10 @@ impl Frontier {
 
 pub struct Search {
     // At most two copies of a category, direct / native.
-    frontiers: [Frontier; 6],
+    // A replacement may unlock different sockets or enchants. Never prune
+    // across different pairs of catalogs before pricing enhancements.
+    frontiers: Vec<Frontier>,
+    catalogs: usize,
     shared: u64,
     seen: Vec<u64>,
     width: usize,
@@ -54,8 +58,16 @@ impl Search {
     pub fn new(left: &[Offer], right: &[Offer], shared: u64) -> Self {
         let width = |rows: &[Offer]| rows.iter().map(|o| o.signal.class + 1).max().unwrap_or(0);
         let cells = width(left) * width(right);
+        let catalogs = |rows: &[Offer]| {
+            rows.iter()
+                .map(|o| usize::from(o.signal.catalog) + 1)
+                .max()
+                .unwrap_or(1)
+        };
+        let count = catalogs(left) * catalogs(right) * 6;
         Search {
-            frontiers: Default::default(),
+            frontiers: (0..count).map(|_| Frontier::default()).collect(),
+            catalogs: catalogs(right),
             shared,
             seen: vec![0; cells.div_ceil(64)],
             width: width(right),
@@ -84,7 +96,8 @@ impl Search {
             .value
             .checked_add(b.signal.value)
             .expect("pair score overflow");
-        self.frontiers[count * 2 + kind].insert(
+        let tag = usize::from(a.signal.catalog) * self.catalogs + usize::from(b.signal.catalog);
+        self.frontiers[tag * 6 + count * 2 + kind].insert(
             cost,
             Point {
                 score,

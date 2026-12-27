@@ -149,7 +149,7 @@ fn main() {
         .collect();
     let rank = match std::env::args().nth(1).as_deref() {
         None => None,
-        Some("--project") => {
+        Some(mode @ ("--project" | "--catalogs")) => {
             let shared = next();
             for group in &mut slots {
                 let size = group.len();
@@ -158,12 +158,21 @@ fn main() {
                     let value = next() as i64;
                     let class = usize::try_from(next()).unwrap();
                     assert!(class < size);
-                    offer.signal = Signal { value, class };
+                    let catalog = if mode == "--catalogs" {
+                        u8::try_from(next()).unwrap()
+                    } else {
+                        0
+                    };
+                    offer.signal = Signal {
+                        value,
+                        class,
+                        catalog,
+                    };
                 }
             }
             Some(shared)
         }
-        _ => panic!("expected --project or no arguments"),
+        _ => panic!("expected --project, --catalogs or no arguments"),
     };
     assert!(fields.next().is_none());
 

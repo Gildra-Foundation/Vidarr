@@ -49,7 +49,7 @@ def shared_count(picks, category):
     )
 
 
-def read_front(lines, row, groups, values, category):
+def read_front(lines, row, groups, values, category, tag=None):
     header = next(lines).split()
     if header[0] != "states":
         raise ValueError("missing pair states")
@@ -62,6 +62,7 @@ def read_front(lines, row, groups, values, category):
         raise ValueError("inconsistent pair counts")
     row.update(direct_classes=direct, frontier=n)
     left, right = groups[row["left"]], groups[row["right"]]
+    width = max((tag(p) for p in right), default=0) + 1 if tag else 1
     result = []
     prev = {}
     for _ in range(n):
@@ -72,6 +73,8 @@ def read_front(lines, row, groups, values, category):
         kind = 2 * shared_count(picks, category) + int(
             any(p.item is None for p in picks)
         )
+        if tag:
+            kind += 6 * (tag(left[i]) * width + tag(right[j]))
         if (
             k != kind
             or score != sum(values[p.command] for p in picks)
@@ -87,7 +90,7 @@ def read_front(lines, row, groups, values, category):
     return result
 
 
-def project(exe, base, offers, values, category):
+def project(exe, base, offers, values, category, tag=None):
     groups, payload = pack(base, offers)
     payload.append(category)
     for group in groups.values():
@@ -95,10 +98,12 @@ def project(exe, base, offers, values, category):
         for p in group:
             cls = classes.setdefault(state(p), len(classes))
             payload.extend((values[p.command] % (1 << 64), cls))
-    lines = stream(exe, payload, "--project")
+            if tag:
+                payload.append(tag(p))
+    lines = stream(exe, payload, "--catalogs" if tag else "--project")
     for x, y in combinations(range(len(groups)), 2):
         row, high = coverage(base, groups, x, y, next(lines))
-        front = read_front(lines, row, groups, values, category)
+        front = read_front(lines, row, groups, values, category, tag)
         yield row, high, front
     if next(lines, None) is not None:
         raise ValueError("extra projection records")
