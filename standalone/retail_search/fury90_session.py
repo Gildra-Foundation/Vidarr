@@ -54,7 +54,18 @@ def auctions(out, parallel=0):
                 proc.kill()
 
 
-def run(root, out, allocations, exe=None, workers=6, parallel=False, pairs=None):
+def run(
+    root,
+    out,
+    allocations,
+    exe=None,
+    workers=6,
+    parallel=False,
+    pairs=None,
+    passive=False,
+):
+    if passive and not (exe and pairs):
+        raise ValueError("passive checks require the joint hybrid path")
     if workers < 2:
         raise ValueError("two or more workers required")
     start = perf_counter()
@@ -65,6 +76,8 @@ def run(root, out, allocations, exe=None, workers=6, parallel=False, pairs=None)
     market = out / "m82/market"
     market.mkdir(parents=True)
     label = "joint" if pairs else "parallel" if parallel else "session"
+    if passive:
+        label = "joint-passive"
     durations = dict(mode=label if exe else label + "-native", workers=workers)
 
     def stage(key, task, *args, **kwargs):
@@ -114,6 +127,7 @@ def run(root, out, allocations, exe=None, workers=6, parallel=False, pairs=None)
             balance=bool(exe),
             overlap=parallel,
             pairs=pairs,
+            passive=passive,
         )
         durations["to_choice_s"] = perf_counter() - start
         stage("receipts_s", exchange, proc, "verify")
@@ -136,5 +150,10 @@ if __name__ == "__main__":
     )
     p.add_argument(
         "--pairs", type=Path, help="gear_pairs executable for an expanded joint search"
+    )
+    p.add_argument(
+        "--passive",
+        action="store_true",
+        help="verify inactive set and spell links before opting into Rust combat",
     )
     run(**vars(p.parse_args()))

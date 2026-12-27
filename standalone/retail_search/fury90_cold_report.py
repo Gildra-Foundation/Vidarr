@@ -35,6 +35,7 @@ def execute(
     session=False,
     parallel=False,
     pairs=None,
+    passive=False,
 ):
     import psutil
 
@@ -47,6 +48,10 @@ def execute(
         "--workers",
         str(workers),
     ]
+    if passive:
+        if not (pairs and exe):
+            raise ValueError("passive checks require a fresh joint hybrid")
+        cmd.append("--passive")
     if pairs:
         if not session:
             raise ValueError("auction session required")

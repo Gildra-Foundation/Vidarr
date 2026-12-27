@@ -84,15 +84,43 @@ def split_workers(workers, supported, native):
     return min(workers - 1, max(1, round(workers * share / (share + supported))))
 
 
-def predict(root, out, jobs, exe, workers, n, *, balance=False):
+def resolved(plan, owned, passive):
+    """Only incoming combat metadata may change. Keep the physical search intact."""
+    if passive is None or all(p.item is not None for p in plan.picks):
+        return plan
+    candidate = passive.resolve(plan, owned)
+    if candidate is None:
+        return plan
+    from dataclasses import replace
+
+    if (
+        len(plan.picks) != len(candidate.picks)
+        or plan.parts != candidate.parts
+        or plan.enhancements != candidate.enhancements
+        or any(
+            new.item is None
+            or new.item.ident != new.equip["itemId"]
+            or replace(new, item=old.item) != old
+            or (old.item is not None and old.item != new.item)
+            for old, new in zip(plan.picks, candidate.picks, strict=True)
+        )
+    ):
+        raise ValueError("invalid passive resolution")
+    return candidate
+
+
+def predict(root, out, jobs, exe, workers, n, *, balance=False, passive=None):
     raw, owned = control()
     out.mkdir()
     actor = out / "actor.simc"
     actor.write_text(raw)
     inputs = {(): line(owned, {})}
     fallback = {}
+    recovered = 0
     for key, plan in jobs.items():
-        value = plan.inputs(owned)
+        candidate = resolved(plan, owned, passive)
+        recovered += candidate is not plan
+        value = candidate.inputs(owned)
         if value is None:
             fallback[key] = plan
         else:
@@ -148,6 +176,8 @@ def predict(root, out, jobs, exe, workers, n, *, balance=False):
         native_jobs=len(fallback),
         rust_jobs=len(inputs) - 1,
     )
+    if passive is not None:
+        times["recovered"] = recovered
     (out / "screen-times.json").write_text(json.dumps(times, indent=2) + "\n")
     with (out / "rust.jsonl").open("x") as f:
         for key, dps in zip(inputs, values, strict=True):
@@ -181,16 +211,36 @@ def native(root, out, jobs, workers, bare):
     return ratios(singles, initial) | ratios(extra, result)
 
 
-def run(root, out, exe, workers, bare, balance=False, *, overlap=False, pairs=None):
+def run(
+    root,
+    out,
+    exe,
+    workers,
+    bare,
+    balance=False,
+    *,
+    overlap=False,
+    pairs=None,
+    passive=False
+):
     if workers < 1 or (exe and bare) or (balance and not exe) or (pairs and bare):
         raise ValueError("workers or mode")
     start = perf_counter()
     out.mkdir(parents=True)
     groups, jobs = collect(root, out)
+    policy = None
+    if passive:
+        if not (exe and pairs):
+            raise ValueError("passive checks require the joint hybrid path")
+        from .fury90_passive import Passive
+
+        policy = Passive(root)
     ready = perf_counter()
     print("prepared", len(jobs), ready - start, flush=True)
     first = (
-        predict(root, out / "first", jobs, exe, workers, 10, balance=balance)
+        predict(
+            root, out / "first", jobs, exe, workers, 10, balance=balance, passive=policy
+        )
         if exe
         else native(root, out, jobs, workers, bare)
     )
@@ -205,7 +255,16 @@ def run(root, out, exe, workers, bare, balance=False, *, overlap=False, pairs=No
         print("additional", len(extra), expanded - proposed, flush=True)
         if extra:
             ratings = (
-                predict(root, out / "joint", extra, exe, workers, 10, balance=balance)
+                predict(
+                    root,
+                    out / "joint",
+                    extra,
+                    exe,
+                    workers,
+                    10,
+                    balance=balance,
+                    passive=policy,
+                )
                 if exe
                 else native(root, out / "joint", extra, workers, None)
             )
@@ -220,7 +279,7 @@ def run(root, out, exe, workers, bare, balance=False, *, overlap=False, pairs=No
     top = shortlist(groups, first, 16)
     print("refining", len(flatten(top)), mid - ready, flush=True)
     second = (
-        predict(root, out / "second", flatten(top), exe, workers, 200)
+        predict(root, out / "second", flatten(top), exe, workers, 200, passive=policy)
         if exe
         else ratios(
             flatten(top),
