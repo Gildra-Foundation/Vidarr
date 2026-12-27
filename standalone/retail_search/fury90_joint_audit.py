@@ -41,7 +41,15 @@ def read(path, n, seed):
 
 
 def checked(
-    folder, jobs, hybrid, second=False, policy=None, refinement=200, *, hunt=None
+    folder,
+    jobs,
+    hybrid,
+    second=False,
+    policy=None,
+    refinement=200,
+    *,
+    hunt=None,
+    formula=None,
 ):
     if not hybrid:
         path = folder / "scores.jsonl" if second else folder / "screen/scores.jsonl"
@@ -67,7 +75,29 @@ def checked(
                 raise ValueError("unverified Hunt transition")
         if stats["native_jobs"] != len(fallback) or stats["recovered"] != passive_count:
             raise ValueError("unverified fallback transition")
-    rust = read(folder / "rust.jsonl", refinement if second else 10, None)
+    rust = read(
+        folder / "rust.jsonl", 0 if formula else (refinement if second else 10), None
+    )
+    if formula:
+        from .fury90_expected import evaluate
+        from .fury90_combat import control, line
+        from .fury90_picker import resolved
+
+        actor = folder / "actor.simc"
+        raw, owned = control()
+        if actor.read_text() != raw:
+            raise ValueError("different formula actor")
+        inputs = {(): line(owned, {})}
+        for k, plan in jobs.items():
+            value = resolved(plan, owned, policy).inputs(owned)
+            if value is None:
+                value = hunt.inputs(plan, owned)
+            if value is not None:
+                inputs[k] = value
+        if [rust[k]["dps"] for k in inputs] != evaluate(
+            formula, actor, inputs.values()
+        ):
+            raise ValueError("direct formula scores changed")
     if rust.keys() != (jobs.keys() - fallback.keys()) | {()}:
         raise ValueError("missing or unsupported Rust job")
     path = folder / "fallback/scores.jsonl"
@@ -168,11 +198,18 @@ def baseline(folder):
 AXES = "d4559c341de752ee17294a0fe2aaa7f31ab4c61540a6a98aaa8422562a6fedc6"
 
 
-def supplements(market, folder, path, groups, jobs, info):
+def supplements(market, folder, path, groups, jobs, info, formula=None):
     from .fury90_enhanced_search import extend
     from .fury90_mixed import Mixed
 
-    if digest(folder / "axes.csv") != AXES:
+    expected = AXES
+    if formula:
+        from .fury90_basket_rank import response
+        from .fury_report import write
+
+        write(path / "axes.csv", list(response(path, formula, 1, expected=True)))
+        expected = digest(path / "axes.csv")
+    if digest(folder / "axes.csv") != expected:
         raise ValueError("different equipment response")
     with (folder / "axes.csv").open() as f:
         rows = list(csv.DictReader(f))
@@ -193,7 +230,9 @@ def without_incoming(market, groups, rows):
     return ordinary
 
 
-def verify(root, name, exe, hybrid, *, passive=False, mixed=False, hunt=False):
+def verify(
+    root, name, exe, hybrid, *, passive=False, mixed=False, hunt=False, formula=None
+):
     market = root / name
     folder = market / "picker"
     times = json.loads((market / "cold.json").read_bytes())
@@ -216,6 +255,10 @@ def verify(root, name, exe, hybrid, *, passive=False, mixed=False, hunt=False):
             raise ValueError("Hunt requires passive verification")
         deck = Hunt(market)
         mode += "-hunt"
+    if formula:
+        if not (hybrid and passive and mixed and hunt and info["mode"] == "formula"):
+            raise ValueError("unexpected formula route")
+        mode += "-formula"
     if not hybrid:
         mode += "-native"
     if times["mode"] != mode or times["workers"] != info["workers"]:
@@ -235,7 +278,9 @@ def verify(root, name, exe, hybrid, *, passive=False, mixed=False, hunt=False):
         groups, jobs = collect(market, path)
         old_jobs = set(jobs)
         upgrades = (
-            supplements(market, folder, path, groups, jobs, info) if mixed else None
+            supplements(market, folder, path, groups, jobs, info, formula)
+            if mixed
+            else None
         )
         native, rust = checked(
             folder / "first" if hybrid else folder,
@@ -243,6 +288,7 @@ def verify(root, name, exe, hybrid, *, passive=False, mixed=False, hunt=False):
             hybrid,
             policy=policy,
             hunt=deck,
+            formula=formula,
         )
         if mixed and not hybrid:
             previous = read_scores(original)
@@ -253,7 +299,7 @@ def verify(root, name, exe, hybrid, *, passive=False, mixed=False, hunt=False):
         if passive:
             a, b = map(read_scores, original_paths)
             if (
-                any(rust.get(k) != row for k, row in a.items())
+                (not formula and any(rust.get(k) != row for k, row in a.items()))
                 or any(
                     b.get(k) != row
                     for k, row in native.items()
@@ -279,7 +325,9 @@ def verify(root, name, exe, hybrid, *, passive=False, mixed=False, hunt=False):
         raise ValueError("inconsistent joint counts")
     if any(info["extension"][k] != v for k, v in manifest.items()):
         raise ValueError("incorrect joint manifest")
-    a, b = checked(folder / "joint", extra, hybrid, policy=policy, hunt=deck)
+    a, b = checked(
+        folder / "joint", extra, hybrid, policy=policy, hunt=deck, formula=formula
+    )
     for stream, part in ((native, a), (rust, b)):
         if (stream.keys() & part.keys()) - {()} or (
             stream and part and stream[()] != part[()]
@@ -307,6 +355,7 @@ def verify(root, name, exe, hybrid, *, passive=False, mixed=False, hunt=False):
             policy,
             refinement,
             hunt=deck,
+            formula=formula,
         )
     )
     finalists = shortlist(refined, second, 5)
