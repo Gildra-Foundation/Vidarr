@@ -35,20 +35,22 @@ def measure(command, output):
     )
 
 
-def run(binary, simc, folder):
+def run(binary, simc, folder, execute=False):
     if not sys.platform.startswith("linux"):
         raise RuntimeError("RSS units for this measurement require Linux")
     folder.mkdir(parents=True, exist_ok=False)
     measurements = []
     controls = []
-    for heroes, grids in [(False, ["exact", "5", "2", "1"]), (True, ["5"])]:
-        label = "heroes" if heroes else "base"
-        flags = ["--heroes"] if heroes else []
+    batches = [("base", ["exact", "5", "2", "1"]), ("heroes", ["5"])]
+    if execute:
+        batches = [("execute", ["5", "1"])]
+    for label, grids in batches:
+        flags = [f"--{label}"] if label != "base" else []
         for grid in grids:
             path = folder / f"{label}-{grid}.csv"
             measurements.append(measure([binary, grid, *flags], path))
             with path.open() as stream:
-                predictions(stream, heroes)
+                predictions(stream, label == "heroes", execute)
         controls.append((label, flags, path))
     verifier = Path(__file__).with_name("verify_fury_rotation.py").resolve()
     for label, flags, path in controls:
@@ -67,5 +69,8 @@ if __name__ == "__main__":
     parser.add_argument("binary", type=Path, help="release example fury_rotation")
     parser.add_argument("output", type=Path, help="new directory for this measurement")
     parser.add_argument("--simc", type=Path, default=SIMC)
+    parser.add_argument(
+        "--execute", action="store_true", help="Measure only the 15% health phase"
+    )
     args = parser.parse_args()
-    run(args.binary.resolve(), args.simc.resolve(), args.output.resolve())
+    run(args.binary.resolve(), args.simc.resolve(), args.output.resolve(), args.execute)
