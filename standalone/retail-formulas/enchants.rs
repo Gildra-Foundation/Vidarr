@@ -135,7 +135,7 @@ pub struct HuntRule {
     pub mastery_share: f64,
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Hunt {
     Humanoid,
     Beast,

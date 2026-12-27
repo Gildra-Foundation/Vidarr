@@ -363,7 +363,41 @@ fn main() {
             (values.try_into().unwrap(), ids)
         })
         .collect();
-    let scores = batch::evaluate(&rows, workers, |row| {
+    // Only the market importer asserts that non-tier plate effects have
+    // been resolved. Reuse an identical fight within this batch, while
+    // retaining every original order and receipt for the caller.
+    let mut index = std::collections::HashMap::new();
+    let mut inputs = Vec::new();
+    let positions: Vec<usize> = rows
+        .iter()
+        .map(|row| {
+            let next = inputs.len();
+            if market {
+                let (ids, effects) = row.1.unwrap();
+                let key = (
+                    row.0.map(f64::to_bits),
+                    PlateSlots(ids)
+                        .combat_ids(effects)
+                        .expect("Invalid plate IDs"),
+                    effects,
+                );
+                let pos = *index.entry(key).or_insert(next);
+                if pos != next {
+                    return pos;
+                }
+            }
+            inputs.push(*row);
+            next
+        })
+        .collect();
+    if provisions {
+        eprintln!(
+            "Fury market inputs {} distinct fights {}",
+            rows.len(),
+            inputs.len()
+        );
+    }
+    let scores = batch::evaluate(&inputs, workers, |row| {
         let plan = prepare(
             &row.0,
             row.1,
@@ -413,9 +447,10 @@ fn main() {
         Ok::<_, retail_combat::Error>((score, counters, parts.spells, swings))
     })
     .unwrap();
-    for (s, counters, parts, swings) in scores {
+    for pos in positions {
+        let (s, counters, parts, swings) = &scores[pos];
         if sky_counts {
-            let [mh, main, oh, off] = swings.map(|n| n as f64 / trials as f64);
+            let [mh, main, oh, off] = (*swings).map(|n| n as f64 / trials as f64);
             println!(
                 "{:.9} {:.9} {} {mh} {main} {oh} {off}",
                 s.mean, s.se, s.count
@@ -431,7 +466,7 @@ fn main() {
             continue;
         }
         if diagnostics {
-            let [charges, swings, rampages] = counters.map(|n| n as f64 / trials as f64);
+            let [charges, swings, rampages] = (*counters).map(|n| n as f64 / trials as f64);
             println!(
                 "{:.9} {:.9} {} {charges} {swings} {rampages}",
                 s.mean, s.se, s.count

@@ -8,6 +8,46 @@ use crate::{tier, Error, Spell};
 /// caller must separately exclude unsupported non-tier item effects.
 pub struct PlateSlots(pub [u32; 8]);
 
+impl PlateSlots {
+    fn validate(&self) -> Result<(), Error> {
+        let ids = self.0;
+        if ids
+            .iter()
+            .enumerate()
+            .any(|(i, id)| *id == 0 || ids[..i].contains(id))
+        {
+            return Err(Error::Entry);
+        }
+        Ok(())
+    }
+
+    /// Canonical plate identity *after* allocation and effect resolution.
+    /// Callers must also compare all aggregate stats, weapons and effects.
+    /// Preserve any ID used to check a proc host, even on invalid inputs.
+    pub fn combat_ids(&self, effects: EquipmentEffects) -> Result<[u32; 8], Error> {
+        self.validate()?;
+        let sets = [
+            tier::find(72, 1).ok_or(Error::Entry)?,
+            tier::find(72, 2).ok_or(Error::Entry)?,
+        ];
+        Ok(std::array::from_fn(|i| {
+            let id = self.0[i];
+            let checked = match i {
+                0 => effects.mid2.is_some(),
+                3 => effects.arcanoweave_level.is_some(),
+                4 => effects.voidclaw_level.is_some(),
+                6 => effects.mid2.is_some() || effects.venomcursed.legs,
+                _ => false,
+            };
+            if checked || sets.iter().any(|t| t.items.contains(&id)) {
+                id
+            } else {
+                0
+            }
+        }))
+    }
+}
+
 impl SlayerTalents {
     pub fn prepare_with_plate(
         &self,
@@ -18,13 +58,7 @@ impl SlayerTalents {
         slots: PlateSlots,
     ) -> Result<RagePlan, Error> {
         let ids = slots.0;
-        if ids
-            .iter()
-            .enumerate()
-            .any(|(i, id)| *id == 0 || ids[..i].contains(id))
-        {
-            return Err(Error::Entry);
-        }
+        slots.validate()?;
         let jade = tier::find(72, 2).ok_or(Error::Entry)?.active(&ids)?;
         let bonuses = tier::find(72, 1).ok_or(Error::Entry)?.active(&ids)?;
         let mut plan = self.prepare_stats(stats, ap, weapons, armor, true)?;
@@ -443,7 +477,7 @@ impl SlayerTalents {
 }
 
 /// Optional on-use/equip effects must be explicitly decoded from the item.
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy, Default, PartialEq, Eq, Hash)]
 pub struct EquipmentEffects {
     pub mid2: Option<bool>,
     pub venomcursed: crate::mid2::Venomcursed,
@@ -603,4 +637,22 @@ fn potion_is_applied_after_charge_and_expires_before_the_next_hit() {
     assert!(OpeningPotion::up(1));
     assert!(OpeningPotion::up(crate::FURY_POTION_DURATION_MS - 1));
     assert!(!OpeningPotion::up(crate::FURY_POTION_DURATION_MS));
+}
+
+#[test]
+fn same_stats_may_only_collapse_inert_plate_ids() {
+    let ids = [1, 2, 3, 4, 5, 6, 7, 8];
+    let mut effects = EquipmentEffects::default();
+    let key = |ids, effects| PlateSlots(ids).combat_ids(effects).unwrap();
+    assert_eq!(key(ids, effects), [0; 8]);
+    assert!(PlateSlots([9; 8]).combat_ids(effects).is_err());
+    assert!(PlateSlots([0; 8]).combat_ids(effects).is_err());
+    for season in [1, 2] {
+        let mut set = ids;
+        set[0] = tier::find(72, season).unwrap().items[0];
+        assert_ne!(key(ids, effects), key(set, effects));
+    }
+    effects.venomcursed.legs = true;
+    effects.arcanoweave_level = Some(331);
+    assert_eq!(key(ids, effects), [0, 0, 0, 4, 0, 0, 7, 0]);
 }

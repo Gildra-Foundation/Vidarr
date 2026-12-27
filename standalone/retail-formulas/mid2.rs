@@ -94,7 +94,7 @@ pub fn delta(stat: usize, coord: usize) -> f64 {
     f64::from(legs + neck) + (M.mastery * (coord / 6) as f64).floor()
 }
 /// Independent level-344 drivers on the plate and jewelry control.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct Venomcursed {
     pub legs: bool,
     pub neck: bool,
