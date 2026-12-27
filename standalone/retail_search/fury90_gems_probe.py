@@ -106,7 +106,7 @@ def check(binary, folder, actor, gear, choices):
             verify(gear, native, c)
 
 
-def run(root, output=OUTPUT):
+def run(root, output=OUTPUT, *, fetch_catalog=catalog):
     folder = root / "m82/gems"
     folder.mkdir(exist_ok=True, parents=True)
     binary = Native.ENCHANTS.executable(root)
@@ -124,7 +124,7 @@ def run(root, output=OUTPUT):
         ):
             raise ValueError("unexpected Armory allocation")
     (folder / "gear.json").write_text(json.dumps(gear))
-    raw = catalog(folder)
+    raw = fetch_catalog(folder)
     if sha256(raw).hexdigest() != CATALOG:
         raise ValueError("unexpected commodity ladders or supported choices")
     unique, coverage = {}, []
