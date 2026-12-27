@@ -14,6 +14,7 @@ from .market_equipment import BUILDS
 
 DOCS = Path(__file__).resolve().parents[2] / "docs/gildra-engine"
 SOURCE = DOCS / "fury-levels-m92-sources.json"
+OFFICIAL = DOCS / "fury-levels-m92-previews.json"
 A81 = "15f6dd67ffa57aa99fa265b67edbc6738c708b4df3d936ddff59f55c25b8d7e7"
 A90 = "29b6c61dfc1266110c0a79123d9a1030752f7c34b2bcdb3a252b0dae314f8e97"
 TSM = ("tsm69587", "tsm70783", "tsm71586")
@@ -140,28 +141,9 @@ FROM catalog_db2_rows d JOIN builds b ON b.id=d.build_id JOIN catalog_source_art
 WHERE d.locale='en_US' AND d.table_name='ItemSparse' AND d.row_id IN ({','.join(map(str,sorted(bare)))}) AND a.source='wago_tools';
 COMMIT;
 """
-    p = subprocess.run(
-        [
-            "docker",
-            "exec",
-            "-i",
-            "gildra-postgres-1",
-            "psql",
-            "-XqAt",
-            "-v",
-            "ON_ERROR_STOP=1",
-            "-U",
-            "gildra",
-            "-d",
-            "gildra",
-        ],
-        input=sql,
-        text=True,
-        stdout=subprocess.PIPE,
-        check=True,
-    )
+    output = query(sql)
     data = {build: defaultdict(dict) for build in BUILDS}
-    for build, kind, i, digest, value in map(json.loads, p.stdout.splitlines()):
+    for build, kind, i, digest, value in map(json.loads, output.splitlines()):
         db = data[build]
         if db["sha256"].setdefault(kind, digest) != digest:
             raise ValueError("source version drift")
@@ -188,6 +170,75 @@ COMMIT;
     return data
 
 
+def query(sql):
+    p = subprocess.run(
+        [
+            "docker",
+            "exec",
+            "-i",
+            "gildra-postgres-1",
+            "psql",
+            "-XqAt",
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-U",
+            "gildra",
+            "-d",
+            "gildra",
+        ],
+        input=sql,
+        text=True,
+        stdout=subprocess.PIPE,
+        check=True,
+    )
+    return p.stdout
+
+
+def official(ids):
+    """Use only the public numeric fields of the stored item API previews."""
+    if not ids or not all(type(i) is int and i > 0 for i in ids):
+        raise ValueError("invalid item IDs")
+    sql = f"""
+BEGIN READ ONLY;
+SET LOCAL statement_timeout='15s';
+SET LOCAL max_parallel_workers_per_gather=0;
+WITH source AS (
+ SELECT i.external_id::int AS id,v.item_level,v.attributes->>'source_build' AS build,
+ v.attributes#>'{{preview_observations,en_US,preview}}' AS preview
+ FROM game_entities i JOIN game_entity_versions e ON i.id=e.entity_id
+ JOIN catalog_item_variants v ON v.item_version_id=e.id
+ WHERE i.product_id=1 AND i.entity_type='item' AND i.external_id IN ({','.join(repr(str(n)) for n in sorted(ids))})
+ AND v.attributes->>'projection'='official_preview_v1' AND v.attributes->>'source'='blizzard_api'
+ AND v.attributes->>'source_build'='12.1.5.70077'
+)
+SELECT json_build_array(id,build,preview->'bonus_list',item_level)
+FROM source WHERE (preview#>>'{{item,id}}')::int=id AND (preview#>>'{{level,value}}')::int=item_level
+ AND (preview->>'context')::int=0 AND preview->>'modifiers' IS NULL;
+COMMIT;
+"""
+    out = {}
+    for i, build, bonuses, level in map(json.loads, query(sql).splitlines()):
+        if not bonuses:
+            continue
+        if str(i) in out:
+            raise ValueError("ambiguous preview")
+        out[str(i)] = dict(build=build, bonusIds=bonuses, level=level)
+    return out
+
+
 if __name__ == "__main__":
-    data = fetch(list(lots(Path(sys.argv[1]))))
+    rows = list(lots(Path(sys.argv[1])))
+    if sys.argv[2:] == ["--previews"]:
+        source = json.loads(SOURCE.read_bytes())[BUILDS[0]]
+
+        def fixed(r):
+            for b in r["change"]["bonusIds"]:
+                target = source["rules"].get(str(b), {}).get("redirect", b)
+                if any(op[0] == 49 for op in source["types"][str(target)]):
+                    return True
+            return False
+
+        data = official({r["item"] for r in rows if fixed(r)})
+    else:
+        data = fetch(rows)
     print(json.dumps(data, sort_keys=True, separators=(",", ":")))
