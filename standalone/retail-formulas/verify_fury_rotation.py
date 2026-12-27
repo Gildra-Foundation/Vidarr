@@ -1,0 +1,302 @@
+"""External controls only. Never feed their measurements into the Rust model.
+
+First save the CSV emitted by the independent Rust example fury_rotation.
+Then run python3 verify_fury_rotation.py expected.csv > comparison.csv.
+Each branch selects a restricted APL, without granting any hero abilities.
+"""
+
+import argparse
+import csv
+from hashlib import file_digest, sha256
+import json
+from math import isclose, isfinite
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parent
+SIMC = ROOT.parents[2] / "m70/simc/engine/simc"
+PIN = "8296b7d978824772d3c218d36038adc358403fb8df8103028395d29e1b815e8e"
+PROFILES = {
+    "low": ("pandaren", (1300, 600, 1000, 1000, 100), ((300, 420), (270, 378))),
+    "high": ("dwarf", (2100, 1000, 1170, 1000, 260), ((450, 630), (360, 504))),
+}
+BRANCHES = ("slayer", "thane")
+CLASS = {112182: 1, 112216: 1}
+SPEC = {
+    112261: 1,
+    112265: 1,
+    112259: 1,
+    112277: 1,
+    112268: 1,
+    112299: 2,
+    112255: 1,
+    112272: 1,
+    119112: 1,
+}
+STATS = (
+    "strength",
+    "crit_rating",
+    "haste_rating",
+    "mastery_rating",
+    "versatility_rating",
+)
+ATTACKS = ("bloodthirst", "raging_blow", "rampage", "whirlwind")
+SEED = 301901
+
+
+def actions(branch):
+    if branch not in BRANCHES:
+        raise ValueError("unknown branch")
+    with (ROOT / "apl.tsv").open() as stream:
+        for r in csv.DictReader(stream, delimiter="\t"):
+            if r["spec"] == "72" and r["list"] == branch and r["action"] in ATTACKS:
+                yield r["action"] + ("," + r["options"] if r["options"] != "-" else "")
+
+
+# Defensive Stance is freely granted even when omitted. Set then clear it:
+# allocate_trait ignores rank 0 unless it is replacing an existing entry.
+TALENTS = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAYAAYMGGbDDGgBAAAAAQAIAAAAAAAAAA"
+CONSUMABLES = ("potion", "flask", "food", "augmentation", "temporary_enchant")
+REACTION = ("mean", "stddev", "offset", "nu", "max")
+HANDS = ("auto_attack_mh", "auto_attack_oh")
+CASES = [(p, b) for p in PROFILES for b in BRANCHES]
+
+
+def actor(profile, branch):
+    race, stats, weapons = PROFILES[profile]
+
+    def entries(tree):
+        return "/".join(f"{e}:{rank}" for e, rank in tree.items())
+
+    lines = [
+        f"warrior={profile}_{branch}",
+        "spec=fury",
+        "level=90",
+        f"race={race}",
+        "role=attack",
+        "position=back",
+        "world_lag=0",
+        "world_lag_stddev=0",
+        *(f"reaction_time_{key}=0" for key in REACTION),
+        f"class_talents={entries(CLASS)}/114644:1/114644:0",
+        f"spec_talents={entries(SPEC)}",
+        *(f"gear_{name}={amount}" for name, amount in zip(STATS, stats, strict=True)),
+        *(
+            f"{slot}=blade_{slot},weapon=sword2h_3.6speed_{lo}min_{hi}max"
+            for slot, (lo, hi) in zip(("main_hand", "off_hand"), weapons, strict=True)
+        ),
+        *(f"{key}=disabled" for key in CONSUMABLES),
+        "actions.precombat=snapshot_stats",
+        "actions.precombat+=/berserker_stance,toggle=on",
+        "actions=auto_attack,sync_weapons=1",
+        *(f"actions+=/{a}" for a in actions(branch)),
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def settings(n, seconds):
+    # The first iteration initializes SimC and is absent from the sample.
+    return dict(
+        iterations=n + 1,
+        max_time=seconds,
+        desired_targets=1,
+        vary_combat_length=0,
+        fixed_time=1,
+        optimal_raid=0,
+        threads=1,
+        deterministic=0,
+        seed=SEED,
+        fight_style="Patchwerk",
+        gcd_lag=0,
+        gcd_lag_stddev=0,
+        queue_lag=0,
+        queue_lag_stddev=0,
+        channel_lag=0,
+        channel_lag_stddev=0,
+        default_aura_delay=0,
+        default_aura_delay_stddev=0,
+        world_lag=0,
+        world_lag_stddev=0,
+        reaction_time=0,
+    )
+
+
+def native(binary, text, n, seconds):
+    with TemporaryDirectory() as work:
+        (Path(work) / "actor.simc").write_text(text)
+        flags = settings(n, seconds)
+        for key in ("world_lag", "world_lag_stddev"):
+            flags[f"default_{key}"] = flags.pop(key)
+        result = subprocess.run(
+            [
+                binary,
+                "actor.simc",
+                *(f"{k}={v}" for k, v in flags.items()),
+                "target_level=93",
+                "calculate_scale_factors=0",
+                "report_details=1",
+                "json=report.json,version=2,full_states=0",
+            ],
+            cwd=work,
+            capture_output=True,
+            timeout=240,
+            text=True,
+        )
+        if result.returncode:
+            raise ValueError((result.stderr + result.stdout)[-1400:])
+        return json.loads((Path(work) / "report.json").read_bytes())
+
+
+def check(row, **expected):
+    for key, value in expected.items():
+        if row.get(key) != value:
+            raise ValueError(f"Unexpected {key} {row.get(key)!r}, expected {value!r}")
+
+
+def verify_actor(p, profile, branch):
+    race, stats, weapons = PROFILES[profile]
+    check(
+        p,
+        name=f"{profile}_{branch}",
+        race=race,
+        level=90,
+        role="attack",
+        specialization="Fury Warrior",
+        talents=TALENTS,
+        world_lag=0,
+        world_lag_stddev=0,
+        brain_lag=0,
+        brain_lag_stddev=0,
+        **{f"reaction_{k}": 0 for k in REACTION},
+        **dict.fromkeys(CONSUMABLES, "disabled"),
+    )
+    sheet = p["collected_data"]["buffed_stats"]
+    strength = stats[0] + {"pandaren": 620, "dwarf": 622}[race]
+    check(sheet["attribute"], strength=strength)
+    check(
+        sheet["stats"],
+        attack_power=strength,
+        **dict(zip(STATS[1:], stats[1:], strict=True)),
+    )
+    if sheet["stats"].get("armor", 0) or set(p["gear"]) != {"main_hand", "off_hand"}:
+        raise ValueError("unexpected armor or equipment")
+    for slot, (lo, hi) in zip(("main_hand", "off_hand"), weapons, strict=True):
+        item = p["gear"][slot]
+        check(item, item_class=2, item_subclass=8, gildra_no_item_effects=True)
+        check(item["gildra_weapon"], speedSeconds=3.6, minDamage=lo, maxDamage=hi)
+    (stance,) = p["buffs_constant"]
+    check(stance, name="berserker_stance", uptime=100)
+    (enrage,) = p["buffs"]
+    check(enrage, name="enrage")
+    if not 0 <= enrage["uptime"] <= 100:
+        raise ValueError("invalid Enrage uptime")
+    return enrage["uptime"] / 100
+
+
+def reference(report, profile, branch, n, seconds):
+    check(report, git_revision="18428cd", no_networking=True)
+    s = report["sim"]
+    check(s["options"], **settings(n, seconds))
+    dbc = s["options"]["dbc"]
+    check(dbc, version_used="Live")
+    check(dbc["Live"], wow_version="12.1.0.69587")
+    if s["overrides"] or s["sim_auras"]:
+        raise ValueError("unexpected raid modifiers")
+    (target,) = s["targets"]
+    check(target, level=93)
+    check(target["collected_data"]["buffed_stats"]["stats"], armor=1470)
+    (p,) = s["players"]
+    uptime = verify_actor(p, profile, branch)
+    data = p["collected_data"]
+    check(data["fight_length"], count=n, min=seconds, max=seconds)
+    check(data["dps"], count=n)
+    mean = data["dps"]["mean"]
+    se = data["dps"]["mean_std_dev"]
+    if not (0 < mean < float("inf") and 0 <= se < float("inf")):
+        raise ValueError("invalid DPS statistics")
+    # Inspect only aggregate statistics. SimC's compound damage already
+    # includes child attacks, e.g. Raging Blow's two hands.
+    by_name = {r["name"]: r for r in p["stats"]}
+    available = set(HANDS + ATTACKS)
+    if branch == "thane":
+        available.remove("whirlwind")
+    if set(by_name) != available | {"berserker_stance", "bloodthirst_heal"} or len(
+        by_name
+    ) != len(p["stats"]):
+        raise ValueError("unexpected action set")
+    if not isclose(
+        sum(by_name[a]["compound_amount"] for a in available) / seconds, mean
+    ):
+        raise ValueError("damage accounting mismatch")
+    values = dict(simc_dps=mean, simc_se=se, simc_enrage_fraction=uptime)
+    for name in HANDS + ATTACKS:
+        values[f"simc_{name}_per_s"] = (
+            by_name[name]["num_executes"]["mean"] / seconds
+            if name in available
+            else 0.0
+        )
+        values[f"simc_{name}_dps"] = (
+            by_name[name]["compound_amount"] / seconds if name in available else 0.0
+        )
+    return values
+
+
+def predictions(stream):
+    reader = csv.DictReader(stream)
+    names = reader.fieldnames or []
+    if len(set(names)) != len(names) or not {"profile", "branch", "dps"}.issubset(
+        names
+    ):
+        raise ValueError("expected profile,branch,dps")
+    results = {}
+    for row in reader:
+        key = row["profile"], row["branch"]
+        dps = float(row["dps"] or "nan")
+        if key not in CASES or key in results or not isfinite(dps) or dps <= 0:
+            raise ValueError(f"invalid prediction for {key}")
+        results[key] = dps
+    if set(results) != set(CASES):
+        raise ValueError("expected both branches on both profiles")
+    return results
+
+
+def compare(expected, binary, n, seconds):
+    with binary.open("rb") as f:
+        if file_digest(f, "sha256").hexdigest() != PIN:
+            raise ValueError("expected the pinned M70 executable")
+    for profile, branch in CASES:
+        text = actor(profile, branch)
+        observed = reference(
+            native(binary, text, n, seconds), profile, branch, n, seconds
+        )
+        dps = expected[profile, branch]
+        yield dict(
+            profile=profile,
+            branch=branch,
+            dps=dps,
+            error_pct=100 * (dps / observed["simc_dps"] - 1),
+            **observed,
+            n=n,
+            seconds=seconds,
+            seed=SEED,
+            actor_sha256=sha256(text.encode()).hexdigest(),
+        )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("predictions", type=Path)
+    parser.add_argument("--simc", type=Path, default=SIMC)
+    parser.add_argument("--iterations", type=int, default=300)
+    parser.add_argument("--seconds", type=int, default=1200)
+    args = parser.parse_args()
+    if args.iterations < 2 or not 900 <= args.seconds <= 1800:
+        parser.error("need at least two iterations, 900–1800 seconds")
+    with args.predictions.open() as f:
+        expected = predictions(f)
+    rows = list(compare(expected, args.simc.resolve(), args.iterations, args.seconds))
+    out = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator="\n")
+    out.writeheader()
+    out.writerows(rows)
