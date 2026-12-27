@@ -9,6 +9,7 @@ import { markets } from "./replay-auction-fury81.mjs";
 import { parallelScopes, prepare } from "./snapshot-auction-fury90.mjs";
 import { regionalCatalog } from "./replay-auction-fury90-gems.mjs";
 import { selector } from "./select-auction-fury90.mjs";
+import { incomingCatalog, incomingReceipts } from "./mixed-auction-fury90.mjs";
 import { audit } from "./verify-auction-fury90-gems.mjs";
 
 export { prepare };
@@ -37,6 +38,22 @@ function lines(data) {
   return data.map((x) => JSON.stringify(x) + "\n").join("");
 }
 
+export function supplements(picker, mixed) {
+  const manifest = join(picker, "run.json");
+  const plan = existsSync(manifest) ? JSON.parse(readFileSync(manifest)) : {};
+  function file(name, field) {
+    const path = join(picker, name + ".jsonl");
+    const extra = plan[field];
+    assert.equal(existsSync(path), Boolean(extra), "incomplete " + field + " search");
+    return extra ? { ...extra, path } : null;
+  }
+  const extension = file("additional", "extension");
+  const baskets = file("baskets", "baskets");
+  const incoming = file("incoming", "incoming");
+  assert.equal(Boolean(incoming), mixed, "missing or unexpected incoming manifest");
+  return { extension, baskets, incoming };
+}
+
 export async function session(root, commands, threads = 0) {
   const folder = join(root, "m82");
   const market = join(folder, "market");
@@ -44,9 +61,11 @@ export async function session(root, commands, threads = 0) {
   let scopes = threads ? await parallelScopes(threads) : Array.from(markets(), (m) => prepare(m));
   save(join(market, "raw.jsonl"), lines(scopes.map((s) => s.raw)));
   console.log("intake");
+  let mixed = false;
   for (const stage of ["catalog", "select", "verify"]) {
     const command = await commands.next();
-    assert.equal(command.value, stage, "incomplete or out-of-order auction session");
+    if (stage === "select") mixed = command.value === "select-incoming";
+    assert.equal(command.value, mixed ? stage + "-incoming" : stage, "incomplete or out-of-order auction session");
     if (stage === "catalog") {
       const gear = JSON.parse(readFileSync(join(gems, "gear.json")));
       const result = regionalCatalog(gear, scopes.map((s) => s.source));
@@ -54,15 +73,18 @@ export async function session(root, commands, threads = 0) {
     } else if (stage === "select") {
       scopes = selectPrepared(scopes, selector(market));
       save(join(market, "eligible.jsonl"), lines(scopes.map((s) => s.row)));
+      if (mixed) save(join(gems, "incoming.json"), lines([incomingCatalog(folder, scopes)]));
     } else {
-      const manifest = join(root, "picker/run.json");
-      const extra = existsSync(manifest) && JSON.parse(readFileSync(manifest)).extension;
-      const path = join(root, "picker/additional.jsonl");
-      assert.equal(existsSync(path), Boolean(extra), "incomplete joint search");
-      const receipt = audit(folder, join(root, "picker/offers.jsonl"), scopes, extra && { ...extra, path });
+      const picker = join(root, "picker");
+      const { extension, baskets, incoming } = supplements(picker, mixed);
+      const receipt = audit(folder, join(picker, "offers.jsonl"), scopes, extension, baskets);
+      if (incoming) {
+        const results = incomingReceipts(folder, scopes, readFileSync(incoming.path), incoming);
+        save(join(picker, "incoming-receipts.jsonl"), lines(results));
+      }
       save(join(root, "receipts.csv"), receipt);
     }
-    console.log(stage);
+    console.log(command.value);
   }
 }
 
