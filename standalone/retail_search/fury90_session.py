@@ -64,7 +64,11 @@ def run(
     pairs=None,
     passive=False,
     refinement=200,
+    planner=None,
+    incoming=False,
 ):
+    if (planner and not pairs) or (incoming and not planner):
+        raise ValueError("host pricing requires a joint search and a basket planner")
     if refinement not in (200, 1000) or (refinement != 200 and not (exe and pairs)):
         raise ValueError("extended refinement requires the joint hybrid path")
     if passive and not (exe and pairs):
@@ -81,6 +85,8 @@ def run(
     label = "joint" if pairs else "parallel" if parallel else "session"
     if passive:
         label = "joint-passive"
+    if planner:
+        label += "-mixed" if incoming else "-baskets"
     durations = dict(mode=label if exe else label + "-native", workers=workers)
 
     def stage(key, task, *args, **kwargs):
@@ -117,7 +123,7 @@ def run(
             )
             stage("diagnostics_s", ownership, market)
             jewelry.result()
-        stage("select_s", exchange, proc, "select")
+        stage("select_s", exchange, proc, "select-incoming" if incoming else "select")
         durations["preparation_s"] = perf_counter() - start
         stage(
             "combat_search_s",
@@ -132,9 +138,15 @@ def run(
             pairs=pairs,
             passive=passive,
             refinement=refinement,
+            planner=planner,
+            incoming=incoming,
         )
         durations["to_choice_s"] = perf_counter() - start
-        stage("receipts_s", exchange, proc, "verify")
+        stage("receipts_s", exchange, proc, "verify-incoming" if incoming else "verify")
+        if incoming:
+            from .fury90_enhanced_search import check_receipts
+
+            stage("incoming_check_s", check_receipts, out)
     durations["full_s"] = perf_counter() - start
     (out / "cold.json").write_text(json.dumps(durations, indent=2) + "\n")
     print(durations, flush=True)
@@ -166,5 +178,15 @@ if __name__ == "__main__":
         choices=(200, 1000),
         default=200,
         help="fights on each top-16 joint hybrid command before native confirmation",
+    )
+    p.add_argument(
+        "--planner",
+        type=Path,
+        help="use fresh Rust stat probes to propose jewelry before combat scoring",
+    )
+    p.add_argument(
+        "--incoming",
+        action="store_true",
+        help="also optimize upgrades on purchased jewelry",
     )
     run(**vars(p.parse_args()))

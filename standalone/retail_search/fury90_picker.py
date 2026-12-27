@@ -223,7 +223,11 @@ def run(
     pairs=None,
     passive=False,
     refinement=200,
+    planner=None,
+    incoming=False,
 ):
+    if (planner and not pairs) or (incoming and not planner):
+        raise ValueError("host pricing requires a joint search and a basket planner")
     if refinement not in (200, 1000) or (refinement != 200 and not (exe and pairs)):
         raise ValueError("extended refinement requires the joint hybrid path")
     if workers < 1 or (exe and bare) or (balance and not exe) or (pairs and bare):
@@ -231,6 +235,11 @@ def run(
     start = perf_counter()
     out.mkdir(parents=True)
     groups, jobs = collect(root, out)
+    baskets = upgrades = None
+    if planner:
+        from .fury90_enhanced_search import prepare
+
+        baskets, weights, dps = prepare(root, out, groups, jobs, planner, workers)
     policy = None
     if passive:
         if not (exe and pairs):
@@ -253,7 +262,13 @@ def run(
 
         proposed = perf_counter()
         print("projecting pairs", proposed - ready, flush=True)
-        extra, extension = augment(root, out, groups, first, pairs)
+        if incoming:
+            from .fury90_mixed import Mixed
+
+            upgrades = Mixed(root, out, weights, dps)
+        extra, extension = augment(
+            root, out, groups, first, pairs, **({"mixed": upgrades} if incoming else {})
+        )
         expanded = perf_counter()
         print("additional", len(extra), expanded - proposed, flush=True)
         if extra:
@@ -280,6 +295,10 @@ def run(
         )
     mid = perf_counter()
     top = shortlist(groups, first, 16)
+    if planner:
+        from .fury90_enhanced_search import retain
+
+        retain(top, groups)
     print("refining", len(flatten(top)), mid - ready, flush=True)
     second = (
         predict(
@@ -340,6 +359,10 @@ def run(
         total=end - start,
         offers_sha256=sha256((out / "offers.jsonl").read_bytes()).hexdigest(),
     )
+    if baskets:
+        info["baskets"] = baskets
+    if incoming:
+        info["incoming"] = upgrades.manifest
     if extension:
         info["extension"] = extension
         info["refinement"] = refinement

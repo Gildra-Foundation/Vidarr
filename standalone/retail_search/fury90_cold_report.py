@@ -36,6 +36,9 @@ def execute(
     parallel=False,
     pairs=None,
     passive=False,
+    planner=None,
+    incoming=False,
+    refinement=200,
 ):
     import psutil
 
@@ -48,6 +51,12 @@ def execute(
         "--workers",
         str(workers),
     ]
+    if planner:
+        cmd.extend(["--planner", planner])
+    if incoming:
+        cmd.append("--incoming")
+    if refinement != 200:
+        cmd.extend(["--refinement", str(refinement)])
     if passive:
         if not (pairs and exe):
             raise ValueError("passive checks require a fresh joint hybrid")
