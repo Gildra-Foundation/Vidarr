@@ -2,6 +2,7 @@
 //! state. The unknowns are probabilities at decision boundaries, not at a
 //! uniformly sampled time. Rewards can include damage, counts and buff seconds.
 use std::collections::BTreeMap;
+mod sparse;
 
 pub struct Outcome<S, const N: usize> {
     pub next: S,
@@ -25,9 +26,9 @@ pub struct Solution<S, const N: usize> {
     pub rates: [f64; N],
 }
 
-// Bound the dense factorization. A larger state space needs another solver,
-// never truncation of the state law.
-const LIMIT: usize = 128;
+// Keep the direct dense reference for small controls.
+const DENSE_LIMIT: usize = 128;
+const LIMIT: usize = 16384;
 const TOL: f64 = 1e-12;
 
 /// Compile all positive-probability rows reachable from origin and solve
@@ -70,19 +71,17 @@ pub fn stationary<S: Ord + Copy, const N: usize>(
     }
 
     let n = states.len();
-    let mut balance = vec![vec![0.; n + 1]; n];
-    for (i, row) in rows.iter().enumerate() {
-        for edge in row.iter().filter(|e| e.probability > 0.) {
-            let j = ids[&edge.next];
-            // Exclude self loops explicitly to preserve small exit rates.
-            if i != j {
-                balance[j][i] += edge.probability;
-                balance[i][i] -= edge.probability;
-            }
-        }
-    }
-    balance[n - 1].fill(1.);
-    let pi = solve(balance)?;
+    let edges = rows.iter().enumerate().flat_map(|(i, row)| {
+        let ids = &ids;
+        row.iter()
+            .filter(|e| e.probability > 0.)
+            .map(move |e| (i, ids[&e.next], e.probability))
+    });
+    let pi = if n > DENSE_LIMIT {
+        sparse::solve(n, edges)?
+    } else {
+        dense(n, edges)?
+    };
     let mut incoming = vec![0.; n];
     let mut mean_seconds = 0.;
     let mut rates = [0.; N];
@@ -112,6 +111,18 @@ pub fn stationary<S: Ord + Copy, const N: usize>(
         mean_seconds,
         rates,
     })
+}
+
+fn dense(n: usize, edges: impl Iterator<Item = (usize, usize, f64)>) -> Result<Vec<f64>, Error> {
+    let mut balance = vec![vec![0.; n + 1]; n];
+    for (i, j, p) in edges {
+        if i != j {
+            balance[j][i] += p;
+            balance[i][i] -= p;
+        }
+    }
+    balance[n - 1].fill(1.);
+    solve(balance)
 }
 
 fn solve(mut a: Vec<Vec<f64>>) -> Result<Vec<f64>, Error> {
@@ -197,6 +208,51 @@ mod tests {
             Error::TooManyStates
         );
     }
+    #[test]
+    fn sparse_and_dense_agree_with_duplicate_edges_and_transient_states() {
+        let n = 90;
+        let mut edges = vec![(0, 1, 1.)];
+        for i in 1..n {
+            let next = 1 + i % (n - 1);
+            let other = 1 + (7 * i + 2) % (n - 1);
+            edges.extend([(i, next, 0.3), (i, next, 0.1), (i, i, 0.1), (i, other, 0.5)]);
+        }
+        let reference = dense(n, edges.iter().copied()).unwrap();
+        let sparse = sparse::solve(n, edges.into_iter()).unwrap();
+        for (x, y) in reference.iter().zip(sparse) {
+            assert!((x - y).abs() < 1e-12);
+        }
+    }
+
+    #[test]
+    fn sparse_periodic_chain_has_exact_rates_and_excludes_the_opening() {
+        let result = stationary(0, |s| {
+            if s == 0 {
+                vec![edge(1, 1., 1., 9999.)]
+            } else {
+                vec![edge(
+                    1 + s % 2048,
+                    1.,
+                    if s % 2 == 0 { 1. } else { 3. },
+                    14.,
+                )]
+            }
+        })
+        .unwrap();
+        assert_eq!(result.probabilities.len(), 2049);
+        assert_eq!(result.probabilities[&0], 0.);
+        assert_eq!(result.rates, [7.]);
+    }
+
+    #[test]
+    fn sparse_elimination_does_not_mix_closed_classes() {
+        let edges = (0..200).flat_map(|s| [(s, 200, 0.4), (s, 201, 0.6)]);
+        assert_eq!(
+            sparse::solve(202, edges).unwrap_err(),
+            Error::NonUniqueOrIllConditioned
+        );
+    }
+
     #[test]
     fn refuses_invalid_rows() {
         for (p, t, d) in [
