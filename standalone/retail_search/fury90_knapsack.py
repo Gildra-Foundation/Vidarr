@@ -98,11 +98,13 @@ def baskets(rows, ratios):
     return best
 
 
-def complete(front, enhancement):
+def complete(front, enhancement, changed=None):
     """Highest predicted score with retained upgrades, breaking ties on cost."""
     result = None
     for p in front:
-        bonus, choice = enhancement(mask(p.picks), BUDGET - p.cost)
+        bonus, choice = enhancement(
+            mask(p.picks) if changed is None else changed, BUDGET - p.cost
+        )
         rank = (p.score + bonus, -p.cost - (choice.cost if choice else 0))
         if result is None or rank > result[0]:
             result = rank, p, choice
@@ -126,16 +128,27 @@ def combine(groups, by_group, category, limit, signature=mask):
                 if used + extra > limit:
                     continue
                 dest = updated[depth + size, used + extra, changed | removed]
-                for a in left:
-                    for b in right:
-                        cost = a.cost + b.cost
+                for ac, av, ap in left:
+                    if ac + right[0].cost > BUDGET:
+                        break
+                    for bc, bv, bp in right:
+                        cost = ac + bc
                         if cost > BUDGET:
                             break
-                        score = a.score + b.score
+                        score = av + bv
                         prev = dest.get(cost)
-                        if prev is None or score > prev.score:
-                            dest[cost] = Proposal(cost, score, a.picks + b.picks)
-        states = {k: pareto(points.values()) for k, points in updated.items() if points}
+                        if prev is None or score > prev[0]:
+                            dest[cost] = score, ap, bp
+        # Construct complete pick tuples only for undominated costs. Every
+        # future group sees the same category, depth and host dependencies.
+        states = {}
+        for key, prices in updated.items():
+            if prices:
+                front = states[key] = []
+                for cost in sorted(prices):
+                    score, ap, bp = prices[cost]
+                    if not front or score > front[-1].score:
+                        front.append(Proposal(cost, score, ap + bp))
     return states
 
 
@@ -197,13 +210,15 @@ def plan(base, offers, rows, first, exe, market=None):
     )
     for (depth, _, changed), front in states.items():
         if market and changed:
-            candidate = market.complete(front)
+            candidate = market.complete(front, changed)
             if candidate:
                 k = depth, mask(candidate[1].picks)
                 if k not in enhanced or candidate[0] > enhanced[k][0]:
                     enhanced[k] = candidate
         if depth:
-            candidate = complete(front, upgrade)
+            candidate = complete(
+                front, upgrade, mask(front[0].picks) if market else changed
+            )
             if depth not in winners or candidate[0] > winners[depth][0]:
                 winners[depth] = candidate
     for _, p, choice in winners.values():

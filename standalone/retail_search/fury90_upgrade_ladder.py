@@ -16,10 +16,22 @@ SHIFT = {s: 8 * i for i, s in enumerate(HOSTS)}
 
 
 def pareto(rows):
+    # Compare item keys only for exact ties at a given price.
+    best = {}
+    for cost, value, parts in rows:
+        prev = best.get(cost)
+        if (
+            prev is None
+            or value > prev[0]
+            or (
+                value == prev[0]
+                and tuple(v.key for v in parts) < tuple(v.key for v in prev[1])
+            )
+        ):
+            best[cost] = value, parts
     highest = None
-    for cost, value, parts in sorted(
-        rows, key=lambda t: (t[0], -t[1], tuple(v.key for v in t[2]))
-    ):
+    for cost in sorted(best):
+        value, parts = best[cost]
         if highest is None or value > highest:
             highest = value
             yield cost, value, parts

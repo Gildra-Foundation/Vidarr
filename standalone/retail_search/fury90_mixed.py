@@ -40,10 +40,13 @@ class Market:
     def signature(self, picks):
         return sum(self.tag(p) << SHIFT[p.slot] for p in picks if p.slot in SHIFT)
 
-    def complete(self, front):
+    def complete(self, front, signature=None):
         best = None
         for p in front:
-            upgrade = self.ladders.best(self.signature(p.picks), BUDGET - p.cost)
+            upgrade = self.ladders.best(
+                self.signature(p.picks) if signature is None else signature,
+                BUDGET - p.cost,
+            )
             if upgrade:
                 score, choice = upgrade
                 rank = (p.score + score, -p.cost - choice.cost)
@@ -80,7 +83,8 @@ class Mixed:
         ):
             raise ValueError("unknown jewelry catalog layout")
         self.regions = {
-            s: Ladders(root, s, groups, weights, dps) for s, _ in self.markets
+            s: Ladders(root, s, groups, weights, dps)
+            for s in {key[0] for key in self.markets}
         }
         self.counts = Counter()
         self.rows = []
