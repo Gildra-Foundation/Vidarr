@@ -54,7 +54,7 @@ def auctions(out, parallel=0):
                 proc.kill()
 
 
-def run(root, out, allocations, exe=None, workers=6, parallel=False):
+def run(root, out, allocations, exe=None, workers=6, parallel=False, pairs=None):
     if workers < 2:
         raise ValueError("two or more workers required")
     start = perf_counter()
@@ -64,7 +64,7 @@ def run(root, out, allocations, exe=None, workers=6, parallel=False):
     target.symlink_to(Native.ENCHANTS.executable(root).resolve(strict=True))
     market = out / "m82/market"
     market.mkdir(parents=True)
-    label = "parallel" if parallel else "session"
+    label = "joint" if pairs else "parallel" if parallel else "session"
     durations = dict(mode=label if exe else label + "-native", workers=workers)
 
     def stage(key, task, *args, **kwargs):
@@ -113,6 +113,7 @@ def run(root, out, allocations, exe=None, workers=6, parallel=False):
             None,
             balance=bool(exe),
             overlap=parallel,
+            pairs=pairs,
         )
         durations["to_choice_s"] = perf_counter() - start
         stage("receipts_s", exchange, proc, "verify")
@@ -132,5 +133,8 @@ if __name__ == "__main__":
         "--parallel",
         action="store_true",
         help="overlap independent snapshots, native probes and finalists",
+    )
+    p.add_argument(
+        "--pairs", type=Path, help="gear_pairs executable for an expanded joint search"
     )
     run(**vars(p.parse_args()))

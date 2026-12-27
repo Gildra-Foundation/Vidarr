@@ -26,7 +26,15 @@ PARALLEL_MODES = (("m88-reference", "parallel-native"), ("m88", "parallel"))
 
 
 def execute(
-    root, name, exe, workers, allocations=None, *, session=False, parallel=False
+    root,
+    name,
+    exe,
+    workers,
+    allocations=None,
+    *,
+    session=False,
+    parallel=False,
+    pairs=None,
 ):
     import psutil
 
@@ -39,6 +47,10 @@ def execute(
         "--workers",
         str(workers),
     ]
+    if pairs:
+        if not session:
+            raise ValueError("auction session required")
+        cmd.extend(["--pairs", pairs])
     if parallel:
         cmd.append("--parallel")
     if exe:

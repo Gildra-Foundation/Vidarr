@@ -20,6 +20,15 @@ def emit(f, row):
     print(json.dumps(row, separators=(",", ":")), file=f)
 
 
+def record(scope, key, plan):
+    return dict(
+        **plan.receipt(scope),
+        commands=key,
+        total=plan.cost,
+        enhancements=plan.enhancements.parts if plan.enhancements else ()
+    )
+
+
 def collect(root, out):
     groups = {}
     jobs = {}
@@ -34,17 +43,7 @@ def collect(root, out):
                     if plan.picks:
                         print(json.dumps(plan.receipt(scope)), file=receipts)
                 jobs.setdefault(key, plan)
-                emit(
-                    f,
-                    dict(
-                        **plan.receipt(scope),
-                        commands=key,
-                        total=plan.cost,
-                        enhancements=(
-                            plan.enhancements.parts if plan.enhancements else ()
-                        )
-                    ),
-                )
+                emit(f, record(scope, key, plan))
     if len(groups) != 12:
         raise ValueError("unverified realm")
     return groups, jobs
@@ -171,8 +170,8 @@ def native(root, out, jobs, workers, bare):
     return ratios(singles, initial) | ratios(extra, result)
 
 
-def run(root, out, exe, workers, bare, balance=False, *, overlap=False):
-    if workers < 1 or (exe and bare) or (balance and not exe):
+def run(root, out, exe, workers, bare, balance=False, *, overlap=False, pairs=None):
+    if workers < 1 or (exe and bare) or (balance and not exe) or (pairs and bare):
         raise ValueError("workers or mode")
     start = perf_counter()
     out.mkdir(parents=True)
@@ -184,6 +183,28 @@ def run(root, out, exe, workers, bare, balance=False, *, overlap=False):
         if exe
         else native(root, out, jobs, workers, bare)
     )
+    extension = None
+    if pairs:
+        from .fury90_joint import augment
+
+        proposed = perf_counter()
+        print("projecting pairs", proposed - ready, flush=True)
+        extra, extension = augment(root, out, groups, first, pairs)
+        expanded = perf_counter()
+        print("additional", len(extra), expanded - proposed, flush=True)
+        if extra:
+            ratings = (
+                predict(root, out / "joint", extra, exe, workers, 10, balance=balance)
+                if exe
+                else native(root, out / "joint", extra, workers, None)
+            )
+            if first.keys() & ratings.keys() or ratings.keys() != extra.keys():
+                raise ValueError("incomplete joint screen")
+            first.update(ratings)
+            jobs = jobs | extra
+        extension.update(
+            project_s=expanded - proposed, combat_s=perf_counter() - expanded
+        )
     mid = perf_counter()
     top = shortlist(groups, first, 16)
     print("refining", len(flatten(top)), mid - ready, flush=True)
@@ -244,6 +265,8 @@ def run(root, out, exe, workers, bare, balance=False, *, overlap=False):
         total=end - start,
         offers_sha256=sha256((out / "offers.jsonl").read_bytes()).hexdigest(),
     )
+    if extension:
+        info["extension"] = extension
     (out / "run.json").write_text(json.dumps(info, indent=2) + "\n")
     print(info, flush=True)
 
