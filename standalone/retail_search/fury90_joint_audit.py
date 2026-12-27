@@ -127,6 +127,7 @@ def receipt_coverage(root, groups):
 class Search:
     groups: dict
     extra: dict
+    additional: dict
     native: dict
     rust: dict
     refined: dict
@@ -161,10 +162,14 @@ def verify(root, name, exe, hybrid):
         groups, jobs = collect(market, path)
         native, rust = checked(folder / "first" if hybrid else folder, jobs, hybrid)
         first = relative(native, rust)
+        original = {s: set(v) for s, v in groups.items()}
         extra, manifest = augment(market, path, groups, first, exe)
         for file in ("offers.jsonl", "coverage.csv", "additional.jsonl"):
             if digest(path / file) != digest(folder / file):
                 raise ValueError(f"joint replay differs in {file}")
+    additional = {s: v.keys() - original[s] for s, v in groups.items()}
+    if sum(map(len, additional.values())) != manifest["count"]:
+        raise ValueError("inconsistent joint counts")
     if any(info["extension"][k] != v for k, v in manifest.items()):
         raise ValueError("incorrect joint manifest")
     a, b = checked(folder / "joint", extra, hybrid)
@@ -202,5 +207,14 @@ def verify(root, name, exe, hybrid):
         new_receipts=manifest["count"],
     )
     return Search(
-        groups, extra, native, rust, refined, finalists, final, winners, times
+        groups,
+        extra,
+        additional,
+        native,
+        rust,
+        refined,
+        finalists,
+        final,
+        winners,
+        times,
     )
