@@ -1,5 +1,6 @@
 //! Level-90 effect primitives. Activation, event timing and stacking belong to the caller.
 pub mod apl;
+pub mod armor;
 pub mod caster;
 pub mod expression;
 pub mod hybrid;
