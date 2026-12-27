@@ -1,6 +1,7 @@
 //! M104. Trinket 1245050 uses the same 1252457 trigger and raid table as
 //! embellishment 1245054, with a different item budget. Never combine both.
 use crate::{enchants::Hunt, Error};
+mod uptime;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Deck(Hunt);
