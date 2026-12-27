@@ -1,11 +1,8 @@
 // Character-level controls on the original raw snapshots. In particular do not
 // import the level-90 donor's eligible lots, required levels or weapon budgets.
 import assert from "node:assert/strict";
-import { hash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { gunzipSync } from "node:zlib";
 import { readMarket } from "./replay-auction-region.mjs";
 import { catalogRestrictions, context } from "./replay-auction-necklaces.mjs";
 import { trialSlots } from "../lib/wow/auctionEquipmentTrial.ts";
@@ -31,18 +28,10 @@ export function slotName(slot) {
 export function* markets() {
   for (const snapshot of snapshots) {
     const dir = join(fixtures, snapshot);
-    const region = readMarket(dir);
+    const region = readMarket(dir, { originalOffers: true });
     const records = catalogRestrictions(region, dir, true);
     for (const [realm, market] of region.realms) {
-      // The service sorts bonuses for offer lookup. Preserve the actual list
-      // along with the normalized key for the simulator and receipt replay.
-      const raw = gunzipSync(readFileSync(join(dir, realm + ".json.gz")));
-      assert.equal(hash("sha256", raw), region.manifest.files.find((f) => f.id === realm).sha256);
-      const original = new Map(JSON.parse(raw).auctions.map((x) => [x.id, x.item.bonus_lists ?? []]));
-      const offers = market.offers.map((o) => ({
-        ...o,
-        bonusIds: original.get(o.auctionId),
-      }));
+      const { originalOffers: offers } = market;
       yield { snapshot, realm, market, offers, prices: region.prices, records };
     }
   }

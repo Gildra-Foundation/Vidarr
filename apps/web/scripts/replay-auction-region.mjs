@@ -16,7 +16,7 @@ import { endpoint } from "./capture-auction-market.mjs";
 export const archive =
   process.env.GILDRA_REGION_ARCHIVE ||
   fileURLToPath(new URL("../tests/auction/completion/fixtures/eu-20261224/", import.meta.url));
-export function readMarket(dir = archive) {
+export function readMarket(dir = archive, { originalOffers = false } = {}) {
   const manifest = JSON.parse(readFileSync(join(dir, "manifest.json")));
   const { region, files } = manifest;
   assert.equal(manifest.version, 1);
@@ -47,6 +47,12 @@ export function readMarket(dir = archive) {
         sourceUpdatedAt,
         fetchedAt: capturedAt,
       };
+      if (originalOffers) {
+        // The importer sorts bonus IDs for matching. SimC must see the
+        // physical sequence, including repeats, from these same verified bytes.
+        const bonuses = new Map(raw.auctions.map((a) => [a.id, a.item.bonus_lists ?? []]));
+        market.originalOffers = market.offers.map((o) => ({ ...o, bonusIds: bonuses.get(o.auctionId) }));
+      }
       realms.set(id, market);
     }
   }
