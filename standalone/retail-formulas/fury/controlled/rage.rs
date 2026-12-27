@@ -371,7 +371,7 @@ impl SlayerTalents {
         // Preserve fractional armor contributions until all strength
         // multipliers have been applied, including each Berserk stack.
         let strength = (ap + extra) * super::super::equipped::plate_factor(full_plate);
-        let power = self.build.power_factor();
+        let power = stats.power(&self.build);
         let hand = |base: f64| {
             let value = base + (strength.floor() - ap);
             if power == 1. {
@@ -393,6 +393,7 @@ impl SlayerTalents {
 }
 
 pub struct RagePlan {
+    vulnerability: crate::raid::Vulnerability,
     enchants: crate::enchants::Pair,
     mid2: Option<bool>,
     rune_factor: f64,
@@ -505,7 +506,7 @@ impl RagePlan {
         // The Fury-specific War Machine effect precedes rounding and
         // Recklessness. No targets die before the end of this encounter.
         let war_machine = 1. + build.raw(112185, 3) / 100.;
-        let power = build.power_factor();
+        let power = stats.power(build);
         let white_ap = (ap.floor() * power).round();
         let hands = std::array::from_fn(|i| {
             let hand = if i == 0 { 1. } else { 0.5 };
@@ -540,6 +541,7 @@ impl RagePlan {
             e.value / e.divisor
         });
         Ok(Self {
+            vulnerability: crate::raid::Vulnerability::NONE,
             enchants: Default::default(),
             rating_profiles: Default::default(),
             mid2: None,
@@ -1120,7 +1122,7 @@ impl Actor for Fighter<'_> {
                 target,
                 kind: Kind::Damage,
                 spell: 1287663,
-                amount: crate::MID2.tick * p.rune_factor * vers,
+                amount: crate::MID2.tick * p.rune_factor * vers * p.vulnerability.magic,
             })?;
         }
         let mut item_hit = false;
@@ -1135,7 +1137,12 @@ impl Actor for Fighter<'_> {
                     target,
                     kind: Kind::Damage,
                     spell,
-                    amount,
+                    amount: amount
+                        * match spell {
+                            1306604 | 1306624 => p.vulnerability.physical,
+                            1306635 | 1306639 => p.vulnerability.magic,
+                            _ => return Err(Error::Unsupported),
+                        },
                 })
             })?;
         }
@@ -1145,7 +1152,7 @@ impl Actor for Fighter<'_> {
                 target,
                 kind: Kind::Damage,
                 spell: 1305374,
-                amount,
+                amount: amount * p.vulnerability.physical,
             })?;
             item_hit = true;
         }
@@ -1153,6 +1160,7 @@ impl Actor for Fighter<'_> {
             || p.cleave.as_ref().map_or(1., |r| r.cadence),
             |s| s.clocks[self.speed.index].multiplier,
         );
+        let physical = vers * p.vulnerability.physical;
         let (copies, fraction) = if let Some(rule) = &p.cleave {
             let rec = common.abandon.as_ref().unwrap();
             let extra = if now < self.rotation.reck_until {
@@ -1166,7 +1174,7 @@ impl Actor for Fighter<'_> {
             self.cleave.tick(
                 now,
                 rec.bleed.amount(active, (base_crit + extra).min(1.)),
-                vers * scale.main * p.dual * self.bleeds.factor(wounds, now),
+                physical * scale.main * p.dual * self.bleeds.factor(wounds, now),
                 wounds,
                 p.slayer.as_ref(),
                 active,
@@ -1184,12 +1192,12 @@ impl Actor for Fighter<'_> {
                 target,
                 kind: Kind::Damage,
                 spell,
-                amount: vers
-                    * if spell == 253797 {
-                        amount
-                    } else {
-                        amount * scale.strike(spell) * if spell == 100 { 1. } else { p.dual }
-                    },
+                amount: if spell == 253797 {
+                    vers * p.vulnerability.magic * amount
+                } else {
+                    physical
+                        * (amount * scale.strike(spell) * if spell == 100 { 1. } else { p.dual })
+                },
             };
             out.emit(event)?;
             Ok(())
@@ -1687,7 +1695,7 @@ impl Actor for Fighter<'_> {
                     let hit = base * damage_factor(empowered) * area;
                     emit(446005, hit)?;
                     if multi {
-                        reap = Some((plan, hit * vers * scale.strike(446005) * p.dual));
+                        reap = Some((plan, hit * physical * scale.strike(446005) * p.dual));
                     }
                 }
             }
@@ -1815,7 +1823,7 @@ impl Actor for Fighter<'_> {
                             target,
                             kind: Kind::Damage,
                             spell: 445579,
-                            amount: vers * base * factor * scale.main * p.dual,
+                            amount: physical * base * factor * scale.main * p.dual,
                         })?;
                     }
                 }
@@ -1861,7 +1869,7 @@ impl Actor for Fighter<'_> {
                 target,
                 kind: Kind::Damage,
                 spell: part.id,
-                amount: vers * amount,
+                amount: physical * amount,
             };
             out.emit(event)?;
             if let Some(rule) = &p.cleave {
@@ -1888,7 +1896,7 @@ impl Actor for Fighter<'_> {
                             self.slayer
                                 .on_rampage(hero, now, 1 + others.len(), &mut self.rng)
                         {
-                            let damage = hit * vers * factor / target_factor
+                            let damage = hit * physical * factor / target_factor
                                 * p.dual
                                 * scale.main
                                 * rule.reap.scale(enemies.len())?.at(0);
@@ -1994,7 +2002,7 @@ impl Actor for Fighter<'_> {
                         target,
                         kind: Kind::Damage,
                         spell: 1286970,
-                        amount: crate::MID2.fire * p.rune_factor * vers,
+                        amount: crate::MID2.fire * p.rune_factor * vers * p.vulnerability.magic,
                     })?;
                 }
             }

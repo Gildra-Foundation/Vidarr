@@ -346,6 +346,7 @@ fn delayed_lust_retimes_pending_attacks_without_losing_enrage() {
             Default::default(),
             crate::raid::Raid {
                 bloodlust: Some(crate::raid::Bloodlust::at(5000).unwrap()),
+                ..Default::default()
             },
         )
         .unwrap();

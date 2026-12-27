@@ -121,7 +121,7 @@ impl Plan {
         let rule =
             StackRule::new(cap, super::super::duration(buff.id)).map_err(|_| Error::Entry)?;
         let strength = buff.effects().next().ok_or(Error::Entry)?.raw() / 100.;
-        let power = build.power_factor();
+        let power = stats.power(build);
         let curve = StrengthCurve {
             ap,
             stats,

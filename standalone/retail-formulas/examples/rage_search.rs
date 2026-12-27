@@ -147,6 +147,29 @@ fn main() {
             .unwrap();
         retail_formulas::raid::Bloodlust::at(start).unwrap()
     });
+    let mut raid = retail_formulas::raid::Raid {
+        bloodlust,
+        ..Default::default()
+    };
+    let passives = args.next_if(|arg| arg == "--raid").is_some();
+    if passives {
+        for name in args.next().expect("Expected raid effects").split(',') {
+            match name {
+                "combined" => {
+                    raid = retail_formulas::raid::Raid {
+                        bloodlust,
+                        ..retail_formulas::raid::Raid::PASSIVES
+                    }
+                }
+                "battle_shout" => raid.battle_shout = true,
+                "mark_of_the_wild" => raid.mark_of_the_wild = true,
+                "mystic_touch" => raid.mystic_touch = true,
+                "hunters_mark" => raid.hunters_mark = true,
+                "chaos_brand" => raid.chaos_brand = true,
+                _ => panic!("Unsupported raid effect {name}"),
+            }
+        }
+    }
     let mid2 = args.next_if(|a| a == "--mid2").is_some();
     let market = args.next_if(|arg| arg == "--market-effects").is_some();
     let trinkets = args.next_if(|arg| arg == "--trinket-effects").is_some();
@@ -155,8 +178,8 @@ fn main() {
     let equipped = rings || args.next_if(|arg| arg == "--plate-effects").is_some();
     let plate = market || equipped || args.next_if(|arg| arg == "--plate-stats").is_some();
     assert!(
-        bloodlust.is_none() || (plate && native),
-        "Bloodlust requires native plate inputs"
+        (!passives && bloodlust.is_none()) || (plate && native),
+        "Raid effects require native plate inputs"
     );
     let expanded = plate || args.next_if(|arg| arg == "--profile-stats").is_some();
     let mut race = ProbeRace::Human;
@@ -306,7 +329,7 @@ fn main() {
             talents.as_ref(),
             execute,
             native,
-            retail_formulas::raid::Raid { bloodlust },
+            raid,
         )
         .map_err(|_| retail_combat::Error::Unsupported)?;
         let plan = if let Some(yards) = approach {

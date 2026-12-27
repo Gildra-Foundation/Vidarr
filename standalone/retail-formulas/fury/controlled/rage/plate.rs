@@ -148,7 +148,16 @@ impl SlayerTalents {
         effects: EquipmentEffects,
         raid: crate::raid::Raid,
     ) -> Result<RagePlan, Error> {
+        if self.area_probe && raid.hunters_mark {
+            // Secondary enemies must not inherit the primary target's mark.
+            return Err(Error::Entry);
+        }
+        let (bonuses, vulnerability) = raid.prepare()?;
+        let mut stats = stats;
+        stats.versatility += bonuses.versatility - stats.raid_bonuses.versatility;
+        stats.raid_bonuses = bonuses;
         let mut plan = self.prepare_with_effects(stats, ap, weapons, armor, slots, effects)?;
+        plan.vulnerability = vulnerability;
         if let Some(b) = raid.bloodlust {
             plan.speed
                 .as_mut()
@@ -506,4 +515,18 @@ pub(super) struct RiteProfile {
 pub(super) struct UlatekProfile {
     pub damage: f64,
     pub scales: Vec<Vec<super::berserk::Scale>>,
+}
+
+#[test]
+fn versatility_aura_survives_rating_proc_without_entering_dr() {
+    let (mut stats, _) = super::super::ProbeRace::Dwarf
+        .stats(400., [0., 0., 0., 1300.], [10.; 2])
+        .unwrap();
+    let (bonuses, _) = crate::raid::Raid::PASSIVES.prepare().unwrap();
+    let direct = boost(stats, 3, 200.).unwrap();
+    stats.versatility += bonuses.versatility;
+    stats.raid_bonuses = bonuses;
+    let buffed = boost(stats, 3, 200.).unwrap();
+    assert_eq!(buffed.versatility, direct.versatility + 0.03);
+    assert_eq!(buffed.rating_source, direct.rating_source);
 }

@@ -12,6 +12,7 @@ pub struct CombatStats {
     pub mastery_points: f64,
     pub crit: f64,
     pub critical: CriticalDamage,
+    pub raid_bonuses: crate::raid::Bonuses,
     pub rating_source: Option<([f64; 4], ProbeRace)>,
     pub haste: f64,
     pub versatility: f64,
@@ -80,6 +81,13 @@ impl ProbeRace {
     }
 }
 impl CombatStats {
+    fn power(&self, build: &Fury) -> f64 {
+        // player_t rounds the raid multiplier, then warrior_t applies
+        // Battlefield Commander. Both hands and white swings share it.
+        let raid = ((1. + self.raid_bonuses.attack_power) * 1000.).round() * 0.001;
+        raid * build.power_factor()
+    }
+
     /// Replace the probe's secondary stats from total ratings, including
     /// The Human Spirit. The unmodified Fury baseline is 5% crit and 8 mastery.
     pub fn human_ratings(self, raw: [f64; 4]) -> Result<Self, crate::Error> {
@@ -100,7 +108,7 @@ impl CombatStats {
         self.crit = 0.05 + b.crit;
         self.haste = b.haste;
         self.mastery_points = 8. + b.mastery_points;
-        self.versatility = b.damage_versatility;
+        self.versatility = b.damage_versatility + self.raid_bonuses.versatility;
         Ok(self)
     }
 
@@ -109,6 +117,7 @@ impl CombatStats {
             main_ap: 1427.,
             off_ap: 1427.,
             mastery_points: 8.,
+            raid_bonuses: Default::default(),
             rating_source: None,
             critical: CriticalDamage::default(),
             crit: 0.05 + 133. / 4600.,

@@ -6,6 +6,82 @@ use retail_combat::Ms;
 #[derive(Clone, Copy, Default)]
 pub struct Raid {
     pub bloodlust: Option<Bloodlust>,
+    pub battle_shout: bool,
+    pub mark_of_the_wild: bool,
+    pub mystic_touch: bool,
+    pub hunters_mark: bool,
+    pub chaos_brand: bool,
+}
+
+/// Flat additions are applied after rating conversion, including on re-proc.
+#[derive(Clone, Copy, Default)]
+pub struct Bonuses {
+    pub(crate) attack_power: f64,
+    pub(crate) versatility: f64,
+}
+
+#[derive(Clone, Copy)]
+pub(crate) struct Vulnerability {
+    pub physical: f64,
+    pub magic: f64,
+}
+impl Vulnerability {
+    pub const NONE: Self = Self {
+        physical: 1.,
+        magic: 1.,
+    };
+}
+
+impl Raid {
+    pub const PASSIVES: Self = Self {
+        bloodlust: None,
+        battle_shout: true,
+        mark_of_the_wild: true,
+        mystic_touch: true,
+        hunters_mark: true,
+        chaos_brand: true,
+    };
+
+    pub(crate) fn prepare(self) -> Result<(Bonuses, Vulnerability), Error> {
+        fn effect(id: u32, enabled: bool) -> Result<f64, Error> {
+            if !enabled {
+                return Ok(0.);
+            }
+            let value = spell(id)
+                .and_then(|s| s.effects().find(|e| e.effect.index == 1))
+                .ok_or(Error::Entry)?
+                .raw();
+            if !(0. < value && value <= 100.) {
+                return Err(Error::Entry);
+            }
+            Ok(value / 100.)
+        }
+        let bonuses = Bonuses {
+            attack_power: effect(6673, self.battle_shout)?,
+            versatility: effect(1126, self.mark_of_the_wild)?,
+        };
+        // Live 18428cd sim.cpp:4787, player.cpp:5907. The first active
+        // target remains marked at every health percentage.
+        let marked = 1. + effect(259556, self.hunters_mark)?;
+        Ok((
+            bonuses,
+            Vulnerability {
+                physical: marked * (1. + effect(113746, self.mystic_touch)?),
+                magic: marked * (1. + effect(1490, self.chaos_brand)?),
+            },
+        ))
+    }
+}
+
+#[test]
+fn separate_player_bonuses_and_target_schools() {
+    let (b, v) = Raid::PASSIVES.prepare().unwrap();
+    assert_eq!((b.attack_power, b.versatility), (0.05, 0.03));
+    assert_eq!(v.physical, 1.03 * 1.05);
+    assert_eq!(v.magic, 1.03 * 1.03);
+    let (b, v) = Raid::default().prepare().unwrap();
+    assert_eq!((b.attack_power, b.versatility), (0., 0.));
+    assert_eq!((v.physical, v.magic), (1., 1.));
 }
 
 #[derive(Clone, Copy)]
