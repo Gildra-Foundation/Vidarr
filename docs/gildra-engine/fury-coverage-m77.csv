@@ -1,7 +1,0 @@
-group,rows,commands,item_ids,rows_with_sockets,socket_positions,unknown_sockets
-all,17421,15048,2747,715,747,0
-no_item_effects,16936,14702,2660,710,738,0
-fallback,485,346,91,5,9,0
-native_handler,206,132,37,0,0,0
-native_spell,279,214,54,5,9,0
-unknown_metadata,0,0,0,0,0,0
