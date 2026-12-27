@@ -57,9 +57,9 @@ def decisions(groups, checks):
         )
 
 
-def main(root, out, exe, workers):
+def main(root, out, exe, workers, legacy=False):
     start = time.monotonic()
-    rank(exe, root, out, 20, workers)
+    rank(exe, root, out, 20, workers, bloodlust=not legacy, squish=not legacy)
     groups = singletons(out / "rank.jsonl")
     if len(groups) != 7 or any(
         len({r["parts"][0][0] for r in rows}) != 16 for rows in groups.values()
@@ -72,6 +72,7 @@ def main(root, out, exe, workers):
         750,
         workers,
         181003,
+        squish=not legacy,
         commands=[r["commands"] for rows in groups.values() for r in rows[:5]],
     )
     with (out / "confirm.jsonl").open() as f:
@@ -85,4 +86,9 @@ if __name__ == "__main__":
     for arg in ("root", "out", "exe"):
         p.add_argument(arg, type=lambda s: Path(s).resolve())
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument(
+        "--legacy",
+        action="store_true",
+        help="reproduce M66 with the original level tables and timings",
+    )
     main(**vars(p.parse_args()))

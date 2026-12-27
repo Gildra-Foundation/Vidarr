@@ -7,6 +7,9 @@ import subprocess
 import time
 from .fury_slot_combat import build, profile
 from .fury_screen import offers
+from .market_effects import digest
+
+SQUISH_ANSWERS = "5b5307b36acb8b5a08fe4486486538b227bc5e3c059cbe7f47ea2b4aa0881232"
 
 PROCS = {
     "TRINKET_1": 344,
@@ -55,12 +58,15 @@ def score(exe, actor, lines, trials, workers, active=True, *, bloodlust=False):
     return [scores[line] for line in lines]
 
 
-def run(exe, root, out, trials, workers, active=True, *, bloodlust=False):
+def run(exe, root, out, trials, workers, active=True, *, bloodlust=False, squish=False):
     start = time.monotonic()
     out.mkdir(exist_ok=True, parents=True)
     actor = out / "actor.simc"
     actor.write_text(profile())
-    encode = build(root / "m60/coated.txt", root / "m56/answers.txt")
+    answers = root / ("m69/answers.txt" if squish else "m56/answers.txt")
+    if squish and digest(answers) != SQUISH_ANSWERS:
+        raise ValueError("unverified market allocations")
+    encode = build(root / "m60/coated.txt", answers)
     lines = {}
     rows = []
 
@@ -103,4 +109,5 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--bare", action="store_false", dest="active")
     p.add_argument("--bloodlust", action="store_true")
+    p.add_argument("--squish", action="store_true")
     run(**vars(p.parse_args()))

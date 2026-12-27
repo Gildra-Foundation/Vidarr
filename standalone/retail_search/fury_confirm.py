@@ -9,6 +9,7 @@ import time
 from .fury_verify import results, shortlist, singletons
 from .market_thresholds import BUILD, digest
 from .legacy_effect import simulate
+from .fury_screen import SQUISH_BUILD
 
 
 def contenders(out):
@@ -29,10 +30,7 @@ def contenders(out):
         )
 
 
-def run(root, out, n, workers, seed, *, commands=None, filename="confirm.jsonl"):
-    binary = root / "m51/simc/engine/simc"
-    if digest(binary) != BUILD:
-        raise ValueError("unexpected binary")
+def settings(root):
     actors = root / "m52/actors"
     spec = "fury-warrior"
     args = json.loads((actors / spec / "plans.json").read_bytes())["args"]
@@ -43,9 +41,27 @@ def run(root, out, n, workers, seed, *, commands=None, filename="confirm.jsonl")
         }.get(a, a)
         for a in args
     ]
+    return actors, spec, args
+
+
+def run(
+    root,
+    out,
+    n,
+    workers,
+    seed,
+    *,
+    commands=None,
+    filename="confirm.jsonl",
+    squish=False,
+):
+    binary = root / ("m69/scoped/engine/simc" if squish else "m51/simc/engine/simc")
+    if digest(binary) != (SQUISH_BUILD if squish else BUILD):
+        raise ValueError("unexpected binary")
+    actors, spec, args = settings(root)
     jobs = {(): None}
     if commands is not None:
-        jobs.update(dict.fromkeys(map(tuple,commands)))
+        jobs.update(dict.fromkeys(map(tuple, commands)))
     else:
         for _, groups in contenders(out):
             for rows in groups.values():

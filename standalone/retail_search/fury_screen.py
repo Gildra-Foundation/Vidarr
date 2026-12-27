@@ -6,12 +6,15 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import math
+import os
 import subprocess
 import tempfile
 import time
 from .market_effects import digest
 from .market_thresholds import BUILD
 from .ring_replay import encode
+
+SQUISH_BUILD = "acde947464cb307004c8e58128a89e513e02bdbc7c16bb2eef3756854e758771"
 
 
 def offers(folder, stream):
@@ -44,14 +47,15 @@ def offers(folder, stream):
                 yield f"{slot}={value}", [realm, key, lot, raw, item, lost, gained]
 
 
-def run(binary, actor, output, jobs, n, seed, workers):
-    if digest(binary) != BUILD:
+def run(binary, actor, output, jobs, n, seed, workers, *, squish=False):
+    build = SQUISH_BUILD if squish else BUILD
+    if digest(binary) != build:
         raise ValueError("wrong binary")
     args = json.loads((actor / "plans.json").read_bytes())["args"][1:]
     args = [
         {
             "iterations=100": f"iterations={n+1}",
-            "deterministic=1": "deterministic=0",
+            "deterministic=1": "deterministic=1" if squish else "deterministic=0",
         }.get(x, x)
         for x in args
     ]
@@ -73,21 +77,51 @@ def run(binary, actor, output, jobs, n, seed, workers):
     output.mkdir(exist_ok=True, parents=True)
     start = time.monotonic()
 
+    # In deterministic mode sim_t::reset() replaces the reported seed on each
+    # iteration. Check it against a separate baseline with the same input seed.
+    expected_seed = seed
+    if squish:
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(
+                [binary, *header[:-1]],
+                cwd=tmp,
+                capture_output=True,
+                timeout=300,
+                check=True,
+            )
+            control = json.loads((Path(tmp) / "report.json").read_bytes())["sim"]
+        expected_seed = control["options"]["seed"]
+        expected_dps = control["players"][0]["collected_data"]["dps"]["mean"]
+
     def batch(rows):
         lines = header + [
             f'profileset."job{i}"+={c}'
             for i, changes in enumerate(rows)
             for c in changes
         ]
-        key = sha256(json.dumps([BUILD, fingerprint, lines]).encode()).hexdigest()
+        key = sha256(json.dumps([build, fingerprint, lines]).encode()).hexdigest()
         dest = output / (key + ".json")
         if dest.exists():
-            return json.loads(dest.read_bytes())
+            values = json.loads(dest.read_bytes())
+            if [tuple(r[0]) for r in values] != rows or any(
+                not 0 < r[1] < math.inf
+                or not 0 < r[2] < math.inf
+                or (squish and r[2] != expected_dps)
+                for r in values
+            ):
+                raise ValueError("invalid cached profileset")
+            return values
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "batch.simc"
             path.write_text("\n".join(lines) + "\n")
             result = subprocess.run(
-                [binary, path], cwd=tmp, capture_output=True, timeout=300
+                [binary, path],
+                cwd=tmp,
+                capture_output=True,
+                timeout=300,
+                env=dict(
+                    os.environ, GILDRA_SIMC_BATCH_SINGLE_INIT="1" if squish else "0"
+                ),
             )
             if result.returncode or not (Path(tmp) / "report.json").exists():
                 if len(rows) > 1:
@@ -99,7 +133,8 @@ def run(binary, actor, output, jobs, n, seed, workers):
         data = {r["name"]: r for r in sim["profilesets"]["results"]}
         if (
             base["count"] != n
-            or sim["options"]["seed"] != seed
+            or sim["options"]["seed"] != expected_seed
+            or (squish and base["mean"] != expected_dps)
             or len(data) != len(rows)
         ):
             raise ValueError("unexpected sample")
@@ -142,6 +177,7 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--n", type=int, default=20)
     p.add_argument("--seed", type=int, default=171001)
+    p.add_argument("--squish", action="store_true")
     a = p.parse_args()
     run(
         a.binary,
@@ -151,4 +187,5 @@ if __name__ == "__main__":
         a.n,
         a.seed,
         a.workers,
+        squish=a.squish,
     )
