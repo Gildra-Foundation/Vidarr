@@ -5,6 +5,7 @@
 use super::{
     analytical::{Failure, StrikeTerms},
     auto_attacks::Active,
+    dominance::{Dominance, DominanceOutcome},
     equipped::ItemStats,
     priority::{Action, Branch, Conditions, Priority},
     rage::{Rage, RageRules},
@@ -29,6 +30,8 @@ pub struct RotationRates {
     pub transitions: usize,
     pub residual: f64,
     pub dps: f64,
+    pub slayer_dps: f64,
+    pub slayer_per_second: f64,
     pub weapon_dps: f64,
     pub bloodthirst_dps: f64,
     pub raging_blow_dps: f64,
@@ -85,6 +88,8 @@ impl Grid {
 #[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 struct State {
     rage: Rage,
+    failures: u8,
+    icd: Ms,
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
     bt: Ms,
     clap: Ms,
@@ -95,6 +100,7 @@ struct State {
 
 struct Model {
     policy: Priority,
+    dominance: Option<[Dominance; 2]>,
     grid: Grid,
     strikes: StrikeTerms,
     autos: WeaponWindow,
@@ -124,7 +130,7 @@ struct Effect {
     bolt: bool,
 }
 
-const TERMS: usize = 19;
+const TERMS: usize = 21;
 impl Model {
     fn choose(&self, s: State) -> Result<Option<Action>, Failure> {
         let t = &self.strikes;
@@ -306,6 +312,35 @@ impl Model {
         } else {
             s.bt
         };
+        // A shared failed-attempt count couples the two RB hands to later
+        // BT/Rampage attempts. BT checks before the Enrage refresh, but
+        // the fourth Rampage strike is always inside its new Enrage.
+        let empty = DominanceOutcome {
+            probability: 0.,
+            failures: 0,
+            icd_ms: 0,
+            proc: false,
+        };
+        let (slayer, damage) = if let (Some(laws), Some(a)) = (&self.dominance, action) {
+            let proc = &laws[usize::from(s.enrage > 0 || a == Action::Rampage)];
+            (
+                proc.outcomes(s.failures, s.icd, a, (micros + 500) / 1000)?,
+                proc.damage,
+            )
+        } else {
+            (
+                [
+                    DominanceOutcome {
+                        probability: 1.,
+                        failures: s.failures,
+                        icd_ms: s.icd.saturating_sub((micros + 500) / 1000),
+                        proc: false,
+                    },
+                    empty,
+                ],
+                0.,
+            )
+        };
         let mut row = Vec::with_capacity(16);
         for effect in self.effects(s, action)? {
             if effect.probability == 0. {
@@ -347,19 +382,32 @@ impl Model {
                     if w == 0. {
                         continue;
                     }
-                    row.push(Outcome {
-                        next: State {
-                            rage,
-                            bt: bt.saturating_sub(delta),
-                            clap: clap.saturating_sub(delta),
-                            debt: effect.debt.saturating_sub(delta),
-                            enrage: effect.enrage.saturating_sub(micros),
-                            hack: effect.hack.saturating_sub(micros),
-                        },
-                        probability: effect.probability * p * w,
-                        seconds,
-                        rewards,
-                    });
+                    for outcome in &slayer {
+                        if outcome.probability == 0. {
+                            continue;
+                        }
+                        rewards[19] = if outcome.proc {
+                            damage * self.physical
+                        } else {
+                            0.
+                        };
+                        rewards[20] = f64::from(outcome.proc);
+                        row.push(Outcome {
+                            next: State {
+                                rage,
+                                failures: outcome.failures,
+                                icd: outcome.icd_ms,
+                                bt: bt.saturating_sub(delta),
+                                clap: clap.saturating_sub(delta),
+                                debt: effect.debt.saturating_sub(delta),
+                                enrage: effect.enrage.saturating_sub(micros),
+                                hack: effect.hack.saturating_sub(micros),
+                            },
+                            probability: effect.probability * p * w * outcome.probability,
+                            seconds,
+                            rewards,
+                        });
+                    }
                 }
             }
         }
@@ -385,6 +433,7 @@ impl Fury {
                 112182 | 112185 | 112216 | 112233 | 112235 | 112240 | 112245 | 112248 | 112255
                 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276 | 112277
                 | 112292 | 112296 | 112298 | 112299 | 119112 | 134031 | 134033 => (),
+                117411 if branch == Branch::Slayer => (),
                 112205 if branch == Branch::Thane => (),
                 117400 | 117413 | 117389 | 118834
                     if branch == Branch::Thane && self.entry(117400).is_some() =>
@@ -454,7 +503,24 @@ impl Fury {
         } else {
             None
         };
+        let dominance = if self.entry(117411).is_some() {
+            let terms = |enraged| {
+                self.dominance(
+                    &stats,
+                    dps,
+                    critical,
+                    super::dominance::DominanceState {
+                        enraged,
+                        ..Default::default()
+                    },
+                )
+            };
+            Some([terms(false)?, terms(true)?])
+        } else {
+            None
+        };
         let model = Model {
+            dominance,
             lightning: [bolt(false)?, bolt(true)?],
             clap,
             strikes,
@@ -472,7 +538,7 @@ impl Fury {
             wrath: self.entry(112255).is_some(),
         };
         let r = markov::rates::stationary(State::default(), |s| model.row(s))?;
-        let [weapon_dps, bloodthirst_dps, raging_blow_dps, rampage_dps, whirlwind_dps, bloodthirst_per_second, raging_blow_per_second, rampage_per_second, whirlwind_per_second, enrage_uptime, idle_fraction, generated, spent, refunded, wasted, clap_dps, clap_per_second, lightning_dps, lightning_per_second] =
+        let [weapon_dps, bloodthirst_dps, raging_blow_dps, rampage_dps, whirlwind_dps, bloodthirst_per_second, raging_blow_per_second, rampage_per_second, whirlwind_per_second, enrage_uptime, idle_fraction, generated, spent, refunded, wasted, clap_dps, clap_per_second, lightning_dps, lightning_per_second, slayer_dps, slayer_per_second] =
             r.per_second;
         if (generated + refunded - spent - wasted).abs() > 1e-7 {
             return Err(Failure::Chain(markov::Error::NonUniqueOrIllConditioned));
@@ -482,7 +548,10 @@ impl Fury {
             clap_per_second,
             lightning_dps,
             lightning_per_second,
-            dps: clap_dps
+            slayer_dps,
+            slayer_per_second,
+            dps: slayer_dps
+                + clap_dps
                 + lightning_dps
                 + weapon_dps
                 + bloodthirst_dps

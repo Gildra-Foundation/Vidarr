@@ -138,3 +138,14 @@ fn thane_procs_are_counted_once_and_bypass_physical_armor() {
     close(r.spent + r.wasted, r.refunded + r.generated);
     assert!(calc(Branch::Slayer, Grid::Five, &extra, Armor::RAID_90).is_err());
 }
+
+#[test]
+fn dominance_adds_damage_without_modifying_a_rotation_that_has_no_execute() {
+    let base = calc(Branch::Slayer, Grid::Five, &[], Armor::RAID_90).unwrap();
+    let r = calc(Branch::Slayer, Grid::Five, &[(117411, 1)], Armor::RAID_90).unwrap();
+    assert!(r.slayer_per_second > 0. && r.slayer_dps > 0.);
+    close(r.dps - r.slayer_dps, base.dps);
+    close(r.bloodthirst_per_second, base.bloodthirst_per_second);
+    close(r.generated, base.generated);
+    assert!(calc(Branch::Thane, Grid::Five, &[(117411, 1)], Armor::RAID_90).is_err());
+}
