@@ -1,0 +1,10 @@
+rule,thane,slayer,fixedBasePreview,missingDrop,maxM70,maxAddon,maxGap
+cap,6332,6332,0,0,172,260,120
+craft,32,32,32,32,45,80,49
+duplicate,1,1,0,0,16,17,1
+era,24,24,0,24,24,90,66
+fixed,448,443,81,431,34,70,45
+legacyCap,3,3,0,0,71,34,37
+override,7,7,0,0,18,35,17
+preview,141,141,0,141,220,220,172
+priority,2,2,0,0,33,30,3
