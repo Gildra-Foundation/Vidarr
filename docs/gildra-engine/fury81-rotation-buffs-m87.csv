@@ -1,0 +1,12 @@
+kind,name,spell,starts,refreshes,active_ms
+buff,berserk,1269349,3.0,27.0,118825
+buff,bloodlust,2825,1.0,0,40000
+buff,enrage,184362,5.0,41.0,118139
+buff,lights_potential,1236616,1.0,0,30000
+buff,looming_darkness,1253325,2.0,0,20000
+buff,ragedrinker,1265403,11.0,8.0,68897
+buff,recklessness,1719,3.0,0,50152
+buff,scent_of_blood,1265399,27.0,2.0,55373
+buff,sudden_death,52437,4.0,0,11436
+proc,Skyfury (Main Hand),,8.0,,
+proc,Skyfury (Off Hand),,6.0,,
