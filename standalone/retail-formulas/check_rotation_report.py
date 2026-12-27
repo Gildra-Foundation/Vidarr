@@ -138,13 +138,20 @@ def check_rage(r, label):
     require(abs(r["refunded"] - 0.02 * rampage) <= 5.3e-9, f"{label} rage refund")
 
 
-def cases(name, data):
+def cases(name, data, weapon_bins=1):
     heroes = name.startswith("heroes-")
     execute = name.startswith("execute-")
     sources = {**COMPONENTS, "execute": ("execute",)} if execute else COMPONENTS
     reference = name in REFERENCES
     found = {}
-    for row in rows(data, name, schema(reference, heroes, sources)):
+    columns = schema(reference, heroes, sources)
+    if weapon_bins != 1:
+        columns.add("weapon_bins")
+    for row in rows(data, name, columns):
+        require(
+            row.pop("weapon_bins", "1") == str(weapon_bins),
+            f"{name} inconsistent weapon bin count",
+        )
         pair = row.pop("profile"), row.pop("branch")
         label = f"{name} {'/'.join(pair)}"
         require(pair in CASES and pair not in found, f"{label} invalid pair")

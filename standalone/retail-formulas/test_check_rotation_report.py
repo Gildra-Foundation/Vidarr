@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from check_rotation_report import audit
+from check_rotation_report import audit, cases
 from verify_fury_rotation import actor
 
 RUNS = [
@@ -216,6 +216,21 @@ class Audit(unittest.TestCase):
             write(self.manifest, bad)
             with self.assertRaises(ValueError):
                 audit(self.folder)
+
+    def test_weapon_phase_metadata_and_resource_balance(self):
+        self.populate([("execute-1.csv", "One", 1)])
+        table = self.tables["execute-1.csv"]
+        path = self.folder / "phase-3.csv"
+        for row in table:
+            row["weapon_bins"] = 3
+        write(path, table)
+        cases("execute-1.csv", path.read_bytes(), 3)
+        with self.assertRaisesRegex(ValueError, "weapon bin count"):
+            cases("execute-1.csv", path.read_bytes(), 2)
+        table[0]["spent"] += 1
+        write(path, table)
+        with self.assertRaisesRegex(ValueError, "rage balance"):
+            cases("execute-1.csv", path.read_bytes(), 3)
 
     def test_rehashed_execute_inconsistencies(self):
         self.populate([("execute-5.csv", "Five", 5), ("execute-1.csv", "One", 1)])
