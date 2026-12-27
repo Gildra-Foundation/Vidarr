@@ -1,0 +1,100 @@
+"""Measure the live two-pass path, then extend the independent M78 final."""
+
+import argparse
+import json
+from pathlib import Path
+
+from .fury_benchmark import measure
+from .fury_build import Native
+from .fury_comparison import verified
+from .fury_confirm import run as confirm
+from .fury_guard_refine import FINAL, SEED
+from .fury_picker import decisions
+from .fury_report import write
+from .fury_union import evaluate
+
+
+def ranked(path):
+    data = {int(k): v for k, v in json.loads(path.read_bytes()).items()}
+    if len(data) != 7 or any(len(group) != 16 for group in data.values()):
+        raise ValueError("incomplete second pass")
+    return data
+
+
+def samples(path, depth, seed):
+    with path.open() as f:
+        rows = list(map(json.loads, f))
+    checks = {tuple(x["cmd"]): x for x in rows}
+    if (
+        () not in checks
+        or len(checks) != len(rows)
+        or any((x["n"], x["seed"]) != (depth, seed) for x in rows)
+    ):
+        raise ValueError("invalid native controls")
+    return checks
+
+
+def audit(root, exe, docs, run):
+    out = root / "m79"
+    out.mkdir(exist_ok=True)
+    if run:
+        timing = measure("adaptive", root, out, exe, 6)
+        (out / "time.json").write_text(json.dumps(timing) + "\n")
+    timing = json.loads((out / "time.json").read_bytes())
+    folder = out / "adaptive"
+    adaptive = ranked(folder / "refine/ranked.json")
+    short = samples(folder / "confirm.jsonl", 750, 181003)
+    actual = list(decisions(adaptive, list(short.values())))
+    if actual != json.loads((folder / "decisions.json").read_bytes()):
+        raise ValueError("unverified decision")
+    arms = {
+        "native": verified(root / "m76/bench/native")[0],
+        "guarded": verified(root / "m77/guarded")[0],
+        "refined": ranked(root / "m78/ranked.json"),
+        "adaptive": adaptive,
+    }
+    if any(set(a) != set(adaptive) for a in arms.values()):
+        raise ValueError("different markets")
+    checks = samples(root / "m78/confirm.jsonl", FINAL, SEED)
+
+    def jobs(screens):
+        return {()} | {
+            tuple(row["commands"])
+            for a in screens
+            for group in a.values()
+            for row in group[:5]
+        }
+
+    if set(checks) != jobs([arms[k] for k in ("native", "guarded", "refined")]):
+        raise ValueError("incomplete independent final")
+    missing = jobs([adaptive]) - checks.keys()
+    if missing:
+        confirm(
+            root, out, FINAL, 6, SEED, commands=sorted(missing), version=Native.ENCHANTS
+        )
+        extra = samples(out / "confirm.jsonl", FINAL, SEED)
+        if set(extra) != missing | {()} or extra[()] != checks[()]:
+            raise ValueError("new native baseline drift")
+        checks.update(extra)
+    report = list(evaluate(arms, checks))
+    write(docs / "fury-union-m79.csv", report)
+    write(docs / "fury-times-m79.csv", [timing])
+    print(
+        "additional native commands",
+        len(missing),
+        "confirmed",
+        len(checks),
+        "wall_s",
+        timing["wall_s"],
+    )
+    for name in arms:
+        group = [r for r in report if r["arm"] == name]
+        print(name, sum(r["hit"] for r in group), max(r["loss_pp"] for r in group))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    for arg in ("root", "exe", "docs"):
+        p.add_argument(arg, type=lambda s: Path(s).resolve())
+    p.add_argument("--measure", action="store_true", dest="run")
+    audit(**vars(p.parse_args()))
