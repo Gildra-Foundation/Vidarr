@@ -160,3 +160,91 @@ class Verification(unittest.TestCase):
             native.assert_called_once_with(
                 binary, check.actor("low", "slayer"), 300, 1200
             )
+
+    def test_require_hero_signature_per_prediction(self):
+        def read(flags, heroes):
+            rows = ["profile,branch,dps,ww_dps,heroes,extra"]
+            for (p, b), flag in zip(check.CASES, flags, strict=True):
+                rows.append(f"{p},{b},5,0,{flag},0")
+            return check.predictions(io.StringIO("\n".join(rows)), heroes)
+
+        self.assertEqual(len(read("1111", True)), 4)
+        self.assertEqual(len(read("0000", False)), 4)
+        for flags, heroes in [
+            ("1111", False),
+            ("0000", True),
+            ("1101", True),
+            ("0002", False),
+        ]:
+            with self.assertRaises(ValueError):
+                read(flags, heroes)
+        rows = ["profile,branch,dps"] + [f"{p},{b},5" for p, b in check.CASES]
+        with self.assertRaises(ValueError):
+            check.predictions(io.StringIO("\n".join(rows)), True)
+
+    def test_base_input_signatures_and_hero_scope(self):
+        # Original actor hashes from the four non-hero control inputs.
+        hashes = (
+            "1bf067d0a5534e22b913eadd0a091a0a3e9ae9813af634b0a3ba2e28ec43b4fe",
+            "35cbfe422c484964f8263a454158d7a26c24b523b32650911b9c527db600048b",
+            "b560e5aea456b035460d421b388aef9adff020431928e78aaeb54e5d540c75f8",
+            "48aa0220d625e484c330265e63dae5a1f330f44f20394b85ad1c6c2c4ad780a5",
+        )
+        for (profile, branch), digest in zip(check.CASES, hashes, strict=True):
+            original = check.actor(profile, branch)
+            self.assertEqual(check.sha256(original.encode()).hexdigest(), digest)
+            patched = check.actor(profile, branch, heroes=True)
+            if branch == "slayer":
+                self.assertEqual(
+                    patched.replace("hero_talents=117411:1\n", ""), original
+                )
+                self.assertIn("hero_talents=117411:1\n", patched)
+            else:
+                self.assertIn("hero_talents=117400:1/117413:1/117389:1\n", patched)
+                self.assertIn("/112205:1/", patched)
+                self.assertIn("actions+=/thunder_clap\n", patched)
+                self.assertNotIn("whirlwind", patched)
+
+    def test_hero_stance_and_executioner(self):
+        r = report()
+        p = r["sim"]["players"][0]
+        p["talents"] = check.HERO_TALENTS["slayer"]
+        p["stats"].append(
+            dict(name="slayers_strike", compound_amount=1200, num_executes={"mean": 30})
+        )
+        p["collected_data"]["dps"]["mean"] = 7
+        p["buffs"].append(dict(name="executioner", uptime=80))
+        result = check.reference(r, "low", "slayer", 300, 1200, True)
+        self.assertEqual(result["simc_executioner_fraction"], 0.8)
+        self.assertEqual(result["simc_slayers_strike_dps"], 1.0)
+        self.assertEqual(result["simc_lightning_strike_raging_blow_dps"], 0.0)
+        with self.assertRaises(ValueError):
+            check.reference(r, "low", "slayer", 300, 1200)
+
+    def test_thane_child_hits_are_not_double_counted(self):
+        r = report()
+        p = r["sim"]["players"][0]
+        p.update(name="low_thane", talents=check.HERO_TALENTS["thane"])
+        for hit in p["stats"]:
+            if hit["name"] == "whirlwind":
+                hit["name"] = "thunder_clap"
+            if hit["name"] in ("thunder_clap", "raging_blow"):
+                hit["children"] = [
+                    dict(
+                        name="lightning_strike_" + hit["name"],
+                        id=435791,
+                        compound_amount=300,
+                        num_executes={"mean": 3},
+                    )
+                ]
+        result = check.reference(r, "low", "thane", 300, 1200, True)
+        for name in ("raging_blow", "thunder_clap"):
+            self.assertEqual(result[f"simc_{name}_dps"], 0.75)
+            self.assertEqual(result[f"simc_lightning_strike_{name}_dps"], 0.25)
+        self.assertEqual(
+            sum(v for k, v in result.items() if k.endswith("_dps") and k != "simc_dps"),
+            result["simc_dps"],
+        )
+        p["stats"][3]["children"][0]["id"] = 1
+        with self.assertRaises(ValueError):
+            check.reference(r, "low", "thane", 300, 1200, True)
