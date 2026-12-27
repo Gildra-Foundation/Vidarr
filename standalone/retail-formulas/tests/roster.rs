@@ -1,6 +1,6 @@
 use retail_formulas::{
     roster::{get, Role},
-    spec, spell, talent, ROSTER, SPECS,
+    spell, talent, ROSTER, SPECS,
 };
 use std::collections::BTreeSet;
 

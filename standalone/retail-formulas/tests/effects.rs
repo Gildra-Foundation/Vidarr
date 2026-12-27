@@ -37,7 +37,7 @@ fn all_ranks_and_specs() {
             }
         }
     }
-    assert_eq!(SPELLS.iter().map(|s| s.effects.len()).sum::<usize>(), 12582);
+    assert_eq!(SPELLS.iter().map(|s| s.effects.len()).sum::<usize>(), 12583);
     for s in SPELLS {
         for e in s.effects() {
             e.evaluate(STATS).unwrap();
@@ -193,6 +193,8 @@ fn spite_override_applies_after_rank_curve() {
 #[test]
 fn base_timers_preserve_units_and_infinite_auras() {
     let timing = |id| spell(id).unwrap().timing;
+    assert_eq!(timing(259556).duration, Some(Lifetime::Infinite));
+    check(first(259556), Op::Multiplier, 1.03);
     assert_eq!(timing(23881).cooldown_ms, Some(4500));
     assert_eq!(timing(23881).gcd_ms, Some(1500));
     assert_eq!(
@@ -210,7 +212,7 @@ fn base_timers_preserve_units_and_infinite_auras() {
             .iter()
             .filter(|s| s.timing.duration == Some(Lifetime::Infinite))
             .count(),
-        152
+        153
     );
     assert_eq!(
         SPELLS.iter().filter(|s| s.timing.charges.is_some()).count(),
