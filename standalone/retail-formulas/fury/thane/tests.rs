@@ -106,3 +106,67 @@ fn level_81_diminishing_returns_and_partial_oil() {
             < 1e-12
     );
 }
+
+#[test]
+fn battle_requires_stationary_single_target_and_full_plate() {
+    use retail_combat::{Encounter, Phase};
+    let actor = Thane::from_profile(ARCHIVE).unwrap();
+    assert!(actor
+        .battle(Equipment {
+            full_plate: false,
+            ..owned()
+        })
+        .is_err());
+    let battle = actor.battle(owned()).unwrap();
+    let phase = Phase {
+        duration: 120000,
+        enemies: vec![1],
+        moving: false,
+        in_melee: true,
+    };
+    for wrong in [
+        Phase {
+            duration: 60000,
+            ..phase.clone()
+        },
+        Phase {
+            moving: true,
+            ..phase.clone()
+        },
+        Phase {
+            enemies: vec![1, 2],
+            ..phase.clone()
+        },
+    ] {
+        assert_eq!(
+            Encounter::new(vec![wrong])
+                .unwrap()
+                .dps(&mut battle.start(301901, 0, true)),
+            Err(retail_combat::Error::Unsupported)
+        );
+    }
+    let control = Encounter::new(vec![phase]).unwrap();
+    let mut first = battle.start(301901, 0, true);
+    let dps = control.dps(&mut first).unwrap();
+    assert_eq!(
+        dps,
+        control.dps(&mut battle.start(301901, 0, false)).unwrap()
+    );
+    let actions = first.trace().unwrap();
+    for (i, expected) in [
+        "auto_attack",
+        "charge",
+        "recklessness",
+        "potion",
+        "rampage",
+        "bloodbath",
+    ]
+    .iter()
+    .enumerate()
+    {
+        assert_eq!(actions[i].action, *expected);
+    }
+    assert!(actions[5].ms.abs_diff(977) < 10);
+    assert_eq!(actions[4].rage, actions[1].rage + 70.);
+    assert!(actions.iter().all(|d| (0.0..=100.0).contains(&d.rage)));
+}

@@ -673,7 +673,7 @@ pub(super) struct OpeningPotion {
 }
 
 impl OpeningPotion {
-    fn prepare(curve: &super::berserk::Plan, ulatek: bool, lining: Option<f64>) -> Self {
+    pub(super) fn prepare(curve: &super::berserk::Plan, ulatek: bool, lining: Option<f64>) -> Self {
         // Column zero is no trinket. Column one is an active trinket
         // with zero additional stacks, which also grants primary stat.
         let stride = if ulatek { crate::ULATEK.cap + 2 } else { 1 };

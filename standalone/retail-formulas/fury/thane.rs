@@ -1,5 +1,5 @@
-//! Static inputs for the archived level-81 Blood Elf Mountain Thane.
-//! This is an equipment snapshot. It does not authorize an APL or an item proc.
+//! Inputs for the archived level-81 Blood Elf Mountain Thane.
+//! The combat adapter is a single-target experiment. It does not authorize item procs.
 use super::{
     controlled::{rage::Weapon, CombatStats},
     equipped::plate_factor,
@@ -11,6 +11,7 @@ use crate::{
     Error,
 };
 
+pub use super::controlled::rage::thane::{Battle, Decision, Player};
 mod data;
 use data::*;
 
@@ -98,6 +99,14 @@ impl Thane {
             return Err(Error::Hero);
         }
         Ok(Self(build))
+    }
+
+    /// Archived 120 s control only, with full raid buffs and consumables.
+    pub fn battle(&self, gear: Equipment) -> Result<Battle, Error> {
+        if !gear.full_plate {
+            return Err(Error::Stats);
+        }
+        Battle::prepare(&self.0, self.prepare(gear, Buffs::FULL)?)
     }
 
     pub fn prepare(&self, gear: Equipment, buffs: Buffs) -> Result<Snapshot, Error> {

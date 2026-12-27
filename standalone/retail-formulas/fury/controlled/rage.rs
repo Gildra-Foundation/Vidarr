@@ -77,6 +77,7 @@ mod opening;
 mod opportunity;
 mod slayer;
 mod storm;
+pub(crate) mod thane;
 
 #[derive(Clone, Copy)]
 enum Action {
@@ -1052,6 +1053,20 @@ impl Actor for Fighter<'_> {
         w: &Window<'_>,
         out: &mut Output<'_, S>,
     ) -> Result<Option<Ms>, Error> {
+        self.step_hero::<false, S>(now, w, out, None)
+    }
+}
+
+impl Fighter<'_> {
+    // Specialize at compile time. The common event scheduler, resources and
+    // cooldown queue are shared, with no Thane state in the Slayer path.
+    fn step_hero<const THANE: bool, S: Sink>(
+        &mut self,
+        now: Ms,
+        w: &Window<'_>,
+        out: &mut Output<'_, S>,
+        mut hero: Option<&mut thane::State<'_>>,
+    ) -> Result<Option<Ms>, Error> {
         let p = self.plan;
         let enemies = &w.phase.enemies;
         let multi = enemies.len() > 1;
@@ -1266,7 +1281,12 @@ impl Actor for Fighter<'_> {
             || p.cleave.as_ref().map_or(1., |r| r.cadence),
             |s| s.clocks[self.speed.index].multiplier,
         );
-        let physical = vers * p.vulnerability.physical;
+        let buffs = if THANE {
+            Some(hero.as_deref().unwrap().buffs(now))
+        } else {
+            None
+        };
+        let physical = vers * p.vulnerability.physical * buffs.map_or(1., |b| b.avatar);
         let (copies, fraction) = if let Some(rule) = &p.cleave {
             let rec = common.abandon.as_ref().unwrap();
             let extra = if now < self.rotation.reck_until {
@@ -1293,6 +1313,7 @@ impl Actor for Fighter<'_> {
             (&[][..], 0.)
         };
         let mut emit_at = |target, spell, amount| {
+            let amount = amount * buffs.map_or(1., |b| b.factor(spell));
             let event = Event {
                 source: 0,
                 target,
@@ -1309,6 +1330,11 @@ impl Actor for Fighter<'_> {
             Ok(())
         };
         let mut emit = |id, amount| emit_at(target, id, amount);
+        if THANE && now == 0 {
+            hero.as_deref_mut()
+                .unwrap()
+                .record(now, "auto_attack", self.rage);
+        }
         for (i, h) in p.hands.iter().enumerate() {
             if self.swings[i] == now {
                 self.white_swings += 1;
@@ -1396,6 +1422,11 @@ impl Actor for Fighter<'_> {
         };
         if charging {
             if let Some(charge) = &p.charge {
+                if THANE {
+                    hero.as_deref_mut()
+                        .unwrap()
+                        .record(now, "charge", self.rage);
+                }
                 emit(100, charge.damage)?;
                 self.gain(
                     charge.rage
@@ -1499,6 +1530,7 @@ impl Actor for Fighter<'_> {
         let mut odyn_cast = false;
         let mut blade = false;
         let mut bolt = false;
+        let mut before_cast = self.rage;
         if ready {
             loop {
                 let r = &mut self.rotation;
@@ -1537,6 +1569,9 @@ impl Actor for Fighter<'_> {
                     f64::from(p.cleave.as_ref().is_some_and(|rule| rule.improved)),
                     f64::from(self.cleave.stacks(now)),
                 ];
+                if THANE {
+                    hero.as_deref().unwrap().inputs(now, &mut slots);
+                }
                 let ready_at = |skill| match skill {
                     StrikeFamily::Bloodthirst => r.bt,
                     StrikeFamily::RagingBlow => r.rb_ready(),
@@ -1578,6 +1613,14 @@ impl Actor for Fighter<'_> {
                         r.activate(now);
                         initial_stacks = p.berserk.as_ref().map_or(0, |b| b.initial);
                         self.gain(p.initial);
+                        if THANE {
+                            let hero = hero.as_deref_mut().unwrap();
+                            hero.record(now, "recklessness", before_cast);
+                            before_cast = self.rage;
+                            if now == 0 {
+                                hero.record(now, "potion", before_cast);
+                            }
+                        }
                         continue;
                     }
                     Some(Action::Bolt) => bolt = true,
@@ -1832,6 +1875,7 @@ impl Actor for Fighter<'_> {
         if matches!(strike, Some(StrikeFamily::Bloodthirst)) {
             self.blood_hit(now, empowered)?;
         }
+        let blood_crit = self.rotation.sampled_crit;
         self.rotation.impacts(now, strike, None, &mut emit)?;
         if let Some((hero, amount)) = reap {
             self.cleave.reap(hero, now, &enemies[1..], amount, out)?;
@@ -1878,6 +1922,38 @@ impl Actor for Fighter<'_> {
         if let Some(skill) = strike {
             let family = usize::from(matches!(skill, StrikeFamily::RagingBlow));
             self.gain(p.gain[family] * if empowered { p.ability_bonus } else { 1. });
+        }
+        if THANE && special {
+            let result = hero.unwrap().resolve(
+                now,
+                before_cast,
+                empowered,
+                strike,
+                rampage,
+                odyn_cast,
+                executing,
+                blood_crit,
+                (common.bt_crit + crit - base_crit).min(1.),
+                &mut self.rng,
+            )?;
+            if result.reset {
+                self.rotation.bt = now;
+            }
+            self.gain(result.rage);
+            if let Some(base) = result.lightning {
+                out.emit(Event {
+                    source: 0,
+                    target,
+                    kind: Kind::Damage,
+                    spell: 435791,
+                    amount: base
+                        * damage_factor(empowered)
+                        * scale.main
+                        * vers
+                        * p.vulnerability.magic
+                        * p.dual,
+                })?;
+            }
         }
         if rampage && p.refund_chance > 0. && self.rng.roll(p.refund_chance) {
             let refund = cost * p.refund_pct / 100.;
