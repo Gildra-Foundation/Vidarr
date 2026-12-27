@@ -1,0 +1,19 @@
+diff --git a/engine/player/unique_gear.cpp b/engine/player/unique_gear.cpp
+index cfb8d76..236da72 100644
+--- a/engine/player/unique_gear.cpp
++++ b/engine/player/unique_gear.cpp
+@@ -4386,12 +4386,12 @@ namespace unique_gear
+       const spelleffect_data_t& eff = data().effectN( i );
+       if ( eff.type() == E_ENERGIZE )
+       {
+-        gain_da = eff.average( item );
++        gain_da = item ? eff.average( item ) : eff.average( player );
+         gain_resource = eff.resource_gain_type();
+       }
+       else if ( eff.type() == E_APPLY_AURA && eff.subtype() == A_PERIODIC_ENERGIZE )
+       {
+-        gain_ta = eff.average( item );
++        gain_ta = item ? eff.average( item ) : eff.average( player );
+         gain_resource = eff.resource_gain_type();
+       }
+     }

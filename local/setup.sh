@@ -40,7 +40,7 @@ build_simc() {
   fi
   # Also upgrade existing pinned checkouts with the previous patched marker.
   if [ "$name" = simc ]; then
-    for patch in modern-base drop-level-squish; do
+    for patch in modern-base drop-level-squish resource-enchants; do
       if ! git -C "$tree" apply --reverse --check --quiet "$root/infra/simc/$patch.patch"; then
         git -C "$tree" apply "$root/infra/simc/$patch.patch"
       fi
