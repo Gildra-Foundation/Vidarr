@@ -71,3 +71,11 @@ rustc --test --edition 2021 retail_search/gear_pairs.rs -o "$W/test-gear-pairs"
 "$W/test-gear-pairs"
 python3 -m unittest retail_search.test_fury90_{knapsack,pairs,joint,joint_audit,joint_union}
 ```
+
+## На каком этапе теряется лидер
+
+[Позиции победителя длинной проверки](fury90-joint-m90-trace.csv) указывают на уточнение между топ-16 и топ-5. Лидеры всех 12 проверок прошли первоначальный отбор на позициях с 8-й по 12-ю. В семи случаях после 200 боёв Rust лидер оказался седьмым. Это две разные покупки, которые повторились в пяти мирах США и двух мирах ЕС. На оставшихся пяти рынках лидер занял 5-е место в Rust и 4-е либо 5-е в SimC на 750 боях. Для них ошибка возникает уже при сравнении самих финалистов.
+
+```bash
+python3 -m retail_search.fury90_final_trace "$W" "$W/union" "$W/trace.csv"
+```
