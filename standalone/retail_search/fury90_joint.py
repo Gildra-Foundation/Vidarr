@@ -9,7 +9,7 @@ from .fury90_picker import emit, record
 from .fury_report import write
 
 
-def augment(root, out, groups, first, exe):
+def augment(root, out, groups, first, exe, *, mixed=None):
     from .fury90_knapsack import plan
 
     path = out / "additional.jsonl"
@@ -27,7 +27,8 @@ def augment(root, out, groups, first, exe):
             if len(base) != len(SLOTS) or per_slot.keys() != SLOTS.keys():
                 raise ValueError("missing retained host")
             base = [per_slot[s] for s in SLOTS]
-            proposals, stats = plan(base, offers, old, first, exe)
+            market = mixed.market(scope, offers) if mixed else None
+            proposals, stats = plan(base, offers, old, first, exe, market)
             if len(stats) != 120:
                 raise ValueError("missing slot pairs")
             coverage.extend(
@@ -38,12 +39,15 @@ def augment(root, out, groups, first, exe):
                     if old[key].cost > outfit.cost:
                         raise ValueError("nonminimal first pass receipt")
                     continue
-                outfit.verify(root, scope, base)
+                incoming = mixed and mixed.add(scope, outfit, reasons)
+                outfit.verify(root, scope, base, catalog=market if incoming else None)
                 if key != outfit.commands or not outfit.picks:
                     raise ValueError("invalid joint proposal")
                 old[key] = outfit
                 if key not in first:
                     extra.setdefault(key, outfit)
+                if incoming:
+                    continue
                 emit(f, dict(**record(scope, key, outfit), reasons=sorted(reasons)))
                 counts["count"] += 1
                 counts["mixed"] += bool(outfit.enhancements)
@@ -51,6 +55,8 @@ def augment(root, out, groups, first, exe):
                 counts["fallback"] += any(p.item is None for p in outfit.picks)
     if scopes != groups.keys() or not counts["count"]:
         raise ValueError("no complete joint results")
+    if mixed:
+        mixed.finish()
     write(out / "coverage.csv", coverage)
     return extra, dict(
         **counts, jobs=len(extra), sha256=sha256(path.read_bytes()).hexdigest()

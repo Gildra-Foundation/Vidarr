@@ -109,7 +109,7 @@ def complete(front, enhancement):
     return result
 
 
-def combine(groups, by_group, category, limit):
+def combine(groups, by_group, category, limit, signature=mask):
     """Multiple-choice knapsack, one legal placement per group. No cap
     on the price frontier and no pruning between different dependencies."""
     states = {(0, 0, 0): [Proposal(0, 0, ())]}
@@ -117,7 +117,7 @@ def combine(groups, by_group, category, limit):
         options = defaultdict(list)
         options[0, 0, 0].append(Proposal(0, 0, ()))
         for p in by_group[group]:
-            k = (len(p.picks), shared_count(p.picks, category), mask(p.picks))
+            k = (len(p.picks), shared_count(p.picks, category), signature(p.picks))
             options[k].append(p)
         options = {k: pareto(v) for k, v in options.items()}
         updated = defaultdict(dict)
@@ -139,7 +139,7 @@ def combine(groups, by_group, category, limit):
     return states
 
 
-def plan(base, offers, rows, first, exe):
+def plan(base, offers, rows, first, exe, market=None):
     groups, category, limit = blocks(base, offers)
     linked = {s: g for g in groups for s in g}
     proposals = {}
@@ -164,7 +164,9 @@ def plan(base, offers, rows, first, exe):
             proposals[key] = (plan, set())
         proposals[key][1].add(reason)
 
-    for row, high, front in project(exe, base, offers, values, category):
+    for row, high, front in project(
+        exe, base, offers, values, category, market.tag if market else None
+    ):
         coverage.append(row)
         if not front:
             continue
@@ -182,13 +184,30 @@ def plan(base, offers, rows, first, exe):
                 propose(top.picks, None, label)
         _, top, choice = complete(front, upgrade)
         propose(top.picks, choice, "budget")
+        if market and (row["left"] in MASK or row["right"] in MASK):
+            upgraded = market.complete(front)
+            if upgraded:
+                _, p, choice = upgraded
+                propose(p.picks, choice, "incoming_pair")
 
     winners = {}
-    for (depth, _, _), front in combine(groups, by_group, category, limit).items():
+    enhanced = {}
+    states = combine(
+        groups, by_group, category, limit, market.signature if market else mask
+    )
+    for (depth, _, changed), front in states.items():
+        if market and changed:
+            candidate = market.complete(front)
+            if candidate:
+                k = depth, mask(candidate[1].picks)
+                if k not in enhanced or candidate[0] > enhanced[k][0]:
+                    enhanced[k] = candidate
         if depth:
             candidate = complete(front, upgrade)
             if depth not in winners or candidate[0] > winners[depth][0]:
                 winners[depth] = candidate
     for _, p, choice in winners.values():
         propose(p.picks, choice, "depth")
+    for _, p, choice in enhanced.values():
+        propose(p.picks, choice, "incoming_depth")
     return proposals, coverage
