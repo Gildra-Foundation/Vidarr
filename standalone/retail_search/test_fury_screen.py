@@ -58,6 +58,28 @@ class FuryScreen(unittest.TestCase):
             "1 0 344 0 331 0\n",
         )
 
+    def test_market_raid_input_requires_independent_hosts(self):
+        self.assertEqual(
+            retained("1\n", [("NECK", "a"), ("OFF_HAND", "b")], venom=True),
+            "1 344 344 344 0 331 344 0\n",
+        )
+        self.assertEqual(
+            retained("1\n", [("LEGS", "a")], venom=True),
+            "1 344 344 344 331 331 0 344\n",
+        )
+        from .fury_rank import run as rank
+
+        with self.assertRaisesRegex(ValueError, "requires host effects"):
+            rank(
+                None,
+                self.root,
+                self.root / "rank",
+                20,
+                1,
+                active=False,
+                native_raid=True,
+            )
+
     def test_refuse_pre_correction_budgets_and_engine(self):
         from .fury_rank import run as rank
         from .fury_screen import run as screen

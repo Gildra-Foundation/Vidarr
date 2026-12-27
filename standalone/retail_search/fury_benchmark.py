@@ -20,18 +20,18 @@ from .fury_combinations import singletons
 from .fury_verify import results
 
 
-def reference(root, out, workers):
+def reference(root, out, workers, version=Native.DROPS):
     start = time.monotonic()
     jobs = list(offers(root / "m49/catalog", root / "m62/staged/rust.jsonl"))
     screen(
-        Native.DROPS.executable(root),
+        version.executable(root),
         root / "m52/actors/fury-warrior",
         out / "screen",
         ([s] for s, _ in jobs),
         20,
         207121,
         workers,
-        version=Native.DROPS,
+        version=version,
     )
     native = results(out / "screen")
     if set(native) != {(s,) for s, _ in jobs}:
@@ -53,7 +53,7 @@ def reference(root, out, workers):
         workers,
         181003,
         commands=[r["commands"] for rows in groups.values() for r in rows[:5]],
-        version=Native.DROPS,
+        version=version,
     )
     with (out / "confirm.jsonl").open() as f:
         report = list(decisions(groups, list(map(json.loads, f))))
@@ -61,7 +61,7 @@ def reference(root, out, workers):
     print("ranking_s", ready - start, "total_s", time.monotonic() - start)
 
 
-def measure(mode, root, out, exe, workers):
+def measure(mode, root, out, exe, workers, *, native_raid=False):
     import psutil
 
     start = time.monotonic()
@@ -78,6 +78,7 @@ def measure(mode, root, out, exe, workers):
             mode,
             "--workers",
             str(workers),
+            *(["--native-raid"] if native_raid else []),
         ],
         stdout=f,
     ) as proc:
@@ -109,15 +110,20 @@ if __name__ == "__main__":
     for arg in ("root", "out", "exe"):
         p.add_argument(arg, type=lambda s: Path(s).resolve())
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--native-raid", action="store_true")
     p.add_argument("--mode", choices=["hybrid", "native"])
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=False)
     if a.mode == "hybrid":
-        pick(a.root, a.out, a.exe, a.workers)
+        pick(a.root, a.out, a.exe, a.workers, m69=not a.native_raid)
     elif a.mode == "native":
-        reference(a.root, a.out, a.workers)
+        reference(
+            a.root, a.out, a.workers, Native.ENCHANTS if a.native_raid else Native.DROPS
+        )
     else:
         with (a.out / "times.jsonl").open("x") as f:
             for mode in ("hybrid", "native"):
-                row = measure(mode, a.root, a.out, a.exe, a.workers)
+                row = measure(
+                    mode, a.root, a.out, a.exe, a.workers, native_raid=a.native_raid
+                )
                 print(json.dumps(row), file=f, flush=True)

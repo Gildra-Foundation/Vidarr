@@ -58,9 +58,22 @@ def decisions(groups, checks):
         )
 
 
-def main(root, out, exe, workers, legacy=False):
+def main(root, out, exe, workers, legacy=False, *, m69=False):
+    if legacy and m69:
+        raise ValueError("select one historical revision")
+    version = Native.ARCHIVE if legacy else (Native.DROPS if m69 else Native.ENCHANTS)
+    version.verify(version.executable(root))
     start = time.monotonic()
-    rank(exe, root, out, 20, workers, bloodlust=not legacy, squish=not legacy)
+    rank(
+        exe,
+        root,
+        out,
+        20,
+        workers,
+        bloodlust=not legacy,
+        squish=not legacy,
+        native_raid=version == Native.ENCHANTS,
+    )
     groups = singletons(out / "rank.jsonl")
     if len(groups) != 7 or any(
         len({r["parts"][0][0] for r in rows}) != 16 for rows in groups.values()
@@ -73,7 +86,7 @@ def main(root, out, exe, workers, legacy=False):
         750,
         workers,
         181003,
-        version=Native.ARCHIVE if legacy else Native.DROPS,
+        version=version,
         commands=[r["commands"] for rows in groups.values() for r in rows[:5]],
     )
     with (out / "confirm.jsonl").open() as f:
@@ -91,5 +104,8 @@ if __name__ == "__main__":
         "--legacy",
         action="store_true",
         help="reproduce M66 with the original level tables and timings",
+    )
+    p.add_argument(
+        "--m69", action="store_true", help="reproduce M69 with Bloodlust only"
     )
     main(**vars(p.parse_args()))

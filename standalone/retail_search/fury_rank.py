@@ -72,7 +72,22 @@ def score(
     return [scores[line] for line in lines]
 
 
-def run(exe, root, out, trials, workers, active=True, *, bloodlust=False, squish=False):
+def run(
+    exe,
+    root,
+    out,
+    trials,
+    workers,
+    active=True,
+    *,
+    bloodlust=False,
+    squish=False,
+    native_raid=False
+):
+    if native_raid:
+        if not active:
+            raise ValueError("raid control requires host effects")
+        bloodlust = squish = True
     start = time.monotonic()
     out.mkdir(exist_ok=True, parents=True)
     actor = out / "actor.simc"
@@ -87,7 +102,7 @@ def run(exe, root, out, trials, workers, active=True, *, bloodlust=False, squish
     def add(cmd, changes):
         line = encode(changes)
         if active:
-            line = retained(line, changes)
+            line = retained(line, changes, venom=native_raid)
         if lines.setdefault(cmd, line) != line:
             raise ValueError("ambiguous simulator change")
 
@@ -97,7 +112,15 @@ def run(exe, root, out, trials, workers, active=True, *, bloodlust=False, squish
         rows.append((cmd, row))
     prepared = time.monotonic()
     dps = score(
-        exe, actor, list(lines.values()), trials, workers, active, bloodlust=bloodlust
+        exe,
+        actor,
+        list(lines.values()),
+        trials,
+        workers,
+        active,
+        bloodlust=bloodlust,
+        raid="combined,skyfury" if native_raid else None,
+        provisions=native_raid,
     )
     scores = dict(zip(lines, dps, strict=True))
     with (out / "rank.jsonl").open("w") as f:
@@ -124,4 +147,5 @@ if __name__ == "__main__":
     p.add_argument("--bare", action="store_false", dest="active")
     p.add_argument("--bloodlust", action="store_true")
     p.add_argument("--squish", action="store_true")
+    p.add_argument("--native-raid", action="store_true")
     run(**vars(p.parse_args()))
