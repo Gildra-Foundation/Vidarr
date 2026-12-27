@@ -165,3 +165,4 @@ pub mod thunder;
 pub mod rotation;
 pub mod dominance;
 pub mod execute;
+pub mod sudden_death;
