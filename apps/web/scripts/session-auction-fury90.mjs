@@ -6,18 +6,17 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
 import { markets } from "./replay-auction-fury81.mjs";
-import { intake } from "./replay-auction-fury90.mjs";
+import { parallelScopes, prepare } from "./snapshot-auction-fury90.mjs";
 import { regionalCatalog } from "./replay-auction-fury90-gems.mjs";
 import { selector } from "./select-auction-fury90.mjs";
 import { audit } from "./verify-auction-fury90-gems.mjs";
 
-export function prepare(source, raw = intake(source)) {
-  const { snapshot, realm, prices, records } = source;
-  const admitted = new Set(raw.admitted.map(({ lot }) => lot[0]));
-  const offers = source.offers.filter((o) => admitted.has(o.auctionId));
-  assert.equal(offers.length, admitted.size);
-  assert.equal(admitted.size, raw.admitted.length);
-  return { source: { snapshot, realm, prices, records, offers }, raw };
+export { prepare };
+
+export function parallelism(args) {
+  if (!args.length) return 0;
+  assert.ok(args.length === 2 && args[0] === "--parallel" && /^[1-4]$/.test(args[1]), "expected --parallel 1..4");
+  return Number(args[1]);
 }
 
 export function selectPrepared(scopes, select) {
@@ -38,11 +37,11 @@ function lines(data) {
   return data.map((x) => JSON.stringify(x) + "\n").join("");
 }
 
-export async function session(root, commands) {
+export async function session(root, commands, threads = 0) {
   const folder = join(root, "m82");
   const market = join(folder, "market");
   const gems = join(folder, "gems");
-  let scopes = Array.from(markets(), (m) => prepare(m));
+  let scopes = threads ? await parallelScopes(threads) : Array.from(markets(), (m) => prepare(m));
   save(join(market, "raw.jsonl"), lines(scopes.map((s) => s.raw)));
   console.log("intake");
   for (const stage of ["catalog", "select", "verify"]) {
@@ -66,7 +65,7 @@ export async function session(root, commands) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const commands = createInterface({ input: process.stdin, crlfDelay: Infinity });
   try {
-    await session(process.argv[2], commands[Symbol.asyncIterator]());
+    await session(process.argv[2], commands[Symbol.asyncIterator](), parallelism(process.argv.slice(3)));
   } finally {
     commands.close();
   }

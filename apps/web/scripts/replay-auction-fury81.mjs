@@ -18,15 +18,16 @@ export const input = {
   faction: "HORDE",
 };
 const slots = trialSlots(input.classId, input.specId);
-const snapshots = ["eu-20261225-0622", "us-20261225-0018", "eu-20261225-0022", "us-20261225"];
+export const snapshots = Object.freeze(["eu-20261225-0622", "us-20261225-0018", "eu-20261225-0022", "us-20261225"]);
 const fixtures = "tests/auction/completion/fixtures";
 
 export function slotName(slot) {
   return slot.toLowerCase().replace("finger_", "finger").replace("trinket_", "trinket");
 }
 
-export function* markets() {
-  for (const snapshot of snapshots) {
+export function* markets(selected = snapshots) {
+  for (const snapshot of selected) {
+    assert.ok(snapshots.includes(snapshot), "unknown snapshot");
     const dir = join(fixtures, snapshot);
     const region = readMarket(dir, { originalOffers: true });
     const records = catalogRestrictions(region, dir, true);
