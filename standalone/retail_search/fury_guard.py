@@ -160,7 +160,7 @@ def refine(root, exe, folder, workers, actor, groups, model, fallback):
     return ranked
 
 
-def run(root, out, exe, workers, *, adaptive=False):
+def run(root, out, exe, workers, *, adaptive=None):
     start = time.monotonic()
     if workers < 1:
         raise ValueError("need a worker")
@@ -178,7 +178,7 @@ def run(root, out, exe, workers, *, adaptive=False):
     directory.mkdir(exist_ok=False)
     (directory / "reasons.json").write_text(json.dumps(fallback, indent=2) + "\n")
     prepared = time.monotonic()
-    depth = 10 if adaptive else 20
+    depth = adaptive if adaptive is not None else 20
     combined = compute(
         root,
         exe,

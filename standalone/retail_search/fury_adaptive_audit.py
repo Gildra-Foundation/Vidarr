@@ -34,14 +34,19 @@ def samples(path, depth, seed):
     return checks
 
 
-def audit(root, exe, docs, run):
-    out = root / "m79"
+def audit(root, exe, docs, run, balanced=False):
+    stage = "m80" if balanced else "m79"
+    initial = 7 if balanced else 10
+    out = root / stage
     out.mkdir(exist_ok=True)
     if run:
-        timing = measure("adaptive", root, out, exe, 6)
+        timing = measure("adaptive", root, out, exe, 6, initial=initial)
         (out / "time.json").write_text(json.dumps(timing) + "\n")
     timing = json.loads((out / "time.json").read_bytes())
     folder = out / "adaptive"
+    coverage = json.loads((folder / "coverage.json").read_bytes())
+    if (coverage["rust_trials"], coverage["native_trials"]) != (initial, 20):
+        raise ValueError("incorrect trial budget")
     adaptive = ranked(folder / "refine/ranked.json")
     short = samples(folder / "confirm.jsonl", 750, 181003)
     actual = list(decisions(adaptive, list(short.values())))
@@ -53,6 +58,9 @@ def audit(root, exe, docs, run):
         "refined": ranked(root / "m78/ranked.json"),
         "adaptive": adaptive,
     }
+    if balanced:
+        arms["balanced"] = arms["adaptive"]
+        arms["adaptive"] = ranked(root / "m79/adaptive/refine/ranked.json")
     if any(set(a) != set(adaptive) for a in arms.values()):
         raise ValueError("different markets")
     checks = samples(root / "m78/confirm.jsonl", FINAL, SEED)
@@ -67,7 +75,7 @@ def audit(root, exe, docs, run):
 
     if set(checks) != jobs([arms[k] for k in ("native", "guarded", "refined")]):
         raise ValueError("incomplete independent final")
-    missing = jobs([adaptive]) - checks.keys()
+    missing = jobs(arms.values()) - checks.keys()
     if missing:
         confirm(
             root, out, FINAL, 6, SEED, commands=sorted(missing), version=Native.ENCHANTS
@@ -77,8 +85,8 @@ def audit(root, exe, docs, run):
             raise ValueError("new native baseline drift")
         checks.update(extra)
     report = list(evaluate(arms, checks))
-    write(docs / "fury-union-m79.csv", report)
-    write(docs / "fury-times-m79.csv", [timing])
+    write(docs / f"fury-union-{stage}.csv", report)
+    write(docs / f"fury-times-{stage}.csv", [timing])
     print(
         "additional native commands",
         len(missing),
@@ -97,4 +105,5 @@ if __name__ == "__main__":
     for arg in ("root", "exe", "docs"):
         p.add_argument(arg, type=lambda s: Path(s).resolve())
     p.add_argument("--measure", action="store_true", dest="run")
+    p.add_argument("--balanced", action="store_true")
     audit(**vars(p.parse_args()))

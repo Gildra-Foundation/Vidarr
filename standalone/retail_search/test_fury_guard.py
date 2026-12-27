@@ -69,3 +69,14 @@ class NativeGuard(unittest.TestCase):
                 self.assertEqual(
                     simc.call_args.args[4:7], (20, 207121, min(3, workers))
                 )
+
+    def test_trial_budget_does_not_override_an_archive(self):
+        from .fury_picker import main
+
+        for kwargs in (
+            {"adaptive": True},
+            {"adaptive": 1},
+            {"adaptive": 7, "m76": True},
+        ):
+            with self.assertRaises(ValueError):
+                main(None, None, None, 1, **kwargs)

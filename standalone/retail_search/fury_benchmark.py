@@ -61,7 +61,7 @@ def reference(root, out, workers, version=Native.DROPS):
     print("ranking_s", ready - start, "total_s", time.monotonic() - start)
 
 
-def measure(mode, root, out, exe, workers, *, native_raid=False):
+def measure(mode, root, out, exe, workers, *, native_raid=False, initial=10):
     import psutil
 
     start = time.monotonic()
@@ -78,6 +78,7 @@ def measure(mode, root, out, exe, workers, *, native_raid=False):
             mode,
             "--workers",
             str(workers),
+            *(["--initial", str(initial)] if mode == "adaptive" else []),
             *(["--native-raid"] if native_raid else []),
         ],
         stdout=f,
@@ -110,12 +111,19 @@ if __name__ == "__main__":
     for arg in ("root", "out", "exe"):
         p.add_argument(arg, type=lambda s: Path(s).resolve())
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--initial", type=int, default=10)
     p.add_argument("--native-raid", action="store_true")
     p.add_argument("--mode", choices=["hybrid", "native", "guarded", "adaptive"])
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=False)
     if a.mode in ("guarded", "adaptive"):
-        pick(a.root, a.out, a.exe, a.workers, adaptive=a.mode == "adaptive")
+        pick(
+            a.root,
+            a.out,
+            a.exe,
+            a.workers,
+            adaptive=a.initial if a.mode == "adaptive" else None,
+        )
     elif a.mode == "hybrid":
         pick(a.root, a.out, a.exe, a.workers, m69=not a.native_raid, m76=a.native_raid)
     elif a.mode == "native":

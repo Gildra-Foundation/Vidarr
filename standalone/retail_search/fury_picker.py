@@ -62,10 +62,10 @@ def decisions(groups, checks):
         )
 
 
-def main(
-    root, out, exe, workers, legacy=False, *, m69=False, m76=False, adaptive=False
-):
-    if sum((legacy, m69, m76, adaptive)) > 1:
+def main(root, out, exe, workers, legacy=False, *, m69=False, m76=False, adaptive=None):
+    if adaptive is not None and (type(adaptive) is not int or adaptive < 2):
+        raise ValueError("use at least two screening trials")
+    if sum((legacy, m69, m76, adaptive is not None)) > 1:
         raise ValueError("select one historical revision")
     version = Native.ARCHIVE if legacy else (Native.DROPS if m69 else Native.ENCHANTS)
     version.verify(version.executable(root))
@@ -130,7 +130,10 @@ if __name__ == "__main__":
     )
     p.add_argument(
         "--adaptive",
-        action="store_true",
+        nargs="?",
+        type=int,
+        const=10,
+        metavar="TRIALS",
         help="Revisit 16 distinct inputs before the native final",
     )
     main(**vars(p.parse_args()))
