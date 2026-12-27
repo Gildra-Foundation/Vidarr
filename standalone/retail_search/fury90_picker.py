@@ -71,6 +71,19 @@ def ratios(jobs, scores):
     return {k: row["dps"] / row["base"] for k, row in scores.items() if k}
 
 
+def split_workers(workers, supported, native):
+    """First-pass split only, keeping at least one worker on each live stream.
+
+    M88: 44.25 s × 2 workers / 16,677 commands in Rust (including reuse),
+    44.45 s × 4 / 852 for native. Use this measured 39:1 CPU ratio only
+    for scheduling. Joint proposals have a much higher fallback fraction.
+    """
+    if workers < 2 or not native:
+        return 0
+    share = 39 * native
+    return min(workers - 1, max(1, round(workers * share / (share + supported))))
+
+
 def predict(root, out, jobs, exe, workers, n, *, balance=False):
     raw, owned = control()
     out.mkdir()
@@ -87,9 +100,7 @@ def predict(root, out, jobs, exe, workers, n, *, balance=False):
     nw = max(1, workers // 2) if fallback and workers > 1 else 0
 
     if balance and nw:
-        # M82: the 852 exceptional variants took substantially longer on
-        # three native workers than the other 16,677 took on three Rust workers.
-        nw = min(workers - 1, (2 * workers + 2) // 3)
+        nw = split_workers(workers, len(inputs) - 1, len(fallback))
 
     times = {}
 

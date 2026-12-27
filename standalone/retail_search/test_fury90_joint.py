@@ -86,3 +86,10 @@ class JointStage(TestCase):
     def test_disallow_cached_control_scores(self):
         with self.assertRaises(ValueError):
             picker.run(None, None, None, 6, "old", pairs="pairs")
+
+    def test_schedule_a_heavier_fallback_stream_without_starving_rust(self):
+        self.assertEqual(picker.split_workers(6, 16677, 852), 4)
+        self.assertEqual(picker.split_workers(6, 1684, 1159), 5)
+        self.assertEqual(picker.split_workers(1, 0, 500), 0)
+        self.assertEqual(picker.split_workers(6, 10, 0), 0)
+        self.assertEqual(picker.split_workers(6, 8000, 1), 1)
