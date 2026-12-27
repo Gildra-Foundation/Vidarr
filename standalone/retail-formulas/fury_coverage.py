@@ -63,6 +63,8 @@ COMMON = {
     112272: "Попадание автоатак под Enrage",
     112276: "Восстановление зарядов и усиление Raging Blow после Rampage",
     112277: "Обязательная атака. Расход ярости и Enrage",
+    112279: "Порог здоровья Execute и время восстановления",
+    112300: "Обнуляет стоимость Execute и даёт ярость",
     112298: "В Slayer дополнительная ярость Whirlwind по одной цели. Урон по соседним целям не связан",
     119112: "Мастерство под Enrage",
     134031: "Скорость автоатак в Berserker Stance",
@@ -71,17 +73,18 @@ COMMON = {
 SLAYER = {117411: "Slayer's Strike от Bloodthirst, Raging Blow и Rampage. Без Execute"}
 THANE = {
     112205: "Thunder Clap по одной цели при наличии ярости и готовности",
-    117400: "Lightning Strike от Raging Blow и доступного Thunder Clap",
+    117400: "Lightning Strike от Raging Blow, Execute и доступного Thunder Clap",
     117413: "С Lightning Strikes меняет затраты, приток ярости и урон Thunder Clap",
     117389: "С Lightning Strikes меняет шанс молнии",
     118834: "С Lightning Strikes меняет ярость от молнии и урон Raging Blow",
 }
 ROTATION = COMMON | SLAYER | THANE
 PRIORITY_LISTS = ("slayer", "slayer_aoe", "thane", "thane_aoe")
-# Model::choose supplies legality only for these five actions. The priority
+# Model::choose supplies legality only for these six actions. The priority
 # list itself selects the subset occurring on each single-target branch.
 CASTS = {
     "bloodthirst": "bloodthirst_dps",
+    "execute": "execute_dps",
     "raging_blow": "raging_blow_dps",
     "rampage": "rampage_dps",
     "whirlwind": "whirlwind_dps",
@@ -181,14 +184,14 @@ def action_rows(groups, spells, talents):
             key for key in lists if key in ("slayer", "thane") and action in CASTS
         ]
         selected = [r for r in bound if r["list"] in single]
-        # The restricted rotation leaves Avatar and Recklessness off.
+        # The restricted rotation leaves Avatar, Recklessness and Sudden Death off.
         # Mark their required positive guards, without trying to infer the
         # reachability of other rows from a name or from the priority order.
         blocked = [
             r["line"]
             for r in selected
             if "|" not in r["options"]
-            and re.match(r"^if=buff\.(avatar|recklessness)\.up(?:&|$)", r["options"])
+            and re.match(r"^if=buff\.(avatar|recklessness|sudden_death)\.up(?:&|$)", r["options"])
         ]
         yield dict(
             action=action,
@@ -213,6 +216,7 @@ def action_rows(groups, spells, talents):
                 "auto_attack": "Обе руки отдельно от выбора действия",
                 "berserker_stance": "Фиксируется талантом. Переключение стойки не моделируется",
                 "thunder_clap": "Требует таланта Thunder Clap",
+                "execute": "Только фиксированное здоровье в пределах порога, без Slayer’s Dominance, Sudden Death и Deep Wounds. Строка 99 требует Deep Wounds",
             }.get(
                 action,
                 "Только выбор по внешнему состоянию" if bound and not single else "",

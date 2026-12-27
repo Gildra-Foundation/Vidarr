@@ -120,6 +120,7 @@ class Inventory(unittest.TestCase):
             },
             {
                 "bloodthirst": "slayer thane",
+                "execute": "slayer thane",
                 "raging_blow": "slayer thane",
                 "rampage": "slayer thane",
                 "whirlwind": "slayer",
@@ -127,13 +128,14 @@ class Inventory(unittest.TestCase):
             },
         )
         self.assertEqual(
-            sum(len(r["rotation_action_lines"].split()) for r in priority), 17
+            sum(len(r["rotation_action_lines"].split()) for r in priority), 24
         )
         self.assertEqual(
             actions["rampage"]["rotation_inactive_buff_lines"], "49 50 53 92"
         )
         self.assertEqual(actions["thunder_clap"]["rotation_inactive_buff_lines"], "102")
-        for key in ("execute", "thunder_blast", "recklessness"):
+        self.assertEqual(actions["execute"]["rotation_inactive_buff_lines"], "52 56 61")
+        for key in ("thunder_blast", "recklessness"):
             self.assertEqual(actions[key]["apl_priority_evaluated"], "yes")
             self.assertFalse(actions[key]["rotation_reward"])
         self.assertEqual(actions["auto_attack"]["apl_priority_evaluated"], "no")
@@ -141,8 +143,8 @@ class Inventory(unittest.TestCase):
 
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 38)
-        self.assertEqual(len({r["entry"] for r in admitted}), 30)
+        self.assertEqual(len(admitted), 40)
+        self.assertEqual(len({r["entry"] for r in admitted}), 32)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -157,6 +159,7 @@ class Inventory(unittest.TestCase):
             fields - {""},
             {
                 "weapon_dps",
+                "execute_dps",
                 "bloodthirst_dps",
                 "raging_blow_dps",
                 "rampage_dps",
