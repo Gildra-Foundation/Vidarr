@@ -70,3 +70,16 @@ class Controls(unittest.TestCase):
                 reference(folder)
             dump("reference/extra", 100, "b")
             self.assertEqual(set(reference(folder)), {(), ("a",), ("b",)})
+
+    def test_second_seed_keeps_both_old_choices_and_every_close_call(self):
+        from .fury90_close import select
+
+        a, b, c, d, e = map(tuple, "abcde")
+        prices = {k: dict(total=1) for k in (a, b, c, d, e)}
+        long = {
+            k: dict(base=100, dps=v)
+            for k, v in zip([(), a, b, c, d, e], [100, 103, 102.9, 100.1, 100.2, 101])
+        }
+        h = {c: dict(selected=True)}
+        r = {d: dict(selected=True)}
+        self.assertEqual(select(prices, long, h, r), {(), a, b, c, d})
