@@ -13,7 +13,7 @@ import { checker } from "./verify-auction-fury90.mjs";
 
 const jewelry = ["NECK", "FINGER_1", "FINGER_2"];
 
-export function resolveHost(slot, p, prices) {
+export function hostChoices(slot, p) {
   if (!jewelry.includes(slot)) return { gap: "otherSlot" };
   if (!p.gildra_no_item_effects || p.set_id) return { gap: "effects" };
   if (p.socket_bonus_id || !["0,0,0", "7,0,0"].includes(p.socket_colors.join())) return { gap: "socketRules" };
@@ -24,9 +24,14 @@ export function resolveHost(slot, p, prices) {
     build: catalog.build, revision: catalog.simcRevision, engine: "SimulationCraft", hasOnUseEffect: false,
   }, { level: 90, faction: "HORDE" });
   if (!r.verified) return { gap: r.reason };
-  return region({ [slotName(slot)]: {
+  return { [slotName(slot)]: {
     gem: r.gemChoices[0] ?? [], enchant: r.enchantChoices, gaps: r.coverageGaps ?? [],
-  } }, prices);
+  } };
+}
+
+export function resolveHost(slot, p, prices) {
+  const options = hostChoices(slot, p);
+  return options.gap ? options : region(options, prices);
 }
 
 // Picks must reference the host-specific catalog built in this market.
