@@ -25,7 +25,7 @@ def rule(equip):
     )
 
 
-def pairs(exe, base, offers):
+def pack(base, offers):
     equipped = {r["slotType"]: r for r in base}
     if not quote(base, ()) or len(base) != len(equipped):
         raise ValueError("invalid retained equipment")
@@ -68,40 +68,46 @@ def pairs(exe, base, offers):
                     int(p.item is not None),
                 )
             )
+    return groups, payload
+
+
+def stream(exe, payload, *flags):
     result = subprocess.run(
-        [exe],
+        [exe, *flags],
         input=" ".join(map(str, payload)),
         text=True,
         check=True,
         stdout=subprocess.PIPE,
         timeout=60,
     )
-    for (x, y), line in zip(
-        combinations(range(len(groups)), 2), result.stdout.splitlines(), strict=True
+    return iter(result.stdout.splitlines())
+
+
+def coverage(base, groups, x, y, line):
+    a, b, conflict, stock, budget, direct, native, repeat, i, j, cost = map(
+        int, line.split()
+    )
+    left, right = base[x]["slotType"], base[y]["slotType"]
+    total = len(groups[left]) * len(groups[right])
+    if (
+        (a, b) != (x, y)
+        or min(conflict, stock, budget, direct, native, repeat) < 0
+        or conflict + stock + budget + direct + native != total
+        or repeat > direct + native
     ):
-        a, b, conflict, stock, budget, direct, native, repeat, i, j, cost = map(
-            int, line.split()
-        )
-        left, right = base[x]["slotType"], base[y]["slotType"]
-        total = len(groups[left]) * len(groups[right])
-        if (
-            (a, b) != (x, y)
-            or min(conflict, stock, budget, direct, native, repeat) < 0
-            or conflict + stock + budget + direct + native != total
-            or repeat > direct + native
-        ):
-            raise ValueError("unbalanced pair coverage")
-        best = ()
-        if direct + native:
-            if min(i, j, cost) <= 0:
-                raise ValueError("missing pair")
-            best = (groups[left][i - 1], groups[right][j - 1])
-            receipt = quote(base, best)
-            if not receipt or receipt[0] != cost:
-                raise ValueError("inconsistent receipt")
-        elif i or j or cost:
-            raise ValueError("unexpected winner")
-        yield dict(
+        raise ValueError("unbalanced pair coverage")
+    best = ()
+    if direct + native:
+        if min(i, j, cost) <= 0:
+            raise ValueError("missing pair")
+        best = (groups[left][i - 1], groups[right][j - 1])
+        receipt = quote(base, best)
+        if not receipt or receipt[0] != cost:
+            raise ValueError("inconsistent receipt")
+    elif i or j or cost:
+        raise ValueError("unexpected winner")
+    return (
+        dict(
             left=left,
             right=right,
             total=total,
@@ -114,7 +120,17 @@ def pairs(exe, base, offers):
             repeated=repeat,
             highest_level_sum=sum(p.level for p in best),
             lowest_cost_at_highest=cost,
-        ), best
+        ),
+        best,
+    )
+
+
+def pairs(exe, base, offers):
+    groups, payload = pack(base, offers)
+    for (x, y), line in zip(
+        combinations(range(len(groups)), 2), stream(exe, payload), strict=True
+    ):
+        yield coverage(base, groups, x, y, line)
 
 
 def seeds(root):

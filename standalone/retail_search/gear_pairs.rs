@@ -3,6 +3,8 @@
 //! The caller verifies the base, slot eligibility, distinct auction IDs and
 //! consistency of shared variants before sending a market.
 use std::io::{self, Read};
+mod gear_frontier;
+use gear_frontier::{Search, Signal};
 
 #[derive(Clone, Copy, Default)]
 struct Rule {
@@ -20,6 +22,7 @@ struct Offer {
     second: u64,
     level: u64,
     direct: bool,
+    signal: Signal,
 }
 
 impl Rule {
@@ -121,7 +124,7 @@ fn main() {
     let budget = next();
     let count = next() as usize;
     let base: Vec<_> = (0..count).map(|_| read_rule(&mut next)).collect();
-    let slots: Vec<Vec<_>> = (0..count)
+    let mut slots: Vec<Vec<_>> = (0..count)
         .map(|_| {
             (0..next())
                 .map(|_| {
@@ -132,6 +135,7 @@ fn main() {
                         second: next(),
                         level: next(),
                         direct: next() != 0,
+                        signal: Signal::default(),
                     };
                     assert!(
                         offer.cost > 0
@@ -143,6 +147,24 @@ fn main() {
                 .collect()
         })
         .collect();
+    let rank = match std::env::args().nth(1).as_deref() {
+        None => None,
+        Some("--project") => {
+            let shared = next();
+            for group in &mut slots {
+                let size = group.len();
+                for offer in group {
+                    // The signed logarithmic score is transferred as two's complement.
+                    let value = next() as i64;
+                    let class = usize::try_from(next()).unwrap();
+                    assert!(class < size);
+                    offer.signal = Signal { value, class };
+                }
+            }
+            Some(shared)
+        }
+        _ => panic!("expected --project or no arguments"),
+    };
     assert!(fields.next().is_none());
 
     for x in 0..count {
@@ -154,8 +176,12 @@ fn main() {
                 .map(|(_, r)| *r)
                 .collect();
             let (left, right) = (&slots[x], &slots[y]);
+            let mut search = rank.map(|category| Search::new(left, right, category));
             let mut best = None;
             let c = visit(&retained, left, right, budget, |i, j, cost| {
+                if let Some(search) = &mut search {
+                    search.consider(left[i], right[j], i, j, cost);
+                }
                 let key = (
                     std::cmp::Reverse(left[i].level + right[j].level),
                     cost,
@@ -171,6 +197,9 @@ fn main() {
                 "{x} {y} {} {} {} {} {} {} {i} {j} {cost}",
                 c.incompatible, c.out_of_stock, c.over_budget, c.direct, c.native, c.repeat
             );
+            if let Some(search) = search {
+                search.emit()
+            }
         }
     }
 }

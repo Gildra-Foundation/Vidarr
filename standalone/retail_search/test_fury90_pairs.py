@@ -84,6 +84,64 @@ class ExactPairs(TestCase):
                 ),
             )
 
+    def test_every_price_breakpoint_and_effect_branch(self):
+        from .fury90_projection import project, signal
+        from .fury_slot_combat import Item
+
+        base = [
+            dict(slotType=s, itemId=i, uniqueEquipped=False)
+            for i, s in enumerate(("a", "b"), 1)
+        ]
+        items = []
+        values = {}
+        rng = Random(81)
+        for i in range(50):
+            id = i % 13 + 1
+            r = dict(
+                itemId=id,
+                uniqueEquipped=(id == 1),
+                limitCategoryId=341 if id % 3 == 0 else 0,
+                limitQuantity=3,
+            )
+            price = rng.randrange(1, BUDGET)
+            lots = (
+                ((price, i + 1), (price + 20, i + 51)) if i % 2 else ((price, i + 1),)
+            )
+            item = Item(id, 10, (0, 0, 0, 0), 0, ()) if i % 5 else None
+            for slot in ("a", "b"):
+                cmd = f"{slot}-{i}"
+                items.append(Placement(slot, str(i), cmd, 1, lots, r, item))
+                values[cmd] = signal(0.8 + rng.randrange(10) / 50)
+        ((row, _, front),) = project(self.exe, base, items, values, 341)
+        self.assertLess(row["direct_classes"], row["direct"])
+
+        def key(picks):
+            return sum(p.equip["limitCategoryId"] == 341 for p in picks), any(
+                p.item is None for p in picks
+            )
+
+        expected = {}
+        for picks in product(items[::2], items[1::2]):
+            receipt = quote(base, picks)
+            if receipt:
+                cost, _ = receipt
+                score = sum(values[p.command] for p in picks)
+                d = expected.setdefault(key(picks), {})
+                d[cost] = max(score, d.get(cost, score))
+        actual = {}
+        for cost, score, picks in front:
+            self.assertEqual(quote(base, picks)[0], cost)
+            actual.setdefault(key(picks), []).append((cost, score))
+        self.assertEqual(actual.keys(), expected.keys())
+        for k, options in expected.items():
+            best = float("-inf")
+            points = []
+            for cost, score in sorted(options.items()):
+                if score > best:
+                    best = score
+                    points.append((cost, score))
+            self.assertEqual(actual[k], points)
+
     def test_both_hosts_leave_before_choosing_new_pieces(self):
         base = [
             dict(slotType=s, itemId=i, uniqueEquipped=True)
