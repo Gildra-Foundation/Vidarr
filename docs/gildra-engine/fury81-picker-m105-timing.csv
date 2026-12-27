@@ -1,0 +1,3 @@
+mode,receipts,screened,forced,confirmed,archives,metadata,equipped,make_receipts,screen,confirm,total_s,cpu_s,peak_mib
+native,1246,960,0,46,9.0656,7.7771,3.4235,11.5979,42.7242,203.8198,278.8661,277.9706,704.11
+hybrid,1246,960,0,46,83.6741,84.5045,30.8075,96.3435,51.7201,535.4235,883.2222,318.3568,673.32
