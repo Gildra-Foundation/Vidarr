@@ -46,3 +46,15 @@ python3 -m retail_search.fury81_picker_report "$D/native" "$D/hybrid" "$D"
 python3 -m retail_search.fury81_darkness "$W" "$B" "$D"
 python3 -m unittest retail_search.test_fury81_picker retail_search.test_fury81_picker_report
 ```
+
+## Отдельная проверка расширенного пула
+
+[Режим расширения](../../apps/web/scripts/verify-auction-fury81.mjs) позволяет в одном слоте взять любой из разрешённых лотов выше надетого уровня. Остальные слоты сохраняют исходные варианты. Все прежние чеки остались, каждый из 780 лотов участвовал как минимум в одной одиночной покупке. Прежде в чеках встречался 91 лот, если считать повтор в другом снимке отдельно. После проверки совместимости, наличия и суммарной стоимости получилось [36 130 чеков](fury81-challengers-m105-markets.csv), 16 240 разных команд и 8 886 различных наборов входных характеристик. Число наборов учитывает одинаковые масла на неизменных руках всех вариантов. Аудит входов не выявил дополнительных неподдержанных эффектов. SHA-256 чеков `69c4a02cde7fd2e0ceb587ebe38cbd4d8c78bef9b6eac93d2a8fa8c1a5024e3d`.
+
+В расширении проверены только покупки и характеристики. Бои и подтверждения расширенного пула не запускались. Следующий шаг — применить к нему детерминированные формулы первичного отбора и проверить лидеров отдельно. Команды для аудита после основного опыта выполняются из `standalone`.
+
+```bash
+export GILDRA_GEAR_WASM="$W/market-wasm/gear.wasm"
+(cd ../apps/web && node --experimental-transform-types --no-warnings --import ./tests/auction/resolve.mjs scripts/verify-auction-fury81.mjs "$D/native" --challengers) > "$D/challengers.jsonl"
+python3 -m retail_search.fury81_challenger_report "$D/native" "$D/challengers.jsonl" "$D"
+```
