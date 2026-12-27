@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from .fury_build import Native
 import time
 from .fury_rank import run as rank
 from .fury_combinations import singletons
@@ -72,7 +73,7 @@ def main(root, out, exe, workers, legacy=False):
         750,
         workers,
         181003,
-        squish=not legacy,
+        version=Native.ARCHIVE if legacy else Native.DROPS,
         commands=[r["commands"] for rows in groups.values() for r in rows[:5]],
     )
     with (out / "confirm.jsonl").open() as f:

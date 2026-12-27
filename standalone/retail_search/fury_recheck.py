@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from .fury_build import Native
 from .fury_confirm import run
 from .fury_screen import offers
 
@@ -42,5 +43,5 @@ if __name__ == "__main__":
         191009,
         commands=affected(a.root),
         filename="recheck.jsonl",
-        squish=True,
+        version=Native.DROPS,
     )

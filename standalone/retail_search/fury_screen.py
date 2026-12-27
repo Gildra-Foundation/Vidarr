@@ -11,10 +11,8 @@ import subprocess
 import tempfile
 import time
 from .market_effects import digest
-from .market_thresholds import BUILD
+from .fury_build import Native
 from .ring_replay import encode
-
-SQUISH_BUILD = "acde947464cb307004c8e58128a89e513e02bdbc7c16bb2eef3756854e758771"
 
 
 def offers(folder, stream):
@@ -47,15 +45,14 @@ def offers(folder, stream):
                 yield f"{slot}={value}", [realm, key, lot, raw, item, lost, gained]
 
 
-def run(binary, actor, output, jobs, n, seed, workers, *, squish=False):
-    build = SQUISH_BUILD if squish else BUILD
-    if digest(binary) != build:
-        raise ValueError("wrong binary")
+def run(binary, actor, output, jobs, n, seed, workers, *, version=Native.ARCHIVE):
+    build = version.verify(binary)
+    paired = version != Native.ARCHIVE
     args = json.loads((actor / "plans.json").read_bytes())["args"][1:]
     args = [
         {
             "iterations=100": f"iterations={n+1}",
-            "deterministic=1": "deterministic=1" if squish else "deterministic=0",
+            "deterministic=1": "deterministic=1" if paired else "deterministic=0",
         }.get(x, x)
         for x in args
     ]
@@ -80,7 +77,7 @@ def run(binary, actor, output, jobs, n, seed, workers, *, squish=False):
     # In deterministic mode sim_t::reset() replaces the reported seed on each
     # iteration. Check it against a separate baseline with the same input seed.
     expected_seed = seed
-    if squish:
+    if paired:
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run(
                 [binary, *header[:-1]],
@@ -106,7 +103,7 @@ def run(binary, actor, output, jobs, n, seed, workers, *, squish=False):
             if [tuple(r[0]) for r in values] != rows or any(
                 not 0 < r[1] < math.inf
                 or not 0 < r[2] < math.inf
-                or (squish and r[2] != expected_dps)
+                or (paired and r[2] != expected_dps)
                 for r in values
             ):
                 raise ValueError("invalid cached profileset")
@@ -120,7 +117,7 @@ def run(binary, actor, output, jobs, n, seed, workers, *, squish=False):
                 capture_output=True,
                 timeout=300,
                 env=dict(
-                    os.environ, GILDRA_SIMC_BATCH_SINGLE_INIT="1" if squish else "0"
+                    os.environ, GILDRA_SIMC_BATCH_SINGLE_INIT="1" if paired else "0"
                 ),
             )
             if result.returncode or not (Path(tmp) / "report.json").exists():
@@ -134,7 +131,7 @@ def run(binary, actor, output, jobs, n, seed, workers, *, squish=False):
         if (
             base["count"] != n
             or sim["options"]["seed"] != expected_seed
-            or (squish and base["mean"] != expected_dps)
+            or (paired and base["mean"] != expected_dps)
             or len(data) != len(rows)
         ):
             raise ValueError("unexpected sample")
@@ -187,5 +184,5 @@ if __name__ == "__main__":
         a.n,
         a.seed,
         a.workers,
-        squish=a.squish,
+        version=Native.DROPS if a.squish else Native.ARCHIVE,
     )

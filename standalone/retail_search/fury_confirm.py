@@ -7,9 +7,8 @@ import json
 import re
 import time
 from .fury_verify import results, shortlist, singletons
-from .market_thresholds import BUILD, digest
 from .legacy_effect import simulate
-from .fury_screen import SQUISH_BUILD
+from .fury_build import Native
 
 
 def contenders(out):
@@ -53,11 +52,10 @@ def run(
     *,
     commands=None,
     filename="confirm.jsonl",
-    squish=False,
+    version=Native.ARCHIVE,
 ):
-    binary = root / ("m69/scoped/engine/simc" if squish else "m51/simc/engine/simc")
-    if digest(binary) != (SQUISH_BUILD if squish else BUILD):
-        raise ValueError("unexpected binary")
+    binary = version.executable(root)
+    version.verify(binary)
     actors, spec, args = settings(root)
     jobs = {(): None}
     if commands is not None:

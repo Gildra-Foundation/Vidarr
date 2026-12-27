@@ -8,7 +8,9 @@ from .fury_confirm import settings
 from .fury_rank import SQUISH_ANSWERS
 from .fury_recheck import affected
 from .fury_report import write, confirmed
-from .fury_screen import SQUISH_BUILD, digest, offers
+from .fury_screen import offers
+from .market_effects import digest
+from .fury_build import Native
 from .fury_slot_combat import OIL
 from .legacy_effect import simulate
 
@@ -68,9 +70,8 @@ def audit(root, ledger):
             (int(r["realm"]), int(r["auction"])): r for r in csv.DictReader(source)
         }
     controls = allocations(root)
-    binary = root / "m69/scoped/engine/simc"
-    if digest(binary) != SQUISH_BUILD:
-        raise ValueError("unverified SimC")
+    binary = Native.DROPS.executable(root)
+    Native.DROPS.verify(binary)
     actors, spec, args = settings(root)
     for command, (realm, key, lot, slot, item, *_) in offers(
         root / "m49/catalog", root / "m62/staged/rust.jsonl"

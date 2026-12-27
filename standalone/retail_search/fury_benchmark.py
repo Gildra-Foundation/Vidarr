@@ -8,6 +8,7 @@ These are stage benchmarks on prepared data, not full gear search timings.
 import argparse
 import json
 from pathlib import Path
+from .fury_build import Native
 import subprocess
 import sys
 import time
@@ -23,14 +24,14 @@ def reference(root, out, workers):
     start = time.monotonic()
     jobs = list(offers(root / "m49/catalog", root / "m62/staged/rust.jsonl"))
     screen(
-        root / "m69/scoped/engine/simc",
+        Native.DROPS.executable(root),
         root / "m52/actors/fury-warrior",
         out / "screen",
         ([s] for s, _ in jobs),
         20,
         207121,
         workers,
-        squish=True,
+        version=Native.DROPS,
     )
     native = results(out / "screen")
     if set(native) != {(s,) for s, _ in jobs}:
@@ -52,7 +53,7 @@ def reference(root, out, workers):
         workers,
         181003,
         commands=[r["commands"] for rows in groups.values() for r in rows[:5]],
-        squish=True,
+        version=Native.DROPS,
     )
     with (out / "confirm.jsonl").open() as f:
         report = list(decisions(groups, list(map(json.loads, f))))

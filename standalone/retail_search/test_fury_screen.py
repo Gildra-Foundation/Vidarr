@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from .fury_build import Native
 import tempfile
 import unittest
 from .fury_screen import offers
@@ -70,7 +71,14 @@ class FuryScreen(unittest.TestCase):
                 rank(None, self.root, out, 20, 1, squish=True)
         with self.assertRaisesRegex(ValueError, "wrong binary"):
             screen(
-                self.root / "m69/answers.txt", self.root, out, [], 20, 1, 1, squish=True
+                self.root / "m69/answers.txt",
+                self.root,
+                out,
+                [],
+                20,
+                1,
+                1,
+                version=Native.DROPS,
             )
 
     def test_weapon_budget_includes_oil_and_both_rolls(self):
