@@ -1,4 +1,4 @@
-use retail_combat::expression::Expression;
+use retail_formulas::expression::Expression;
 use std::collections::HashMap;
 #[test]
 fn syntax_coverage() {

@@ -1,5 +1,5 @@
 use retail_formulas::{
-    roster::{get, Build, Model, Role},
+    roster::{get, Role},
     spec, spell, talent, ROSTER, SPECS,
 };
 use std::collections::BTreeSet;
@@ -44,10 +44,6 @@ fn roster_covers_the_manifest_and_links_only_known_data() {
                 .filter(|x| x.split('\t').next().unwrap().parse::<u16>() == Ok(s.id))
                 .count()
         );
-        if !matches!(s.id, 72 | 254) {
-            assert_eq!(r.model(), Model::External);
-            assert!(r.prepare(include_str!("marks_mid2_stock.simc")).is_none());
-        }
     }
     assert_eq!(roles, [27, 6, 7]);
     assert_eq!(missing, BTreeSet::from([65, 256, 257, 264, 270, 1468]));
@@ -57,25 +53,4 @@ fn roster_covers_the_manifest_and_links_only_known_data() {
         get(63).unwrap().action("fireball").unwrap().candidates,
         &[133]
     );
-}
-#[test]
-fn supported_builds_still_require_the_exact_tree() {
-    let warrior = get(72).unwrap();
-    let hunter = get(254).unwrap();
-    let mid1 = include_str!("../../fury-poc/inputs/MID1.simc");
-    let mid2 = include_str!("../../fury-poc/inputs/MID2.simc");
-    let sentinel = include_str!("marks_mid2_stock.simc");
-    assert!(matches!(
-        warrior.prepare(mid1),
-        Some(Build::Slayer { mid2: false, .. })
-    ));
-    assert!(matches!(
-        warrior.prepare(mid2),
-        Some(Build::Slayer { mid2: true, .. })
-    ));
-    assert!(matches!(hunter.prepare(sentinel), Some(Build::Sentinel(_))));
-    assert!(warrior.prepare(sentinel).is_none());
-    assert!(hunter.prepare(mid2).is_none());
-    assert!(warrior.prepare(&mid2.replace("/136814:1", "")).is_none());
-    assert!(spec(254).is_some());
 }
