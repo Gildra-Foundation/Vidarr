@@ -31,7 +31,7 @@ pub struct Balance {
 #[derive(Clone, Copy)]
 pub struct RageRules {
     cap: Rage,
-    generator_factor: f64,
+    pub(super) generator_factor: f64,
     improved_whirlwind: bool,
 }
 
