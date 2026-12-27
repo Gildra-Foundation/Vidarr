@@ -97,3 +97,25 @@ class ExactPairs(TestCase):
         self.assertEqual(best, (x, y))
         with self.assertRaises(ValueError):
             list(pairs(self.exe, base, [x, replace(y, lots=x.lots)]))
+
+
+class PairReceipts(TestCase):
+    def test_native_receipt_must_match_the_actual_lots(self):
+        from hashlib import sha256
+        from .fury90_outfits import Outfit
+        from .fury90_pair_check import validate
+
+        x = Placement("a", "x", "", 2, ((2, 4),), {}, None)
+        y = Placement("b", "y", "", 3, ((3, 5),), {}, None)
+        plan = Outfit((x, y), (("a", "x", 4, 2), ("b", "y", 5, 3)))
+        raw = b"original order"
+        receipt = dict(receipt=sha256(raw).hexdigest(), index=2, levels=[2, 3], cost=5)
+        validate(plan, raw, receipt, 2)
+        for change in (
+            dict(index=1),
+            dict(cost=4),
+            dict(levels=[3, 2]),
+            dict(receipt="stale"),
+        ):
+            with self.assertRaises(ValueError):
+                validate(plan, raw, receipt | change, 2)
