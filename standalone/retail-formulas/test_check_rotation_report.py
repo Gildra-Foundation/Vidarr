@@ -94,6 +94,17 @@ def pair(profile, branch, hero, grid, step, execute=False):
     if execute:
         ref.update(execute_phase=1)
         sources["execute"] = 100
+    if execute and hero:
+        sources["lightning_strike_raging_blow"] = parts["lightning"] * 0.3
+        sources["lightning_strike_execute"] = parts["lightning"] * 0.3
+        pred.update(
+            executioner_uptime=0.6 if slayer else 0,
+            executioner_mean_stacks=1.5 if slayer else 0,
+            executioner_at_execute=1.6 if slayer else 0,
+            executioner_bonus_dps=4.5 if slayer else 0,
+            executioner_overflow_bound=0.004 if slayer else 0,
+        )
+        ref["simc_executioner_mean_stacks"] = 1.25 if slayer else 0
     for name, value in sources.items():
         ref[f"simc_{name}_dps"] = value
         ref[f"simc_{name}_per_s"] = 0.1 if value else 0.0
@@ -120,15 +131,15 @@ class Audit(unittest.TestCase):
         refs = {}
         for name, grid, step in runs:
             hero = name.startswith("heroes-")
-            execute = name.startswith("execute-")
+            execute = "execute-" in name
             rows = [
                 pair(p, b, hero, grid, step, execute)
                 for b in ("slayer", "thane")
                 for p in ("low", "high")
             ]
             self.tables[name] = [r for r, _ in rows]
-            if name in ("base-1.csv", "heroes-5.csv", "execute-1.csv"):
-                filename = name.split("-")[0] + "-reference.csv"
+            if name.endswith("-1.csv") or name == "heroes-5.csv":
+                filename = name.rsplit("-", 1)[0] + "-reference.csv"
                 # References may be reordered. Matching by row number would fail.
                 refs[filename] = [r for _, r in reversed(rows)]
         self.tables.update(refs)
@@ -216,6 +227,57 @@ class Audit(unittest.TestCase):
             write(self.manifest, bad)
             with self.assertRaises(ValueError):
                 audit(self.folder)
+
+    def test_combined_hero_execute_comparison(self):
+        self.populate(
+            [("heroes-execute-5.csv", "Five", 5), ("heroes-execute-1.csv", "One", 1)]
+        )
+        manifest = self.save()
+        result = audit(self.folder)
+        controls = result["controls"]["heroes-execute-1.csv"]
+        self.assertEqual(controls["reference"], "heroes-execute-reference.csv")
+        diff = controls["cases"]["low/slayer"]["executioner"]
+        self.assertAlmostEqual(diff["delta"]["uptime"], 0.1)
+        self.assertEqual(diff["delta"]["mean_stacks"], 0.25)
+        self.assertEqual(diff["model"]["bonus_dps"], 4.5)
+        self.assertNotIn("bonus_dps", diff["control"])
+        self.assertEqual(controls["cases"]["low/thane"]["components"]["lightning"], 0.0)
+        self.assertEqual(controls["cases"]["low/thane"]["components"]["execute"], 0.0)
+        self.assertEqual(result["execute_vs_one"]["heroes-execute-5.csv"]["mae_dps"], 4)
+        manifest[-1]["file"] = "execute-reference.csv"
+        write(self.manifest, manifest)
+        with self.assertRaisesRegex(ValueError, "invalid file"):
+            audit(self.folder)
+
+    def test_combined_hero_execute_inconsistencies(self):
+        first, other, ref = (
+            "heroes-execute-1.csv",
+            "heroes-execute-5.csv",
+            "heroes-execute-reference.csv",
+        )
+        self.populate([(other, "Five", 5), (first, "One", 1)])
+        self.reject_changes(
+            [
+                (first, dict(heroes=0), "hero mode"),
+                (first, dict(execute_phase=0), "execute phase"),
+                (other, dict(executioner_mean_stacks=0.5), "Executioner stacks"),
+                (first, dict(executioner_at_execute=5.1), "Executioner prediction"),
+                (first, dict(executioner_bonus_dps=200), "Executioner prediction"),
+                (
+                    other,
+                    dict(executioner_overflow_bound=1.01),
+                    "Executioner prediction",
+                ),
+                (ref, dict(simc_executioner_mean_stacks=1), "Executioner on Thane"),
+                (ref, dict(simc_lightning_strike_execute_dps=60), "reference damage"),
+                (
+                    ref,
+                    dict(simc_lightning_strike_execute_per_s=0.2),
+                    "Execute lightning",
+                ),
+                (ref, dict(simc_execute_dps=130), "reference damage"),
+            ]
+        )
 
     def test_weapon_phase_metadata_and_resource_balance(self):
         self.populate([("execute-1.csv", "One", 1)])

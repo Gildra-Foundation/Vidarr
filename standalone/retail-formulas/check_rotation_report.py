@@ -25,11 +25,14 @@ GRIDS = {
     "heroes-5.csv": "Five",
     "execute-5.csv": "Five",
     "execute-1.csv": "One",
+    "heroes-execute-5.csv": "Five",
+    "heroes-execute-1.csv": "One",
 }
 REFERENCES = {
     "base-reference.csv": "base-1.csv",
     "heroes-reference.csv": "heroes-5.csv",
     "execute-reference.csv": "execute-1.csv",
+    "heroes-execute-reference.csv": "heroes-execute-1.csv",
 }
 COMPONENTS = {
     "auto": ("auto_attack_mh", "auto_attack_oh"),
@@ -42,6 +45,7 @@ COMPONENTS = {
     "slayer": ("slayers_strike",),
 }
 HERO_ONLY = {"tc", "lightning", "slayer"}
+EXECUTIONER = ("uptime", "mean_stacks", "at_execute", "bonus_dps", "overflow_bound")
 DEFAULT = Path(__file__).resolve().parents[2] / "docs/gildra-engine/fury-rotation"
 
 
@@ -65,13 +69,20 @@ def number(text, label):
     return value
 
 
+def series(filename):
+    # Base and heroes are one bundle. Each Execute variant is measured
+    # independently, with both grid sizes complete before verification.
+    return filename.rsplit("-", 1)[0] if "execute-" in filename else "standard"
+
+
 def manifest(folder):
     columns = {"file", "seconds", "max_rss_kib", "sha256"}
     measurements = {}
     data = (folder / "measurements.csv").read_bytes()
     entries = list(rows(data, "measurements", columns))
-    execute = any(row["file"].startswith("execute-") for row in entries)
-    files = {f for f in (*GRIDS, *REFERENCES) if f.startswith("execute-") == execute}
+    require(entries, "empty measurements")
+    group = series(entries[0]["file"])
+    files = {f for f in (*GRIDS, *REFERENCES) if series(f) == group}
     predictions = files & GRIDS.keys()
     for row in entries:
         name = row["file"]
@@ -96,6 +107,11 @@ def schema(reference, heroes, sources):
         keys.add("execute_phase")
         if not reference:
             keys.add("execute_spend")
+        if heroes:
+            if reference:
+                keys.add("simc_executioner_mean_stacks")
+            else:
+                keys.update(f"executioner_{k}" for k in EXECUTIONER)
     if not reference:
         keys.update(
             "heroes grid states links residual enrage idle generated refunded spent wasted".split()
@@ -138,10 +154,41 @@ def check_rage(r, label):
     require(abs(r["refunded"] - 0.02 * rampage) <= 5.3e-9, f"{label} rage refund")
 
 
+def executioner(r, label, reference, slayer):
+    if reference:
+        values = dict(
+            uptime=r["simc_executioner_fraction"],
+            mean_stacks=r["simc_executioner_mean_stacks"],
+        )
+    else:
+        values = {k: r[f"executioner_{k}"] for k in EXECUTIONER}
+    if not slayer:
+        require(not any(values.values()), f"{label} Executioner on Thane")
+        return values
+    uptime = values["uptime"]
+    require(
+        0 < uptime <= 1
+        and uptime - 1e-8 <= values["mean_stacks"] <= 5 * uptime + 3.01e-8,
+        f"{label} Executioner stacks",
+    )
+    if not reference:
+        # The bonus is already in execute_dps. The overflow bound is on
+        # probability per decision, never an error bound on predicted DPS.
+        require(
+            0 < values["at_execute"] <= 5
+            and 0 < values["bonus_dps"] < r["execute_dps"]
+            and values["overflow_bound"] <= 1,
+            f"{label} Executioner prediction",
+        )
+    return values
+
+
 def cases(name, data, weapon_bins=1):
     heroes = name.startswith("heroes-")
-    execute = name.startswith("execute-")
+    execute = "execute-" in name
     sources = {**COMPONENTS, "execute": ("execute",)} if execute else COMPONENTS
+    if heroes and execute:
+        sources["lightning"] += ("lightning_strike_execute",)
     reference = name in REFERENCES
     found = {}
     columns = schema(reference, heroes, sources)
@@ -223,6 +270,17 @@ def cases(name, data, weapon_bins=1):
         found[pair] = dict(
             dps=r["dps"], total=r.get("simc_dps", r["dps"]), parts=components
         )
+        if heroes and execute:
+            found[pair]["executioner"] = executioner(
+                r, label, reference, pair[1] == "slayer"
+            )
+            if reference and pair[1] == "thane":
+                require(
+                    r["simc_lightning_strike_execute_dps"] > 0
+                    and r["simc_lightning_strike_execute_per_s"]
+                    <= r["simc_execute_per_s"],
+                    f"{label} Execute lightning",
+                )
     require(found.keys() == set(CASES), f"{name} incomplete pairs")
     return found
 
@@ -232,11 +290,19 @@ def differences(predicted, baseline):
     for pair in CASES:
         left, right = predicted[pair], baseline[pair]
         delta = left["dps"] - right["total"]
-        result["/".join(pair)] = dict(
+        case = dict(
             dps=delta,
             pct=100 * delta / right["total"],
             components={k: left["parts"][k] - right["parts"][k] for k in left["parts"]},
         )
+        if "executioner" in left and pair[1] == "slayer":
+            model, control = left["executioner"], right["executioner"]
+            case["executioner"] = dict(
+                model=model,
+                control=control,
+                delta={k: model[k] - control[k] for k in control},
+            )
+        result["/".join(pair)] = case
     return result
 
 
@@ -278,8 +344,9 @@ def audit(folder):
     report = dict(
         measurements=measurements, controls=comparisons, overall=summarize(combined)
     )
-    if "execute-1.csv" in groups:
-        key, baseline, names = "execute_vs_one", "execute-1.csv", ("execute-5.csv",)
+    group = series(next(iter(groups)))
+    if group != "standard":
+        key, baseline, names = "execute_vs_one", f"{group}-1.csv", (f"{group}-5.csv",)
     else:
         key, baseline = "base_vs_exact", "base-exact.csv"
         names = ("base-1.csv", "base-2.csv", "base-5.csv")
@@ -316,6 +383,21 @@ def show(report):
             print(
                 f"{name+' '+key:<27} {case['pct']:+10.6f}% {case['dps']:+9.3f}",
                 *(f"{v:+9.3f}" for v in case["components"].values()),
+            )
+    if "heroes-execute-1.csv" in controls:
+        print(
+            "Executioner у Slayer. Для времени действия и среднего числа стаков указаны модель и SimC."
+        )
+        for key, case in controls["heroes-execute-1.csv"]["cases"].items():
+            if "executioner" not in case:
+                continue
+            stacks = case["executioner"]
+            m, c = stacks["model"], stacks["control"]
+            print(
+                f"{key}  время {m['uptime']:.3%} / {c['uptime']:.3%}  "
+                f"стаки {m['mean_stacks']:.5f} / {c['mean_stacks']:.5f}  "
+                f"модель при Execute {m['at_execute']:.5f}  вклад {m['bonus_dps']:.3f} DPS  "
+                f"вероятность переполнения за решение ≤ {m['overflow_bound']:.4g}"
             )
     if execute:
         print("Execute, шаг 5 относительно 1, среднее и пиковое абсолютное расхождение")
