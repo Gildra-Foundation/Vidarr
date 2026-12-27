@@ -57,12 +57,15 @@ class GemProbePages(TestCase):
         from unittest.mock import patch
         from . import fury90_gems_probe as runner
 
+        from concurrent.futures import ThreadPoolExecutor
+
+        pool = self.enterContext(ThreadPoolExecutor(max_workers=2))
         choices = list(range(230))
 
         with patch.object(
             runner, "probe", side_effect=lambda *args: iter(args[-1])
         ) as probe, patch.object(runner, "verify") as verify:
-            runner.check(None, None, None, {}, choices, workers=2)
+            runner.check(None, None, None, {}, choices, map_pages=pool.map)
             self.assertEqual(
                 sorted(len(call.args[-1]) for call in probe.call_args_list),
                 [38, 48, 48, 48, 48],
@@ -76,4 +79,4 @@ class GemProbePages(TestCase):
             )
             probe.side_effect = lambda *args: iter(args[-1][1:])
             with self.assertRaises(ValueError):
-                runner.check(None, None, None, {}, choices, workers=2)
+                runner.check(None, None, None, {}, choices, map_pages=pool.map)

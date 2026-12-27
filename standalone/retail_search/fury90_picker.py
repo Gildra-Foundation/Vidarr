@@ -155,7 +155,7 @@ def native(root, out, jobs, workers, bare):
     return ratios(singles, initial) | ratios(extra, result)
 
 
-def run(root, out, exe, workers, bare, balance=False):
+def run(root, out, exe, workers, bare, balance=False, *, overlap=False):
     if workers < 1 or (exe and bare) or (balance and not exe):
         raise ValueError("workers or mode")
     start = perf_counter()
@@ -183,7 +183,9 @@ def run(root, out, exe, workers, bare, balance=False):
     selected = flatten(finalists)
     rank = perf_counter()
     print("confirming", len(selected), rank - mid, flush=True)
-    scores = confirm(root, out / "final", selected, 750, FINAL_SEED, workers)
+    scores = confirm(
+        root, out / "final", selected, 750, FINAL_SEED, workers, overlap=overlap
+    )
     final = ratios(selected, scores)
     with (out / "choices.jsonl").open("x") as f:
         for scope, rows in finalists.items():

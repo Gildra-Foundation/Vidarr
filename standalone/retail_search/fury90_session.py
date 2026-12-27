@@ -2,7 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import json
 from pathlib import Path
 import selectors
@@ -28,7 +28,7 @@ def exchange(proc, stage, timeout=180):
 
 
 @contextmanager
-def auctions(out):
+def auctions(out, parallel=0):
     command = [
         "node",
         "--experimental-transform-types",
@@ -38,6 +38,8 @@ def auctions(out):
         "scripts/session-auction-fury90.mjs",
         out,
     ]
+    if parallel:
+        command.extend(["--parallel", str(parallel)])
     with subprocess.Popen(
         command, text=True, cwd=WEB, stdin=subprocess.PIPE, stdout=subprocess.PIPE
     ) as proc:
@@ -52,7 +54,7 @@ def auctions(out):
                 proc.kill()
 
 
-def run(root, out, allocations, exe=None, workers=6):
+def run(root, out, allocations, exe=None, workers=6, parallel=False):
     if workers < 2:
         raise ValueError("two or more workers required")
     start = perf_counter()
@@ -62,7 +64,8 @@ def run(root, out, allocations, exe=None, workers=6):
     target.symlink_to(Native.ENCHANTS.executable(root).resolve(strict=True))
     market = out / "m82/market"
     market.mkdir(parents=True)
-    durations = dict(mode="session" if exe else "session-native", workers=workers)
+    label = "parallel" if parallel else "session"
+    durations = dict(mode=label if exe else label + "-native", workers=workers)
 
     def stage(key, task, *args, **kwargs):
         t = perf_counter()
@@ -70,7 +73,7 @@ def run(root, out, allocations, exe=None, workers=6):
         durations[key] = perf_counter() - t
         print(key, durations[key], flush=True)
 
-    with auctions(out) as proc:
+    with auctions(out, min(4, workers) if parallel else 0) as proc:
         durations["read_s"] = perf_counter() - start
         print("read_s", durations["read_s"], flush=True)
 
@@ -78,7 +81,12 @@ def run(root, out, allocations, exe=None, workers=6):
             exchange(proc, "catalog")
             return (folder / "catalog.json").read_bytes()
 
-        with ThreadPoolExecutor(max_workers=1) as pool:
+        # Each probe runs one single-threaded SimC process per page. When
+        # parallel, both streams share a queue instead of reserving idle slots.
+        executor = (
+            ThreadPoolExecutor(max_workers=workers) if parallel else nullcontext()
+        )
+        with executor as pages, ThreadPoolExecutor(max_workers=1) as pool:
             jewelry = pool.submit(
                 stage,
                 "jewelry_parallel_s",
@@ -86,8 +94,11 @@ def run(root, out, allocations, exe=None, workers=6):
                 out,
                 out / "gem-coverage.csv",
                 fetch_catalog=fetch,
+                map_pages=pages.map if parallel else map,
             )
-            stage("stats_s", probe, root, market, workers - 1, allocations)
+            stage(
+                "stats_s", probe, root, market, workers - 1, allocations, executor=pages
+            )
             stage("diagnostics_s", ownership, market)
             jewelry.result()
         stage("select_s", exchange, proc, "select")
@@ -101,6 +112,7 @@ def run(root, out, allocations, exe=None, workers=6):
             workers,
             None,
             balance=bool(exe),
+            overlap=parallel,
         )
         durations["to_choice_s"] = perf_counter() - start
         stage("receipts_s", exchange, proc, "verify")
@@ -116,4 +128,9 @@ if __name__ == "__main__":
     p.add_argument("--allocations", type=Path, required=True)
     p.add_argument("--exe", type=Path, help="Rust hybrid, omit for all-native combat")
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument(
+        "--parallel",
+        action="store_true",
+        help="overlap independent snapshots, native probes and finalists",
+    )
     run(**vars(p.parse_args()))

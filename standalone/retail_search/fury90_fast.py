@@ -1,6 +1,7 @@
 """Resolve static auction items locally. Ask M70 for effects and uncovered cases."""
 
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -34,10 +35,12 @@ FIELDS = (
 )
 
 
-def reference_rows(binary, requests, workers):
+def reference_rows(binary, requests, workers, executor=None):
     template = archive()[0].split("\n", 1)[1]
     pages = [requests[i : i + 64] for i in range(0, len(requests), 64)]
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with (
+        nullcontext(executor) if executor else ThreadPoolExecutor(max_workers=workers)
+    ) as pool:
         for page in pool.map(lambda rows: batch(binary, template, rows), pages):
             yield from page
 
@@ -63,7 +66,7 @@ def merge(requests, static, probed):
         raise ValueError("extra probe")
 
 
-def probe(root, folder, workers, exe):
+def probe(root, folder, workers, exe, *, executor=None):
     from .fury90_allocations import resolve
 
     binary = Native.ENCHANTS.executable(root)
@@ -74,7 +77,9 @@ def probe(root, folder, workers, exe):
     print("static", len(static) - len(missing), "native", len(missing), flush=True)
     tmp = folder / "metadata.tmp"
     with tmp.open("x") as f:
-        for row in merge(requests, static, reference_rows(binary, missing, workers)):
+        for row in merge(
+            requests, static, reference_rows(binary, missing, workers, executor)
+        ):
             print(json.dumps(row, separators=(",", ":")), file=f)
     tmp.replace(folder / "metadata.jsonl")
 

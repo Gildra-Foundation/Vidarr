@@ -46,3 +46,17 @@ class AuctionProtocol(TestCase):
         with TemporaryDirectory() as folder:
             with self.assertRaises(FileExistsError):
                 session.run(None, Path(folder), None)
+
+    def test_external_queue_remains_available_after_item_probes(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from . import fury90_fast as fast
+
+        requests = list(range(308))
+        with ThreadPoolExecutor(max_workers=2) as pool, patch.object(
+            fast, "batch", side_effect=lambda binary, template, page: page
+        ) as native:
+            self.assertEqual(
+                list(fast.reference_rows(None, requests, 1, pool)), requests
+            )
+            self.assertEqual(native.call_count, 5)
+            self.assertEqual(pool.submit(sum, requests).result(), sum(requests))
