@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { createReadStream, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
+import { validAuctionWeapon } from "../lib/wow/auctionItemVariant.ts";
 import { createExactCommodityPriceCache } from "../lib/wow/auctionGearCost.ts";
 import { budgetCopper, enhancementOptions, furyReceiptChecker, replay } from "./replay-auction-fury-receipts.mjs";
 
@@ -60,12 +61,17 @@ export function correctedVariant(v, fields) {
   let weapon;
   if (v.itemClassId === 2) {
     const [minDamage, maxDamage, speedSeconds, dps, combatDps] = fields.slice(54, 59).map(Number);
-    assert.equal(speedSeconds, v.weapon.speedSeconds);
+    weapon = { minDamage, maxDamage, speedSeconds, dps, combatDps };
+    assert.ok(validAuctionWeapon(weapon), "invalid Rust weapon");
     assert.ok(combatDps > 0 && Number.isFinite(combatDps));
     assert.equal(dps, (minDamage + maxDamage) / (2 * speedSeconds));
-    if (changed) assert.ok(dps < v.weapon.dps, "stale weapon damage");
-    else assert.deepEqual({ minDamage, maxDamage, speedSeconds, dps }, v.weapon);
-    weapon = { minDamage, maxDamage, speedSeconds, dps, combatDps };
+    // M49 omitted a zero tooltip range. At level one the unrounded
+    // combat budget can be positive while both displayed damages round to zero.
+    if (!v.weapon) assert.ok(itemLevel === 1 && maxDamage === 0, "missing native weapon");
+    else if (changed) {
+      assert.equal(speedSeconds, v.weapon.speedSeconds);
+      assert.ok(dps < v.weapon.dps, "stale weapon damage");
+    } else assert.deepEqual({ minDamage, maxDamage, speedSeconds, dps }, v.weapon);
   }
   // Old named tooltip stats must never travel with a corrected level.
   return { ...v, itemLevel, appliedStatsV1, weapon, stats: undefined };

@@ -147,3 +147,14 @@ test("export only newly eligible, fully revalidated commands and reject conflict
     /stale price/,
   );
 });
+
+test("only recover omitted weapon damage for verified level-one rounded zero ranges", () => {
+  const { v, fields } = weapon();
+  const next = { ...v, change: { bonusIds: [] }, itemLevel: 1, weapon: undefined };
+  fields[1] = "1";
+  fields.splice(8, 46, ...v.appliedStatsV1.map(String));
+  fields.splice(54, 5, "0", "0", "1.8", "0", "0.20182");
+  assert.equal(correctedVariant(next, fields).weapon.dps, 0);
+  assert.throws(() => correctedVariant(next, fields.with(58, "1")), /invalid Rust weapon/);
+  assert.throws(() => correctedVariant({ ...next, itemLevel: 2 }, fields.with(1, "2")), /missing native weapon/);
+});
