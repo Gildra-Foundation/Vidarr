@@ -25,6 +25,7 @@ pub(super) struct Wild {
     pub cooldown: Ms,
 }
 pub(super) struct Plan {
+    bloodlust: Option<(crate::raid::Bloodlust, usize)>,
     pub wild: Option<Wild>,
     rates: [f64; 4],
     pub duration: Option<Ms>,
@@ -38,7 +39,49 @@ pub(super) struct Plan {
     pub enchant_offset: usize,
 }
 
+fn factory(
+    weapons: [Weapon; 2],
+    rates: [f64; 4],
+    build: &crate::fury::Fury,
+) -> impl Fn(f64) -> Clock + '_ {
+    let stance = if build.entry(134031).is_some() {
+        1. + super::super::super::raw(386196, 6) / 100.
+    } else {
+        1.
+    };
+    let bt = spell(23881).unwrap().timing;
+    let rb = spell(85288).unwrap().timing;
+    move |rate: f64| {
+        let interval = |ms: Ms| (ms as f64 / rate) as Ms;
+        Clock {
+            multiplier: rate.recip(),
+            swings: rates.map(|r| weapons.map(|w| (w.speed_ms as f64 / (rate * stance * r)) as Ms)),
+            gcd: interval(bt.gcd_ms.unwrap()).max(750),
+            bt: interval(bt.cooldown_ms.unwrap()),
+            rb: interval(rb.charges.unwrap().recharge_ms),
+            execute: execute::Clock::prepare(rate, build),
+        }
+    }
+}
+
 impl Plan {
+    /// Append the hasted block only once all equipment combinations exist.
+    pub(super) fn add_bloodlust(
+        &mut self,
+        b: crate::raid::Bloodlust,
+        weapons: [Weapon; 2],
+        build: &crate::fury::Fury,
+    ) {
+        let offset = self.clocks.len();
+        let make_clock = factory(weapons, self.rates, build);
+        self.clocks.reserve(offset);
+        for i in 0..offset {
+            let rate = self.clocks[i].multiplier.recip() * b.factor;
+            self.clocks.push(make_clock(rate));
+        }
+        self.bloodlust = Some((b, offset));
+    }
+
     pub fn prepare(
         stats: CombatStats,
         weapons: [Weapon; 2],
@@ -51,11 +94,6 @@ impl Plan {
             damage: 1. + super::super::super::raw(1265560, 2) / 100.,
             speed: 1. + super::super::super::raw(1265560, 1) / 100.,
         });
-        let stance = if has(134031) {
-            1. + super::super::super::raw(386196, 6) / 100.
-        } else {
-            1.
-        };
         let wild = has(112224).then(|| Wild {
             duration: super::super::duration(392778),
             cooldown: spell(382946).unwrap().timing.internal_ms.unwrap(),
@@ -86,8 +124,7 @@ impl Plan {
             0
         };
         let mut clocks = Vec::new();
-        let bt = spell(23881).unwrap().timing;
-        let rb = spell(85288).unwrap().timing;
+        let make_clock = factory(weapons, rates, build);
         let per_stack = build.raw(112275, 1) / 100.;
         let factor = |id| 1. + super::super::super::raw(id, 1) / 100.;
         for eup in 0..=usize::from(duration.is_some()) {
@@ -97,21 +134,12 @@ impl Plan {
                         * (1. + per_stack * count as f64)
                         * if enr == 1 { factor(184362) } else { 1. }
                         * if eup == 1 { factor(1270731) } else { 1. };
-                    let interval = |ms: Ms| (ms as f64 / rate) as Ms;
-                    clocks.push(Clock {
-                        multiplier: rate.recip(),
-                        swings: rates.map(|r| {
-                            weapons.map(|w| (w.speed_ms as f64 / (rate * stance * r)) as Ms)
-                        }),
-                        gcd: interval(bt.gcd_ms.unwrap()).max(750),
-                        bt: interval(bt.cooldown_ms.unwrap()),
-                        rb: interval(rb.charges.unwrap().recharge_ms),
-                        execute: execute::Clock::prepare(rate, build),
-                    });
+                    clocks.push(make_clock(rate));
                 }
             }
         }
         Ok(Self {
+            bloodlust: None,
             duration,
             wild,
             rates,
@@ -130,6 +158,7 @@ pub(super) struct State {
     pub frenzy: Option<TimedStacks>,
     pub index: usize,
     pub armor: usize,
+    lust_event: Ms,
     pub ritual_end: Ms,
     pub enchant_end: Ms,
     pub enrage_end: Ms,
@@ -146,6 +175,9 @@ impl State {
             frenzy: plan.and_then(|p| p.frenzy).map(StackRule::start),
             index: 0,
             armor: 0,
+            lust_event: plan
+                .and_then(|p| p.bloodlust)
+                .map_or(Ms::MAX, |(b, _)| b.start()),
             ritual_end: Ms::MAX,
             enchant_end: Ms::MAX,
             enrage_end: Ms::MAX,
@@ -162,6 +194,7 @@ impl State {
     }
     pub fn next(&self) -> Ms {
         self.enrage_end
+            .min(self.lust_event)
             .min(self.ritual_end)
             .min(self.enchant_end)
             .min(self.euphoria_end)
@@ -229,7 +262,16 @@ impl Fighter<'_> {
         if state.enchant_end <= now {
             state.enchant_end = Ms::MAX;
         }
+        let lust = plan.bloodlust.map_or(0, |(b, offset)| {
+            state.lust_event = b.next_boundary(now).unwrap_or(Ms::MAX);
+            if b.active(now) {
+                offset
+            } else {
+                0
+            }
+        });
         let index = count
+            + lust
             + state.armor * plan.armor_offset
             + plan.ritual_offset * usize::from(state.ritual_end != Ms::MAX)
             + plan.enchant_offset * usize::from(state.enchant_end != Ms::MAX)
@@ -284,4 +326,49 @@ impl Fighter<'_> {
         }
         Ok(())
     }
+}
+
+#[test]
+fn delayed_lust_retimes_pending_attacks_without_losing_enrage() {
+    let slayer =
+        super::SlayerTalents::from_profile(include_str!("../../../../fury-poc/inputs/MID1.simc"))
+            .unwrap();
+    let plan = slayer
+        .prepare_with_raid(
+            CombatStats::probe(),
+            868.,
+            [Weapon {
+                speed_ms: 3600,
+                average: 335.5,
+            }; 2],
+            0.,
+            super::PlateSlots([1, 2, 3, 4, 5, 6, 7, 8]),
+            Default::default(),
+            crate::raid::Raid {
+                bloodlust: Some(crate::raid::Bloodlust::at(5000).unwrap()),
+            },
+        )
+        .unwrap();
+    let speed = plan.speed.as_ref().unwrap();
+    let mut actor = plan.start(1, 0);
+    actor.speed.enrage_end = 48_000;
+    actor.update_speed(4_999).unwrap();
+    let normal = actor.speed.index;
+    assert_ne!(normal, 0);
+    assert_eq!(actor.speed.next(), 5_000);
+    actor.swings = [5_000, 6_300];
+    actor.rotation.bt = 6_300;
+    actor.update_speed(5_000).unwrap();
+    assert_eq!(actor.speed.index, normal + speed.clocks.len() / 2);
+    assert_eq!(actor.speed.next(), 45_000);
+    assert_eq!(actor.swings[0], 5_000);
+    assert!(actor.swings[1].abs_diff(6_000) <= 1);
+    assert!(actor.rotation.bt.abs_diff(6_000) <= 1);
+    actor.swings = [46_000; 2];
+    actor.rotation.bt = 46_000;
+    actor.update_speed(45_000).unwrap();
+    assert_eq!(actor.speed.index, normal);
+    assert_eq!(actor.speed.next(), 48_000);
+    assert!(actor.swings[1].abs_diff(46_300) <= 1);
+    assert!(actor.rotation.bt.abs_diff(46_300) <= 1);
 }

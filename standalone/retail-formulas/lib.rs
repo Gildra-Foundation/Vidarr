@@ -12,6 +12,7 @@ pub mod market_set;
 pub mod market_stats;
 pub mod market_weapon;
 pub mod loadout;
+pub mod raid;
 pub mod ratings;
 pub mod response;
 pub mod roster;

@@ -138,6 +138,26 @@ impl SlayerTalents {
             },
         )
     }
+    pub fn prepare_with_raid(
+        &self,
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        armor: f64,
+        slots: PlateSlots,
+        effects: EquipmentEffects,
+        raid: crate::raid::Raid,
+    ) -> Result<RagePlan, Error> {
+        let mut plan = self.prepare_with_effects(stats, ap, weapons, armor, slots, effects)?;
+        if let Some(b) = raid.bloodlust {
+            plan.speed
+                .as_mut()
+                .ok_or(Error::Entry)?
+                .add_bloodlust(b, weapons, &self.build);
+        }
+        Ok(plan)
+    }
+
     pub fn prepare_with_effects(
         &self,
         stats: CombatStats,

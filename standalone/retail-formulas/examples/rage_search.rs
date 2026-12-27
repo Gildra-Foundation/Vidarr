@@ -19,6 +19,7 @@ fn prepare(
     talents: Option<&SlayerTalents>,
     execute: bool,
     native: bool,
+    raid: retail_formulas::raid::Raid,
 ) -> Result<RagePlan, retail_formulas::Error> {
     let [crit, haste, mastery, vers, mstr, mdps, ms, mavg, ostr, odps, os, oavg, added, armor] =
         *row;
@@ -45,7 +46,15 @@ fn prepare(
     ];
     if let Some(tree) = talents {
         if let Some((ids, effects)) = plate {
-            return tree.prepare_with_effects(stats, ap, weapons, armor, PlateSlots(ids), effects);
+            return tree.prepare_with_raid(
+                stats,
+                ap,
+                weapons,
+                armor,
+                PlateSlots(ids),
+                effects,
+                raid,
+            );
         }
         return tree.prepare_with_armor(stats, ap, weapons, armor);
     }
@@ -130,6 +139,14 @@ fn main() {
     let diagnostics = args.next_if(|a| a == "--contact-metrics").is_some();
     let details = args.next_if(|a| a == "--spell-dps").is_some();
     let area_probe = args.next_if(|arg| arg == "--area-probe").is_some();
+    let bloodlust = args.next_if(|arg| arg == "--bloodlust-ms").map(|_| {
+        let start = args
+            .next()
+            .expect("Missing Bloodlust activation time")
+            .parse()
+            .unwrap();
+        retail_formulas::raid::Bloodlust::at(start).unwrap()
+    });
     let mid2 = args.next_if(|a| a == "--mid2").is_some();
     let market = args.next_if(|arg| arg == "--market-effects").is_some();
     let trinkets = args.next_if(|arg| arg == "--trinket-effects").is_some();
@@ -137,6 +154,10 @@ fn main() {
     let rings = weapons || args.next_if(|arg| arg == "--gear-effects").is_some();
     let equipped = rings || args.next_if(|arg| arg == "--plate-effects").is_some();
     let plate = market || equipped || args.next_if(|arg| arg == "--plate-stats").is_some();
+    assert!(
+        bloodlust.is_none() || (plate && native),
+        "Bloodlust requires native plate inputs"
+    );
     let expanded = plate || args.next_if(|arg| arg == "--profile-stats").is_some();
     let mut race = ProbeRace::Human;
     let talents = if expanded || args.next_if(|arg| arg == "--talents").is_some() {
@@ -285,6 +306,7 @@ fn main() {
             talents.as_ref(),
             execute,
             native,
+            retail_formulas::raid::Raid { bloodlust },
         )
         .map_err(|_| retail_combat::Error::Unsupported)?;
         let plan = if let Some(yards) = approach {
