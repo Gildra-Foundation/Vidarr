@@ -27,6 +27,7 @@ def decisions(groups, checks):
         for r in rows[:5]:
             check = index[tuple(r["commands"])]
             slot, key, auction, price, item = r["parts"][0]
+            oil_warning = slot in ("MAIN_HAND", "OFF_HAND") and check["levels"][0] < 120
             finalists.append(
                 dict(
                     slot=slot,
@@ -35,6 +36,7 @@ def decisions(groups, checks):
                     auction=auction,
                     price=price,
                     level=check["levels"][0],
+                    oil_below_minimum=oil_warning,
                     dps=check["dps"],
                     se=check["se"],
                     gain_pp=100 * (check["dps"] / base - 1),
@@ -44,6 +46,8 @@ def decisions(groups, checks):
         best = finalists[0]
         if best["dps"] <= base:
             status = "keep_in_sample"
+        elif best["oil_below_minimum"]:
+            status = "verify_oil_eligibility"
         elif best["level"] > 344:
             status = "verify_above_control_level"
         else:
@@ -58,22 +62,27 @@ def decisions(groups, checks):
         )
 
 
-def main(root, out, exe, workers, legacy=False, *, m69=False):
-    if legacy and m69:
+def main(root, out, exe, workers, legacy=False, *, m69=False, m76=False):
+    if sum((legacy, m69, m76)) > 1:
         raise ValueError("select one historical revision")
     version = Native.ARCHIVE if legacy else (Native.DROPS if m69 else Native.ENCHANTS)
     version.verify(version.executable(root))
     start = time.monotonic()
-    rank(
-        exe,
-        root,
-        out,
-        20,
-        workers,
-        bloodlust=not legacy,
-        squish=not legacy,
-        native_raid=version == Native.ENCHANTS,
-    )
+    if version == Native.ENCHANTS and not m76:
+        from .fury_guard import run
+
+        run(root, out, exe, workers)
+    else:
+        rank(
+            exe,
+            root,
+            out,
+            20,
+            workers,
+            bloodlust=not legacy,
+            squish=not legacy,
+            native_raid=version == Native.ENCHANTS,
+        )
     groups = singletons(out / "rank.jsonl")
     if len(groups) != 7 or any(
         len({r["parts"][0][0] for r in rows}) != 16 for rows in groups.values()
@@ -107,5 +116,10 @@ if __name__ == "__main__":
     )
     p.add_argument(
         "--m69", action="store_true", help="reproduce M69 with Bloodlust only"
+    )
+    p.add_argument(
+        "--m76",
+        action="store_true",
+        help="measure the raw model without incoming effect fallback",
     )
     main(**vars(p.parse_args()))
