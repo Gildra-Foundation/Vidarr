@@ -158,3 +158,4 @@ pub mod rage;
 pub mod auto_attacks;
 pub mod rampage;
 pub mod sustain;
+pub mod priority;
