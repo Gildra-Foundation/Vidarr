@@ -2,7 +2,7 @@ use retail_formulas::{
     critical::CriticalDamage,
     fury::{
         equipped::Precombat,
-        execute::{Execute, ExecuteState},
+        execute::{Execute, ExecuteState, ExecutionerProc},
         rage::Rage,
         Fury,
     },
@@ -146,6 +146,103 @@ fn executioner_and_show_no_mercy_use_the_existing_stacks_on_both_hands() {
         );
     }
     assert_eq!(mercy.overwhelmed_added, 0);
+}
+
+#[test]
+fn executioner_duration_uses_deadly_focus_once_per_application() {
+    assert_eq!(fury(&[]).executioner_duration_ms(), Err(Error::Entry));
+    assert_eq!(fury(&[117411]).executioner_duration_ms(), Ok(12000));
+    assert_eq!(fury(&[117411, 136075]).executioner_duration_ms(), Ok(18000));
+}
+
+#[test]
+fn immediate_dominance_only_boosts_the_off_hand_and_stops_at_five() {
+    let f = fury(&[117411, 117417]);
+    let ordinary = attack(&[], ExecuteState::default());
+    for stacks in 0..=5 {
+        let state = ExecuteState {
+            executioner: stacks,
+            ..Default::default()
+        };
+        let cast = |proc| {
+            f.execute_with_proc(&stats(), WEAPONS, CriticalDamage::default(), state, proc)
+                .unwrap()
+        };
+        let delayed = cast(ExecutionerProc::Delayed);
+        assert_eq!(delayed.damage, cast(ExecutionerProc::None).damage);
+        let immediate = cast(ExecutionerProc::Immediate);
+        assert_eq!(immediate.damage[0], delayed.damage[0]);
+        let previous = 1. + 0.03 * f64::from(stacks);
+        let current = 1. + 0.03 * f64::from((stacks + 1).min(5));
+        close(immediate.damage[0], ordinary.damage[0] * previous);
+        close(delayed.damage[1], ordinary.damage[1] * previous);
+        close(immediate.damage[1], ordinary.damage[1] * current);
+        assert!(!immediate.consumes_sudden_death);
+        assert_eq!(
+            (
+                immediate.bladestorm_reduction_ms,
+                immediate.overwhelmed_added
+            ),
+            (0, 0)
+        );
+    }
+}
+
+#[test]
+fn zero_delay_can_cap_off_hand_crit_and_change_post_hit_onslaught() {
+    let f = fury(&[117411, 117381, 117417, 112301]);
+    let mut profile = stats();
+    profile.crit = 0.95;
+    let state = ExecuteState {
+        executioner: 1,
+        sudden_death: 1,
+        ..Default::default()
+    };
+    let cast = |proc| {
+        f.execute_with_proc(&profile, WEAPONS, CriticalDamage::default(), state, proc)
+            .unwrap()
+    };
+    let immediate = cast(ExecutionerProc::Immediate);
+    let delayed = cast(ExecutionerProc::Delayed);
+    let per_ap = 3.85268 * 1.22 * 1.08;
+    close(
+        immediate.damage[0],
+        1600. * per_ap * 1.03 * (1. + 0.98 * 1.03),
+    );
+    close(immediate.damage[1], 650. * per_ap * 1.06 * (1. + 1.06));
+    close(delayed.damage[1], 650. * per_ap * 1.03 * (1. + 0.98 * 1.03));
+    assert_eq!(
+        (
+            immediate.bladestorm_reduction_ms,
+            immediate.overwhelmed_added
+        ),
+        (10000, 2)
+    );
+    assert_eq!(
+        (delayed.bladestorm_reduction_ms, delayed.overwhelmed_added),
+        (5000, 1)
+    );
+}
+
+#[test]
+fn a_main_hand_proc_requires_dominance_and_a_missed_proc_cannot_force_sudden_death() {
+    let cast = |entries: &[u32], state, proc| {
+        fury(entries).execute_with_proc(&stats(), WEAPONS, CriticalDamage::default(), state, proc)
+    };
+    for proc in [ExecutionerProc::Delayed, ExecutionerProc::Immediate] {
+        assert_eq!(
+            cast(&[], ExecuteState::default(), proc).unwrap_err(),
+            Error::Entry
+        );
+    }
+    let state = ExecuteState {
+        imminent_demise_proc: true,
+        ..Default::default()
+    };
+    assert_eq!(
+        cast(&[117411, 117385, 112301], state, ExecutionerProc::None).unwrap_err(),
+        Error::Entry
+    );
 }
 
 #[test]

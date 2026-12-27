@@ -1,5 +1,5 @@
 //! Single-target Execute, specialization 72 (Live 18428cd). Successful
-//! attacks, fixed haste and default aura delay. No item or raid effects.
+//! attacks and fixed haste. No item or raid effects.
 //! The caller owns proc probabilities, bleeds, target armor, rage cap,
 //! Anger Management and stack lifetimes.
 use super::{equipped::Precombat, rage::Rage, raw, Fury};
@@ -10,6 +10,19 @@ use crate::{
 
 const CAST: u32 = 5308;
 const HANDS: [u32; 2] = [280849, 163558];
+const EXECUTIONER: u32 = 445584;
+
+/// Outcome of the main-hand Dominance check. This describes the order
+/// of the Executioner aura, not a second, independent chance of a stack.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ExecutionerProc {
+    #[default]
+    None,
+    /// With default aura delay the buff is applied after both hits.
+    Delayed,
+    /// With zero aura delay it is visible to the off hand.
+    Immediate,
+}
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct ExecuteState {
@@ -17,9 +30,7 @@ pub struct ExecuteState {
     pub recklessness: bool,
     pub avatar: bool,
     pub overwhelmed: u8,
-    /// Existing Executioner stacks at impact. A new one from the main
-    /// hand is delayed for this asynchronous aura (flag 490 on 445584,
-    /// buff.cpp:777,2138). Zero aura delay is outside this calculation.
+    /// Existing Executioner stacks at main-hand impact.
     pub executioner: u8,
     /// Stacks before cast. New procs do not retroactively grant readiness.
     pub sudden_death: u8,
@@ -102,6 +113,32 @@ fn direct(id: u32, index: u16) -> Result<f64, Error> {
 }
 
 impl Fury {
+    /// Duration per stack from application. Deadly Focus targets label
+    /// 5931 (sc_spell_data.inc:82673,133820, player.cpp:15370,15831).
+    /// Execute never consumes these stacks. At the cap a new application
+    /// still has its own expiration and leaves earlier expirations intact
+    /// (sc_warrior.cpp:8517, buff.cpp:2497,2663). At zero stacks, any
+    /// remaining expirations are cleared (buff.cpp:2254,2896).
+    pub fn executioner_duration_ms(&self) -> Result<Ms, Error> {
+        self.entry(117411).ok_or(Error::Entry)?;
+        let Some(Lifetime::Finite(duration)) =
+            spell(EXECUTIONER).ok_or(Error::Entry)?.timing.duration
+        else {
+            return Err(Error::Entry);
+        };
+        let Some(focus) = self.entry(136075) else {
+            return Ok(duration);
+        };
+        let extension = targeted(focus.talent().spell, 1, &[EXECUTIONER])?;
+        if extension.effect.op != Op::Flat || extension.raw() < 0. || extension.raw().fract() != 0.
+        {
+            return Err(Error::Entry);
+        }
+        duration
+            .checked_add(extension.raw() as Ms)
+            .ok_or(Error::Overflow)
+    }
+
     /// Use the same precombat totals as Rampage. Zero off-hand DPS means
     /// an empty slot. On the main-hand branch add Dominance separately.
     /// Thane checks Lightning once after both hands (sc_warrior.cpp:4567).
@@ -112,17 +149,39 @@ impl Fury {
         critical: CriticalDamage,
         state: ExecuteState,
     ) -> Result<Execute, Error> {
+        // A delayed stack and no proc yield the same damage and stack
+        // count for this cast. Imminent Demise implies a proc.
+        let proc = if state.imminent_demise_proc {
+            ExecutionerProc::Delayed
+        } else {
+            ExecutionerProc::None
+        };
+        self.execute_with_proc(stats, weapon_dps, critical, state, proc)
+    }
+
+    /// Conditional on a specific main-hand Dominance branch. Use the
+    /// same branch to count Slayer's Strike and the new stack externally.
+    pub fn execute_with_proc(
+        &self,
+        stats: &Precombat,
+        weapon_dps: [f64; 2],
+        critical: CriticalDamage,
+        state: ExecuteState,
+        proc: ExecutionerProc,
+    ) -> Result<Execute, Error> {
         let has = |id| self.entry(id).is_some();
         if (state.avatar && !(has(112285) || has(117402)))
-            || ((state.executioner > 0 || state.overwhelmed > 0) && !has(117411))
+            || ((state.executioner > 0 || state.overwhelmed > 0 || proc != ExecutionerProc::None)
+                && !has(117411))
             || ((state.sudden_death > 0 || state.sudden_death_proc || state.imminent_demise_proc)
                 && !has(112301))
-            || (state.imminent_demise_proc && !(has(117385) && has(117411)))
+            || (state.imminent_demise_proc && (!has(117385) || proc == ExecutionerProc::None))
         {
             return Err(Error::Entry);
         }
         let cap = |id| spell(id).and_then(|s| s.max_stacks).ok_or(Error::Entry);
         let sudden_cap = cap(52437)?;
+        let executioner_cap = cap(EXECUTIONER)?;
         if weapon_dps[0] == 0.
             || weapon_dps
                 .into_iter()
@@ -134,7 +193,7 @@ impl Fury {
                     stats.damage_versatility,
                 ])
                 .any(|x| !x.is_finite() || x < 0.)
-            || u16::from(state.executioner) > cap(445584)?
+            || u16::from(state.executioner) > executioner_cap
             || u16::from(state.overwhelmed) > cap(445836)?
             || u16::from(state.sudden_death) > sudden_cap
         {
@@ -255,23 +314,36 @@ impl Fury {
                 t.effects().find_map(|e| e.critical_bonus_factor(hit.id))
             })?;
         }
-        let stacks = f64::from(state.executioner);
-        if stacks > 0. {
-            factor *= 1. + stacks * (direct(445584, 1)? - 1.);
-            if has(117381) {
-                crit += stacks
-                    * targeted(445584, 2, &HANDS)?
-                        .critical_chance_delta(HANDS[0])
-                        .ok_or(Error::Entry)?;
-                bonus *= 1.
-                    + stacks
-                        * (targeted(445584, 3, &HANDS)?
-                            .critical_bonus_factor(HANDS[0])
-                            .ok_or(Error::Entry)?
-                            - 1.);
-            }
-        }
-        factor *= 1. + crit.min(1.) * bonus;
+        // Only MH can trigger Slayer's Strike. Its damage resolves before
+        // the stack and before OH (sc_warrior.cpp:1696,2439,4437,4538).
+        // Flag 490 on 445584 defers the application only at positive aura
+        // delay (buff.cpp:777,2138,2172). OH reads live stacks.
+        let mh = u16::from(state.executioner);
+        let oh = (mh + u16::from(proc == ExecutionerProc::Immediate)).min(executioner_cap);
+        let amount_step = if oh > 0 {
+            direct(EXECUTIONER, 1)? - 1.
+        } else {
+            0.
+        };
+        let (crit_step, bonus_step) = if oh > 0 && has(117381) {
+            (
+                targeted(EXECUTIONER, 2, &HANDS)?
+                    .critical_chance_delta(HANDS[0])
+                    .ok_or(Error::Entry)?,
+                targeted(EXECUTIONER, 3, &HANDS)?
+                    .critical_bonus_factor(HANDS[0])
+                    .ok_or(Error::Entry)?
+                    - 1.,
+            )
+        } else {
+            (0., 0.)
+        };
+        let factors = [mh, oh].map(|n| {
+            let stacks = f64::from(n);
+            let chance = (crit + stacks * crit_step).min(1.);
+            let crit_bonus = bonus * (1. + stacks * bonus_step);
+            factor * (1. + stacks * amount_step) * (1. + chance * crit_bonus)
+        });
 
         // player.cpp:5041–5119 and action.cpp:1516. Weapon AP and the
         // off-hand penalty are independent. The parent has no direct hit.
@@ -306,7 +378,7 @@ impl Fury {
             else {
                 return Err(Error::Entry);
             };
-            damage[i] = amount * [1., 0.5][i] * factor;
+            damage[i] = amount * [1., 0.5][i] * factors[i];
         }
         if !damage.iter().sum::<f64>().is_finite() {
             return Err(Error::Overflow);
@@ -321,7 +393,7 @@ impl Fury {
         .min(sudden_cap);
         let consumed = available > 0;
         let imminent = consumed && has(117385);
-        let onslaught = if consumed { stacks } else { 0. };
+        let onslaught = if consumed { f64::from(oh) } else { 0. };
         Ok(Execute {
             damage,
             minimum_cost: Rage::from_points(minimum * cost_factor)?,
