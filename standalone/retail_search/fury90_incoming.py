@@ -43,7 +43,17 @@ def verify(base, actual, choice):
     expected = deepcopy(base)
     for v in choice.selected:
         item = expected[SLOTS[v.slot]]
-        # M70 report_json.cpp both certificates require an empty host.
+        # M70 report_json.cpp:482-553 emits the suffix proof inside the
+        # empty-host scaling proof. A scroll suppresses both reports.
+        suffix = item.pop("gildra_suffix_program_v1", None)
+        if suffix is not None and (
+            "gildra_scaling_inputs_v1" not in item
+            or len(suffix) != 19
+            or suffix[1::6] != [2, 2, 5]
+            or not 1 <= suffix[0] <= 500
+            or fields(item["encoded_item"]).get("bonus_id") != [suffix[0]]
+        ):
+            raise ValueError("unverified suffix certificate")
         item.pop("gildra_crafted_symmetry_v1", None)
         item.pop("gildra_scaling_inputs_v1", None)
         item["encoded_item"] += f",{v.kind}_id={v.id}"

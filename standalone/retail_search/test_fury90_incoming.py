@@ -59,3 +59,45 @@ class Incoming(TestCase):
         ring["encoded_item"] += ",enchant_id=7995"
         with self.assertRaisesRegex(ValueError, "enhancement"):
             verify(base, actual, choice)
+
+    def test_legacy_suffix_requires_bound_certificate_and_full_stat_match(self):
+        plan = receipt()
+        plan["parts"][0]["enhancements"][0].update(
+            kind="enchant", id=6548, item=199953, ratings=[3, 0, 0, 0]
+        )
+        choice = incoming(plan)[2]
+        item = dict(
+            encoded_item="ring,id=115994,bonus_id=123",
+            gildra_applied_stats_v1=[0] * 46,
+            gildra_scaling_inputs_v1=[0, 0, 0, 90],
+            gildra_suffix_program_v1=[
+                123,
+                2,
+                36,
+                3761,
+                0,
+                0,
+                0,
+                2,
+                49,
+                3076,
+                0,
+                0,
+                1,
+                5,
+                13156,
+                0,
+                0,
+                0,
+                2,
+            ],
+        )
+        actual = deepcopy(item)
+        actual.pop("gildra_scaling_inputs_v1")
+        actual.pop("gildra_suffix_program_v1")
+        actual["encoded_item"] += ",enchant_id=6548"
+        actual["gildra_applied_stats_v1"][27] = 3
+        verify({"finger2": item}, {"finger2": actual}, choice)
+        item["gildra_suffix_program_v1"][0] += 1
+        with self.assertRaisesRegex(ValueError, "suffix certificate"):
+            verify({"finger2": item}, {"finger2": actual}, choice)
