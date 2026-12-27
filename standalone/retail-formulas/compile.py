@@ -310,6 +310,17 @@ def emit(out):
         + "};"
     )
     z = json.loads((ROOT / "zuljan.json").read_text())
+    levels = z.pop("levels")
+    if (
+        [r[0] for r in levels] != [318, 334, 344]
+        or any(len(r) != 4 or not all(0 < x < float("inf") for x in r) for r in levels)
+        or levels[-1] != [z["level"], z["tick"], z["burst"], z["hit"]]
+    ):
+        raise ValueError("Invalid Zuljan item scaling")
+    line("pub const ZULJAN_LEVELS:&[(u32, zuljan::Damage)]=&[")
+    for level, tick, burst, hit in levels:
+        line(f"({level}, zuljan::Damage{{tick:{tick},burst:{burst},hit:{hit}}}),")
+    line("];")
     if z.pop("revision") != manifest["revision"] or min(z.values()) <= 0:
         raise ValueError("Invalid Zuljan data")
     line(

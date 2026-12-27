@@ -404,7 +404,7 @@ pub struct RagePlan {
     heart: Option<[Vec<f64>; 2]>,
     gaze: Option<Vec<Vec<berserk::Scale>>>,
     ulatek: Option<plate::UlatekProfile>,
-    zuljan: Option<crate::zuljan::Loadout>,
+    zuljan: Option<crate::zuljan::Equipped>,
     glove: Option<plate::Glove>,
     lining: Option<plate::Lining>,
     potion: Option<plate::OpeningPotion>,

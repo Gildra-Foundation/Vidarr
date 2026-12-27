@@ -28,6 +28,62 @@ pub struct Rule {
 }
 
 #[derive(Clone, Copy)]
+pub struct Damage {
+    pub tick: f64,
+    pub burst: f64,
+    pub hit: f64,
+}
+
+impl Damage {
+    fn level(level: u32) -> Result<Self, crate::Error> {
+        crate::ZULJAN_LEVELS
+            .iter()
+            .find(|r| r.0 == level)
+            .map(|r| r.1)
+            .ok_or(crate::Error::Entry)
+    }
+    const DEFAULT: Self = Self {
+        tick: Z.tick,
+        burst: Z.burst,
+        hit: Z.hit,
+    };
+}
+
+#[derive(Clone, Copy)]
+pub struct Equipped {
+    gear: Loadout,
+    damage: Damage,
+}
+
+impl Equipped {
+    pub fn prepare(
+        weapon: Option<u32>,
+        accessory: Option<u32>,
+        mitigation: f64,
+        versatility: f64,
+    ) -> Result<Self, crate::Error> {
+        let gear = Loadout {
+            weapon: weapon.is_some(),
+            accessory: accessory.is_some(),
+            mitigation,
+            versatility,
+        };
+        let poison = Damage::level(weapon.unwrap_or(Z.level))?;
+        let blade = Damage::level(accessory.unwrap_or(Z.level))?;
+        Ok(Self {
+            gear,
+            damage: Damage {
+                hit: blade.hit,
+                ..poison
+            },
+        })
+    }
+    pub fn start(self, seed: u64, trial: u64) -> State {
+        self.gear.start_scaled(seed, trial, self.damage)
+    }
+}
+
+#[derive(Clone, Copy)]
 pub struct Loadout {
     pub weapon: bool,
     pub accessory: bool,
@@ -36,8 +92,12 @@ pub struct Loadout {
 }
 impl Loadout {
     pub fn start(self, seed: u64, trial: u64) -> State {
+        self.start_scaled(seed, trial, Damage::DEFAULT)
+    }
+    fn start_scaled(self, seed: u64, trial: u64, damage: Damage) -> State {
         State {
             gear: self,
+            damage,
             venom: Driver::new(seed, trial, 1291718),
             blade: Guillotine::new(seed, trial),
             shots: Default::default(),
@@ -78,6 +138,7 @@ impl Guillotine {
 
 pub struct State {
     gear: Loadout,
+    damage: Damage,
     venom: Driver,
     blade: Guillotine,
     shots: VecDeque<(Ms, f64, Option<Unit>)>,
@@ -117,6 +178,7 @@ impl Poison {
         unit: Unit,
         targets: &[Unit],
         factor: f64,
+        damage: Damage,
         emit: &mut impl FnMut(Unit, u32, f64) -> Result<(), Error>,
     ) -> Result<u32, Error> {
         let mut bursts = 0;
@@ -127,7 +189,7 @@ impl Poison {
             // assumes a tightly stacked pack within the recorded radius.
             let scale = targets.len().min(20) as f64 / targets.len() as f64;
             for &id in targets {
-                emit(id, 1306639, Z.burst * factor * scale)?;
+                emit(id, 1306639, damage.burst * factor * scale)?;
             }
         }
         if let Some(weight) = self.dot.consume(now)? {
@@ -135,7 +197,7 @@ impl Poison {
                 emit(
                     unit,
                     1306635,
-                    Z.tick * factor * weight * self.expires.len() as f64,
+                    damage.tick * factor * weight * self.expires.len() as f64,
                 )?;
             }
         }
@@ -174,12 +236,12 @@ impl State {
     ) -> Result<bool, Error> {
         let &main = targets.first().ok_or(Error::InvalidTarget)?;
         let factor = self.gear.versatility * mul;
-        let mut bursts = self
-            .primary
-            .resolve(now, main, targets, factor, &mut emit)?;
+        let mut bursts =
+            self.primary
+                .resolve(now, main, targets, factor, self.damage, &mut emit)?;
         self.secondary.retain(|(id, _)| targets.contains(id));
         for (id, poison) in &mut self.secondary {
-            bursts += poison.resolve(now, *id, targets, factor, &mut emit)?;
+            bursts += poison.resolve(now, *id, targets, factor, self.damage, &mut emit)?;
         }
         self.counts[2] += bursts;
         let mut hit = bursts > 0;
@@ -226,7 +288,7 @@ impl State {
         }
         if self.gear.accessory && self.blade.roll(now, haste)? {
             self.counts[0] += 1;
-            let damage = Z.hit
+            let damage = self.damage.hit
                 * self.gear.mitigation
                 * self.gear.versatility
                 * mul
@@ -325,4 +387,22 @@ fn a_new_enemy_cannot_inherit_an_in_flight_chain() {
         .unwrap();
     assert!(state.secondary.is_empty());
     assert_eq!(state.counts[1], 1);
+}
+
+#[test]
+fn weapon_and_accessory_budgets_are_independent() {
+    let pair = Equipped::prepare(Some(334), Some(318), 0.7, 1.)
+        .unwrap()
+        .start(1, 1);
+    assert_eq!(
+        (pair.damage.tick, pair.damage.burst, pair.damage.hit),
+        (874.4694, 2295.043, 35093.84)
+    );
+    let single = Equipped::prepare(None, Some(318), 0.7, 1.)
+        .unwrap()
+        .start(1, 1);
+    assert!(!single.gear.weapon && single.gear.accessory);
+    assert_eq!(single.damage.hit, pair.damage.hit);
+    assert!(Equipped::prepare(Some(335), Some(318), 0.7, 1.).is_err());
+    assert!(Equipped::prepare(None, Some(319), 0.7, 1.).is_err());
 }

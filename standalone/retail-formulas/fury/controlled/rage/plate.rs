@@ -279,22 +279,18 @@ impl SlayerTalents {
             });
         }
         if effects.venomfang_level.is_some() || effects.guillotine_level.is_some() {
-            if [effects.venomfang_level, effects.guillotine_level]
-                .into_iter()
-                .flatten()
-                .any(|level| level != crate::ZULJAN.level)
-                || plan.speed.is_none()
+            if plan.speed.is_none()
                 || (effects.guillotine_level.is_some()
                     && effects.trinkets.iter().all(Option::is_some))
             {
                 return Err(Error::Entry);
             }
-            plan.zuljan = Some(crate::zuljan::Loadout {
-                weapon: effects.venomfang_level.is_some(),
-                accessory: effects.guillotine_level.is_some(),
-                mitigation: 1. - stats.armor_reduction,
-                versatility: 1. + stats.versatility,
-            });
+            plan.zuljan = Some(crate::zuljan::Equipped::prepare(
+                effects.venomfang_level,
+                effects.guillotine_level,
+                1. - stats.armor_reduction,
+                1. + stats.versatility,
+            )?);
         }
         let rite = crate::RITE.amount(effects.weapon_enchants)?;
         let ritual = effects.ritual_level.is_some();

@@ -475,7 +475,20 @@ def rite_rules(sim, dbc, mult):
 
 
 def zuljan(sim):
-    level = 344
+    # The legacy fixture uses both hosts at 344. Actual players can equip
+    # a different level on each host. Only amounts scale, not proc rules.
+    base = _zuljan_level(sim, 344)
+    amounts = ("tick", "burst", "hit")
+    rows = []
+    for level in (318, 334, 344):
+        found = _zuljan_level(sim, level) if level != 344 else base
+        if any(found[k] != v for k, v in base.items() if k not in (*amounts, "level")):
+            raise ValueError("unexpected level-dependent Zuljan mechanic")
+        rows.append([level, *(found[k] for k in amounts)])
+    return dict(base, levels=rows)
+
+
+def _zuljan_level(sim, level):
     weapon, accessory, bonus, venom, burst, plain, perfected = [
         item_spell(sim, k, level)
         for k in (1291718, 1291728, 1291726, 1306635, 1306639, 1306604, 1306624)
