@@ -103,3 +103,15 @@ class FreshPicker(unittest.TestCase):
             self.assertEqual(
                 len((Path(out) / "screen.jsonl").read_text().splitlines()), len(jobs)
             )
+
+    def test_only_byte_identical_actors_are_grouped(self):
+        rows = {"one": "full 1\n", "duplicate": "full 1\n", "other": "full 2\n"}
+
+        def simulate(exe, actors, n, seed):
+            self.assertEqual(len(actors), 2)
+            return {k: dict(dps=i) for i, k in enumerate(actors)}
+
+        with patch.object(hybrid, "calculate", side_effect=simulate):
+            result = hybrid.grouped(None, rows)
+        self.assertEqual(result["one"], result["duplicate"])
+        self.assertNotEqual(result["other"], result["one"])

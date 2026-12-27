@@ -23,7 +23,24 @@ from .fury_report import write
 WEB = PROFILE.parents[2] / "apps/web"
 
 
-def replay(root, out, script, filename):
+CHALLENGERS = "69c4a02cde7fd2e0ceb587ebe38cbd4d8c78bef9b6eac93d2a8fa8c1a5024e3d"
+
+
+def expanded(path):
+    if sha256(path.read_bytes()).hexdigest() != CHALLENGERS:
+        raise ValueError("unverified expanded receipts")
+    with path.open() as f:
+        markets = list(map(json.loads, f))
+    for market in markets:
+        lots = {
+            r["parts"][0]["auction"] for r in market["rows"] if len(r["parts"]) == 1
+        }
+        if len(lots) != market["counts"]["potential"]:
+            raise ValueError("missing single-lot coverage")
+    return markets
+
+
+def replay(root, out, script, filename, *options):
     with (out / filename).open("x") as target:
         subprocess.run(
             [
@@ -34,6 +51,7 @@ def replay(root, out, script, filename):
                 "./tests/auction/resolve.mjs",
                 f"scripts/{script}-auction-fury81.mjs",
                 out,
+                *options,
             ],
             cwd=WEB,
             stdout=target,
@@ -114,9 +132,11 @@ def summarize(picks, confirmed, forced):
     return rows
 
 
-def run(root, out, allocations, exe=None):
+def run(root, out, allocations, exe=None, challengers=False):
     from .fury81_levels import check
 
+    if challengers and not exe:
+        raise ValueError("expanded screen requires the Thane model")
     out.mkdir(parents=True, exist_ok=False)
     started = perf_counter()
     last = started
@@ -139,15 +159,19 @@ def run(root, out, allocations, exe=None):
     baseline(binary, out)
     base = json.loads((out / "owned.json").read_bytes())
     stage("equipped")
-    replay(root, out, "verify", "plans.jsonl")
-    markets = plans(out)
+    if challengers:
+        replay(root, out, "verify", "plans.jsonl", "--challengers")
+        markets = expanded(out / "plans.jsonl")
+    else:
+        replay(root, out, "verify", "plans.jsonl")
+        markets = plans(out)
     jobs = {commands(r): r for market in markets for r in market["rows"]}
     metadata = table(out, METADATA)
     stage("make_receipts")
     if exe:
         from .fury81_hybrid import predict
 
-        scores, forced = predict(binary, exe, jobs, metadata, out)
+        scores, forced = predict(binary, exe, jobs, metadata, out, group=challengers)
     else:
         screen(root, out)
         scores = {
@@ -165,7 +189,7 @@ def run(root, out, allocations, exe=None):
         distinct=len(jobs),
         native_extra=len(forced),
         confirmed=len(results),
-        mode="hybrid" if exe else "native",
+        mode="challengers" if challengers else "hybrid" if exe else "native",
     )
     (out / "stages.json").write_text(json.dumps(timing))
 
@@ -175,4 +199,5 @@ if __name__ == "__main__":
     for key in ("root", "out", "allocations"):
         p.add_argument(key, type=lambda s: Path(s).resolve())
     p.add_argument("--exe", type=lambda s: Path(s).resolve())
+    p.add_argument("--challengers", action="store_true")
     run(**vars(p.parse_args()))

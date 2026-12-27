@@ -91,7 +91,19 @@ def calculate(exe, inputs, n, seed):
     return results
 
 
-def predict(binary, exe, jobs, metadata, out):
+def grouped(exe, inputs):
+    # The Thane CLI restarts each fight from the same seed and trial.
+    # Exact equality of its *entire* actor line is sufficient after partition.
+    # Never substitute a representative in native confirmation.
+    lines = list(dict.fromkeys(inputs.values()))
+    scores = {}
+    for i in range(0, len(lines), 512):
+        batch = {line: line for line in lines[i : i + 512]}
+        scores.update(calculate(exe, batch, N, SEED_SCREEN))
+    return {key: scores[line] for key, line in inputs.items()}
+
+
+def predict(binary, exe, jobs, metadata, out, *, group=False):
     gear, _ = reference(binary, (), "bare")
     inputs, failures = partition(jobs, metadata, gear)
     scores = {}
@@ -102,7 +114,17 @@ def predict(binary, exe, jobs, metadata, out):
             base = calculate(
                 exe, {(): aggregate(dict(parts=[]), metadata, gear)}, TRIALS, SEED
             )[()]
-            scores = calculate(exe, inputs, N, SEED_SCREEN)
+            if group:
+                print(
+                    "Thane inputs",
+                    len(inputs),
+                    "distinct",
+                    len(set(inputs.values())),
+                    flush=True,
+                )
+                scores = grouped(exe, inputs)
+            else:
+                scores = calculate(exe, inputs, N, SEED_SCREEN)
             (out / "rust-owned.json").write_text(json.dumps(base))
         except (ValueError, OSError, subprocess.SubprocessError) as error:
             failures.update(dict.fromkeys(inputs, type(error).__name__))
