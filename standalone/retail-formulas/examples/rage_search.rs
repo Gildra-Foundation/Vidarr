@@ -137,6 +137,7 @@ fn main() {
         .next_if(|a| a == "--approach")
         .map(|_| args.next().unwrap().parse::<f64>().unwrap());
     let diagnostics = args.next_if(|a| a == "--contact-metrics").is_some();
+    let sky_counts = args.next_if(|a| a == "--sky-counts").is_some();
     let details = args.next_if(|a| a == "--spell-dps").is_some();
     let area_probe = args.next_if(|arg| arg == "--area-probe").is_some();
     let bloodlust = args.next_if(|arg| arg == "--bloodlust-ms").map(|_| {
@@ -158,9 +159,13 @@ fn main() {
                 "combined" => {
                     raid = retail_formulas::raid::Raid {
                         bloodlust,
+                        skyfury: raid.skyfury,
                         ..retail_formulas::raid::Raid::PASSIVES
                     }
                 }
+                "skyfury" => raid.skyfury = retail_formulas::raid::Skyfury::Full,
+                "skyfury_mastery" => raid.skyfury = retail_formulas::raid::Skyfury::MasteryOnly,
+                "skyfury_proc" => raid.skyfury = retail_formulas::raid::Skyfury::RepeatsOnly,
                 "battle_shout" => raid.battle_shout = true,
                 "mark_of_the_wild" => raid.mark_of_the_wild = true,
                 "mystic_touch" => raid.mystic_touch = true,
@@ -340,6 +345,7 @@ fn main() {
         };
         let mut parts = Breakdown::default();
         let mut counters = [0u64; 3];
+        let mut swings = [0u64; 4];
         let score = estimate(trials, |trial| {
             let mut actor = plan.start(seed, trial);
             let dps = if details {
@@ -358,12 +364,26 @@ fn main() {
                 counters[1] += u64::from(actor.white_swings);
                 counters[2] += actor.rampages as u64;
             }
+            if sky_counts {
+                for hand in 0..2 {
+                    swings[hand * 2] += u64::from(actor.skyfury.procs[hand]);
+                    swings[hand * 2 + 1] += u64::from(actor.hand_swings[hand]);
+                }
+            }
             Ok(dps)
         })?;
-        Ok::<_, retail_combat::Error>((score, counters, parts.spells))
+        Ok::<_, retail_combat::Error>((score, counters, parts.spells, swings))
     })
     .unwrap();
-    for (s, counters, parts) in scores {
+    for (s, counters, parts, swings) in scores {
+        if sky_counts {
+            let [mh, main, oh, off] = swings.map(|n| n as f64 / trials as f64);
+            println!(
+                "{:.9} {:.9} {} {mh} {main} {oh} {off}",
+                s.mean, s.se, s.count
+            );
+            continue;
+        }
         if details {
             print!("{:.9} {:.9} {}", s.mean, s.se, s.count);
             for (id, amount) in parts {

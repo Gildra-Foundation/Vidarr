@@ -107,7 +107,7 @@ impl CombatStats {
         self.rating_source = Some((raw, race));
         self.crit = 0.05 + b.crit;
         self.haste = b.haste;
-        self.mastery_points = 8. + b.mastery_points;
+        self.mastery_points = 8. + b.mastery_points + self.raid_bonuses.mastery_points;
         self.versatility = b.damage_versatility + self.raid_bonuses.versatility;
         Ok(self)
     }

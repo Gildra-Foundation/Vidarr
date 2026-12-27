@@ -394,6 +394,7 @@ impl SlayerTalents {
 
 pub struct RagePlan {
     vulnerability: crate::raid::Vulnerability,
+    extra_swings: Option<crate::raid::ExtraSwings>,
     enchants: crate::enchants::Pair,
     mid2: Option<bool>,
     rune_factor: f64,
@@ -542,6 +543,7 @@ impl RagePlan {
         });
         Ok(Self {
             vulnerability: crate::raid::Vulnerability::NONE,
+            extra_swings: None,
             enchants: Default::default(),
             rating_profiles: Default::default(),
             mid2: None,
@@ -813,6 +815,8 @@ impl RagePlan {
             surge_ms: 0,
             wild_ms: 0,
             white_swings: 0,
+            hand_swings: [0; 2],
+            skyfury: crate::raid::SwingState::new(seed, trial),
             slayer: slayer::State::default(),
             blows: [0; 2],
             unhinged: [0; 2],
@@ -864,6 +868,8 @@ pub struct Fighter<'a> {
     pub gained: f64,
     pub wild_ms: Ms,
     pub white_swings: u32,
+    pub hand_swings: [u32; 2],
+    pub skyfury: crate::raid::SwingState,
     pub overflow: f64,
     pub refunded: f64,
     pub rampages: usize,
@@ -1206,6 +1212,7 @@ impl Actor for Fighter<'_> {
         for (i, h) in p.hands.iter().enumerate() {
             if self.swings[i] == now {
                 self.white_swings += 1;
+                self.hand_swings[i] += 1;
                 self.swings[i] += p.speed.as_ref().map_or(h.interval, |speed| {
                     speed.clocks[self.speed.index].swings[self.speed.attack_index()][i]
                 });
@@ -1213,54 +1220,63 @@ impl Actor for Fighter<'_> {
                 let guaranteed = p.focus && active > 0.;
                 if guaranteed || !self.rng.roll(0.19) {
                     landed = true;
-                    let crit = ((base_crit + self.rotation.jade_crit(now))
-                        / if guaranteed { 1. } else { 0.81 })
-                    .min(1.);
-                    let factor = if self.speed.surge_active {
-                        p.speed.as_ref().unwrap().surge.as_ref().unwrap().damage
-                    } else {
-                        1.
-                    };
-                    emit(
-                        0,
-                        h.damage
-                            * scale.swings[i]
-                            * factor
-                            * common.critical.expected(crit)
-                            * (1. + active * mastery),
-                    )?;
-                    let bonus = if now < self.rotation.reck_until {
-                        p.swing_bonus
-                    } else {
-                        1.
-                    };
-                    self.gain(h.gain * bonus);
-                    if let Some(glove) = &p.glove {
-                        let time_scale =
-                            p.speed.as_ref().unwrap().clocks[self.speed.index].multiplier;
-                        if self.glove_timer.attempt(
-                            now,
-                            glove.rate / time_scale,
+                    // Repeats are immediate non-repeating attacks. They cannot
+                    // miss and do not advance the underlying weapon clock.
+                    let repeat = p
+                        .extra_swings
+                        .is_some_and(|rule| self.skyfury.trigger(rule, now, i));
+                    for extra in 0..=u32::from(repeat) {
+                        self.white_swings += extra;
+                        self.hand_swings[i] += extra;
+                        let crit = ((base_crit + self.rotation.jade_crit(now))
+                            / if guaranteed || extra != 0 { 1. } else { 0.81 })
+                        .min(1.);
+                        let factor = if self.speed.surge_active {
+                            p.speed.as_ref().unwrap().surge.as_ref().unwrap().damage
+                        } else {
+                            1.
+                        };
+                        emit(
                             0,
-                            true,
-                            |chance| self.glove_rng.roll(chance),
-                        )? {
-                            // Shadow damage uses global crit, not the white hit table.
-                            emit(
-                                253797,
-                                glove.damage
-                                    * common.critical.expected(
-                                        (base_crit + self.rotation.jade_crit(now)).min(1.),
-                                    ),
-                            )?;
+                            h.damage
+                                * scale.swings[i]
+                                * factor
+                                * common.critical.expected(crit)
+                                * (1. + active * mastery),
+                        )?;
+                        let bonus = if now < self.rotation.reck_until {
+                            p.swing_bonus
+                        } else {
+                            1.
+                        };
+                        self.gain(h.gain * bonus);
+                        if let Some(glove) = &p.glove {
+                            let time_scale =
+                                p.speed.as_ref().unwrap().clocks[self.speed.index].multiplier;
+                            if self.glove_timer.attempt(
+                                now,
+                                glove.rate / time_scale,
+                                0,
+                                true,
+                                |chance| self.glove_rng.roll(chance),
+                            )? {
+                                // Shadow damage uses global crit, not the white hit table.
+                                emit(
+                                    253797,
+                                    glove.damage
+                                        * common.critical.expected(
+                                            (base_crit + self.rotation.jade_crit(now)).min(1.),
+                                        ),
+                                )?;
+                            }
                         }
-                    }
-                    // Only the critical branch affects future attack times.
-                    if let Some(wild) = p.speed.as_ref().and_then(|s| s.wild.as_ref()) {
-                        if now >= self.speed.wild_ready && self.rng.roll(crit) {
-                            self.speed.wild_end = now + wild.duration;
-                            self.speed.wild_ready = now + wild.cooldown;
-                            self.update_speed(now)?;
+                        // Only the critical branch affects future attack times.
+                        if let Some(wild) = p.speed.as_ref().and_then(|s| s.wild.as_ref()) {
+                            if now >= self.speed.wild_ready && self.rng.roll(crit) {
+                                self.speed.wild_end = now + wild.duration;
+                                self.speed.wild_ready = now + wild.cooldown;
+                                self.update_speed(now)?;
+                            }
                         }
                     }
                 }

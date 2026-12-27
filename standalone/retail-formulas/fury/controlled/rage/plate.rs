@@ -155,9 +155,11 @@ impl SlayerTalents {
         let (bonuses, vulnerability) = raid.prepare()?;
         let mut stats = stats;
         stats.versatility += bonuses.versatility - stats.raid_bonuses.versatility;
+        stats.mastery_points += bonuses.mastery_points - stats.raid_bonuses.mastery_points;
         stats.raid_bonuses = bonuses;
         let mut plan = self.prepare_with_effects(stats, ap, weapons, armor, slots, effects)?;
         plan.vulnerability = vulnerability;
+        plan.extra_swings = raid.skyfury.repeats()?;
         if let Some(b) = raid.bloodlust {
             plan.speed
                 .as_mut()
