@@ -14,9 +14,16 @@ from .fury90_market_join import METADATA
 ELIGIBLE = "9bb92664c1b3f2dbd4b3b75b6921f5d5798be26edc878b59b949887789dd16c6"
 
 
-def verified(path, digest):
+# M84 uses raw-order Rust tables plus a native probe for effects and gaps.
+# Its selector omits the historical M69 join, so the two diagnostic flags
+# are false. Physical variants, price ladders and combat inputs are identical.
+FAST_METADATA = "43954507740a7f20eef7ed1747564b6a114447bdde550c5598f667ebf9bcb831"
+FAST_ELIGIBLE = "47160373f5d671f630ba07d1def9b30e85ffe17e1298336a0be012b4e7b37b4b"
+
+
+def verified(path, *digests):
     data = path.read_bytes()
-    if sha256(data).hexdigest() != digest:
+    if sha256(data).hexdigest() not in digests:
         raise ValueError(f"unverified {path.name}")
     return map(json.loads, data.splitlines())
 
@@ -30,7 +37,7 @@ def placements(candidate):
 
 
 def markets(root):
-    return verified(root / "m82/market/eligible.jsonl", ELIGIBLE)
+    return verified(root / "m82/market/eligible.jsonl", ELIGIBLE, FAST_ELIGIBLE)
 
 
 def static(item, slot):
@@ -111,7 +118,7 @@ def quote(base, picks):
 def inventory(root):
     meta = {
         json.dumps(r["change"], sort_keys=True): r["item"]
-        for r in verified(root / "m82/market/metadata.jsonl", METADATA)
+        for r in verified(root / "m82/market/metadata.jsonl", METADATA, FAST_METADATA)
     }
     for market in markets(root):
         offers = []

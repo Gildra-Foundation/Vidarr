@@ -94,9 +94,16 @@ export function* load(folder) {
     assert.equal(hash("sha256",bytes), digest);
     return bytes.toString("utf8");
   };
-  const { links, owned } = JSON.parse(read("links.json","7c109dd9abe0110115b575840870aa98efb44b8b38ca760a3633bc0deb82a719"));
+  // The M84 static DBC resolver probes effects and unresolved rows in M70.
+  // Its link file is owned-only, without the M69 reference lookup.
+  const linkData = readFileSync(join(folder,"links.json"));
+  const fast = hash("sha256",linkData) === "57ab36c0687e00cb08444584bfe36cfc78a42d339cf0dfeba95f9016036ebece";
+  if (!fast) assert.equal(hash("sha256",linkData),"7c109dd9abe0110115b575840870aa98efb44b8b38ca760a3633bc0deb82a719");
+  const { links, owned } = JSON.parse(linkData.toString("utf8"));
   const base = baseGear(owned);
-  const raw = read("metadata.jsonl","892d2fa9bb42e7fa23f6ed556658b2022d8a1f663793eab213dbf18d908eddc8");
+  const raw = read("metadata.jsonl",fast
+    ? "43954507740a7f20eef7ed1747564b6a114447bdde550c5598f667ebf9bcb831"
+    : "892d2fa9bb42e7fa23f6ed556658b2022d8a1f663793eab213dbf18d908eddc8");
   const metadata = new Map(raw.trim().split("\n").map((line) => {
     const { change, item } = JSON.parse(line);
     return [JSON.stringify(change), item];
