@@ -18,7 +18,12 @@ fn main() {
         speed: 3.6,
         dps: (min + max) / 2. / 3.6,
     };
-    let fury = Fury::new(&[
+    let heroes = match std::env::args().nth(2).as_deref() {
+        None => false,
+        Some("--heroes") => true,
+        _ => panic!("expected --heroes"),
+    };
+    let entries = [
         (112182, 1),
         (112216, 1),
         (112261, 1),
@@ -30,9 +35,8 @@ fn main() {
         (112255, 1),
         (112272, 1),
         (119112, 1),
-    ])
-    .unwrap();
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps");
+    ];
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -58,6 +62,19 @@ fn main() {
         }];
         for (name, branch) in [("slayer", Branch::Slayer), ("thane", Branch::Thane)] {
             let start = std::time::Instant::now();
+            let mut active = entries.to_vec();
+            if heroes {
+                match branch {
+                    Branch::Slayer => active.push((117411, 1)),
+                    Branch::Thane => active.extend_from_slice(&[
+                        (112205, 1),
+                        (117400, 1),
+                        (117413, 1),
+                        (117389, 1),
+                    ]),
+                }
+            }
+            let fury = Fury::new(&active).unwrap();
             let r = fury
                 .rotation(
                     branch,
@@ -73,10 +90,10 @@ fn main() {
                 "{profile} {name} {:.3} ms",
                 start.elapsed().as_secs_f64() * 1000.
             );
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
-            r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps);
+            r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
         }
     }
 }
