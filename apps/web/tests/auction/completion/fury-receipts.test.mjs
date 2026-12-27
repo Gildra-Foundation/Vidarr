@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { hash } from "node:crypto";
+import { verifyJoint } from "../../../scripts/replay-auction-fury-joint.mjs";
 import { test } from "node:test";
 import { furyReceiptChecker } from "../../../scripts/replay-auction-fury-receipts.mjs";
 import { auctionVariantKey, auctionVariantChange } from "../../../lib/wow/auctionItemVariant.ts";
@@ -104,7 +106,7 @@ function fixture({ unique = true, requiredLevel = 81, stock = 1, price = 600, ca
       price: 50,
     },
   };
-  return { check, pair, gem };
+  return { check, pair, gem, market, prices, record, variant };
 }
 
 test("resolve both slots together, even when each ring alone is legal", () => {
@@ -141,4 +143,59 @@ test("reject a socket mismatch, changed command or mismatched consumable", () =>
   for (const field of [{ socket: 1 }, { simulationId: 240900 }, { auctionId: 2 }, { itemId: 240900 }]) {
     assert.throws(() => check({ ...gem, consumable: { ...gem.consumable, ...field } }));
   }
+});
+
+test("joint purchases require 3-16 distinct slots and no consumable", () => {
+  const { check, pair, gem } = fixture({ unique: false });
+  const joint = { ...pair, kind: "joint" };
+  assert.throws(() => check(joint), /3-16 changes/);
+  assert.throws(() => check({ ...joint, parts: Array(17).fill(pair.parts[0]) }), /3-16 changes/);
+  joint.parts = [...pair.parts, pair.parts[0]];
+  assert.throws(() => check(joint), /duplicate slot/);
+  assert.throws(() => check({ ...joint, consumable: gem.consumable }), /no consumables/);
+});
+
+test("replay an exact three-slot purchase and bind its raw JSONL line to the ordered verdict", () => {
+  const { market, prices, record, variant, pair } = fixture({ unique: false });
+  const neck = { ...market.offers[0], itemId: 240948, auctionId: 3 };
+  market.offers.push(neck);
+  const key = auctionVariantKey(neck);
+  const records = new Map([
+    [record.externalId, record],
+    [neck.itemId, { ...record, externalId: neck.itemId, payload: { ...record.payload, InventoryType: 2 } }],
+  ]);
+  const native = new Map();
+  const answers = new Map();
+  for (const v of [
+    variant,
+    { ...variant, key, change: auctionVariantChange(neck, "neck"), itemId: neck.itemId, inventoryType: 2 },
+  ]) {
+    const stats = Array(46).fill(0);
+    native.set(v.key, { ...v, quality: 2, appliedStatsV1: stats });
+    answers.set(
+      "fixture.fury-warrior/" + v.key,
+      ["stats", 165, 81, 2, 4, 0, v.inventoryType, 0, ...stats, "gear", 0, 0, 0, 0, 14, 0, 0, 1].map(String),
+    );
+  }
+  const joint = {
+    ...pair,
+    kind: "joint",
+    cost: 1800,
+    parts: [...pair.parts, ["NECK", key, neck.auctionId, 600, neck.itemId]],
+    commands: [...pair.commands, pair.commands[0].replace("finger1", "neck").replace("240947", "240948")],
+  };
+  const replay = (...lines) => verifyJoint(lines, [{ snapshot: "fixture", market, prices, records, native }], answers);
+  const raw = "  " + JSON.stringify(joint);
+  const [result, second] = replay(raw, JSON.stringify(pair));
+  assert.equal(result.receipt, hash("sha256", raw));
+  assert.deepEqual(result.levels, [165, 165, 165]);
+  assert.ok(result.priceVerified && result.compatible);
+  assert.equal(result.cost, 1800);
+  assert.equal(second.index, 1);
+  assert.throws(() => replay(JSON.stringify({ ...joint, cost: 1799 })), /receipt\[0\]/);
+  assert.throws(() => replay(JSON.stringify({ ...joint, realm: 11 })), /unknown realm/);
+  assert.throws(
+    () => replay(JSON.stringify({ ...joint, commands: [...joint.commands].reverse() })),
+    /wrong simulated change/,
+  );
 });

@@ -9,7 +9,7 @@ import { validAuctionWeapon } from "../lib/wow/auctionItemVariant.ts";
 import { createExactCommodityPriceCache } from "../lib/wow/auctionGearCost.ts";
 import { budgetCopper, enhancementOptions, furyReceiptChecker, replay } from "./replay-auction-fury-receipts.mjs";
 
-async function readAnswers(path) {
+export async function readAnswers(path) {
   const answers = new Map();
   for await (const line of createInterface({ input: createReadStream(path), crlfDelay: Infinity })) {
     if (!line.startsWith("72 ")) continue;

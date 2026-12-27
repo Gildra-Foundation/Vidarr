@@ -137,8 +137,16 @@ export function furyReceiptChecker(market, prices, records, native) {
   const check = receiptChecker(market.offers, prices);
   return ({ realm, commands, parts, kind, cost, consumable: q }) => {
     assert.equal(realm, market.connectedRealmId);
-    assert.ok(["single", "pair", "enchant", "gem"].includes(kind));
-    assert.equal(parts.length, kind === "pair" ? 2 : 1);
+    assert.ok(["single", "pair", "joint", "enchant", "gem"].includes(kind));
+    if (kind === "joint") {
+      assert.ok(parts.length >= 3 && parts.length <= base.length, "joint requires 3-16 changes");
+      assert.ok(q == null, "joint purchases have no consumables");
+    } else assert.equal(parts.length, kind === "pair" ? 2 : 1);
+    assert.ok(
+      parts.every((part) => Array.isArray(part) && part.length === 5),
+      "invalid receipt part",
+    );
+    assert.equal(new Set(parts.map(([slot]) => slot)).size, parts.length, "duplicate slot");
     assert.equal(commands.length, parts.length);
     assert.equal(!!q, kind === "gem" || kind === "enchant");
     const purchases = [],
@@ -204,6 +212,18 @@ export function furyReceiptChecker(market, prices, records, native) {
   };
 }
 
+export function* furyMarkets(pages) {
+  for (const snapshot of Object.keys(inputPages)) {
+    const dir = join(fixtures, snapshot);
+    const region = readMarket(dir),
+      records = catalogRestrictions(region, dir, true);
+    const native = nativeIndex(pages, snapshot);
+    for (const market of region.realms.values()) {
+      yield { snapshot, market, prices: region.prices, records, native };
+    }
+  }
+}
+
 export function replay(pages, folder, inspect) {
   const inputs = ["extra", "upgrades"].flatMap((source, i) => {
     const rows = JSON.parse(readFileSync(join(folder, source + ".json")));
@@ -213,24 +233,19 @@ export function replay(pages, folder, inspect) {
     return rows.map((row, index) => ({ source, index, row }));
   });
   const verified = [];
-  for (const snapshot of Object.keys(inputPages)) {
-    const dir = join(fixtures, snapshot);
-    const region = readMarket(dir),
-      records = catalogRestrictions(region, dir, true);
-    const native = nativeIndex(pages, snapshot);
-    for (const [realm, market] of region.realms) {
-      const check = furyReceiptChecker(market, region.prices, records, native);
-      const compare = inspect?.({ snapshot, market, prices: region.prices, records, native });
-      for (const { source, index, row } of inputs)
-        if (row.realm === realm) {
-          try {
-            const receipt = { snapshot, source, index, receipt: hash("sha256", JSON.stringify(row)), ...check(row) };
-            verified.push(compare ? compare(row, receipt) : receipt);
-          } catch (error) {
-            throw new Error(source + "[" + index + "] " + error.message, { cause: error });
-          }
+  for (const { snapshot, market, prices, records, native } of furyMarkets(pages)) {
+    const realm = market.connectedRealmId;
+    const check = furyReceiptChecker(market, prices, records, native);
+    const compare = inspect?.({ snapshot, market, prices, records, native });
+    for (const { source, index, row } of inputs)
+      if (row.realm === realm) {
+        try {
+          const receipt = { snapshot, source, index, receipt: hash("sha256", JSON.stringify(row)), ...check(row) };
+          verified.push(compare ? compare(row, receipt) : receipt);
+        } catch (error) {
+          throw new Error(source + "[" + index + "] " + error.message, { cause: error });
         }
-    }
+      }
   }
   assert.equal(verified.length, inputs.length);
   return verified;
