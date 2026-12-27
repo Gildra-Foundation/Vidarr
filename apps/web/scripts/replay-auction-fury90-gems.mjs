@@ -121,12 +121,11 @@ export function verify(goods, prices, receipt) {
   assert.ok(receiptChecker([], prices)({ result, budgetCopper: budget }).exact);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const slots = choices(JSON.parse(readFileSync(process.argv[2])));
-  const receipts = process.argv[3] ? JSON.parse(readFileSync(process.argv[3])) : [];
+export function regionalCatalog(gear, sources, receipts = []) {
+  const slots = choices(gear);
   const regions = new Map();
   let checked = 0;
-  for (const { snapshot, realm, prices } of markets()) {
+  for (const { snapshot, realm, prices } of sources) {
     if (!regions.has(snapshot)) regions.set(snapshot, { snapshot, realms: [], budget, ...region(slots, prices) });
     const goods = regions.get(snapshot);
     goods.realms.push(realm);
@@ -136,5 +135,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
   }
   assert.equal(checked, receipts.length);
-  console.log(JSON.stringify({ checked, regions: Array.from(regions.values()) }));
+  return { checked, regions: Array.from(regions.values()) };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const gear = JSON.parse(readFileSync(process.argv[2]));
+  const receipts = process.argv[3] ? JSON.parse(readFileSync(process.argv[3])) : [];
+  console.log(JSON.stringify(regionalCatalog(gear, markets(), receipts)));
 }

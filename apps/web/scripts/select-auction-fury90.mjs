@@ -60,8 +60,11 @@ export function classifyVariant(row, offer, records, v, link) {
   };
 }
 
-export function select(source, base, metadata, links) {
-  const { snapshot, realm, total, counts, admitted } = intake(source);
+export function select(source, base, metadata, links, intakeRow = intake(source)) {
+  const { snapshot, realm, total, admitted } = intakeRow;
+  assert.equal(snapshot, source.snapshot);
+  assert.equal(realm, source.realm);
+  const counts = { ...intakeRow.counts };
   const offers = new Map(source.offers.map((o) => [o.auctionId, o]));
   assert.equal(offers.size, source.offers.length);
   const groups = new Map();
@@ -88,7 +91,7 @@ export function select(source, base, metadata, links) {
   return { snapshot, realm, total, counts, base, candidates };
 }
 
-export function* load(folder) {
+export function selector(folder) {
   const read = (file, digest) => {
     const bytes = readFileSync(join(folder, file));
     assert.equal(hash("sha256",bytes), digest);
@@ -108,7 +111,12 @@ export function* load(folder) {
     const { change, item } = JSON.parse(line);
     return [JSON.stringify(change), item];
   }));
-  for (const market of markets()) yield { source: market, row: select(market,base,metadata,links) };
+  return (source, prepared) => select(source, base, metadata, links, prepared);
+}
+
+export function* load(folder) {
+  const filter = selector(folder);
+  for (const source of markets()) yield { source, row: filter(source) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

@@ -51,23 +51,28 @@ export function replay(row, gear, changes, goods, prices, equipment) {
   else assert.equal(total, cost);
 }
 
-function audit(folder, file) {
+export function audit(folder, file, sources = load(join(folder,"market"))) {
   const bytes = readFileSync(file);
   assert.equal(hash("sha256",bytes),"485b932eb642a5e96a858d9f2f28662b8a11b46094fe9ac73eee9e554ab6f4fd");
   const offers = bytes.toString().trim().split("\n").map((s) => JSON.parse(s));
+  const byMarket = new Map();
+  for (const row of offers) {
+    const key = JSON.stringify([row.snapshot, row.realm]);
+    if (!byMarket.has(key)) byMarket.set(key, []);
+    byMarket.get(key).push(row);
+  }
   const raw = readFileSync(join(folder,"gems/gear.json"));
   assert.equal(hash("sha256",raw),"8800b290347d9a5e4fabc1886f750380352bbb181d2dba02af40889657b119bb");
   const gear = JSON.parse(raw), slots = choices(gear), seen = new Set();
   const regions = new Map(), report = [];
-  for (const {source, row} of load(join(folder,"market"))) {
+  for (const {source, row} of sources) {
     const {snapshot, realm} = row;
     if (!regions.has(snapshot)) regions.set(snapshot, region(slots, source.prices));
     const changes = new Map(row.candidates.map((c) => [c.key, c.change]));
     const check = checker(row, source, source.prices);
     const counts = {snapshot,realm,checked:0,gear_only:0,enhancement_only:0,mixed:0,
       full_sockets:0,dual_enchants:0,repeat_commodity:0,maximum_copper:0};
-    for (const plan of offers) {
-      if (plan.snapshot !== snapshot || plan.realm !== realm) continue;
+    for (const plan of byMarket.get(JSON.stringify([snapshot,realm])) ?? []) {
       assert.ok(!seen.has(plan));
       seen.add(plan);
       replay(plan,gear,changes,regions.get(snapshot),source.prices,check);
@@ -85,9 +90,8 @@ function audit(folder, file) {
     report.push(counts);
   }
   assert.equal(seen.size,offers.length);
-  console.log(Object.keys(report[0]).join(","));
-  for (const row of report) console.log(Object.values(row).join(","));
+  return [Object.keys(report[0]), ...report.map(Object.values)].map((fields) => fields.join(",")).join("\n") + "\n";
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  audit(...process.argv.slice(2));
+  process.stdout.write(audit(process.argv[2],process.argv[3]));
