@@ -15,13 +15,16 @@ from .fury_report import write
 MODES = (("m83", "hybrid"), ("m83-reference", "native"), ("m84", "allocations"))
 
 
-def execute(root, name, exe, workers, allocations=None):
+SESSION_MODES = (("m85", "session"), ("m85-reference", "session-native"))
+
+
+def execute(root, name, exe, workers, allocations=None, *, session=False):
     import psutil
 
     cmd = [
         sys.executable,
         "-m",
-        "retail_search.fury90_cold",
+        "retail_search.fury90_session" if session else "retail_search.fury90_cold",
         root,
         root / name,
         "--workers",
@@ -58,7 +61,8 @@ def execute(root, name, exe, workers, allocations=None):
 
 def verify(cold, prepared, mode):
     result = cold / "picker"
-    original = prepared / ("reference" if mode == "native" else "balanced")
+    native = mode in ("native", "session-native")
+    original = prepared / ("reference" if native else "balanced")
     if sha256((result / "offers.jsonl").read_bytes()).hexdigest() != OFFERS:
         raise ValueError("unexpected market")
 
@@ -70,7 +74,7 @@ def verify(cold, prepared, mode):
         same(cold / "m82" / path, prepared / path)
     base = prepared / "market"
     check = cold / "m82/market"
-    if mode == "allocations":
+    if mode in ("allocations", "session", "session-native"):
         from .fury90_fast import crosscheck, check_eligible
 
         check_eligible(base / "eligible.jsonl", check / "eligible.jsonl")
@@ -79,11 +83,11 @@ def verify(cold, prepared, mode):
         for path in ("eligible.jsonl", "metadata.jsonl"):
             same(check / path, base / path)
     files = ["offers.jsonl", "final/scores.jsonl", "choices.jsonl"]
-    if mode in ("hybrid", "allocations"):
+    if mode in ("hybrid", "allocations", "session"):
         files.extend(
             ("first/rust.jsonl", "first/fallback/scores.jsonl", "second/rust.jsonl")
         )
-    elif mode == "native":
+    elif native:
         # The split run interleaves placements and joint outfits differently.
         if read_scores(result / "screen/scores.jsonl") != reference(prepared):
             raise ValueError("cold native scores changed")
@@ -94,9 +98,9 @@ def verify(cold, prepared, mode):
         same(result / path, original / path)
 
 
-def report(root, output):
+def report(root, output, modes=MODES):
     rows = []
-    for name, mode in MODES:
+    for name, mode in modes:
         folder = root / name
         verify(folder, root / "m82", mode)
         row = json.loads((folder / "cold.json").read_text())
@@ -107,7 +111,7 @@ def report(root, output):
         ):
             raise ValueError("incomparable runs")
         rows.append({**row, "tree_rss_bytes": peak(root, name)})
-    native = rows[1]
+    (native,) = [row for row in rows if row["mode"] in ("native", "session-native")]
     if any(v["workers"] != native["workers"] for v in rows):
         raise ValueError("different worker counts")
     for row in rows:
@@ -135,16 +139,23 @@ if __name__ == "__main__":
         type=Path,
         help="Rust market_allocations example for the M84 run",
     )
+    p.add_argument(
+        "--session",
+        action="store_true",
+        help="M85 single intake with identical fresh metadata on both paths",
+    )
     args = p.parse_args()
+    modes = SESSION_MODES if args.session else MODES
     if args.exe:
         if not args.allocations:
-            p.error("--allocations is required to launch all three runs")
-        for name, mode in MODES:
+            p.error("--allocations is required to launch fresh runs")
+        for name, mode in modes:
             execute(
                 args.root,
                 name,
-                args.exe if mode != "native" else None,
+                None if mode in ("native", "session-native") else args.exe,
                 args.workers,
-                args.allocations if mode == "allocations" else None,
+                args.allocations if args.session or mode == "allocations" else None,
+                session=args.session,
             )
-    report(args.root, args.output)
+    report(args.root, args.output, modes)
