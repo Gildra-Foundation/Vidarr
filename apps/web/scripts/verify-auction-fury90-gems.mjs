@@ -67,6 +67,12 @@ export function extensionRows(bytes, manifest) {
   return rows;
 }
 
+export function equippedGear(folder) {
+  const raw = readFileSync(join(folder,"gems/gear.json"));
+  assert.equal(hash("sha256",raw),"8800b290347d9a5e4fabc1886f750380352bbb181d2dba02af40889657b119bb");
+  return JSON.parse(raw);
+}
+
 export function audit(folder, file, sources = load(join(folder,"market")), extension = null) {
   const bytes = readFileSync(file);
   assert.equal(hash("sha256",bytes),"485b932eb642a5e96a858d9f2f28662b8a11b46094fe9ac73eee9e554ab6f4fd");
@@ -80,9 +86,7 @@ export function audit(folder, file, sources = load(join(folder,"market")), exten
     if (!byMarket.has(key)) byMarket.set(key, []);
     byMarket.get(key).push(row);
   }
-  const raw = readFileSync(join(folder,"gems/gear.json"));
-  assert.equal(hash("sha256",raw),"8800b290347d9a5e4fabc1886f750380352bbb181d2dba02af40889657b119bb");
-  const gear = JSON.parse(raw), slots = choices(gear), seen = new Set();
+  const gear = equippedGear(folder), slots = choices(gear), seen = new Set();
   const regions = new Map(), report = [];
   for (const {source, row} of sources) {
     const {snapshot, realm} = row;
