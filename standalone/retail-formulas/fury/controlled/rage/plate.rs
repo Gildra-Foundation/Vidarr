@@ -193,7 +193,16 @@ impl SlayerTalents {
             stats.critical = stats.critical.with_diamond(4)?;
         }
         let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
-        plan.mid2 = effects.mid2;
+        let sources = if native {
+            crate::mid2::Venomcursed::BOTH
+        } else {
+            effects.venomcursed
+        };
+        if (native && effects.venomcursed.active()) || (sources.legs && ids[6] != 271878) {
+            return Err(Error::Entry);
+        }
+        let venom = sources.active();
+        plan.mid2 = venom.then_some((effects.mid2.unwrap_or(false), sources));
         plan.rune_factor = 1. + stats.versatility;
         let lining = if effects.arcanoweave_level == Some(331) {
             f64::from(crate::MID2.lining)
@@ -245,7 +254,7 @@ impl SlayerTalents {
         }
         let rite = crate::RITE.amount(effects.weapon_enchants)?;
         let ritual = effects.ritual_level.is_some();
-        let rules = if rite.is_some() || ritual {
+        let rules = if rite.is_some() || ritual || venom {
             if effects.hunt.is_some()
                 || effects.trinkets.iter().any(Option::is_some)
                 || effects.ritual_level.is_some_and(|l| l != 331)
@@ -256,7 +265,7 @@ impl SlayerTalents {
             let amount = rite.unwrap_or(0.);
             let mut crit = [0.; 24];
             let mut vers = [1.; 24];
-            for mask in 1..if native { 24 } else { 4 } {
+            for mask in 1..if venom { 24 } else { 4 } {
                 let add = if mask & 1 != 0 { amount } else { 0. }
                     + if mask & 2 != 0 {
                         crate::RITUAL.rating
@@ -282,14 +291,14 @@ impl SlayerTalents {
         };
         plan.hunt = effects.hunt;
         // Low bit is the mastery enchant. Hunt grants either mastery (2) or crit (4).
-        let profiles = match effects.mid2 {
+        let profiles = match plan.mid2 {
             None => 6,
-            Some(false) => 24,
-            Some(true) => 24 * (crate::MID2.cap + 1),
+            Some((false, _)) => 24,
+            Some((true, _)) => 24 * (crate::MID2.cap + 1),
         };
         plan.rating_profiles.resize_with(profiles - 1, || None);
         for slot in 1..profiles {
-            let mask = if native { slot % 4 } else { slot };
+            let mask = if venom { slot % 4 } else { slot };
             let mut active = stats;
             if mask & 1 != 0 {
                 let Some(amount) = rite.or_else(|| rules.mastery.map(|r| r.rating)) else {
@@ -312,7 +321,7 @@ impl SlayerTalents {
                     crate::HUNT.rating,
                 )?;
             }
-            if native {
+            if venom {
                 active = boost(active, 2, crate::mid2::delta(2, slot / 4))?;
             }
             let bonus = self.prepare_with_plate(active, ap, weapons, armor, PlateSlots(ids))?;
@@ -324,7 +333,7 @@ impl SlayerTalents {
             }));
         }
         let haste = rite.or_else(|| rules.haste.map(|r| r.rating));
-        for mask in 1..if native { 24 } else { 4 } {
+        for mask in 1..if venom { 24 } else { 4 } {
             if (mask & 1 != 0 && haste.is_none()) || (mask & 2 != 0 && !ritual) {
                 continue;
             }
@@ -427,6 +436,7 @@ impl SlayerTalents {
 #[derive(Clone, Copy, Default)]
 pub struct EquipmentEffects {
     pub mid2: Option<bool>,
+    pub venomcursed: crate::mid2::Venomcursed,
     pub ulatek_level: Option<u32>,
     pub ritual_level: Option<u32>,
     pub venomfang_level: Option<u32>,
@@ -500,7 +510,9 @@ pub(super) struct RatingProfile {
 // would cross rating curve breakpoints incorrectly.
 fn boost(stats: CombatStats, index: usize, amount: f64) -> Result<CombatStats, Error> {
     let (mut ratings, race) = stats.rating_source.ok_or(Error::Stats)?;
-    ratings[index] += amount;
+    // A temporary penalty can exceed the remaining rating after a swap.
+    // SimC clamps below the lower endpoint of the secondary rating curve.
+    ratings[index] = (ratings[index] + amount).max(0.);
     let mut boosted = stats.ratings(ratings, race)?;
     boosted.critical = stats.critical;
     Ok(boosted)

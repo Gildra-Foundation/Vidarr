@@ -20,12 +20,13 @@ PROCS = {
 }
 
 
-def retained(line, changes):
+def retained(line, changes, *, venom=False):
     changed = {s for s, _ in changes}
+    hosts = PROCS | {"LEGS": 344, "NECK": 344} if venom else PROCS
     return (
         line.rstrip()
         + " "
-        + " ".join(str(0 if s in changed else level) for s, level in PROCS.items())
+        + " ".join(str(0 if s in changed else level) for s, level in hosts.items())
         + "\n"
     )
 

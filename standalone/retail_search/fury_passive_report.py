@@ -20,14 +20,14 @@ SINGLES = (
 )
 
 
-def inputs(root):
+def inputs(root, *, venom=False):
     answers = root / "m69/answers.txt"
     if digest(answers) != SQUISH_ANSWERS:
         raise ValueError("unexpected market allocations")
     encode = build(root / "m60/coated.txt", answers)
     for c in cases(root):
         changes = [(c["slot"], c["key"])] if c["slot"] else []
-        line = retained(encode(changes), changes)
+        line = retained(encode(changes), changes, venom=venom)
         if int(line.split()[1]) != c["haste"]:
             raise ValueError("incorrect haste")
         yield c, line

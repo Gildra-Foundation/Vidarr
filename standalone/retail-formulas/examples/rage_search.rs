@@ -243,6 +243,16 @@ fn main() {
             let ids = plate.then(|| {
                 let mut effects = EquipmentEffects::default();
                 if market {
+                    if values.len() == 29 {
+                        for (flag, n) in
+                            [&mut effects.venomcursed.legs, &mut effects.venomcursed.neck]
+                                .into_iter()
+                                .zip(values.drain(27..))
+                        {
+                            assert!(n == 0. || n == 344., "Unexpected Venomcursed level");
+                            *flag = n != 0.;
+                        }
+                    }
                     assert_eq!(values.len(), 27);
                     // Resolved levels of retained effects in the M52 control.
                     // Zero disables an effect when its host is replaced.

@@ -93,7 +93,23 @@ pub fn delta(stat: usize, coord: usize) -> f64 {
     };
     f64::from(legs + neck) + (M.mastery * (coord / 6) as f64).floor()
 }
+/// Independent level-344 drivers on the plate and jewelry control.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Venomcursed {
+    pub legs: bool,
+    pub neck: bool,
+}
+impl Venomcursed {
+    pub const BOTH: Self = Self {
+        legs: true,
+        neck: true,
+    };
+    pub fn active(self) -> bool {
+        self.legs || self.neck
+    }
+}
 pub struct Armor {
+    sources: Venomcursed,
     pub legs: Proc,
     pub neck: Proc,
     chosen: usize,
@@ -102,7 +118,11 @@ pub struct Armor {
 }
 impl Armor {
     pub fn new(seed: u64, trial: u64, rune: bool) -> Self {
+        Self::with_sources(seed, trial, rune, Venomcursed::BOTH)
+    }
+    pub fn with_sources(seed: u64, trial: u64, rune: bool, sources: Venomcursed) -> Self {
         Self {
+            sources,
             legs: Proc::for_trigger(seed, trial, 1307906),
             neck: Proc::for_trigger(seed, trial, 1317582),
             chosen: 0,
@@ -136,6 +156,9 @@ impl Armor {
     }
     pub fn attempt(&mut self, now: Ms) -> Result<(), Error> {
         for (i, p) in [&mut self.legs, &mut self.neck].into_iter().enumerate() {
+            if ![self.sources.legs, self.sources.neck][i] {
+                continue;
+            }
             let carry = p.end.saturating_sub(now).min(M.duration * 3 / 10);
             if p.trigger(M.rate, M.duration, now)? {
                 p.end += carry;
@@ -247,4 +270,33 @@ fn separate_stat_axes() {
     r.advance(10329);
     assert_eq!(r.grants(), 2);
     assert_eq!(r.stacks.len(), 1);
+}
+
+#[test]
+fn disabling_a_driver_preserves_the_other_random_stream() {
+    for sources in [
+        Venomcursed {
+            legs: true,
+            neck: false,
+        },
+        Venomcursed {
+            legs: false,
+            neck: true,
+        },
+    ] {
+        let mut both = Armor::new(73, 5, false);
+        let mut single = Armor::with_sources(73, 5, false, sources);
+        for now in (0..240000).step_by(500) {
+            both.attempt(now).unwrap();
+            single.attempt(now).unwrap();
+            for stat in 0..4 {
+                let coord = both.coord(now, stat);
+                assert_eq!(
+                    single.coord(now, stat),
+                    if sources.legs { coord % 2 } else { coord & !1 }
+                );
+            }
+        }
+        assert!(both.legs.end > 0 && both.neck.end > 0);
+    }
 }

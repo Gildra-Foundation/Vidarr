@@ -396,7 +396,7 @@ pub struct RagePlan {
     vulnerability: crate::raid::Vulnerability,
     extra_swings: Option<crate::raid::ExtraSwings>,
     enchants: crate::enchants::Pair,
-    mid2: Option<bool>,
+    mid2: Option<(bool, crate::mid2::Venomcursed)>,
     rune_factor: f64,
     rating_profiles: Vec<Option<Box<plate::RatingProfile>>>,
     hunt: Option<crate::enchants::Hunt>,
@@ -756,7 +756,9 @@ impl RagePlan {
                 .gaze
                 .as_ref()
                 .map(|_| crate::trinkets::Gaze::new(seed, trial)),
-            mid2: self.mid2.map(|r| crate::mid2::Armor::new(seed, trial, r)),
+            mid2: self
+                .mid2
+                .map(|(r, s)| crate::mid2::Armor::with_sources(seed, trial, r, s)),
             ritual: self
                 .rite
                 .as_ref()
@@ -1956,6 +1958,7 @@ impl Actor for Fighter<'_> {
             || self.hunt_proc.is_some()
             || self.gaze.is_some()
             || self.rite.is_some()
+            || self.mid2.is_some()
         {
             weapon_event |= special
                 || background.is_some()
