@@ -59,7 +59,21 @@ export function leaders(items) {
   return [...new Set([items.toSorted((a, b) => b.level - a.level || price(a, b))[0], items.toSorted(price)[0]])];
 }
 
-function select({ realm, snapshot, market, offers, records, prices }, base, meta, levels) {
+// Every higher lot may challenge the representatives in its slot. All other
+// slots retain their original two choices so we bound the number of receipts.
+export function* challengers(groups) {
+  const ordinary = groups.map(leaders);
+  yield* combinations(ordinary);
+  for (const [i, items] of groups.entries()) {
+    const extra = new Set(items.filter((item) => !ordinary[i].includes(item)));
+    if (!extra.size) continue;
+    for (const picks of combinations(ordinary.with(i, [...extra]))) {
+      if (picks.some((item) => extra.has(item))) yield picks;
+    }
+  }
+}
+
+function select({ realm, snapshot, market, offers, records, prices }, base, meta, levels, expanded) {
   const counts = { battlePets: market.intake.battlePets, bidOnly: market.intake.bidOnly };
   const groups = new Map(base.map((v) => [v.slotType, []]));
   const resolvedSlots = new Set();
@@ -137,10 +151,11 @@ function select({ realm, snapshot, market, offers, records, prices }, base, meta
     market.intake.total,
   );
   const check = receiptChecker(offers, prices);
-  const choices = [...groups.values()].map(leaders).filter((v) => v.length);
+  const choices = [...groups.values()].filter((v) => v.length);
+  const receipts = expanded ? challengers(choices) : combinations(choices.map(leaders));
   const rows = [];
   let conflicts = 0;
-  for (const picks of combinations(choices)) {
+  for (const picks of receipts) {
     const changes = picks.map((x) => x.equip);
     try {
       const { final, removesEquipped } = resolveEquipment(base, changes, input.specId, auctionGearSlots);
@@ -187,5 +202,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       }),
   );
   const levels = new Map(JSON.parse(read("levels.json")).map((r) => [key(r.change), r.levels]));
-  for (const market of markets()) console.log(JSON.stringify(select(market, base, meta, levels)));
+  const expanded = process.argv[3] === "--challengers";
+  assert.ok(process.argv.length === (expanded ? 4 : 3), "unexpected verification mode");
+  for (const market of markets()) console.log(JSON.stringify(select(market, base, meta, levels, expanded)));
 }

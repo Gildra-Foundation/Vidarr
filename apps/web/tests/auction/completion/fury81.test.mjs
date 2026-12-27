@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { input, budget, slotName } from "../../../scripts/replay-auction-fury81.mjs";
-import { combinations, leaders } from "../../../scripts/verify-auction-fury81.mjs";
+import { challengers, combinations, leaders } from "../../../scripts/verify-auction-fury81.mjs";
 
 test("the anonymized character does not inherit the control dwarf's restrictions", () => {
   assert.deepEqual([input.characterLevel, input.raceId, input.faction, input.specId], [81, 10, "HORDE", 72]);
@@ -26,4 +26,15 @@ test("the second ring cannot consume its partner's auction or overspend the shar
   const over = { auction: 3, price: 6 };
   const pairs = [...combinations([[ring], [ring, cheap, over]])].filter((r) => r.length === 2);
   assert.deepEqual(pairs, [[ring, cheap]]);
+});
+
+test("every challenger can join a legal basket without combining two challenger slots", () => {
+  const lots = [1, 2, 3, 4].map((auction) => ({ auction, price: auction, level: 130 }));
+  const rows = [...challengers([lots.slice(0, 2), lots.slice(2)])];
+  assert.deepEqual(
+    rows.map((row) => row.map((item) => item.auction)),
+    [[1], [1, 3], [3], [2], [2, 3], [1, 4], [4]],
+  );
+  const invalid = [...challengers([lots.slice(0, 2), [lots[1]]])];
+  assert.ok(!invalid.some((row) => row.length === 2 && row.every((v) => v === lots[1])));
 });
