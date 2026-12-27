@@ -7,6 +7,7 @@ use super::{
     auto_attacks::Active,
     dominance::Dominance,
     equipped::ItemStats,
+    execute::{Execute, ExecuteState},
     priority::{Action, Branch, Conditions, Priority},
     rage::{Rage, RageRules},
     rampage::Rampage,
@@ -24,6 +25,22 @@ use crate::{
     Error, Ms,
 };
 
+/// A single, stationary target phase. The shorthand Armor input
+/// selects the full-health phase, with no Execute opportunities.
+#[derive(Clone, Copy, Debug)]
+pub struct Target {
+    pub armor: Armor,
+    pub health_pct: f64,
+}
+impl From<Armor> for Target {
+    fn from(armor: Armor) -> Self {
+        Self {
+            armor,
+            health_pct: 100.,
+        }
+    }
+}
+
 #[derive(Debug)]
 pub struct RotationRates {
     /// Stored base rows. A conditional proc may add channels to each row.
@@ -31,6 +48,9 @@ pub struct RotationRates {
     pub transitions: usize,
     pub residual: f64,
     pub dps: f64,
+    pub execute_dps: f64,
+    pub execute_per_second: f64,
+    pub execute_spend: f64,
     pub slayer_dps: f64,
     pub slayer_per_second: f64,
     pub weapon_dps: f64,
@@ -92,6 +112,7 @@ struct State {
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
     bt: Ms,
     clap: Ms,
+    execute: Ms,
     debt: Ms,
     enrage: u64,
     hack: u64,
@@ -112,6 +133,7 @@ struct Model {
     wrath: bool,
     physical: f64,
     clap: Option<[ThunderClap; 2]>,
+    execute: Option<[Execute; 2]>,
     lightning: [LightningStrike; 2],
 }
 
@@ -151,6 +173,9 @@ enum Reward {
     ClapPerSecond,
     LightningDps,
     LightningPerSecond,
+    ExecuteDps,
+    ExecutePerSecond,
+    ExecuteSpend,
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
@@ -172,6 +197,9 @@ impl Model {
                     Action::RagingBlow => s.debt <= t.ready_debt,
                     Action::Rampage => s.rage >= self.cost,
                     Action::Whirlwind => true,
+                    Action::Execute => {
+                        s.execute == 0 && self.execute.is_some_and(|e| s.rage >= e[0].minimum_cost)
+                    }
                     Action::ThunderClap => self
                         .clap
                         .is_some_and(|c| s.clap == 0 && s.rage >= c[0].cost),
@@ -264,6 +292,12 @@ impl Model {
                     .sum();
                 effects[0] = Effect { damage, ..same };
             }
+            Some(Action::Execute) => {
+                effects[0] = Effect {
+                    damage: self.execute.ok_or(Error::Entry)?[up].expected_damage(),
+                    ..same
+                };
+            }
             Some(Action::ThunderClap) => {
                 let clap = self.clap.ok_or(Error::Entry)?[up];
                 effects[0] = Effect {
@@ -276,7 +310,10 @@ impl Model {
         }
         // A single Lightning check on the parent. Its rage, if any, belongs
         // only to the same conditional branch as the unmitigated damage.
-        if matches!(action, Some(Action::RagingBlow | Action::ThunderClap)) {
+        if matches!(
+            action,
+            Some(Action::RagingBlow | Action::ThunderClap | Action::Execute)
+        ) {
             let proc = self.lightning[up];
             if proc.chance > 0. {
                 for i in 0..2 {
@@ -348,6 +385,14 @@ impl Model {
                 self.whirlwind[0].rage,
                 zero,
             ),
+            Some(Action::Execute) => {
+                let e = self.execute.ok_or(Error::Entry)?[0];
+                (
+                    Some((Reward::ExecuteDps, Reward::ExecutePerSecond)),
+                    e.rage,
+                    e.cost(s.rage).ok_or(Error::Stats)?,
+                )
+            }
             Some(Action::ThunderClap) => {
                 let c = self.clap.ok_or(Error::Entry)?[0];
                 (
@@ -366,8 +411,16 @@ impl Model {
         } else {
             s.clap
         };
+        let execute = if action == Some(Action::Execute) {
+            self.execute.ok_or(Error::Entry)?[0].base_cooldown_ms
+        } else {
+            s.execute
+        };
         let delta = if index.is_none() {
-            let strikes = s.bt.min(s.debt.saturating_sub(t.ready_debt));
+            let mut strikes = s.bt.min(s.debt.saturating_sub(t.ready_debt));
+            if s.execute > 0 && self.execute.is_some_and(|e| s.rage >= e[0].minimum_cost) {
+                strikes = strikes.min(s.execute);
+            }
             if s.clap > 0 && self.clap.is_some_and(|c| s.rage >= c[0].cost) {
                 strikes.min(s.clap)
             } else {
@@ -409,6 +462,9 @@ impl Model {
             }
             rewards[Reward::EnrageUptime as usize] = enraged;
             rewards[Reward::Spent as usize] = spend.points();
+            if action == Some(Action::Execute) {
+                rewards[Reward::ExecuteSpend as usize] = spend.points();
+            }
             rewards[Reward::Refunded as usize] = effect.returned.points();
             for (incoming, p) in law {
                 if p == 0. {
@@ -430,6 +486,7 @@ impl Model {
                             rage,
                             bt: bt.saturating_sub(delta),
                             clap: clap.saturating_sub(delta),
+                            execute: execute.saturating_sub(delta),
                             debt: effect.debt.saturating_sub(delta),
                             enrage: effect.enrage.saturating_sub(micros),
                             hack: effect.hack.saturating_sub(micros),
@@ -455,14 +512,19 @@ impl Fury {
         items: &[ItemStats],
         full_plate: bool,
         weapons: [&Weapon; 2],
-        target: Armor,
+        target: impl Into<Target>,
         grid: Grid,
     ) -> Result<RotationRates, Failure> {
+        let target = target.into();
+        if !(target.health_pct > 0. && target.health_pct <= 100.) {
+            return Err(Error::Stats.into());
+        }
         for entry in &self.0 {
             match entry.talent().entry {
                 112182 | 112185 | 112216 | 112233 | 112235 | 112240 | 112245 | 112248 | 112255
                 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276 | 112277
-                | 112292 | 112296 | 112298 | 112299 | 119112 | 134031 | 134033 => (),
+                | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 119112 | 134031
+                | 134033 => (),
                 117411 if branch == Branch::Slayer => (),
                 112205 if branch == Branch::Thane => (),
                 117400 | 117413 | 117389 | 118834
@@ -549,14 +611,37 @@ impl Fury {
         } else {
             None
         };
+        let attack = |enraged| {
+            self.execute(
+                &stats,
+                dps,
+                critical,
+                ExecuteState {
+                    enraged,
+                    ..Default::default()
+                },
+            )
+        };
+        let normal = attack(false)?;
+        let execute = if normal.target_ready(target.health_pct) {
+            // Executioner affects both Execute hands. Its stack count and
+            // remaining duration are not represented by the PRD kernel.
+            if dominance.is_some() {
+                return Err(Failure::UnsupportedTalent(117411));
+            }
+            Some([normal, attack(true)?])
+        } else {
+            None
+        };
         let model = Model {
+            execute,
             lightning: [bolt(false)?, bolt(true)?],
             clap,
             strikes,
             autos,
             rampage,
             cost: Rage::from_points(rampage.cost)?,
-            physical: target.physical_factor()?,
+            physical: target.armor.physical_factor()?,
             grid,
             policy: Priority::prepare(branch).map_err(Failure::Priority)?,
             bt_gain: rage.strike(Strike::Bloodthirst)?,
@@ -578,6 +663,7 @@ impl Fury {
             (0., 0., 0.)
         };
         let r = base.rates;
+        let execute_dps = r.per_second[Reward::ExecuteDps as usize];
         let weapon_dps = r.per_second[Reward::WeaponDps as usize];
         let bloodthirst_dps = r.per_second[Reward::BloodthirstDps as usize];
         let raging_blow_dps = r.per_second[Reward::RagingBlowDps as usize];
@@ -607,7 +693,11 @@ impl Fury {
             lightning_per_second,
             slayer_dps,
             slayer_per_second,
-            dps: slayer_dps
+            execute_dps,
+            execute_per_second: r.per_second[Reward::ExecutePerSecond as usize],
+            execute_spend: r.per_second[Reward::ExecuteSpend as usize],
+            dps: execute_dps
+                + slayer_dps
                 + clap_dps
                 + lightning_dps
                 + weapon_dps

@@ -4,7 +4,7 @@ use retail_formulas::{
         analytical::Failure,
         equipped::ItemStats,
         priority::Branch,
-        rotation::{Grid, RotationRates},
+        rotation::{Grid, RotationRates, Target},
         Fury,
     },
     stock::Weapon,
@@ -14,7 +14,7 @@ fn calc(
     branch: Branch,
     grid: Grid,
     extra: &[(u32, u8)],
-    armor: Armor,
+    armor: impl Into<Target>,
 ) -> Result<RotationRates, Failure> {
     let mut entries = vec![
         (112182, 1),
@@ -162,4 +162,76 @@ fn conditional_slayer_matches_expanded_99325_row_control() {
     assert!((r.slayer_dps - 3398.500124).abs() < 1e-6);
     close(r.slayer_per_second, 0.10824989);
     close(r.enrage_uptime, 0.66070906);
+}
+
+fn phase(health_pct: f64) -> Target {
+    Target {
+        health_pct,
+        armor: Armor::RAID_90,
+    }
+}
+
+#[test]
+fn execute_uses_rage_from_the_same_state_as_rampage() {
+    for branch in [Branch::Slayer, Branch::Thane] {
+        let run = |pct| calc(branch, Grid::Five, &[], phase(pct)).unwrap();
+        let healthy = run(20.01);
+        let wounded = run(20.);
+        close(healthy.execute_dps, 0.);
+        close(healthy.execute_spend, 0.);
+        close(healthy.execute_per_second, 0.);
+        assert!(wounded.execute_per_second > 0. && wounded.execute_dps > 0.);
+        assert!(wounded.rampage_per_second < healthy.rampage_per_second);
+        let cost = wounded.execute_spend / wounded.execute_per_second;
+        assert!(cost > 20. && cost < 40.);
+        close(
+            wounded.spent,
+            80. * wounded.rampage_per_second + wounded.execute_spend,
+        );
+        close(
+            wounded.spent + wounded.wasted,
+            wounded.generated + wounded.refunded,
+        );
+        close(
+            wounded.dps,
+            wounded.weapon_dps
+                + wounded.execute_dps
+                + wounded.raging_blow_dps
+                + wounded.bloodthirst_dps
+                + wounded.whirlwind_dps
+                + wounded.rampage_dps,
+        );
+    }
+}
+
+#[test]
+fn improved_execute_and_massacre_change_the_rotation_at_thirty_five_percent() {
+    let extra = [(112279, 1), (112300, 1)];
+    let run = |pct| calc(Branch::Slayer, Grid::Five, &extra, phase(pct)).unwrap();
+    let before = run(35.001);
+    let after = run(35.);
+    close(before.execute_per_second, 0.);
+    close(after.execute_spend, 0.);
+    assert!(after.execute_dps > 0.);
+    assert!(after.generated > before.generated);
+    assert!(after.rampage_per_second > before.rampage_per_second);
+    close(after.spent, 80. * after.rampage_per_second);
+    close(after.spent + after.wasted, after.generated + after.refunded);
+}
+
+#[test]
+fn execute_checks_lightning_once_and_fails_closed_for_missing_executioner_stacks() {
+    let extra = [(117400, 1)];
+    let r = calc(Branch::Thane, Grid::Five, &extra, phase(15.)).unwrap();
+    close(
+        r.lightning_per_second,
+        0.25 * (r.raging_blow_per_second + r.execute_per_second),
+    );
+    assert_eq!(
+        calc(Branch::Slayer, Grid::Five, &[(117411, 1)], phase(15.)).unwrap_err(),
+        Failure::UnsupportedTalent(117411)
+    );
+    for pct in [0., 100.1, -1., f64::NAN] {
+        assert!(calc(Branch::Thane, Grid::Five, &[], phase(pct)).is_err());
+    }
 }
