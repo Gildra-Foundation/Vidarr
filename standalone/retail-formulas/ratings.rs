@@ -1,9 +1,35 @@
-//! Convert total ratings at level 90. Add class baselines and apply
+//! Convert total ratings (level 90 by default). Add class baselines and apply
 //! class-specific mastery effects after conversion. Values are fractions
 //! except for mastery, which is measured in points.
 use crate::{
     Error, AVOIDANCE, CRIT, DAMAGE_VERS, HASTE, HEAL_VERS, HUMAN_PERCENT, LEECH, MASTERY,
     MITIGATION, MITIGATION_VERS, SECONDARY, SPEED, TERTIARY,
+};
+
+/// Rating needed for one percentage point (one point for mastery).
+/// All levels share the same diminishing-return curves in this build.
+pub(crate) struct Scale {
+    pub crit: f64,
+    pub haste: f64,
+    pub mastery: f64,
+    pub damage_vers: f64,
+    pub heal_vers: f64,
+    pub mitigation_vers: f64,
+    pub leech: f64,
+    pub speed: f64,
+    pub avoidance: f64,
+}
+
+const LEVEL_90: Scale = Scale {
+    crit: CRIT,
+    haste: HASTE,
+    mastery: MASTERY,
+    damage_vers: DAMAGE_VERS,
+    heal_vers: HEAL_VERS,
+    mitigation_vers: MITIGATION_VERS,
+    leech: LEECH,
+    speed: SPEED,
+    avoidance: AVOIDANCE,
 };
 
 #[derive(Default, Debug, Clone, Copy)]
@@ -61,6 +87,10 @@ impl Ratings {
     /// Multipliers follow the same order as secondary(). Sum equipment
     /// and temporary ratings before rounding the modified totals once.
     pub fn convert(self, multipliers: [f64; 4]) -> Result<Bonuses, Error> {
+        self.convert_at(multipliers, &LEVEL_90)
+    }
+
+    pub(crate) fn convert_at(self, multipliers: [f64; 4], scale: &Scale) -> Result<Bonuses, Error> {
         let mut raw = [self.crit, self.haste, self.mastery, self.versatility];
         let valid = |v: f64| v.is_finite() && v >= 0.;
         if !raw
@@ -89,15 +119,15 @@ impl Ratings {
         let tertiary =
             |rating: f64, per_point: f64| curve(TERTIARY, rating.round() / per_point) / 100.;
         Ok(Bonuses {
-            crit: secondary(crit, CRIT),
-            haste: secondary(haste, HASTE),
-            mastery_points: curve(SECONDARY, mastery / MASTERY),
-            damage_versatility: secondary(vers, DAMAGE_VERS),
-            healing_versatility: secondary(vers, HEAL_VERS),
-            mitigation_versatility: curve(MITIGATION, vers / MITIGATION_VERS) / 100.,
-            leech: tertiary(self.leech, LEECH),
-            speed: tertiary(self.speed, SPEED),
-            avoidance: tertiary(self.avoidance, AVOIDANCE),
+            crit: secondary(crit, scale.crit),
+            haste: secondary(haste, scale.haste),
+            mastery_points: curve(SECONDARY, mastery / scale.mastery),
+            damage_versatility: secondary(vers, scale.damage_vers),
+            healing_versatility: secondary(vers, scale.heal_vers),
+            mitigation_versatility: curve(MITIGATION, vers / scale.mitigation_vers) / 100.,
+            leech: tertiary(self.leech, scale.leech),
+            speed: tertiary(self.speed, scale.speed),
+            avoidance: tertiary(self.avoidance, scale.avoidance),
         })
     }
 }
