@@ -65,7 +65,11 @@ def fixed(base, offers):
     by_slot = defaultdict(list)
     for p in offers:
         by_slot[p.slot].append(p)
-        yield Outfit((p,), quote(base, [p])[1])
+        # A unique item can conflict with the other currently equipped ring
+        # yet become legal when that ring is replaced in the same purchase.
+        receipt = quote(base, [p])
+        if receipt:
+            yield Outfit((p,), receipt[1])
     for group in by_slot.values():
         group.sort(key=lambda p: (-p.level, p.lots[0], p.key))
     cheap = {

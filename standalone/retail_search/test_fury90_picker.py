@@ -30,6 +30,19 @@ class Outfits(unittest.TestCase):
         self.assertEqual(max(v.cost for v in rows), 16)
         self.assertTrue(all(v.inputs(None) is None for v in rows))
 
+    def test_unique_conflict_resolved_by_joint_purchase(self):
+        left = pick("FINGER_1", 1)
+        right = pick("FINGER_2", 2)
+        base = [dict(left.equip, slotType="FINGER_2")]
+        offers = [
+            pick(slot, i)
+            for i, slot in enumerate(SLOTS, 3)
+            if not slot.startswith("FINGER_")
+        ]
+        rows = list(fixed(base, [left, right, *offers]))
+        self.assertNotIn((left,), [row.picks for row in rows])
+        self.assertIn((left, right), [row.picks for row in rows])
+
     def test_preserve_exact_level_order(self):
         picks = pick("NECK", 1), pick("CHEST", 2)
         outfit = Outfit(picks, ())
