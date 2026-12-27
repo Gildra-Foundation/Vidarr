@@ -11,7 +11,6 @@ from .fury_build import Native
 from .market_equipment import FIXTURES, fetch
 
 SEED = 301901
-SEED_SCREEN = 208451
 
 
 def args(n, seed):

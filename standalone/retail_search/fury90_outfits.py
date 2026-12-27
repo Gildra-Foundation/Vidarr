@@ -4,7 +4,6 @@ from collections import defaultdict
 from dataclasses import dataclass
 from itertools import combinations
 from functools import cached_property
-from .fury90_combat import line
 from .fury90_import import SLOTS
 from .fury90_gems import Choice, candidates, combine
 from .fury90_inputs import Placement, inventory, quote
@@ -39,16 +38,6 @@ class Outfit:
         return sum(p[-1] for p in self.parts) + (
             self.enhancements.cost if self.enhancements else 0
         )
-
-    def inputs(self, owned):
-        if any(p.item is None for p in self.picks):
-            return None
-        replacements = {p.slot: p.item for p in self.picks}
-        if self.enhancements:
-            gear = self.enhancements.apply(owned, replacements)
-            replacements = {slot: gear[slot] for slot in replacements}
-            owned = gear
-        return line(owned, replacements)
 
     def receipt(self, scope):
         snapshot, realm = scope

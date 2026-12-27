@@ -5,59 +5,8 @@ The two stock pools are disjoint. Both have already been independently
 collapsed to the cheapest receipt per vector by fury90_bundles.groups.
 """
 
-from dataclasses import replace
 from .fury90_bundles import groups
 from .fury90_gems import BUDGET, quote
-from .fury90_combat import control, line
-from .fury_rank import score
-
-AXES = ("strength", "crit", "haste", "mastery", "versatility")
-STEPS = (32, 64, 96)
-
-
-def probe(owned, axis, step):
-    host = owned["NECK"]
-    stats = [host.strength, *host.ratings]
-    stats[axis] += step
-    updated = replace(host, strength=stats[0], ratings=tuple(stats[1:]))
-    return line({**owned, "NECK": updated}, {})
-
-
-def response(out, exe, workers, *, expected=False):
-    raw, owned = control()
-    path = out / "sensitivity.simc"
-    path.write_text(raw)
-    probes = [(i, step) for i in range(len(AXES)) for step in STEPS]
-    inputs = [line(owned, {}), *(probe(owned, i, d) for i, d in probes)]
-    if expected:
-        from .fury90_expected import evaluate
-
-        baseline, *states = evaluate(exe, path, inputs)
-    else:
-        baseline, *states = score(
-            exe,
-            path,
-            inputs,
-            500,
-            workers,
-            bloodlust=True,
-            raid="combined,skyfury",
-            provisions=True,
-            seed=182721,
-        )
-    results = dict(zip(probes, states, strict=True))
-    for i, axis in enumerate(AXES):
-        # Least squares through the actual equipped point, only positive
-        # perturbations. Integer milli-DPS avoids rank drift on tied sums.
-        slope = sum(step * (results[i, step] - baseline) for step in STEPS) / sum(
-            step**2 for step in STEPS
-        )
-        yield dict(
-            axis=axis,
-            milli_dps=round(1000 * slope),
-            base=baseline,
-            **{f"add_{d}": results[i, d] for d in STEPS},
-        )
 
 
 def leaders(left, right, weights, budget, k):

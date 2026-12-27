@@ -1,17 +1,9 @@
-"""Fresh M70 combat on the level-90 Armory Slayer, with one definition per slot.
-
-Each call creates its own output directory. Commands are tuples of whole-slot
-replacements. The empty tuple represents the equipped baseline. Results record
-the input seed. M70 reseeds the deterministic screen after each iteration, so
-both the parent and an unchanged child must reproduce the standalone control
-including its final RNG seed. Standalone confirmation uses the native stream.
-"""
+"""Independent SimC confirmation of Slayer finalists and the equipped set."""
 
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import json
 import math
-import os
 from pathlib import Path
 import re
 import subprocess
@@ -20,7 +12,8 @@ from tempfile import TemporaryDirectory
 from .fury_build import Native
 from .fury90_import import archive, verify_actor
 from .fury90_jade_native import armory_commands
-from .fury90_native import args, RATINGS
+from .fury81_combat import args
+from .fury90_native import RATINGS
 
 ALIASES = {"wrist": "wrists", "shoulder": "shoulders"}
 NUMERIC = {"id", "context", "drop_level", "content_tuning", "enchant_id"}
@@ -124,7 +117,7 @@ def result(report, settings, talents, consumes, requested, reference, seed):
         or opts["dbc"]["version_used"] != "Live"
         or opts["dbc"]["Live"]["build_level"] != 69587
         or any(opts[k] != v for k, v in settings.items())
-        or (not settings["deterministic"] and opts["seed"] != seed)
+        or opts["seed"] != seed
         or actor["role"] != "attack"
         or any(actor[k] != v for k, v in consumes.items())
         or data["fight_length"]["min"] != 120
@@ -149,7 +142,7 @@ def result(report, settings, talents, consumes, requested, reference, seed):
 
 
 @contextmanager
-def execute(binary, out, lines, batch):
+def execute(binary, out, lines):
     with TemporaryDirectory(dir=out) as folder:
         path = Path(folder)
         (path / "fight.simc").write_text("\n".join(lines) + "\n")
@@ -158,24 +151,15 @@ def execute(binary, out, lines, batch):
             cwd=path,
             capture_output=True,
             timeout=600,
-            env=dict(os.environ, GILDRA_SIMC_BATCH_SINGLE_INIT="1" if batch else "0"),
         )
         if proc.returncode:
             raise ValueError(f"SimC failed ({proc.returncode}): {proc.stderr[-500:]!r}")
         yield path
 
 
-def batch_width(count, workers, balance=False):
-    """Keep 64 as the hard cap. Avoid an almost empty last worker wave."""
-    waves = max(1, math.ceil(count / (workers * 64))) if balance else 1
-    return max(1, min(64, math.ceil(count / (workers * waves))))
-
-
-def run(root, out, commands, n, seed, workers, batch, *, balance=False, overlap=False):
+def confirm(root, out, commands, n, seed, workers, *, overlap=False):
     if n < 2 or seed <= 0 or workers < 1:
         raise ValueError("invalid combat sample")
-    if batch and overlap:
-        raise ValueError("equipped overlap is for standalone confirmation only")
     binary = Native.ENCHANTS.executable(root.resolve())
     Native.ENCHANTS.verify(binary)
     lines, equipped, consumes = profile()
@@ -187,12 +171,6 @@ def run(root, out, commands, n, seed, workers, batch, *, balance=False, overlap=
     requested = {job: changes(job, equipped) for job in jobs}
     out.mkdir(parents=True, exist_ok=False)
     options = args(n, seed)
-    if batch:
-        # M70 clears profileset seeds unless both deterministic and single-init are enabled.
-        # json2 makes SimC emit each child's gear, including statless and same-ID slots.
-        options[options.index("deterministic=0")] = "deterministic=1"
-        options[options.index("report_details=1")] = "report_details=0"
-        options[-1] = "json2=report.json"
     settings = dict(
         iterations=n + 1,
         threads=1,
@@ -202,7 +180,7 @@ def run(root, out, commands, n, seed, workers, batch, *, balance=False, overlap=
         desired_targets=1,
         optimal_raid=1,
         fight_style="Patchwerk",
-        deterministic=int(batch),
+        deterministic=0,
         target_error=0,
     )
 
@@ -211,66 +189,22 @@ def run(root, out, commands, n, seed, workers, batch, *, balance=False, overlap=
 
     def standalone(change):
         text = [change.get(x.split("=", 1)[0], x) for x in lines]
-        with execute(binary, out, text + options, batch) as path:
+        with execute(binary, out, text + options) as path:
             return json.loads((path / "report.json").read_bytes())
 
     def control():
         report = standalone({})
         baseline = evaluate(report, equipped, None)
         sim = report["sim"]
-        return baseline, sim["players"][0]["gear"], sim["options"]["seed"]
+        return baseline, sim["players"][0]["gear"]
 
     if not overlap:
-        baseline, original, final_seed = control()
+        baseline, original = control()
     scores = {}
 
     def single(job):
         return {job: evaluate(standalone(requested[job]), requested[job], original)}
 
-    def group(page):
-        extra = ["profileset_metric=dps"]
-        # One identical child detects seed or option loss on the profileset path.
-        for i, job in enumerate([(), *page]):
-            prefix = f'profileset."row{i}"+='
-            overrides = requested[job].values() if job else [equipped["neck"]]
-            extra.extend(prefix + x for x in overrides)
-            extra.append(prefix + f"json2=row{i}.json")
-        with execute(binary, out, lines + options + extra, True) as path:
-            parent = json.loads((path / "report.json").read_bytes())
-            if (
-                evaluate(parent, equipped, None) != baseline
-                or parent["sim"]["options"]["seed"] != final_seed
-            ):
-                raise ValueError("profileset parent drift")
-            rows = parent["sim"]["profilesets"]["results"]
-            by_name = {r["name"]: r for r in rows}
-            if len(rows) != len(by_name) or len(rows) != len(page) + 1:
-                raise ValueError("missing or duplicate profileset")
-            output = {}
-            for i, job in enumerate([(), *page]):
-                report = json.loads((path / f"row{i}.json").read_bytes())
-                sampled = evaluate(
-                    report,
-                    requested[job] if job else equipped,
-                    original if job else None,
-                )
-                row = by_name[f"row{i}"]
-                if (
-                    row["iterations"] != n + 1
-                    or row["mean"] != sampled["dps"]
-                    or row["mean_stddev"] != sampled["se"]
-                ):
-                    raise ValueError("profileset score mismatch")
-                if job:
-                    output[job] = sampled
-                elif (
-                    sampled != baseline
-                    or report["sim"]["options"]["seed"] != final_seed
-                ):
-                    raise ValueError("profileset child seed drift")
-            return output
-
-    size = batch_width(len(jobs), workers, balance)
     tmp = out / "scores.tmp"
     with tmp.open("x") as f, ThreadPoolExecutor(max_workers=workers) as pool:
         early = {}
@@ -281,7 +215,7 @@ def run(root, out, commands, n, seed, workers, batch, *, balance=False, overlap=
                 job: pool.submit(standalone, requested[job])
                 for job in jobs[: workers - 1]
             }
-            baseline, original, _ = control()
+            baseline, original = control()
 
         def save(part):
             for job, value in part.items():
@@ -290,22 +224,10 @@ def run(root, out, commands, n, seed, workers, batch, *, balance=False, overlap=
             f.flush()
 
         save({(): baseline})
-        if batch:
-            pages = [jobs[i : i + size] for i in range(0, len(jobs), size)]
-            rest = pool.map(group, pages)
-        else:
-            rest = pool.map(single, jobs[len(early) :])
-            for job, future in early.items():
-                save({job: evaluate(future.result(), requested[job], original)})
+        rest = pool.map(single, jobs[len(early) :])
+        for job, future in early.items():
+            save({job: evaluate(future.result(), requested[job], original)})
         for part in rest:
             save(part)
     tmp.rename(out / "scores.jsonl")
     return scores
-
-
-def screen(root, out, commands, n, seed, workers, *, balance=False):
-    return run(root, out, commands, n, seed, workers, True, balance=balance)
-
-
-def confirm(root, out, commands, n, seed, workers, *, overlap=False):
-    return run(root, out, commands, n, seed, workers, False, overlap=overlap)

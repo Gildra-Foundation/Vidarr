@@ -1,8 +1,7 @@
 """Combine complete groups of dependent slots under one copper budget.
 
-The optimizer is exact for an additive log projection of observed single-item
-responses and one pre-screened enhancement basket. It does NOT equate this to
-combat DPS. Every emitted outfit is re-equipped for a separate combat pass.
+The optimizer maximizes an additive log projection of supplied single-item
+scores and one enhancement basket. It does not evaluate combat DPS.
 """
 
 from bisect import bisect_right

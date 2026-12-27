@@ -1,20 +1,19 @@
-"""Equipment-aware planning shared between the hybrid and SimC combat paths."""
+"""Build and verify market receipts using supplied static item weights."""
 
 from hashlib import sha256
 import json
 
-from .fury90_basket_rank import propose, response
-from .fury90_basket_check import COUNT
+from .fury90_basket_rank import propose
 from .fury90_outfits import Outfit
 from .fury90_picker import emit, record
-from .fury_report import write
+
+COUNT = 12
 
 
 def extend(root, out, groups, jobs, weights):
     """Offer the strongest distinct projected baskets before planning gear changes.
 
-    Keep the immutable M82 manifest separate. Every new command is passed to the
-    same combat engine as any other gear change, even on the full SimC path.
+    The M82 manifest remains separate from newly generated commands.
     """
     cache = {}
     n = 0
@@ -42,21 +41,6 @@ def extend(root, out, groups, jobs, weights):
     return dict(
         count=n, jobs=len(jobs) - before, sha256=sha256(path.read_bytes()).hexdigest()
     )
-
-
-def prepare(root, out, groups, jobs, planner, workers, *, expected=False):
-    axes = list(response(out, planner, workers, expected=expected))
-    write(out / "axes.csv", axes)
-    weights = tuple(r["milli_dps"] for r in axes)
-    return extend(root, out, groups, jobs, weights), weights, axes[0]["base"]
-
-
-def retain(top, groups):
-    """Give complete baskets the same second-stage precision despite short-run noise."""
-    for scope, plans in groups.items():
-        for key, p in plans.items():
-            if not p.picks and p.enhancements and len(p.enhancements.parts) > 1:
-                top[scope].setdefault(key, p)
 
 
 def check_receipts(root):

@@ -1,13 +1,6 @@
-"""Independent exhaustive SimC oracle for the controlled mixed-slot experiment."""
+"""Reconstruct legal mixed purchases and verify an individual finalist."""
 
-from concurrent.futures import ThreadPoolExecutor
-from hashlib import sha256
 from itertools import product
-import json
-from pathlib import Path
-import resource
-import sys
-from time import perf_counter
 
 from .ring_lots import ROOT, FIELDS
 from .simc_live import simulate_report, check_report, MANIFEST
@@ -108,77 +101,3 @@ def evaluate(binary, profile, spec, gear, n, seed):
     if gear.get("off_hand") == "none" and "off_hand" in items:
         raise ValueError("Offhand retained")
     return score, items
-
-
-def run(binary, profiles, name):
-    spec, tag, seed = CASES[name]
-    profile = profiles / f"MID2_{tag}.simc"
-    raw = (ROOT / "mixed_lots.json").read_bytes()
-    rows = plans(spec, json.loads(raw))
-    result = dict(
-        spec=spec,
-        profile=profile.name,
-        sha256=sha256(profile.read_bytes()).hexdigest(),
-        market_sha256=sha256(raw).hexdigest(),
-        build=MANIFEST["build"],
-        revision=MANIFEST["revision"],
-        workers=WORKERS,
-        rows=rows,
-    )
-
-    yield from measure(binary, profile, result, seed, name, SLOTS, FIELDS)
-
-
-def measure(binary, profile, result, seed, name, slots, fields):
-    rows, spec = result["rows"], result["spec"]
-
-    def sample(i):
-        return evaluate(binary, profile, spec, rows[i]["gear"], n, seed + n * 1000 + i)
-
-    catalog = {}
-    for n, field in [(100, "screen"), (1500, "reference")]:
-        start = perf_counter()
-        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-            for i, (score, items) in enumerate(pool.map(sample, range(len(rows)))):
-                rows[i][field] = score
-                if i == 0:
-                    result["loadout"] = {
-                        slot: {k: items[key][k] for k in fields}
-                        for slot, key in slots.items()
-                        if key in items
-                    }
-                for slot in rows[i]["purchases"]:
-                    item = items[slots[slot]]
-                    if (
-                        item["unknown_bonus_count"]
-                        or item["required_profession_id"]
-                        or item["required_level"] > 90
-                    ):
-                        raise ValueError(item["encoded_item"])
-                    if (
-                        not rows[i].get("gem")
-                        and ",gem_id=" not in item["encoded_item"]
-                        and ",enchant_id=" not in item["encoded_item"]
-                    ):
-                        detail = {
-                            k: item[k]
-                            for k in FIELDS + ["set_id", "gildra_no_item_effects"]
-                        }
-                        if catalog.setdefault(str(item["id"]), detail) != detail:
-                            raise ValueError("Inconsistent metadata")
-        result[field + "_seconds"] = perf_counter() - start
-        result["catalog"] = catalog
-        result["max_child_rss_kib"] = resource.getrusage(
-            resource.RUSAGE_CHILDREN
-        ).ru_maxrss
-        print(name, field, len(rows), result[field + "_seconds"], flush=True)
-        yield result
-
-
-if __name__ == "__main__":
-    binary, profiles, out = map(lambda s: Path(s).resolve(), sys.argv[1:4])
-    for name in sys.argv[4:] or CASES:
-        for report in run(binary, profiles, name):
-            (out / f"mixed_{name}.json").write_text(
-                json.dumps(report, indent=2, allow_nan=False) + "\n"
-            )

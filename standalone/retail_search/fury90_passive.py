@@ -29,7 +29,7 @@ THRESHOLDS = {
     1121: 2,
     1458: 2,
 }
-# Exact (command, item, level) triples checked by fury90_passive_proof.
+# Exact (command, item, level) triples from the verified item metadata.
 MATCHED = "4dd2019eea5e983045ecc18f8806d73ee74168ab1ade4caab623c9e5ba026c4d"
 
 
@@ -167,7 +167,3 @@ class Passive:
 
     def reasons(self, outfit, owned):
         return self.inspect(outfit, owned)[1]
-
-    def inputs(self, outfit, owned):
-        resolved = self.resolve(outfit, owned)
-        return resolved.inputs(owned) if resolved is not None else None

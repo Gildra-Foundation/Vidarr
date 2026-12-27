@@ -2,10 +2,7 @@
 
 from hashlib import sha256
 from itertools import product
-import json
-from pathlib import Path
-import sys
-from .mixed import MANIFEST, WORKERS, FIELDS, measure
+from .mixed import MANIFEST, WORKERS
 from .ring_lots import SLOTS
 
 CASES = {
@@ -103,15 +100,3 @@ def scenario(profiles, name):
             rows=rows,
         ),
     )
-
-
-if __name__ == "__main__":
-    binary, profiles, out = map(lambda p: Path(p).resolve(), sys.argv[1:4])
-    for name in sys.argv[4:] or CASES:
-        profile, seed, result = scenario(profiles, name)
-        for report in measure(
-            binary, profile, result, seed, name, SLOTS, FIELDS + ["set_id"]
-        ):
-            (out / f"owned_{name}.json").write_text(
-                json.dumps(report, indent=2, allow_nan=False) + "\n"
-            )

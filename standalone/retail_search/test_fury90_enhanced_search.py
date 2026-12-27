@@ -2,24 +2,11 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 from unittest import TestCase
-from .fury90_enhanced_search import retain, check_receipts
+from .fury90_enhanced_search import check_receipts
 
 
 class MixedStages(TestCase):
-    def test_multi_baskets_reach_refinement_even_after_noisy_first_pass(self):
-        def proposal(n, gear=False):
-            return SimpleNamespace(
-                picks=(1,) if gear else (),
-                enhancements=SimpleNamespace(parts=list(range(n))),
-            )
-
-        rows = {k: proposal(k, k == 3) for k in range(1, 6)}
-        top = {0: {1: rows[1]}}
-        retain(top, {0: rows})
-        self.assertEqual(list(top[0]), [1, 2, 4, 5])
-
     def test_native_receipts_bind_content_count_position_and_total(self):
         with TemporaryDirectory() as d:
             root = Path(d)

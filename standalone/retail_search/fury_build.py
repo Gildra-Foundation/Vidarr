@@ -1,8 +1,9 @@
-"""Both screening and final fights must use the same validated native revision."""
+"""Pin the native build for independent item probes and finalist confirmation."""
 
 from enum import Enum
 from .market_effects import digest
-from .market_thresholds import BUILD
+
+BUILD = "94751ab5d42ee428ff4f30b34d45e4c7b0a06dad50d7934bb02ca7710fdab7a0"
 
 
 class Native(Enum):

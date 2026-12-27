@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 from time import perf_counter
 
-from .fury90_audit import OFFERS
+OFFERS = "485b932eb642a5e96a858d9f2f28662b8a11b46094fe9ac73eee9e554ab6f4fd"
 from .fury90_import import SLOTS
 from .fury90_inputs import BUDGET, inventory, quote
 from .fury_report import write

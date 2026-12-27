@@ -1,6 +1,5 @@
 from unittest import TestCase
 from .market_set_actions import matches
-from .market_action_report import expected
 
 
 class ActionTerms(TestCase):
@@ -15,9 +14,3 @@ class ActionTerms(TestCase):
         self.assertTrue(matches(effect, source, target))
         target["SpellClassSet"] = "5"
         self.assertFalse(matches(effect, source, target))
-
-    def test_generic_and_payload_effects_do_not_leak_into_utility(self):
-        self.assertEqual(expected([21975, 143395]), (130, 1.0, 1.0, 1.0, 1.0, 75))
-        self.assertEqual(
-            expected([46832, 70847, 58000]), (100, 1.05, 1.04, 1.04 * 1.10, 1.1, 90)
-        )

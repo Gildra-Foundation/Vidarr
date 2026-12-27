@@ -72,7 +72,7 @@ class FuryArmoryScreen(TestCase):
 
     def fake_reports(self, drift=False):
         @contextmanager
-        def emit(binary, out, lines, batch):
+        def emit(binary, out, lines):
             opts = dict(
                 iterations=6,
                 threads=1,
@@ -82,14 +82,14 @@ class FuryArmoryScreen(TestCase):
                 desired_targets=1,
                 optimal_raid=1,
                 fight_style="Patchwerk",
-                deterministic=int(batch),
+                deterministic=0,
                 target_error=0,
-                seed=93 if batch else 42,
+                seed=42,
                 dbc=dict(version_used="Live", Live=dict(build_level=69587)),
             )
             self.assertIn("seed=42", lines)
             self.assertIn("iterations=6", lines)
-            self.assertIn(f"deterministic={int(batch)}", lines)
+            self.assertIn("deterministic=0", lines)
             for slot in self.equipped:
                 self.assertEqual(sum(x.startswith(slot + "=") for x in lines), 1)
 
@@ -121,24 +121,8 @@ class FuryArmoryScreen(TestCase):
             with TemporaryDirectory(dir=out) as folder:
                 path = Path(folder)
                 child = native.changes((SHOULDER, RING), self.equipped)
-                selected = {} if batch or RING not in lines else child
-                parent = sim(selected, opts["seed"] + int(drift and not batch))
-                if any(line.startswith("profileset.") for line in lines):
-                    self.assertIn('profileset."row1"+=' + child["shoulders"], lines)
-                    self.assertIn('profileset."row1"+=' + RING, lines)
-                    results = []
-                    for i, updates in enumerate(({}, child)):
-                        result = sim(updates, 93 + int(drift))
-                        results.append(
-                            dict(
-                                name=f"row{i}",
-                                iterations=6,
-                                mean=80 if i else 100,
-                                mean_stddev=2,
-                            )
-                        )
-                        (path / f"row{i}.json").write_text(json.dumps(result))
-                    parent["sim"]["profilesets"] = dict(results=results[::-1])
+                selected = {} if RING not in lines else child
+                parent = sim(selected, opts["seed"] + int(drift))
                 (path / "report.json").write_text(json.dumps(parent))
                 yield path
 
@@ -151,9 +135,9 @@ class FuryArmoryScreen(TestCase):
         ):
             return method(out.parent, out, iter((job, (), job)), 5, 42, 1)
 
-    def test_independent_screen_and_confirmation_with_no_cache(self):
+    def test_confirmation_with_no_cache(self):
         with TemporaryDirectory() as tmp:
-            for fn in (native.screen, native.confirm):
+            for fn in (native.confirm,):
                 out = Path(tmp) / fn.__name__
                 data = self.call(fn, out)
                 self.assertEqual(set(data), {(), (SHOULDER, RING)})
@@ -170,7 +154,7 @@ class FuryArmoryScreen(TestCase):
 
     def test_seed_drift_never_publishes_scores(self):
         with TemporaryDirectory() as tmp:
-            for fn in (native.screen, native.confirm):
+            for fn in (native.confirm,):
                 out = Path(tmp) / fn.__name__
                 with self.assertRaises(ValueError):
                     self.call(fn, out, True)
@@ -185,7 +169,7 @@ class FuryArmoryScreen(TestCase):
         calls = []
 
         @contextmanager
-        def delayed_control(binary, out, lines, batch):
+        def delayed_control(binary, out, lines):
             candidate = RING in lines
             calls.append(candidate)
             if candidate:
@@ -193,7 +177,7 @@ class FuryArmoryScreen(TestCase):
             else:
                 equipped_started.set()
                 self.assertTrue(candidate_done.wait(5))
-            with self.fake_reports()(binary, out, lines, batch) as path:
+            with self.fake_reports()(binary, out, lines) as path:
                 yield path
             if candidate:
                 candidate_done.set()
@@ -222,9 +206,9 @@ class FuryArmoryScreen(TestCase):
         for fail_candidate in (False, True):
 
             @contextmanager
-            def drift(binary, out, lines, batch):
+            def drift(binary, out, lines):
                 emit = self.fake_reports(drift=(RING in lines) == fail_candidate)
-                with emit(binary, out, lines, batch) as path:
+                with emit(binary, out, lines) as path:
                     yield path
 
             with TemporaryDirectory() as tmp, patch.object(
@@ -236,7 +220,3 @@ class FuryArmoryScreen(TestCase):
                         out.parent, out, [(SHOULDER, RING)], 5, 42, 2, overlap=True
                     )
                 self.assertFalse((out / "scores.jsonl").exists())
-
-    def test_batch_does_not_allow_overlap(self):
-        with self.assertRaisesRegex(ValueError, "standalone"):
-            native.run(None, None, [], 5, 42, 2, True, overlap=True)

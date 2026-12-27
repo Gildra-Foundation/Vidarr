@@ -2,7 +2,7 @@
 
 from .fury90_import import SLOTS, archive
 from .fury90_jade import evidence, ARMORY
-from .fury_slot_combat import HANDS, Item, OIL, encode
+from .fury_slot_combat import HANDS, Item, OIL
 
 # Slots with non-static effects. These hosts use their individual item levels,
 # including one level-independent enchant on the off hand.
@@ -68,28 +68,3 @@ def equipped(items, *, armory=True):
 def control(*, armory=True):
     profile, items, _ = archive()
     return profile, equipped(items, armory=armory)
-
-
-def line(owned, replacements, *, keeper=True):
-    """Call only after compatibility and effect checks on incoming hosts."""
-    gear = owned.copy()
-    for slot, item in replacements.items():
-        if slot not in gear or bool(item.weapon) != (slot in HANDS):
-            raise ValueError("unexpected slot")
-        gear[slot] = item
-
-    def retained(slot):
-        return 0 if slot in replacements else HOSTS[slot][1]
-
-    effects = [
-        0,
-        retained("TRINKET_2"),
-        retained("MAIN_HAND"),
-        0,
-        0,
-        0,
-        0,
-        retained("TRINKET_1") if keeper else 0,
-        7983 if "OFF_HAND" not in replacements else 0,
-    ]
-    return encode(gear).rstrip() + " " + " ".join(map(str, effects)) + "\n"

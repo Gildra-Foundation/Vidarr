@@ -4,7 +4,6 @@ from unittest.mock import Mock
 
 from .fury90_outfits import Outfit
 from .fury90_picker import resolved
-from .fury90_session import run
 from .fury_slot_combat import Item
 from .test_fury90_picker import pick
 
@@ -35,7 +34,3 @@ class PhysicalIdentity(TestCase):
             policy.resolve.return_value = replace(good, picks=altered)
             with self.assertRaises(ValueError):
                 resolved(original, {}, policy)
-
-    def test_require_joint_search(self):
-        with self.assertRaises(ValueError):
-            run(None, None, None, passive=True)

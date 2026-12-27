@@ -2,11 +2,7 @@
 
 from collections import Counter
 from itertools import product
-import json
-from pathlib import Path
-import sys
 from . import owned
-from .mixed import FIELDS, measure
 from .ring_lots import SLOTS
 
 GEMS = (240900, 240904, 240908)
@@ -81,15 +77,3 @@ def scenario(profiles, name):
     assert rows[0] == data["rows"][0]
     data["rows"] = rows
     return profile, SEEDS[name], data
-
-
-if __name__ == "__main__":
-    binary, profiles, out = map(lambda p: Path(p).resolve(), sys.argv[1:4])
-    for name in sys.argv[4:] or ["hunter"]:
-        profile, seed, result = scenario(profiles, name)
-        for report in measure(
-            binary, profile, result, seed, name, SLOTS, FIELDS + ["set_id"]
-        ):
-            (out / f"depth_{name}.json").write_text(
-                json.dumps(report, indent=2, allow_nan=False) + "\n"
-            )

@@ -1,4 +1,4 @@
-"""Generate and validate the joint stage from this invocation's first-pass fights."""
+"""Generate and validate purchases from supplied market scores."""
 
 from collections import Counter
 from hashlib import sha256

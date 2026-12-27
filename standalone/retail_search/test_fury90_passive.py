@@ -7,7 +7,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from . import fury90_passive as passive
-from .fury90_combat import control, line
+from .fury90_combat import control
 from .fury90_inputs import Item, Placement
 from .fury90_outfits import Outfit
 
@@ -104,15 +104,15 @@ class FinalOutfit(TestCase):
         a, b = self.placement("HEAD", 111), self.placement("LEGS", 112)
         single = Outfit((a,), ())
         combined = Outfit((a, b), ())
-        self.assertIsNotNone(self.policy.inputs(single, self.owned))
+        self.assertIsNotNone(self.policy.resolve(single, self.owned))
         self.assertEqual(
             self.policy.reasons(combined, self.owned), ("set threshold 560",)
         )
-        self.assertIsNone(self.policy.inputs(combined, self.owned))
+        self.assertIsNone(self.policy.resolve(combined, self.owned))
         self.policy._sets["LEGS"] = 560
         self.assertIsNone(self.policy.resolve(single, self.owned))
         other = self.placement("LEGS", 113, 563)
-        self.assertIsNotNone(self.policy.inputs(Outfit((a, other), ()), self.owned))
+        self.assertIsNotNone(self.policy.resolve(Outfit((a, other), ()), self.owned))
 
     def test_no_partial_resolution_or_wrong_actor(self):
         a = self.placement("HEAD", 111)
@@ -127,16 +127,11 @@ class FinalOutfit(TestCase):
             self.assertIsNone(self.policy.resolve(Outfit((a, p), ()), self.owned))
         self.assertIsNone(self.policy.resolve(Outfit((a,), ()), {}))
 
-    def test_replaces_only_the_trinket_and_its_retained_effect(self):
+    def test_resolves_only_the_trinket_without_changing_the_receipt(self):
         p = self.placement("TRINKET_1", 245751, 1458, "medallion")
         plan = Outfit((p,), ((p.slot, p.key, 2, 80),))
         fixed = self.policy.resolve(plan, self.owned)
         self.assertEqual((fixed.commands, fixed.cost), (plan.commands, plan.cost))
-        self.assertIsNone(plan.inputs(self.owned))
+        self.assertIsNone(plan.picks[0].item)
         self.assertEqual(self.policy.resolve(fixed, self.owned), fixed)
-        replacement = fixed.picks[0].item
-        self.assertEqual(
-            fixed.inputs(self.owned), line(self.owned, {p.slot: replacement})
-        )
-        self.assertEqual(fixed.inputs(self.owned).split()[-2:], ["0", "7983"])
-        self.assertEqual(line(self.owned, {}).split()[-2:], ["321", "7983"])
+        self.assertEqual(fixed.picks[0].item.ident, p.equip["itemId"])

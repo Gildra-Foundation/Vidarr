@@ -1,7 +1,6 @@
-"""Enumerate affordable gear pairs using observed first-pass responses.
+"""Enumerate affordable gear pairs from supplied scores.
 
-Scores in this module are *only* for proposing outfits. The final candidate
-list is always re-evaluated in combat with both replacements applied.
+Pair proposals still require an independent final comparison.
 """
 
 from itertools import combinations

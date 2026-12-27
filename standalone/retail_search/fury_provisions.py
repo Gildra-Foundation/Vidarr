@@ -1,23 +1,19 @@
-"""M75. Validate the four default provisions of the level-90 M52 dwarf Slayer.
+"""Read static provision coefficients from the pinned client tables."""
 
-Run `python3 -m retail_search.fury_provisions "$W" "$W/m75/provisions.json"`
-after M73. This reads local tables, queries the pinned spell data and checks
-the existing reports. No combat runs or DPS calibration are involved.
-"""
-
-import argparse
-import json
 from math import isclose, trunc
-from pathlib import Path
 import re
 from struct import pack, unpack
 import subprocess
 
-from .fury_build import Native
-from .fury_confirm import settings
-from .fury_passive_reference import DEFAULT, cases, extract, N
 from .market_equipment import BUILDS
 from .market_set_spells import scaling
+
+DEFAULT = (
+    "harandar_celebration",
+    "flask_of_the_magisters_2",
+    "lights_potential_2",
+    "void_touched",
+)
 
 
 def one(text, pattern):
@@ -137,86 +133,3 @@ def derive(binary):
             "engine/dbc/generated/rand_prop_points.inc:297",
         ],
     )
-
-
-def validate(root, result):
-    # Reuse the two full-raid samples per market loadout without calling the
-    # fight runner. The precombat snapshot excludes the potion.
-    expected = {case["haste"]: case for case in cases(root)}
-    args = settings(root)[2]
-    snapshots = {}
-    fields = ("crit_rating", "haste_rating", "mastery_rating", "versatility_rating")
-    for path in (root / "m73/passive-reports").glob("*.json"):
-        report = json.loads(path.read_bytes())
-        (actor,) = report["sim"]["players"]
-        buffs = {b["name"]: b for b in actor["buffs_constant"] + actor["buffs"]}
-        if "skyfury" not in buffs:
-            continue
-        base = actor["collected_data"]["buffed_stats"]
-        stats = base["stats"]
-        key = stats["haste_rating"]
-        mode = "raid" if actor["food"] == "disabled" else "native"
-        extract(expected[key], mode, args, report)
-        if actor["race"] != result["race"] or (key, mode) in snapshots:
-            raise ValueError("unexpected race or duplicate report")
-        # M52 has Battle Shout (player.cpp:5131) and Battlefield Commander
-        # (sc_warrior.cpp:9315). Only the snapshot truncates AP (snapshot_stats.cpp:132).
-        power = base["attribute"]["strength"] * (1.05 * 1.03)
-        if stats["attack_power"] != trunc(power):
-            raise ValueError("unexpected static attack power")
-        snapshots[key, mode] = base
-        if mode == "raid":
-            continue
-        for name, ident in (
-            ("lights_potential", 241308),
-            ("flask_of_the_magisters", 241322),
-        ):
-            if buffs[name]["item"] != {
-                "id": ident,
-                "ilevel": result["inputs"]["item_level"],
-            }:
-                raise ValueError("unexpected crafted consumable")
-        potion = buffs["lights_potential"]
-        sequence = actor["collected_data"]["action_sequence"]
-        (action,) = (s for s in actor["stats"] if s["name"] == "potion")
-        if (
-            potion["duration"] * 1000 != result["potion_duration_ms"]
-            or action["num_executes"]["sum"] != N
-            or [(s["name"], s["time"]) for s in sequence[2:4]]
-            != [("recklessness", 0), ("potion", 0)]
-        ):
-            raise ValueError("unexpected potion timing")
-    if len(snapshots) != 2 * len(expected):
-        raise ValueError("missing M73 paired reports")
-    leaders = set()
-    for key in expected:
-        raid, native = (snapshots[key, mode] for mode in ("raid", "native"))
-        leaders.add(max(fields, key=raid["stats"].get))
-        delta = [native["stats"][field] - raid["stats"][field] for field in fields]
-        # Both raw strength additions are subject to the 5% plate bonus.
-        strength = 1.05 * (result["food_strength"] + result["augmentation_strength"])
-        if (
-            delta != [0, 0, result["flask_mastery_rating"], 0]
-            or abs(
-                native["attribute"]["strength"]
-                - raid["attribute"]["strength"]
-                - strength
-            )
-            >= 1
-        ):
-            raise ValueError("unexpected passive stats")
-    if len(leaders) < 2:
-        raise ValueError("need different leading secondary ratings")
-
-
-if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("root", type=lambda s: Path(s).resolve())
-    p.add_argument("output", type=Path)
-    args = p.parse_args()
-    binary = Native.ENCHANTS.executable(args.root)
-    Native.ENCHANTS.verify(binary)
-    result = derive(binary)
-    validate(args.root, result)
-    args.output.parent.mkdir(exist_ok=True, parents=True)
-    args.output.write_text(json.dumps(result, indent=2) + "\n")
