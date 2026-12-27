@@ -147,6 +147,7 @@ fn main() {
         .map(|_| args.next().unwrap().parse::<f64>().unwrap());
     let diagnostics = args.next_if(|a| a == "--contact-metrics").is_some();
     let effect_counts = args.next_if(|a| a == "--effect-counts").is_some();
+    let hunt_counts = args.next_if(|a| a == "--hunt-counts").is_some();
     let sky_counts = args.next_if(|a| a == "--sky-counts").is_some();
     let details = args.next_if(|a| a == "--spell-dps").is_some();
     let area_probe = args.next_if(|arg| arg == "--area-probe").is_some();
@@ -189,6 +190,17 @@ fn main() {
     let provisions = args.next_if(|arg| arg == "--provisions").is_some();
     let mid2 = args.next_if(|a| a == "--mid2").is_some();
     let market = args.next_if(|arg| arg == "--market-effects").is_some();
+    // M104 isolated control. Never infer a deck from the aggregate stat row.
+    let hunt = args.next_if(|arg| arg == "--hunt-220").map(|_| {
+        use retail_formulas::{enchants::Hunt, trinkets::hunt::Deck};
+        let mode = match args.next().as_deref() {
+            Some("raid") => Hunt::Raid,
+            Some("beast") => Hunt::Beast,
+            Some("humanoid") => Hunt::Humanoid,
+            _ => panic!("unexpected Hunt target"),
+        };
+        Deck::checked(245829, 220, &[13669], mode).unwrap()
+    });
     let trinkets = args.next_if(|arg| arg == "--trinket-effects").is_some();
     let weapons = mid2 || trinkets || args.next_if(|arg| arg == "--weapon-effects").is_some();
     let rings = weapons || args.next_if(|arg| arg == "--gear-effects").is_some();
@@ -246,6 +258,10 @@ fn main() {
             "Only a stationary single-use Ancestral Call is checked"
         );
     }
+    if hunt.is_some() || hunt_counts {
+        assert!(market && provisions && !skip_call && race == ProbeRace::MagharOrc);
+        assert!(!hunt_counts || !(effect_counts || diagnostics || sky_counts || details));
+    }
     assert!(!skip_call || race == ProbeRace::MagharOrc);
     assert!(!effect_counts || !(diagnostics || sky_counts || details));
     if provisions {
@@ -278,6 +294,27 @@ fn main() {
                 let mut effects = EquipmentEffects::default();
                 if market {
                     effects.opening_potion = provisions;
+                    effects.hunt_deck = hunt;
+                    // Optional M104 extension after the unchanged 31 market
+                    // fields. Validate the incoming ID, client level, bonus
+                    // and slot against the retained trinket before scoring.
+                    if values.len() == 35 {
+                        use retail_formulas::{enchants::Hunt, trinkets::hunt::Deck};
+                        assert!(
+                            hunt.is_none()
+                                && provisions
+                                && !skip_call
+                                && race == ProbeRace::MagharOrc
+                        );
+                        assert_eq!(values[31..34], [245829., 220., 13669.]);
+                        assert!(matches!(
+                            (values[34], values[23], values[29]),
+                            (1., 318., 0.) | (2., 0., 321.)
+                        ));
+                        effects.hunt_deck =
+                            Some(Deck::checked(245829, 220, &[13669], Hunt::Raid).unwrap());
+                        values.truncate(31);
+                    }
                     // Extended market rows add one haste trinket and an
                     // off-hand enchant after the seven original effect fields.
                     if values.len() == 31 {
@@ -458,6 +495,16 @@ fn main() {
                 counters[1] += u64::from(actor.white_swings);
                 counters[2] += actor.rampages as u64;
             }
+            if hunt_counts {
+                if let Some((mastery, proc)) = &actor.hunt_proc {
+                    counters[0] += u64::from(proc.starts);
+                    counters[1] += u64::from(proc.refreshes);
+                    counters[2] += proc.uptime;
+                    swings[usize::from(*mastery)] += 1;
+                }
+                swings[2] += actor.rampages as u64;
+                swings[3] += u64::from(actor.hand_swings[0]);
+            }
             if effect_counts {
                 if let Some(k) = &actor.keeper {
                     counters[0] += u64::from(k.starts);
@@ -481,6 +528,16 @@ fn main() {
     .unwrap();
     for pos in positions {
         let (s, counters, parts, swings) = &scores[pos];
+        if hunt_counts {
+            let [starts, refreshes, ms] = (*counters).map(|v| v as f64 / trials as f64);
+            let uptime = ms / (seconds as f64 * 10.);
+            let [crit, mastery, rampage, mh] = (*swings).map(|v| v as f64 / trials as f64);
+            println!(
+                "{:.9} {:.9} {} {starts} {refreshes} {uptime} {crit} {mastery} {rampage} {mh}",
+                s.mean, s.se, s.count
+            );
+            continue;
+        }
         if effect_counts {
             let [starts, refreshes, ms] = (*counters).map(|v| v as f64 / trials as f64);
             let uptime = ms / (seconds as f64 * 10.);
