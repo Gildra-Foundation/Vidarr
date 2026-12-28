@@ -715,12 +715,24 @@ impl Model {
         expiry: Option<(&Self, u64)>,
         storm: Option<storm::Window<'_>>,
     ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
+        self.row_observed(s, demise_delay, expiry, storm, |_, _, _| Ok(()))
+    }
+
+    fn row_observed(
+        &self,
+        s: State,
+        demise_delay: Option<u64>,
+        expiry: Option<(&Self, u64)>,
+        storm: Option<storm::Window<'_>>,
+        observe: impl FnOnce(Option<Action>, Ms, &[Effect; 4]) -> Result<(), Failure>,
+    ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
         let mut row = Vec::with_capacity(16);
         self.visit_expiring(
             s,
             demise_delay,
             expiry,
             storm,
+            observe,
             |next, probability, seconds, rewards| {
                 row.push(Outcome {
                     next: next(),
@@ -741,6 +753,7 @@ impl Model {
         demise_delay: Option<u64>,
         expiry: Option<(&Self, u64)>,
         storm: Option<storm::Window<'_>>,
+        observe: impl FnOnce(Option<Action>, Ms, &[Effect; 4]) -> Result<(), Failure>,
         mut visit: impl FnMut(&dyn Fn() -> State, f64, f64, &[f64; TERMS]),
     ) -> Result<Ms, Failure> {
         let action = self.choose_in_window(s, expiry)?;
@@ -912,6 +925,9 @@ impl Model {
         };
         let q = self.lightning[usize::from(s.enrage > 0)].avatar_chance;
         let effects = self.effects(s, action, expiry)?;
+        // A periodic reward observes the parent once, before the fan-out
+        // over bolts, rage, weapon phases, Power and Sudden Death.
+        observe(action, delta, &effects)?;
         for (mut effect, procs) in effects
             .into_iter()
             .filter(|e| e.probability != 0.)
@@ -1194,9 +1210,8 @@ impl Fury {
                 // Vicious Contempt is a strict target-health modifier on
                 // the direct strike only (sc_warrior.cpp:2661,2897).
                 136448 | 136447 | 136454 | 136453 | 112270 => (),
-                136451 | 112271 if !timed && !background_storm && self.entry(117385).is_none() => {
-                    ()
-                }
+                136451 if !timed && self.entry(117385).is_none() => (),
+                112271 if !timed && !background_storm && self.entry(117385).is_none() => (),
                 // Thane never uses Whirlwind. Without Crashing Thunder
                 // and Thunder Clap this talent has no single-target source.
                 137472
@@ -1680,7 +1695,8 @@ impl Fury {
                     self.storm_duration_ms()?,
                     0,
                 )?;
-                let r = phases.stationary()?;
+                let (r, periodic) = phases.stationary()?;
+                wounds = periodic;
                 usage.avatar_up = r.per_second[Reward::ExtendedAvatarTime as usize];
                 (r, 0., 0., 0., None, 0.)
             } else if modes.timed {

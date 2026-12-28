@@ -1,6 +1,6 @@
 //! Avatar of the Storm: a deterministic reserve of aura time in the
 //! joint law, including a possible carry across the manual renewal cut.
-use super::{Effect, Failure, Model, Outcome, Reward, State, TERMS};
+use super::{wounds, Effect, Failure, Model, Outcome, Reward, State, TERMS};
 use crate::{Error, Ms};
 
 /// sc_warrior.cpp:2386–2389,4026–4045. Both Lightning executions test
@@ -45,6 +45,7 @@ pub(super) struct Window<'a> {
 pub(super) struct Phases {
     down: Model,
     pub up: Model,
+    pub wounds: Option<wounds::storm::Terms>,
     proc_us: u64,
     extension_us: u64,
 }
@@ -65,14 +66,15 @@ impl Phases {
                     .iter()
                     .chain(&m.rampage_delay)
                     .any(|&us| us > unit)
-                    || m.wounds.is_some()
                     || m.bleed.is_some()
                     || m.cold.is_some()
             })
         {
             return Err(Error::Entry.into());
         }
+        let wounds = wounds::storm::Terms::new(&down, &up)?;
         Ok(Self {
+            wounds,
             down,
             up,
             proc_us,
@@ -100,12 +102,23 @@ impl Phases {
         )
     }
 
-    pub fn stationary(&self) -> Result<crate::markov::rates::Rates<TERMS>, Failure> {
+    pub fn stationary(
+        &self,
+    ) -> Result<
+        (
+            crate::markov::rates::Rates<TERMS>,
+            crate::markov::rolling::Rates,
+        ),
+        Failure,
+    > {
+        if let Some(terms) = &self.wounds {
+            return terms.stationary(self);
+        }
         let law = crate::markov::rates::balance_hashed(State::default(), |s| {
             let (model, expiry, window) = self.at(s);
             model.row_expiring(s, None, expiry, Some(window))
         })?;
-        Ok(law.rates)
+        Ok((law.rates, Default::default()))
     }
 }
 

@@ -6,7 +6,7 @@ use retail_formulas::{
         analytical::Failure,
         equipped::ItemStats,
         priority::Branch,
-        rotation::{Grid, RotationRates},
+        rotation::{Grid, RotationRates, Target},
         Fury,
     },
     stock::Weapon,
@@ -15,6 +15,10 @@ use retail_formulas::{
 const REQUIRED: [u32; 4] = [112285, 117400, 112205, 117382];
 
 fn solve(talents: &[u32]) -> Result<RotationRates, Failure> {
+    solve_phase(talents, 100.)
+}
+
+fn solve_phase(talents: &[u32], health_pct: f64) -> Result<RotationRates, Failure> {
     let mut entries = vec![(112261, 1), (112265, 1), (112277, 1)];
     entries.extend(talents.iter().map(|&id| (id, 1)));
     let item = ItemStats {
@@ -33,7 +37,10 @@ fn solve(talents: &[u32]) -> Result<RotationRates, Failure> {
         &[item],
         false,
         [&weapon, &weapon],
-        Armor::RAID_90,
+        Target {
+            armor: Armor::RAID_90,
+            health_pct,
+        },
         Grid::Five,
     )
 }
@@ -74,12 +81,50 @@ fn background_storm_shares_parent_bolts_with_power_and_has_no_manual_grants() {
     assert_eq!(neutral.dps, r.dps);
     assert_eq!(neutral.avatar_uptime, r.avatar_uptime);
     assert_eq!(neutral.power, r.power);
-    for id in [112281, 136451, 112271] {
+    let dormant = solve(&[117400, 117402, 117404, 136451]).unwrap();
+    assert_eq!(dormant.dps, r.dps);
+    assert_eq!(dormant.wounds_dps, 0.);
+    for id in [112281, 112271] {
         assert_eq!(
             solve(&[117400, 117402, id]).unwrap_err(),
             Failure::UnsupportedTalent(id)
         );
     }
+}
+
+#[test]
+#[cfg_attr(debug_assertions, ignore = "joint rolling Wounds and Storm product")]
+fn background_wounds_follow_execute_and_conserve_weight() {
+    let ids = [117400, 117402, 117404];
+    let base = solve_phase(&ids, 15.).unwrap();
+    let mut build = ids.to_vec();
+    build.push(136451);
+    let r = solve_phase(&build, 15.).unwrap();
+    assert!(r.wounds_dps > 0. && r.wounds_uptime > 0. && r.wounds_uptime <= 1.);
+    assert!(r.avatar_uptime > 0. && r.power.procs_per_second > 0.);
+    assert!((r.execute_per_second - base.execute_per_second).abs() > 1e-6);
+    close(
+        r.wounds_effective_ticks_per_second,
+        6. * r.execute_per_second,
+    );
+    close(r.wounds_uptime, r.wounds_ticks_per_second);
+    close(
+        r.dps,
+        r.weapon_dps
+            + r.bloodthirst_dps
+            + r.raging_blow_dps
+            + r.rampage_dps
+            + r.execute_dps
+            + r.lightning_dps
+            + r.wounds_dps,
+    );
+    close(r.generated + r.refunded, r.spent + r.wasted);
+    assert!(r.residual < 1e-9);
+    build.push(112270);
+    let buff = solve_phase(&build, 15.).unwrap();
+    assert!(buff.wounds_dps > r.wounds_dps && buff.wounds_dps <= 1.2 * r.wounds_dps + 1e-8);
+    close(buff.dps - buff.wounds_dps, r.dps - r.wounds_dps);
+    close(buff.wounds_ticks_per_second, r.wounds_ticks_per_second);
 }
 
 fn close(a: f64, b: f64) {

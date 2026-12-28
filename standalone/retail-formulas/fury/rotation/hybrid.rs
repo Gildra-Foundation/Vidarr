@@ -192,9 +192,14 @@ impl Storm {
     fn draw(&self, s: State, u: f64) -> Result<(State, Values, u64, f64), Failure> {
         let (model, expiry, storm) = self.phases.at(s);
         let mut draw = Draw::default();
-        let delta = model.visit_expiring(s, None, expiry, Some(storm), |next, p, _, r| {
-            draw.add(u, next, p, r)
-        })?;
+        let delta = model.visit_expiring(
+            s,
+            None,
+            expiry,
+            Some(storm),
+            |_, _, _| Ok(()),
+            |next, p, _, r| draw.add(u, next, p, r),
+        )?;
         let ticks = 3 * delta / model.strikes.gcd_ms;
         if !(1..=6).contains(&ticks) || ticks * model.strikes.gcd_ms != 3 * delta {
             return Err(markov::Error::InvalidLaw.into());

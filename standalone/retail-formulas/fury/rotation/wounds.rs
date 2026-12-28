@@ -8,6 +8,8 @@ use crate::markov::{
     rolling::{self, Interval, Rates},
 };
 
+pub(super) mod storm;
+
 const PHASE_BINS: usize = 12;
 impl Model {
     pub(super) fn stationary(&self) -> Result<(Balance<State, TERMS>, Rates), Failure> {
