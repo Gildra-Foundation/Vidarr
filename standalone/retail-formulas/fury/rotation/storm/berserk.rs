@@ -2,7 +2,7 @@
 //! for each count once. The action and successor law always uses the
 //! original build (including its actual Rampage discounts and refunds).
 pub(in crate::fury::rotation) mod clock;
-use super::super::{Action, Effect};
+use super::super::{Action, Arrivals, Effect};
 use super::{wounds, Failure, Model, Phases, State};
 use crate::Error;
 use clock::{Clock, Mark, Window};
@@ -132,8 +132,9 @@ impl<'a> Frame<'a> {
         original: &Model,
         effects: &[Effect; 4],
         length: u64,
+        hands: Option<Arrivals>,
     ) -> Result<Hit, Failure> {
-        Impacts::from(self).hit(s, action, original, effects, length)
+        Impacts::from(self).hit(s, action, original, effects, length, hands)
     }
 }
 
@@ -148,6 +149,7 @@ impl Phases {
         reck_left: u64,
         frame: Option<Frame<'_>>,
         length: u64,
+        hands: Option<Arrivals>,
     ) -> Result<Hit, Failure> {
         if length == 0
             || length > 6 * self.up.strikes.gcd_us
@@ -163,7 +165,7 @@ impl Phases {
         let at = |us| window.at(s, reck_left, 3 * us);
         let model = at(0);
         let effects = model.effects_through(s, action, at, |us| us <= length / 3)?;
-        window.hit(s, action, model, &effects, length)
+        window.hit(s, action, model, &effects, length, hands)
     }
 }
 
@@ -259,6 +261,7 @@ impl<'a> Impacts<'a> {
         original: &Model,
         effects: &[Effect; 4],
         length: u64,
+        hands: Option<Arrivals>,
     ) -> Result<Hit, Failure> {
         let factor = if s.power.count > 0
             && matches!(action, Some(Action::Bloodthirst | Action::Bloodbath))
@@ -274,9 +277,13 @@ impl<'a> Impacts<'a> {
             autos: 0.,
         };
         let end = (length + 1) / 3;
-        let can_swing = original
-            .autos
-            .can_swing(end, s.weapon_phase, original.weapon_bins)?;
+        let can_swing = if let Some(arrivals) = hands {
+            arrivals.next() <= length
+        } else {
+            original
+                .autos
+                .can_swing(end, s.weapon_phase, original.weapon_bins)?
+        };
         let mut last = None;
         for e in effects.iter().filter(|e| e.probability > 0.) {
             let p = e.probability;
@@ -288,9 +295,29 @@ impl<'a> Impacts<'a> {
             // Outcomes often differ in their bolt count or crit flag but
             // share the same two intervals for auto damage. Keep the
             // probability accumulation order and integrate each cut once.
-            let cut = e.swing_enrage().min(end);
+            let cut = if hands.is_some() {
+                e.enrage_thirds()
+            } else {
+                e.swing_enrage().min(end)
+            };
+            let swings = |avatar_left| {
+                if let Some(arrivals) = hands {
+                    // Recklessness affects white rage only. Use each hand's
+                    // stack count at impact. At expiry the aura is gone.
+                    Ok(arrivals.damage(length, cut, |t| {
+                        let level = self.level(t);
+                        if t < avatar_left {
+                            &level.up.autos
+                        } else {
+                            &level.down.autos
+                        }
+                    }))
+                } else {
+                    self.swings(s, length, cut, avatar_left)
+                }
+            };
             if !matches!(last, Some((t, _, _)) if t == cut) {
-                last = Some((cut, self.swings(s, length, cut, s.storm.0.into())?, None));
+                last = Some((cut, swings(s.storm.0.into())?, None));
             }
             let (_, normal, started) = last.as_mut().unwrap();
             let normal = *normal;
@@ -304,7 +331,7 @@ impl<'a> Impacts<'a> {
                 let up = match *started {
                     Some(up) => up,
                     None => {
-                        let up = self.swings(s, length, cut, length)?;
+                        let up = swings(if hands.is_some() { u64::MAX } else { length })?;
                         *started = Some(up);
                         up
                     }
@@ -406,6 +433,7 @@ mod tests {
                 base.during(s, reck).0,
                 &effects,
                 3 * base.up.strikes.gcd_us,
+                None,
             )
             .unwrap();
         let want = base.timed.as_ref().unwrap().up.rampage.damage[0]
@@ -464,7 +492,7 @@ mod tests {
             let mut paid = 0.;
             for (offset, amount) in delays.into_iter().zip(hits) {
                 let direct = |length| {
-                    base.prefix_hit(s, action, reck, frame, length)
+                    base.prefix_hit(s, action, reck, frame, length, None)
                         .unwrap()
                         .direct
                 };
@@ -475,7 +503,7 @@ mod tests {
                 close(direct(offset.max(1)), paid * base.up.physical);
             }
         }
-        assert!(base.prefix_hit(s, action, reck, None, 0).is_err());
+        assert!(base.prefix_hit(s, action, reck, None, 0, None).is_err());
     }
 
     #[test]
@@ -484,7 +512,7 @@ mod tests {
         let action = Some(Action::OdynsFury);
         let s = State::default();
         let hits = base.down.odyn.unwrap().spell.hits;
-        let first = base.prefix_hit(s, action, 0, None, 1).unwrap();
+        let first = base.prefix_hit(s, action, 0, None, 1, None).unwrap();
         close(first.direct, hits.iter().sum::<f64>() * base.down.physical);
         assert_eq!((first.lightning, first.autos), (0., 0.));
         base.apply_odyn_delays().unwrap();
@@ -504,7 +532,7 @@ mod tests {
         let mut paid = 0.;
         for (i, offset) in delays.into_iter().enumerate() {
             let direct = |length| {
-                base.prefix_hit(s, action, reck, Some(frame), length)
+                base.prefix_hit(s, action, reck, Some(frame), length, None)
                     .unwrap()
                     .direct
             };
@@ -525,7 +553,9 @@ mod tests {
         };
         let value =
             |m: &Model, start, end, up| m.autos.damage_between(start, end, up, 23, 24).unwrap();
-        let hit = base.prefix_hit(s, None, 0, None, 3 * 120_000).unwrap();
+        let hit = base
+            .prefix_hit(s, None, 0, None, 3 * 120_000, None)
+            .unwrap();
         let expected = value(&base.up, 0, 50_000, true)
             + value(&base.down, 50_000, 100_000, true)
             + value(&base.down, 100_000, 120_000, false);
@@ -557,7 +587,7 @@ mod tests {
                         let w = t.frame(&base, Mark::default(), true, action).unwrap();
                         let effects = w.effects(s, action, reck).unwrap();
                         let hit = w
-                            .hit(s, action, base.during(s, reck).0, &effects, 3 * unit)
+                            .hit(s, action, base.during(s, reck).0, &effects, 3 * unit, None)
                             .unwrap();
                         let rows = m.row_expiring(s, None, expiry, Some(window)).unwrap();
                         let expected = |r: Reward| {
@@ -574,7 +604,9 @@ mod tests {
                         // Both the bare table and the active stack path
                         // must match integration over all successor edges.
                         for (source, frame) in [(fixed, None), (&base, Some(w))] {
-                            let full = source.prefix_hit(s, action, reck, frame, 3 * unit).unwrap();
+                            let full = source
+                                .prefix_hit(s, action, reck, frame, 3 * unit, None)
+                                .unwrap();
                             close(full.direct, hit.direct);
                             close(full.lightning, hit.lightning);
                             close(full.autos, hit.autos);

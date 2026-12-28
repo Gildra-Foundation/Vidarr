@@ -7,7 +7,11 @@ use crate::{
     },
 };
 
-fn models(variants: &[&[u32]]) -> Vec<Horizon> {
+fn models(builds: &[&[u32]]) -> Vec<Horizon> {
+    variants(builds, None)
+}
+
+fn variants(variants: &[&[u32]], pull: Option<Pull>) -> Vec<Horizon> {
     let weapon = Weapon {
         min: 300.,
         max: 420.,
@@ -36,11 +40,108 @@ fn models(variants: &[&[u32]]) -> Vec<Horizon> {
             target: Armor::RAID_90.into(),
             resolution: Resolution {
                 rage: Grid::Exact,
-                weapon_bins: 24,
+                weapon_bins: if pull.is_some() { 1 } else { 24 },
             },
         })
         .collect();
-    Horizon::prepare_many(&inputs, 2).unwrap()
+    match pull {
+        Some(p) => Horizon::prepare_pull(&inputs, p, 2),
+        None => Horizon::prepare_many(&inputs, 2),
+    }
+    .unwrap()
+}
+
+#[test]
+fn charge_precedes_recklessness_and_only_deferred_swings_get_the_buff() {
+    let v: &[&[u32]] = &[&[112281, 119139, 112272, 112268]];
+    let pull = Pull {
+        charge: true,
+        off_hand_us: 50_000,
+    };
+    let m = &variants(v, Some(pull))[0];
+    let phases = &m.phases[0].phases;
+    let plain = phases.at(m.base).0;
+    let (active, _, _) = phases.during(m.base, 18_000_000);
+    let offset = m.schedule.unwrap().after(0);
+    let (_, off) = offset.terms(150_000, 1_000_000, |_| &active.autos).unwrap();
+    let (_, natural) = offset.terms(150_000, 1_000_000, |_| &plain.autos).unwrap();
+    assert_eq!(off[2].1, 1.);
+    close(off[2].0.points(), 1.5 * natural[2].0.points());
+    let base = &variants(
+        v,
+        Some(Pull {
+            charge: false,
+            ..pull
+        }),
+    )[0];
+    for i in [0, 1] {
+        assert_eq!(m.swings[i].1, base.swings[i].1);
+        close(m.swings[i].0.points(), 20. + base.swings[i].0.points());
+    }
+    assert!(m.opening > base.opening);
+    let mut c = m.initial(m.swings[0].0);
+    let mut edges = vec![];
+    let (r, last) = m
+        .row(&mut c, m.clock(6_000_000).unwrap(), None, &mut edges)
+        .unwrap();
+    assert!(!last);
+    close(r.casts, 1.);
+    assert!(edges.iter().all(|e| e.next.weapon_phase == 0));
+    // Independent terminal cuts just before and at the delayed swing.
+    let before = m.exact(49_999, 4).unwrap().final_interval_damage;
+    let through = m.exact(50_000, 4).unwrap().final_interval_damage;
+    assert!(through > before);
+    close(through, m.exact(50_001, 4).unwrap().final_interval_damage);
+    assert_eq!(m.exact(50_000, 4).unwrap().reck_casts, 1.);
+}
+
+#[test]
+fn wake_on_white_damage_never_interrupts_the_gcd() {
+    let m = &variants(
+        &[&[]],
+        Some(Pull {
+            charge: false,
+            off_hand_us: 25_000,
+        }),
+    )[0];
+    let mut waiting = m.initial(Rage::default());
+    let mut acting = waiting;
+    waiting.s.bt = 3000;
+    waiting.s.debt = m.phases[0].phases.up.strikes.ready_debt + 3000;
+    let mut edges = Vec::new();
+    let clock = m.clock(10_000_000).unwrap();
+    m.row(&mut waiting, clock, None, &mut edges).unwrap();
+    assert_eq!(waiting.elapsed, m.unit);
+    assert!(edges.iter().any(|e| e.next.rage.points() > 0.));
+    assert!(edges.iter().any(|e| e.next.rage.points() == 0.));
+    m.row(&mut acting, clock, None, &mut edges).unwrap();
+    assert_eq!(acting.elapsed, 3 * m.unit);
+}
+
+#[test]
+fn distinct_pulls_never_share_their_opening_or_weapon_phase() {
+    let mut inputs = Vec::new();
+    for (charge, off_hand_us) in [(false, 0), (true, 0), (true, 50_000), (true, 900_000)] {
+        inputs.extend(variants(
+            &[&[112281, 119139, 112268]],
+            Some(Pull {
+                charge,
+                off_hand_us,
+            }),
+        ));
+    }
+    let us = 5_100_000;
+    let serial = Horizon::compare(&inputs, us, 346197, 512, 1).unwrap();
+    assert_eq!(
+        serial,
+        Horizon::compare(&inputs, us, 346197, 512, 4).unwrap()
+    );
+    for (i, (m, row)) in inputs.iter().zip(serial.0).enumerate() {
+        let exact = m.exact(us, 100_000).unwrap();
+        assert!((exact.dps - row.dps).abs() < 5. * row.standard_error + 1e-8);
+        let alone = Horizon::compare(&inputs[i..=i], us, 346197, 512, 1).unwrap();
+        assert_eq!(row, alone.0[0]);
+    }
 }
 
 fn close(a: f64, b: f64) {

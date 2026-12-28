@@ -11,7 +11,7 @@ mod reuse;
 mod rolling;
 mod wounds;
 pub use adaptive::{Precision, Refinement};
-pub use horizon::{Assessment, Forecast, Horizon, Standing};
+pub use horizon::{Assessment, Forecast, Horizon, Pull, Standing};
 pub use paired::Gain;
 
 use super::{
@@ -362,7 +362,14 @@ impl Storm {
             |action, delta, effects, frame| {
                 if let Some(f) = frame {
                     let ticks = 3 * delta / model.strikes.gcd_ms;
-                    let hit = f.hit(s, action, model, effects, ticks * model.strikes.gcd_us)?;
+                    let hit = f.hit(
+                        s,
+                        action,
+                        model,
+                        effects,
+                        ticks * model.strikes.gcd_us,
+                        None,
+                    )?;
                     adjusted = Some((action, hit));
                 }
                 path.wounds.observe(

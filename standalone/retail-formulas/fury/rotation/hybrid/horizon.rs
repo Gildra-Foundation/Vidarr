@@ -7,12 +7,13 @@ pub use solve::{Assessment, Forecast};
 pub use standings::Standing;
 
 use super::{
-    super::{storm::berserk::clock::Mark, Destinations, Grid},
+    super::{storm::berserk::clock::Mark, Destinations, Finite, Grid},
     health::{self, Health, HEALTH},
     wounds::Pending,
     Action, Candidate, Draw, Failure, Rage, State, Storm, ODYN, TERMS,
 };
 use crate::{
+    fury::weapon_window::Schedule,
     markov::{self, Outcome},
     Error,
 };
@@ -20,13 +21,23 @@ use std::ops::ControlFlow;
 
 type Edge = Outcome<State, TERMS>;
 
+/// Stationary target in melee. Auto-attack starts first. A zero offset
+/// synchronizes the opening hands. A positive offset persists across all
+/// attacks of the off hand. Charge is a single instant opening impact.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub struct Pull {
+    pub charge: bool,
+    pub off_hand_us: u64,
+}
+
 /// One target, initially at full health, falling linearly to zero.
-/// Synchronized melee start with empty rage, without Charge or item procs.
+/// Empty initial rage. No item procs or temporary haste changes.
 /// Compile once, then reuse at multiple durations and precision budgets.
 pub struct Horizon {
     phases: Vec<Storm>,
     map: [usize; 4],
     base: State,
+    schedule: Option<Schedule>,
     swings: [(Rage, f64); 4],
     opening: f64,
     unit: u64,
@@ -66,6 +77,25 @@ impl Horizon {
         candidates: &[Candidate<'_>],
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
+        Self::compile(candidates, None, workers)
+    }
+
+    /// Keep a fixed weapon clock for the entire horizon. Specify one bin
+    /// to skip the stationary phase caches. No uniform-phase approximation
+    /// is used by this solver, even at the last partial interval.
+    pub fn prepare_pull(
+        candidates: &[Candidate<'_>],
+        pull: Pull,
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
+        Self::compile(candidates, Some(pull), workers)
+    }
+
+    fn compile(
+        candidates: &[Candidate<'_>],
+        pull: Option<Pull>,
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
         if candidates.is_empty() || workers == 0 {
             return Err(Error::Stats.into());
         }
@@ -74,7 +104,10 @@ impl Horizon {
         for c in candidates {
             if c.target.health_pct != 100.
                 || c.resolution.rage != Grid::Exact
-                || c.resolution.weapon_bins < 2
+                || match pull {
+                    None => c.resolution.weapon_bins < 2,
+                    Some(_) => c.resolution.weapon_bins != 1,
+                }
             {
                 return Err(Error::Stats.into());
             }
@@ -110,8 +143,30 @@ impl Horizon {
                 }) {
                     return Err(Error::Entry.into());
                 }
-                let (damage, swings) = plain.autos.opening_pair()?;
+                let schedule = pull
+                    .map(|p| Schedule::new(&plain.autos, p.off_hand_us, 6 * unit))
+                    .transpose()?;
+                let (mut damage, mut swings) = match schedule {
+                    Some(clock) => clock.first().terms(0, 0, |_| &plain.autos)?,
+                    None => plain.autos.opening_pair()?,
+                };
+                if pull.is_some_and(|p| p.charge) {
+                    let stats = c.build.precombat(c.race, c.items, c.full_plate)?;
+                    let (impact, grant) =
+                        c.build.opening_charge(c.race, &stats, c.weapons[0].dps)?;
+                    damage += impact;
+                    for (rage, _) in &mut swings {
+                        *rage = plain
+                            .rage
+                            .balance(*rage, Rage::default(), grant)?
+                            .ok_or(Error::Stats)?
+                            .remaining;
+                    }
+                }
                 let opening = damage * plain.physical;
+                if !opening.is_finite() {
+                    return Err(Error::Overflow.into());
+                }
                 let base = State {
                     fresh_meat: c.build.entry(112268).is_some(),
                     sd: plain.sd.map(|law| law.pull()).unwrap_or_default(),
@@ -124,6 +179,7 @@ impl Horizon {
                     phases,
                     map,
                     base,
+                    schedule,
                     swings,
                     opening,
                     unit,
@@ -187,7 +243,16 @@ impl Horizon {
         };
         // A real cast holds the GCD. Only an idle wait can end early
         // when a health gate opens or Recklessness becomes available.
-        let wake_in = lattice(wait).max(s.execute).min(lattice(cursor.cooldown));
+        let hands = self.schedule.map(|clock| clock.after(elapsed));
+        let mut wake_in = lattice(wait).max(s.execute).min(lattice(cursor.cooldown));
+        // A white hit may enable a spender before either generator is
+        // ready. Only idle waits may be shortened to that lattice point.
+        if let Some(pair) = hands {
+            let time = pair.next();
+            if time <= 6 * self.unit {
+                wake_in = wake_in.min(lattice(time));
+            }
+        }
         let mut result = Reward {
             casts: f64::from(first),
             decisions: 1.,
@@ -206,7 +271,7 @@ impl Horizon {
             None,
             expiry,
             Some(storm),
-            Some(wake_in),
+            Some(Finite { wake_in, hands }),
             |action, ms| {
                 let Some(t) = &table.stacks else {
                     return Ok(None);
@@ -238,7 +303,7 @@ impl Horizon {
                 )?;
                 [result.wounds, result.bath] = periodic.damage();
                 if remaining <= duration {
-                    let hit = phases.prefix_hit(s, action, left, frame, length)?;
+                    let hit = phases.prefix_hit(s, action, left, frame, length, hands)?;
                     let dot = match model.odyn {
                         None => 0.,
                         Some(c) => {
@@ -264,7 +329,7 @@ impl Horizon {
                     return Ok(ControlFlow::Break(()));
                 }
                 if let Some(f) = frame {
-                    adjusted = Some(f.hit(s, action, model, effects, duration)?);
+                    adjusted = Some(f.hit(s, action, model, effects, duration, hands)?);
                 }
                 Ok(ControlFlow::Continue(()))
             },

@@ -33,7 +33,7 @@ use super::{
     rampage::Rampage,
     sudden_death::{Age, Branch as DeathBranch, Renewal},
     thunder::{LightningStrike, ThunderBlast, ThunderClap, ThunderState},
-    weapon_window::WeaponWindow,
+    weapon_window::{Arrivals, WeaponWindow},
     whirlwind::{Whirlwind, WhirlwindState},
     Fury, Strike,
 };
@@ -299,6 +299,12 @@ struct Effect {
     bonus_gain: Rage,
     lightning_damage: f64,
     bolts: u8,
+}
+
+#[derive(Clone, Copy)]
+struct Finite {
+    wake_in: Ms,
+    hands: Option<Arrivals>,
 }
 
 impl Effect {
@@ -836,7 +842,7 @@ impl Model {
         storm: Option<storm::Window<'_>>,
         // A finite window may interrupt an idle interval at the first
         // lattice point with a new action. None for stationary phases.
-        wake_in: Option<Ms>,
+        finite: Option<Finite>,
         stacks: impl FnOnce(Option<Action>, Ms) -> Result<Option<storm::berserk::Frame<'a>>, Failure>,
         observe: impl FnOnce(
             Option<Action>,
@@ -959,7 +965,7 @@ impl Model {
             {
                 strikes = strikes.min(s.execute);
             }
-            if let Some(wait) = wake_in.filter(|&t| t != 0) {
+            if let Some(wait) = finite.map(|f| f.wake_in).filter(|&t| t != 0) {
                 strikes = strikes.min(wait);
             }
             if s.odyn != 0 {
@@ -1130,42 +1136,70 @@ impl Model {
             };
             let (enrage, enrage_pad) = effect.enrage_after(duration);
             let enraged = effect.enrage_thirds().min(duration) as f64 / 3e6;
-            let (autos, whole, parts) =
-                if let Some(buff) = reck.filter(|buff| (buff.left + 1) / 3 < micros) {
-                    // A newly scheduled activation covers the entire interval.
-                    // White attack clocks use the same nearest microsecond as
-                    // the weapon phase and Enrage. Neither cut restarts a swing.
-                    let after = if during.avatar { buff.up } else { buff.plain };
-                    let (damage, law) = during.autos.split_buffs(
-                        &after.autos,
-                        &buff.down.autos,
-                        micros,
-                        effect.swing_enrage().min(micros),
-                        [(buff.left + 1) / 3, avatar_left],
-                        s.weapon_phase,
-                        self.weapon_bins,
-                    )?;
-                    (damage, None, law)
-                } else if let Some((after, us)) = expiry.filter(|(_, us)| *us < micros) {
-                    let (damage, law) = self.autos.split(
-                        &after.autos,
-                        micros,
-                        effect.swing_enrage().min(micros),
-                        us,
-                        s.weapon_phase,
-                        self.weapon_bins,
-                    )?;
-                    (damage, None, law)
-                } else {
-                    let (damage, law) = during.autos.joint(
-                        micros,
-                        effect.swing_enrage().min(micros),
-                        s.weapon_phase,
-                        self.weapon_bins,
-                    )?;
-                    (damage, Some(law), Vec::new())
-                };
-            let law = whole.into_iter().flatten().chain(parts);
+            // A fixed-speed pull determines both swing deadlines from
+            // elapsed time. Only their hit outcomes affect later decisions.
+            let fixed = finite
+                .and_then(|f| f.hands)
+                .map(|hands| {
+                    hands.terms(duration, effect.enrage_thirds(), |t| {
+                        let avatar = procs > 0 || u64::from(s.storm.0) > t;
+                        let table = if let Some(r) = reck.filter(|r| t >= r.left) {
+                            if avatar {
+                                r.up
+                            } else {
+                                r.plain
+                            }
+                        } else if avatar {
+                            during
+                        } else {
+                            reck.map_or_else(|| expiry.map_or(self, |(down, _)| down), |r| r.down)
+                        };
+                        &table.autos
+                    })
+                })
+                .transpose()?;
+            let (autos, whole, parts) = if let Some((damage, _)) = fixed {
+                (damage, None, Vec::new())
+            } else if let Some(buff) = reck.filter(|buff| (buff.left + 1) / 3 < micros) {
+                // A newly scheduled activation covers the entire interval.
+                // White attack clocks use the same nearest microsecond as
+                // the weapon phase and Enrage. Neither cut restarts a swing.
+                let after = if during.avatar { buff.up } else { buff.plain };
+                let (damage, law) = during.autos.split_buffs(
+                    &after.autos,
+                    &buff.down.autos,
+                    micros,
+                    effect.swing_enrage().min(micros),
+                    [(buff.left + 1) / 3, avatar_left],
+                    s.weapon_phase,
+                    self.weapon_bins,
+                )?;
+                (damage, None, law)
+            } else if let Some((after, us)) = expiry.filter(|(_, us)| *us < micros) {
+                let (damage, law) = self.autos.split(
+                    &after.autos,
+                    micros,
+                    effect.swing_enrage().min(micros),
+                    us,
+                    s.weapon_phase,
+                    self.weapon_bins,
+                )?;
+                (damage, None, law)
+            } else {
+                let (damage, law) = during.autos.joint(
+                    micros,
+                    effect.swing_enrage().min(micros),
+                    s.weapon_phase,
+                    self.weapon_bins,
+                )?;
+                (damage, Some(law), Vec::new())
+            };
+            let law = whole.into_iter().flatten().chain(parts).chain(
+                fixed
+                    .into_iter()
+                    .flat_map(|(_, hits)| hits)
+                    .map(|(gain, p)| (gain, p, 0)),
+            );
             let gain = Rage::from_points(
                 grant.points() + effect.returned.points() + effect.bonus_gain.points(),
             )?;
@@ -1299,7 +1333,7 @@ impl Model {
                         // A falling target can enter Execute range first.
                         execute: if outcome.proc
                             || demise_delay.is_some()
-                            || (wake_in.is_none()
+                            || (finite.is_none()
                                 && !self.execute_health
                                 && outcome.next.stacks == 0)
                         {

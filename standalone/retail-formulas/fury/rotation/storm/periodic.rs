@@ -79,7 +79,7 @@ impl Phases {
                         out[13] = ticks;
                     }
                     if active {
-                        let hit = frame.hit(s, action, model, &effects, length)?;
+                        let hit = frame.hit(s, action, model, &effects, length, None)?;
                         if let Some(i) = slot {
                             out[i] = hit.direct;
                         }

@@ -212,7 +212,7 @@ mod tests {
             odyn: 100_000_000,
             ..Default::default()
         };
-        let row = |s, execute_in| {
+        let row = |s, execute_in: Option<u64>| {
             let (m, expiry, storm) = phases.during(s, 0);
             let mut rows = vec![];
             let (ms, _) = m
@@ -221,7 +221,10 @@ mod tests {
                     None,
                     expiry,
                     Some(storm),
-                    execute_in,
+                    execute_in.map(|wake_in| super::super::super::Finite {
+                        wake_in,
+                        hands: None,
+                    }),
                     |_, _| Ok(None),
                     |_, _, _, _| Ok(std::ops::ControlFlow::Continue(())),
                     Destinations::All(&mut rows),

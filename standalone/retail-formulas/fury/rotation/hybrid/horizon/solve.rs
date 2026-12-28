@@ -241,7 +241,11 @@ impl Horizon {
     }
 
     fn share(&self, other: &Self) -> Option<f64> {
-        if self.map != other.map {
+        if self.map != other.map
+            || self.schedule != other.schedule
+            || self.opening != other.opening
+            || self.swings != other.swings
+        {
             return None;
         }
         let mut ratio: Option<f64> = None;
