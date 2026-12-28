@@ -2,6 +2,7 @@
 //! The priority list is a function of resource and aura state. One row
 //! integrates all outcomes for that state, including conditional resource
 //! waste. No encounter duration, event queue or sampled action sequence.
+mod blast;
 mod bleed;
 mod projection;
 mod windows;
@@ -16,7 +17,7 @@ use super::{
     rage::{Rage, RageRules},
     rampage::Rampage,
     sudden_death::{Age, Branch as DeathBranch, Renewal},
-    thunder::{LightningStrike, ThunderClap, ThunderState},
+    thunder::{LightningStrike, ThunderBlast, ThunderClap, ThunderState},
     weapon_window::WeaponWindow,
     whirlwind::{Whirlwind, WhirlwindState},
     Fury, Strike,
@@ -85,6 +86,15 @@ pub struct RotationRates {
     pub raging_blow_dps: f64,
     pub rampage_dps: f64,
     pub whirlwind_dps: f64,
+    pub blast_dps: f64,
+    pub blast_per_second: f64,
+    pub blast_uptime: f64,
+    /// Includes charges wasted at the cap and Snap Induction grants.
+    pub blast_granted_per_second: f64,
+    pub blast_wasted_per_second: f64,
+    pub blast_expired_per_second: f64,
+    /// Also counted in the total Lightning Strike rate.
+    pub blast_lightning_per_second: f64,
     pub clap_dps: f64,
     pub lightning_dps: f64,
     pub clap_per_second: f64,
@@ -156,6 +166,7 @@ impl Grid {
 #[derive(Hash, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 struct State {
     sd: Age,
+    blast: blast::Stacks,
     weapon_phase: u8,
     rage: Rage,
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
@@ -190,6 +201,7 @@ struct Model {
     wrath: bool,
     physical: f64,
     clap: Option<[ThunderClap; 2]>,
+    blast: Option<[ThunderBlast; 2]>,
     execute: Option<[Execute; 2]>,
     lightning: [LightningStrike; 2],
 }
@@ -204,7 +216,7 @@ struct Effect {
     returned: Rage,
     bonus_gain: Rage,
     lightning_damage: f64,
-    bolt: bool,
+    bolts: u8,
 }
 
 // Name every reward in one layout so extending the state law cannot
@@ -243,11 +255,48 @@ enum Reward {
     CrushingBlowDps,
     BloodbathPerSecond,
     CrushingBlowPerSecond,
+    BlastDps,
+    BlastPerSecond,
+    BlastUptime,
+    BlastGranted,
+    BlastWasted,
+    BlastExpired,
+    BlastLightningPerSecond,
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
 impl Model {
+    fn elapsed(&self, ms: Ms) -> u64 {
+        let t = &self.strikes;
+        (ms * t.gcd_us + t.gcd_ms / 2) / t.gcd_ms
+    }
+
+    fn thunder_ready(&self, s: State) -> bool {
+        if s.blast.count > 0 {
+            self.blast.as_ref().is_some_and(|b| s.rage >= b[0].cost)
+        } else {
+            self.clap.as_ref().is_some_and(|c| s.rage >= c[0].cost)
+        }
+    }
+
     fn choose(&self, s: State) -> Result<Option<Action>, Failure> {
+        self.choose_in_window(s, None)
+    }
+
+    fn choose_in_window(
+        &self,
+        s: State,
+        expiry: Option<(&Self, u64)>,
+    ) -> Result<Option<Action>, Failure> {
+        // APL 89,93 distinguish only down, under two seconds and at
+        // least two seconds left. The latter is the interior of a band.
+        let avatar_remains = if !self.avatar {
+            0.
+        } else {
+            expiry
+                .filter(|(m, _)| !m.avatar)
+                .map_or(2., |(_, us)| us as f64 / 1e6)
+        };
         let t = &self.strikes;
         self.policy
             .choose(
@@ -260,10 +309,11 @@ impl Model {
                     wrath_and_fury: self.wrath,
                     recklessness: self.recklessness,
                     // Until Bladestorm is admitted, its unstarted cooldown
-                    // is ready (Slayer APL 50). Thunder Blast is unavailable,
-                    // so only the Avatar flag is observable.
+                    // is ready (Slayer APL 50).
                     bladestorm_ready: true,
-                    avatar_remains: f64::from(self.avatar),
+                    avatar_remains,
+                    thunder_blast_stacks: s.blast.count,
+                    thunder_blast_remains: self.blast_remains(s.blast),
                     ..Default::default()
                 },
                 |a| match a {
@@ -278,9 +328,12 @@ impl Model {
                             && s.execute == 0
                             && self.execute.is_some_and(|e| s.rage >= e[0].minimum_cost)
                     }
-                    Action::ThunderClap => self
-                        .clap
-                        .is_some_and(|c| s.clap == 0 && s.rage >= c[0].cost),
+                    Action::ThunderClap => {
+                        s.blast.count == 0 && s.clap == 0 && self.thunder_ready(s)
+                    }
+                    Action::ThunderBlast => {
+                        s.blast.count > 0 && s.clap == 0 && self.thunder_ready(s)
+                    }
                     _ => false,
                 },
             )
@@ -367,7 +420,7 @@ impl Model {
                         returned: Rage::from_points(outcome.refund)?,
                         bonus_gain: Rage::default(),
                         lightning_damage: 0.,
-                        bolt: false,
+                        bolts: 0,
                         debt: s
                             .debt
                             .saturating_sub(u64::from(outcome.restored_charges) * t.recharge),
@@ -404,6 +457,26 @@ impl Model {
                     ..same
                 };
             }
+            Some(Action::ThunderBlast) => {
+                let b = self.blast.as_ref().ok_or(Error::Entry)?[up];
+                // Flashing Skies adds a guaranteed bolt to the ordinary
+                // chance. The second bolt can also grant Thorim's rage.
+                effects[0] = Effect {
+                    damage: b.damage,
+                    bonus_gain: if b.forced_lightning {
+                        b.lightning.rage
+                    } else {
+                        Rage::default()
+                    },
+                    lightning_damage: if b.forced_lightning {
+                        b.lightning.damage
+                    } else {
+                        0.
+                    },
+                    bolts: u8::from(b.forced_lightning),
+                    ..same
+                };
+            }
             None => effects[0] = same,
             _ => return Err(Error::Entry.into()),
         }
@@ -411,7 +484,13 @@ impl Model {
         // only to the same conditional branch as the unmitigated damage.
         if matches!(
             action,
-            Some(Action::RagingBlow | Action::CrushingBlow | Action::ThunderClap | Action::Execute)
+            Some(
+                Action::RagingBlow
+                    | Action::CrushingBlow
+                    | Action::ThunderClap
+                    | Action::ThunderBlast
+                    | Action::Execute
+            )
         ) {
             let proc = self.lightning[up];
             if proc.chance > 0. {
@@ -419,9 +498,9 @@ impl Model {
                     let e = effects[i];
                     effects[i + 2] = Effect {
                         probability: e.probability * proc.chance,
-                        bonus_gain: proc.rage,
-                        lightning_damage: proc.damage,
-                        bolt: true,
+                        bonus_gain: Rage::from_points(e.bonus_gain.points() + proc.rage.points())?,
+                        lightning_damage: e.lightning_damage + proc.damage,
+                        bolts: e.bolts + 1,
                         ..e
                     };
                     effects[i].probability *= 1. - proc.chance;
@@ -541,7 +620,7 @@ impl Model {
         demise_delay: Option<u64>,
         expiry: Option<(&Self, u64)>,
     ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
-        let action = self.choose(s)?;
+        let action = self.choose_in_window(s, expiry)?;
         let t = &self.strikes;
         let zero = Rage::default();
         let (index, grant, spend) = match action {
@@ -591,15 +670,27 @@ impl Model {
                     c.cost,
                 )
             }
+            Some(Action::ThunderBlast) => {
+                let b = self.blast.as_ref().ok_or(Error::Entry)?[0];
+                (
+                    Some((Reward::BlastDps, Reward::BlastPerSecond)),
+                    b.rage,
+                    b.cost,
+                )
+            }
             None => (None, zero, zero),
             _ => return Err(Error::Entry.into()),
         };
         // In the restricted Thane list no filler may be legal. Compare again
         // at the first strike cooldown. A mid-gap auto grant can then be late.
-        let clap = if action == Some(Action::ThunderClap) {
-            self.clap.ok_or(Error::Entry)?[0].base_cooldown_ms
-        } else {
-            s.clap
+        let clap = match action {
+            Some(Action::ThunderClap) => {
+                self.clap.as_ref().ok_or(Error::Entry)?[0].base_cooldown_ms
+            }
+            Some(Action::ThunderBlast) => {
+                self.blast.as_ref().ok_or(Error::Entry)?[0].base_cooldown_ms
+            }
+            _ => s.clap,
         };
         let execute = if action == Some(Action::Execute) {
             self.execute.ok_or(Error::Entry)?[0].base_cooldown_ms
@@ -614,7 +705,7 @@ impl Model {
             {
                 strikes = strikes.min(s.execute);
             }
-            if s.clap > 0 && self.clap.is_some_and(|c| s.rage >= c[0].cost) {
+            if s.clap > 0 && self.thunder_ready(s) {
                 strikes.min(s.clap)
             } else {
                 strikes
@@ -622,7 +713,8 @@ impl Model {
         } else {
             t.gcd_ms
         };
-        let micros = (delta * t.gcd_us + t.gcd_ms / 2) / t.gcd_ms;
+        let micros = self.elapsed(delta);
+        let charges = self.charges(s, action, delta)?;
         let seconds = micros as f64 / 1e6;
         let bt = if matches!(action, Some(Action::Bloodthirst | Action::Bloodbath)) {
             3 * t.gcd_ms
@@ -685,10 +777,15 @@ impl Model {
             let mut rewards = [0.; TERMS];
             rewards[Reward::WeaponDps as usize] = autos * self.physical;
             if let Some((damage, count)) = index {
-                rewards[damage as usize] = effect.damage * self.physical;
+                rewards[damage as usize] = if action == Some(Action::ThunderBlast) {
+                    rewards[Reward::BlastLightningPerSecond as usize] = f64::from(effect.bolts);
+                    effect.damage
+                } else {
+                    effect.damage * self.physical
+                };
                 rewards[count as usize] = 1.;
                 rewards[Reward::LightningDps as usize] = effect.lightning_damage;
-                rewards[Reward::LightningPerSecond as usize] = f64::from(effect.bolt);
+                rewards[Reward::LightningPerSecond as usize] = f64::from(effect.bolts);
             } else {
                 rewards[Reward::IdleFraction as usize] = seconds;
             }
@@ -721,32 +818,46 @@ impl Model {
                         rewards[Reward::SuddenDeathAttempts as usize] = f64::from(outcome.attempt);
                         rewards[Reward::SuddenDeathConsumed as usize] = f64::from(outcome.consumed);
                         rewards[Reward::SuddenDeathUptime as usize] = outcome.active_seconds;
-                        row.push(Outcome {
-                            next: State {
-                                sd: outcome.next,
-                                weapon_phase,
-                                rage,
-                                bt: bt.saturating_sub(delta),
-                                clap: clap.saturating_sub(delta),
-                                // Above the health threshold, once the last
-                                // stack is gone the cooldown is unobservable:
-                                // any new stack resets it before use.
-                                execute: if outcome.proc
-                                    || demise_delay.is_some()
-                                    || (!self.execute_health && outcome.next.stacks == 0)
-                                {
-                                    0
-                                } else {
-                                    execute.saturating_sub(delta)
+                        for b in &charges {
+                            if b.probability == 0. {
+                                continue;
+                            }
+                            rewards[Reward::BlastGranted as usize] = f64::from(b.granted);
+                            rewards[Reward::BlastWasted as usize] = f64::from(b.wasted);
+                            rewards[Reward::BlastExpired as usize] = f64::from(b.expired);
+                            rewards[Reward::BlastUptime as usize] = b.seconds;
+                            row.push(Outcome {
+                                next: State {
+                                    sd: outcome.next,
+                                    blast: b.next,
+                                    weapon_phase,
+                                    rage,
+                                    bt: bt.saturating_sub(delta),
+                                    clap: clap.saturating_sub(delta),
+                                    // Above the health threshold, once the last
+                                    // stack is gone the cooldown is unobservable:
+                                    // any new stack resets it before use.
+                                    execute: if outcome.proc
+                                        || demise_delay.is_some()
+                                        || (!self.execute_health && outcome.next.stacks == 0)
+                                    {
+                                        0
+                                    } else {
+                                        execute.saturating_sub(delta)
+                                    },
+                                    debt: effect.debt.saturating_sub(delta),
+                                    enrage: effect.enrage.saturating_sub(micros),
+                                    hack: effect.hack.saturating_sub(micros),
                                 },
-                                debt: effect.debt.saturating_sub(delta),
-                                enrage: effect.enrage.saturating_sub(micros),
-                                hack: effect.hack.saturating_sub(micros),
-                            },
-                            probability: effect.probability * p * w * outcome.probability,
-                            seconds,
-                            rewards,
-                        });
+                                probability: effect.probability
+                                    * p
+                                    * w
+                                    * outcome.probability
+                                    * b.probability,
+                                seconds,
+                                rewards,
+                            });
+                        }
                     }
                 }
             }
@@ -777,6 +888,10 @@ impl Fury {
             return Err(Error::Stats.into());
         }
         let timed = self.entry(112281).is_some() || self.entry(112285).is_some();
+        let blast_selected = branch == Branch::Thane
+            && [112205, 117400, 117382]
+                .iter()
+                .all(|id| self.entry(*id).is_some());
         for entry in &self.0 {
             match entry.talent().entry {
                 112182 | 112185 | 112216 | 112233 | 112235 | 112240 | 112245 | 112248 | 112255
@@ -802,6 +917,15 @@ impl Fury {
                 }
                 117381 | 136075 if branch == Branch::Slayer && self.entry(117411).is_some() => (),
                 112205 if branch == Branch::Thane => (),
+                117382 if blast_selected => (),
+                117394 if blast_selected && self.entry(118833).is_none() => (),
+                118833
+                    if blast_selected
+                        && self.entry(112281).is_some()
+                        && self.entry(117394).is_none() =>
+                {
+                    ()
+                }
                 117400 | 117413 | 117389 | 118834
                     if branch == Branch::Thane && self.entry(117400).is_some() =>
                 {
@@ -921,6 +1045,12 @@ impl Fury {
             } else {
                 None
             };
+            let blast = if blast_selected {
+                let cast = |active| self.thunder_blast(&stats, dps, critical, thunder(active));
+                Some([cast(false)?, cast(true)?])
+            } else {
+                None
+            };
             let attack = |enraged| {
                 self.execute(
                     &stats,
@@ -968,6 +1098,7 @@ impl Fury {
                 execute,
                 lightning: [bolt(false)?, bolt(true)?],
                 clap,
+                blast,
                 strikes,
                 autos,
                 rampage,
@@ -993,6 +1124,7 @@ impl Fury {
             })
         };
         let model = prepare(false, false)?;
+        let blast_chance = model.blast.as_ref().map_or(0., |b| b[0].chance);
         let mut usage = windows::Usage::default();
         let demise = self.entry(117385).is_some();
         let (r, slayer_per_second, slayer_dps, residual, executioner, forced) = if timed {
@@ -1050,7 +1182,32 @@ impl Fury {
         }
         let bloodbath_dps = r.per_second[Reward::BloodbathDps as usize];
         let crushing_blow_dps = r.per_second[Reward::CrushingBlowDps as usize];
+        let blast_dps = r.per_second[Reward::BlastDps as usize];
+        let blast_per_second = r.per_second[Reward::BlastPerSecond as usize];
+        let blast_granted_per_second = r.per_second[Reward::BlastGranted as usize];
+        let blast_expired_per_second = r.per_second[Reward::BlastExpired as usize];
+        let blast_wasted_per_second = r.per_second[Reward::BlastWasted as usize];
+        let expected = blast_chance
+            * (bloodthirst_per_second + r.per_second[Reward::BloodbathPerSecond as usize])
+            + f64::from(self.entry(118833).is_some()) * usage.reck;
+        if (expected - blast_granted_per_second).abs() > 1e-8
+            || (blast_granted_per_second
+                - blast_per_second
+                - blast_wasted_per_second
+                - blast_expired_per_second)
+                .abs()
+                > 1e-8
+        {
+            return Err(Failure::Chain(markov::Error::InvalidLaw));
+        }
         Ok(RotationRates {
+            blast_dps,
+            blast_per_second,
+            blast_granted_per_second,
+            blast_wasted_per_second,
+            blast_expired_per_second,
+            blast_uptime: r.per_second[Reward::BlastUptime as usize],
+            blast_lightning_per_second: r.per_second[Reward::BlastLightningPerSecond as usize],
             bloodbath_dps,
             crushing_blow_dps,
             bloodbath_per_second: r.per_second[Reward::BloodbathPerSecond as usize],
@@ -1083,6 +1240,7 @@ impl Fury {
             dps: execute_dps
                 + slayer_dps
                 + clap_dps
+                + blast_dps
                 + lightning_dps
                 + weapon_dps
                 + bloodthirst_dps

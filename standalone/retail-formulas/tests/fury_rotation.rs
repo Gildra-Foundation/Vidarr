@@ -477,3 +477,90 @@ fn every_third_slayer_strike_feeds_back_into_execute_and_rage() {
         80. * combined.rampage_per_second + combined.execute_spend,
     );
 }
+
+fn verify_charges(r: &RotationRates, snap: bool) {
+    close(
+        r.blast_granted_per_second,
+        0.35 * (r.bloodthirst_per_second + r.bloodbath_per_second)
+            + f64::from(snap) * r.recklessness_per_second,
+    );
+    close(
+        r.blast_granted_per_second,
+        r.blast_per_second + r.blast_expired_per_second + r.blast_wasted_per_second,
+    );
+    assert!(r.blast_per_second > 0. && r.clap_per_second > 0.);
+    assert!(r.blast_uptime > 0. && r.blast_uptime < 1.);
+    close(r.generated + r.refunded - r.wasted, r.spent);
+    close(
+        r.dps,
+        r.weapon_dps
+            + r.bloodthirst_dps
+            + r.raging_blow_dps
+            + r.rampage_dps
+            + r.whirlwind_dps
+            + r.execute_dps
+            + r.clap_dps
+            + r.blast_dps
+            + r.lightning_dps
+            + r.bloodbath_dps
+            + r.crushing_blow_dps
+            + r.bloodbath_dot_dps,
+    );
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "full charge distribution for release builds"
+)]
+fn flashing_skies_gives_one_extra_bolt_and_stormstrike_ignores_armor() {
+    let extra = [
+        (112205, 1),
+        (117400, 1),
+        (117413, 1),
+        (117382, 1),
+        (117394, 1),
+        (118834, 1),
+    ];
+    let run = |armor| calc(Branch::Thane, Grid::Five, &extra, armor).unwrap();
+    let r = run(Armor::RAID_90);
+    verify_charges(&r, false);
+    close(r.blast_lightning_per_second, 1.25 * r.blast_per_second);
+    close(
+        r.lightning_per_second,
+        0.25 * (r.clap_per_second + r.raging_blow_per_second) + r.blast_lightning_per_second,
+    );
+    let naked = run(Armor {
+        effective_armor: 0.,
+        ..Armor::RAID_90
+    });
+    close(r.clap_dps, 0.7 * naked.clap_dps);
+    close(r.blast_dps, naked.blast_dps);
+    close(r.lightning_dps, naked.lightning_dps);
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "periodic Markov products for release builds"
+)]
+fn snap_grants_a_charge_with_zero_activation_rage_and_does_not_reset_clap() {
+    let extra = [
+        (112205, 1),
+        (117400, 1),
+        (117413, 1),
+        (117389, 1),
+        (117382, 1),
+        (118833, 1),
+        (112281, 1),
+        (112285, 1),
+    ];
+    let r = calc(Branch::Thane, Grid::Five, &extra, Armor::RAID_90).unwrap();
+    verify_charges(&r, true);
+    close(r.activation_rage_per_second, 0.);
+    assert!(r.recklessness_per_second > 0.);
+    assert!(r.blast_lightning_per_second > 0.325 * r.blast_per_second);
+    assert!(r.blast_lightning_per_second < 1.3 * 0.325 * r.blast_per_second);
+    // 6s shared cooldown at 25% haste.
+    assert!(r.clap_per_second + r.blast_per_second <= 1.25 / 6.);
+}

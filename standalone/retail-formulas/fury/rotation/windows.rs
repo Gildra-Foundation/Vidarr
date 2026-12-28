@@ -25,6 +25,7 @@ pub(super) struct Usage {
 struct Mode {
     current: usize,
     activation: Rage,
+    snap: bool,
     // At most one aura boundary can fall inside any legal holding time.
     expiry: Option<(usize, u64)>,
 }
@@ -35,6 +36,7 @@ pub(super) fn balance(
     plain: Model,
     prepare: impl Fn(bool, bool) -> Result<Model, Failure>,
 ) -> Result<(Rates<TERMS>, Usage), Failure> {
+    let mut snap = false;
     let mut timer = 0;
     let mut grant = Rage::default();
     let mut durations = [0; 2];
@@ -51,6 +53,7 @@ pub(super) fn balance(
         if timer > 0 && timer != cast.cooldown_ms * 1000 {
             return Err(Error::Entry.into());
         }
+        snap |= cast.snap_induction;
         grant = Rage::from_points(grant.points() + cast.rage.points())?;
         timer = cast.cooldown_ms * 1000;
         durations[i] = cast.duration_ms * 1000;
@@ -95,7 +98,17 @@ pub(super) fn balance(
         // earlier powers share the same sparse transition and reward rows.
         let mut split = limit;
         if end != timer {
-            while split > base && ((split - 1 + max_delay) * unit + divisor / 2) / divisor > end {
+            let avatar_priority = models[current].blast.is_some() && end == durations[1];
+            while split > base {
+                let j = split - 1;
+                let may_cross = ((j + max_delay) * unit + divisor / 2) / divisor > end;
+                // Thane APL 89 may change even if no strike crosses the
+                // actual boundary. Equality at two seconds is excluded.
+                let early_blast =
+                    avatar_priority && end - (j * unit + divisor / 2) / divisor < 2_000_000;
+                if !may_cross && !early_blast {
+                    break;
+                }
                 split -= 1;
             }
         }
@@ -105,6 +118,7 @@ pub(super) fn balance(
                 mode: Mode {
                     current,
                     activation: Rage::default(),
+                    snap: false,
                     expiry: None,
                 },
                 power: (split - base) as usize,
@@ -118,6 +132,7 @@ pub(super) fn balance(
                 mode: Mode {
                     current,
                     activation: Rage::default(),
+                    snap: false,
                     expiry: Some((after, remains)),
                 },
                 power: 1,
@@ -125,7 +140,7 @@ pub(super) fn balance(
         }
         start = end;
     }
-    if grant != Rage::default() {
+    if grant != Rage::default() || snap {
         // Only the leading coefficient receives the activation grant. It
         // changes affordability before evaluating the first attack.
         let first = bands[0];
@@ -134,16 +149,22 @@ pub(super) fn balance(
             bands.insert(0, Band { power: 1, ..first });
         }
         bands[0].mode.activation = grant;
+        bands[0].mode.snap = snap;
     }
     // A row ending before the first expiry has the full mode's law.
     // The leading activation has its own cap and priority, so it cannot
     // be used as a representative for any of the later coefficients.
     let mut full = None;
     for (i, b) in bands.iter_mut().enumerate() {
-        if b.mode.activation != Rage::default() {
+        if b.mode.activation != Rage::default() || b.mode.snap {
             continue;
         }
-        if let Some((_, cut)) = b.mode.expiry {
+        if let Some((after, cut)) = b.mode.expiry {
+            let model = &models[b.mode.current];
+            if model.blast.is_some() && model.avatar && !models[after].avatar && cut < 2_000_000 {
+                // A different action can be chosen at the start of this row.
+                continue;
+            }
             if let Some((source, current)) = full {
                 if current == b.mode.current {
                     b.shared_before = Some((source, cut));
@@ -156,7 +177,7 @@ pub(super) fn balance(
     let law = |mut s: State, m: Mode| -> Result<_, Failure> {
         let model = &models[m.current];
         let expiry = m.expiry.map(|(i, us)| (&models[i], us));
-        if m.activation == Rage::default() {
+        if m.activation == Rage::default() && !m.snap {
             return model.row_expiring(s, None, expiry);
         }
         // The DBC grant occurs before Recklessness, so no generator
@@ -166,8 +187,13 @@ pub(super) fn balance(
             .balance(s.rage, Rage::default(), m.activation)?
             .ok_or(Error::Stats)?;
         s.rage = gain.remaining;
+        let overflow = m.snap
+            && s.blast
+                .grant(model.blast.as_ref().ok_or(Error::Entry)?[0].max_stacks);
         let mut outcomes = model.row_expiring(s, None, expiry)?;
         for e in &mut outcomes {
+            e.rewards[Reward::BlastGranted as usize] += f64::from(m.snap);
+            e.rewards[Reward::BlastWasted as usize] += f64::from(overflow);
             e.rewards[Reward::Generated as usize] += m.activation.points();
             e.rewards[Reward::Wasted as usize] += gain.wasted.points();
             e.rewards[Reward::ActivationRage as usize] = m.activation.points();
