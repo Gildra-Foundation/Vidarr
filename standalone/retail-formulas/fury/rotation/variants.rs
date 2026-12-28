@@ -81,9 +81,9 @@ impl Fury {
             .map(|t| (t.talent().entry, t.rank()))
             .collect();
         entries.push((136069, 1));
-        let conductive = Self::new(&entries)?;
+        let conductive = Self::at_level(&entries, self.level())?;
         entries.push((117405, 1));
-        let mountain_build = Self::new(&entries)?;
+        let mountain_build = Self::at_level(&entries, self.level())?;
         let talent = mountain_build.entry(117405).ok_or(Error::Entry)?;
         let mountain = shared_modifier(
             &[23881, 335096, HITS[0], HITS[1], HITS[2], HITS[3]],
@@ -101,7 +101,7 @@ impl Fury {
             .all(|id| self.entry(*id).is_none());
         if can_flash {
             entries.push((117394, 1));
-            if Self::new(&entries)?
+            if Self::at_level(&entries, self.level())?
                 .entry(117394)
                 .ok_or(Error::Entry)?
                 .talent()

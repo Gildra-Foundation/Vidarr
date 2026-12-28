@@ -2,7 +2,7 @@
 //! imported items, set bonuses, action list, race or Omnium runes.
 use super::{raw, Fury};
 use crate::{
-    ratings::{Attributes, Ratings},
+    ratings::{Attributes, Ratings, Scale},
     Error, Op,
 };
 
@@ -34,7 +34,16 @@ pub(super) fn plate_factor(full: bool) -> f64 {
 }
 
 impl Fury {
-    /// The two unbuffed level 90 controls have no racial rating multiplier.
+    /// The static controls cover only these combinations of level and race.
+    pub(super) fn race_id(&self, race: &str) -> Result<u8, Error> {
+        match (self.level(), race) {
+            (81, "blood_elf") => Ok(10),
+            (90, "pandaren") => Ok(24),
+            (90, "dwarf") => Ok(3),
+            _ => Err(Error::Entry),
+        }
+    }
+
     /// Attack power here is the displayed value before adding weapon DPS.
     pub fn precombat(
         &self,
@@ -56,12 +65,11 @@ impl Fury {
         full_plate: bool,
         stacks: u8,
     ) -> Result<(Precombat, f64), Error> {
-        let id = match race {
-            "pandaren" => 24,
-            "dwarf" => 3,
-            _ => return Err(Error::Entry),
-        };
-        let base = Attributes::base(72, id)?;
+        let id = self.race_id(race)?;
+        let base = Attributes::base_at(72, id, self.level())?;
+        // M70 sc_spell_data.inc, Arcane Acuity 154742, effect 214749.
+        // Add one percentage point after the rating conversion and DR.
+        let racial_crit = if id == 10 { 0.01 } else { 0. };
         let mut totals = ItemStats::default();
         for item in items {
             if item
@@ -79,7 +87,8 @@ impl Fury {
                 *v += extra;
             }
         }
-        let bonuses = Ratings::secondary(totals.ratings).convert([1.; 4])?;
+        let bonuses = Ratings::secondary(totals.ratings)
+            .convert_at([1.; 4], Scale::for_level(self.level())?)?;
         let (armor, extra) = self.armor_terms(totals.armor + totals.bonus_armor);
         let plate = plate_factor(full_plate);
         let unscaled = f64::from(base.strength) + totals.strength + extra;
@@ -97,7 +106,7 @@ impl Fury {
             strength,
             armor,
             attack_power,
-            crit: 0.05 + bonuses.crit + self.raw(112248, 1) / 100.,
+            crit: 0.05 + bonuses.crit + self.raw(112248, 1) / 100. + racial_crit,
             attack_haste: ((1. + bonuses.haste) * (1. + self.raw(112224, 1) / 100.)).recip(),
             mastery_points: 8. + bonuses.mastery_points,
             mastery: (8. + bonuses.mastery_points) * mastery / 100.,
@@ -147,6 +156,71 @@ impl Fury {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn elkardia_unbuffed_plate_matches_level_81_stat_control() {
+        let profile = include_str!("../../fury-poc/hero.simc");
+        let build = crate::loadout::from_profile(72, profile).unwrap();
+        let entries: Vec<_> = build
+            .active
+            .iter()
+            .filter(|s| matches!(s.talent().tree, 1..=3))
+            .map(|s| (s.talent().entry, s.rank()))
+            .collect();
+        let fury = Fury::at_level(&entries, 81).unwrap();
+        assert_eq!(fury.level(), 81);
+        // Raw totals for the 16 equipped slots, before armor conversion,
+        // plate, oils, raid buffs, consumables, or item effects.
+        let items = [ItemStats {
+            strength: 277.,
+            armor: 404.,
+            bonus_armor: 0.,
+            ratings: [327., 208., 236., 31.],
+        }];
+        let (stats, unrounded) = fury
+            .precombat_with_berserk("blood_elf", &items, true, 0)
+            .unwrap();
+        // Independent expected values only in tests. See owned,bare in
+        // docs/gildra-engine/fury81-stats-m87.csv (12 decimal places).
+        let close = |x: f64, y: f64| assert!((x - y).abs() < 1e-12, "{x} vs {y}");
+        close(unrounded, 540.6282);
+        assert_eq!((stats.strength, stats.attack_power), (540., 540.));
+        close(stats.armor, 488.84);
+        close(stats.crit, 0.320723823233);
+        close(stats.attack_haste.recip() - 1., 0.160081007886);
+        close(stats.mastery_points, 8. + 236. / 13.58403151);
+        close(stats.mastery, 0.355226762067);
+        close(stats.damage_versatility, 0.019440036923);
+        close(
+            1. - crate::armor::Armor::RAID_81.physical_factor().unwrap(),
+            0.350935828877,
+        );
+    }
+
+    #[test]
+    fn player_level_is_explicit_and_never_inferred_from_race() {
+        for level in [0, 80, 82, 89, 91, u8::MAX] {
+            assert!(matches!(Fury::at_level(&[], level), Err(Error::Entry)));
+        }
+        let elf = Fury::at_level(&[], 81).unwrap();
+        let bare = elf.precombat("blood_elf", &[], false).unwrap();
+        assert_eq!(bare.strength, 189.);
+        assert!((bare.crit - 0.06).abs() < 1e-12);
+        for race in ["dwarf", "pandaren", "human"] {
+            assert!(matches!(elf.precombat(race, &[], false), Err(Error::Entry)));
+        }
+        for fury in [Fury::new(&[]).unwrap(), Fury::at_level(&[], 90).unwrap()] {
+            assert_eq!(fury.level(), 90);
+            assert!(matches!(
+                fury.precombat("blood_elf", &[], false),
+                Err(Error::Entry)
+            ));
+            for (race, strength) in [("dwarf", 622.), ("pandaren", 620.)] {
+                let stats = fury.precombat(race, &[], false).unwrap();
+                assert_eq!((stats.strength, stats.crit), (strength, 0.05));
+            }
+        }
+    }
 
     fn item_for_total(strength: f64) -> ItemStats {
         ItemStats {

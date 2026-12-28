@@ -123,10 +123,9 @@ impl Fury {
         weapons: [&Weapon; 2],
         active: Active,
     ) -> Result<AutoAttacks, Error> {
-        let critical = match race {
-            "pandaren" => CriticalDamage::default(),
-            "dwarf" => CriticalDamage::mountain(),
-            _ => return Err(Error::Entry),
+        let critical = match self.race_id(race)? {
+            3 => CriticalDamage::mountain(),
+            _ => CriticalDamage::default(),
         };
         if [
             stats.strength,

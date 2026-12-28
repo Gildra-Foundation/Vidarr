@@ -9,6 +9,12 @@ pub struct Armor {
 }
 
 impl Armor {
+    // expected_stat.inc rows 84 (creature_armor) and 81 (armor_constant).
+    pub const RAID_81: Self = Self {
+        effective_armor: 525.,
+        attacker_constant: 971.,
+    };
+
     // expected_stat.inc rows 93 (creature_armor) and 90 (armor_constant).
     pub const RAID_90: Self = Self {
         effective_armor: 1470.,
@@ -31,6 +37,7 @@ impl Armor {
 
 #[test]
 fn physical_armor_uses_the_attacker_level_and_caps_reduction() {
+    assert!((Armor::RAID_81.physical_factor().unwrap() - 971. / 1496.).abs() < 1e-12);
     assert_eq!(Armor::RAID_90.physical_factor(), Ok(0.7));
     let factor = |a| {
         Armor {

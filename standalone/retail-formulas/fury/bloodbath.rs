@@ -106,10 +106,9 @@ impl Fury {
         };
         // These physical bleeds have attribute 265 (action.cpp:669,2069). Recklessness #4
         // raises tick crit. Neither Spite nor #13 targets these bleeds.
-        let critical = match race {
-            "dwarf" => CriticalDamage::mountain(),
-            "pandaren" => CriticalDamage::default(),
-            _ => return Err(Error::Entry),
+        let critical = match self.race_id(race)? {
+            3 => CriticalDamage::mountain(),
+            _ => CriticalDamage::default(),
         };
         let mut crit = stats.crit;
         if recklessness {

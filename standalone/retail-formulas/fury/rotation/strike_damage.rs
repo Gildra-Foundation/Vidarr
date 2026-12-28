@@ -67,7 +67,7 @@ impl Fury {
         selected.extend([(112209, 1), (134226, 1)]);
         // The two active masks are disjoint. Crushing Force #3 only
         // changes BT. Barbaric Training #3-6 modify RB, WW and thunder.
-        let enhanced = Self::new(&selected)?;
+        let enhanced = Self::at_level(&selected, self.level())?;
         let stats = self.precombat(race, items, full_plate)?;
         let dps = weapons.map(|w| w.dps);
         let crit = if race == "dwarf" {

@@ -2,7 +2,7 @@
 //! contribution for an eligible event, without a timer or action priority list.
 use crate::{select, spell, Error, Selected};
 
-pub struct Fury(Vec<Selected>);
+pub struct Fury(Vec<Selected>, u8);
 
 #[derive(Clone, Copy)]
 pub enum Strike {
@@ -13,9 +13,21 @@ pub enum Strike {
 }
 
 impl Fury {
+    /// Existing level-90 profiles keep their original rating and base stat tables.
     pub fn new(entries: &[(u32, u8)]) -> Result<Self, Error> {
-        select(72, entries).map(Self)
+        Self::at_level(entries, 90)
     }
+
+    /// Level is a property of the build. Validate the race when it is supplied.
+    pub fn at_level(entries: &[(u32, u8)], level: u8) -> Result<Self, Error> {
+        crate::ratings::Scale::for_level(level)?;
+        Ok(Self(select(72, entries)?, level))
+    }
+
+    pub fn level(&self) -> u8 {
+        self.1
+    }
+
     fn entry(&self, id: u32) -> Option<&Selected> {
         self.0.iter().find(|t| t.talent().entry == id)
     }
