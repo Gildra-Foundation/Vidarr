@@ -28,6 +28,7 @@ fn main() {
     let mut sudden = false;
     let mut slayer_only = false;
     let mut demise = false;
+    let mut cooldowns = false;
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
         match arg.as_str() {
@@ -36,19 +37,43 @@ fn main() {
             "--sudden" => sudden = true,
             "--slayer-only" => slayer_only = true,
             "--demise" => demise = true,
+            "--cooldowns" => cooldowns = true,
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
         }
     }
     assert!(
+        !cooldowns || !(heroes || sudden || slayer_only || demise),
+        "--cooldowns allows only --execute and --bins=N"
+    );
+    assert!(
         !demise || (slayer_only && sudden && heroes),
         "--demise needs --slayer-only --heroes --sudden"
     );
+    let cooldown_header = if cooldowns {
+        ",recklessness,avatar,recklessness_per_s,avatar_per_s,recklessness_uptime,avatar_uptime,overlap"
+    } else {
+        ""
+    };
+    // Only the Thane single-target list contains Avatar (apl.tsv:85–86).
+    let variants: &[_] = if cooldowns {
+        &[
+            ("slayer", Branch::Slayer, true, false),
+            ("thane", Branch::Thane, true, false),
+            ("thane", Branch::Thane, false, true),
+            ("thane", Branch::Thane, true, true),
+        ]
+    } else {
+        &[
+            ("slayer", Branch::Slayer, false, false),
+            ("thane", Branch::Thane, false, false),
+        ]
+    };
     let demise_header = if demise {
         ",sd_rppm_per_s,demise_per_s"
     } else {
@@ -88,7 +113,7 @@ fn main() {
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}");
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -112,12 +137,18 @@ fn main() {
             ratings,
             ..Default::default()
         }];
-        for (name, branch) in [("slayer", Branch::Slayer), ("thane", Branch::Thane)] {
+        for &(name, branch, recklessness, avatar) in variants {
             if slayer_only && branch != Branch::Slayer {
                 continue;
             }
             let start = std::time::Instant::now();
             let mut active = entries.to_vec();
+            if recklessness {
+                active.push((112281, 1));
+            }
+            if avatar {
+                active.push((112285, 1));
+            }
             if sudden {
                 active.push((112301, 1));
             }
@@ -157,6 +188,20 @@ fn main() {
                 "{profile} {name} {:.3} ms",
                 start.elapsed().as_secs_f64() * 1000.
             );
+            let cooldown_values = if cooldowns {
+                format!(
+                    ",{},{},{:.9},{:.9},{:.9},{:.9},{:.9}",
+                    u8::from(recklessness),
+                    u8::from(avatar),
+                    r.recklessness_per_second,
+                    r.avatar_per_second,
+                    r.recklessness_uptime,
+                    r.avatar_uptime,
+                    r.overlap
+                )
+            } else {
+                String::new()
+            };
             let demise_values = if demise {
                 format!(
                     ",{:.9},{:.9}",
@@ -196,7 +241,7 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
