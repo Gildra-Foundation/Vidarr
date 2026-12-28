@@ -1,0 +1,7 @@
+series,profile,health,variant,error
+matrix,compact,100,anger,Chain(TooManyStates)
+matrix,compact,15,anger,Chain(TooManyStates)
+matrix,proc,100,anger,Chain(TooManyStates)
+matrix,proc,15,anger,Chain(TooManyStates)
+matrix,extended,100,anger,UnsupportedTalent(136451)
+matrix,extended,15,anger,UnsupportedTalent(136451)
