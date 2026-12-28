@@ -46,9 +46,11 @@
 
 ## Состояние
 
+[Deep Wounds, фоновая Avatar и Sudden Death у Элкардии](fury-rotation/hybrid/storm-wounds/README.md) работают вместе в ограниченной сборке с 63 из 70 записей. Смена приоритета Execute меняет и урон других способностей. В фазе добивания при 15% здоровья из 957 DPS прибавки в независимой серии на само кровотечение пришлось 593 DPS. На 100% и 15% сравнили по два варианта с точной яростью на четырёх потоках. На восьми новых seed с предварительной оценкой разброса и запасом получили медиану 2,494 с за обе фазы против 3,263 с при 217 группах на фазу. В обеих сериях все 16 оценок уложились в 0,10 п.п. стандартной ошибки. Средний модуль расхождения прироста с независимой серией на более мелкой сетке оружия составил 0,090 и 0,059 п.п. соответственно. Максимум в обеих сериях 0,237 п.п. Это сравнение двух расчётов Rust по одной модели и одному профилю без эффектов предметов. Полный бой и подбор вещей пока не проверены.
+
 [Элкардия, фоновая Avatar и парные сравнения](fury-rotation/hybrid/elkardia/README.md) проверены на двух ограниченных сборках уровня 81. При 59 записях матрица сходится в обеих фазах. При 62 дошла до лимита состояний в каждой фазе. Для 62 записей взяли три варианта талантов при 100% и 15% здоровья. На четырёх потоках при точной ярости и 24 ячейках фазы оружия получили 0,448–0,547 с за шесть оценок при 32 группах и 1,944–1,978 с при 128 группах в двух запусках. Средний модуль расхождения изменения DPS с отдельной выборкой в 512 групп и 48 ячеек составил 0,078 и 0,014 п.п. Максимум 0,203 и 0,053 п.п. Контроль проверяет сходимость расчёта внутри Rust. Полный профиль и рынок ещё не проверены.
 
-Для вариантов, различающихся только Conductivity, [проверка условий](../../standalone/retail-formulas/fury/rotation/hybrid/reuse.rs) позволяет пересчитать урон молнии по общей выборке. Burst of Power требует своей последовательности связанных состояний. [Парная оценка](../../standalone/retail-formulas/fury/rotation/hybrid/paired.rs) возвращает разницу с первой сборкой и стандартную ошибку этой разницы с учётом времени групп и ковариации. Автоматического увеличения выборки пока нет.
+Для вариантов, различающихся только Conductivity, [проверка условий](../../standalone/retail-formulas/fury/rotation/hybrid/reuse.rs) позволяет пересчитать урон молнии по общей выборке. Burst of Power требует своей последовательности связанных состояний. [Парная оценка](../../standalone/retail-formulas/fury/rotation/hybrid/paired.rs) возвращает разницу с первой сборкой и стандартную ошибку этой разницы с учётом времени групп и ковариации. [Выбор размера выборки](../../standalone/retail-formulas/fury/rotation/hybrid/adaptive.rs) опирается на наибольшую стандартную ошибку парного прироста внутри фазы. После предварительного расчёта отдельные группы дают итоговую оценку. Если цель не достигнута, движок явно сообщает об этом.
 
 [Первый гибридный расчёт](fury-rotation/hybrid/README.md) доступен через [Fury::hybrid_storm](../../standalone/retail-formulas/fury/rotation/hybrid.rs). На каждом шаге формулы суммируют ожидаемый урон по всем исходам. Вручную написанный на Rust алгоритм выбирает одно совместное следующее состояние для продолжения ротации. Так сохраняются связи между молниями, Avatar of the Storm, Burst of Power, яростью и следующей доступной способностью. Прежний аналитический метод остаётся доступен через `Fury::rotation`.
 
@@ -74,7 +76,7 @@
 | MID1, уровень 90, Slayer | 62/75 | 13 | 10 | 52/75 |
 | MID2, уровень 90, Slayer | 62/75 | 13 | 10 | 52/75 |
 
-В подсчёт входят защитные и вспомогательные таланты. Пять рун Omnium у MID2 учтены отдельно. У всех трёх персонажей выбраны Deep Wounds с ручным кулдауном и Recklessness с пока недоступным сочетанием талантов. У Элкардии это Sudden Death, у MID1 и MID2 — Slayer’s Dominance. У Элкардии фоновая Avatar of the Storm работает от молний. У неё нет ручной Avatar, Thunder Clap и Thunder Blast, поэтому Capacitance и Storm Surge не дают прибавки. Фоновые активации пока несовместимы с Recklessness и периодическим уроном Deep Wounds. У обоих Slayer пока нельзя связать три записи Rampaging Berserker и Anger Management с Slayer’s Dominance, а Storm Bolt и Honed Reflexes с Bladestorm. У обоих Slayer также недоступны Gushing Wound от Cold Steel и Rend от Storm of Blood с ручными кулдаунами и Imminent Demise. При таких ограничениях расчёт останавливается. Общий DPS полных профилей пока неизвестен.
+В подсчёт входят защитные и вспомогательные таланты. Пять рун Omnium у MID2 учтены отдельно. У всех трёх персонажей выбраны Deep Wounds с ручным кулдауном и Recklessness с пока недоступным сочетанием талантов. У Элкардии это Sudden Death, у MID1 и MID2 — Slayer’s Dominance. У Элкардии фоновая Avatar of the Storm работает от молний. У неё нет ручной Avatar, Thunder Clap и Thunder Blast, поэтому Capacitance и Storm Surge не дают прибавки. Фоновые активации допускают Deep Wounds без ручных кулдаунов и Thunder Clap. Сочетание с Recklessness пока недоступно. У обоих Slayer пока нельзя связать три записи Rampaging Berserker и Anger Management с Slayer’s Dominance, а Storm Bolt и Honed Reflexes с Bladestorm. У обоих Slayer также недоступны Gushing Wound от Cold Steel и Rend от Storm of Blood с ручными кулдаунами и Imminent Demise. При таких ограничениях расчёт останавливается. Общий DPS полных профилей пока неизвестен.
 
 ### Связанная одноцелевая ротация
 
@@ -241,6 +243,7 @@ do
 done
 python3 -B check_fury_hybrid.py "$series/hybrid/extended" --independent "$series/hybrid/independent"
 python3 -B measure_fury_storm_joint.py --check "$series/hybrid/elkardia"
+python3 -B measure_fury_storm_wounds.py --check "$series/hybrid/storm-wounds"
 cmp "$series/hybrid/single/hybrid.csv" "$series/hybrid/parallel/hybrid.csv"
 cmp "$series/hybrid/extended-single/hybrid.csv" "$series/hybrid/extended/hybrid.csv"
 for name in scheduler optimized extended
@@ -252,7 +255,7 @@ do
   python3 measure_fury_shared.py --series "$name" --check "$series/shared/$name" --full "$series/$name"
 done
 cargo test --locked --offline --all-targets
-cargo test --locked --offline --release --lib --example fury_hybrid --example fury_storm_joint --test fury_rotation --test fury_thane_damage --test fury_storm_surge --test fury_capacitance --test fury_avatar_storm
+cargo test --locked --offline --release --lib --example fury_hybrid --example fury_storm_joint --example fury_storm_wounds --test fury_rotation --test fury_thane_damage --test fury_storm_surge --test fury_capacitance --test fury_avatar_storm
 cargo run --locked --offline --release --example fury_expected
 cargo run --locked --offline --release --example fury_expected -- --sustain
 ```
@@ -279,9 +282,9 @@ cargo run --locked --offline --release --example fury_expected -- --sustain
 
 ### Следующий шаг
 
-Сначала связать Deep Wounds с фоновой Avatar у Элкардии. Сохранять время ближайшего тика, остаток веса при обновлении и усиления на момент тика. Проверить баланс суммарного веса и изменение приоритета Execute в обеих фазах. Дальше связать с Recklessness, Sudden Death и Reckless Abandon. Отдельно проверить случаи, где два бафа истекают внутри одного интервала.
+Связать ручной Recklessness у Элкардии с фоновой Avatar, Sudden Death, Deep Wounds и Reckless Abandon. Проверить смену ударов, ярость, восстановление зарядов и тики при двух истекающих усилениях внутри одного интервала. Сначала измерить стоимость совместного решения на малом контроле без ускорения. Для большого графа сохранить единый переход и переносить через выборку только зависимые состояния.
 
-В сравнении вариантов использовать точную ярость и учёт фазы оружия как контроль. Проверить на других сборках, когда достаточно 24 ячеек. Оценивать необходимое число групп по предварительному разбросу именно парного прироста. Проверить на новых seed, что точность сохраняется вблизи ничьей и выборка не растёт для уверенных различий. Разобрать Thane low при 15% здоровья без Burst of Power, где при повторе аналитика оказалась за границей индивидуального интервала. Для дешёвых сочетаний сохранить аналитический метод.
+В сравнении вариантов использовать точную ярость и учёт фазы оружия как контроль. Проверить на других сборках, когда достаточно 24 ячеек. Проверить выбор числа групп по парному разбросу на других талантах и вблизи ничьей. Измерить, когда оправдана предварительная оценка, и ограничить уточнение близкими вариантами. Разобрать Thane low при 15% здоровья без Burst of Power, где при повторе аналитика оказалась за границей индивидуального интервала. Для дешёвых сочетаний сохранить аналитический метод.
 
 Связанная модель допускает все 18 записей Mountain Thane в оговорённых условиях, включая защитные и не влияющие на одну цель. Это не подтверждает совместную работу полной ветки. У ручной Avatar есть тесты общего действия Capacitance, Storm Surge и Burst of Power в обеих фазах. Нужна количественная проверка прироста и сочетания со Snap Induction и Reckless Abandon. Уточнить расхождение среднего урона за тик Gushing Wound у Thane, затем связать Cold Steel с ручными кулдаунами и Imminent Demise. Независимо проверить на Rust Executioner’s Wrath, Rend и влияние Bloodborne на другие кровотечения.
 
