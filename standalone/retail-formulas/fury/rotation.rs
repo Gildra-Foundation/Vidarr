@@ -300,6 +300,7 @@ enum Reward {
     StormProcs,
     StormStarted,
     ExtendedAvatarTime,
+    ReckAvatarOverlap,
     Generated,
     Spent,
     Refunded,
@@ -924,7 +925,11 @@ impl Model {
             ],
         };
         let q = self.lightning[usize::from(s.enrage > 0)].avatar_chance;
-        let effects = self.effects(s, action, expiry)?;
+        let reck = storm.and_then(|window| window.reck);
+        let effects = match reck {
+            Some(buff) => self.effects_during_recklessness(s, action, buff)?,
+            None => self.effects(s, action, expiry)?,
+        };
         // A periodic reward observes the parent once, before the fan-out
         // over bolts, rage, weapon phases, Power and Sudden Death.
         observe(action, delta, &effects)?;
@@ -982,7 +987,22 @@ impl Model {
             };
             let enraged = effect.enrage.min(micros) as f64 / 1e6;
             let (autos, whole, parts) =
-                if let Some((after, us)) = expiry.filter(|(_, us)| *us < micros) {
+                if let Some(buff) = reck.filter(|buff| (buff.left + 1) / 3 < micros) {
+                    // A newly scheduled activation covers the entire interval.
+                    // White attack clocks use the same nearest microsecond as
+                    // the weapon phase and Enrage. Neither cut restarts a swing.
+                    let after = if during.avatar { buff.up } else { buff.plain };
+                    let (damage, law) = during.autos.split_buffs(
+                        &after.autos,
+                        &buff.down.autos,
+                        micros,
+                        effect.enrage.min(micros),
+                        [(buff.left + 1) / 3, avatar_left],
+                        s.weapon_phase,
+                        self.weapon_bins,
+                    )?;
+                    (damage, None, law)
+                } else if let Some((after, us)) = expiry.filter(|(_, us)| *us < micros) {
                     let (damage, law) = self.autos.split(
                         &after.autos,
                         micros,
@@ -1017,6 +1037,17 @@ impl Model {
                 rewards[Reward::StormStarted as usize] = f64::from(procs > 0);
                 rewards[Reward::AvatarExtensions as usize] = f64::from(extends);
                 rewards[Reward::ExtendedAvatarTime as usize] = avatar_left.min(micros) as f64 / 1e6;
+                if let Some(buff) = reck {
+                    let avatar = if procs > 0 {
+                        u64::MAX
+                    } else {
+                        u64::from(s.storm.0)
+                    };
+                    let elapsed = (3 * delta / t.gcd_ms) * t.gcd_us;
+                    rewards[Reward::ExtendedAvatarTime as usize] = avatar.min(elapsed) as f64 / 3e6;
+                    rewards[Reward::ReckAvatarOverlap as usize] =
+                        avatar.min(buff.left).min(elapsed) as f64 / 3e6;
+                }
             }
             if let Some((damage, count)) = index {
                 rewards[damage as usize] = if action == Some(Action::ThunderBlast) {

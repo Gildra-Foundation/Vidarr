@@ -1,6 +1,7 @@
 //! Avatar of the Storm: a deterministic reserve of aura time in the
 //! joint law, including a possible carry across the manual renewal cut.
-use super::{wounds, Effect, Failure, Model, Outcome, Reward, State, TERMS};
+use super::super::cooldowns::Cooldown;
+use super::{wounds, Effect, Failure, Model, Outcome, Rage, Reward, State, WeaponWindow, TERMS};
 use crate::{Error, Ms};
 
 /// sc_warrior.cpp:2386–2389,4026–4045. Both Lightning executions test
@@ -52,9 +53,16 @@ pub(super) struct Window<'a> {
     pub extension_us: u64,
 }
 
-/// Two reward tables connected by a single aura reserve. Both the
+struct Timed {
+    down: Model,
+    up: Model,
+    cast: Cooldown,
+}
+
+/// Two reward tables per Recklessness mode with a shared Avatar reserve. Both the
 /// stationary solver and selective sampling use this same expiry split.
 pub(super) struct Phases {
+    timed: Option<Box<Timed>>,
     down: Model,
     pub up: Model,
     pub wounds: Option<wounds::storm::Terms>,
@@ -64,6 +72,51 @@ pub(super) struct Phases {
 
 impl Phases {
     pub fn new(down: Model, up: Model, trigger: Ms, extension: Ms) -> Result<Self, Failure> {
+        Self::build(down, up, trigger, extension, None)
+    }
+
+    pub fn timed(
+        down: Model,
+        up: Model,
+        reck_down: Model,
+        reck_up: Model,
+        trigger: Ms,
+        cast: Cooldown,
+    ) -> Result<Self, Failure> {
+        if cast.anger.is_some()
+            || cast.berserk_stacks != 0
+            || cast.snap_induction
+            || cast.duration_ms == 0
+            || cast.duration_ms >= cast.cooldown_ms
+            || !WeaponWindow::independent_buffs(
+                &down.autos,
+                &up.autos,
+                &reck_down.autos,
+                &reck_up.autos,
+            )
+        {
+            return Err(Error::Entry.into());
+        }
+        Self::build(
+            down,
+            up,
+            trigger,
+            0,
+            Some(Box::new(Timed {
+                down: reck_down,
+                up: reck_up,
+                cast,
+            })),
+        )
+    }
+
+    fn build(
+        down: Model,
+        up: Model,
+        trigger: Ms,
+        extension: Ms,
+        timed: Option<Box<Timed>>,
+    ) -> Result<Self, Failure> {
         let unit = up.strikes.gcd_us;
         let proc_us = 1000 * trigger;
         let extension_us = 1000 * extension;
@@ -73,19 +126,27 @@ impl Phases {
             || down.avatar
             || proc_us < 2 * unit
             || (extension_us > 0 && extension_us <= unit)
-            || [&down, &up].into_iter().any(|m| {
-                m.ww_delay
-                    .iter()
-                    .chain(&m.rampage_delay)
-                    .any(|&us| us > unit)
-                    || m.bleed.is_some()
-                    || m.cold.is_some()
-            })
+            || [&down, &up]
+                .into_iter()
+                .chain(timed.iter().flat_map(|t| [&t.down, &t.up]))
+                .any(|m| {
+                    m.strikes.gcd_us != unit
+                        || m.ww_delay
+                            .iter()
+                            .chain(&m.rampage_delay)
+                            .any(|&us| us > unit)
+                        || (timed.is_none() && m.bleed.is_some())
+                        || m.cold.is_some()
+                })
         {
             return Err(Error::Entry.into());
         }
-        let wounds = wounds::storm::Terms::new(&down, &up)?;
+        let wounds = match &timed {
+            None => wounds::storm::Terms::new(&down, &up)?,
+            Some(t) => wounds::storm::Terms::timed(&down, &up, &t.down, &t.up)?,
+        };
         Ok(Self {
+            timed,
             wounds,
             down,
             up,
@@ -94,20 +155,70 @@ impl Phases {
         })
     }
 
-    pub fn bolts(&self) -> impl Iterator<Item = super::LightningStrike> {
-        self.down.lightning.into_iter().chain(self.up.lightning)
+    pub fn bolts(&self) -> impl Iterator<Item = super::LightningStrike> + '_ {
+        self.down
+            .lightning
+            .into_iter()
+            .chain(self.up.lightning)
+            .chain(
+                self.timed
+                    .iter()
+                    .flat_map(|t| t.down.lightning.into_iter().chain(t.up.lightning)),
+            )
     }
 
     pub fn at(&self, s: State) -> (&Model, Option<(&Model, u64)>, Window<'_>) {
+        self.during(s, 0)
+    }
+
+    pub fn cast(&self) -> Option<Cooldown> {
+        self.timed.as_ref().map(|t| t.cast)
+    }
+
+    pub fn period(&self) -> Option<u64> {
+        self.cast()
+            .map(|c| (3000 * c.cooldown_ms).div_ceil(self.up.strikes.gcd_us))
+    }
+
+    pub fn remaining(&self, degree: u64) -> u64 {
+        self.cast().map_or(0, |c| {
+            (3000 * c.duration_ms).saturating_sub(degree * self.up.strikes.gcd_us)
+        })
+    }
+
+    /// The uncapped grant precedes both spending and the new generator bonus.
+    /// No time elapses and neither the weapon phase nor a strike timer resets.
+    pub fn activate(&self, s: &mut State) -> Result<[f64; 2], Failure> {
+        let Some(cast) = self.cast() else {
+            return Ok([0.; 2]);
+        };
+        let gain = self
+            .down
+            .rage
+            .balance(s.rage, Rage::default(), cast.rage)?
+            .ok_or(Error::Stats)?;
+        s.rage = gain.remaining;
+        Ok([cast.rage.points(), gain.wasted.points()])
+    }
+
+    pub fn during(&self, s: State, reck_left: u64) -> (&Model, Option<(&Model, u64)>, Window<'_>) {
         let left = u64::from(s.storm.0);
-        let model = if left > 0 { &self.up } else { &self.down };
-        let expiry = (left > 0).then_some((&self.down, (left + 1) / 3));
+        let reck = self.timed.as_ref().filter(|_| reck_left > 0).map(|t| Reck {
+            left: reck_left,
+            up: &self.up,
+            plain: &self.down,
+            both: &t.up,
+            down: &t.down,
+        });
+        let (down, up) = reck.map_or((&self.down, &self.up), |r| (r.down, r.both));
+        let model = if left > 0 { up } else { down };
+        let expiry = (left > 0).then_some((down, (left + 1) / 3));
         (
             model,
             expiry,
             Window {
-                active: &self.up,
-                reck: None,
+                active: up,
+                reck,
                 prefix: 0,
                 proc_us: self.proc_us,
                 extension_us: self.extension_us,
@@ -124,6 +235,9 @@ impl Phases {
         ),
         Failure,
     > {
+        if self.timed.is_some() {
+            return Err(Error::Entry.into());
+        }
         if let Some(terms) = &self.wounds {
             return terms.stationary(self);
         }
