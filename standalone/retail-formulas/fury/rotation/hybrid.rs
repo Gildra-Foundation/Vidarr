@@ -312,19 +312,21 @@ impl Storm {
         let (model, expiry, storm) = self.phases.during(s, self.phases.remaining(degree));
         let mut draw = Draw::default();
         let mut adjusted = None;
+        let left = storm.reck.map_or(0, |r| r.left);
         let (delta, spent) = model.visit_expiring(
             s,
             None,
             expiry,
             Some(storm),
-            |action, delta, effects| {
-                let left = storm.reck.map_or(0, |r| r.left);
+            |action, delta| {
                 let ticks = 3 * delta / model.strikes.gcd_ms;
-                let frame = path
-                    .stacks
-                    .advance(self, degree == 0, left > 0, action, ticks)?;
+                path.stacks
+                    .advance(self, degree == 0, left > 0, action, ticks)
+            },
+            |action, delta, effects, frame| {
                 if let Some(f) = frame {
-                    let hit = f.hit(s, action, left, ticks * model.strikes.gcd_us)?;
+                    let ticks = 3 * delta / model.strikes.gcd_ms;
+                    let hit = f.hit(s, action, model, effects, ticks * model.strikes.gcd_us)?;
                     adjusted = Some((action, hit));
                 }
                 path.wounds.observe(

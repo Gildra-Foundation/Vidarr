@@ -106,7 +106,7 @@ impl<'a> Frame<'a> {
             .expect("stack table checked against base terms")
     }
 
-    fn effects(
+    pub fn effects(
         self,
         s: State,
         action: Option<Action>,
@@ -178,11 +178,10 @@ impl<'a> Frame<'a> {
         self,
         s: State,
         action: Option<Action>,
-        reck_left: u64,
+        original: &Model,
+        effects: &[Effect; 4],
         length: u64,
     ) -> Result<Hit, Failure> {
-        let effects = self.effects(s, action, reck_left)?;
-        let original = self.base.during(s, reck_left).0;
         let factor = if s.power.count > 0
             && matches!(action, Some(Action::Bloodthirst | Action::Bloodbath))
         {
@@ -201,7 +200,7 @@ impl<'a> Frame<'a> {
             .autos
             .can_swing(end, s.weapon_phase, original.weapon_bins)?;
         let mut last = None;
-        for e in effects.into_iter().filter(|e| e.probability > 0.) {
+        for e in effects.iter().filter(|e| e.probability > 0.) {
             let p = e.probability;
             hit.direct += p * e.damage * factor;
             hit.lightning += p * e.lightning_damage;
@@ -320,7 +319,16 @@ mod tests {
         let action = Some(Action::Rampage);
         let w = t.frame(&base, Mark::default(), false, action).unwrap();
         let reck = 3 * delays[2];
-        let hit = w.hit(s, action, reck, 3 * base.up.strikes.gcd_us).unwrap();
+        let effects = w.effects(s, action, reck).unwrap();
+        let hit = w
+            .hit(
+                s,
+                action,
+                base.during(s, reck).0,
+                &effects,
+                3 * base.up.strikes.gcd_us,
+            )
+            .unwrap();
         let want = base.timed.as_ref().unwrap().up.rampage.damage[0]
             + after.timed.as_ref().unwrap().down.rampage.damage[1]
             + after.down.rampage.damage[2]
@@ -372,7 +380,10 @@ mod tests {
                         let (m, expiry, window) = fixed.during(s, reck);
                         let action = m.choose_in_window(s, expiry).unwrap();
                         let w = t.frame(&base, Mark::default(), true, action).unwrap();
-                        let hit = w.hit(s, action, reck, 3 * unit).unwrap();
+                        let effects = w.effects(s, action, reck).unwrap();
+                        let hit = w
+                            .hit(s, action, base.during(s, reck).0, &effects, 3 * unit)
+                            .unwrap();
                         let rows = m.row_expiring(s, None, expiry, Some(window)).unwrap();
                         let expected = |r: Reward| {
                             rows.iter()

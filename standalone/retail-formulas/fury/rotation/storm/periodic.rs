@@ -48,47 +48,48 @@ impl Phases {
                 let frame = table.frame(self, mark, m.first, action)?;
                 let w = frame.window;
                 let mut out = [0.; 14];
-                if frame.active() {
-                    let hit = frame.hit(s, action, m.left, length)?;
-                    if let Some(i) = slot {
-                        out[i] = hit.direct;
+                let applied = action == Some(Action::Bloodbath);
+                let active = frame.active();
+                let mut next = 0;
+                if active || applied || left > 0 {
+                    if m.first {
+                        self.activate(&mut s)?;
                     }
-                    out[7] = hit.lightning;
-                    out[8] = hit.autos;
-                    let [stacks, up] = w.integrals(length);
-                    out[9] = stacks as f64 / 3e6;
-                    out[10] = up as f64 / 3e6;
-                    out[11] = f64::from(w.granted);
-                } else {
+                    let model = self.during(s, m.left).0;
+                    let effects = frame.effects(s, action, m.left)?;
+                    if applied || left > 0 {
+                        let terms = self.wounds.as_ref().ok_or(Error::Entry)?;
+                        let (remain, [damage, ticks]) = terms.bath_reward(
+                            &TickLaw::new(model, s, action, &effects),
+                            m.left,
+                            length,
+                            applied,
+                            left,
+                            Some(frame),
+                        )?;
+                        next = remain;
+                        out[12] = damage;
+                        out[13] = ticks;
+                    }
+                    if active {
+                        let hit = frame.hit(s, action, model, &effects, length)?;
+                        if let Some(i) = slot {
+                            out[i] = hit.direct;
+                        }
+                        out[7] = hit.lightning;
+                        out[8] = hit.autos;
+                        let [stacks, up] = w.integrals(length);
+                        out[9] = stacks as f64 / 3e6;
+                        out[10] = up as f64 / 3e6;
+                        out[11] = f64::from(w.granted);
+                    }
+                }
+                if !active {
                     if let Some(i) = slot {
                         out[i] = row[HITS[i].2 as usize];
                     }
                     out[7] = row[Reward::LightningDps as usize];
                     out[8] = row[Reward::WeaponDps as usize];
-                }
-                let applied = action == Some(Action::Bloodbath);
-                let mut next = 0;
-                if applied || left > 0 {
-                    let terms = self.wounds.as_ref().ok_or(Error::Entry)?;
-                    if m.first {
-                        self.activate(&mut s)?;
-                    }
-                    let (model, expiry, window) = self.during(s, m.left);
-                    let effects = match window.reck {
-                        Some(reck) => model.effects_during_recklessness(s, action, reck)?,
-                        None => model.effects(s, action, expiry)?,
-                    };
-                    let (remain, [damage, ticks]) = terms.bath_reward(
-                        &TickLaw::new(model, s, action, &effects),
-                        m.left,
-                        length,
-                        applied,
-                        left,
-                        Some(frame),
-                    )?;
-                    next = remain;
-                    out[12] = damage;
-                    out[13] = ticks;
                 }
                 Ok(((w.next(d), next), out))
             },

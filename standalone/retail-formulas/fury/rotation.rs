@@ -739,7 +739,8 @@ impl Model {
             demise_delay,
             expiry,
             storm,
-            observe,
+            |_, _| Ok(None),
+            |action, ms, effects, _| observe(action, ms, effects),
             Destinations::All(&mut row),
         )?;
         Ok(row)
@@ -747,13 +748,19 @@ impl Model {
 
     /// All outcomes share one interval and one actual cost before refunds.
     /// Return the exact cost so cooldowns never depend on a weighted sum.
-    fn visit_expiring(
+    fn visit_expiring<'a>(
         &self,
         s: State,
         demise_delay: Option<u64>,
         expiry: Option<(&Self, u64)>,
         storm: Option<storm::Window<'_>>,
-        observe: impl FnOnce(Option<Action>, Ms, &[Effect; 4]) -> Result<(), Failure>,
+        stacks: impl FnOnce(Option<Action>, Ms) -> Result<Option<storm::berserk::Frame<'a>>, Failure>,
+        observe: impl FnOnce(
+            Option<Action>,
+            Ms,
+            &[Effect; 4],
+            Option<storm::berserk::Frame<'a>>,
+        ) -> Result<(), Failure>,
         mut destinations: Destinations<'_>,
     ) -> Result<(Ms, Rage), Failure> {
         let action = self.choose_in_window(s, expiry)?;
@@ -925,9 +932,14 @@ impl Model {
         };
         let q = self.lightning[usize::from(s.enrage > 0)].avatar_chance;
         let reck = storm.and_then(|window| window.reck);
-        let effects = match reck {
-            Some(buff) => self.effects_during_recklessness(s, action, buff)?,
-            None => {
+        // Strength changes impact damage only. Once the action and holding
+        // time are known, share its conditional effects with both observers
+        // and the physical successor law. The latter keeps the base caches.
+        let frame = stacks(action, delta)?;
+        let effects = match (frame, reck) {
+            (Some(f), _) => f.effects(s, action, reck.map_or(0, |buff| buff.left))?,
+            (None, Some(buff)) => self.effects_during_recklessness(s, action, buff)?,
+            (None, None) => {
                 // Impacts are at integer microseconds. The first unbuffed
                 // impact is at ceil(deadline), even when the remaining
                 // third of a microsecond rounds to zero for weapon motion.
@@ -943,7 +955,7 @@ impl Model {
         };
         // A periodic reward observes the parent once, before the fan-out
         // over bolts, rage, weapon phases, Power and Sudden Death.
-        observe(action, delta, &effects)?;
+        observe(action, delta, &effects, frame)?;
         for (mut effect, procs) in effects
             .into_iter()
             .filter(|e| e.probability != 0.)
