@@ -100,6 +100,26 @@ impl Screen<'_> {
         &self.rows
     }
 
+    /// Largest positive gap between another candidate's upper band and
+    /// the first-ranked candidate's lower band in gain percentage points.
+    /// Use after confirmation to decide whether another round is worth it.
+    /// This describes sampling uncertainty among these rows only. It is
+    /// neither a simultaneous confidence bound nor a coverage guarantee.
+    pub fn potential_loss_pp(&self) -> f64 {
+        let winner = self
+            .rows
+            .iter()
+            .find(|r| r.rank == 1)
+            .expect("nonempty ranking")
+            .standing;
+        let lower = winner.gain_pct - self.width * winner.standard_error_pp;
+        self.rows
+            .iter()
+            .filter(|r| r.rank != 1)
+            .map(|r| r.standing.gain_pct + self.width * r.standing.standard_error_pp - lower)
+            .fold(0., f64::max)
+    }
+
     /// The equipped baseline is mandatory even outside the shortlist.
     /// On output, contender flags all plausible winners at the same width.
     pub fn verify(self, groups: usize, workers: usize) -> Result<Vec<Ranked>, Failure> {
@@ -138,5 +158,34 @@ impl Screen<'_> {
             reserved,
             ..self
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::super::tests::models;
+    use super::*;
+
+    #[test]
+    fn loss_uses_other_rows_and_the_winners_lower_band() {
+        let models = models(&[&[], &[], &[]]);
+        let mut s = Horizon::screen(&models, 1_000_000, 991, 8, 1, 3, 2.).unwrap();
+        assert_eq!(s.potential_loss_pp(), 0.);
+        for (r, (rank, gain, se)) in
+            s.rows
+                .iter_mut()
+                .zip([(3, 0., 0.), (1, 1., 0.125), (2, 0.5, 0.25)])
+        {
+            r.rank = rank;
+            r.standing.gain_pct = gain;
+            r.standing.standard_error_pp = se;
+        }
+        // Challenger upper = 1.0, winner lower = 0.75. Its own upper
+        // cannot be a source of regret, even for the widest interval.
+        assert_eq!(s.potential_loss_pp(), 0.25);
+        s.rows[2].standing.standard_error_pp = 0.;
+        assert_eq!(s.potential_loss_pp(), 0.);
+        s.rows[1].standing.standard_error_pp = 0.5;
+        assert_eq!(s.potential_loss_pp(), 0.5);
     }
 }

@@ -7,7 +7,7 @@ use crate::{
     },
 };
 
-fn models(builds: &[&[u32]]) -> Vec<Horizon> {
+pub(super) fn models(builds: &[&[u32]]) -> Vec<Horizon> {
     variants(builds, None)
 }
 

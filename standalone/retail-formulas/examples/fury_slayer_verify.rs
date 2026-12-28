@@ -1,4 +1,6 @@
 //! MID1|MID2 SEED WORKERS NEW_DIR [reference|full|refine] [unhinged|haste] [ms|queue|ms-queue|response|berserk|async|mean|distributed]
+//! Optional final --loss-pp=N in refine mode stops after confirmation
+//! when the leader's potential loss within the measured bands is <= N.
 //! With neither stage argument, persist the shortlist before rechecking it.
 //! The separate reference command never opens the earlier prediction.
 #[allow(dead_code)]
@@ -60,6 +62,14 @@ fn save(
 
 fn main() -> std::io::Result<()> {
     let mut args: Vec<_> = std::env::args().skip(1).collect();
+    let tolerance = args
+        .last()
+        .and_then(|s| s.strip_prefix("--loss-pp="))
+        .map(|s| s.parse::<f64>().unwrap());
+    if let Some(pp) = tolerance {
+        assert!(pp.is_finite() && pp >= 0.);
+        args.pop();
+    }
     let timing = if args.len() > 5 && args[args.len() - 2] == "haste" {
         args.pop()
     } else {
@@ -71,6 +81,7 @@ fn main() -> std::io::Result<()> {
         args.pop();
     }
     let refine = haste && args.len() == 5 && args[4] == "refine";
+    assert!(tolerance.is_none() || refine);
     if refine {
         args.pop();
     }
@@ -130,6 +141,7 @@ fn main() -> std::io::Result<()> {
     // A single optional retry. If even this budget cannot resolve a
     // winner, keep all flags visible rather than breaking ties by seed.
     if refine
+        && tolerance.is_none_or(|pp| verified.potential_loss_pp() > pp)
         && verified
             .ranking()
             .iter()
