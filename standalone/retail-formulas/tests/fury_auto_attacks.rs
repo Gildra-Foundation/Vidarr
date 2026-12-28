@@ -272,3 +272,92 @@ fn reject_invalid_inputs_and_unselected_buffs() {
         Err(Error::Stats)
     );
 }
+
+#[test]
+fn separate_general_haste_from_swing_speed_and_surge_damage() {
+    use retail_formulas::fury::haste::Buffs;
+    let f = Fury::new(&[
+        (112224, 2),
+        (112267, 1),
+        (112275, 1),
+        (136076, 1),
+        (136449, 1),
+        (112182, 1),
+        (134031, 1),
+    ])
+    .unwrap();
+    let rules = f.haste_rules().unwrap();
+    assert_eq!((rules.frenzy_max, rules.frenzy_ms), (10, 12_000));
+    assert_eq!((rules.euphoria_ms, rules.surge_ms), (8_000, 6_000));
+    assert_eq!((rules.wild_ms, rules.wild_icd_ms), (10_000, 8_000));
+    let s = f.precombat("pandaren", &[], false).unwrap();
+    close(s.attack_haste, 1. / 1.02);
+    let active = Active {
+        enraged: true,
+        berserker_stance: true,
+        wild_strikes: true,
+        ..Default::default()
+    };
+    let first = f
+        .auto_attacks("pandaren", &s, [&blade(); 2], active)
+        .unwrap();
+    for n in 0..=10 {
+        let buffs = Buffs {
+            frenzy: n,
+            violent_euphoria: true,
+            surge_of_adrenaline: true,
+        };
+        let speed = rules.speed(&s, active, buffs).unwrap();
+        let general = 1. / (1.02 * 1.15 * (1. + 0.02 * f64::from(n)) * 1.15);
+        close(speed.attack_haste, general);
+        close(speed.swing_time, general / (1.03 * 1.20 * 1.30));
+        close(speed.swing_damage, 1.30);
+        let all = f
+            .auto_attacks_with_buffs("pandaren", &s, [&blade(); 2], active, buffs)
+            .unwrap();
+        for (old, new) in [(first.main, all.main), (first.off, all.off)] {
+            close(
+                new.interval_seconds,
+                (3600. * speed.swing_time).round() / 1000.,
+            );
+            for (p, q) in old.outcomes.into_iter().zip(new.outcomes) {
+                assert_eq!(
+                    (p.kind, p.rage, p.probability),
+                    (q.kind, q.rage, q.probability)
+                );
+                close(q.damage, 1.3 * p.damage);
+            }
+        }
+    }
+    assert!(rules
+        .speed(
+            &s,
+            active,
+            Buffs {
+                frenzy: 11,
+                ..Default::default()
+            }
+        )
+        .is_err());
+    for buffs in [
+        Buffs {
+            frenzy: 1,
+            ..Default::default()
+        },
+        Buffs {
+            violent_euphoria: true,
+            ..Default::default()
+        },
+        Buffs {
+            surge_of_adrenaline: true,
+            ..Default::default()
+        },
+    ] {
+        assert!(Fury::new(&[])
+            .unwrap()
+            .haste_rules()
+            .unwrap()
+            .speed(&s, Active::default(), buffs)
+            .is_err());
+    }
+}

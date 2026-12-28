@@ -2,7 +2,7 @@
 //! Both weapons stay in range. Damage is before armor and target debuffs,
 //! rage is before the cap. No opening offset, extra attacks or item effects.
 //! The caller owns buff state, including any later Wild Strikes proc on a crit.
-use super::{equipped::Precombat, raw, Fury};
+use super::{equipped::Precombat, haste::Buffs, raw, Fury};
 use crate::{critical::CriticalDamage, spell, stock::Weapon, Error, Op, Stats, Value};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -123,6 +123,19 @@ impl Fury {
         weapons: [&Weapon; 2],
         active: Active,
     ) -> Result<AutoAttacks, Error> {
+        self.auto_attacks_with_buffs(race, stats, weapons, active, Buffs::default())
+    }
+
+    /// The caller supplies one joint snapshot, including the actual
+    /// Frenzy count. Never average haste before rounding a weapon period.
+    pub fn auto_attacks_with_buffs(
+        &self,
+        race: &str,
+        stats: &Precombat,
+        weapons: [&Weapon; 2],
+        active: Active,
+        buffs: Buffs,
+    ) -> Result<AutoAttacks, Error> {
         let critical = match self.race_id(race)? {
             3 => CriticalDamage::mountain(),
             _ => CriticalDamage::default(),
@@ -142,14 +155,7 @@ impl Fury {
             return Err(Error::Stats);
         }
         let has = |entry| self.entry(entry).is_some();
-        for (on, entry) in [
-            (active.berserker_stance, 112182),
-            (active.wild_strikes, 112224),
-        ] {
-            if on && !has(entry) {
-                return Err(Error::Entry);
-            }
-        }
+        let speed = self.haste_rules()?.speed(stats, active, buffs)?;
 
         // player.cpp:1626,1656 and attack.cpp:83,189,267,424. Player hit
         // cancels 3% base + 3*1.5% level penalty. No glances at +3.
@@ -164,7 +170,7 @@ impl Fury {
         let crit = stats.crit.min(1. - miss);
         let hit = 1. - miss - crit;
 
-        let mut period = stats.attack_haste;
+        let period = speed.swing_time;
         let mut damage = (1. + stats.damage_versatility)
             * (1. + raw(137050, 5) / 100.)
             * (1. + self.raw(112240, 3) / 100.);
@@ -185,15 +191,9 @@ impl Fury {
                 return Err(Error::Entry);
             };
             damage *= 1. + bonus;
-            if has(112267) {
-                period /= 1. + raw(184362, 1) / 100.;
-            }
         }
         if active.berserker_stance {
             damage *= 1. + self.raw(112182, 1) / 100.;
-            if has(134031) {
-                period /= 1. + self.raw(112182, 6) / 100.;
-            }
         }
         if active.avatar {
             let bonus = self
@@ -203,9 +203,7 @@ impl Fury {
                 .ok_or(Error::Entry)?;
             damage *= 1. + bonus.raw() / 100.;
         }
-        if active.wild_strikes {
-            period /= 1. + self.raw(112224, 2) / 100.;
-        }
+        damage *= speed.swing_damage;
 
         // action.cpp:1420,1507-1530,2824; player.cpp:5116. White hits use
         // NO_WEAPON AP plus the weapon range scaled by the AP multiplier.
