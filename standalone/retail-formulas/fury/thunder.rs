@@ -410,13 +410,25 @@ impl Fury {
         critical: CriticalDamage,
         state: ThunderState,
     ) -> Result<ThunderBlast, Error> {
-        let talent = self.entry(117382).ok_or(Error::Entry)?;
+        self.entry(117382).ok_or(Error::Entry)?;
+        self.variable_blast(stats, weapon_dps, critical, state)
+    }
+
+    /// M70 sc_warrior.cpp:1825–1829,4067–4074,7170–7171. A manual
+    /// cooldown can supply the replacement even without the Bloodthirst
+    /// driver. Only a selected driver permits random stack generation.
+    pub(super) fn variable_blast(
+        &self,
+        stats: &Precombat,
+        weapon_dps: [f64; 2],
+        critical: CriticalDamage,
+        state: ThunderState,
+    ) -> Result<ThunderBlast, Error> {
         let blast = spell(BLAST).ok_or(Error::Entry)?;
         let buff = spell(435615).ok_or(Error::Entry)?;
         // Blast has no power row of its own. Only the cooldown is shared
         // with Clap (sc_spell_data.inc:209,23094,91595–91596).
         if self.entry(112205).is_none()
-            || talent.talent().spell != 435607
             || blast.cost != Cost::Absent
             || blast.timing != spell(CLAP).ok_or(Error::Entry)?.timing
             || !buff.effects().any(|e| e.effect.trigger == BLAST)
@@ -430,13 +442,26 @@ impl Fury {
             u8::try_from(buff.max_stacks.ok_or(Error::Entry)?).map_err(|_| Error::Entry)?;
         // The driver reads talent effect 1. The buff is unconditional
         // after that check (sc_warrior.cpp:2740,2981,8527).
-        let Value::Number(Op::Fraction, chance) = talent
-            .effects()
-            .find(|e| e.effect.index == 1)
-            .ok_or(Error::Entry)?
-            .evaluate(Stats::default())?
-        else {
-            return Err(Error::Entry);
+        let chance = if let Some(talent) = self.entry(117382) {
+            if talent.talent().spell != 435607 {
+                return Err(Error::Entry);
+            }
+            let Value::Number(Op::Fraction, chance) = talent
+                .effects()
+                .find(|e| e.effect.index == 1)
+                .ok_or(Error::Entry)?
+                .evaluate(Stats::default())?
+            else {
+                return Err(Error::Entry);
+            };
+            chance
+        } else {
+            let snap = self.entry(112281).is_some() && self.entry(118833).is_some();
+            let manual = self.entry(112285).is_some() && self.entry(117402).is_some();
+            if self.entry(117400).is_none() || !(snap || manual) {
+                return Err(Error::Entry);
+            }
+            0.
         };
         if max_stacks == 0 || duration_ms == 0 || !(0. ..=1.).contains(&chance) {
             return Err(Error::Entry);
@@ -519,5 +544,53 @@ impl Fury {
             return Err(Error::Stats);
         }
         Ok((base as Ms, duration as Ms))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cooldown_grants_unlock_blast_without_enabling_bloodthirst_procs() {
+        let build =
+            |ids: &[u32]| Fury::new(&ids.iter().map(|&id| (id, 1)).collect::<Vec<_>>()).unwrap();
+        let stats = build(&[]).precombat("pandaren", &[], false).unwrap();
+        let weapons = [100., 90.];
+        let crit = CriticalDamage::default();
+        let state = ThunderState::default();
+        for pair in [[112281, 118833], [112285, 117402]] {
+            let mut ids = vec![112205, 117400];
+            ids.extend(pair);
+            let f = build(&ids);
+            assert_eq!(
+                f.thunder_blast(&stats, weapons, crit, state),
+                Err(Error::Entry)
+            );
+            let manual = f.variable_blast(&stats, weapons, crit, state).unwrap();
+            assert_eq!(manual.chance, 0.);
+            ids.push(117382);
+            let learned = build(&ids)
+                .thunder_blast(&stats, weapons, crit, state)
+                .unwrap();
+            assert!((learned.chance - 0.35).abs() < 1e-12);
+            assert_eq!(
+                manual,
+                ThunderBlast {
+                    chance: 0.,
+                    ..learned
+                }
+            );
+        }
+        for ids in [
+            [112205, 117400, 117402],
+            [112205, 117400, 118833],
+            [112281, 117400, 118833],
+        ] {
+            assert_eq!(
+                build(&ids).variable_blast(&stats, weapons, crit, state),
+                Err(Error::Entry)
+            );
+        }
     }
 }
