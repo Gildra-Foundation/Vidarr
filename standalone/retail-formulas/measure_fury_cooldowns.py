@@ -6,11 +6,14 @@ independent verification. Use --check FOLDER to audit a bundle offline.
 
 import argparse
 import csv
+from dataclasses import dataclass
 from hashlib import sha256
 from math import fsum, isclose
 from pathlib import Path
 from statistics import mean
 import sys
+from types import ModuleType
+from typing import Callable
 
 from check_rotation_report import (
     COMPONENTS,
@@ -27,8 +30,6 @@ from measure_fury_sudden import MANIFEST, manifest
 import verify_fury_rotation as base
 import verify_fury_cooldowns as cd
 
-FILES = {health: f"cooldowns-{health}.csv" for health in cd.HEALTH}
-REFERENCE = "cooldowns-reference.csv"
 SOURCES = {**COMPONENTS, "execute": ("execute",)}
 CLOCKS = {f"{name}_{unit}" for name in cd.BUTTONS for unit in ("per_s", "uptime")}
 EXTRA = CLOCKS | cd.BUTTONS.keys() | {"overlap"}
@@ -37,6 +38,28 @@ METRICS = (
     | {f"simc_{k}" for k in CLOCKS}
     | {"simc_overlap_lower", "simc_overlap_upper", "simc_spent", "simc_execute_spend"}
 )
+
+
+@dataclass(frozen=True)
+class Series:
+    name: str
+    script: str
+    adapter: ModuleType
+    extra: frozenset[str] = frozenset()
+    metrics: frozenset[str] = frozenset()
+    additional_damage: Callable | None = None
+
+    @property
+    def files(self):
+        return {health: f"{self.name}-{health}.csv" for health in cd.HEALTH}
+
+    @property
+    def reference(self):
+        return f"{self.name}-reference.csv"
+
+
+STANDARD = Series("cooldowns", __file__, cd)
+FILES, REFERENCE = STANDARD.files, STANDARD.reference
 
 
 def validate_clocks(data, control, label, reference):
@@ -81,7 +104,7 @@ def validate_clocks(data, control, label, reference):
         )
 
 
-def validate(data, branch, control, label, reference=False):
+def validate(data, branch, control, label, reference=False, series=STANDARD):
     prefix = "simc_" if reference else ""
     require(
         all(v >= 0 for v in data.values()) and data[prefix + "dps"] > 0,
@@ -89,6 +112,8 @@ def validate(data, branch, control, label, reference=False):
     )
     validate_clocks(data, control, label, reference)
     components = []
+    if series.additional_damage:
+        components.append(series.additional_damage(data, control, label, reference))
     for key, names in SOURCES.items():
         active = (
             key not in HERO_ONLY
@@ -126,12 +151,16 @@ def validate(data, branch, control, label, reference=False):
         check_rage(data, label)
 
 
-def predictions(folder):
+def predictions(folder, series=STANDARD):
     frozen = {}
-    for health, filename in FILES.items():
+    for health, filename in series.files.items():
         data = (folder / filename).read_bytes()
         digest = sha256(data).hexdigest()
-        fields = schema(False, False, SOURCES if health == 15 else COMPONENTS) | EXTRA
+        fields = (
+            schema(False, False, SOURCES if health == 15 else COMPONENTS)
+            | EXTRA
+            | series.extra
+        )
         for row in rows(data, filename, fields):
             if health == 100:
                 # The ordinary Rust header omits Execute. The joint report
@@ -149,7 +178,7 @@ def predictions(folder):
             require(
                 all(row[k] in ("0", "1") for k in cd.BUTTONS), "invalid cooldown flags"
             )
-            control = cd.Control(health, *(int(row[k]) for k in cd.BUTTONS))
+            control = series.adapter.Control(health, *(int(row[k]) for k in cd.BUTTONS))
             key = health, profile, branch, control.recklessness, control.avatar
             label = str(key)
             require(
@@ -162,28 +191,29 @@ def predictions(folder):
                 for k, v in row.items()
                 if k not in ("profile", "branch", "grid")
             }
-            validate(values, branch, control, label)
+            validate(values, branch, control, label, series=series)
             frozen[key] = dict(row, health_pct=health, prediction_sha256=digest)
     require(
-        len(frozen) == len(FILES) * len(base.PROFILES) * len(cd.MODES),
+        len(frozen)
+        == len(series.files) * len(base.PROFILES) * len(series.adapter.MODES),
         "incomplete predictions",
     )
     return frozen
 
 
-def compare(folder, simc):
-    frozen = predictions(folder)
+def compare(folder, simc, series=STANDARD):
+    frozen = predictions(folder, series)
     base.verify_binary(simc)
     # Require both priority lists and all requested buttons to exist
     # before the first external measurement.
     requests = []
     for (health, profile, branch, reck, avatar), row in frozen.items():
-        control = cd.Control(health, reck, avatar)
-        text = cd.actor(profile, branch, control)
+        control = series.adapter.Control(health, reck, avatar)
+        text = series.adapter.actor(profile, branch, control)
         requests.append((row, profile, branch, control, text))
     for row, profile, branch, control, text in requests:
         report = base.native(simc, text, cd.ITERATIONS, cd.SECONDS)
-        observed = cd.reference(report, profile, branch, control)
+        observed = series.adapter.reference(report, profile, branch, control)
         yield dict(
             **row,
             **observed,
@@ -195,16 +225,19 @@ def compare(folder, simc):
         )
 
 
-def audit(folder):
-    records = manifest(folder, [folder / f for f in FILES.values()], REFERENCE)
-    frozen = predictions(folder)
+def audit(folder, series=STANDARD):
+    records = manifest(
+        folder, [folder / f for f in series.files.values()], series.reference
+    )
+    frozen = predictions(folder, series)
     fields = (
         set(next(iter(frozen.values())))
         | METRICS
+        | series.metrics
         | {"actor_sha256", "n", "seconds", "seed", "error_pct"}
     )
     cases = {}
-    for row in rows((folder / REFERENCE).read_bytes(), REFERENCE, fields):
+    for row in rows((folder / series.reference).read_bytes(), series.reference, fields):
         profile, branch = row["profile"], row["branch"]
         health, reck, avatar = (int(row[k]) for k in ("health_pct", *cd.BUTTONS))
         key = health, profile, branch, reck, avatar
@@ -214,8 +247,8 @@ def audit(folder):
             all(row[k] == str(v) for k, v in frozen[key].items()),
             f"{label} frozen prediction mismatch",
         )
-        control = cd.Control(health, reck, avatar)
-        text = cd.actor(profile, branch, control)
+        control = series.adapter.Control(health, reck, avatar)
+        text = series.adapter.actor(profile, branch, control)
         base.check(
             row,
             n=str(cd.ITERATIONS),
@@ -223,8 +256,8 @@ def audit(folder):
             seed=str(base.SEED),
             actor_sha256=sha256(text.encode()).hexdigest(),
         )
-        observed = {k: number(row[k], label) for k in METRICS}
-        validate(observed, branch, control, label, True)
+        observed = {k: number(row[k], label) for k in METRICS | series.metrics}
+        validate(observed, branch, control, label, True, series)
         error = 100 * (float(row["dps"]) / observed["simc_dps"] - 1)
         require(
             abs(number(row["error_pct"], label) - error) <= 1e-10,
@@ -243,25 +276,27 @@ def audit(folder):
     return records, cases
 
 
-def run(binary, folder, simc):
+def run(binary, folder, simc, series=STANDARD):
     if not sys.platform.startswith("linux"):
         raise RuntimeError("RSS units require Linux")
     folder.mkdir(parents=True, exist_ok=False)
     records = []
-    for health, filename in FILES.items():
+    for health, filename in series.files.items():
         phase = ["--execute"] if health == 15 else []
-        records.append(measure([binary, "5", "--cooldowns", *phase], folder / filename))
-    predictions(folder)
+        records.append(
+            measure([binary, "5", f"--{series.name}", *phase], folder / filename)
+        )
+    predictions(folder, series)
     command = [
         sys.executable,
         "-B",
-        Path(__file__).resolve(),
+        Path(series.script).resolve(),
         "--reference",
         folder,
         "--simc",
         simc,
     ]
-    records.append(measure(command, folder / REFERENCE))
+    records.append(measure(command, folder / series.reference))
     with (folder / MANIFEST).open("x", newline="") as stream:
         write(stream, records)
 
@@ -294,8 +329,8 @@ def show(records, cases):
     print(f"Средняя абсолютная ошибка {mean(errors):.5f}%, максимум {max(errors):.5f}%")
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(series, description, display):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("binary", nargs="?", type=Path)
     parser.add_argument("output", nargs="?", type=Path)
     mode = parser.add_mutually_exclusive_group()
@@ -314,12 +349,23 @@ if __name__ == "__main__":
         if args.reference:
             write(
                 sys.stdout,
-                list(compare(args.reference, (args.simc or base.SIMC).resolve())),
+                list(
+                    compare(args.reference, (args.simc or base.SIMC).resolve(), series)
+                ),
             )
         else:
             folder = (args.check or args.output).resolve()
             if not args.check:
-                run(args.binary.resolve(), folder, (args.simc or base.SIMC).resolve())
-            show(*audit(folder))
+                run(
+                    args.binary.resolve(),
+                    folder,
+                    (args.simc or base.SIMC).resolve(),
+                    series,
+                )
+            display(*audit(folder, series))
     except (ValueError, OSError, csv.Error) as error:
         parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main(STANDARD, __doc__, show)
