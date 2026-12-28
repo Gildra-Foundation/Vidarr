@@ -1,6 +1,5 @@
-//! Share draws only after proving the whole difference is one constant
-//! multiplier of Lightning damage. In particular a new proc cannot share
-//! this path even when its marginal bolt damage is identical.
+//! Share draws only when all feedback inputs coincide. Thane permits
+//! a constant bolt multiplier and finite Slayer a passive Rend component.
 use super::super::{variants::bolt_damage, Grid};
 use super::{Fury, ItemStats, Resolution, Storm, Target, Values, Weapon};
 use crate::Error;
@@ -22,6 +21,15 @@ pub(super) struct Key {
 }
 
 impl Key {
+    /// Only for the single-target Slayer horizon. Whirlwind grants
+    /// exactly the same rage and damage. Rend has no direct hit, no
+    /// proc and no APL condition. Bloodborne may store its own expiry
+    /// for the extra ticks, but cannot change a different strike.
+    pub(super) fn slayer(mut self) -> Self {
+        self.talents.retain(|&(id, _)| id != 137472);
+        self
+    }
+
     pub fn new(
         build: &Fury,
         race: &str,

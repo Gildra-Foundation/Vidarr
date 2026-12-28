@@ -83,7 +83,9 @@ struct Cursor {
 
 #[derive(Clone, Copy, Default)]
 struct Reward {
+    // Keep passive Rend separate until the requested output is known.
     damage: f64,
+    final_rend: f64,
     slayer: f64,
     gushing: f64,
     rend: f64,
@@ -497,8 +499,8 @@ impl Horizon {
                     result.odyn = dot + result.odyn_casts * hit.direct;
                     result.damage =
                         hit.direct + hit.lightning + hit.autos + dot + result.wounds + result.bath;
-                    result.damage +=
-                        result.slayer + result.executioner + result.gushing + result.rend;
+                    result.damage += result.slayer + result.executioner + result.gushing;
+                    result.final_rend = result.rend;
                     result.final_damage = result.damage;
                     result.final_lightning = hit.lightning;
                     return Ok(ControlFlow::Break(()));
@@ -556,12 +558,8 @@ impl Horizon {
                 result.damage = mean[0];
             }
         }
-        result.damage += result.wounds
-            + result.bath
-            + result.slayer
-            + result.executioner
-            + result.gushing
-            + result.rend;
+        result.damage +=
+            result.wounds + result.bath + result.slayer + result.executioner + result.gushing;
         cursor.tracker = split.next;
         let saved = match cast.and_then(|c| c.anger) {
             Some(anger) => 3 * anger.reduction_us(spent)?,

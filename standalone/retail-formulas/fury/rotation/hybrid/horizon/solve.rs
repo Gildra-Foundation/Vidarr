@@ -56,8 +56,23 @@ impl Reward {
         self.rampages += p * r.rampages;
         self.odyn_casts += p * r.odyn_casts;
         self.final_damage += p * r.final_damage;
+        self.final_rend += p * r.final_rend;
         self.final_lightning += p * r.final_lightning;
         self.decisions += p * r.decisions;
+    }
+
+    // Add each passive contribution only once. The common subtotal
+    // stays identical to a separate run even for a requester without Rend.
+    fn include_rend(mut self, enabled: bool) -> Self {
+        if enabled {
+            self.damage += self.rend;
+            self.final_damage += self.final_rend;
+        } else {
+            self.rend = 0.;
+            self.rend_applications = 0.;
+            self.final_rend = 0.;
+        }
+        self
     }
 
     fn finish(self, seconds: f64, n: f64, se: f64, work: u64) -> Result<Forecast, Failure> {
@@ -258,10 +273,16 @@ impl Horizon {
     }
 }
 
+struct Output {
+    index: usize,
+    bolts: f64,
+    rend: bool,
+}
+
 struct Law<'a> {
     count: usize,
     model: &'a Horizon,
-    outputs: Vec<(usize, f64)>,
+    outputs: Vec<Output>,
 }
 
 impl Horizon {
@@ -283,7 +304,9 @@ impl Horizon {
         } else {
             self.conditional(clock, limit)?
         };
-        totals.finish(duration_us as f64 / 1e6, 1., 0., work as u64)
+        totals
+            .include_rend(true)
+            .finish(duration_us as f64 / 1e6, 1., 0., work as u64)
     }
 
     fn conditional(&self, clock: Clock, limit: usize) -> Result<(Reward, usize), Failure> {
@@ -380,9 +403,8 @@ impl Horizon {
         }
     }
 
-    fn share(&self, other: &Self) -> Option<f64> {
-        if self.slayer.is_some()
-            || other.slayer.is_some()
+    pub(super) fn share(&self, other: &Self) -> Option<f64> {
+        if self.slayer.is_some() != other.slayer.is_some()
             || self.map != other.map
             || self.schedule != other.schedule
             || self.delay != other.delay
@@ -396,7 +418,12 @@ impl Horizon {
             if a.key != b.key {
                 return None;
             }
-            let q = reuse::multiplier(a, b)?;
+            // The Slayer key retains every talent except passive Rend.
+            let q = if self.slayer.is_some() {
+                1.
+            } else {
+                reuse::multiplier(a, b)?
+            };
             if ratio.is_some_and(|r| (r - q).abs() > 1e-12 * r) {
                 return None;
             }
@@ -405,8 +432,8 @@ impl Horizon {
         ratio
     }
 
-    /// Paired contrasts against candidate zero. Share computations only if
-    /// every health table proves the very same Lightning-only multiplier.
+    /// Paired contrasts against candidate zero. Require a common action
+    /// and transition law in every health table before sharing work.
     pub fn compare(
         models: &[Self],
         duration_us: u64,
@@ -443,18 +470,32 @@ impl Horizon {
         let mut by_key = BTreeMap::new();
         for (i, model) in models.enumerate() {
             model.clock(duration_us)?;
+            let rend = model.slayer.as_ref().is_some_and(|s| s.rend());
             let &mut j = by_key.entry(&model.phases[0].key).or_insert(laws.len());
             if let Some(law) = laws.get_mut(j) {
                 if let Some(q) = law.model.share(model) {
                     law.count = law.count.max(counts[i]);
-                    law.outputs.push((i, q));
+                    if rend {
+                        // Compute the superset even when the first or
+                        // longest recipient omits Storm of Blood.
+                        law.model = model;
+                    }
+                    law.outputs.push(Output {
+                        index: i,
+                        bolts: q,
+                        rend,
+                    });
                     continue;
                 }
             }
             laws.push(Law {
                 count: counts[i],
                 model,
-                outputs: vec![(i, 1.)],
+                outputs: vec![Output {
+                    index: i,
+                    bolts: 1.,
+                    rend,
+                }],
             });
         }
         // Stable sort keeps baseline first. For each range of group
@@ -502,11 +543,16 @@ impl Horizon {
             |i, r| {
                 let (law, group) = locate(i);
                 let n = group as f64;
-                for &(index, q) in &law.outputs {
+                for &Output {
+                    index,
+                    bolts: q,
+                    rend,
+                } in &law.outputs
+                {
                     if group >= counts[index] {
                         continue;
                     }
-                    let mut sample = r;
+                    let mut sample = r.include_rend(rend);
                     sample.damage += sample.lightning * (q - 1.);
                     sample.lightning *= q;
                     sample.final_damage += sample.final_lightning * (q - 1.);

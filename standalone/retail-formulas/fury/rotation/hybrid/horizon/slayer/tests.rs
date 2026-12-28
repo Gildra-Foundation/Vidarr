@@ -297,3 +297,26 @@ fn bleed_contributions_agree_with_the_full_frontier_across_refreshes() {
     assert!((s.gushing_dps - exact.gushing_dps).abs() < 0.2 * exact.gushing_dps);
     assert!((s.rend_dps - exact.rend_dps).abs() < 0.2 * exact.rend_dps);
 }
+
+#[test]
+fn shared_rend_is_bit_exact_in_both_orders_and_never_shares_cold_steel() {
+    let a = model(&build(&[112270, 112271, 112281, 119139, 112301, 117385]));
+    let b = model(&build(&[
+        112270, 112271, 112281, 119139, 112301, 117385, 137472,
+    ]));
+    let changed = model(&build(&[112270, 112281, 119139, 112301, 117385, 137472]));
+    assert_eq!(a.share(&b), Some(1.));
+    assert_eq!(b.share(&a), Some(1.));
+    assert!(a.share(&changed).is_none());
+    let mut both = [a, b];
+    // Multiple partial cuts and enough Whirlwinds to earn Rend.
+    let one = |m: &[Horizon]| Horizon::compare(m, 64_048_000, 41, 128, 2).unwrap().0;
+    let plain = one(&both[..1])[0];
+    let full = one(&both[1..])[0];
+    assert!(full.rend_dps > 0.);
+    assert_eq!(one(&both), [plain, full]);
+    both.reverse();
+    assert_eq!(one(&both), [full, plain]);
+    close(full.dps - plain.dps, full.rend_dps);
+    assert_eq!(full.gushing_dps, plain.gushing_dps);
+}

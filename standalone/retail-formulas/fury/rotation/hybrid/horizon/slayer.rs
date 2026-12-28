@@ -63,7 +63,8 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
             c.target,
             c.resolution,
             false,
-        )?,
+        )?
+        .slayer(),
         period: phases.period().unwrap_or(64 * 3),
         phases,
         stacks,
@@ -98,6 +99,10 @@ pub(super) struct Split {
 }
 
 impl Slayer {
+    pub fn rend(&self) -> bool {
+        self.levels[0].rend.is_some()
+    }
+
     pub fn new(c: &Candidate<'_>, phase: &Storm) -> Result<Self, Failure> {
         let b = c.build;
         let dps = c.weapons.map(|w| w.dps);
