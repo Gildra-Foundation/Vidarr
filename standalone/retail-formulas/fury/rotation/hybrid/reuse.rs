@@ -30,12 +30,15 @@ impl Key {
         weapons: [&Weapon; 2],
         target: Target,
         resolution: Resolution,
+        no_execute: bool,
     ) -> Result<Self, Error> {
         let mut talents: Vec<_> = build
             .0
             .iter()
             .map(|s| (s.talent().entry, s.rank()))
-            .filter(|&(id, _)| id != 136069)
+            // Deep Wounds can only change the priority or the reward
+            // of Execute. Both tables must exclude it, including procs.
+            .filter(|&(id, _)| id != 136069 && !(id == 136451 && no_execute))
             .collect();
         talents.sort_unstable();
         let items = items
@@ -175,5 +178,15 @@ mod tests {
         assert_eq!(laws[0].outputs[1].0, 2);
         assert!(laws[0].outputs[1].1 > 1.);
         assert_eq!(laws[1].outputs[1].0, 6);
+        for (hp, extra, expected) in [(100., vec![], 1), (15., vec![], 2), (100., vec![112301], 2)]
+        {
+            let mut active = extra.clone();
+            active.push(136451);
+            let builds = [
+                build(&extra, 1300., hp, Grid::Five),
+                build(&active, 1300., hp, Grid::Five),
+            ];
+            assert_eq!(group(&builds).len(), expected);
+        }
     }
 }

@@ -51,6 +51,9 @@ impl Path {
         };
         let interval = Terms::interval(model, action, delta)?;
         self.elapsed += interval.length;
+        if !interval.applies && !self.clock.active() {
+            return Ok(());
+        }
         let mut law = None;
         self.active += self.clock.advance(
             terms.period,

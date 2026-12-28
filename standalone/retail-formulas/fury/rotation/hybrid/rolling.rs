@@ -13,6 +13,10 @@ pub(super) struct Rolling {
 }
 
 impl Rolling {
+    pub(super) fn active(&self) -> bool {
+        self.remaining != 0
+    }
+
     /// Pending full-tick equivalents, before any tick-time modifiers.
     pub(super) fn remaining_weight(&self) -> f64 {
         self.remaining as f64 * self.weight

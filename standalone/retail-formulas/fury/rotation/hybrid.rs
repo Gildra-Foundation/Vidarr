@@ -477,7 +477,16 @@ impl Fury {
         }
         let down = prepare(false, false, 0)?;
         let up = prepare(false, true, 0)?;
-        let key = reuse::Key::new(self, race, items, full_plate, weapons, target, resolution)?;
+        let key = reuse::Key::new(
+            self,
+            race,
+            items,
+            full_plate,
+            weapons,
+            target,
+            resolution,
+            background && down.execute.is_none() && up.execute.is_none(),
+        )?;
         if background {
             return Ok(Storm {
                 key,
