@@ -1,5 +1,6 @@
 //! Avatar of the Storm: a deterministic reserve of aura time in the
 //! joint law, including a possible carry across the manual renewal cut.
+mod periodic;
 use super::super::cooldowns::Cooldown;
 use super::{wounds, Effect, Failure, Model, Outcome, Rage, Reward, State, WeaponWindow, TERMS};
 use crate::{Error, Ms};

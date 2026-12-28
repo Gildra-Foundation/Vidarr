@@ -250,11 +250,45 @@ fn background_storm_shares_parent_bolts_with_power_and_has_no_manual_grants() {
     let dormant = solve(&[117400, 117402, 117404, 136451]).unwrap();
     assert_eq!(dormant.dps, r.dps);
     assert_eq!(dormant.wounds_dps, 0.);
-    for id in [112281, 112271] {
-        assert_eq!(
-            solve(&[117400, 117402, id]).unwrap_err(),
-            Failure::UnsupportedTalent(id)
+    assert_eq!(
+        solve(&[117400, 117402, 112271]).unwrap_err(),
+        Failure::UnsupportedTalent(112271)
+    );
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "Recklessness and background Avatar periodic product"
+)]
+fn recklessness_carries_avatar_power_and_bloodbath_across_modes() {
+    for abandon in [false, true] {
+        let mut ids = vec![117400, 117402, 117404, 112281];
+        if abandon {
+            ids.push(119139);
+        }
+        let r = solve(&ids).unwrap();
+        assert!((90. ..93.).contains(&r.recklessness_per_second.recip()));
+        close(r.recklessness_uptime, 12. * r.recklessness_per_second);
+        close(r.avatar_uptime, 4. * r.avatar_procs_per_second);
+        assert!(r.overlap > 0. && r.overlap < r.avatar_uptime.min(r.recklessness_uptime));
+        close(r.generated + r.refunded, r.spent + r.wasted);
+        close(
+            r.activation_rage_per_second,
+            if abandon {
+                50. * r.recklessness_per_second
+            } else {
+                0.
+            },
         );
+        assert_eq!(r.activation_waste_per_second > 0., abandon);
+        assert!(r.activation_waste_per_second <= r.activation_rage_per_second);
+        assert_eq!(r.bloodbath_dot_dps > 0., abandon);
+        assert_eq!(r.bloodbath_dps > 0., abandon);
+        assert_eq!(r.crushing_blow_dps > 0., abandon);
+        close(r.bloodbath_ticks_per_second, 2. * r.bloodbath_per_second);
+        assert!(r.bloodthirst_per_second > 0. && r.raging_blow_per_second > 0.);
+        assert!(r.power.consumed_per_second > 0.);
     }
 }
 

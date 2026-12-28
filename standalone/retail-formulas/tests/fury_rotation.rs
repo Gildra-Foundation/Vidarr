@@ -1208,8 +1208,8 @@ fn shared_strike_modifiers_match_full_laws_including_delayed_hits_and_thunder_bl
 
 #[test]
 fn all_talent_blockers_are_visible_without_dropping_the_first_failure() {
-    // Background Avatar needs no manual cast. Its coupling with Recklessness
-    // and Deep Wounds remains unavailable in this Thane configuration.
+    // The periodic matrix admits background Avatar and Recklessness.
+    // Persistent rolling Deep Wounds still needs the hybrid path.
     let extra = [
         (112281, 1),
         (136451, 1),
@@ -1221,10 +1221,10 @@ fn all_talent_blockers_are_visible_without_dropping_the_first_failure() {
     ];
     let build = Fury::new(&extra).unwrap();
     let blocked: Vec<_> = build.unsupported_rotation_talents(Branch::Thane).collect();
-    assert_eq!(blocked, [112281, 136451]);
+    assert_eq!(blocked, [136451]);
     assert!(matches!(
         calc(Branch::Thane, Grid::Five, &extra, phase(15.)),
-        Err(Failure::UnsupportedTalent(112281))
+        Err(Failure::UnsupportedTalent(136451))
     ));
     assert!(Fury::new(&[(112281, 1), (119139, 1)])
         .unwrap()

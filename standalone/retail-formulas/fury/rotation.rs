@@ -1275,6 +1275,7 @@ impl Fury {
                 // ICD and previous attempt gap cross both cooldown boundaries.
                 // Dominance and its Execute modifiers need a separate coupling.
                 112281 if branch == Branch::Slayer && self.entry(117411).is_none() => (),
+                112281 if background_storm => (),
                 112281 | 112285
                     if branch == Branch::Thane
                         && !background_storm
@@ -1719,7 +1720,19 @@ impl Fury {
         let mut gushing = rend::Rates::default();
         let demise = self.entry(117385).is_some();
         let (r, slayer_per_second, slayer_dps, residual, executioner, forced) =
-            if modes.background_storm {
+            if modes.background_storm && modes.timed {
+                let phases = storm::Phases::timed(
+                    model,
+                    prepare(false, true, 0)?,
+                    prepare(true, false, 0)?,
+                    prepare(true, true, 0)?,
+                    self.storm_duration_ms()?,
+                    self.recklessness_cooldown()?,
+                )?;
+                let (r, t) = phases.periodic()?;
+                usage = t;
+                (r, 0., 0., 0., None, 0.)
+            } else if modes.background_storm {
                 let phases = storm::Phases::new(
                     model,
                     prepare(false, true, 0)?,
