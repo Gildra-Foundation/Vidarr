@@ -214,7 +214,16 @@ pub(super) fn measure(
     let mut group = None;
     let mut memo: [Vec<((u64, bool, u8), Mark, [f64; 14])>; HITS.len()] =
         std::array::from_fn(|_| Vec::new());
-    let rewards = balance.observe_periodic(Mark::default(), memory, |s, m, r, d, mark| {
+    if let Some(b) = models[0].bleed {
+        balance.require_expired(c.unit, |r| {
+            if r[Reward::BloodbathPerSecond as usize] > 0. {
+                b.duration_us
+            } else {
+                0
+            }
+        })?;
+    }
+    let rewards = balance.observe_regular(Mark::default(), memory, |s, m, r, d, mark| {
         if d != 1 {
             return Err(Failure::from(markov::Error::InvalidLaw));
         }

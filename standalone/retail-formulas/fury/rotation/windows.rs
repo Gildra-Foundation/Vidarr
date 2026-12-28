@@ -15,6 +15,7 @@ pub use berserker::BerserkerRates;
 #[derive(Default)]
 pub(super) struct Usage {
     pub berserker: BerserkerRates,
+    pub anger: cycle::ClockRates,
     pub reck: f64,
     pub avatar: f64,
     pub storm_charges: f64,
@@ -48,6 +49,7 @@ pub(super) fn balance(
     let mut berserk_stacks = 0;
     let mut proc_us = 0;
     let mut timer = 0;
+    let mut anger = None;
     let mut extra = 0;
     let mut grant = Rage::default();
     let mut durations = [0; 2];
@@ -64,6 +66,7 @@ pub(super) fn balance(
         if timer > 0 && timer != cast.cooldown_ms * 1000 {
             return Err(Error::Entry.into());
         }
+        anger = cast.anger;
         snap |= cast.snap_induction;
         storm_charges += cast.storm_charges;
         berserk_stacks += cast.berserk_stacks;
@@ -286,7 +289,23 @@ pub(super) fn balance(
                 && m.lightning.iter().all(|l| l.rage == Rage::default())
                 && m.rampage_delay.iter().all(|&d| d < unit)
         });
-    let mut balance = if block_aura {
+    let mut balance = if let Some(credit) = anger {
+        if divisor != 1 || durations[1] != 0 || durations[0] == 0 {
+            return Err(Error::Entry.into());
+        }
+        cycle::accelerated(&[State::default()], &bands, unit, timer, |s, m| {
+            let outcomes = law(s, m)?;
+            // Expenditure is determined by the selected action and initial
+            // resource, before all optional refunds and incoming gains.
+            let cost = |e: &crate::markov::Outcome<State, TERMS>| e.rewards[Reward::Spent as usize];
+            let spent = cost(outcomes.first().ok_or(Error::Entry)?);
+            if outcomes.iter().any(|e| cost(e) != spent) {
+                return Err(crate::markov::Error::InvalidLaw.into());
+            }
+            let reduction = credit.reduction_us(Rage::from_points(spent)?)?;
+            Ok::<_, Failure>((outcomes, reduction))
+        })?
+    } else if block_aura {
         let coupled = models[0].power.is_some();
         let active = storm_active.ok_or(Error::Entry)?;
         let off = Mode {
@@ -501,6 +520,13 @@ pub(super) fn balance(
         [0., 0.]
     };
     let rates = balance.rates;
+    let active_rampage = rates.per_second[Reward::RampageReck as usize];
+    if fury.berserker_rank()? > 0
+        && (berserker.rampage_reck_per_second - active_rampage).abs() > 1e-9
+    {
+        return Err(crate::markov::Error::InvalidLaw.into());
+    }
+    berserker.rampage_reck_per_second = active_rampage;
     let seconds = balance.seconds;
     if (rates.per_second[Reward::ActivationRage as usize] * seconds - grant.points()).abs() > 1e-8 {
         return Err(crate::markov::Error::InvalidLaw.into());
@@ -517,6 +543,7 @@ pub(super) fn balance(
         return Err(crate::markov::Error::InvalidLaw.into());
     }
     let usage = Usage {
+        anger: balance.clock,
         berserker,
         bleed,
         ticks,

@@ -62,6 +62,10 @@ impl From<Armor> for Target {
 pub struct RotationRates {
     pub power: PowerRates,
     pub berserker: BerserkerRates,
+    /// Seconds of gross cooldown reduction per wall second, before clipping.
+    pub anger_reduction_per_second: f64,
+    /// Unused credit plus time to the next decision after readiness.
+    pub anger_excess_per_second: f64,
     /// Stored base rows. A conditional proc may add channels to each row.
     pub states: usize,
     pub transitions: usize,
@@ -306,6 +310,7 @@ enum Reward {
     PowerExpired,
     PowerUptime,
     PowerRage,
+    RampageReck,
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
@@ -938,6 +943,8 @@ impl Model {
             }
             rewards[Reward::EnrageUptime as usize] = enraged;
             rewards[Reward::Spent as usize] = spend.points();
+            rewards[Reward::RampageReck as usize] =
+                f64::from(self.recklessness && action == Some(Action::Rampage));
             if action == Some(Action::Execute) {
                 rewards[Reward::ExecuteSpend as usize] = spend.points();
             }
@@ -1104,6 +1111,13 @@ impl Fury {
                         && self.entry(112281).is_some()
                         && self.entry(117411).is_none()
                         && self.berserker_rank().is_ok() =>
+                {
+                    ()
+                }
+                134032
+                    if branch == Branch::Slayer
+                        && self.entry(112281).is_some()
+                        && self.entry(117411).is_none() =>
                 {
                     ()
                 }
@@ -1484,6 +1498,8 @@ impl Fury {
         }
         let mut rates = RotationRates {
             berserker: usage.berserker,
+            anger_reduction_per_second: usage.anger.reduction,
+            anger_excess_per_second: usage.anger.excess,
             power: PowerRates::from_rewards(&r.per_second, power)?,
             blast_dps,
             blast_per_second,

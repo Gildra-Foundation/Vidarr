@@ -136,6 +136,8 @@ fn compare_all(actual: &RotationRates, full: RotationRates, additions: &[u32]) {
         bloodbath_per_second,
         crushing_blow_dps,
         crushing_blow_per_second,
+        anger_reduction_per_second,
+        anger_excess_per_second,
         bloodbath_dot_dps,
         bloodbath_ticks_per_second,
         sudden_death_per_second,

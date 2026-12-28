@@ -122,12 +122,68 @@ fn unsupported_cooldown_interactions_are_explicit() {
         (Branch::Thane, vec![(112281, 1), (112301, 1)]),
         (Branch::Slayer, vec![(112281, 1), (112301, 1), (117411, 1)]),
         (Branch::Thane, vec![(119139, 1)]),
-        (Branch::Thane, vec![(112281, 1), (134032, 1)]),
     ] {
         assert!(matches!(
             calc(branch, Grid::Five, &entries, Armor::RAID_90),
             Err(Failure::UnsupportedTalent(_))
         ));
+    }
+}
+
+#[test]
+fn anger_management_requires_a_supported_recklessness_clock() {
+    for (branch, entries) in [
+        (Branch::Slayer, vec![(134032, 1)]),
+        (Branch::Thane, vec![(112281, 1), (134032, 1)]),
+        (Branch::Thane, vec![(112285, 1), (134032, 1)]),
+    ] {
+        assert!(matches!(
+            calc(branch, Grid::Five, &entries, phase(100.)),
+            Err(Failure::UnsupportedTalent(134032))
+        ));
+    }
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "rage-dependent cooldown products for release builds"
+)]
+fn anger_management_credits_gross_rampage_cost_and_preserves_aura_time() {
+    let extra = [
+        (112281, 1),
+        (134032, 1),
+        (119139, 1),
+        (137004, 1),
+        (137003, 2),
+        (137002, 1),
+    ];
+    for (n, duration, active_cost, active_credit) in [(2, 12., 80., 4.), (6, 18., 50., 2.5)] {
+        let r = calc(Branch::Slayer, Grid::Five, &extra[..n], phase(100.)).unwrap();
+        assert!(r.residual < 1e-10);
+        close(r.execute_per_second, 0.);
+        let active = r.berserker.rampage_reck_per_second;
+        let plain = r.rampage_per_second - active;
+        assert!(active > 0. && plain > 0.);
+        // Frothing refunds 10% with probability 0.2, after the full cost
+        // has earned credit. Only active rank-four Rampages cost 50 rage.
+        close(r.spent, 80. * plain + active_cost * active);
+        close(r.refunded, 0.02 * r.spent);
+        close(r.generated + r.refunded, r.spent + r.wasted);
+        close(
+            r.anger_reduction_per_second,
+            4. * plain + active_credit * active,
+        );
+        close(r.anger_reduction_per_second, r.spent / 20.);
+
+        let period = 1. / r.recklessness_per_second;
+        assert!(period > duration && period < 90.);
+        close(r.recklessness_uptime * period, duration);
+        // The last step can overshoot by at most one GCD and one credit:
+        // even at rank four a Rampage outside Recklessness earns 4 s.
+        let excess = r.anger_excess_per_second * period;
+        assert!(excess > 0. && excess < 1.5 + 4.);
+        close(period * (1. + r.anger_reduction_per_second), 90. + excess);
     }
 }
 
@@ -143,6 +199,8 @@ fn cooldown_windows_preserve_joint_rage_and_holding_times() {
     ] {
         let r = calc(branch, Grid::Five, &extra, phase(15.)).unwrap();
         assert!(r.residual <= 1e-10);
+        close(r.anger_reduction_per_second, 0.);
+        close(r.anger_excess_per_second, 0.);
         close(r.spent, 80. * r.rampage_per_second + r.execute_spend);
         close(r.generated + r.refunded - r.wasted, r.spent);
         assert!(r.execute_per_second > 0.);
