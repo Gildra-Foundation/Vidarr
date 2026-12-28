@@ -15,8 +15,8 @@ pub struct Rates<const N: usize> {
 }
 
 // Storage limits are hard failures, never probability cutoffs.
-const MAX_STATES: usize = 1_048_576;
-const MAX_LINKS: usize = 16_777_216;
+pub(super) const MAX_STATES: usize = 1_048_576;
+pub(super) const MAX_LINKS: usize = 16_777_216;
 
 #[derive(Clone, Copy, Default)]
 struct Sum {
@@ -68,27 +68,22 @@ pub(crate) fn balance_hashed<S: Eq + Hash + Copy, E: From<Error>, const N: usize
     compile(origin, law, move |key, id| *ids.entry(key).or_insert(id))
 }
 
-fn compile<S: Copy, E: From<Error>, const N: usize>(
-    origin: S,
-    mut law: impl FnMut(S) -> Result<Vec<Outcome<S, N>>, E>,
-    mut index: impl FnMut(S, u32) -> u32,
-) -> Result<Balance<S, N>, E> {
-    index(origin, 0);
-    let mut states = vec![origin];
-    let mut edges: Vec<(u32, u32, f64)> = Vec::new();
-    let mut rewards_by_id = Vec::new();
-    let mut means = Vec::new();
-    // Different cooldown and resource states often yield the same mean
-    // duration and rewards. Limit the lookup table, never the number of
-    // distinct reward rows. Reuse requires equality of all floating bits.
-    let mut known = HashMap::<_, u32, BuildHasherDefault<DefaultHasher>>::default();
-    while means.len() < states.len() {
-        let i = means.len();
-        let outcomes = law(states[i])?;
+/// Group equal row means, leaving the full state and transition law intact.
+#[derive(Default)]
+pub(super) struct Rewards<const N: usize> {
+    pub values: Vec<(f64, [f64; N])>,
+    known: HashMap<(u64, [u64; N]), u32, BuildHasherDefault<DefaultHasher>>,
+}
+
+impl<const N: usize> Rewards<N> {
+    pub fn row<S, E: From<Error>>(
+        &mut self,
+        outcomes: Vec<Outcome<S, N>>,
+        mut visit: impl FnMut(S, f64) -> Result<(), E>,
+    ) -> Result<u32, E> {
         let mut total = 0.;
         let mut seconds = 0.;
         let mut rewards = [0.; N];
-        let first = edges.len();
         for edge in outcomes {
             let p = edge.probability;
             if !(0. ..=1.).contains(&p)
@@ -106,9 +101,48 @@ fn compile<S: Copy, E: From<Error>, const N: usize>(
             for (r, value) in rewards.iter_mut().zip(edge.rewards) {
                 *r += p * value;
             }
-            let j = index(edge.next, states.len() as u32);
+            visit(edge.next, p)?;
+        }
+        if (total - 1.).abs() > TOL {
+            return Err(Error::InvalidLaw.into());
+        }
+        let key = (seconds.to_bits(), rewards.map(f64::to_bits));
+        let id = match self.known.get(&key) {
+            Some(&id) => id,
+            None => {
+                let id = self.values.len() as u32;
+                self.values.push((seconds, rewards));
+                if self.known.len() < 16_384 {
+                    self.known.insert(key, id);
+                }
+                id
+            }
+        };
+        Ok(id)
+    }
+}
+fn compile<S: Copy, E: From<Error>, const N: usize>(
+    origin: S,
+    mut law: impl FnMut(S) -> Result<Vec<Outcome<S, N>>, E>,
+    mut index: impl FnMut(S, u32) -> u32,
+) -> Result<Balance<S, N>, E> {
+    index(origin, 0);
+    let mut states = vec![origin];
+    let mut edges: Vec<(u32, u32, f64)> = Vec::new();
+    let mut store = Rewards::default();
+    let mut means = Vec::new();
+    // Different cooldown and resource states often yield the same mean
+    // duration and rewards. Limit the lookup table, never the number of
+    // distinct reward rows. Reuse requires equality of all floating bits.
+
+    while means.len() < states.len() {
+        let i = means.len();
+        let outcomes = law(states[i])?;
+        let first = edges.len();
+        let id = store.row::<_, E>(outcomes, |next, p| {
+            let j = index(next, states.len() as u32);
             if j as usize == states.len() {
-                states.push(edge.next);
+                states.push(next);
             }
             if let Some((_, _, mass)) = edges[first..].iter_mut().find(|e| e.1 == j) {
                 *mass += p;
@@ -118,27 +152,17 @@ fn compile<S: Copy, E: From<Error>, const N: usize>(
                     return Err(Error::TooManyStates.into());
                 }
             }
-        }
-        if (total - 1.).abs() > TOL {
-            return Err(Error::InvalidLaw.into());
-        }
-        let key = (seconds.to_bits(), rewards.map(f64::to_bits));
-        let id = match known.get(&key) {
-            Some(&id) => id,
-            None => {
-                let id = rewards_by_id.len() as u32;
-                rewards_by_id.push((seconds, rewards));
-                if known.len() < 16_384 {
-                    known.insert(key, id);
-                }
-                id
-            }
-        };
+            Ok(())
+        })?;
         means.push(id);
     }
     let n = states.len();
     drop(index);
-    drop(known);
+    let Rewards {
+        values: rewards_by_id,
+        ..
+    } = store;
+    drop(store.known);
     let pi = iterative::solve_rows(n, &edges)?;
     let mut incoming = vec![Sum::default(); n];
     let transitions = edges.len();
