@@ -435,7 +435,7 @@ impl Horizon {
                 let duration = (ms / 500) * self.unit;
                 let length = duration.min(remaining);
                 if let Some(law) = &self.slayer {
-                    if ms != 1500 || length % 3 != 0 {
+                    if ms != 1500 {
                         return Err(markov::Error::InvalidLaw.into());
                     }
                     refreshed = law.bleeds(
@@ -445,9 +445,10 @@ impl Horizon {
                         effects,
                         frame,
                         left,
-                        length / 3,
+                        length,
                         &mut cursor.bleeds,
                         &mut result,
+                        |_| 1.,
                     );
                     if split.offset <= length {
                         let level = frame.map_or(0, |f| f.window.count(split.offset));

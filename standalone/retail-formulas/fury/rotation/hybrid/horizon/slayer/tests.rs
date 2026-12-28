@@ -15,7 +15,7 @@ const WEAPON: Weapon = Weapon {
     speed: 3.6,
     dps: 100.,
 };
-fn build(extra: &[u32]) -> Fury {
+pub(super) fn build(extra: &[u32]) -> Fury {
     let ids = [112261, 112265, 112277, 117411]
         .into_iter()
         .chain(extra.iter().copied())
@@ -37,7 +37,7 @@ fn candidate(b: &Fury) -> Candidate<'_> {
         },
     }
 }
-fn model(b: &Fury) -> Horizon {
+pub(super) fn model(b: &Fury) -> Horizon {
     Horizon::prepare_slayer_pull(&[candidate(b)], Pull::default(), 1)
         .unwrap()
         .pop()
@@ -203,7 +203,7 @@ fn one_bloodbath_crit_pays_rage_and_refreshes_the_matching_bleed_clock() {
     c.s.debt = m.phases[0].phases.up.strikes.ready_debt + 1500;
     let clock = m.clock(30_000_000).unwrap();
     // An old partial tick at t=1s is paid only if there is NO refresh.
-    c.bleeds[1] = BleedClock::default().apply(1_000_000);
+    c.bleeds[1] = BleedClock::default().apply(3_000_000);
     let mut parent = c;
     let (first, [split, _]) = m.begin(&mut parent, clock).unwrap();
     assert_eq!(split.action, Some(Action::Bloodbath));
