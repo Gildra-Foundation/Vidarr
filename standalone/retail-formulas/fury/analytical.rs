@@ -3,7 +3,10 @@
 //! the other two to Raging Blow. Unused opportunities have zero reward.
 //! Assumes successful attacks, fixed haste and no opening or execute phase.
 //! No other attacks, shared resource spenders, item procs or set bonuses.
-use super::{equipped::ItemStats, Fury, Strike, StrikePlan};
+use super::{
+    equipped::{ItemStats, Precombat},
+    Fury, Strike, StrikePlan,
+};
 use crate::{critical::CriticalDamage, markov, shared_modifier, spell, Error, Lifetime, Ms};
 
 #[derive(Debug, PartialEq)]
@@ -82,12 +85,54 @@ impl Fury {
     pub(super) fn strike_terms(
         &self,
         race: &str,
-        stats: &super::equipped::Precombat,
+        stats: &Precombat,
         weapon_dps: [f64; 2],
+    ) -> Result<StrikeTerms, Failure> {
+        self.strike_terms_active(race, stats, weapon_dps, false, false)
+    }
+
+    /// Ordinary Bloodthirst and both Raging Blow hands. The caller owns
+    /// aura lifetimes and uses rage_rules(recklessness) for the grants.
+    pub(super) fn strike_terms_active(
+        &self,
+        race: &str,
+        stats: &Precombat,
+        weapon_dps: [f64; 2],
+        recklessness: bool,
+        avatar: bool,
     ) -> Result<StrikeTerms, Failure> {
         if weapon_dps.iter().any(|d| !d.is_finite() || *d <= 0.) {
             return Err(Error::Stats.into());
         }
+        const HITS: [u32; 3] = [23881, 96103, 85384];
+        // sc_warrior.cpp:1099–1103. Effects 11–13, including the bonus
+        // crit damage on both RB hands, require Reckless Abandon. In that
+        // case these two foreground attacks are unavailable (2766,5071).
+        let mut crit = stats.crit;
+        if recklessness {
+            let reck = self.entry(112281).ok_or(Error::Entry)?;
+            if self.entry(119139).is_some() {
+                return Err(Failure::UnsupportedTalent(119139));
+            }
+            crit += shared_modifier(&HITS, |hit| {
+                reck.effects()
+                    .find(|e| e.effect.index == 4)?
+                    .critical_chance_delta(hit.id)
+            })?;
+        }
+        // sc_warrior.cpp:1055,1083,1164–1165. The shared Avatar effect
+        // applies once. Fury's effect 7 is movement speed, and the extra
+        // Storm Surge effects 9–10 do not target either attack.
+        let avatar_factor = if avatar {
+            let buff = self.entry(112285).ok_or(Error::Entry)?;
+            shared_modifier(&HITS, |hit| {
+                buff.effects()
+                    .find(|e| e.effect.index == 1)?
+                    .amount_factor(hit, false)
+            })?
+        } else {
+            1.
+        };
         let critical = if race == "dwarf" {
             CriticalDamage::mountain()
         } else {
@@ -111,7 +156,7 @@ impl Fury {
             rank(112299),
         )?;
         let dual = match self.entry(112240) {
-            Some(t) => shared_modifier(&[23881, 96103, 85384], |s| {
+            Some(t) => shared_modifier(&HITS, |s| {
                 t.effects().find_map(|e| e.amount_factor(s, false))
             })?,
             None => 1.,
@@ -154,9 +199,13 @@ impl Fury {
             })?,
             None => 1.,
         };
-        let rb_factor = 1. + (stats.crit + extra).min(1.) * critical.bonus() * bonus;
-        let hit =
-            |id, active| plan.direct(id, active).unwrap() * (1. + stats.damage_versatility) * dual;
+        let rb_factor = 1. + (crit + extra).min(1.) * critical.bonus() * bonus;
+        let hit = |id, active| {
+            plan.direct(id, active).unwrap()
+                * (1. + stats.damage_versatility)
+                * dual
+                * avatar_factor
+        };
         Ok(StrikeTerms {
             gcd_ms,
             gcd_us: (gcd * 1000.).round() as u64,
@@ -168,7 +217,7 @@ impl Fury {
                 .ok_or(Error::Entry)?,
             extension_us: [false, true]
                 .map(|crit| (self.extension_seconds(true, crit) * 1e6).round() as u64),
-            bt_crit: (stats.crit + self.raw(112292, 1) / 100.).min(1.),
+            bt_crit: (crit + self.raw(112292, 1) / 100.).min(1.),
             bt_critical_factor: critical.expected(1.),
             bt_hit: [false, true].map(|active| hit(23881, active)),
             rb_mean: [false, true].map(|active| {
@@ -256,5 +305,93 @@ impl StrikeTerms {
             enrage_uptime,
             states: solution.probabilities.len(),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn close(x: f64, expected: f64) {
+        assert!(
+            (x - expected).abs() <= 1e-12 * expected.abs().max(1.),
+            "{x} vs {expected}"
+        );
+    }
+
+    #[test]
+    fn ordinary_strikes_use_only_the_active_fury_aura_effects() {
+        let f = Fury::new(&[
+            (112281, 1),
+            (112285, 1),
+            (112292, 1),
+            (112296, 2),
+            (112259, 1),
+            (112255, 1),
+        ])
+        .unwrap();
+        let mut stats = f.precombat("dwarf", &[], false).unwrap();
+        stats.strength = 1000.;
+        stats.crit = 0.23;
+        stats.damage_versatility = 0.07;
+        stats.mastery_points = 10.;
+        let weapons = [100., 90.];
+        let base = f.strike_terms("dwarf", &stats, weapons).unwrap();
+        // Independent AP and bonus-only critical multipliers for Live 18428cd.
+        let bt = 1600. * 4.24203 * 1.22 * 1.07;
+        let rb = (1600. + 0.5 * 1540.) * 2.06998 * 1.22 * 1.07;
+        for reck in [false, true] {
+            for avatar in [false, true] {
+                let t = f
+                    .strike_terms_active("dwarf", &stats, weapons, reck, avatar)
+                    .unwrap();
+                let damage = if avatar { 1.2 } else { 1. };
+                let crit = if reck { 0.43 } else { 0.23 };
+                close(t.bt_crit, crit + 0.05);
+                close(t.bt_critical_factor, 2.04);
+                let mean = rb * damage * (1. + (crit + 0.10) * 1.04 * 1.10);
+                close(t.rb_mean[0], mean);
+                close(t.rb_mean[1], mean * 1.14 * 1.15);
+                close(t.bt_hit[0], bt * damage);
+                close(t.bt_hit[1], bt * damage * 1.14);
+                assert_eq!((t.gcd_us, t.recharge), (base.gcd_us, base.recharge));
+                assert_eq!((t.enrage, t.refund), (base.enrage, base.refund));
+                assert_eq!(t.extension_us, [500_000, 1_000_000]);
+            }
+        }
+        close(base.bt_hit[0], bt);
+        close(base.bt_crit, 0.28);
+        stats.crit = 0.85;
+        let capped = f
+            .strike_terms_active("dwarf", &stats, weapons, true, false)
+            .unwrap();
+        assert_eq!(capped.bt_crit, 1.);
+        close(capped.rb_mean[0], rb * (1. + 1.04 * 1.10));
+    }
+
+    #[test]
+    fn absent_or_replaced_actions_and_unsupported_static_builds_fail_closed() {
+        let bare = Fury::new(&[]).unwrap();
+        let stats = bare.precombat("pandaren", &[], false).unwrap();
+        let weapons = [100., 90.];
+        for (entry, reck, avatar) in [(112281, true, false), (112285, false, true)] {
+            assert!(matches!(
+                bare.strike_terms_active("pandaren", &stats, weapons, reck, avatar),
+                Err(Failure::Formula(Error::Entry))
+            ));
+            let f = Fury::new(&[(entry, 1)]).unwrap();
+            assert_eq!(
+                f.two_strikes("pandaren", &[], false, weapons),
+                Err(Failure::UnsupportedTalent(entry))
+            );
+        }
+        let replacement = Fury::new(&[(112281, 1), (119139, 1)]).unwrap();
+        assert!(replacement
+            .strike_terms("pandaren", &stats, weapons)
+            .is_ok());
+        assert!(matches!(
+            replacement.strike_terms_active("pandaren", &stats, weapons, true, false),
+            Err(Failure::UnsupportedTalent(119139))
+        ));
     }
 }
