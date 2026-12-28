@@ -235,6 +235,24 @@ impl Fury {
             })?,
             None => 1.,
         };
+        // Crushing Force: the Fury mask enables #3 and #4. M70
+        // parse_effects.cpp:1685–1729 only parses P_CRIT_BONUS on
+        // percentage modifiers, never on a flat modifier like #4.
+        let crushing_force = match self.entry(134226) {
+            Some(t) => shared_modifier(&[23881, 335096], |hit| {
+                let flat = t.effects().find(|e| e.effect.index == 4)?;
+                if flat.effect.op != crate::Op::Flat
+                    || flat.effect.id != 1155586
+                    || !flat.effect.targets.contains(&hit.id)
+                {
+                    return None;
+                }
+                t.effects()
+                    .find(|e| e.effect.index == 3)?
+                    .amount_factor(hit, false)
+            })?,
+            None => 1.,
+        };
         // Strength of the Mountain, 437068 #4 (sc_spell_data.inc:69237).
         // Its direct targets include Bloodthirst, Bloodbath and the four
         // Rampage hits handled in rampage.rs. The bleed 113344 is separate.
@@ -298,7 +316,7 @@ impl Fury {
                 .map(|crit| (self.extension_seconds(true, crit) * 1e6).round() as u64),
             bt_crit: (crit + deft).min(1.),
             bt_critical_factor: 1. + critical_bonus,
-            bt_hit: [false, true].map(|active| hit(bt_id, active) * mountain),
+            bt_hit: [false, true].map(|active| hit(bt_id, active) * mountain * crushing_force),
             rb_mean: [false, true].map(|active| {
                 // sc_warrior.cpp:1105,7834. Effect 2 is registered only during Enrage.
                 let conditional = if active { wrath } else { 1. };
@@ -567,6 +585,43 @@ mod tests {
                 assert_eq!((t.gcd_ms, t.gcd_us), (1500, 1_200_000));
                 assert_eq!((t.recharge, t.ready_debt), (8000, 8000));
             }
+        }
+    }
+
+    #[test]
+    fn crushing_force_only_modifies_direct_bloodthirst_and_bloodbath() {
+        let mut selected = vec![
+            (112281, 1),
+            (119139, 1),
+            (112266, 2),
+            (112209, 1),
+            (117400, 1),
+            (117405, 1),
+        ];
+        let ordinary = Fury::new(&selected).unwrap();
+        selected.push((134226, 1));
+        let trained = Fury::new(&selected).unwrap();
+        let stats = trained.precombat("dwarf", &[], false).unwrap();
+        let weapons = [100., 90.];
+        for reck in [false, true] {
+            let strikes = |f: &Fury| {
+                f.strike_terms_active("dwarf", &stats, weapons, reck, false)
+                    .unwrap()
+            };
+            let a = strikes(&ordinary);
+            let b = strikes(&trained);
+            for k in 0..2 {
+                close(b.bt_hit[k], a.bt_hit[k] * 1.05);
+            }
+            assert_eq!(b.rb_mean, a.rb_mean);
+            assert_eq!(b.bt_critical_factor, a.bt_critical_factor);
+            assert_eq!(b.bt_crit, a.bt_crit);
+            assert_eq!(b.enrage, a.enrage);
+            let bleed = |f: &Fury| {
+                f.bloodbath_bleed("dwarf", &stats, weapons, reck, false)
+                    .unwrap()
+            };
+            assert_eq!(bleed(&ordinary), bleed(&trained));
         }
     }
 

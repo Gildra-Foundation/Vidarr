@@ -1110,7 +1110,7 @@ impl Fury {
                 112182 | 112185 | 112209 | 112216 | 112233 | 112235 | 112240 | 112245 | 112248
                 | 112255 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276
                 | 112277 | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 112301
-                | 119112 | 134031 | 134033 => (),
+                | 119112 | 134031 | 134033 | 134226 => (),
                 136451 if !timed && self.entry(117385).is_none() => (),
                 // Berserk changes only AP. Its finite conditional reward
                 // currently requires the regular Slayer cooldown product.
