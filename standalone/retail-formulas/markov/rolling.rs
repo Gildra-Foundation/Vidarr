@@ -371,6 +371,24 @@ pub(crate) fn measure<S, const N: usize>(
     bins: usize,
     value: impl Fn(usize, u64) -> f64,
 ) -> Result<Rates, Error> {
+    measure_at(base, rules, period, ticks, bins, 1_000_000, value)
+}
+
+/// Keep phase, intervals and deadlines on one integer time base. In
+/// particular a third of a hasted GCD need not be a whole microsecond.
+pub(crate) fn measure_at<S, const N: usize>(
+    base: &Balance<S, N>,
+    rules: &[Interval],
+    period: u64,
+    ticks: u64,
+    bins: usize,
+    units_per_second: u64,
+    value: impl Fn(usize, u64) -> f64,
+) -> Result<Rates, Error> {
+    if units_per_second == 0 {
+        return Err(Error::InvalidLaw);
+    }
+    let second = units_per_second as f64;
     let phases = phases(period, ticks, bins)?;
     let op = Product::compile(base, rules, &phases)?;
     let (law, residual) = op.solve(&phases)?;
@@ -389,7 +407,7 @@ pub(crate) fn measure<S, const N: usize>(
             }
             let last = p.ticks(end);
             let first = p.ticks(r.age);
-            result.uptime += m.mass * (p.last().min(end) - r.age) as f64 / 1e6;
+            result.uptime += m.mass * (p.last().min(end) - r.age) as f64 / second;
             result.ticks += m.mass * (last - first) as f64;
             result.effective += m.weight * (last - first) as f64;
             for k in first..last {
@@ -410,7 +428,7 @@ pub(crate) fn measure<S, const N: usize>(
     }
     let expected = ticks as f64 * op.sources.iter().sum::<f64>() / base.mean_seconds;
     if (result.effective - expected).abs() > 1e-8
-        || (result.uptime - result.ticks * (period as f64 / 1e6)).abs() > 1e-8
+        || (result.uptime - result.ticks * (period as f64 / second)).abs() > 1e-8
         || result.uptime > 1. + 1e-9
     {
         return Err(Error::InvalidLaw);
@@ -465,6 +483,25 @@ mod tests {
         close(r.ticks * 11., 9.);
         close(r.effective * 11., 12.);
         close(r.uptime * 11., 9.);
+        let thirds = intervals.map(|s| cast(3 * s.length));
+        let scaled = measure_at(
+            &base,
+            &thirds,
+            3 * SEC,
+            6,
+            2,
+            3 * SEC,
+            |state, offset| match (state, offset) {
+                (0, _) => 1.,
+                (1, 1_500_000) => 5.,
+                _ => 2.,
+            },
+        )
+        .unwrap();
+        close(scaled.damage, r.damage);
+        close(scaled.uptime, r.uptime);
+        close(scaled.effective, r.effective);
+        assert!(measure_at(&base, &thirds, 3 * SEC, 6, 2, 0, |_, _| 1.).is_err());
     }
 
     #[test]
