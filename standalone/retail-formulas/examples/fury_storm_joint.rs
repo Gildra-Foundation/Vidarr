@@ -1,6 +1,6 @@
 //! Restricted controls from Elkardia, never a fallback for a full profile.
 //! MODE (compact|extended) HEALTH (100|15) (matrix|sample) [threads seed batches warmup blocks [exact bins]]
-//! A sample block covers 64 GCDs. There is no manual cooldown or reset.
+//! Each block ends at the first decision at or after 64 GCDs, without a reset.
 use retail_formulas::{
     armor::Armor,
     fury::{

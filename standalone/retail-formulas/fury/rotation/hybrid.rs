@@ -16,7 +16,8 @@ use crate::{
 
 /// Each batch starts independently, then carries all resources, charges
 /// and residual Avatar time across successive manual cooldowns. Without
-/// a manual cast, each block covers 64 GCDs and changes no game state.
+/// a manual cast a block ends on the first decision at or after 64 GCDs.
+/// No state changes at that boundary. Rates use actual elapsed time.
 #[derive(Clone, Copy, Debug)]
 pub struct Budget {
     pub seed: u64,
