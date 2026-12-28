@@ -173,6 +173,7 @@ pub mod sustain;
 pub mod priority;
 pub mod whirlwind;
 mod weapon_window;
+mod charge;
 pub mod thunder;
 pub mod burst;
 pub mod rotation;
