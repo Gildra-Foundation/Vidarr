@@ -471,10 +471,13 @@ mod tests {
 
     #[test]
     fn a_partitioned_wait_has_one_key_and_keeps_the_original_state_size() {
+        // Four independent clocks, still four bytes each. The complete
+        // key must fit in the 96 bytes used before adding Bloodcraze.
         assert_eq!(
             std::mem::size_of::<Auras>(),
-            3 * std::mem::size_of::<Stacks>()
+            4 * std::mem::size_of::<Stacks>()
         );
+        assert!(std::mem::size_of::<State>() <= 96);
         let t = all();
         let gcd = 1_000_001;
         let start = Auras::default();

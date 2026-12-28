@@ -154,7 +154,7 @@ impl View<'_> {
                                 child.x.last_charge = false;
                             }
                             if o.hack_and_slash {
-                                s.hack = 3000 * m.rampage.hack_buff_ms;
+                                s.hack = 3000 * m.rampage.hack_buff_ms as u32;
                             }
                             self.sweep(&band, child, draw, emit)?;
                         }

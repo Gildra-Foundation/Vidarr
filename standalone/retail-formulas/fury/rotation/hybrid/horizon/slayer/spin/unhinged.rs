@@ -360,7 +360,9 @@ impl Lock<'_> {
         c.elapsed += self.length;
         c.s.bt = c.s.bt.saturating_sub(ms);
         c.s.debt = c.s.debt.saturating_sub(ms);
-        c.s.hack = c.s.hack.saturating_sub(model.elapsed(ms));
+        c.s.hack =
+            c.s.hack
+                .saturating_sub(u32::try_from(model.elapsed(ms)).unwrap_or(u32::MAX));
         c.s.opportunist = u64::from(c.s.opportunist).saturating_sub(self.length) as u32;
         if let Some(w) = model.executioners_wrath {
             c.s.wrath_age = w.advance(c.s.wrath_age, false, ms, |ms| model.elapsed(ms))?;

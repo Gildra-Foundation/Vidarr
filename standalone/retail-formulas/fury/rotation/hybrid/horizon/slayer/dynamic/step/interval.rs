@@ -311,7 +311,6 @@ impl View<'_> {
             &mut x.s.bt,
             &mut x.s.execute,
             &mut x.s.debt,
-            &mut x.s.hack,
             &mut x.spin.cd,
             &mut x.spin.bolt,
             &mut x.spin.remaining,
@@ -321,6 +320,7 @@ impl View<'_> {
         ] {
             *t = t.saturating_sub(dt);
         }
+        x.s.hack = x.s.hack.saturating_sub(dt as u32);
         x.brutal = x.brutal.saturating_sub(dt as u32);
         x.fierce = x.fierce.saturating_sub(dt as u32);
         x.s.opportunist = x.s.opportunist.saturating_sub(dt as u32);

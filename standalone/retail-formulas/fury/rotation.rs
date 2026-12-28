@@ -240,7 +240,7 @@ struct State {
     // thirds for Thane ticks on either side of the exact deadline.
     enrage_pad: u8,
     enrage: u64,
-    hack: u64,
+    hack: u32,
 }
 
 impl State {
@@ -298,7 +298,7 @@ struct Effect {
     enrage_pad: u8,
     enrage: u64,
     debt: Ms,
-    hack: u64,
+    hack: u32,
     returned: Rage,
     bonus_gain: Rage,
     lightning_damage: f64,
@@ -642,7 +642,7 @@ impl Model {
                             .debt
                             .saturating_sub(u64::from(outcome.restored_charges) * t.recharge),
                         hack: if outcome.hack_and_slash {
-                            1000 * self.rampage.hack_buff_ms
+                            1000 * self.rampage.hack_buff_ms as u32
                         } else {
                             s.hack
                         },
@@ -1430,7 +1430,9 @@ impl Model {
                         debt: effect.debt.saturating_sub(delta),
                         enrage,
                         enrage_pad,
-                        hack: effect.hack.saturating_sub(micros),
+                        hack: effect
+                            .hack
+                            .saturating_sub(u32::try_from(micros).unwrap_or(u32::MAX)),
                     };
                     if self.stable_thunder_clock && self.fold_blast_age {
                         self.fold_priority(&mut next);
@@ -1831,6 +1833,12 @@ impl Fury {
                 },
                 true,
             )?;
+            // The same eight-second Hack and Slash clock holds whole
+            // microseconds on the lattice and thirds on variable Slayer.
+            // Bound both representations before narrowing in the hot path.
+            if rampage.hack_buff_ms > u64::from(u32::MAX) / 3000 {
+                return Err(Error::Overflow.into());
+            }
             let mut rampage_delay = [0; 4];
             let parent = spell(184367).ok_or(Error::Entry)?;
             for (i, delay) in rampage_delay.iter_mut().enumerate() {
