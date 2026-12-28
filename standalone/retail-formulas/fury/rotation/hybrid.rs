@@ -60,6 +60,9 @@ pub struct Estimate {
     pub wounds_uptime: f64,
     /// Closing minus opening pending tick weight, per measured second.
     pub wounds_carry_per_second: f64,
+    pub bloodbath_dot_dps: f64,
+    pub bloodbath_ticks_per_second: f64,
+    pub bloodbath_carry_per_second: f64,
     /// Joint draws used, including warmup. Shared draws count for each recipient.
     pub steps: u64,
 }
@@ -231,6 +234,7 @@ impl Storm {
                     delta,
                     effects,
                     self.phases.wounds.as_ref(),
+                    storm.reck.map_or(0, |r| r.left),
                 )
             },
             |next, p, _, r| draw.add(u, next, p, r),
@@ -300,7 +304,7 @@ impl Storm {
             }
         }
         let extra = path.totals(self.phases.wounds.as_ref())?;
-        total[0] += extra[3];
+        total[0] += extra[3] + extra[9];
         total[IMMEDIATE..].copy_from_slice(&extra);
         Ok((total, time, steps))
     }
@@ -387,7 +391,7 @@ impl Storm {
 
     fn finish(groups: Groups, steps: u64) -> Result<Estimate, Failure> {
         let (mean, se) = groups.rates()?;
-        let [dps, lightning_dps, avatar_uptime, power_procs_per_second, storm_procs_per_second, generated, refunded, spent, wasted, extensions_per_second, blast_per_second, clap_per_second, lightning_per_second, execute_per_second, raging_blow_per_second, rampage_per_second, wounds_dps, wounds_ticks_per_second, wounds_effective_ticks_per_second, active, wounds_carry_per_second, elapsed] =
+        let [dps, lightning_dps, avatar_uptime, power_procs_per_second, storm_procs_per_second, generated, refunded, spent, wasted, extensions_per_second, blast_per_second, clap_per_second, lightning_per_second, execute_per_second, raging_blow_per_second, rampage_per_second, wounds_dps, wounds_ticks_per_second, wounds_effective_ticks_per_second, active, wounds_carry_per_second, elapsed, bloodbath_dot_dps, bloodbath_ticks_per_second, bloodbath_carry_per_second] =
             mean;
         // Use the same thirds-of-a-microsecond clock in both parts of
         // uptime. The ordinary rate denominator cancels in this ratio.
@@ -422,6 +426,9 @@ impl Storm {
             wounds_effective_ticks_per_second,
             wounds_uptime,
             wounds_carry_per_second,
+            bloodbath_dot_dps,
+            bloodbath_ticks_per_second,
+            bloodbath_carry_per_second,
             steps,
         })
     }

@@ -9,6 +9,11 @@ use crate::{markov, Ms};
 
 #[derive(Default)]
 pub(super) struct Path {
+    bath_left: u64,
+    bath_opening: u64,
+    bath_casts: u64,
+    bath_ticks: f64,
+    bath_damage: f64,
     clock: Rolling,
     opening: f64,
     execute: u64,
@@ -21,10 +26,12 @@ pub(super) struct Path {
     damage: f64,
 }
 
-pub(super) const N: usize = 9;
+pub(super) const N: usize = 12;
 impl Path {
     pub fn start(&mut self) {
         *self = Self {
+            bath_left: self.bath_left,
+            bath_opening: self.bath_left,
             clock: self.clock,
             opening: self.clock.remaining_weight(),
             ..Default::default()
@@ -39,8 +46,12 @@ impl Path {
         delta: Ms,
         effects: &[Effect; 4],
         terms: Option<&Terms>,
+        reck_left: u64,
     ) -> Result<(), Failure> {
         match action {
+            Some(Action::Bloodbath) if terms.is_none() => {
+                return Err(markov::Error::InvalidLaw.into())
+            }
             Some(Action::Execute) => self.execute += 1,
             Some(Action::Rampage) => self.rampage += 1,
             Some(Action::RagingBlow) => self.raging_blow += 1,
@@ -51,28 +62,65 @@ impl Path {
         };
         let interval = Terms::interval(model, action, delta)?;
         self.elapsed += interval.length;
-        if !interval.applies && !self.clock.active() {
-            return Ok(());
-        }
         let mut law = None;
-        self.active += self.clock.advance(
-            terms.period,
-            terms.ticks,
-            interval.applies,
-            interval.length,
-            |t, weight| {
-                let reward = law.get_or_insert_with(|| TickLaw::new(model, state, action, effects));
-                self.damage += weight * reward.amount(terms, t);
-                self.ticks += 1;
-                self.weight += weight;
-            },
-        )?;
+        let tick = || TickLaw::new(model, state, action, effects);
+        if let Some(source) = terms
+            .wounds
+            .as_ref()
+            .filter(|_| interval.applies || self.clock.active())
+        {
+            self.active += self.clock.advance(
+                source.period,
+                source.ticks,
+                interval.applies,
+                interval.length,
+                |t, weight| {
+                    let reward = law.get_or_insert_with(tick);
+                    self.damage += weight * reward.amount(source, t, reck_left);
+                    self.ticks += 1;
+                    self.weight += weight;
+                },
+            )?;
+        }
+        let applied = action == Some(Action::Bloodbath);
+        if applied || self.bath_left > 0 {
+            let (left, [damage, ticks]) = terms.bath_reward(
+                law.get_or_insert_with(tick),
+                reck_left,
+                interval.length,
+                applied,
+                self.bath_left,
+            )?;
+            self.bath_left = left;
+            self.bath_casts += u64::from(applied);
+            self.bath_damage += damage;
+            self.bath_ticks += ticks;
+        }
         Ok(())
+    }
+
+    fn bath_carry(&self, period: u64, ticks: u64) -> Result<f64, Failure> {
+        // The outstanding duration need not be a full number of periods.
+        // Count a partial first period as one tick on both sides of the cut.
+        let pending = self.bath_left.div_ceil(period);
+        let opening = self.bath_opening.div_ceil(period);
+        let carry = pending as f64 - opening as f64;
+        if self.bath_ticks + carry != self.bath_casts as f64 * ticks as f64 {
+            return Err(markov::Error::InvalidLaw.into());
+        }
+        Ok(carry)
     }
 
     pub fn totals(self, terms: Option<&Terms>) -> Result<[f64; N], Failure> {
         let carry = self.clock.remaining_weight() - self.opening;
-        let granted = terms.map_or(0., |t| t.ticks as f64 * self.execute as f64);
+        let granted = terms
+            .and_then(|t| t.wounds.as_ref())
+            .map_or(0., |s| s.ticks as f64 * self.execute as f64);
+        let bath_carry = match terms.and_then(|t| t.bloodbath.as_ref()) {
+            Some(source) => self.bath_carry(source.period, source.ticks)?,
+            None if self.bath_left == 0 && self.bath_opening == 0 && self.bath_casts == 0 => 0.,
+            None => return Err(markov::Error::InvalidLaw.into()),
+        };
         if (self.weight + carry - granted).abs() > 1e-9 * granted.max(1.) {
             return Err(markov::Error::InvalidLaw.into());
         }
@@ -86,6 +134,37 @@ impl Path {
             self.active as f64 / SECOND as f64,
             carry,
             self.elapsed as f64 / SECOND as f64,
+            self.bath_damage,
+            self.bath_ticks,
+            bath_carry,
         ])
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bloodbath_ticks_conserve_partial_intervals_over_the_warmup_cut() {
+        let period = 3 * SECOND;
+        let mut path = Path {
+            bath_left: period + 1,
+            bath_ticks: 27.,
+            bath_damage: 100.,
+            bath_casts: 15,
+            ..Default::default()
+        };
+        path.start();
+        assert_eq!(path.bath_left, period + 1);
+        assert_eq!(path.bath_damage, 0.);
+        assert_eq!(path.bath_carry(period, 2).unwrap(), 0.);
+        path.bath_left -= 1;
+        path.bath_ticks += 1.;
+        assert_eq!(path.bath_carry(period, 2).unwrap(), -1.);
+        path.bath_left += period * 2;
+        assert!(path.bath_carry(period, 2).is_err());
+        path.bath_casts += 1;
+        assert_eq!(path.bath_carry(period, 2).unwrap(), 1.);
     }
 }
