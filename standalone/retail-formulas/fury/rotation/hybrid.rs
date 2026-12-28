@@ -75,7 +75,7 @@ struct Draw {
 }
 
 impl Draw {
-    fn add(&mut self, u: f64, next: State, p: f64, r: &[f64; TERMS]) {
+    fn add(&mut self, u: f64, next: impl FnOnce() -> State, p: f64, r: &[f64; TERMS]) {
         if !(0. ..=1.).contains(&p) {
             self.mass = f64::NAN;
             return;
@@ -85,10 +85,11 @@ impl Draw {
         }
         // Keep the last positive outcome in case the CDF ends a few
         // ulps below one. Check its total before accepting the draw.
-        if self.mass <= u {
-            self.next = Some(next);
-        }
+        let lower = self.mass;
         self.mass += p;
+        if lower <= u && (u < self.mass || self.mass >= 1. - 1e-10) {
+            self.next = Some(next());
+        }
         for (sum, x) in self.expected.iter_mut().zip(rewards(r)) {
             *sum += p * x;
         }
@@ -417,7 +418,7 @@ mod tests {
                 r[Reward::WeaponDps as usize] = 100.;
                 r[Reward::LightningDps as usize] = 40. * f64::from(grants);
                 r[Reward::StormProcs as usize] = f64::from(grants);
-                draw.add(u, next, p, &r);
+                draw.add(u, || next, p, &r);
             }
             let (next, expected) = draw.finish().unwrap();
             assert_eq!(next.power.count, n);
@@ -427,16 +428,31 @@ mod tests {
     }
 
     #[test]
+    fn only_materialize_selected_state_and_keep_roundoff_tail() {
+        let r = [0.; TERMS];
+        let mut draw = Draw::default();
+        draw.add(0.5, || panic!("below"), 0.5, &r);
+        draw.add(0.5, State::default, 0.25, &r);
+        draw.add(0.5, || panic!("above"), 0.25, &r);
+        draw.finish().unwrap();
+        let mut draw = Draw::default();
+        let u = 1. - f64::EPSILON;
+        draw.add(u, State::default, 1. - 2. * f64::EPSILON, &r);
+        draw.add(u, || panic!("empty"), 0., &r);
+        draw.finish().unwrap();
+    }
+
+    #[test]
     fn malformed_law_is_rejected_even_after_a_destination_is_chosen() {
         for bad in [0., 0.1, 0.6, -0.5, f64::NAN] {
             let mut draw = Draw::default();
             for p in [0.5, bad] {
-                draw.add(0., State::default(), p, &[0.; TERMS]);
+                draw.add(0., State::default, p, &[0.; TERMS]);
             }
             assert!(draw.finish().is_err());
         }
         let mut draw = Draw::default();
-        draw.add(0., State::default(), 1., &[f64::INFINITY; TERMS]);
+        draw.add(0., State::default, 1., &[f64::INFINITY; TERMS]);
         assert!(draw.finish().is_err());
     }
 

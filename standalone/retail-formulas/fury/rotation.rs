@@ -723,7 +723,7 @@ impl Model {
             storm,
             |next, probability, seconds, rewards| {
                 row.push(Outcome {
-                    next,
+                    next: next(),
                     probability,
                     seconds,
                     rewards: *rewards,
@@ -741,7 +741,7 @@ impl Model {
         demise_delay: Option<u64>,
         expiry: Option<(&Self, u64)>,
         storm: Option<storm::Window<'_>>,
-        mut visit: impl FnMut(State, f64, f64, &[f64; TERMS]),
+        mut visit: impl FnMut(&dyn Fn() -> State, f64, f64, &[f64; TERMS]),
     ) -> Result<Ms, Failure> {
         let action = self.choose_in_window(s, expiry)?;
         // Certify the action and delay assumptions of blast::both_spent_before_expiry
@@ -1077,43 +1077,48 @@ impl Model {
                             rewards[Reward::BlastUptime as usize] = b.seconds;
                             for power in power.iter().filter(|x| x.probability > 0.) {
                                 power.write(&mut rewards);
-                                let mut next = State {
-                                    power: power.next,
-                                    wrath_age,
-                                    blood,
-                                    sd: outcome.next,
-                                    blast: b.next,
-                                    extensions,
-                                    storm: reserve,
-                                    weapon_phase,
-                                    rage,
-                                    bt: bt.saturating_sub(delta),
-                                    clap,
-                                    // Above the health threshold, once the last
-                                    // stack is gone the cooldown is unobservable:
-                                    // any new stack resets it before use.
-                                    execute: if outcome.proc
-                                        || demise_delay.is_some()
-                                        || (!self.execute_health && outcome.next.stacks == 0)
-                                    {
-                                        0
-                                    } else {
-                                        execute.saturating_sub(delta)
-                                    },
-                                    debt: effect.debt.saturating_sub(delta),
-                                    enrage: effect.enrage.saturating_sub(micros),
-                                    hack: effect.hack.saturating_sub(micros),
+                                // The matrix needs every destination. A sample
+                                // only needs to build and fold the chosen one.
+                                let destination = || {
+                                    let mut next = State {
+                                        power: power.next,
+                                        wrath_age,
+                                        blood,
+                                        sd: outcome.next,
+                                        blast: b.next,
+                                        extensions,
+                                        storm: reserve,
+                                        weapon_phase,
+                                        rage,
+                                        bt: bt.saturating_sub(delta),
+                                        clap,
+                                        // Above the health threshold, once the last
+                                        // stack is gone the cooldown is unobservable:
+                                        // any new stack resets it before use.
+                                        execute: if outcome.proc
+                                            || demise_delay.is_some()
+                                            || (!self.execute_health && outcome.next.stacks == 0)
+                                        {
+                                            0
+                                        } else {
+                                            execute.saturating_sub(delta)
+                                        },
+                                        debt: effect.debt.saturating_sub(delta),
+                                        enrage: effect.enrage.saturating_sub(micros),
+                                        hack: effect.hack.saturating_sub(micros),
+                                    };
+                                    if self.stable_thunder_clock && self.fold_blast_age {
+                                        self.fold_priority(&mut next);
+                                    }
+                                    next
                                 };
-                                if self.stable_thunder_clock && self.fold_blast_age {
-                                    self.fold_priority(&mut next);
-                                }
                                 let probability = effect.probability
                                     * p
                                     * w
                                     * outcome.probability
                                     * b.probability
                                     * power.probability;
-                                visit(next, probability, seconds, &rewards);
+                                visit(&destination, probability, seconds, &rewards);
                             }
                         }
                     }
