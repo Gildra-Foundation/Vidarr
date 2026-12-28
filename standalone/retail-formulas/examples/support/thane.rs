@@ -22,7 +22,7 @@ pub fn selected() -> Vec<(u32, u8)> {
 pub fn candidate(build: &Fury) -> Candidate<'_> {
     Candidate {
         build,
-        race: "blood_elf",
+        race: elkardia::RACE,
         items: &elkardia::GEAR,
         full_plate: true,
         weapons: [&elkardia::MAIN, &elkardia::OFF],
