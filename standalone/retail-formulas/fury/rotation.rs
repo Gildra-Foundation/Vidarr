@@ -223,6 +223,9 @@ struct State {
     clap: thunder_clock::Remaining,
     execute: Ms,
     debt: Ms,
+    // Ceil to the first inactive whole microsecond. Retain the excess
+    // thirds for Thane ticks on either side of the exact deadline.
+    enrage_pad: u8,
     enrage: u64,
     hack: u64,
 }
@@ -271,6 +274,7 @@ struct Effect {
     blood_crit: bool,
     probability: f64,
     damage: f64,
+    enrage_pad: u8,
     enrage: u64,
     debt: Ms,
     hack: u64,
@@ -278,6 +282,22 @@ struct Effect {
     bonus_gain: Rage,
     lightning_damage: f64,
     bolts: u8,
+}
+
+impl Effect {
+    fn enrage_thirds(self) -> u64 {
+        3 * self.enrage - u64::from(self.enrage_pad)
+    }
+
+    fn swing_enrage(self) -> u64 {
+        self.enrage - u64::from(self.enrage_pad == 2)
+    }
+
+    fn enrage_after(self, length: u64) -> (u64, u8) {
+        let left = self.enrage_thirds().saturating_sub(length);
+        let ceil = left.div_ceil(3);
+        (ceil, (3 * ceil - left) as u8)
+    }
 }
 
 // Name every reward in one layout so extending the state law cannot
@@ -449,6 +469,7 @@ impl Model {
         let up = usize::from(s.enrage > 0);
         let same = Effect {
             probability: 1.,
+            enrage_pad: s.enrage_pad,
             enrage: s.enrage,
             debt: s.debt,
             hack: s.hack,
@@ -468,6 +489,7 @@ impl Model {
                         damage: t.bt_hit[up]
                             * self.blood.bloodthirst(s.blood)
                             * if crit == 1 { t.bt_critical_factor } else { 1. },
+                        enrage_pad: if proc { 0 } else { s.enrage_pad },
                         enrage: if active > 0 {
                             active + t.extension_us[crit]
                         } else {
@@ -517,6 +539,7 @@ impl Model {
                         probability: outcome.probability,
                         blood_crit: false,
                         damage,
+                        enrage_pad: 0,
                         enrage: 1000 * self.rampage.enrage_ms,
                         returned: Rage::from_points(outcome.refund)?,
                         bonus_gain: Rage::default(),
@@ -881,6 +904,11 @@ impl Model {
         };
         let regular_clap = clock.advance(clap, delta);
         let micros = self.elapsed(delta);
+        let duration = if storm.is_some() && self.clap.is_none() {
+            (3 * delta / t.gcd_ms) * t.gcd_us
+        } else {
+            3 * micros
+        };
         let avatar_left = expiry
             .filter(|(other, _)| !other.avatar)
             .map_or(u64::MAX, |(_, us)| us);
@@ -1008,7 +1036,8 @@ impl Model {
                 Some(w) => w.remaining(s.storm, delta, procs, extends)?,
                 None => storm::Reserve::default(),
             };
-            let enraged = effect.enrage.min(micros) as f64 / 1e6;
+            let (enrage, enrage_pad) = effect.enrage_after(duration);
+            let enraged = effect.enrage_thirds().min(duration) as f64 / 3e6;
             let (autos, whole, parts) =
                 if let Some(buff) = reck.filter(|buff| (buff.left + 1) / 3 < micros) {
                     // A newly scheduled activation covers the entire interval.
@@ -1019,7 +1048,7 @@ impl Model {
                         &after.autos,
                         &buff.down.autos,
                         micros,
-                        effect.enrage.min(micros),
+                        effect.swing_enrage().min(micros),
                         [(buff.left + 1) / 3, avatar_left],
                         s.weapon_phase,
                         self.weapon_bins,
@@ -1029,7 +1058,7 @@ impl Model {
                     let (damage, law) = self.autos.split(
                         &after.autos,
                         micros,
-                        effect.enrage.min(micros),
+                        effect.swing_enrage().min(micros),
                         us,
                         s.weapon_phase,
                         self.weapon_bins,
@@ -1038,7 +1067,7 @@ impl Model {
                 } else {
                     let (damage, law) = during.autos.joint(
                         micros,
-                        effect.enrage.min(micros),
+                        effect.swing_enrage().min(micros),
                         s.weapon_phase,
                         self.weapon_bins,
                     )?;
@@ -1178,7 +1207,8 @@ impl Model {
                             execute.saturating_sub(delta)
                         },
                         debt: effect.debt.saturating_sub(delta),
-                        enrage: effect.enrage.saturating_sub(micros),
+                        enrage,
+                        enrage_pad,
                         hack: effect.hack.saturating_sub(micros),
                     };
                     if self.stable_thunder_clock && self.fold_blast_age {

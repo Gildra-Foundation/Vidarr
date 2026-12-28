@@ -211,7 +211,7 @@ impl<'a> Frame<'a> {
             // Outcomes often differ in their bolt count or crit flag but
             // share the same two intervals for auto damage. Keep the
             // probability accumulation order and integrate each cut once.
-            let cut = e.enrage.min(end);
+            let cut = e.swing_enrage().min(end);
             if !matches!(last, Some((t, _, _)) if t == cut) {
                 last = Some((cut, self.swings(s, length, cut, s.storm.0.into())?, None));
             }

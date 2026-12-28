@@ -49,7 +49,7 @@ impl TickLaw {
         // The next state still comes from the original joint law.
         let outcomes = effects.map(|e| Branch {
             p: e.probability,
-            enrage: 3 * e.enrage,
+            enrage: e.enrage_thirds(),
             starts: match e.bolts {
                 0 => 0.,
                 1 => q,
@@ -259,6 +259,24 @@ impl Terms {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn fractional_waits_do_not_change_enrage_at_the_fourth_tick() {
+        for unit in [1_000_000, 1_000_001, 1_125_025, 1_499_999] {
+            let mut effect = Effect {
+                enrage: 4_000_000,
+                ..Default::default()
+            };
+            let mut left = 4 * SECOND;
+            for d in [1, 3, 1, 2, 1, 1, 3] {
+                (effect.enrage, effect.enrage_pad) = effect.enrage_after(d * unit);
+                left = left.saturating_sub(d * unit);
+                assert_eq!(effect.enrage_thirds(), left);
+                assert_eq!(effect.swing_enrage(), (left + 1) / 3);
+            }
+            assert_eq!(effect.enrage_thirds(), 0);
+        }
+    }
+
     #[test]
     fn both_cooldown_deadlines_and_refreshes_are_resolved_at_the_tick() {
         let terms = Source {
