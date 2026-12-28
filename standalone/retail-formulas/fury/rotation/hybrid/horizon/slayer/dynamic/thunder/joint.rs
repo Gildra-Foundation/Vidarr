@@ -315,3 +315,55 @@ fn charge_reck_and_thunder_conserve_rage_in_both_solvers() {
         }
     }
 }
+
+#[test]
+fn snap_can_be_spent_before_avatar_only_outside_the_queue_window() {
+    let mut h = thane(&[112205, 112281, 119139, 112285, 118833]);
+    h.set_variable_timing(SlayerTiming::M70).unwrap();
+    let v = frame(&h, 30_000_000);
+    // Stress a pre-existing offset. On an unmodified pull the cooldowns
+    // are equal, and Anger Management subtracts the same amount from both.
+    for offset in [0, 1, 249, 250, 251] {
+        let mut x = Point {
+            hands: [4000 * MS; 2],
+            ..Default::default()
+        };
+        x.s.bt = 3000 * MS;
+        x.s.enrage = 4_000_000;
+        x.thunder.avatar_cd = offset * MS;
+        let mut mass = 0.;
+        v.row(x, &mut None, |mut y, p, r| {
+            assert_eq!(r.casts, 1.);
+            assert_eq!(y.cooldown + y.elapsed, 90_000 * MS);
+            match offset {
+                0 => {
+                    // Two available charges before the attack and one left.
+                    assert_eq!((r.avatars, r.blasts), (1., 1.));
+                    assert_eq!(y.s.blast.count, 1);
+                }
+                1..=250 => {
+                    assert_eq!(y.elapsed, offset * MS);
+                    assert_eq!((r.avatars, r.blasts), (0., 0.));
+                    assert_eq!(y.queued, Some(Action::Avatar));
+                    assert_eq!(y.s.blast.count, 1);
+                }
+                _ => {
+                    assert_eq!((r.avatars, r.blasts), (0., 1.));
+                    assert_eq!(y.s.blast.count, 0);
+                    assert!(y.thunder.clap > 0 && y.elapsed > offset * MS);
+                }
+            }
+            if offset > 0 {
+                let mut next = Reward::default();
+                v.decide(&mut y, &mut next)?;
+                assert_eq!((next.casts, next.avatars), (0., 1.));
+                assert_eq!(y.s.blast.count, 2);
+                assert_eq!(y.thunder.clap, 0);
+            }
+            mass += p;
+            Ok(())
+        })
+        .unwrap();
+        close(mass, 1.);
+    }
+}
