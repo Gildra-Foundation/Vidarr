@@ -13,11 +13,11 @@ impl View<'_> {
         emit: &mut Emit<'_>,
     ) -> Result<(), Failure> {
         let mut pair = lane.x.spin.remaining > 0 && lane.x.spin.tick == 0;
-        loop {
+        'segment: loop {
             let (x, r) = (&mut lane.x, &mut lane.r);
             if pair {
                 let t = self.terms(x).blade.as_ref().ok_or(Error::Entry)?;
-                let speed = self.law.speed(x)?;
+                let speed = self.law.speed(x);
                 // Schedule the next period before Unhinged changes Enrage.
                 let gap = 3 * t.hit[0]
                     .schedule_at(x.spin.demise, speed.attack_haste)?
@@ -62,7 +62,7 @@ impl View<'_> {
                         r.damage += scale
                             * x.auras.wrath(&self.law.auras)
                             * m.rampage.damage[2..].iter().sum::<f64>();
-                        let speed = self.law.speed(x)?;
+                        let speed = self.law.speed(x);
                         self.law
                             .speed
                             .grant(&mut x.speed, Trigger::FourthRampageHit)?;
@@ -74,7 +74,7 @@ impl View<'_> {
                 continue;
             }
             if x.hands.contains(&0) {
-                let speed = self.law.speed(x)?;
+                let speed = self.law.speed(x);
                 let m = self.model(x);
                 let idx = match x.hands {
                     [0, 0] => 2,
@@ -102,6 +102,12 @@ impl View<'_> {
                     if e.trigger {
                         self.law.speed.grant(&mut l.x.speed, Trigger::WhiteCrit)?;
                         self.law.rescale(&mut l.x, speed)?;
+                    }
+                    // A unit edge is the sole successor. Continue in
+                    // place without retaining the parent on the stack.
+                    if draw.is_some() {
+                        lane = l;
+                        continue 'segment;
                     }
                     self.sweep(b, l, draw, emit)?;
                 }
@@ -156,7 +162,7 @@ impl View<'_> {
                 return Err(Error::Stats.into());
             }
             pair = x.spin.remaining > 0 && x.spin.tick == dt;
-            let speed = self.law.speed(x)?;
+            let speed = self.law.speed(x);
             self.periodic(
                 x,
                 r,
@@ -171,7 +177,7 @@ impl View<'_> {
                 self.periodic(
                     x,
                     r,
-                    self.law.speed(x)?,
+                    self.law.speed(x),
                     if left > 0 { 1. + bonus } else { 1. },
                     1,
                     pair,
@@ -198,7 +204,7 @@ impl View<'_> {
             x.spin.demise = 0;
             x.spin.demise_left = 0;
             x.spin.odd = false;
-            let old = self.law.speed(x)?;
+            let old = self.law.speed(x);
             self.law.speed.grant(&mut x.speed, Trigger::BladestormEnd)?;
             self.law.rescale(x, old)?;
         } else {

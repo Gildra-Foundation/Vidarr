@@ -13,7 +13,6 @@ use crate::{
             wild::{Impact as White, Law as WhiteLaw},
             Active,
         },
-        equipped::Precombat,
         haste::{self, Speed, Trigger},
         rage::Rage,
         rotation::{storm::Phases, Model},
@@ -30,8 +29,7 @@ pub(in crate::fury::rotation::hybrid::horizon) struct Law {
     speed: haste::Rules,
     layout: impact::Layout,
     sd: Option<SuddenDeath>,
-    base: Precombat,
-    stance: bool,
+    rates: Vec<Speed>,
     periods: [f64; 2],
     // Per strength, Recklessness, Enrage, ready/locked ICD and hand mask.
     white: Vec<[WhiteLaw; 3]>,
@@ -84,6 +82,26 @@ impl Law {
         let base = b.precombat(c.race, c.items, c.full_plate)?;
         let stance = b.entry(112182).is_some();
         let auras = auras::Rules::new(b)?;
+        let speed = b.haste_rules()?;
+        // Four independent switches and one additive stack count. A missing
+        // talent can never set its switch, so its two rows are identical.
+        let mut rates = Vec::with_capacity(16 * (1 + usize::from(speed.frenzy_max)));
+        for frenzy in 0..=speed.frenzy_max {
+            for mask in 0..16 {
+                let active = Active {
+                    enraged: mask & 1 != 0,
+                    berserker_stance: stance,
+                    wild_strikes: mask & 2 != 0 && speed.wild_ms != 0,
+                    ..Default::default()
+                };
+                let buffs = haste::Buffs {
+                    frenzy,
+                    violent_euphoria: mask & 4 != 0 && speed.euphoria_ms != 0,
+                    surge_of_adrenaline: mask & 8 != 0 && speed.surge_ms != 0,
+                };
+                rates.push(speed.speed(&base, active, buffs)?);
+            }
+        }
         let levels = phase.stacks.as_ref().map_or(0, |t| t.clock.levels());
         if auras.levels() > levels {
             return Err(Error::Entry.into());
@@ -119,12 +137,11 @@ impl Law {
         }
         let m = &phase.phases.up;
         Ok(Self {
-            base,
-            stance,
+            rates,
             auras,
             white,
             layout: impact::Layout::new(m.rampage_delay, m.ww_delay)?,
-            speed: b.haste_rules()?,
+            speed,
             periods: c.weapons.map(|w| (w.speed * 1000.).round()),
             sd: b
                 .entry(112301)
@@ -216,20 +233,21 @@ impl Law {
         Ok((sum, work))
     }
 
-    fn speed(&self, x: &Point) -> Result<Speed, Failure> {
-        Ok(self.speed.speed(
-            &self.base,
-            x.speed.active(Active {
-                enraged: x.s.enrage > 0,
-                berserker_stance: self.stance,
-                ..Default::default()
-            }),
-            x.speed.buffs(),
-        )?)
+    #[inline]
+    fn speed(&self, x: &Point) -> Speed {
+        let buffs = x.speed.buffs();
+        let mask = usize::from(x.s.enrage > 0)
+            | usize::from(x.speed.active(Active::default()).wild_strikes) << 1
+            | usize::from(buffs.violent_euphoria) << 2
+            | usize::from(buffs.surge_of_adrenaline) << 3;
+        self.rates[usize::from(buffs.frenzy) * 16 + mask]
     }
 
     fn rescale(&self, x: &mut Point, old: Speed) -> Result<(), Failure> {
-        let new = self.speed(x)?;
+        let new = self.speed(x);
+        if old.swing_time == new.swing_time && old.attack_haste == new.attack_haste {
+            return Ok(());
+        }
         let (hands, [bt, execute, debt]) =
             old.rescale(new, x.hands, [x.s.bt, x.s.execute, x.s.debt])?;
         x.hands = hands;
@@ -272,7 +290,7 @@ impl<'a> View<'a> {
             .map_or(&t.phases, |s| s.level(&t.phases, x.auras.berserk()))
     }
     fn model(&self, x: &Point) -> &'a Model {
-        self.phases(x).during(x.s, x.reck).0
+        self.phases(x).slayer_model(x.reck > 0)
     }
     fn terms(&self, x: &Point) -> &'a Terms {
         &self.slayer.levels[x.level()]
@@ -290,7 +308,7 @@ impl<'a> View<'a> {
         let mut x = Point::default();
         x.s.fresh_meat = self.h.base.fresh_meat;
         let model = self.model(&x);
-        let speed = self.law.speed(&x)?;
+        let speed = self.law.speed(&x);
         let law = self.law.white(&x, if off_us == 0 { 2 } else { 0 });
         let p = weights::<7>(
             std::array::from_fn(|i| law.edges().get(i).map_or(0., |e| e.probability)),

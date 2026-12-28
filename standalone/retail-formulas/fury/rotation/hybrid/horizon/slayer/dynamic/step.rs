@@ -56,7 +56,7 @@ impl View<'_> {
             }
         }
         let m = self.model(&x);
-        let speed = self.law.speed(&x)?;
+        let speed = self.law.speed(&x);
         let gcd = (1_500_000. * speed.attack_haste).round().max(750000.) as u64;
         let mut duration = 3 * gcd;
         let blade = self.terms(&x).blade.as_ref();
@@ -140,7 +140,7 @@ impl View<'_> {
                         base.x.auras.rampage(&self.law.auras)?;
                         self.anger(&mut base.x, m.cost)?;
                         self.apply(&mut base, Action::Rampage, false, speed)?;
-                        let recharge = hasted(m.strikes.recharge, self.law.speed(&base.x)?);
+                        let recharge = hasted(m.strikes.recharge, self.law.speed(&base.x));
                         for (o, q) in outcomes.into_iter().zip(w) {
                             if q == 0. {
                                 continue;
@@ -235,7 +235,7 @@ impl View<'_> {
     ) -> Result<(), Failure> {
         let m = self.model(&lane.x);
         let t = &m.strikes;
-        let speed = self.law.speed(&lane.x)?;
+        let speed = self.law.speed(&lane.x);
         let effects = m.effects(lane.x.s, Some(a), None)?;
         let damage = self.direct(&lane.x)
             * effects

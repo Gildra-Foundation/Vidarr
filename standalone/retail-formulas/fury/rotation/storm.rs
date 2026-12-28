@@ -114,6 +114,18 @@ impl Phases {
         )
     }
 
+    /// One stat snapshot. The variable Slayer law already split the
+    /// interval at the Recklessness deadline and has no Avatar column.
+    #[inline]
+    pub(in crate::fury::rotation) fn slayer_model(&self, reck: bool) -> &Model {
+        if reck {
+            if let Some(t) = &self.timed {
+                return &t.down;
+            }
+        }
+        &self.down
+    }
+
     /// Slayer shares the decision and cooldown clocks but never enters
     /// Avatar. Alias each unused Avatar column to its ordinary model.
     /// Delayed hand bounds are checked by the selected Slayer law.

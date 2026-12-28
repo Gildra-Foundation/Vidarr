@@ -5,7 +5,7 @@ use super::super::{Action, Error, Failure, Reward, Slayer};
 use crate::{
     fury::{
         bloodbath::Bleed,
-        rotation::{hybrid::rolling::Rolling, storm::Phases, State},
+        rotation::{hybrid::rolling::Rolling, storm::Phases},
     },
     spell,
 };
@@ -261,7 +261,7 @@ impl Dots {
         let up = usize::from(enraged);
         let scale = borne * overwhelmed;
         if bath != 0 || odyn != 0 || weight > 0. {
-            let model = phases.during(State::default(), u64::from(reck)).0;
+            let model = phases.slayer_model(reck);
             if bath != 0 {
                 r.bath += f64::from(bath) * model.bleed.ok_or(Error::Entry)?.damage[up] * scale;
             }
@@ -380,7 +380,7 @@ mod tests {
         for action in [Action::Bloodbath, Action::Execute] {
             dots.apply(law, p, action, false, 1., &mut r).unwrap();
         }
-        let model = p.during(State::default(), 1).0;
+        let model = p.slayer_model(true);
         let wound = 1.05 * model.wounds.unwrap().damage[1];
         let bath = 1.05 * model.bleed.unwrap().damage[1];
         let odyn = 1.05 * model.odyn.unwrap().spell.bleed.damage[1];
