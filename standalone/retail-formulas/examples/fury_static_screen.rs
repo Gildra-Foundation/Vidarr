@@ -122,7 +122,10 @@ fn combinations(slots: &[Vec<Offer>; 2], budget: u64) -> (usize, Vec<(Cart, [Ite
 fn main() -> io::Result<()> {
     let mut args = std::env::args().skip(1);
     let mode = args.next().unwrap();
-    assert!(matches!(mode.as_str(), "static" | "curve" | "pick" | "full"));
+    assert!(matches!(
+        mode.as_str(),
+        "static" | "curve" | "pick" | "full"
+    ));
     let data = std::fs::read_to_string(args.next().unwrap())?;
     let budget = args.next().unwrap().parse().unwrap();
     let workers: usize = args.next().unwrap().parse().unwrap();
@@ -236,6 +239,32 @@ mod tests {
         let (_, reversed) = combinations(&slots, 10_000_000);
         assert!(carts.iter().map(|r| r.0).eq(reversed.iter().map(|r| r.0)));
         assert!(carts.iter().all(|r| r.0.price <= 10_000_000));
+    }
+
+    #[test]
+    fn lower_budgets_reproduce_the_same_prefix_and_parallel_scores() {
+        let build = thane::control(&thane::selected(), 0);
+        let template = thane::candidate(&build);
+        let slots = offers(MARKET);
+        let (_, all) = combinations(&slots, 10_000_000);
+        let scores = |carts: &[(Cart, [ItemStats; 1])], workers| {
+            let inputs: Vec<_> = carts
+                .iter()
+                .map(|(_, items)| Candidate { items, ..template })
+                .collect();
+            Candidate::static_priorities(&inputs, workers).unwrap()
+        };
+        let serial = scores(&all, 1);
+        assert!(Candidate::static_priorities(&[], 0).is_err());
+        assert!(scores(&[], 4).is_empty());
+        for limit in [
+            0, 742_499, 742_500, 5_000_000, 9_989_999, 9_990_000, 10_000_000,
+        ] {
+            let (_, subset) = combinations(&slots, limit);
+            let n = all.partition_point(|r| r.0.price <= limit);
+            assert!(subset.iter().map(|r| r.0).eq(all[..n].iter().map(|r| r.0)));
+            assert_eq!(scores(&subset, 4), serial[..n]);
+        }
     }
 
     #[test]
