@@ -4,7 +4,7 @@
 use super::{stacks::Stacks, BurstOfPower, Failure, Ms, Reward, TERMS};
 use crate::{markov, Error};
 
-#[derive(Clone, Copy, Default, Debug)]
+#[derive(Clone, Copy, Default, Debug, PartialEq)]
 pub struct PowerRates {
     /// Successful applications, including refreshes. Each grants two stacks.
     pub procs_per_second: f64,

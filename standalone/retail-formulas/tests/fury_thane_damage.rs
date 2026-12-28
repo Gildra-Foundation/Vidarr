@@ -105,11 +105,12 @@ fn compare_all(actual: &RotationRates, full: RotationRates, additions: &[u32]) {
     // Exhaustive destructuring makes every new output require a comparison.
     macro_rules! fields {
         ($($field:ident),+ $(,)?) => {
-            let RotationRates { states, transitions, executioner, residual, $($field,)+ } = full;
+            let RotationRates { states, transitions, executioner, residual, power, $($field,)+ } = full;
             assert_eq!(actual.states, states);
             assert_eq!(actual.transitions, transitions);
             assert!(actual.executioner.is_none() && executioner.is_none());
             assert_eq!(actual.residual, residual);
+            assert_eq!(actual.power, power);
             $(
                 assert!(
                     (actual.$field - $field).abs() <= 1e-12 * $field.abs().max(1.),
@@ -302,4 +303,23 @@ fn storm_preserves_damage_reuse_but_flashing_changes_the_law() {
         solution.rates(bonuses(&[117394])),
         Err(Failure::UnsupportedTalent(117394))
     ));
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "joint Burst of Power distribution for release builds"
+)]
+fn power_keeps_damage_reuse_but_flashing_requires_its_own_solution() {
+    let case = Case::new(&[117404]);
+    let solution = case.prepare().unwrap();
+    let passive = case.compare(&solution, &[136069, 117405]);
+    assert!(passive.power.consumed_per_second > 0.);
+    assert!(matches!(
+        solution.rates(bonuses(&[117394])),
+        Err(Failure::UnsupportedTalent(117394))
+    ));
+    let flashing = case.full(&[136069, 117405, 117394]);
+    assert!(flashing.power.procs_per_second > passive.power.procs_per_second);
+    assert!(flashing.bloodthirst_per_second > passive.bloodthirst_per_second);
 }
