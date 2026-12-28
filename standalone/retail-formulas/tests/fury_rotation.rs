@@ -1070,3 +1070,34 @@ fn slayers_malice_scales_the_two_attack_families_once_with_executioner() {
         }
     }
 }
+
+#[test]
+fn single_target_cleave_choices_only_buff_whirlwind_with_carving_blades() {
+    assert!(matches!(
+        Fury::new(&[(136452, 1), (137487, 1)]),
+        Err(retail_formulas::Error::Choice)
+    ));
+    for branch in [Branch::Slayer, Branch::Thane] {
+        let mut selected = vec![(112298, 1), (112209, 1)];
+        if branch == Branch::Thane {
+            selected.extend([(112205, 1), (117400, 1), (117413, 1)]);
+        }
+        let run =
+            |selection: &[(u32, u8)]| calc(branch, Grid::Five, selection, phase(100.)).unwrap();
+        let base = run(&selected);
+        assert!(base.rampage_dps > 0.);
+        assert_eq!(base.whirlwind_dps > 0., branch == Branch::Slayer);
+        assert_eq!(base.clap_dps > 0., branch == Branch::Thane);
+        for (choice, scale) in [(136452, 1.), (137487, 1.5)] {
+            let mut active = selected.clone();
+            active.extend([(choice, 1), (112260, 1)]);
+            let r = run(&active);
+            close(r.whirlwind_dps, base.whirlwind_dps * scale);
+            close(r.dps, base.dps + (scale - 1.) * base.whirlwind_dps);
+            close(r.clap_dps, base.clap_dps);
+            close(r.rampage_dps, base.rampage_dps);
+            close(r.generated, base.generated);
+            close(r.enrage_uptime, base.enrage_uptime);
+        }
+    }
+}

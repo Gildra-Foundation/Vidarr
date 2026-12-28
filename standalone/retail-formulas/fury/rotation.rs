@@ -1111,6 +1111,10 @@ impl Fury {
                 | 112255 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276
                 | 112277 | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 112301
                 | 119112 | 134031 | 134033 | 134226 => (),
+                // M70:5670–5677 limits Rampaging Ruin to secondary
+                // targets. Meat Cleaver requires at least three. Carving
+                // Blades instead multiplies single-target Whirlwind.
+                112260 | 136452 | 137487 => (),
                 // Vicious Contempt is a strict target-health modifier on
                 // the direct strike only (sc_warrior.cpp:2661,2897).
                 136448 => (),
