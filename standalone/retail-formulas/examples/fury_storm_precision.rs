@@ -1,8 +1,10 @@
-//! BINS WORKERS SEED GROUPS adaptive|buffered|checked|fixed [charge]
+//! BINS WORKERS SEED GROUPS adaptive|buffered|checked|fixed [charge|MID1|MID2]
 //! Use 1 and charge for the exact swing clock with a variable opening delay.
 //! Compare five one-entry omissions to the same full 120-second build.
 #[path = "support/elkardia.rs"]
 mod elkardia;
+#[path = "support/mid.rs"]
+mod mid;
 use elkardia::{control, GEAR, MAIN, OFF};
 use retail_formulas::{
     armor::Armor,
@@ -22,10 +24,13 @@ fn main() {
     let seed: u64 = args.next().unwrap().parse().unwrap();
     let groups: usize = args.next().unwrap().parse().unwrap();
     let mode = args.next().unwrap();
-    let charge = match args.next().as_deref() {
-        Some("charge") => true,
-        None => false,
-        _ => panic!("expected charge or no opening flag"),
+    let opening = args.next();
+    let charge = opening.is_some();
+    let mid = match opening.as_deref() {
+        Some("MID1") => Some(1),
+        Some("MID2") => Some(2),
+        Some("charge") | None => None,
+        _ => panic!("expected charge, MID1, MID2 or no opening flag"),
     };
     assert!(
         args.next().is_none()
@@ -34,33 +39,46 @@ fn main() {
     assert!(if charge { bins == 1 } else { bins >= 2 });
     assert!(workers > 0 && (2..=u32::MAX as usize).contains(&groups));
 
-    let selected = elkardia::entries(
-        true,
-        &[
-            112281, 119139, 134032, 137004, 137003, 137002, 136451, 136735,
-        ],
-    );
-    assert_eq!(selected.len(), 70);
-    assert!(OMIT[1..].iter().all(|&id| selected.contains(&(id, 1))));
-    let builds = OMIT.map(|id| control(&selected, id));
-    let candidates = builds.each_ref().map(|build| Candidate {
-        build,
-        race: "blood_elf",
-        items: &GEAR,
-        full_plate: true,
-        weapons: [&MAIN, &OFF],
-        target: Armor::RAID_81.into(),
-        resolution: Resolution {
-            rage: Grid::Exact,
-            weapon_bins: bins,
-        },
-    });
-    let models = if charge {
-        Horizon::prepare_charge(&candidates, workers)
+    let (models, omissions) = if let Some(index) = mid {
+        let profiles = mid::controls(index);
+        let candidates = profiles
+            .iter()
+            .map(mid::Profile::candidate)
+            .collect::<Vec<_>>();
+        (
+            Horizon::prepare_slayer_charge(&candidates, workers).unwrap(),
+            mid::CONTROLS,
+        )
     } else {
-        Horizon::prepare_many(&candidates, workers)
-    }
-    .unwrap();
+        let selected = elkardia::entries(
+            true,
+            &[
+                112281, 119139, 134032, 137004, 137003, 137002, 136451, 136735,
+            ],
+        );
+        assert_eq!(selected.len(), 70);
+        assert!(OMIT[1..].iter().all(|&id| selected.contains(&(id, 1))));
+        let builds = OMIT.map(|id| control(&selected, id));
+        let candidates = builds.each_ref().map(|build| Candidate {
+            build,
+            race: "blood_elf",
+            items: &GEAR,
+            full_plate: true,
+            weapons: [&MAIN, &OFF],
+            target: Armor::RAID_81.into(),
+            resolution: Resolution {
+                rage: Grid::Exact,
+                weapon_bins: bins,
+            },
+        });
+        let models = if charge {
+            Horizon::prepare_charge(&candidates, workers)
+        } else {
+            Horizon::prepare_many(&candidates, workers)
+        }
+        .unwrap();
+        (models, OMIT)
+    };
     let (confirmation, counts, rows, refs, gains, pilot) = if mode != "fixed" {
         let goal = Precision {
             // Compare nominal allocation with a stricter planning target.
@@ -80,7 +98,7 @@ fn main() {
             goal.target_se_pp
         };
         assert_eq!(r.met, r.gains.iter().all(|g| g.standard_error_pp <= target));
-        assert_eq!(r.pilot_gains.len(), OMIT.len() - 1);
+        assert_eq!(r.pilot_gains.len(), omissions.len() - 1);
         (
             r.seeds,
             r.counts,
@@ -91,10 +109,10 @@ fn main() {
         )
     } else {
         let (rows, gains) = Horizon::compare(&models, DURATION_US, seed, groups, workers).unwrap();
-        let refs = vec![rows[0].dps; OMIT.len() - 1];
+        let refs = vec![rows[0].dps; omissions.len() - 1];
         (
-            vec![seed; OMIT.len()],
-            vec![groups; OMIT.len()],
+            vec![seed; omissions.len()],
+            vec![groups; omissions.len()],
             rows,
             refs,
             gains,
@@ -107,7 +125,7 @@ fn main() {
     );
     let standings = Horizon::standings(rows[0].dps, &gains, 5, 2.).unwrap();
     println!("omit,bins,mode,seed,groups,confirmation_seed,count,dps,se,reference_dps,gain_pct,gain_se_pp,pilot_se_pp,work,paired_dps,rank,contender");
-    for (i, omit) in OMIT.into_iter().enumerate() {
+    for (i, omit) in omissions.into_iter().enumerate() {
         let r = &rows[i];
         let rank = standings.iter().position(|v| v.index == i).unwrap() + 1;
         let standing = standings[rank - 1];

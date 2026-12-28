@@ -12,6 +12,8 @@ use retail_formulas::{
     SLOT_NAMES,
 };
 
+pub const CONTROLS: [u32; 6] = [0, 117385, 134032, 136735, 112271, 137472];
+
 const OMIT: [u32; 12] = [
     112224, 112267, 112275, 112284, 117383, 117406, 117407, 117417, 123770, 136074, 136076, 136449,
 ];
@@ -63,6 +65,14 @@ impl Profile {
             ..*self
         }
     }
+}
+
+pub fn controls(index: usize) -> Vec<Profile> {
+    let mut profiles = vec![profile(index)];
+    for &omit in &CONTROLS[1..] {
+        profiles.push(profiles[0].without(omit));
+    }
+    profiles
 }
 
 pub fn profile(index: usize) -> Profile {

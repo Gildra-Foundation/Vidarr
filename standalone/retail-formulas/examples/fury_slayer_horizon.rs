@@ -22,7 +22,7 @@ const HEADER: &str = concat!(
     "rampage_casts\todyn_casts\tfinal_interval_damage\tdecisions\t",
     "gushing_dps\trend_dps\tgushing_applications\trend_applications\twork"
 );
-const OMIT: [u32; 6] = [0, 117385, 134032, 136735, 112271, 137472];
+use mid::CONTROLS as OMIT;
 const FIXED: Pull = Pull {
     charge: true,
     off_hand_us: 50_000,
@@ -56,12 +56,11 @@ fn main() {
         _ => panic!("expected exact, fixed or charge"),
     }
 
-    let mut profiles = vec![mid::profile(index)];
-    if mode == "charge" {
-        for &omit in &OMIT[1..] {
-            profiles.push(profiles[0].without(omit));
-        }
-    }
+    let profiles = if mode == "charge" {
+        mid::controls(index)
+    } else {
+        vec![mid::profile(index)]
+    };
     let inputs: Vec<_> = profiles.iter().map(mid::Profile::candidate).collect();
     let models = if mode == "charge" {
         Horizon::prepare_slayer_charge(&inputs, workers)
