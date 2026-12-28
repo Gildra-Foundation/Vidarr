@@ -4,7 +4,7 @@ use retail_formulas::{
     fury::{
         equipped::ItemStats,
         priority::Branch,
-        rotation::{Grid, Resolution, Target},
+        rotation::{Grid, Resolution, Target, ThaneBonuses},
         Fury,
     },
     stock::Weapon,
@@ -44,6 +44,7 @@ fn main() {
     let mut snap = false;
     let mut passives = false;
     let mut burst_passives = false;
+    let mut shared = false;
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
         match arg.as_str() {
@@ -58,10 +59,11 @@ fn main() {
             "--snap" => snap = true,
             "--passives" => passives = true,
             "--burst-passives" => burst_passives = true,
+            "--shared" => shared = true,
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast, --snap, --passives, --burst-passives or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast, --snap, --passives, --burst-passives, --shared or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
@@ -84,6 +86,10 @@ fn main() {
     assert!(
         !cooldowns || !(heroes || sudden || demise),
         "--cooldowns allows only --slayer-only, --execute and --bins=N"
+    );
+    assert!(
+        !shared || (snap || passives || burst_passives),
+        "--shared requires --snap, --passives or --burst-passives"
     );
     blast = thane_series > 0;
     snap |= burst_passives;
@@ -218,6 +224,9 @@ fn main() {
             ratings,
             ..Default::default()
         }];
+        // The profile, weapons, phase and resolution are fixed inside
+        // this batch. The remaining key includes all feedback talents.
+        let mut solutions = std::collections::BTreeMap::new();
         for (&(name, branch, recklessness, avatar, thunder), &(mountain, conductivity)) in variants
             .iter()
             .flat_map(|v| bonuses.iter().map(move |b| (v, b)))
@@ -227,10 +236,10 @@ fn main() {
             }
             let start = std::time::Instant::now();
             let mut active = entries.to_vec();
-            if mountain {
+            if mountain && !shared {
                 active.push((117405, 1));
             }
-            if conductivity {
+            if conductivity && !shared {
                 active.push((136069, 1));
             }
             let thunder_blast = thunder != Thunder::None;
@@ -241,7 +250,7 @@ fn main() {
             if thunder_blast {
                 active.push((117382, 1));
             }
-            if flashing {
+            if flashing && !shared {
                 active.push((117394, 1));
             }
             if abandon {
@@ -270,26 +279,42 @@ fn main() {
             if demise {
                 active.push((117385, 1));
             }
-            let fury = Fury::new(&active).unwrap();
-            let r = fury
-                .rotation(
+            let target = Target {
+                armor: Armor::RAID_90,
+                health_pct: if execute { 15. } else { 100. },
+            };
+            let resolution = Resolution {
+                rage: grid,
+                weapon_bins,
+            };
+            let fresh = !shared || !solutions.contains_key(&active);
+            let r = if shared {
+                let solution = solutions.entry(active).or_insert_with_key(|build| {
+                    Fury::new(build)
+                        .unwrap()
+                        .thane_damage(race, &items, false, [&main, &off], target, resolution)
+                        .unwrap_or_else(|e| panic!("{profile}/{name}: {e:?}"))
+                });
+                solution.rates(ThaneBonuses {
+                    strength_of_the_mountain: mountain,
+                    conductivity,
+                    flashing_skies: flashing,
+                })
+            } else {
+                Fury::new(&active).unwrap().rotation(
                     branch,
                     race,
                     &items,
                     false,
                     [&main, &off],
-                    Target {
-                        armor: Armor::RAID_90,
-                        health_pct: if execute { 15. } else { 100. },
-                    },
-                    Resolution {
-                        rage: grid,
-                        weapon_bins,
-                    },
+                    target,
+                    resolution,
                 )
-                .unwrap_or_else(|e| panic!("{profile}/{name}: {e:?}"));
+            }
+            .unwrap_or_else(|e| panic!("{profile}/{name}: {e:?}"));
             eprintln!(
-                "{profile} {name} {:.3} ms",
+                "{profile} {name} {} {:.6} ms",
+                if fresh { "solve" } else { "reuse" },
                 start.elapsed().as_secs_f64() * 1000.
             );
             let bonus_values = if passives {
