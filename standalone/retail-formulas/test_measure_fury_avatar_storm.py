@@ -9,8 +9,10 @@ import unittest
 from unittest.mock import patch
 
 import measure_fury_avatar_storm as measure
+import measure_fury_avatar_storm_full as full
 import measure_fury_cooldowns as study
 import verify_fury_avatar_storm as verify
+import verify_fury_avatar_storm_full as verify_full
 import verify_fury_blast as blast
 import verify_fury_rotation as base
 from test_check_rotation_report import write
@@ -56,6 +58,12 @@ def forecasts(health):
                 )
             )
     return result
+
+
+def full_forecasts(health):
+    return [
+        dict(row, improved_raging_blow=1, wrath_and_fury=1) for row in forecasts(health)
+    ]
 
 
 def fixture(profile, control, clip=False):
@@ -109,8 +117,16 @@ class AvatarStorm(unittest.TestCase):
                 ctl = verify.Control(health, cap, active)
                 text = verify.actor("low", branch, ctl)
                 self.assertIn("112205:1", text)
+                full_ctl = verify_full.Control(health, cap, active)
                 for profile in base.PROFILES:
                     actor = verify.actor(profile, branch, ctl)
+                    full_actor = verify_full.actor(profile, branch, full_ctl)
+                    self.assertIn("/112259:1/", full_actor)
+                    self.assertIn("/112255:1/", full_actor)
+                    self.assertEqual(
+                        full_actor.replace("/112259:1", "").replace("/112255:1", ""),
+                        actor,
+                    )
                     self.assertIn(
                         "spec_talents=112261:1/112265:1/112277:1/112268:1/"
                         "112299:2/112272:1/119112:1/112285:1\n",
@@ -138,16 +154,15 @@ class AvatarStorm(unittest.TestCase):
                 changed = source[:280] + "110100" + source[281:]
                 if active:
                     changed = changed[:345] + "1100" + changed[346:]
-                # Reject the previous control even if the rest of the
-                # report has the same profile, APL and talent selection.
+                # The two series use identical profiles and APLs but must
+                # reject each other's specialization talent signatures.
                 report = fixture("low", ctl)
                 original = changed.ljust((len(changed) + 5) // 6 * 6, "0")
-                report["sim"]["players"][0]["talents"] = "".join(
-                    alphabet[int(original[i : i + 6][::-1], 2)]
-                    for i in range(0, len(original), 6)
-                )
+                self.assertEqual(bits(full_ctl.talents), original)
                 with self.assertRaisesRegex(ValueError, "talents"):
-                    verify.reference(report, "low", branch, ctl)
+                    verify_full.reference(report, "low", branch, full_ctl)
+                with self.assertRaisesRegex(ValueError, "talents"):
+                    verify.reference(fixture("low", full_ctl), "low", branch, ctl)
                 # Full nodes 90390 (112259) and 90387 (112255) are now
                 # absent. Drop from right to left to preserve bit indices.
                 for bit in (239, 234):
@@ -221,42 +236,60 @@ class AvatarStorm(unittest.TestCase):
                     list(measure.compare(self.folder, "unused"))
                 native.assert_not_called()
 
-    def test_full_talent_schema_is_rejected(self):
+    def test_talent_flags_and_separate_schemas(self):
         self.folder.mkdir()
-        for health, filename in measure.SERIES.files.items():
-            write(
-                self.folder / filename,
-                [
-                    dict(row, improved_raging_blow=1, wrath_and_fury=1)
-                    for row in forecasts(health)
-                ],
-            )
-        with self.assertRaises(ValueError):
-            measure.predictions(self.folder)
+        for series, wrong in ((measure, full_forecasts), (full, forecasts)):
+            for health, filename in series.SERIES.files.items():
+                write(self.folder / filename, wrong(health))
+            with self.assertRaises(ValueError):
+                series.predictions(self.folder)
+
+        write(self.folder / "avatar-storm-full-100.csv", full_forecasts(100))
+        for flag in (
+            "improved_raging_blow",
+            "wrath_and_fury",
+            "flashing_skies",
+            "avatar",
+        ):
+            rows = full_forecasts(15)
+            rows[-1][flag] = 0
+            write(self.folder / "avatar-storm-full-15.csv", rows)
+            with self.subTest(flag=flag), patch.object(base, "native") as native:
+                with self.assertRaisesRegex(ValueError, flag):
+                    list(full.compare(self.folder, "unused"))
+                native.assert_not_called()
 
     def test_frozen_predictions_and_offline_audit(self):
+        self.check_study(measure, verify, forecasts, "avatar-storm")
+
+    def test_full_predictions_and_offline_audit(self):
+        self.check_study(full, verify_full, full_forecasts, "avatar-storm-full")
+
+    def check_study(self, series, adapter, make_forecasts, name):
         commands = []
         reports = {
-            verify.actor(p, b, verify.Control(h, cap, active)): fixture(
-                p, verify.Control(h, cap, active)
+            adapter.actor(p, b, adapter.Control(h, cap, active)): fixture(
+                p, adapter.Control(h, cap, active)
             )
             for h in study.cd.HEALTH
             for p in base.PROFILES
-            for b, cap, active in verify.MODES
+            for b, cap, active in adapter.MODES
         }
 
         def fake(command, path):
             commands.append(command)
             if command[0] == "model":
-                write(path, forecasts(15 if "--execute" in command else 100))
+                write(path, make_forecasts(15 if "--execute" in command else 100))
             else:
-                self.assertEqual(command[2].name, "measure_fury_avatar_storm.py")
+                self.assertEqual(
+                    command[2].name, "measure_fury_" + name.replace("-", "_") + ".py"
+                )
                 with patch.object(
                     base,
                     "native",
                     side_effect=lambda binary, actor, n, seconds: reports.pop(actor),
                 ), patch.object(base, "verify_binary"):
-                    write(path, list(measure.compare(self.folder, "simc")))
+                    write(path, list(series.compare(self.folder, "simc")))
             return dict(
                 file=path.name,
                 seconds=0.1,
@@ -265,22 +298,22 @@ class AvatarStorm(unittest.TestCase):
             )
 
         with patch.object(study, "measure", side_effect=fake):
-            measure.run("model", self.folder, "simc")
+            series.run("model", self.folder, "simc")
         self.assertEqual(
             commands[:2],
             [
-                ["model", "5", "--avatar-storm"],
-                ["model", "5", "--avatar-storm", "--execute"],
+                ["model", "5", f"--{name}"],
+                ["model", "5", f"--{name}", "--execute"],
             ],
         )
         self.assertFalse(reports)
-        records, cases = measure.audit(self.folder)
+        records, cases = series.audit(self.folder)
         self.assertEqual(len(cases), 8)
-        self.assertEqual(len(list(measure.gains(cases))), 4)
+        self.assertEqual(len(list(series.gains(cases))), 4)
         with redirect_stdout(io.StringIO()) as out:
-            measure.show(records, cases)
+            series.show(records, cases)
         self.assertIn("Avatar of the Storm", out.getvalue())
-        path = self.folder / "avatar-storm-reference.csv"
+        path = self.folder / f"{name}-reference.csv"
         rows = read(path)
         manifest = self.folder / "measurements.csv"
         records = read(manifest)
@@ -297,7 +330,7 @@ class AvatarStorm(unittest.TestCase):
             records[-1]["sha256"] = sha256(path.read_bytes()).hexdigest()
             write(manifest, records)
             with self.subTest(change=change), self.assertRaises(ValueError):
-                measure.audit(self.folder)
+                series.audit(self.folder)
 
 
 if __name__ == "__main__":
