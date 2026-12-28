@@ -123,6 +123,7 @@ fn compare_all(actual: &RotationRates, full: RotationRates, additions: &[u32]) {
         dps,
         recklessness_per_second,
         avatar_per_second,
+        avatar_extensions_per_second,
         recklessness_uptime,
         avatar_uptime,
         overlap,
@@ -255,4 +256,32 @@ fn snap_excludes_flashing_but_allows_passives_during_reckless_abandon() {
     assert!(both.recklessness_uptime > 0. && both.recklessness_uptime < 1.);
     assert!(both.bloodbath_dps > 0. && both.bloodbath_dot_dps > 0.);
     assert!(both.lightning_dps > 0.);
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "conditional Avatar products for release builds"
+)]
+fn damage_only_variants_keep_the_extended_avatar_distribution() {
+    // At 0% haste the extension and the nominal deadline are exact
+    // multiples of the time grid. Flashing Skies adds a bolt, never a
+    // second refresh. Neither damage passive changes this conditional law.
+    let mut case = Case::new(&[112285, 136070, 136068, 117389]);
+    case.items[0].ratings[1] = 0.;
+    let solution = case.prepare().unwrap();
+    let base = solution.rates(ThaneBonuses::default()).unwrap();
+    let all = case.compare(&solution, &[117394, 117405, 136069]);
+    assert!(all.avatar_extensions_per_second > 0.);
+    assert_eq!(
+        all.avatar_extensions_per_second,
+        base.avatar_extensions_per_second
+    );
+    assert_eq!(all.avatar_uptime, base.avatar_uptime);
+    assert!(
+        (all.lightning_per_second - base.lightning_per_second - base.blast_per_second).abs()
+            < 1e-12
+    );
+    assert!(all.lightning_dps > base.lightning_dps);
+    assert!(all.bloodthirst_dps > base.bloodthirst_dps);
 }

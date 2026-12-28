@@ -238,11 +238,28 @@ class Inventory(unittest.TestCase):
         self.assertIn("112281", by_entry[118833]["rotation_scope"])
         self.assertIn("lightning_dps", by_entry[117394]["rotation_scope"])
         surge = by_entry[136070]
-        self.assertEqual((surge["spell"], surge["rotation_admission"]), (275336, "thane"))
+        self.assertEqual(
+            (surge["spell"], surge["rotation_admission"]), (275336, "thane")
+        )
         self.assertFalse(surge["rotation_reward"])
         for token in ("112285", "112205", "117400", "thunder_wait_rounding"):
             self.assertIn(token, surge["rotation_scope"])
-        for entry in (117402, 117404, 136068):
+        capacitance = by_entry[136068]
+        self.assertEqual(
+            (capacitance["spell"], capacitance["rotation_admission"]),
+            (1270724, "thane"),
+        )
+        self.assertFalse(capacitance["rotation_reward"])
+        for token in (
+            "112285",
+            "112205",
+            "117382",
+            "117400",
+            "136070",
+            "avatar_extensions_per_s",
+        ):
+            self.assertIn(token, capacitance["rotation_scope"])
+        for entry in (117402, 117404):
             self.assertFalse(by_entry[entry]["rotation_admission"])
 
     def test_thane_damage_and_neutral_passives_have_explicit_limits(self):
@@ -274,8 +291,8 @@ class Inventory(unittest.TestCase):
 
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 58)
-        self.assertEqual(len({r["entry"] for r in admitted}), 50)
+        self.assertEqual(len(admitted), 59)
+        self.assertEqual(len({r["entry"] for r in admitted}), 51)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -410,6 +427,7 @@ fn main() {
                 (Branch::Slayer, 117385) => &[117411, 112301],
                 (Branch::Thane, 117389 | 117413 | 118834 | 117405 | 136069
                     | 117397 | 117414 | 118835 | 117395 | 118836) => &[117400],
+                (Branch::Thane, 136068) => &[117400, 112205, 112285, 117382],
                 (Branch::Thane, 136070) => &[117400, 112205, 112285],
                 (Branch::Thane, 117382) => &[117400, 112205],
                 (Branch::Thane, 117394) => &[117382, 117400, 112205],

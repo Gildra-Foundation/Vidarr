@@ -21,7 +21,7 @@ pub(super) struct Usage {
     pub bleed: f64,
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Eq, PartialEq, Hash)]
 struct Mode {
     current: usize,
     activation: Rage,
@@ -38,6 +38,7 @@ pub(super) fn balance(
 ) -> Result<(Rates<TERMS>, Usage), Failure> {
     let mut snap = false;
     let mut timer = 0;
+    let mut extra = 0;
     let mut grant = Rage::default();
     let mut durations = [0; 2];
     let mut cuts = Vec::new();
@@ -54,6 +55,7 @@ pub(super) fn balance(
             return Err(Error::Entry.into());
         }
         snap |= cast.snap_induction;
+        extra += cast.blast_extension_ms * 1000;
         grant = Rage::from_points(grant.points() + cast.rage.points())?;
         timer = cast.cooldown_ms * 1000;
         durations[i] = cast.duration_ms * 1000;
@@ -201,17 +203,75 @@ pub(super) fn balance(
         }
         Ok(outcomes)
     };
-    let (rates, seconds, [bleed, ticks]) = if let Some(periodic) = models[0].bleed {
-        let balance = cycle::balance(
+    let balance = if extra != 0 {
+        // Count only extensions during this Avatar. The phase index is
+        // common to the entire probability vector. For an extension
+        // count k its deadline is duration + k * extra. All positions
+        // outside a boundary region reuse the same transition law.
+        let [reck, avatar] = durations;
+        if extra < unit || avatar <= reck || avatar - reck <= max_delay * unit / divisor {
+            return Err(Error::Entry.into());
+        }
+        let active = models
+            .iter()
+            .position(|m| m.avatar && !m.recklessness)
+            .ok_or(Error::Entry)?;
+        let base: Vec<_> = bands
+            .iter()
+            .flat_map(|b| std::iter::repeat_n(b.mode, b.power))
+            .collect();
+        let select = |s: State, j: usize| {
+            let time = (j as u64 * unit + divisor / 2) / divisor;
+            if j == 0 || time < reck {
+                return base[j];
+            }
+            let left = (avatar + u64::from(s.extensions) * extra).saturating_sub(time);
+            Mode {
+                current: if left > 0 { active } else { 0 },
+                activation: Rage::default(),
+                snap: false,
+                expiry: (left > 0
+                    && (left < 2_000_000 || left * divisor <= max_delay * unit + divisor))
+                    .then_some((0, left)),
+            }
+        };
+        let guarded = |s, m| {
+            let outcomes = law(s, m)?;
+            // Never drop a live residual buff at a renewal cut. Unsupported
+            // haste is rejected on actual reachability, not on mean uptime.
+            if outcomes
+                .first()
+                .is_some_and(|e| avatar + u64::from(e.next.extensions) * extra > timer)
+            {
+                return Err(Failure::UnsupportedHaste);
+            }
+            Ok(outcomes)
+        };
+        cycle::conditional(
+            &[State::default()],
+            base.len(),
+            unit,
+            divisor,
+            max_delay as usize,
+            select,
+            guarded,
+        )?
+    } else {
+        cycle::balance(
             &[State::default()],
             &bands,
             unit,
             divisor,
             max_delay as usize,
             law,
-        )?;
+        )?
+    };
+    let [bleed, ticks] = if let Some(periodic) = models[0].bleed {
         let reward = balance.observe(0u64, |s, m, r, d, left| {
-            let expiry = m.expiry.map(|(i, us)| (&models[i], us));
+            let expiry = m
+                .expiry
+                .map(|(i, us)| (&models[i], us))
+                .filter(|(after, _)| after.avatar || r[Reward::AvatarExtensions as usize] == 0.);
             models[m.current].bleed_reward(s, r, left, d * unit, divisor, expiry)
         })?;
         let expected = balance.rates.per_second[Reward::BloodbathPerSecond as usize]
@@ -219,29 +279,31 @@ pub(super) fn balance(
         if (reward[1] - expected).abs() > 1e-10 {
             return Err(crate::markov::Error::InvalidLaw.into());
         }
-        (balance.rates, balance.seconds, reward)
+        reward
     } else {
-        let (rates, seconds) = cycle::stationary(
-            &[State::default()],
-            &bands,
-            unit,
-            divisor,
-            max_delay as usize,
-            law,
-        )?;
-        (rates, seconds, [0., 0.])
+        [0., 0.]
     };
+    let rates = balance.rates;
+    let seconds = balance.seconds;
     if (rates.per_second[Reward::ActivationRage as usize] * seconds - grant.points()).abs() > 1e-8 {
         return Err(crate::markov::Error::InvalidLaw.into());
     }
     let [reck, avatar] = durations;
+    let avatar_up = avatar as f64 / 1e6 / seconds
+        + extra as f64 / 1e6 * rates.per_second[Reward::AvatarExtensions as usize];
+    // Integrating each rounded holding time independently has at most
+    // half a microsecond of error per decision.
+    if extra > 0 && (avatar_up - rates.per_second[Reward::ExtendedAvatarTime as usize]).abs() > 2e-6
+    {
+        return Err(crate::markov::Error::InvalidLaw.into());
+    }
     let usage = Usage {
         bleed,
         ticks,
         reck: f64::from(reck > 0) / seconds,
         avatar: f64::from(avatar > 0) / seconds,
         reck_up: reck as f64 / 1e6 / seconds,
-        avatar_up: avatar as f64 / 1e6 / seconds,
+        avatar_up,
         overlap: reck.min(avatar) as f64 / 1e6 / seconds,
     };
     Ok((rates, usage))

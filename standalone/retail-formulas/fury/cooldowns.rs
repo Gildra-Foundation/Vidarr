@@ -18,6 +18,8 @@ pub struct Cooldown {
     pub rage: Rage,
     /// Snap Induction grants one charge without resetting Thunder Clap.
     pub snap_induction: bool,
+    /// Added once by Thunder Blast while Avatar is already active.
+    pub blast_extension_ms: Ms,
 }
 
 impl Fury {
@@ -59,6 +61,7 @@ impl Fury {
             duration_ms,
             rage: Rage::from_points(points)?,
             snap_induction: false,
+            blast_extension_ms: 0,
         })
     }
 
@@ -106,10 +109,29 @@ impl Fury {
     /// sc_warrior.cpp:1810–1836,4044. Avatar of the Storm also grants
     /// Thunder Blast and resets Thunder Clap. Capacitance extends Avatar.
     pub fn avatar_cooldown(&self) -> Result<Cooldown, Error> {
-        if self.entry(117402).is_some() || self.entry(136068).is_some() {
+        if self.entry(117402).is_some() {
             return Err(Error::Entry);
         }
-        self.activation(112285, 107574, 2)
+        let mut cast = self.activation(112285, 107574, 2)?;
+        if let Some(cap) = self.entry(136068) {
+            if cap.talent().spell != 1270724
+                || [112205, 117400, 117382]
+                    .iter()
+                    .any(|id| self.entry(*id).is_none())
+            {
+                return Err(Error::Entry);
+            }
+            let effect = cap
+                .effects()
+                .find(|e| e.effect.index == 1 && e.effect.op == Op::Seconds)
+                .ok_or(Error::Entry)?;
+            let ms = effect.raw();
+            if !(1. ..cast.duration_ms as f64).contains(&ms) || ms.fract() != 0. {
+                return Err(Error::Entry);
+            }
+            cast.blast_extension_ms = ms as Ms;
+        }
+        Ok(cast)
     }
 }
 
@@ -164,6 +186,7 @@ mod tests {
                     duration_ms,
                     rage: Rage::default(),
                     snap_induction: false,
+                    blast_extension_ms: 0,
                 }
             );
             let haste = |index| {

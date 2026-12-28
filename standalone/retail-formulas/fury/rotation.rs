@@ -59,6 +59,7 @@ pub struct RotationRates {
     pub dps: f64,
     pub recklessness_per_second: f64,
     pub avatar_per_second: f64,
+    pub avatar_extensions_per_second: f64,
     pub recklessness_uptime: f64,
     pub avatar_uptime: f64,
     pub overlap: f64,
@@ -172,6 +173,8 @@ impl Grid {
 struct State {
     sd: Age,
     blast: blast::Stacks,
+    // Number of credited extensions in the active manual window.
+    extensions: u8,
     weapon_phase: u8,
     rage: Rage,
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
@@ -188,6 +191,7 @@ struct Model {
     replaced: bool,
     recklessness: bool,
     avatar: bool,
+    capacitance: bool,
     rampage_delay: [u64; 4],
     sd: Option<Renewal>,
     execute_health: bool,
@@ -242,6 +246,8 @@ enum Reward {
     EnrageUptime,
     IdleFraction,
     ThunderWaitRounding,
+    AvatarExtensions,
+    ExtendedAvatarTime,
     Generated,
     Spent,
     Refunded,
@@ -632,6 +638,12 @@ impl Model {
         expiry: Option<(&Self, u64)>,
     ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
         let action = self.choose_in_window(s, expiry)?;
+        // APL 89 sees the old deadline. sc_warrior.cpp:4036–4045
+        // extends once per Blast, irrespective of how many bolts fire.
+        // The extra duration exceeds one GCD, so this row cannot cross
+        // the extended Avatar deadline. Recklessness can still expire.
+        let extends = self.capacitance && self.avatar && action == Some(Action::ThunderBlast);
+        let expiry = expiry.filter(|(other, _)| !extends || other.avatar);
         let t = &self.strikes;
         let zero = Rage::default();
         let (index, grant, spend) = match action {
@@ -724,6 +736,16 @@ impl Model {
         };
         let clap = clock.advance(clap, delta);
         let micros = self.elapsed(delta);
+        let avatar_left = expiry
+            .filter(|(other, _)| !other.avatar)
+            .map_or(u64::MAX, |(_, us)| us);
+        let extensions = if self.capacitance && self.avatar && avatar_left >= micros {
+            s.extensions
+                .checked_add(u8::from(extends))
+                .ok_or(Error::Overflow)?
+        } else {
+            0
+        };
         let charges = self.charges(s, action, delta)?;
         let seconds = micros as f64 / 1e6;
         let bt = if matches!(action, Some(Action::Bloodthirst | Action::Bloodbath)) {
@@ -786,6 +808,10 @@ impl Model {
                 .ok_or(Error::Stats)?;
             let mut rewards = [0.; TERMS];
             rewards[Reward::WeaponDps as usize] = autos * self.physical;
+            if self.capacitance && self.avatar {
+                rewards[Reward::AvatarExtensions as usize] = f64::from(extends);
+                rewards[Reward::ExtendedAvatarTime as usize] = avatar_left.min(micros) as f64 / 1e6;
+            }
             if let Some((damage, count)) = index {
                 rewards[damage as usize] = if action == Some(Action::ThunderBlast) {
                     rewards[Reward::BlastLightningPerSecond as usize] = f64::from(effect.bolts);
@@ -852,6 +878,7 @@ impl Model {
                                 next: State {
                                     sd: outcome.next,
                                     blast: b.next,
+                                    extensions,
                                     weapon_phase,
                                     rage,
                                     bt: bt.saturating_sub(delta),
@@ -937,6 +964,10 @@ impl Fury {
             && [112205, 117400, 117382]
                 .iter()
                 .all(|id| self.entry(*id).is_some());
+        let capacitance = self.entry(136068).is_some();
+        if capacitance && (!blast_selected || self.entry(112285).is_none()) {
+            return Err(Failure::UnsupportedTalent(136068));
+        }
         for entry in &self.0 {
             match entry.talent().entry {
                 112182 | 112185 | 112216 | 112233 | 112235 | 112240 | 112245 | 112248 | 112255
@@ -970,6 +1001,7 @@ impl Fury {
                 {
                     ()
                 }
+                136068 if capacitance => (),
                 117382 if blast_selected => (),
                 117394 if blast_selected && self.entry(118833).is_none() => (),
                 118833
@@ -1156,6 +1188,7 @@ impl Fury {
                 })
                 .transpose()?;
             Ok(Model {
+                capacitance,
                 thunder_clock: thunder_clock::Clock::new(&strikes, clap.as_ref(), blast.as_ref())?,
                 bleed,
                 replaced,
@@ -1286,6 +1319,7 @@ impl Fury {
             bloodbath_ticks_per_second: usage.ticks,
             recklessness_per_second: usage.reck,
             avatar_per_second: usage.avatar,
+            avatar_extensions_per_second: r.per_second[Reward::AvatarExtensions as usize],
             recklessness_uptime: usage.reck_up,
             avatar_uptime: usage.avatar_up,
             overlap: usage.overlap,

@@ -258,6 +258,7 @@ pub(crate) struct Balance<S, M, const N: usize> {
 /// The origins specify possible states at the first activation. Check
 /// uniqueness on their full forward closure under the renewal product.
 /// Each row must have a fixed holding time on the specified lattice.
+#[cfg(test)]
 pub(crate) fn stationary<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usize>(
     origins: &[S],
     bands: &[Band<M>],
