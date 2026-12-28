@@ -11,6 +11,7 @@ pub(crate) mod marked;
 pub(crate) mod feedback;
 pub(crate) mod cycle;
 mod mixing;
+pub(crate) mod rolling;
 
 pub struct Outcome<S, const N: usize> {
     pub next: S,
