@@ -1,0 +1,3 @@
+series,mode,health,variant,error
+matrix,extended,100,base,TooManyStates
+matrix,extended,15,base,TooManyStates
