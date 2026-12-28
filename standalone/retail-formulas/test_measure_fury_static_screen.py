@@ -1,0 +1,56 @@
+import unittest
+
+from measure_fury_static_screen import FIXTURE, eligible, read, thresholds
+
+
+class StaticScreen(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.carts = eligible()
+        cls.data = (FIXTURE.parent / "pick1.tsv").read_bytes()
+
+    def test_controls_cannot_be_substituted_for_predictions(self):
+        phases = read(self.data, self.carts)
+        self.assertEqual(list(phases), ["static", "pick"])
+        self.assertEqual(len(phases["static"]), 5)
+        self.assertEqual(set(phases["pick"]), set(phases["static"]) | {0})
+        lines = self.data.decode().splitlines()
+        for i, k, replacement in [
+            (2, 7, "500"),
+            (2, 6, "nan"),
+            (2, 4, "0"),
+            (2, 5, "1"),
+            (7, 9, "-300"),
+            (7, 10, "100"),
+            (7, 11, "0"),
+            (7, 6, "3"),
+        ]:
+            fields = lines[i].split("\t")
+            fields[k] = replacement
+            bad = lines.copy()
+            bad[i] = "\t".join(fields)
+            with self.subTest(row=i, field=k), self.assertRaises(ValueError):
+                read("\n".join(bad).encode(), self.carts)
+
+    def test_coverage_cannot_be_inflated_by_repeated_lots(self):
+        lines = self.data.splitlines(keepends=True)
+        for bad in [
+            self.data + lines[-1],
+            b"".join(lines[:3] + lines[4:]),
+            self.data.replace(b"10537", b"18648", 1),
+        ]:
+            with self.assertRaises(ValueError):
+                read(bad, self.carts)
+
+    def test_tied_prices_enter_at_once_and_a_missed_winner_is_counted(self):
+        carts = [(price, 0, i) for i, price in enumerate([0, 5, 5, 10, 10, 10, 11])]
+
+        def ranking(order):
+            return {k: {"rank": i + 1} for i, k in enumerate(order)}
+
+        formula = ranking([1, 2, 3, 4, 0, 5, 6])
+        full = ranking([6, 2, 1, 3, 4, 0, 5])
+        self.assertEqual(
+            thresholds(carts, formula, full),
+            (4, 3, 1, [(0, 0, 0), (5, 1, 2), (11, 1, 6)]),
+        )
