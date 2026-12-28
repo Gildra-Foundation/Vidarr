@@ -86,9 +86,11 @@ struct View<'a> {
     slayer: &'a Slayer,
     hp: Health,
     brutal_window: u32,
+    alternative: Option<&'a Horizon>,
+    fierce: super::DirectBuff,
 }
 
-// The ordinary build keeps just the common damage accumulator.
+#[derive(Clone, Copy)]
 enum Direct {
     White,
     Rampage,
@@ -108,10 +110,21 @@ impl Reward {
     }
 
     #[inline]
-    fn hit(&mut self, _source: Direct, amount: f64) {
+    fn hit(&mut self, source: Direct, amount: f64) {
+        self.hit_both(source, amount, amount);
+    }
+
+    #[inline]
+    fn hit_both(&mut self, _source: Direct, amount: f64, other: f64) {
         self.damage += amount;
+        self.alternative.damage += other;
         #[cfg(feature = "slayer-audit")]
         {
+            match _source {
+                Direct::Blow => self.alternative.blow += other,
+                Direct::Blood => self.alternative.blood += other,
+                _ => (),
+            }
             let a = &mut self.audit;
             let part = match _source {
                 Direct::White => &mut a.white,
@@ -223,6 +236,8 @@ impl Law {
             law: self,
             slayer,
             brutal_window: slayer.brutal.thirds,
+            alternative: None,
+            fierce: slayer.fierce,
             hp,
         })
     }
@@ -233,14 +248,22 @@ impl Law {
         hp: Health,
         rng: &mut Stream,
         brutal_window: u32,
+        alternative: Option<&Horizon>,
     ) -> Result<Reward, Failure> {
         let mut view = self.view(h, hp)?;
         // A shared draw can represent a Cyclone user and a Brutal user.
         view.brutal_window = brutal_window;
+        view.alternative = alternative;
+        if let Some(other) = alternative {
+            if other.fierce() {
+                view.fierce = other.slayer.as_ref().ok_or(Error::Entry)?.fierce;
+            }
+        }
         let mut draw = Some(Ticket(rng.uniform()));
         let mut x = Point::default();
         view.open(self.off_us, &mut draw, |p, _| x = p)?;
         let mut r = view.initial(self.off_us);
+        r.alternative.damage = r.damage;
         while x.elapsed < hp.length() {
             let mut draw = Some(Ticket(rng.uniform()));
             let start = x.elapsed;
@@ -250,6 +273,17 @@ impl Law {
                 }
                 x = y;
                 r.add(amount, q);
+                if alternative.is_some() {
+                    let a = amount.alternative;
+                    r.alternative.damage += a.damage;
+                    r.alternative.unhinged += a.unhinged;
+                    r.alternative.final_damage += a.final_damage;
+                    #[cfg(feature = "slayer-audit")]
+                    {
+                        r.alternative.blow += a.blow;
+                        r.alternative.blood += a.blood;
+                    }
+                }
                 Ok(())
             })?;
             if x.elapsed <= start || x.elapsed > hp.length() {
@@ -368,7 +402,10 @@ impl Point {
 
 impl<'a> View<'a> {
     fn phases(&self, x: &Point) -> &'a Phases {
-        let t = &self.h.phases[self.h.map[self.hp.index(x.elapsed)]];
+        self.phases_for(self.h, x)
+    }
+    fn phases_for(&self, h: &'a Horizon, x: &Point) -> &'a Phases {
+        let t = &h.phases[h.map[self.hp.index(x.elapsed)]];
         t.stacks
             .as_ref()
             .map_or(&t.phases, |s| s.level(&t.phases, x.auras.berserk()))

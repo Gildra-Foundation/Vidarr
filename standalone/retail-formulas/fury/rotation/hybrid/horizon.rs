@@ -114,8 +114,22 @@ struct Cursor {
     s: State,
 }
 
+/// Second direct total when both choices of node 94787 are requested.
+/// Keep the original addition order even for the final partial interval.
+#[derive(Clone, Copy, Default)]
+struct Alternative {
+    damage: f64,
+    unhinged: f64,
+    final_damage: f64,
+    #[cfg(feature = "slayer-audit")]
+    blood: f64,
+    #[cfg(feature = "slayer-audit")]
+    blow: f64,
+}
+
 #[derive(Clone, Copy, Default)]
 struct Reward {
+    alternative: Alternative,
     #[cfg(feature = "slayer-audit")]
     audit: audit::Audit,
     // Keep passive Rend separate until the requested output is known.

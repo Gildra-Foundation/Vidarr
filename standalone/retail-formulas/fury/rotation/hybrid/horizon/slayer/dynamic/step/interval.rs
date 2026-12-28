@@ -134,16 +134,22 @@ impl View<'_> {
                 }
                 // Cyclone and Rend are passive outputs shared by multiple
                 // builds. Reward::passives adds those exactly once later.
-                r.damage += r.slayer
-                    + r.executioner
-                    + r.unhinged
-                    + r.bladestorm
-                    + r.bolt
-                    + r.reap
-                    + r.gushing
-                    + r.odyn
-                    + r.wounds
-                    + r.bath;
+                let rest = |unhinged| {
+                    r.slayer
+                        + r.executioner
+                        + unhinged
+                        + r.bladestorm
+                        + r.bolt
+                        + r.reap
+                        + r.gushing
+                        + r.odyn
+                        + r.wounds
+                        + r.bath
+                };
+                r.damage += rest(r.unhinged);
+                if self.alternative.is_some() {
+                    r.alternative.damage += rest(r.alternative.unhinged);
+                }
                 if x.elapsed == self.hp.length() {
                     // Empty pull. Effective gains = spending plus terminal balance.
                     #[cfg(feature = "slayer-audit")]
@@ -151,6 +157,7 @@ impl View<'_> {
                         r.audit.rage += x.s.rage.points();
                     }
                     r.final_damage = r.damage;
+                    r.alternative.final_damage = r.alternative.damage;
                     r.final_blade = r.bladestorm;
                     r.final_brutal = r.brutal;
                     r.final_rend = r.rend;

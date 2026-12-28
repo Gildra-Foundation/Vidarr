@@ -222,3 +222,39 @@ fn bloodcraze_refreshes_one_stack_per_blow_including_at_cap() {
         }
     }
 }
+
+#[test]
+fn both_strike_choices_share_without_changing_a_single_damage_total() {
+    let build = |choice, passive, rend: bool| {
+        let mut ids = vec![
+            choice, passive, 112284, 112281, 119139, 112274, 112271, 136074, 112224, 112275, 136076,
+        ];
+        if rend {
+            ids.push(137472);
+        }
+        let mut m = model(&ids);
+        m.set_slayer_timing(SlayerTiming::M70).unwrap();
+        m
+    };
+    let mut list = [
+        build(123770, 117383, false),
+        build(117384, 123409, false),
+        build(123770, 123409, true),
+        build(117384, 117383, true),
+    ];
+    let run = |m: &[Horizon], workers| {
+        Horizon::compare(m, 27_123_456, 5131, 128, workers)
+            .unwrap()
+            .0
+    };
+    let mut expected = list.each_ref().map(|m| run(std::slice::from_ref(m), 1)[0]);
+    assert!(expected[0].unhinged_dps > 0.);
+    assert!(expected[1].unhinged_dps > expected[0].unhinged_dps);
+    for _ in 0..4 {
+        assert!(list.iter().all(|m| m.share(&list[0]) == Some(1.)));
+        assert_eq!(run(&list, 3), expected);
+        assert_eq!(run(&list[..2], 1), expected[..2]);
+        list.rotate_left(1);
+        expected.rotate_left(1);
+    }
+}

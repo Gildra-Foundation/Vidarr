@@ -358,16 +358,22 @@ struct Output {
     rend: bool,
     cyclone: f64,
     brutal: DirectBuff,
+    fierce: bool,
 }
 
 struct Law<'a> {
     count: usize,
     model: &'a Horizon,
     brutal_window: u32,
+    alternative: Option<&'a Horizon>,
     outputs: Vec<Output>,
 }
 
 impl Horizon {
+    pub(super) fn fierce(&self) -> bool {
+        self.slayer.as_ref().is_some_and(|s| s.fierce.thirds > 0)
+    }
+
     /// Solve the forward Kolmogorov recurrence for the given discrete
     /// model. Never discard small branches or return partial estimates.
     pub fn exact(&self, duration_us: u64, limit: usize) -> Result<Forecast, Failure> {
@@ -483,10 +489,11 @@ impl Horizon {
         seed: u64,
         group: usize,
         brutal_window: u32,
+        alternative: Option<&Horizon>,
     ) -> Result<Reward, Failure> {
         let mut rng = Stream::new(seed, group);
         if let Some(v) = &self.variable {
-            return v.sample(self, health, &mut rng, brutal_window);
+            return v.sample(self, health, &mut rng, brutal_window, alternative);
         }
         let mut clock = Clock {
             health,
@@ -593,12 +600,18 @@ impl Horizon {
             let rend = model.slayer.as_ref().is_some_and(|s| s.rend());
             let cyclone = model.slayer.as_ref().map_or(1., |s| s.cyclone);
             let brutal = model.slayer.as_ref().map(|s| s.brutal).unwrap_or_default();
+            let fierce = model.fierce();
             if let Some((j, q)) = by_key.find_or_insert(&model.phases[0].key, laws.len(), |j| {
                 laws[j].model.share(model)
             }) {
                 let law = &mut laws[j];
                 law.count = law.count.max(counts[i]);
                 law.brutal_window = law.brutal_window.max(brutal.thirds);
+                if law.model.fierce() != fierce {
+                    // Switching the representative to the Rend user also
+                    // switches which direct rewards belong to the other side.
+                    law.alternative = Some(if rend { law.model } else { model });
+                }
                 if rend {
                     // Compute the superset even when the first or
                     // longest recipient omits Storm of Blood.
@@ -610,6 +623,7 @@ impl Horizon {
                     rend,
                     cyclone,
                     brutal,
+                    fierce,
                 });
                 continue;
             }
@@ -617,12 +631,14 @@ impl Horizon {
                 count: counts[i],
                 model,
                 brutal_window: brutal.thirds,
+                alternative: None,
                 outputs: vec![Output {
                     index: i,
                     bolts: 1.,
                     rend,
                     cyclone,
                     brutal,
+                    fierce,
                 }],
             });
         }
@@ -666,7 +682,8 @@ impl Horizon {
             workers,
             |i| {
                 let (law, group) = locate(i);
-                law.model.sample(clock, seed, group, law.brutal_window)
+                law.model
+                    .sample(clock, seed, group, law.brutal_window, law.alternative)
             },
             |i, r| {
                 let (law, group) = locate(i);
@@ -677,12 +694,24 @@ impl Horizon {
                     rend,
                     cyclone,
                     brutal,
+                    fierce,
                 } in &law.outputs
                 {
                     if group >= counts[index] {
                         continue;
                     }
-                    let mut sample = r.passives(rend, cyclone, brutal);
+                    let mut sample = r;
+                    if fierce != law.model.fierce() {
+                        sample.damage = r.alternative.damage;
+                        sample.final_damage = r.alternative.final_damage;
+                        sample.unhinged = r.alternative.unhinged;
+                        #[cfg(feature = "slayer-audit")]
+                        {
+                            sample.audit.blow = r.alternative.blow;
+                            sample.audit.blood = r.alternative.blood;
+                        }
+                    }
+                    sample = sample.passives(rend, cyclone, brutal);
                     sample.damage += sample.lightning * (q - 1.);
                     sample.lightning *= q;
                     sample.final_damage += sample.final_lightning * (q - 1.);

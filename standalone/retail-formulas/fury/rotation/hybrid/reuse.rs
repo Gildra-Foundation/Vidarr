@@ -42,6 +42,13 @@ impl Key {
                 && !utility::slayer_utility(id)
                 && !utility::inactive_on_list(id, stance, blade)
         });
+        // These alternatives use the same crit and reset outcomes. The
+        // variable solver evaluates both direct rewards in their original
+        // order. The fixed solver rejects Fierce before reaching this key.
+        if let Some(slot) = self.talents.iter_mut().find(|t| t.0 == 117384) {
+            slot.0 = 123770;
+            self.talents.sort_unstable();
+        }
         self
     }
 

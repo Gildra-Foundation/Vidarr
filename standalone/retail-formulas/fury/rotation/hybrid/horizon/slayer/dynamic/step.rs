@@ -247,31 +247,54 @@ impl View<'_> {
         let speed = self.law.speed(&lane.x);
         let effects = m.effects(lane.x.s, Some(a), None)?;
         let blood = matches!(a, Action::Bloodthirst | Action::Bloodbath);
-        let mut damage = self.direct(&lane.x)
-            * effects
-                .iter()
-                .map(|e| e.probability * e.damage)
-                .sum::<f64>();
+        let scale = self.direct(&lane.x);
+        let direct = |terms: &[crate::fury::rotation::Effect]| {
+            scale * terms.iter().map(|e| e.probability * e.damage).sum::<f64>()
+        };
+        let mut damage = direct(&effects);
+        let mut other = damage;
+        let mut opportunist = t.opportunist_thirds;
         if blood {
             if lane.x.fierce > 0 {
-                damage *= 1. + self.slayer.fierce.extra;
+                if self.slayer.fierce.thirds > 0 {
+                    damage *= 1. + self.fierce.extra;
+                } else {
+                    other *= 1. + self.fierce.extra;
+                }
             }
             if lane.x.craze > 0 {
-                damage *= 1. + f64::from(lane.x.craze) * self.slayer.craze.extra;
+                let multiplier = 1. + f64::from(lane.x.craze) * self.slayer.craze.extra;
+                damage *= multiplier;
+                other *= multiplier;
                 lane.x.craze = 0;
                 lane.x.craze_left = 0;
             }
-        } else if self.slayer.craze_cap > 0 {
-            // A blow refreshes the entire stack, including at the cap.
-            // Neither the hand count nor a reset changes the one grant.
-            lane.x.craze = lane.x.craze.saturating_add(1).min(self.slayer.craze_cap);
-            lane.x.craze_left = self.slayer.craze.thirds;
+        } else {
+            if let Some(h) = self.alternative {
+                let alt = self.phases_for(h, &lane.x).slayer_model(lane.x.reck > 0);
+                opportunist = opportunist.max(alt.strikes.opportunist_thirds);
+                if lane.x.s.opportunist > 0 {
+                    // This is the only contact where the two direct formulas
+                    // differ on a Blow. The reset probabilities stay identical.
+                    other = direct(&alt.effects(lane.x.s, Some(a), None)?);
+                }
+            }
+            if self.slayer.craze_cap > 0 {
+                // A blow refreshes the entire stack, including at the cap.
+                // Neither the hand count nor a reset changes the one grant.
+                lane.x.craze = lane.x.craze.saturating_add(1).min(self.slayer.craze_cap);
+                lane.x.craze_left = self.slayer.craze.thirds;
+            }
         }
         if background {
             lane.r.unhinged += damage;
+            lane.r.alternative.unhinged += other;
         } else {
-            lane.r
-                .hit(if blood { Direct::Blood } else { Direct::Blow }, damage);
+            lane.r.hit_both(
+                if blood { Direct::Blood } else { Direct::Blow },
+                damage,
+                other,
+            );
         }
         for (e, q) in effects
             .into_iter()
@@ -287,11 +310,7 @@ impl View<'_> {
                 // Both Unhinged and foreground hits consume the old aura.
                 // A critical contact then arms the next one with the same
                 // outcome that feeds Cold Steel and the bleed.
-                x.fierce = if e.blood_crit {
-                    self.slayer.fierce.thirds
-                } else {
-                    0
-                };
+                x.fierce = if e.blood_crit { self.fierce.thirds } else { 0 };
                 let mut gain = m.bt_gain;
                 if let Some(c) = m.cold.filter(|_| e.blood_crit && x.cold == 0) {
                     x.cold = 3000 * c.icd_ms;
@@ -312,7 +331,7 @@ impl View<'_> {
             } else {
                 x.s.hack = 0;
                 x.s.opportunist = if e.reset_blow && x.s.opportunist == 0 {
-                    t.opportunist_thirds
+                    opportunist
                 } else {
                     0
                 };
