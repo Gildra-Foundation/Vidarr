@@ -48,6 +48,7 @@ fn main() {
     let mut capacitance = false;
     let mut storm = false;
     let mut storm_full = false;
+    let mut storm_power = false;
     let mut power = false;
     let mut shared = false;
     let mut weapon_bins = 1u8;
@@ -67,13 +68,14 @@ fn main() {
             "--capacitance" => capacitance = true,
             "--surge" => surge = true,
             "--power" => power = true,
+            "--storm-power" => storm_power = true,
             "--avatar-storm" => storm = true,
             "--avatar-storm-full" => storm_full = true,
             "--shared" => shared = true,
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --power, --shared or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --storm-power, --power, --shared or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
@@ -97,6 +99,7 @@ fn main() {
         surge,
         capacitance,
         storm,
+        storm_power,
         power,
     ]
     .into_iter()
@@ -120,10 +123,12 @@ fn main() {
     snap |= burst_passives || surge;
     passives |= burst_passives;
     abandon |= snap;
+    storm_full |= storm_power;
+    storm |= storm_power;
     cooldowns |= snap || storm;
     capacitance |= storm;
     surge |= storm;
-    let power_header = if power {
+    let power_header = if power || storm_power {
         ",burst_of_power,power_procs_per_s,power_consumed_per_s,power_wasted_per_s,power_expired_per_s,power_uptime,power_rage_per_s"
     } else {
         ""
@@ -214,7 +219,9 @@ fn main() {
             ("thane", Branch::Thane, false, false, Thunder::None),
         ]
     };
-    let bonuses: &[&[u32]] = if power {
+    let bonuses: &[&[u32]] = if storm_power {
+        &[&[117402], &[117402, 117404]]
+    } else if power {
         &[&[], &[117404]]
     } else if storm {
         &[&[], &[117402]]
@@ -388,7 +395,7 @@ fn main() {
                 if fresh { "solve" } else { "reuse" },
                 start.elapsed().as_secs_f64() * 1000.
             );
-            let power_values = if power {
+            let power_values = if power || storm_power {
                 let p = &r.power;
                 format!(
                     ",{},{:.12},{:.12},{:.12},{:.12},{:.12},{:.12}",

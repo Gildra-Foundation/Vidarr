@@ -253,9 +253,10 @@ pub(super) fn balance(
     // Execute. With no replacements, Hack and Slash or Recklessness,
     // Blast follows urgent Rampage regardless of the Avatar deadline.
     // Without Thunder acceleration or rage from bolts, the remaining
-    // Avatar time affects rewards and eligibility for a new grant,
-    // never the physical successor law.
-    let independent = storm_active.is_some()
+    // Avatar time affects rewards and eligibility for a new grant.
+    // With Burst of Power the active chance of an additional bolt
+    // also changes the odds of each successor, but not its support.
+    let block_aura = storm_active.is_some()
         && (models[0].wrath || models[0].execute.is_none())
         && extra == 0
         && durations[0] == 0
@@ -268,11 +269,12 @@ pub(super) fn balance(
                 && !m.recklessness
                 && !m.capacitance
                 && m.bleed.is_none()
-                && m.power.is_none()
+                && m.fold_power_age == models[0].fold_power_age
                 && m.lightning.iter().all(|l| l.rage == Rage::default())
                 && m.rampage_delay.iter().all(|&d| d < unit)
         });
-    let balance = if independent {
+    let balance = if block_aura {
+        let coupled = models[0].power.is_some();
         let active = storm_active.ok_or(Error::Entry)?;
         let off = Mode {
             current: 0,
@@ -292,7 +294,14 @@ pub(super) fn balance(
                     shared_before: None,
                 },
                 Band {
-                    mode: off,
+                    mode: if coupled {
+                        Mode {
+                            current: active,
+                            ..off
+                        }
+                    } else {
+                        off
+                    },
                     power: count - 1,
                     shared_before: None,
                 },
@@ -306,22 +315,39 @@ pub(super) fn balance(
                 Ok::<_, Failure>(outcomes)
             },
         )?;
-        joint.rates = joint.aura(
-            unit,
-            durations[1] * divisor,
-            proc_us * divisor,
-            storm::grants,
-            |s, left| {
-                law(
-                    s,
-                    Mode {
-                        current: active,
-                        expiry: Some((0, (left + divisor / 2) / divisor)),
-                        ..off
-                    },
-                )
-            },
-        )?;
+        let partial = |s, left| {
+            law(
+                s,
+                Mode {
+                    current: active,
+                    expiry: Some((0, (left + divisor / 2) / divisor)),
+                    ..off
+                },
+            )
+        };
+        let duration = durations[1] * divisor;
+        let trigger = proc_us * divisor;
+        if coupled {
+            // Keep each outcome's two grant indicators until the joint
+            // kernel has been assembled by destination. The reserve is
+            // represented by the matrix columns, not by the base key.
+            (joint.rates, joint.seconds) = joint.coupled_aura(
+                unit,
+                duration,
+                trigger,
+                storm::grants,
+                |s| {
+                    let mut outcomes = law(s, off)?;
+                    for e in &mut outcomes {
+                        e.next.storm = storm::Reserve::default();
+                    }
+                    Ok::<_, Failure>(outcomes)
+                },
+                partial,
+            )?;
+        } else {
+            joint.rates = joint.aura(unit, duration, trigger, storm::grants, partial)?;
+        }
         joint
     } else if let Some(active) = storm_active {
         let [reck, avatar] = durations;
