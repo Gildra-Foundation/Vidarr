@@ -41,6 +41,12 @@ OBSERVED = {
 
 def check_stacks(data, control, label, reference):
     prefix = "simc_" if reference else ""
+    if control.berserker_rank == 0:
+        require(
+            all(v == 0 for k, v in data.items() if k.startswith(prefix + "berserk_")),
+            f"{label} unexpected Berserk",
+        )
+        return
     grants = data[prefix + "berserk_granted_per_s"]
     stacks = data[prefix + "berserk_mean_stacks"]
     uptime = data[prefix + "berserk_uptime"]

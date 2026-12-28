@@ -37,7 +37,7 @@ def validate_extra(data, control, label, reference):
             and ticks <= 2 * casts + 1e-10,
             f"{label} bleed applications or ticks",
         )
-        for key, expected in verify.activation(data).items():
+        for key, expected in verify.activation(data, control=control).items():
             require(
                 isclose(data[key], expected, rel_tol=0, abs_tol=1e-10), f"{label} {key}"
             )

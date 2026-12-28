@@ -99,8 +99,13 @@ def validate_clocks(data, control, label, reference):
         if name not in control.actions:
             require(rate == fraction == 0, f"{label} unexpected {name}")
             continue
+        limit = 1 / 90
+        if name == "recklessness" and hasattr(control, "anger_divisor"):
+            limit += data[prefix + "spent"] / control.anger_divisor / 90
+            if reference:
+                limit += 1 / cd.SECONDS
         require(
-            0 < rate <= 1 / 90 + 5.1e-9 and 0 < fraction <= 1,
+            0 < rate <= limit + 5.1e-9 and 0 < fraction <= 1,
             f"{label} {name} cooldown or uptime",
         )
         # The stationary rate has no encounter boundary. SimC can clip

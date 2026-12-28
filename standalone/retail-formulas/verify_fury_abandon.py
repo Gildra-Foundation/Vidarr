@@ -87,7 +87,7 @@ def resources(player, *, min_cost=80):
     )
 
 
-def activation(values):
+def activation(values, *, control=None):
     """Reconcile the initial zero rage, both spenders and one discarded fight."""
     n, seconds = cd.ITERATIONS, cd.SECONDS
     count = values["simc_activation_count_with_warmup"]
@@ -102,9 +102,13 @@ def activation(values):
     warm_spent = (n + 1) * spent - n * seconds * values["simc_spent"]
     warm_end = (n + 1) * (received - spent) - n * end
     warm_waste = (n + 1) * overflow - n * seconds * values["simc_wasted"]
+    max_casts = seconds // 90
+    if hasattr(control, "anger_divisor"):
+        # The discarded fight has its own spends and a free initial cast.
+        max_casts = 1 + (seconds + warm_spent / control.anger_divisor) / 90
     require(
         0 < count
-        and 0 <= round(warm_casts) <= seconds // 90
+        and 0 <= round(warm_casts) <= max_casts + 1e-8
         and abs(round(warm_casts) - warm_casts) <= 1e-6
         and 0 <= actual <= received
         and 0 <= waste <= overflow
@@ -139,7 +143,7 @@ def reference(report, profile, branch, control):
     return values
 
 
-def add_replacements(values, player, *, min_cost=80):
+def add_replacements(values, player, *, min_cost=80, control=None):
     stats = {s["name"]: s for s in player["stats"]}
     base.check(stats["bloodbath"], id=335096)
     dot = stats["bloodbath_dot"]
@@ -170,4 +174,4 @@ def add_replacements(values, player, *, min_cost=80):
         "Crushing Blow hands",
     )
     values.update(resources(player, min_cost=min_cost))
-    values.update(activation(values))
+    values.update(activation(values, control=control))

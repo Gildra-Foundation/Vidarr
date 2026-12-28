@@ -133,6 +133,7 @@ def actor(profile, branch, heroes=False, execute=False, *, control=None):
     spec = SPEC.copy()
     if control:
         control.validate(branch, heroes, execute)
+        traits = traits | getattr(control, "class_ranks", {})
         for entry in getattr(control, "exclude_spec", ()):
             del spec[entry]
         spec.update(dict.fromkeys(control.spec_entries, 1))

@@ -58,6 +58,14 @@ class Control(abandon.Control):
 
 
 def stacks(player, control, reck):
+    if control.berserker_rank == 0:
+        return dict(
+            simc_berserk_starts_per_s=0.0,
+            simc_berserk_refreshes_per_s=0.0,
+            simc_berserk_granted_per_s=0.0,
+            simc_berserk_mean_stacks=0.0,
+            simc_berserk_uptime=0.0,
+        )
     (buff,) = [b for b in player["buffs"] if b["name"] == "berserk"]
     base.check(buff, spell=1269349)
     starts = number(buff["start_count"], "starts") / cd.SECONDS
@@ -203,6 +211,8 @@ def reference(report, profile, branch, control):
     )
     values.setdefault("simc_execute_per_s", 0.0)
     values.setdefault("simc_execute_dps", 0.0)
-    abandon.add_replacements(values, player, min_cost=80 - control.discount)
+    abandon.add_replacements(
+        values, player, min_cost=80 - control.discount, control=control
+    )
     values.update(spending(values, control))
     return values
