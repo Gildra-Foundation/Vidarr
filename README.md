@@ -46,6 +46,8 @@ For example, the Retail loot planner can tell you what a particular boss drop wo
 
 ## Inside the engine
 
+The [experimental Fury engine](docs/gildra-engine/README.md) shares Rust formulas between an analytical solver and a selective sampler. The [first Mountain Thane benchmark](docs/gildra-engine/fury-rotation/hybrid/README.md) uses no external simulator at runtime. It covers a subset of talents and is separate from the existing auction search.
+
 Vidarr is the standalone version of [Gildra’s Gear Picker](https://github.com/Gildra-Foundation/Gildra). The [Rust core](packages/gear-core) handles gear restrictions, search and pricing. [SimulationCraft](backend/internal/rotationlab) and the [Forever simulation workers](scripts/forever-auction) run fights locally. Saved character and market inputs let you repeat a comparison after changing a rotation or search rule while holding the gear and prices constant.
 
 [Retail search design](docs/auction-gear-planner.md) · [Loot comparisons](docs/gear-farm-planner.md) · [Combat validation](docs/reports/auction-combat) · [Benchmarks and history](DEVELOPMENT.md#benchmarks-and-history) · [Developer guide](DEVELOPMENT.md)

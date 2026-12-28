@@ -66,7 +66,7 @@ python3 -B measure_fury_cold.py --check "$out" --refined --resolution "$out/tick
 python3 -B -m unittest -q test_fury_cold test_fury_cold_pairs test_fury_cold_ticks
 ```
 
-Отдельный замер в новом каталоге на Linux с локальной сборкой M70. Сначала сохраняется прогноз Rust для обеих фаз. Исходные CSV остаются на месте.
+Исторические команды замера на Linux с локальной сборкой M70. Новый внешний запуск возможен только по отдельному указанию владельца. Сначала сохраняется прогноз Rust для обеих фаз. Исходные CSV остаются на месте.
 
 ```sh
 out=../../docs/gildra-engine/fury-rotation/cold
