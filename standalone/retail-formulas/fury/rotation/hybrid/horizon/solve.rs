@@ -587,31 +587,31 @@ impl Horizon {
             return Err(Error::Stats.into());
         }
         let mut laws: Vec<Law<'_>> = Vec::new();
-        let mut by_key = BTreeMap::new();
+        let mut by_key = reuse::Representatives::default();
         for (i, model) in models.enumerate() {
             model.clock(duration_us)?;
             let rend = model.slayer.as_ref().is_some_and(|s| s.rend());
             let cyclone = model.slayer.as_ref().map_or(1., |s| s.cyclone);
             let brutal = model.slayer.as_ref().map(|s| s.brutal).unwrap_or_default();
-            let &mut j = by_key.entry(&model.phases[0].key).or_insert(laws.len());
-            if let Some(law) = laws.get_mut(j) {
-                if let Some(q) = law.model.share(model) {
-                    law.count = law.count.max(counts[i]);
-                    law.brutal_window = law.brutal_window.max(brutal.thirds);
-                    if rend {
-                        // Compute the superset even when the first or
-                        // longest recipient omits Storm of Blood.
-                        law.model = model;
-                    }
-                    law.outputs.push(Output {
-                        index: i,
-                        bolts: q,
-                        rend,
-                        cyclone,
-                        brutal,
-                    });
-                    continue;
+            if let Some((j, q)) = by_key.find_or_insert(&model.phases[0].key, laws.len(), |j| {
+                laws[j].model.share(model)
+            }) {
+                let law = &mut laws[j];
+                law.count = law.count.max(counts[i]);
+                law.brutal_window = law.brutal_window.max(brutal.thirds);
+                if rend {
+                    // Compute the superset even when the first or
+                    // longest recipient omits Storm of Blood.
+                    law.model = model;
                 }
+                law.outputs.push(Output {
+                    index: i,
+                    bolts: q,
+                    rend,
+                    cyclone,
+                    brutal,
+                });
+                continue;
             }
             laws.push(Law {
                 count: counts[i],
