@@ -16,6 +16,8 @@ pub struct Cooldown {
     pub cooldown_ms: Ms,
     pub duration_ms: Ms,
     pub rage: Rage,
+    /// Snap Induction grants one charge without resetting Thunder Clap.
+    pub snap_induction: bool,
 }
 
 impl Fury {
@@ -56,14 +58,15 @@ impl Fury {
             cooldown_ms,
             duration_ms,
             rage: Rage::from_points(points)?,
+            snap_induction: false,
         })
     }
 
-    /// sc_warrior.cpp:7143–7175. Snap Induction and Rampaging Berserker III
-    /// require additional auras. Reckless Abandon's grant is included here,
+    /// sc_warrior.cpp:7143–7175. Rampaging Berserker III requires an
+    /// additional aura. Reckless Abandon's grant is included here,
     /// but replacing Bloodthirst and Raging Blow is the caller's responsibility.
     pub fn recklessness_cooldown(&self) -> Result<Cooldown, Error> {
-        if self.entry(118833).is_some() || self.entry(137002).is_some() {
+        if self.entry(137002).is_some() {
             return Err(Error::Entry);
         }
         let mut cast = self.activation(112281, 1719, 3)?;
@@ -80,6 +83,22 @@ impl Fury {
                 })
                 .ok_or(Error::Entry)?;
             cast.rage = Rage::from_points(grant.raw() / 10.)?;
+        }
+        if let Some(snap) = self.entry(118833) {
+            // sc_warrior.cpp:7170 triggers 435615 once after the new
+            // Recklessness aura, even without the resource modifier.
+            if [112205, 117400, 117382]
+                .iter()
+                .any(|id| self.entry(*id).is_none())
+                || self.entry(117394).is_some()
+                || snap.talent().spell != 456270
+                || !snap
+                    .effects()
+                    .any(|e| e.effect.index == 1 && e.effect.trigger == 435615)
+            {
+                return Err(Error::Entry);
+            }
+            cast.snap_induction = true;
         }
         Ok(cast)
     }
@@ -143,7 +162,8 @@ mod tests {
                 Cooldown {
                     cooldown_ms: 90_000,
                     duration_ms,
-                    rage: Rage::default()
+                    rage: Rage::default(),
+                    snap_induction: false,
                 }
             );
             let haste = |index| {
@@ -174,6 +194,28 @@ mod tests {
             .unwrap();
         assert_eq!(balance.remaining.points(), 100.);
         assert_eq!(balance.wasted.points(), 20.);
+    }
+
+    #[test]
+    fn snap_induction_is_independent_of_reckless_abandon() {
+        let mut entries = vec![
+            (112281, 1),
+            (112205, 1),
+            (117400, 1),
+            (117382, 1),
+            (118833, 1),
+        ];
+        for expected in [0., 50.] {
+            if expected > 0. {
+                entries.push((119139, 1));
+            }
+            let cast = Fury::new(&entries)
+                .unwrap()
+                .recklessness_cooldown()
+                .unwrap();
+            assert!(cast.snap_induction);
+            assert_eq!(cast.rage.points(), expected);
+        }
     }
 
     #[test]
