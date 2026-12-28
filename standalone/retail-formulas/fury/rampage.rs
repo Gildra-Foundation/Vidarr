@@ -110,6 +110,20 @@ impl Fury {
         critical: CriticalDamage,
         state: RampageState,
     ) -> Result<Rampage, Error> {
+        self.rampage_terms(stats, weapon_dps, critical, state, false)
+    }
+
+    /// The rotation supplies AP already evaluated at each strike's
+    /// actual stack count (including expiry and the common proc ICD).
+    pub(super) fn rampage_terms(
+        &self,
+        stats: &Precombat,
+        weapon_dps: [f64; 2],
+        critical: CriticalDamage,
+        state: RampageState,
+        fixed_strength: bool,
+    ) -> Result<Rampage, Error> {
+        self.berserker_rank()?;
         let has = |entry| self.entry(entry).is_some();
         if !has(112277)
             || (state.recklessness && !has(112281))
@@ -222,7 +236,7 @@ impl Fury {
             stats.attack_power
         };
         let mut strength = [base; 2];
-        if has(137004) {
+        if has(137004) && !fixed_strength {
             let raw = state.strength_before_floor.ok_or(Error::Stats)?;
             let berserk = spell(1269349).ok_or(Error::Entry)?;
             let cap = berserk.max_stacks.ok_or(Error::Entry)?;

@@ -16,6 +16,8 @@ pub struct Cooldown {
     pub cooldown_ms: Ms,
     pub duration_ms: Ms,
     pub rage: Rage,
+    /// Simultaneous stacks granted on a manual Recklessness.
+    pub berserk_stacks: u8,
     /// Snap Induction grants one charge without resetting Thunder Clap.
     pub snap_induction: bool,
     /// Added once by Thunder Blast while Avatar is already active.
@@ -66,6 +68,7 @@ impl Fury {
             cooldown_ms,
             duration_ms,
             rage: Rage::from_points(points)?,
+            berserk_stacks: 0,
             snap_induction: false,
             blast_extension_ms: 0,
             storm_charges: 0,
@@ -73,14 +76,44 @@ impl Fury {
         })
     }
 
-    /// sc_warrior.cpp:7143–7175. Rampaging Berserker III requires an
-    /// additional aura. Reckless Abandon's grant is included here,
+    // Trait node 110412 stores a prefix across three distinct entries.
+    // The total number of points alone cannot validate a numeric loadout.
+    pub(super) fn berserker_rank(&self) -> Result<u8, Error> {
+        let rank = |id| self.entry(id).map_or(0, |e| e.rank());
+        match (rank(137004), rank(137003), rank(137002)) {
+            (0, 0, 0) => Ok(0),
+            (1, n @ 0..=2, 0) => Ok(n + 1),
+            (1, 2, 1) => Ok(4),
+            _ => Err(Error::Entry),
+        }
+    }
+
+    /// sc_warrior.cpp:7143–7175. Reckless Abandon's grant is included here,
     /// but replacing Bloodthirst and Raging Blow is the caller's responsibility.
     pub fn recklessness_cooldown(&self) -> Result<Cooldown, Error> {
-        if self.entry(137002).is_some() {
-            return Err(Error::Entry);
-        }
         let mut cast = self.activation(112281, 1719, 3)?;
+        if self.berserker_rank()? == 4 {
+            let talent = self.entry(137002).ok_or(Error::Entry)?;
+            let duration = talent
+                .effects()
+                .find(|e| {
+                    e.effect.index == 1
+                        && e.effect.id == 1281056
+                        && e.effect.targets.contains(&1719)
+                })
+                .ok_or(Error::Entry)?;
+            let ms = cast.duration_ms as f64 * (1. + duration.raw() / 100.);
+            let stacks = self.raw(137002, 2);
+            if !(1. ..cast.cooldown_ms as f64).contains(&ms)
+                || ms.fract() != 0.
+                || !(1. ..=u8::MAX as f64).contains(&stacks)
+                || stacks.fract() != 0.
+            {
+                return Err(Error::Entry);
+            }
+            cast.duration_ms = ms as Ms;
+            cast.berserk_stacks = stacks as u8;
+        }
         if let Some(talent) = self.entry(119139) {
             // The constructor replaces energize_amount and switches to
             // ON_CAST. warrior_spell_t::execute grants it before triggering
@@ -212,6 +245,7 @@ mod tests {
                     cooldown_ms: 90_000,
                     duration_ms,
                     rage: Rage::default(),
+                    berserk_stacks: 0,
                     snap_induction: false,
                     blast_extension_ms: 0,
                     storm_charges: 0,
@@ -285,6 +319,34 @@ mod tests {
         assert_eq!((cast.storm_charges, cast.storm_duration_ms), (2, 4000));
         assert_eq!(cast.blast_extension_ms, 2000);
         assert_eq!(cast.rage, Rage::default());
+    }
+
+    #[test]
+    fn only_the_last_valid_berserker_tier_extends_recklessness_and_grants_stacks() {
+        for (middle, last) in [(0, false), (1, false), (2, false), (2, true)] {
+            let mut entries = vec![(112281, 1), (137004, 1)];
+            if middle != 0 {
+                entries.push((137003, middle));
+            }
+            if last {
+                entries.push((137002, 1));
+            }
+            let fury = Fury::new(&entries).unwrap();
+            let cast = fury.recklessness_cooldown().unwrap();
+            assert_eq!(fury.berserker_rank().unwrap(), 1 + middle + u8::from(last));
+            assert_eq!(cast.cooldown_ms, 90000);
+            assert_eq!(
+                (cast.duration_ms, cast.berserk_stacks),
+                if last { (18000, 3) } else { (12000, 0) }
+            );
+        }
+        for entries in [
+            vec![(112281, 1), (137003, 1)],
+            vec![(112281, 1), (137004, 1), (137003, 1), (137002, 1)],
+        ] {
+            let fury = Fury::new(&entries).unwrap();
+            assert_eq!(fury.recklessness_cooldown(), Err(Error::Entry));
+        }
     }
 
     #[test]
