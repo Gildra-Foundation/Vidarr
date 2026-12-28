@@ -59,8 +59,6 @@ struct Step {
     saved: u64,
 }
 struct Credit {
-    unit: u64,
-    divisor: u64,
     classes: Vec<Vec<usize>>,
     costs: Vec<Step>,
     nodes: Vec<Residual>,
@@ -73,6 +71,8 @@ struct Residual {
 }
 
 struct Product<const N: usize> {
+    unit: u64,
+    divisor: u64,
     credit: Option<Credit>,
     factors: Vec<Kernel>,
     support: Vec<Support>,
@@ -147,11 +147,11 @@ impl<const N: usize> Product<N> {
                         if let Some(t) = totals.as_deref_mut() {
                             if let Some(c) = &self.credit {
                                 let saved = c.costs[c.classes[band][slot]].saved;
-                                t[N + 1] += mass * saved as f64 / c.divisor as f64;
+                                t[N + 1] += mass * saved as f64 / self.divisor as f64;
                                 if stride == 0 {
-                                    let elapsed = c.unit * u64::from(row.delay);
+                                    let elapsed = self.unit * u64::from(row.delay);
                                     let excess = elapsed + saved - c.nodes[degree].left;
-                                    t[N + 2] += mass * excess as f64 / c.divisor as f64;
+                                    t[N + 2] += mass * excess as f64 / self.divisor as f64;
                                 }
                             }
                         }
@@ -168,13 +168,13 @@ impl<const N: usize> Product<N> {
                         continue;
                     }
                     let (seconds, rewards) = &self.rewards[row.mean as usize];
-                    // The input law reports whole microseconds. A fractional
-                    // credit lattice keeps the exact holding time throughout.
-                    let elapsed = match &self.credit {
-                        Some(c) if c.divisor > 1 => {
-                            (u64::from(row.delay) * c.unit) as f64 / c.divisor as f64 / 1e6
-                        }
-                        _ => *seconds,
+                    // Input rows use rounded microseconds for weapon motion.
+                    // Measure physical time on the same lattice as the aura
+                    // clocks, even when nothing shortens the cooldown.
+                    let elapsed = if self.divisor > 1 {
+                        f64::from(row.delay) * self.unit as f64 / self.divisor as f64 / 1e6
+                    } else {
+                        *seconds
                     };
                     t[N] += v * elapsed;
                     for (sum, &r) in t.iter_mut().zip(rewards) {
@@ -687,6 +687,31 @@ mod tests {
                 .collect())
         });
         assert_eq!(result.unwrap_err(), Error::NonUniqueOrIllConditioned);
+    }
+
+    #[test]
+    fn fractional_holds_keep_unit_uptime_on_a_fixed_deadline() {
+        for unit in [1_000_000u64, 1_000_001] {
+            let b = conditional_tail::<_, _, Error, 1>(
+                &[()],
+                0..3,
+                unit,
+                3,
+                1,
+                |_, _| (),
+                |_, _| {
+                    Ok(vec![Outcome {
+                        next: (),
+                        probability: 1.,
+                        seconds: ((unit + 1) / 3) as f64 / 1e6,
+                        rewards: [unit as f64 / 3e6],
+                    }])
+                },
+            )
+            .unwrap();
+            assert!((b.seconds - unit as f64 / 1e6).abs() < 1e-12);
+            assert!((b.rates.per_second[0] - 1.).abs() < 1e-12);
+        }
     }
 
     #[test]

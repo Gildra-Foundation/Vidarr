@@ -429,7 +429,7 @@ impl Storm {
                     for (s, x) in total.iter_mut().zip(step.expected) {
                         *s += x;
                     }
-                    if accelerated.is_none() {
+                    if cast.is_none() {
                         time += step.seconds;
                     }
                 }
@@ -455,6 +455,11 @@ impl Storm {
                         break;
                     }
                 }
+            }
+            if period >= warmup && cast.is_some() && accelerated.is_none() {
+                // Use the same fractional timeline as Recklessness, both
+                // bleeds and Berserk, including the final overshoot.
+                time += (degree * unit) as f64 / 3e6;
             }
         }
         total[STACKS..].copy_from_slice(&path.stacks.totals(self)?);

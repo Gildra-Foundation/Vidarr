@@ -51,7 +51,7 @@ impl Strips {
             let mut d = k.degrees.start;
             while d < k.degrees.end {
                 let age = c.nodes[d].age;
-                let remaining = deadline - age as u64 * c.unit;
+                let remaining = deadline - age as u64 * product.unit;
                 while d < k.degrees.end && c.nodes[d].age == age {
                     let col = ((remaining - c.nodes[d].left) / step) as usize;
                     for i in product.support[d].indices() {
@@ -62,7 +62,7 @@ impl Strips {
                     }
                     d += 1;
                 }
-                let limit = remaining.saturating_sub(c.unit).div_ceil(step) as usize;
+                let limit = remaining.saturating_sub(product.unit).div_ceil(step) as usize;
                 let mut spans = Vec::new();
                 for (i, b) in bounds.iter_mut().enumerate() {
                     let (lo, hi) = std::mem::replace(b, (width, 0));

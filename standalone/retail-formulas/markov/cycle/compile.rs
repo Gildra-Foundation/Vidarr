@@ -180,6 +180,8 @@ fn closure<S: Eq + Hash + Copy, E: From<Error>, const N: usize>(
     Ok((
         graph.states,
         Product {
+            unit: graph.unit_us,
+            divisor: graph.divisor,
             credit: None,
             factors: graph.factors,
             support,
