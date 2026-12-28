@@ -26,6 +26,26 @@ pub(super) struct Path {
     damage: f64,
 }
 
+#[derive(Clone, Copy, Default)]
+pub(super) struct Pending {
+    bath_left: u64,
+    clock: Rolling,
+}
+
+impl Pending {
+    pub fn path(self) -> Path {
+        Path {
+            bath_left: self.bath_left,
+            clock: self.clock,
+            ..Path::default()
+        }
+    }
+
+    pub fn key(self) -> (u64, [u64; 5]) {
+        (self.bath_left, self.clock.key())
+    }
+}
+
 pub(super) const N: usize = 12;
 impl Path {
     pub fn start(&mut self) {
@@ -49,6 +69,30 @@ impl Path {
         reck_left: u64,
         stacks: Option<super::storm::berserk::Frame<'_>>,
     ) -> Result<(), Failure> {
+        let length = if terms.is_some() {
+            Terms::interval(model, action, delta)?.length
+        } else {
+            // No bleed clock. Manual Thunder waits can be off the Thane lattice.
+            0
+        };
+        self.observe_through(
+            model, state, action, length, effects, terms, reck_left, stacks,
+        )
+    }
+
+    /// The clock and rolling weight are the only history needed after
+    /// a decision. A terminal interval may end between GCD thirds.
+    pub(super) fn observe_through(
+        &mut self,
+        model: &Model,
+        state: State,
+        action: Option<Action>,
+        length: u64,
+        effects: &[Effect; 4],
+        terms: Option<&Terms>,
+        reck_left: u64,
+        stacks: Option<super::storm::berserk::Frame<'_>>,
+    ) -> Result<(), Failure> {
         match action {
             Some(Action::Bloodbath) if terms.is_none() => {
                 return Err(markov::Error::InvalidLaw.into())
@@ -61,40 +105,36 @@ impl Path {
         let Some(terms) = terms else {
             return Ok(());
         };
-        let interval = Terms::interval(model, action, delta)?;
-        self.elapsed += interval.length;
+        let execute = action == Some(Action::Execute);
+        self.elapsed += length;
         let mut law = None;
         let tick = || TickLaw::new(model, state, action, effects);
         if let Some(source) = terms
             .wounds
             .as_ref()
-            .filter(|_| interval.applies || self.clock.active())
+            .filter(|_| execute || self.clock.active())
         {
-            self.active += self.clock.advance(
-                source.period,
-                source.ticks,
-                interval.applies,
-                interval.length,
-                |t, weight| {
-                    let reward = law.get_or_insert_with(tick);
-                    let tick = stacks.map_or(source, |f| {
-                        f.periodic(t)
-                            .wounds
-                            .as_ref()
-                            .expect("same Deep Wounds clock")
-                    });
-                    self.damage += weight * reward.amount(tick, t, reck_left);
-                    self.ticks += 1;
-                    self.weight += weight;
-                },
-            )?;
+            self.active +=
+                self.clock
+                    .advance(source.period, source.ticks, execute, length, |t, weight| {
+                        let reward = law.get_or_insert_with(tick);
+                        let tick = stacks.map_or(source, |f| {
+                            f.periodic(t)
+                                .wounds
+                                .as_ref()
+                                .expect("same Deep Wounds clock")
+                        });
+                        self.damage += weight * reward.amount(tick, t, reck_left);
+                        self.ticks += 1;
+                        self.weight += weight;
+                    })?;
         }
         let applied = action == Some(Action::Bloodbath);
         if applied || self.bath_left > 0 {
             let (left, [damage, ticks]) = terms.bath_reward(
                 law.get_or_insert_with(tick),
                 reck_left,
-                interval.length,
+                length,
                 applied,
                 self.bath_left,
                 stacks,
@@ -105,6 +145,17 @@ impl Path {
             self.bath_ticks += ticks;
         }
         Ok(())
+    }
+
+    pub(super) fn pending(&self) -> Pending {
+        Pending {
+            bath_left: self.bath_left,
+            clock: self.clock,
+        }
+    }
+
+    pub(super) fn damage(&self) -> [f64; 2] {
+        [self.damage, self.bath_damage]
     }
 
     fn bath_carry(&self, period: u64, ticks: u64) -> Result<f64, Failure> {
@@ -152,6 +203,33 @@ impl Path {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pending_history_keeps_both_deadlines_and_forgets_all_earned_damage() {
+        let mut path = Path {
+            bath_left: 531,
+            damage: 120.,
+            bath_damage: 35.,
+            ..Default::default()
+        };
+        path.clock
+            .advance(300, 6, true, 90, |_, _| unreachable!())
+            .unwrap();
+        let key = path.pending().key();
+        let mut next = path.pending().path();
+        assert_eq!(next.damage(), [0., 0.]);
+        assert_eq!(next.pending().key(), key);
+        next.clock
+            .advance(300, 6, false, 1, |_, _| unreachable!())
+            .unwrap();
+        assert_ne!(next.pending().key(), key);
+        assert_eq!(next.clock.remaining_weight(), path.clock.remaining_weight());
+        let mut tick = None;
+        next.clock
+            .advance(300, 6, false, 209, |t, w| tick = Some((t, w)))
+            .unwrap();
+        assert_eq!(tick, Some((209, 1.)));
+    }
 
     #[test]
     fn bloodbath_ticks_conserve_partial_intervals_over_the_warmup_cut() {

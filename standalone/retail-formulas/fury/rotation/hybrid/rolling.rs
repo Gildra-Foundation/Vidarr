@@ -13,6 +13,18 @@ pub(super) struct Rolling {
 }
 
 impl Rolling {
+    // Never merge states only because their total pending weight
+    // agrees. Both the next deadline and the weight per tick matter.
+    pub(super) fn key(self) -> [u64; 5] {
+        [
+            self.period,
+            self.ticks,
+            self.next,
+            self.remaining,
+            self.weight.to_bits(),
+        ]
+    }
+
     pub(super) fn active(&self) -> bool {
         self.remaining != 0
     }
