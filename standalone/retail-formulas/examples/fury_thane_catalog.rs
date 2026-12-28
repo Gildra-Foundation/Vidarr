@@ -1,6 +1,6 @@
-//! WORKERS GROUPS [variable]. Probe all positive Warrior, Fury and Thane ranks
+//! WORKERS GROUPS [variable|batch]. Probe all positive Warrior, Fury and Thane ranks
 //! against the original level-81 profile. Never impute unsupported DPS.
-//! The optional variable clock uses M70 timing. Omit it for the fixed baseline.
+//! Both variable modes use M70 timing. Batch shares equivalent stat tables.
 #[path = "support/catalog.rs"]
 mod catalog;
 #[path = "support/elkardia.rs"]
@@ -13,6 +13,7 @@ use retail_formulas::{
             hybrid::{Candidate, Horizon, SlayerTiming},
             Grid, Resolution,
         },
+        Fury,
     },
     talent,
 };
@@ -29,10 +30,9 @@ fn selected() -> Vec<catalog::Entry> {
     )
 }
 
-fn prepare(entries: &[catalog::Entry], workers: usize, variable: bool) -> Result<Horizon, Failure> {
-    let build = elkardia::control(entries, 0);
-    let input = Candidate {
-        build: &build,
+fn candidate(build: &Fury) -> Candidate<'_> {
+    Candidate {
+        build,
         race: "blood_elf",
         items: &elkardia::GEAR,
         full_plate: true,
@@ -42,7 +42,12 @@ fn prepare(entries: &[catalog::Entry], workers: usize, variable: bool) -> Result
             rage: Grid::Exact,
             weapon_bins: 1,
         },
-    };
+    }
+}
+
+fn prepare(entries: &[catalog::Entry], workers: usize, variable: bool) -> Result<Horizon, Failure> {
+    let build = elkardia::control(entries, 0);
+    let input = candidate(&build);
     if variable {
         let mut model = Horizon::prepare_thane_variable_charge(&[input], workers)?
             .pop()
@@ -58,9 +63,10 @@ fn main() {
     let mut args = std::env::args().skip(1);
     let workers = args.next().unwrap().parse().unwrap();
     let groups = args.next().unwrap().parse().unwrap();
-    let variable = match args.next().as_deref() {
-        None => false,
-        Some("variable") => true,
+    let (variable, batch) = match args.next().as_deref() {
+        None => (false, false),
+        Some("variable") => (true, false),
+        Some("batch") => (true, true),
         Some(_) => panic!("expected WORKERS GROUPS [variable]"),
     };
     assert!(args.next().is_none() && workers > 0 && groups >= 2);
@@ -68,14 +74,34 @@ fn main() {
     let cases = catalog::variants(&original, THANE);
     let mut models = Vec::new();
     let mut slots = Vec::new();
-    for (&(id, _), entries) in &cases {
-        match prepare(entries, workers, variable) {
-            Ok(m) => {
-                slots.push(Ok(models.len()));
-                models.push(m);
+    if batch {
+        let mut builds = Vec::new();
+        for (&(id, _), entries) in &cases {
+            let b = elkardia::control(entries, 0);
+            match b.check_variable_thane_talents() {
+                Ok(()) => {
+                    slots.push(Ok(builds.len()));
+                    builds.push(b);
+                }
+                Err(Failure::UnsupportedTalent(blocker)) if id != 0 => slots.push(Err(blocker)),
+                Err(e) => panic!("cannot check entry {id}: {e:?}"),
             }
-            Err(Failure::UnsupportedTalent(blocker)) if id != 0 => slots.push(Err(blocker)),
-            Err(e) => panic!("cannot prepare entry {id}: {e:?}"),
+        }
+        let inputs: Vec<_> = builds.iter().map(candidate).collect();
+        models = Horizon::prepare_thane_variable_charge(&inputs, workers).unwrap();
+        for m in &mut models {
+            m.set_variable_timing(SlayerTiming::M70).unwrap();
+        }
+    } else {
+        for (&(id, _), entries) in &cases {
+            match prepare(entries, workers, variable) {
+                Ok(m) => {
+                    slots.push(Ok(models.len()));
+                    models.push(m);
+                }
+                Err(Failure::UnsupportedTalent(blocker)) if id != 0 => slots.push(Err(blocker)),
+                Err(e) => panic!("cannot prepare entry {id}: {e:?}"),
+            }
         }
     }
     let (forecasts, gains) = Horizon::compare(&models, 120_000_000, SEED, groups, workers).unwrap();
