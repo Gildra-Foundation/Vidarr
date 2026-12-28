@@ -37,11 +37,11 @@ fn main() {
     let start = args.next().unwrap();
     let pull = match start.as_str() {
         "melee-bins" => None,
-        "melee" | "charge" | "delay" => Some(Pull {
+        "melee" | "charge" | "delay" | "spread" => Some(Pull {
             charge: start != "melee",
             off_hand_us: if start == "delay" { 50_000 } else { 0 },
         }),
-        _ => panic!("expected melee-bins, melee, charge or delay"),
+        _ => panic!("expected melee-bins, melee, charge, delay or spread"),
     };
     let workers: usize = args.next().unwrap().parse().unwrap();
     let mode = args.next().unwrap();
@@ -81,6 +81,7 @@ fn main() {
         },
     });
     let models = match pull {
+        Some(_) if start == "spread" => Horizon::prepare_charge(&inputs, workers),
         Some(p) => Horizon::prepare_pull(&inputs, p, workers),
         None => Horizon::prepare_many(&inputs, workers),
     }

@@ -18,7 +18,7 @@ from measure_fury_storm_horizon import (
 )
 from measure_hybrid_scaling import PARAMS, measure
 
-STARTS = ("melee-bins", "melee", "charge", "delay")
+STARTS = ("melee-bins", "melee", "charge", "delay", "spread")
 PAIRS = ("odyn", "massacre")
 OUTPUT = "start," + HEADER
 
@@ -26,24 +26,32 @@ OUTPUT = "start," + HEADER
 def cases():
     for start in STARTS:
         bins = 48 if start == "melee-bins" else 1
-        yield start, Case("exact", "odyn", 6, bins, "exact", limit=100_000)
+        yield start, Case(
+            "exact",
+            "odyn",
+            6,
+            bins,
+            "exact",
+            limit=2_000_000 if start == "spread" else 100_000,
+        )
         yield start, Case("short", "odyn", 6, bins, seed=713031, groups=4096)
         for pair in PAIRS:
             yield start, Case("medium", pair, 120, bins, seed=713031, groups=4096)
-        if start in ("melee", "delay"):
+        if start in ("melee", "delay", "spread"):
             for seconds in (30, 300):
                 yield start, Case(
                     "medium", "odyn", seconds, bins, seed=713031, groups=4096
                 )
-        if start in ("charge", "delay"):
+        if start in ("charge", "delay", "spread"):
             for pair in PAIRS:
                 yield start, Case(
                     "independent", pair, 120, bins, seed=821079, groups=16384
                 )
     for name, workers in (("fast", 4), ("serial", 1)):
-        yield "delay", Case(
-            name, "odyn", 120, 1, seed=532019, groups=512, workers=workers
-        )
+        for start in ("delay", "spread"):
+            yield start, Case(
+                name, "odyn", 120, 1, seed=532019, groups=512, workers=workers
+            )
 
 
 def run(binary, folder):
@@ -165,6 +173,7 @@ def check(folder):
         for row in rows:
             del row["start"]
         check_pair(c, rows)
+        require(all(r["status"] == "ok" for r in rows), key)
         results[key] = rows
         # A change in the paired baseline must not change the full build.
         identity = (start, c.seconds, c.mode, c.seed, c.groups, c.limit)
@@ -173,13 +182,14 @@ def check(folder):
         )
         require(full.setdefault(identity, values) == values, ("full profile", key))
 
-    def replay(series):
+    def replay(start, series):
         return [
             tuple(row[k] for k in COLUMNS)
-            for row in results["delay", series, "odyn", 120_000_000]
+            for row in results[start, series, "odyn", 120_000_000]
         ]
 
-    require(replay("serial") == replay("fast"), "worker count")
+    for start in ("delay", "spread"):
+        require(replay(start, "serial") == replay(start, "fast"), "worker count")
     print(len(results), "processes verified")
     summarize(results, costs)
 
