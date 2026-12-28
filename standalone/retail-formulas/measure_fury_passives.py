@@ -25,17 +25,19 @@ PAIRS = (
 )
 
 
-def bolt_factor(profile):
+def bolt_factor(profile, recklessness=False):
     # Both profiles are below the first DR threshold (data/ratings.json,
     # 46 rating per point). Dwarf's +2% affects the entire critical hit
     # (data/critical_damage.json). Conductivity #2 scales only its bonus.
     race, stats, _ = base.PROFILES[profile]
     rating = stats[1]
-    weighted_bonus = (0.05 + rating / 4600) * (1.04 if race == "dwarf" else 1)
+    # Recklessness #4 adds 20 percentage points during its window.
+    chance = 0.05 + rating / 4600 + (0.20 if recklessness else 0)
+    weighted_bonus = chance * (1.04 if race == "dwarf" else 1)
     return 1.10 * (1 + 1.10 * weighted_bonus) / (1 + weighted_bonus)
 
 
-def check_predictions(frozen):
+def check_predictions(frozen, *, burst=False):
     """Check all four variants before the first external measurement."""
     for key, row in frozen.items():
         health, profile, branch, strength, conductivity = key
@@ -46,19 +48,44 @@ def check_predictions(frozen):
             rampage_dps=1.25 if strength else 1,
             lightning_dps=bolt_factor(profile) if conductivity else 1,
         )
+        if burst:
+            base.check(row, snap_induction="0", recklessness="1", avatar="1")
+            # 335096 is affected. Its 113344 DOT remains in the unchanged set.
+            multipliers["bloodbath_dps"] = multipliers["bt_dps"]
+            if conductivity:
+                # The weighted factor is strictly between the two windows.
+                # Crushing Blow only occurs inside Recklessness and Raging
+                # Blow only outside. Both have a positive Lightning chance.
+                # Their weights are damage shares, not buff uptime.
+                before = float(prior["lightning_dps"])
+                after = float(row["lightning_dps"])
+                low = bolt_factor(profile)
+                high = bolt_factor(profile, True)
+                require(
+                    before * low + 1.1e-6 < after < before * high - 1.1e-6,
+                    f"{key} conditional Conductivity multiplier",
+                )
+                require(
+                    row["lightning_dps"]
+                    == frozen[health, profile, branch, 0, 1]["lightning_dps"],
+                    f"{key} unexpected Strength bonus to Lightning",
+                )
         # The fixed-state graph, frequencies, resource flows, uptimes and
         # all other damage components must be identical within a quartet.
         for field in row.keys() - set(SERIES.flags) - {"dps", "residual"}:
+            if burst and conductivity and field == "lightning_dps":
+                continue
             factor = multipliers.get(field, 1)
             if factor == 1:
                 require(
                     row[field] == prior[field], f"{key} unexpected change in {field}"
                 )
             else:
-                # The two exported component values round to six decimals.
+                # Bloodbath rounds to nine places, the others to six.
+                rounding = 5.01e-10 if field == "bloodbath_dps" else 5.01e-7
                 require(
                     abs(float(row[field]) - factor * float(prior[field]))
-                    <= (1 + factor) * 5.01e-7,
+                    <= (1 + factor) * rounding,
                     f"{key} multiplier for {field}",
                 )
 
