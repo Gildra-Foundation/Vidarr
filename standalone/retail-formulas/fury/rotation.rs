@@ -448,6 +448,7 @@ impl Model {
             blade_cooldown,
             target_time_to_die,
             self.strikes.gcd_us,
+            0,
         )
     }
 
@@ -458,6 +459,7 @@ impl Model {
         blade_cooldown: Option<u64>,
         target_time_to_die: f64,
         gcd_us: u64,
+        blade_tolerance: u64,
     ) -> Result<Option<Action>, Failure> {
         // APL 89,93 distinguish only down, under two seconds and at
         // least two seconds left. The latter is the interior of a band.
@@ -495,7 +497,8 @@ impl Model {
                     Action::CrushingBlow => self.replaced && s.debt <= t.ready_debt,
                     Action::Rampage => s.rage >= self.cost,
                     Action::Whirlwind => true,
-                    Action::Bladestorm => blade_cooldown == Some(0),
+                    // The APL predicate above still requires actual readiness.
+                    Action::Bladestorm => blade_cooldown.is_some_and(|t| t <= blade_tolerance),
                     Action::OdynsFury => self.odyn.is_some() && s.odyn == 0,
                     Action::Execute => {
                         (self.execute_health || s.sd.stacks > 0)

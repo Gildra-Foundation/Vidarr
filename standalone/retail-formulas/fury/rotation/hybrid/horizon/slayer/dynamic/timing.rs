@@ -10,6 +10,12 @@ pub struct SlayerTiming {
     /// M70 timespan operations truncate positive durations to milliseconds.
     /// The default retains sub-ms progress and exact cooldown to GCD ratios.
     pub whole_ms: bool,
+    /// How early an action may be selected. Damage always waits for readiness.
+    pub queue_ms: u8,
+    /// Deterministic response time following a nonzero GCD.
+    pub lag_ms: u8,
+    /// Interval between retries while locked. Zero wakes at the deadline.
+    pub poll_ms: u8,
 }
 
 impl SlayerTiming {
@@ -65,6 +71,7 @@ impl SlayerTiming {
         if old.attack_haste != new.attack_haste {
             // cooldown.cpp:209–246. Only the running charge is rescaled.
             // Every spare full charge gets its own fresh rounded duration.
+            x.last_charge = false;
             let ratio = new.attack_haste / old.attack_haste;
             let scale = |t: u64| ((t / MS) as f64 * ratio) as u64 * MS;
             x.s.bt = scale(x.s.bt);
@@ -92,7 +99,10 @@ mod tests {
 
     #[test]
     fn integer_cooldown_can_outlast_three_global_cooldowns() {
-        let c = SlayerTiming { whole_ms: true };
+        let c = SlayerTiming {
+            whole_ms: true,
+            ..Default::default()
+        };
         let speed = speed(1. / 1.14);
         assert_eq!(c.gcd_us(speed), 1_315_000);
         assert_eq!(c.cooldown(4500, speed), 3947 * MS);
@@ -102,7 +112,10 @@ mod tests {
 
     #[test]
     fn rescale_rounds_the_incomplete_charge_and_each_full_recharge_separately() {
-        let c = SlayerTiming { whole_ms: true };
+        let c = SlayerTiming {
+            whole_ms: true,
+            ..Default::default()
+        };
         let mut x = Point::default();
         x.hands = [50 * MS, MS];
         x.s.bt = 1001 * MS;

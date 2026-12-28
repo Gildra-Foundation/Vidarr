@@ -392,8 +392,15 @@ impl Horizon {
         let health = Health::new(us)?;
         // A draw uses one stream position per decision plus an opening
         // position. Variable Slayer may include short waits for the end of
-        // a lock and Bolt. At most two such waits between full GCDs.
-        let stride = if self.variable.is_some() {
+        // a lock, Bolt and queued actions. Budget for repeated waits
+        // after an invalidated queue (at least a millisecond each).
+        let stride = if self
+            .variable
+            .as_ref()
+            .is_some_and(|v| v.timing.queue_ms != 0)
+        {
+            1000
+        } else if self.variable.is_some() {
             750_000
         } else {
             self.unit

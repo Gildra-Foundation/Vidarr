@@ -4,6 +4,7 @@
 mod auras;
 mod dots;
 mod impact;
+mod queue;
 mod step;
 mod timing;
 use super::super::{weights, Health, Horizon, State, Ticket};
@@ -47,6 +48,8 @@ struct Point {
     cooldown: u64,
     cold: u64,
     tail: u64,
+    queued: Option<Action>,
+    last_charge: bool,
     hands: [u64; 2],
     speed: haste::Timers,
     auras: auras::Timers,
@@ -407,6 +410,87 @@ mod tests {
             .unwrap()
             .pop()
             .unwrap()
+    }
+
+    #[test]
+    fn queue_waits_for_the_actual_cooldown_without_losing_a_white_contact() {
+        let mut h = model(&[]);
+        h.set_slayer_timing(SlayerTiming {
+            queue_ms: 250,
+            whole_ms: true,
+            ..Default::default()
+        })
+        .unwrap();
+        let law = h.variable.as_ref().unwrap();
+        let v = law.view(&h, Health::new(50_000_000).unwrap()).unwrap();
+        let mut x = Point {
+            hands: [100 * 3000, 500 * 3000],
+            ..Point::default()
+        };
+        x.s.debt = 100_000_000;
+        x.s.bt = 250 * 3000;
+        let mut outside = x;
+        outside.s.bt += 1;
+        assert_eq!(
+            v.decide(&mut outside, &mut Reward::default()).unwrap().0,
+            Some(Action::Whirlwind)
+        );
+        let mut mass = 0.;
+        let expected = law.white(&x, 0).damage * v.model(&x).physical;
+        let mut check = |mut y: Point, p: f64, r: Reward| {
+            assert_eq!(y.queued, Some(Action::Bloodthirst));
+            assert_eq!((y.elapsed, y.s.bt), (250 * 3000, 0));
+            assert!((r.damage - expected).abs() < 1e-8);
+            assert!(y.hands[0] > 0);
+            assert_eq!(
+                v.decide(&mut y, &mut Reward::default())?.0,
+                Some(Action::Bloodthirst)
+            );
+            assert_eq!(y.queued, None);
+            mass += p;
+            Ok(())
+        };
+        v.row(x, &mut None, &mut check).unwrap();
+        v.row(x, &mut Some(Ticket(0.52)), &mut check).unwrap();
+        assert!((mass - 2.).abs() < 1e-10);
+    }
+
+    #[test]
+    fn queue_rechecks_the_replacement_and_keeps_bladestorm_readiness_strict() {
+        let mut h = model(&[112281, 112284]);
+        h.set_slayer_timing(SlayerTiming {
+            queue_ms: 250,
+            poll_ms: 100,
+            ..Default::default()
+        })
+        .unwrap();
+        let law = h.variable.as_ref().unwrap();
+        let v = law.view(&h, Health::new(50_000_000).unwrap()).unwrap();
+        let mut x = Point {
+            queued: Some(Action::Bloodbath),
+            ..Point::default()
+        };
+        assert_eq!(
+            v.decide(&mut x, &mut Reward::default()).unwrap(),
+            (None, 300_000)
+        );
+        assert_eq!(x.queued, None);
+        x.s.rage = v.model(&x).cost;
+        x.s.enrage = 4_000_000;
+        x.reck = 3_000_000;
+        x.cooldown = 30_000_000;
+        x.spin.cd = 120_000;
+        assert_eq!(
+            v.decide(&mut x, &mut Reward::default()).unwrap(),
+            (None, 120_000)
+        );
+        assert_eq!(x.queued, Some(Action::Bladestorm));
+        x.queued = None;
+        x.spin.cd = 0;
+        assert_eq!(
+            v.decide(&mut x, &mut Reward::default()).unwrap().0,
+            Some(Action::Rampage)
+        );
     }
 
     #[test]

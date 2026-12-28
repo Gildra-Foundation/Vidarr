@@ -41,52 +41,9 @@ impl View<'_> {
             decisions: 1.,
             ..Default::default()
         };
-        if x.cooldown == 0 && x.spin.remaining == 0 {
-            let phase = self.phases(&x);
-            if let Some(cast) = phase.cast() {
-                phase.activate(&mut x.s)?;
-                x.reck = 3000 * cast.duration_ms;
-                x.cooldown = 3000 * cast.cooldown_ms;
-                x.auras.manual(&self.law.auras)?;
-                r.casts = 1.;
-            }
-        }
+        let (action, duration) = self.decide(&mut x, &mut r)?;
         let m = self.model(&x);
         let speed = self.law.speed(&x);
-        let gcd = self.law.timing.gcd_us(speed);
-        let mut duration = 3 * gcd;
-        let blade = self.terms(&x).blade.as_ref();
-        let action = if x.spin.remaining > 0 {
-            let bolt = blade.ok_or(Error::Entry)?.bolt.is_some();
-            if bolt && x.spin.bolt == 0 {
-                Some(Action::StormBolt)
-            } else {
-                duration = duration.min(x.spin.remaining);
-                if bolt {
-                    duration = duration.min(x.spin.bolt);
-                }
-                None
-            }
-        } else {
-            let mut s = x.s;
-            s.sd.stacks = x.sd.stacks();
-            let ready = m.strikes.ready_debt;
-            s.debt = if s.debt <= self.law.timing.ready_debt(ready, self.law.recharge, speed) {
-                0
-            } else {
-                ready + 1
-            };
-            Some(
-                m.choose_timed(
-                    s,
-                    None,
-                    blade.map(|_| x.spin.cd),
-                    (self.hp.length() - x.elapsed) as f64 / 3e6,
-                    gcd,
-                )?
-                .ok_or(Error::Entry)?,
-            )
-        };
         let (cuts, tail) = self.law.layout.split(x.tail, action, duration)?;
         x.tail = tail;
         let band = Band {
@@ -163,6 +120,9 @@ impl View<'_> {
                             s.debt = s
                                 .debt
                                 .saturating_sub(u64::from(o.restored_charges) * recharge);
+                            if o.restored_charges > 0 {
+                                child.x.last_charge = false;
+                            }
                             if o.hack_and_slash {
                                 s.hack = 3000 * m.rampage.hack_buff_ms;
                             }
@@ -304,6 +264,9 @@ impl View<'_> {
                     self.law.speed.grant(&mut x.speed, Trigger::BlowReset)?;
                 } else {
                     x.s.debt += self.law.timing.cooldown(t.recharge, speed);
+                    x.last_charge = self.law.timing.whole_ms
+                        && t.ready_debt > 0
+                        && x.s.debt > self.law.timing.ready_debt(t.ready_debt, t.recharge, speed);
                 }
                 x.gain(m, Rage::default(), m.rb_gain)?;
             }

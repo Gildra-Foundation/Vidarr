@@ -114,7 +114,10 @@ impl View<'_> {
                 }
                 continue;
             }
-            if x.elapsed == b.end {
+            // A haste change can move a queued cooldown earlier. If it
+            // moves later, the next row continues waiting for the same spell.
+            let wait = self.pending_delay(x);
+            if x.elapsed == b.end || wait == 0 {
                 // Cyclone and Rend are passive outputs shared by multiple
                 // builds. Reward::passives adds those exactly once later.
                 r.damage += r.slayer
@@ -139,7 +142,10 @@ impl View<'_> {
                 }
                 return emit(*x, lane.p, *r);
             }
-            let mut dt = (b.end - x.elapsed).min(x.hands[0]).min(x.hands[1]);
+            let mut dt = (b.end - x.elapsed)
+                .min(wait)
+                .min(x.hands[0])
+                .min(x.hands[1]);
             if let Some((t, _)) = cut {
                 dt = dt.min(b.start + t - x.elapsed);
             }
