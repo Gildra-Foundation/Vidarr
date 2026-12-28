@@ -8,6 +8,7 @@
 //! Solve x = x B for the product B. Only a few coefficient vectors are
 //! needed, even for long powers. No trajectory, encounter length, or
 //! independence assumption at changes of band enters these equations.
+mod observed;
 use super::{
     rates::{Rates, Rewards, MAX_LINKS, MAX_STATES},
     Error, Outcome,
@@ -140,7 +141,7 @@ impl<const N: usize> Product<N> {
         false
     }
 
-    fn balance(self, n: usize) -> Result<(Rates<N>, f64), Error> {
+    fn balance(&self, n: usize) -> Result<(Rates<N>, f64, Vec<f64>), Error> {
         let mut x = vec![1. / n as f64; n];
         let mut sums = vec![0.; N + 1];
         let mut measure = false;
@@ -170,6 +171,7 @@ impl<const N: usize> Product<N> {
                         residual,
                     },
                     duration,
+                    x,
                 ));
             }
             measure = residual < 1e-11;
@@ -211,6 +213,15 @@ impl<const N: usize> Product<N> {
     }
 }
 
+pub(crate) struct Balance<S, M, const N: usize> {
+    pub rates: Rates<N>,
+    pub seconds: f64,
+    mass: Vec<f64>,
+    states: Vec<S>,
+    modes: Vec<M>,
+    product: Product<N>,
+}
+
 /// A row must have a fixed holding time on the given rational microsecond
 /// lattice. Rows are shared by all powers of a factor. Enumerate the union
 /// of mode closures; unreachable cross-section states have zero mass.
@@ -220,8 +231,23 @@ pub(crate) fn stationary<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: 
     unit_us: u64,
     divisor: u64,
     max_delay: usize,
-    mut law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
+    law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
 ) -> Result<(Rates<N>, f64), E> {
+    let b = balance(origin, bands, unit_us, divisor, max_delay, law)?;
+    Ok((b.rates, b.seconds))
+}
+
+/// A row must have a fixed holding time on the given rational microsecond
+/// lattice. Rows are shared by all powers of a factor. Enumerate the union
+/// of mode closures; unreachable cross-section states have zero mass.
+pub(crate) fn balance<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usize>(
+    origin: S,
+    bands: &[Band<M>],
+    unit_us: u64,
+    divisor: u64,
+    max_delay: usize,
+    mut law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
+) -> Result<Balance<S, M, N>, E> {
     if divisor == 0
         || unit_us < divisor
         || bands.is_empty()
@@ -284,17 +310,22 @@ pub(crate) fn stationary<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: 
         i += 1;
     }
     drop(ids);
-    drop(states);
-    let rewards = store.values;
-    drop(store.known);
-    Product {
+    let product = Product {
         factors,
-        rewards,
+        rewards: store.values,
         delays: max_delay,
         links,
-    }
-    .balance(i)
-    .map_err(Into::into)
+    };
+    drop(store.known);
+    let (rates, seconds, mass) = product.balance(i)?;
+    Ok(Balance {
+        rates,
+        seconds,
+        mass,
+        states,
+        modes: bands.iter().map(|b| b.mode).collect(),
+        product,
+    })
 }
 
 #[cfg(test)]
