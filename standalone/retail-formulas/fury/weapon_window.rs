@@ -329,6 +329,46 @@ impl WeaponWindow {
         Ok((damage, Joint::Binned(joint.into_iter())))
     }
 
+    /// White attacks change rage generation under Recklessness and damage
+    /// under Avatar. Check this separation once when preparing all four
+    /// tables, including the Enrage-dependent hit chances of each hand.
+    pub(super) fn independent_buffs(plain: &Self, avatar: &Self, reck: &Self, both: &Self) -> bool {
+        [avatar, reck, both].iter().all(|other| {
+            (0..2).all(|i| {
+                plain.hands[i].period == other.hands[i].period
+                    && plain.hands[i].hit == other.hands[i].hit
+            })
+        }) && plain.gains == avatar.gains
+            && reck.gains == both.gains
+            && plain.damage_rate == reck.damage_rate
+            && avatar.damage_rate == both.damage_rate
+    }
+
+    /// The joint phase and rage law needs only the Recklessness boundary.
+    /// If Avatar also expires, replace the suffix damage at the *original*
+    /// hand phase. Its conditional expectation does not affect the successor.
+    pub(super) fn split_buffs(
+        &self,
+        without_reck: &Self,
+        without_avatar: &Self,
+        micros: u64,
+        enraged: u64,
+        [reck, avatar]: [u64; 2],
+        phase: u8,
+        bins: u8,
+    ) -> Result<(f64, Vec<(Rage, f64, u8)>), Error> {
+        let (mut damage, law) = self.split(without_reck, micros, enraged, reck, phase, bins)?;
+        if avatar < micros {
+            let suffix = |w: &Self| -> Result<f64, Error> {
+                let cut = avatar.max(enraged);
+                Ok(w.damage_between(avatar, cut, true, phase, bins)?
+                    + w.damage_between(cut, micros, false, phase, bins)?)
+            };
+            damage += suffix(without_avatar)? - suffix(self)?;
+        }
+        Ok((damage, law))
+    }
+
     /// Integrate one synchronized pair of hands across a change in damage
     /// and rage at `change` microseconds. The Enrage prefix can end on
     /// either side. Both cuts use the *same* initial phase: multiplying
@@ -827,6 +867,44 @@ mod phase_tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn two_expiries_preserve_one_swing_phase_and_only_revalue_the_suffix() {
+        let plain = synced();
+        let mut avatar = synced();
+        avatar.damage_rate = [12., 18.];
+        let mut reck = synced();
+        let mut both = synced();
+        both.damage_rate = avatar.damage_rate;
+        for w in [&mut reck, &mut both] {
+            for hand in &mut w.hands {
+                hand.gain *= 1.5;
+            }
+            w.gains = [0., 6., 3., 9.].map(|v| Rage::from_points(v).unwrap());
+        }
+        assert!(WeaponWindow::independent_buffs(
+            &plain, &avatar, &reck, &both
+        ));
+        for (micros, enrage, cut) in WINDOWS {
+            for other in [0, cut, micros - cut, micros] {
+                for phase in 0..7 {
+                    let (damage, law) = both
+                        .split_buffs(&avatar, &reck, micros, enrage, [cut, other], phase, 7)
+                        .unwrap();
+                    let (_, expected) = reck.split(&plain, micros, enrage, cut, phase, 7).unwrap();
+                    let (d, _) = avatar
+                        .split(&plain, micros, enrage, other, phase, 7)
+                        .unwrap();
+                    assert_eq!(law, expected);
+                    assert!((d - damage).abs() < 1e-10);
+                }
+            }
+        }
+        both.hands[0].hit[1] = 0.5;
+        assert!(!WeaponWindow::independent_buffs(
+            &plain, &avatar, &reck, &both
+        ));
     }
 
     #[test]
