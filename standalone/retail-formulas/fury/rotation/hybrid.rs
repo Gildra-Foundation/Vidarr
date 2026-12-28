@@ -1,0 +1,395 @@
+//! Native conditional Monte Carlo on the analytical Fury transition law.
+//! Only the state carrying feedback into the next decision is sampled.
+//! Every immediate reward (including the damage of all Lightning branches)
+//! is integrated before the draw. No external simulator or saved rates.
+use super::{
+    storm, Branch, Failure, Fury, ItemStats, Model, Resolution, Reward, State, Target, Weapon,
+    TERMS,
+};
+use crate::{
+    markov::{self, sample::Stream},
+    Error,
+};
+
+/// Each batch starts independently, then carries all resources, charges
+/// and residual Avatar time across successive manual cooldowns.
+#[derive(Clone, Copy, Debug)]
+pub struct Budget {
+    pub seed: u64,
+    pub batches: usize,
+    pub warmup: usize,
+    pub cycles: usize,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct Estimate {
+    pub dps: f64,
+    /// Sampling error across independent batches, excluding model bias.
+    pub standard_error: f64,
+    pub lightning_dps: f64,
+    pub avatar_uptime: f64,
+    pub power_procs_per_second: f64,
+    pub storm_procs_per_second: f64,
+    pub generated: f64,
+    pub refunded: f64,
+    pub spent: f64,
+    pub wasted: f64,
+    /// Joint draws including the discarded warmup.
+    pub steps: u64,
+}
+
+const OUTPUTS: usize = 9;
+type Values = [f64; OUTPUTS];
+
+fn rewards(r: &[f64; TERMS]) -> Values {
+    let v = |index: Reward| r[index as usize];
+    let damage = v(Reward::WeaponDps)
+        + v(Reward::BloodthirstDps)
+        + v(Reward::RagingBlowDps)
+        + v(Reward::RampageDps)
+        + v(Reward::WhirlwindDps)
+        + v(Reward::ExecuteDps)
+        + v(Reward::ClapDps)
+        + v(Reward::BlastDps)
+        + v(Reward::LightningDps);
+    [
+        damage,
+        v(Reward::LightningDps),
+        v(Reward::ExtendedAvatarTime),
+        v(Reward::PowerGrants),
+        v(Reward::StormProcs),
+        v(Reward::Generated),
+        v(Reward::Refunded),
+        v(Reward::Spent),
+        v(Reward::Wasted),
+    ]
+}
+
+// The same joint outcome carries the proc, charges, timers and rage.
+// Continue integrating the reward even after selecting a successor.
+#[derive(Default)]
+struct Draw {
+    mass: f64,
+    next: Option<State>,
+    expected: Values,
+}
+
+impl Draw {
+    fn add(&mut self, u: f64, next: State, p: f64, r: &[f64; TERMS]) {
+        if !(0. ..=1.).contains(&p) {
+            self.mass = f64::NAN;
+            return;
+        }
+        if p == 0. {
+            return;
+        }
+        // Keep the last positive outcome in case the CDF ends a few
+        // ulps below one. Check its total before accepting the draw.
+        if self.mass <= u {
+            self.next = Some(next);
+        }
+        self.mass += p;
+        for (sum, x) in self.expected.iter_mut().zip(rewards(r)) {
+            *sum += p * x;
+        }
+    }
+
+    fn finish(self) -> Result<(State, Values), Failure> {
+        if !self.mass.is_finite()
+            || (self.mass - 1.).abs() > 1e-10
+            || self.expected.iter().any(|x| !x.is_finite())
+        {
+            return Err(markov::Error::InvalidLaw.into());
+        }
+        Ok((self.next.ok_or(markov::Error::InvalidLaw)?, self.expected))
+    }
+}
+
+// Renewal cycles can end a fraction of a GCD beyond the nominal
+// cooldown. Estimate E[damage] / E[time], retaining their covariance.
+#[derive(Default)]
+struct Groups {
+    n: f64,
+    total: Values,
+    time: f64,
+    dd: f64,
+    dt: f64,
+    tt: f64,
+}
+
+impl Groups {
+    fn add(&mut self, total: Values, time: f64) {
+        if self.n > 0. {
+            let d = total[0] - self.total[0] / self.n;
+            let t = time - self.time / self.n;
+            let w = self.n / (self.n + 1.);
+            self.dd += w * d * d;
+            self.dt += w * d * t;
+            self.tt += w * t * t;
+        }
+        for (sum, x) in self.total.iter_mut().zip(total) {
+            *sum += x;
+        }
+        self.time += time;
+        self.n += 1.;
+    }
+
+    fn rates(&self) -> Result<(Values, f64), Failure> {
+        let rates = self.total.map(|v| v / self.time);
+        let dps = rates[0];
+        let residual = self.dd - 2. * dps * self.dt + dps * dps * self.tt;
+        let se = (residual.max(0.) * self.n / (self.n - 1.)).sqrt() / self.time;
+        if self.n < 2.
+            || self.time <= 0.
+            || !residual.is_finite()
+            || !se.is_finite()
+            || rates.iter().any(|v| !v.is_finite())
+        {
+            return Err(markov::Error::NonFiniteRate.into());
+        }
+        Ok((rates, se))
+    }
+}
+
+struct Storm {
+    down: Model,
+    up: Model,
+    period: u64,
+    manual: u32,
+    trigger: u64,
+    charges: u8,
+}
+
+impl Storm {
+    fn activate(&self, mut s: State) -> Result<State, Failure> {
+        let cap = self.up.blast.as_ref().ok_or(Error::Entry)?[0].max_stacks;
+        for _ in 0..self.charges {
+            s.blast.grant(cap);
+        }
+        s.clap = Default::default();
+        s.storm.0 = s.storm.0.checked_add(self.manual).ok_or(Error::Overflow)?;
+        Ok(s)
+    }
+
+    fn draw(&self, s: State, u: f64) -> Result<(State, Values, u64, f64), Failure> {
+        let left = u64::from(s.storm.0);
+        let model = if left > 0 { &self.up } else { &self.down };
+        let expiry = (left > 0).then_some((&self.down, (left + 1) / 3));
+        // Reserve tracks both manual and triggered time in thirds of
+        // a microsecond. The shared law also handles mid-step expiry.
+        let storm = storm::Window {
+            active: &self.up,
+            prefix: 0,
+            proc_us: self.trigger,
+            extension_us: 0,
+        };
+        let mut draw = Draw::default();
+        let delta = model.visit_expiring(s, None, expiry, Some(storm), |next, p, _, r| {
+            draw.add(u, next, p, r)
+        })?;
+        let ticks = 3 * delta / model.strikes.gcd_ms;
+        if !(1..=6).contains(&ticks) || ticks * model.strikes.gcd_ms != 3 * delta {
+            return Err(markov::Error::InvalidLaw.into());
+        }
+        let (next, expected) = draw.finish()?;
+        Ok((next, expected, ticks, model.elapsed(delta) as f64 / 1e6))
+    }
+
+    fn run(&self, budget: Budget) -> Result<Estimate, Failure> {
+        let Budget {
+            seed,
+            batches,
+            warmup,
+            cycles,
+        } = budget;
+        let rounds = warmup.checked_add(cycles).ok_or(Error::Overflow)?;
+        if batches < 2
+            || batches > u32::MAX as usize
+            || cycles == 0
+            || warmup == 0
+            || self
+                .period
+                .checked_mul(rounds as u64)
+                .is_none_or(|v| v > u32::MAX as u64)
+        {
+            return Err(Error::Stats.into());
+        }
+        let mut groups = Groups::default();
+        let mut steps = 0u64;
+        for batch in 0..batches {
+            let mut rng = Stream::new(seed, batch);
+            let mut state = State::default();
+            let mut total = [0.; OUTPUTS];
+            let mut time = 0.;
+            for period in 0..rounds {
+                state = self.activate(state)?;
+                let mut degree = 0;
+                while degree < self.period {
+                    let (next, expected, ticks, seconds) = self.draw(state, rng.uniform())?;
+                    if period >= warmup {
+                        for (s, x) in total.iter_mut().zip(expected) {
+                            *s += x;
+                        }
+                        time += seconds;
+                    }
+                    state = next;
+                    degree += ticks;
+                    steps += 1;
+                }
+            }
+            groups.add(total, time);
+        }
+        let (mean, standard_error) = groups.rates()?;
+        let [dps, lightning_dps, avatar_uptime, power_procs_per_second, storm_procs_per_second, generated, refunded, spent, wasted] =
+            mean;
+        if !(0. ..=1.).contains(&avatar_uptime) {
+            return Err(markov::Error::NonFiniteRate.into());
+        }
+        Ok(Estimate {
+            dps,
+            standard_error,
+            lightning_dps,
+            avatar_uptime,
+            power_procs_per_second,
+            storm_procs_per_second,
+            generated,
+            refunded,
+            spent,
+            wasted,
+            steps,
+        })
+    }
+}
+
+impl Fury {
+    /// Opt-in hybrid estimate for one stationary Mountain Thane phase.
+    /// This estimator only covers one manual cooldown and no periodic
+    /// damage. Unsupported feedback is never silently discarded.
+    pub fn hybrid_storm(
+        &self,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        weapons: [&Weapon; 2],
+        target: Target,
+        resolution: impl Into<Resolution>,
+        budget: Budget,
+    ) -> Result<Estimate, Failure> {
+        let prepare = self.model_factory(
+            Branch::Thane,
+            race,
+            items,
+            full_plate,
+            weapons,
+            target,
+            resolution.into(),
+            None,
+        )?;
+        for id in [
+            112281, 119139, 136451, 137472, 112271, 136068, 136070, 118833, 112301, 117385, 134032,
+            137002, 137003, 137004,
+        ] {
+            if self.entry(id).is_some() {
+                return Err(Failure::UnsupportedTalent(id));
+            }
+        }
+        let cast = self.avatar_cooldown()?;
+        if cast.storm_charges == 0
+            || cast.storm_duration_ms == 0
+            || cast.rage != super::Rage::default()
+            || cast.berserk_stacks != 0
+            || cast.snap_induction
+            || cast.blast_extension_ms != 0
+            || cast.anger.is_some()
+        {
+            return Err(Error::Entry.into());
+        }
+        let down = prepare(false, false, 0)?;
+        let up = prepare(false, true, 0)?;
+        let unit = up.strikes.gcd_us;
+        if unit == 0
+            || unit != down.strikes.gcd_us
+            || [&down, &up].into_iter().any(|m| {
+                m.ww_delay
+                    .iter()
+                    .chain(&m.rampage_delay)
+                    .any(|&us| us > unit)
+            })
+            || cast.duration_ms + 2 * cast.storm_duration_ms > cast.cooldown_ms
+            || cast.storm_duration_ms * 1000 < 2 * unit
+            || up.blast.is_none()
+            || up.wounds.is_some()
+            || up.bleed.is_some()
+            || up.cold.is_some()
+        {
+            return Err(Error::Entry.into());
+        }
+        Storm {
+            down,
+            up,
+            period: (3000 * cast.cooldown_ms).div_ceil(unit),
+            manual: (3000 * cast.duration_ms)
+                .try_into()
+                .map_err(|_| Error::Overflow)?,
+            trigger: 1000 * cast.storm_duration_ms,
+            charges: cast.storm_charges,
+        }
+        .run(budget)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sample_keeps_the_joint_destination_but_always_pays_the_mean() {
+        for (u, n) in [(0., 0), (0.749, 0), (0.75, 1), (0.875, 2), (0.999, 2)] {
+            let mut draw = Draw::default();
+            for (grants, p) in [(0, 0.75), (1, 0.125), (2, 0.125), (0, 0.)] {
+                let mut next = State::default();
+                next.power.count = grants;
+                next.storm.0 = 12_000_000 * u32::from(grants);
+                let mut r = [0.; TERMS];
+                r[Reward::WeaponDps as usize] = 100.;
+                r[Reward::LightningDps as usize] = 40. * f64::from(grants);
+                r[Reward::StormProcs as usize] = f64::from(grants);
+                draw.add(u, next, p, &r);
+            }
+            let (next, expected) = draw.finish().unwrap();
+            assert_eq!(next.power.count, n);
+            assert_eq!(next.storm.0, 12_000_000 * u32::from(n));
+            assert_eq!(&expected[..5], &[115., 15., 0., 0., 0.375]);
+        }
+    }
+
+    #[test]
+    fn malformed_law_is_rejected_even_after_a_destination_is_chosen() {
+        for bad in [0., 0.1, 0.6, -0.5, f64::NAN] {
+            let mut draw = Draw::default();
+            for p in [0.5, bad] {
+                draw.add(0., State::default(), p, &[0.; TERMS]);
+            }
+            assert!(draw.finish().is_err());
+        }
+        let mut draw = Draw::default();
+        draw.add(0., State::default(), 1., &[f64::INFINITY; TERMS]);
+        assert!(draw.finish().is_err());
+    }
+
+    #[test]
+    fn duration_weights_and_covariance_are_preserved_across_groups() {
+        let mut groups = Groups::default();
+        groups.add([10.; OUTPUTS], 1.);
+        assert!(groups.rates().is_err());
+        groups.add([50.; OUTPUTS], 3.);
+        let (rates, se) = groups.rates().unwrap();
+        assert_eq!(rates, [15.; OUTPUTS]);
+        assert_eq!(se, 2.5);
+        let mut fixed = Groups::default();
+        for t in [1., 3., 5.] {
+            fixed.add([20. * t; OUTPUTS], t);
+        }
+        assert_eq!(fixed.rates().unwrap(), ([20.; OUTPUTS], 0.));
+    }
+}

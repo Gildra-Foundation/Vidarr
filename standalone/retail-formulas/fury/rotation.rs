@@ -1,10 +1,12 @@
 //! Single-target stationary action rates for a declared subset of Fury.
 //! The priority list is a function of resource and aura state. One row
 //! integrates all outcomes for that state, including conditional resource
-//! waste. No encounter duration, event queue or sampled action sequence.
+//! waste. The deterministic solver propagates probability mass. The
+//! opt-in hybrid method samples only the joint successor.
 mod blast;
 mod bleed;
 mod blood;
+pub mod hybrid;
 mod power;
 mod power_age;
 mod priority_fold;
