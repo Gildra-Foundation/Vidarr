@@ -32,6 +32,25 @@ pub(super) struct Pending {
     clock: Rolling,
 }
 
+// Exact-state identity uses the bit pattern of the remaining bleed
+// weights, including its fractional carry. No rounding during merging.
+impl PartialEq for Pending {
+    fn eq(&self, other: &Self) -> bool {
+        self.key() == other.key()
+    }
+}
+impl Eq for Pending {}
+impl PartialOrd for Pending {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+impl Ord for Pending {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.key().cmp(&other.key())
+    }
+}
+
 impl Pending {
     pub fn path(self) -> Path {
         Path {

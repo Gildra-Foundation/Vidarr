@@ -1,6 +1,6 @@
 use super::{
     super::{paired, reuse, Gain, Stream},
-    markov, Clock, Cursor, Error, Failure, Health, Horizon, Reward,
+    markov, Clock, Error, Failure, Health, Horizon, Reward,
 };
 use std::{collections::BTreeMap, num::NonZeroUsize};
 
@@ -180,24 +180,6 @@ impl Reward {
     }
 }
 
-impl Cursor {
-    fn key(&self) -> impl Ord + use<> {
-        // Time first makes each extracted row final: every predecessor
-        // advances by a strictly positive holding interval.
-        (
-            self.elapsed,
-            self.reck,
-            self.cooldown,
-            self.mark,
-            self.pending.key(),
-            self.tracker,
-            self.bleeds,
-            self.spin,
-            self.s,
-        )
-    }
-}
-
 /// The display baseline uses the longest initial confirmation prefix.
 /// Each gain has a matching reference, including any independent retry.
 #[derive(Debug)]
@@ -359,7 +341,7 @@ impl Horizon {
                 continue;
             }
             let start = self.initial(rage);
-            frontier.entry(start.key()).or_insert((start, 0.)).1 += p;
+            *frontier.entry(start).or_insert(0.) += p;
         }
         let mut totals = Reward {
             damage: self.opening,
@@ -368,7 +350,7 @@ impl Horizon {
         let mut work = 0;
         let mut mass = 0.;
         let mut edges = Vec::new();
-        while let Some((_, (mut cursor, p))) = frontier.pop_first() {
+        while let Some((mut cursor, p)) = frontier.pop_first() {
             let (first, [miss, hit]) = self.begin(&mut cursor, clock)?;
             for (split, weight) in [(miss, 1. - hit.chance), (hit, hit.chance)] {
                 if weight == 0. {
@@ -398,8 +380,7 @@ impl Horizon {
                             cursor.spin = consumed;
                         }
                         cursor.s = edge.next;
-                        frontier.entry(cursor.key()).or_insert((cursor, 0.)).1 +=
-                            p * edge.probability;
+                        *frontier.entry(cursor).or_insert(0.) += p * edge.probability;
                         if frontier.len() > limit - work {
                             return Err(markov::Error::TooManyStates.into());
                         }

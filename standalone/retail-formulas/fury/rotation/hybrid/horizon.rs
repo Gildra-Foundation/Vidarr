@@ -72,7 +72,9 @@ impl Clock {
     }
 }
 
-#[derive(Clone, Copy, Default)]
+// Time sorts first. A positive holding interval ensures that every
+// predecessor has been visited when a cursor leaves the exact frontier.
+#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 struct Cursor {
     elapsed: u64,
     reck: u64,
@@ -80,8 +82,8 @@ struct Cursor {
     mark: Mark,
     pending: Pending,
     tracker: Tracker,
-    spin: Spin,
     bleeds: [BleedClock; 2],
+    spin: Spin,
     s: State,
 }
 
