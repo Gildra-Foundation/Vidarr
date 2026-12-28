@@ -66,10 +66,14 @@ def validate_prediction(data, control, label):
     if control.thunder_blast:
         casts = data["blast_per_s"]
         grants = data["blast_granted_per_s"]
-        # One independent 35% check per BT. The stationary stack flow is
-        # exact before the rates round to eight (BT) or nine (Blast) places.
+        # One independent 35% check per BT or Bloodbath. Snap always
+        # adds one stack on Recklessness, including attempts at the cap.
+        expected = 0.35 * (data["bt_per_s"] + data.get("bloodbath_per_s", 0))
+        if data.get("snap_induction"):
+            expected += data["recklessness_per_s"]
         require(
-            abs(grants - 0.35 * data["bt_per_s"]) <= 2.26e-9
+            abs(grants - expected)
+            <= (2.94e-9 if "bloodbath_per_s" in data else 2.26e-9)
             and abs(
                 grants
                 - casts
@@ -79,19 +83,27 @@ def validate_prediction(data, control, label):
             <= 2.01e-9,
             f"{label} stack balance",
         )
-        require(
-            abs(
-                data["blast_lightning_per_s"] - casts * (0.325 + control.flashing_skies)
-            )
-            <= 1.17e-9,
-            f"{label} Flashing Skies frequency",
-        )
     else:
         require(all(data[field] == 0 for field in BLAST), f"{label} unexpected Blast")
-    other = data["rb_per_s"] + data["tc_per_s"] + data["execute_per_s"]
+    # Without Avatar the bolt rate is exact. With Avatar its value
+    # depends on the joint law of casts and buff state, not just uptime.
+    low = 0.325
+    high = 0.4225 if "avatar" in control.actions else low
+    casts = data["blast_per_s"]
+    random = data["blast_lightning_per_s"] - casts * control.flashing_skies
     require(
-        abs(data["lightning_per_s"] - data["blast_lightning_per_s"] - 0.325 * other)
-        <= 1.05e-8,
+        low * casts - 1.22e-9 <= random <= high * casts + 1.22e-9,
+        f"{label} Flashing Skies frequency",
+    )
+    other = (
+        data["rb_per_s"]
+        + data["tc_per_s"]
+        + data["execute_per_s"]
+        + data.get("crushing_blow_per_s", 0)
+    )
+    regular = data["lightning_per_s"] - data["blast_lightning_per_s"]
+    require(
+        low * other - 1.06e-8 <= regular <= high * other + 1.21e-8,
         f"{label} combined lightning frequency",
     )
 
@@ -99,22 +111,31 @@ def validate_prediction(data, control, label):
 def validate_reference(data, control, label):
     cost = data["simc_execute_spend"]
     casts = data["simc_execute_per_s"]
+    # Gross gain per cast is averaged over the Recklessness window
+    # and its complement. It includes the discarded warmup encounter.
+    factor = 1.5 if "recklessness" in control.actions else 1.0
+    clap = data["simc_thunder_clap_rage_per_cast_with_warmup"]
+    blast = data["simc_thunder_blast_rage_per_cast_with_warmup"]
     require(
         data["simc_enrage_fraction"] <= 1
         and 20 * casts - 1e-8 <= cost <= 40 * casts + 1e-8
         and isclose(data["simc_spent"], 80 * data["simc_rampage_per_s"] + cost)
-        and isclose(data["simc_thunder_clap_rage_per_cast_with_warmup"], 8)
-        and isclose(
-            data["simc_thunder_blast_rage_per_cast_with_warmup"],
-            10 * control.thunder_blast,
-        ),
+        and 8 - 1e-10 <= clap <= 8 * factor + 1e-10
+        and 10 * control.thunder_blast - 1e-10
+        <= blast
+        <= 10 * control.thunder_blast * factor + 1e-10,
         f"{label} reference rage or Enrage",
     )
     grants = data["simc_blast_granted_per_s"]
     refreshes = data["simc_blast_refreshes_per_s"]
+    opportunities = (
+        data["simc_bloodthirst_per_s"]
+        + data.get("simc_bloodbath_per_s", 0)
+        + data.get("simc_blast_from_snap_per_s", 0)
+    )
     require(
         isclose(grants, data["simc_blast_starts_per_s"] + refreshes)
-        and grants <= control.thunder_blast * data["simc_bloodthirst_per_s"] + 1e-10
+        and grants <= control.thunder_blast * opportunities + 1e-10
         and data["simc_blast_wasted_per_s"] <= refreshes + 1e-10,
         f"{label} reference stack grants",
     )
@@ -122,7 +143,7 @@ def validate_reference(data, control, label):
         require(abs(data[k] - expected) <= 1e-10, f"{label} {k}")
     # Only the extra Flashing Skies strike is guaranteed. Do not compare
     # individual random outcomes with the exact stationary proc probability.
-    for bolt in verify.BOLTS:
+    for bolt in control.bolts:
         action = bolt.removeprefix("lightning_strike_")
         parent = data[f"simc_{action}_per_s"]
         rate = data[f"simc_{bolt}_per_s"]
@@ -133,7 +154,7 @@ def validate_reference(data, control, label):
             f"{label} {bolt} events",
         )
     for unit in ("dps", "per_s"):
-        total = fsum(data[f"simc_{bolt}_{unit}"] for bolt in verify.BOLTS)
+        total = fsum(data[f"simc_{bolt}_{unit}"] for bolt in control.bolts)
         require(
             isclose(total, data["simc_lightning_" + unit]), f"{label} lightning {unit}"
         )
@@ -149,10 +170,11 @@ class BlastSeries(study.Series):
             schema(False, False, study.SOURCES if health == 15 else COMPONENTS)
             | set(self.flags)
             | BLAST
+            | self.extra
         )
 
     def observed_fields(self):
-        return OBSERVED
+        return OBSERVED | self.metrics
 
     def check(self, data, branch, control, label, reference=False):
         prefix = "simc_" if reference else ""
@@ -181,6 +203,8 @@ class BlastSeries(study.Series):
                     f"{label} {name} frequency",
                 )
         total = fsum(data[f"{prefix}{name}_dps"] for name in names)
+        if self.additional_damage:
+            total += self.additional_damage(data, control, label, reference)
         require(
             abs(total - data[prefix + "dps"]) <= (1e-7 if reference else 5.01e-6),
             f"{label} total damage",
