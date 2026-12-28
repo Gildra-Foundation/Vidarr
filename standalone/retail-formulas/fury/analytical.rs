@@ -257,8 +257,30 @@ impl Fury {
             })?,
             None => 1.,
         };
+        // Barbaric Training: Fury's passive mask keeps effects 3-6
+        // (M70 sc_warrior.cpp:7840-7843). Only #5 and #6 target both
+        // hands of Raging Blow and its Reckless Abandon replacement.
+        let (training, training_crit) = match self.entry(112209) {
+            Some(t) => shared_modifier(&rb_ids, |hit| {
+                Some((
+                    t.effects()
+                        .find(|e| e.effect.index == 5)?
+                        .amount_factor(hit, false)?,
+                    t.effects()
+                        .find(|e| e.effect.index == 6)?
+                        .critical_bonus_factor(hit.id)?,
+                ))
+            })?,
+            None => (1., 1.),
+        };
         let critical_bonus = critical.bonus() * spite_bonus;
-        let rb_factor = 1. + (crit + extra).min(1.) * critical_bonus * bonus * blow_crit_bonus;
+        let rb_factor = training
+            * (1.
+                + (crit + extra).min(1.)
+                    * critical_bonus
+                    * bonus
+                    * blow_crit_bonus
+                    * training_crit);
         let hit = |id, active| {
             plan.direct(id, active).unwrap()
                 * (1. + stats.damage_versatility)
@@ -448,6 +470,43 @@ mod tests {
                     t.rb_mean[0],
                     rb * spite * (1. + (crit + 0.10) * 1.04 * spite * 1.10),
                 );
+            }
+        }
+    }
+
+    #[test]
+    fn barbaric_training_buffs_both_hands_and_only_the_bonus_portion_of_crits() {
+        let mut selected = vec![(112281, 1), (119139, 1), (112266, 2), (112296, 2)];
+        let ordinary = Fury::new(&selected).unwrap();
+        selected.push((112209, 1));
+        let trained = Fury::new(&selected).unwrap();
+        let mut stats = trained.precombat("dwarf", &[], false).unwrap();
+        stats.strength = 1000.;
+        for crit in [0., 0.15, 0.98] {
+            stats.crit = crit;
+            for reck in [false, true] {
+                let strikes = |f: &Fury| {
+                    f.strike_terms_active("dwarf", &stats, [100., 90.], reck, false)
+                        .unwrap()
+                };
+                let a = strikes(&ordinary);
+                let b = strikes(&trained);
+                let (coefficient, chance, bonus) = if reck {
+                    (2.48396, crit + 0.30, 1.20)
+                } else {
+                    (2.06998, crit + 0.10, 1.)
+                };
+                let base = (1600. + 0.5 * 1540.) * coefficient * 1.22 * 1.05;
+                let scale = chance.min(1.) * 1.04 * 1.05 * 1.10 * bonus;
+                close(b.rb_mean[0], base * 1.10 * (1. + scale * 1.05));
+                close(
+                    b.rb_mean[1] / a.rb_mean[1],
+                    1.10 * (1. + scale * 1.05) / (1. + scale),
+                );
+                assert_eq!(b.bt_hit, a.bt_hit);
+                assert_eq!(b.bt_critical_factor, a.bt_critical_factor);
+                assert_eq!(b.bt_crit, a.bt_crit);
+                assert_eq!(b.refund, a.refund);
             }
         }
     }
