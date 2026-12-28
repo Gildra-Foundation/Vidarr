@@ -1,5 +1,6 @@
 //! Joint comparison on Elkardia. PROFILE HEALTH matrix or
 //! PROFILE HEALTH sample WORKERS SEED GROUPS WARMUP CYCLES BINS.
+//! Use adaptive instead of sample for the 0.08 pp reserve policy (32..512 groups).
 //! Emit the Recklessness reference first. Percentages are relative to it.
 #[path = "support/elkardia.rs"]
 mod elkardia;
@@ -10,7 +11,7 @@ use retail_formulas::{
         analytical::Failure,
         priority::Branch,
         rotation::{
-            hybrid::{Budget, Storm},
+            hybrid::{Budget, Precision, Storm},
             Grid, Resolution, Target,
         },
     },
@@ -112,7 +113,7 @@ fn main() {
                 println!("{data},{},{},{}", r.states, r.transitions, r.residual);
             }
         }
-        Some("sample") => {
+        Some(mode @ ("sample" | "adaptive")) => {
             let workers = args.next().unwrap().parse().unwrap();
             let seed = args.next().unwrap().parse().unwrap();
             let [batches, warmup, cycles] =
@@ -132,17 +133,25 @@ fn main() {
                     .prepare_hybrid_storm("blood_elf", &gear, true, weapons, target, resolution)
                     .unwrap()
             });
-            let (rows, gains) = Storm::compare(
-                &models,
-                Budget {
-                    seed,
-                    batches,
-                    warmup,
-                    cycles,
-                },
-                workers,
-            )
-            .unwrap();
+            let pilot = Budget {
+                seed,
+                batches,
+                warmup,
+                cycles,
+            };
+            let (rows, gains, budget) = if mode == "adaptive" {
+                let target = Precision {
+                    target_se_pp: 0.08,
+                    min_batches: 32,
+                    max_batches: 512,
+                };
+                let result = Storm::compare_adaptive(&models, pilot, target, workers).unwrap();
+                (result.estimates, result.gains, result.confirmation)
+            } else {
+                let (rows, gains) = Storm::compare(&models, pilot, workers).unwrap();
+                (rows, gains, pilot)
+            };
+            let Budget { seed, batches, .. } = budget;
             println!("{header},bath_carry_per_s,wounds_carry_per_s,se,bath_bleed_se,wounds_se,gain_se_pp,steps,seed,groups,warmup,cycles,bins");
             for (i, (variant, r)) in variants.into_iter().zip(&rows).enumerate() {
                 let (gain, se) = if i == 0 {
@@ -162,6 +171,6 @@ fn main() {
                 );
             }
         }
-        _ => panic!("expected matrix or sample"),
+        _ => panic!("expected matrix, sample or adaptive"),
     }
 }
