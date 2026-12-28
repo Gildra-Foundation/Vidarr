@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import check_rotation_report as report
+from check_fury_blood_uncertainty import gain_interval, interval
 import measure_fury_blood as study
 import verify_fury_blood as verify
 import verify_fury_rotation as base
@@ -102,6 +103,25 @@ def write(path, rows):
         writer = csv.DictWriter(stream, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)
+
+
+class BloodIntervals(unittest.TestCase):
+    def test_sample_error_is_already_standard_error_of_the_mean(self):
+        row = dict(n=300, simc_dps=1000, simc_se=10)
+        self.assertEqual(interval(row), (980.32, 1019.68))
+        self.assertEqual(interval(dict(row, simc_se=0)), (1000, 1000))
+        for bad in [dict(n=5), dict(simc_se=-1), dict(simc_dps=0)]:
+            with self.assertRaises(ValueError):
+                interval({**row, **bad})
+
+    def test_bound_on_gain_uses_both_ends_of_the_denominator(self):
+        a = dict(n=300, simc_dps=1000, simc_se=2)
+        b = dict(n=300, simc_dps=1010, simc_se=1)
+        lo, hi = gain_interval(a, b)
+        self.assertAlmostEqual(lo, 100 * (1007.746 / 1004.508 - 1))
+        self.assertAlmostEqual(hi, 100 * (1012.254 / 995.492 - 1))
+        self.assertLess(lo, 1)
+        self.assertGreater(hi, 1)
 
 
 class BloodStudy(unittest.TestCase):
