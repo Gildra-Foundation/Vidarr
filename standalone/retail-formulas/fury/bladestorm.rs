@@ -76,6 +76,30 @@ impl Fury {
         critical: CriticalDamage,
         state: BladestormState,
     ) -> Result<Bladestorm, Error> {
+        let mut tick = self.bladestorm_base(stats, weapon_dps, critical, state)?;
+        let factor = self.cyclone();
+        for hit in &mut tick.damage {
+            *hit *= factor;
+        }
+        if !tick.damage.iter().sum::<f64>().is_finite() {
+            return Err(Error::Overflow);
+        }
+        Ok(tick)
+    }
+
+    /// Culling Cyclone divides its bonus by the number of active targets.
+    /// This solver admits a single target only.
+    pub(super) fn cyclone(&self) -> f64 {
+        1. + self.raw(117383, 1) / 100.
+    }
+
+    pub(super) fn bladestorm_base(
+        &self,
+        stats: &Precombat,
+        weapon_dps: [f64; 2],
+        critical: CriticalDamage,
+        state: BladestormState,
+    ) -> Result<Bladestorm, Error> {
         if weapon_dps[0] == 0.
             || weapon_dps
                 .into_iter()
@@ -181,8 +205,6 @@ impl Fury {
                 t.effects().find_map(|e| e.amount_factor(hit, false))
             })?;
         }
-        // Culling Cyclone divides its bonus by the number of active targets.
-        factor *= 1. + self.raw(117383, 1) / 100.;
         if state.enraged {
             let effect = spell(76856)
                 .ok_or(Error::Entry)?

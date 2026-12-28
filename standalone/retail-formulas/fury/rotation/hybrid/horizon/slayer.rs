@@ -90,6 +90,7 @@ pub(super) struct Slayer {
     unit: u64,
     demise: bool,
     rules: spin::Rules,
+    pub cyclone: f64,
 }
 
 #[derive(Clone, Copy, Default)]
@@ -181,6 +182,7 @@ impl Slayer {
             return Err(Error::Entry.into());
         }
         Ok(Self {
+            cyclone: b.cyclone(),
             rules: spin::Rules::prepare(c, levels[0].blade.as_ref(), unit)?,
             levels,
             duration_us,

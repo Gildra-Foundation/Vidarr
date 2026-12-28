@@ -77,13 +77,17 @@ impl Reward {
         self.odyn_casts += p * r.odyn_casts;
         self.final_damage += p * r.final_damage;
         self.final_rend += p * r.final_rend;
+        self.final_blade += p * r.final_blade;
         self.final_lightning += p * r.final_lightning;
         self.decisions += p * r.decisions;
     }
 
     // Add each passive contribution only once. The common subtotal
     // stays identical to a separate run even for a requester without Rend.
-    fn include_rend(mut self, enabled: bool) -> Self {
+    fn passives(mut self, enabled: bool, cyclone: f64) -> Self {
+        self.damage += self.bladestorm * (cyclone - 1.);
+        self.final_damage += self.final_blade * (cyclone - 1.);
+        self.bladestorm *= cyclone;
         if enabled {
             self.damage += self.rend;
             self.final_damage += self.final_rend;
@@ -302,6 +306,7 @@ struct Output {
     index: usize,
     bolts: f64,
     rend: bool,
+    cyclone: f64,
 }
 
 struct Law<'a> {
@@ -330,7 +335,7 @@ impl Horizon {
             self.conditional(clock, limit)?
         };
         totals
-            .include_rend(true)
+            .passives(true, self.slayer.as_ref().map_or(1., |s| s.cyclone))
             .finish(duration_us as f64 / 1e6, 1., 0., work as u64)
     }
 
@@ -445,7 +450,7 @@ impl Horizon {
             if a.key != b.key {
                 return None;
             }
-            // The Slayer key retains every talent except passive Rend.
+            // Only passive Rend and Culling Cyclone differ on Slayer.
             let q = if self.slayer.is_some() {
                 1.
             } else {
@@ -498,6 +503,7 @@ impl Horizon {
         for (i, model) in models.enumerate() {
             model.clock(duration_us)?;
             let rend = model.slayer.as_ref().is_some_and(|s| s.rend());
+            let cyclone = model.slayer.as_ref().map_or(1., |s| s.cyclone);
             let &mut j = by_key.entry(&model.phases[0].key).or_insert(laws.len());
             if let Some(law) = laws.get_mut(j) {
                 if let Some(q) = law.model.share(model) {
@@ -511,6 +517,7 @@ impl Horizon {
                         index: i,
                         bolts: q,
                         rend,
+                        cyclone,
                     });
                     continue;
                 }
@@ -522,6 +529,7 @@ impl Horizon {
                     index: i,
                     bolts: 1.,
                     rend,
+                    cyclone,
                 }],
             });
         }
@@ -574,12 +582,13 @@ impl Horizon {
                     index,
                     bolts: q,
                     rend,
+                    cyclone,
                 } in &law.outputs
                 {
                     if group >= counts[index] {
                         continue;
                     }
-                    let mut sample = r.include_rend(rend);
+                    let mut sample = r.passives(rend, cyclone);
                     sample.damage += sample.lightning * (q - 1.);
                     sample.lightning *= q;
                     sample.final_damage += sample.final_lightning * (q - 1.);

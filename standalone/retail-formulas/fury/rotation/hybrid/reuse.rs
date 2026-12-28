@@ -1,5 +1,5 @@
 //! Share draws only when all feedback inputs coincide. Thane permits
-//! a constant bolt multiplier and finite Slayer a passive Rend component.
+//! a constant bolt multiplier. Slayer permits passive Rend and Culling Cyclone.
 use super::super::{variants::bolt_damage, Grid};
 use super::{Fury, ItemStats, Resolution, Storm, Target, Values, Weapon};
 use crate::Error;
@@ -25,8 +25,11 @@ impl Key {
     /// exactly the same rage and damage. Rend has no direct hit, no
     /// proc and no APL condition. Bloodborne may store its own expiry
     /// for the extra ticks, but cannot change a different strike.
+    /// Culling Cyclone only scales the two Bladestorm hits. All
+    /// recipients share the pre-Cyclone component on this target.
     pub(super) fn slayer(mut self) -> Self {
-        self.talents.retain(|&(id, _)| id != 137472);
+        self.talents
+            .retain(|&(id, _)| !matches!(id, 137472 | 117383));
         self
     }
 

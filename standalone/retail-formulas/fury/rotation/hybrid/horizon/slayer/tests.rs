@@ -320,3 +320,38 @@ fn shared_rend_is_bit_exact_in_both_orders_and_never_shares_cold_steel() {
     close(full.dps - plain.dps, full.rend_dps);
     assert_eq!(full.gushing_dps, plain.gushing_dps);
 }
+
+#[test]
+fn cyclone_only_scales_pairs_even_when_shared_with_rend_and_clipped() {
+    let a = model(&build(&[112284, 112281, 117417, 112198, 117407]));
+    let b = model(&build(&[
+        112284, 112281, 117417, 112198, 117407, 117383, 137472,
+    ]));
+    let changed = model(&build(&[112284, 112281, 117417, 112198, 117383]));
+    assert_eq!(a.share(&b), Some(1.));
+    assert_eq!(b.share(&a), Some(1.));
+    assert!(a.share(&changed).is_none());
+    let mut both = [a, b];
+    for duration in [2_300_000, 41_000_000] {
+        let run = |m: &[Horizon]| Horizon::compare(m, duration, 501, 128, 2).unwrap().0;
+        let plain = run(&both[..1])[0];
+        let full = run(&both[1..])[0];
+        assert_eq!(run(&both), [plain, full]);
+        both.reverse();
+        assert_eq!(run(&both), [full, plain]);
+        both.reverse();
+        close(full.bladestorm_dps, 1.2 * plain.bladestorm_dps);
+        close(
+            full.dps - plain.dps,
+            full.rend_dps + 0.2 * plain.bladestorm_dps,
+        );
+        assert!(plain.bolt_dps > 0.);
+        assert_eq!(full.bolt_dps, plain.bolt_dps);
+        if duration == 2_300_000 {
+            let exact = both.each_ref().map(|m| m.exact(duration, 50_000).unwrap());
+            close(exact[1].bladestorm_dps, 1.2 * exact[0].bladestorm_dps);
+            assert!(exact[1].final_interval_damage > exact[0].final_interval_damage);
+            close(full.dps, exact[1].dps);
+        }
+    }
+}

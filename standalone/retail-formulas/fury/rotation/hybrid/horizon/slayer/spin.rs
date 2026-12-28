@@ -34,7 +34,7 @@ impl Cast {
         }
         let dps = c.weapons.map(|w| w.dps);
         let hit = |enraged| {
-            b.bladestorm(
+            b.bladestorm_base(
                 stats,
                 dps,
                 crit,

@@ -92,6 +92,7 @@ struct Reward {
     // Keep passive Rend separate until the requested output is known.
     damage: f64,
     final_rend: f64,
+    final_blade: f64,
     slayer: f64,
     bladestorm: f64,
     bladestorm_casts: f64,
@@ -581,6 +582,7 @@ impl Horizon {
                     result.damage += result.slayer + result.executioner + result.gushing;
                     result.damage += extra_direct + result.bladestorm + result.bolt;
                     result.final_rend = result.rend;
+                    result.final_blade = result.bladestorm;
                     result.final_damage = result.damage;
                     result.final_lightning = hit.lightning;
                     return Ok(ControlFlow::Break(()));
