@@ -142,6 +142,22 @@ pub struct Priority {
 }
 
 impl Priority {
+    // The branch and embedded APL determine all instructions. Combat
+    // state, profile and readiness live entirely in choose()'s arguments.
+    pub(super) fn shared(branch: Branch) -> Result<&'static Self, Error> {
+        use std::sync::OnceLock;
+        static SLAYER: OnceLock<Result<Priority, Error>> = OnceLock::new();
+        static THANE: OnceLock<Result<Priority, Error>> = OnceLock::new();
+        let cache = match branch {
+            Branch::Slayer => &SLAYER,
+            Branch::Thane => &THANE,
+        };
+        cache
+            .get_or_init(|| Self::prepare(branch))
+            .as_ref()
+            .map_err(Clone::clone)
+    }
+
     /// Resolve all symbols once, including the multiple-target branch.
     pub fn prepare(branch: Branch) -> Result<Self, Error> {
         let (single, multiple) = match branch {
@@ -183,5 +199,32 @@ impl Priority {
             &self.multiple
         };
         list.choose(&mut slots, ready)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::ptr;
+
+    #[test]
+    fn simultaneous_requests_share_only_the_compiled_list() {
+        let lists = std::thread::scope(|s| {
+            let workers = [Branch::Thane, Branch::Slayer, Branch::Thane, Branch::Slayer]
+                .map(|branch| s.spawn(move || Priority::shared(branch).unwrap()));
+            workers.map(|w| w.join().unwrap())
+        });
+        assert!(ptr::eq(lists[0], lists[2]));
+        assert!(ptr::eq(lists[1], lists[3]));
+        assert!(!ptr::eq(lists[0], lists[1]));
+        let empty = Conditions::default();
+        for list in lists {
+            assert_eq!(list.choose(empty, |_| false).unwrap(), None);
+            assert_eq!(
+                list.choose(empty, |a| a == Action::Bloodthirst).unwrap(),
+                Some(Action::Bloodthirst)
+            );
+            assert_eq!(list.choose(empty, |_| false).unwrap(), None);
+        }
     }
 }

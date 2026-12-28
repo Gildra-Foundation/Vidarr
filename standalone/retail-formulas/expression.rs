@@ -1,6 +1,6 @@
 //! Numeric SimC APL subset, with operands bound to slots at preparation time.
 //! No symbol lookup or heap allocation during evaluation.
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum Error {
     Syntax,
     Unknown(String),

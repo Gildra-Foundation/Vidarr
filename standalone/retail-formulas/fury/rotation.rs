@@ -270,7 +270,7 @@ struct Model {
     rampage_delay: [u64; 4],
     sd: Option<Renewal>,
     execute_health: bool,
-    policy: Priority,
+    policy: &'static Priority,
     grid: projection::Projection,
     weapon_bins: u8,
     strikes: StrikeTerms,
@@ -2042,7 +2042,7 @@ impl Fury {
                 physical: target.armor.physical_factor()?,
                 grid,
                 weapon_bins,
-                policy: Priority::prepare(branch).map_err(Failure::Priority)?,
+                policy: Priority::shared(branch).map_err(Failure::Priority)?,
                 bt_gain: rage.strike(if replaced {
                     Strike::Bloodbath
                 } else {
