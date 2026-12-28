@@ -202,7 +202,11 @@ impl<const N: usize> Product<N> {
             }
             let diff = x.iter().zip(&y).map(|(a, b)| b - a).collect();
             history.push((diff, y));
-            if let Some(weights) = super::mixing::weights::<_, DEPTH>(&history, |entry| &entry.0) {
+            if let Some(weights) = super::mixing::weights::<_, DEPTH>(
+                &history,
+                super::mixing::Scale::PerResidual,
+                |entry| &entry.0,
+            ) {
                 x.fill(0.);
                 for ((_, image), weight) in history.iter().zip(weights) {
                     for (a, b) in x.iter_mut().zip(image) {

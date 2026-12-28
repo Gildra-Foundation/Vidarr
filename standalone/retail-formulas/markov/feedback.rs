@@ -169,7 +169,11 @@ fn accelerate(
         x: smooth(x, y),
         z: smooth(z, next),
     });
-    let Some(a) = super::mixing::weights::<_, DEPTH>(history, |entry| &entry.diff) else {
+    let Some(a) =
+        super::mixing::weights::<_, DEPTH>(history, super::mixing::Scale::Trace, |entry| {
+            &entry.diff
+        })
+    else {
         x.copy_from_slice(&history.last().unwrap().x);
         z.copy_from_slice(&history.last().unwrap().z);
         history.clear();
