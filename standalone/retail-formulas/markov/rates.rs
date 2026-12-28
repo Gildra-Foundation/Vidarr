@@ -76,7 +76,12 @@ fn compile<S: Copy, E: From<Error>, const N: usize>(
     index(origin, 0);
     let mut states = vec![origin];
     let mut edges: Vec<(u32, u32, f64)> = Vec::new();
+    let mut rewards_by_id = Vec::new();
     let mut means = Vec::new();
+    // Different cooldown and resource states often yield the same mean
+    // duration and rewards. Limit the lookup table, never the number of
+    // distinct reward rows. Reuse requires equality of all floating bits.
+    let mut known = HashMap::<_, u32, BuildHasherDefault<DefaultHasher>>::default();
     while means.len() < states.len() {
         let i = means.len();
         let outcomes = law(states[i])?;
@@ -117,10 +122,23 @@ fn compile<S: Copy, E: From<Error>, const N: usize>(
         if (total - 1.).abs() > TOL {
             return Err(Error::InvalidLaw.into());
         }
-        means.push((seconds, rewards));
+        let key = (seconds.to_bits(), rewards.map(f64::to_bits));
+        let id = match known.get(&key) {
+            Some(&id) => id,
+            None => {
+                let id = rewards_by_id.len() as u32;
+                rewards_by_id.push((seconds, rewards));
+                if known.len() < 16_384 {
+                    known.insert(key, id);
+                }
+                id
+            }
+        };
+        means.push(id);
     }
     let n = states.len();
     drop(index);
+    drop(known);
     let pi = iterative::solve_rows(n, &edges)?;
     let mut incoming = vec![Sum::default(); n];
     let transitions = edges.len();
@@ -131,7 +149,8 @@ fn compile<S: Copy, E: From<Error>, const N: usize>(
     let mut residual = Sum::default();
     let mut duration = Sum::default();
     let mut rewards = [Sum::default(); N];
-    for ((prob, flow), (seconds, conditional)) in pi.iter().copied().zip(incoming).zip(means) {
+    for ((prob, flow), id) in pi.iter().copied().zip(incoming).zip(means) {
+        let (seconds, conditional) = rewards_by_id[id as usize];
         if !prob.is_finite() || prob < 0. {
             return Err(Error::NonUniqueOrIllConditioned.into());
         }
@@ -212,6 +231,25 @@ mod tests {
         }
         assert!((r.per_second[0] - 16.).abs() < 1e-12);
     }
+    #[test]
+    fn sharing_rewards_is_lossless_past_the_lookup_limit() {
+        let n = 20_000usize;
+        let law = |i: usize| {
+            let time = (i % 2 + 1) as f64;
+            Ok::<_, Error>(vec![Outcome {
+                next: (i + 1) % n,
+                seconds: time,
+                probability: 1.,
+                rewards: [time, (i % 18_000) as f64],
+            }])
+        };
+        let rates = stationary(0, law).unwrap();
+        assert_eq!(rates.states, n);
+        assert_eq!(rates.per_second[0], 1.);
+        let expected = (0..n).map(|i| (i % 18_000) as f64).sum::<f64>() / (n as f64 * 1.5);
+        assert!((rates.per_second[1] - expected).abs() < 1e-10);
+    }
+
     #[test]
     fn invalid_and_missing_mechanics_are_errors() {
         let err = stationary::<usize, Error, 1>(0, |_| Ok(vec![])).unwrap_err();
