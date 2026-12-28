@@ -114,6 +114,56 @@ impl Phases {
         )
     }
 
+    /// Slayer shares the decision and cooldown clocks but never enters
+    /// Avatar. Alias each unused Avatar column to its ordinary model.
+    pub fn slayer(down: Model, timed: Option<(Model, Cooldown)>) -> Result<Self, Failure> {
+        let unit = down.strikes.gcd_us;
+        let up = timed.as_ref().map_or(&down, |(m, _)| m);
+        if unit == 0
+            || down.recklessness
+            || up.recklessness != timed.is_some()
+            || timed.as_ref().is_some_and(|(_, c)| {
+                c.snap_induction || c.duration_ms == 0 || c.duration_ms >= c.cooldown_ms
+            })
+            || !WeaponWindow::independent_buffs(&down.autos, &down.autos, &up.autos, &up.autos)
+            || [&down, up].iter().any(|m| {
+                m.avatar
+                    || m.strikes.gcd_us != unit
+                    || m.cold.is_some()
+                    || m.clap.is_some()
+                    || m.blast.is_some()
+                    || m.replaced != (m.bleed.is_some() && m.recklessness)
+                    || m.ww_delay
+                        .iter()
+                        .chain(&m.rampage_delay)
+                        .any(|&us| us >= unit)
+            })
+        {
+            return Err(Error::Entry.into());
+        }
+        let tables = [&down, &down, up, up];
+        let wounds = wounds::storm::Terms::collect(tables)?;
+        let odyn = wounds::storm::Source::new(tables.map(|m| m.odyn.map(|c| c.spell.bleed)))?;
+        let down = Arc::new(down);
+        let timed = timed.map(|(model, cast)| {
+            let down = Arc::new(model);
+            Box::new(Timed {
+                up: down.clone(),
+                down,
+                cast,
+            })
+        });
+        Ok(Self {
+            timed,
+            wounds,
+            odyn,
+            up: down.clone(),
+            down,
+            proc_us: 0,
+            extension_us: 0,
+        })
+    }
+
     fn build(
         down: Model,
         up: Model,

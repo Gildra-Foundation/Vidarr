@@ -44,14 +44,21 @@ impl Table {
         let limit = clock.levels();
         let mut levels = Vec::with_capacity(limit.into());
         for k in 1..=limit {
-            let terms = Phases::timed(
-                prepare(false, false, k)?,
-                prepare(false, true, k)?,
-                prepare(true, false, k)?,
-                prepare(true, true, k)?,
-                base.proc_us / 1000,
-                cast,
-            )?;
+            let terms = if !base.up.avatar {
+                Phases::slayer(
+                    prepare(false, false, k)?,
+                    Some((prepare(true, false, k)?, cast)),
+                )?
+            } else {
+                Phases::timed(
+                    prepare(false, false, k)?,
+                    prepare(false, true, k)?,
+                    prepare(true, false, k)?,
+                    prepare(true, true, k)?,
+                    base.proc_us / 1000,
+                    cast,
+                )?
+            };
             if terms.up.strikes.gcd_us != base.up.strikes.gcd_us
                 || terms.wounds.is_some() != base.wounds.is_some()
                 || terms.odyn.is_some() != base.odyn.is_some()

@@ -147,7 +147,7 @@ impl Terms {
         Self::collect(models)
     }
 
-    fn collect(models: [&Model; 4]) -> Result<Option<Self>, Failure> {
+    pub(in crate::fury::rotation) fn collect(models: [&Model; 4]) -> Result<Option<Self>, Failure> {
         let execute = models[0].execute.is_some();
         if models
             .iter()
