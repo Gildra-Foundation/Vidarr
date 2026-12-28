@@ -1,4 +1,5 @@
-//! BINS WORKERS SEED GROUPS adaptive|buffered|fixed
+//! BINS WORKERS SEED GROUPS adaptive|buffered|fixed [charge]
+//! Use 1 and charge for the exact swing clock with a variable opening delay.
 //! Compare five one-entry omissions to the same full 120-second build.
 #[path = "support/elkardia.rs"]
 mod elkardia;
@@ -21,8 +22,14 @@ fn main() {
     let seed: u64 = args.next().unwrap().parse().unwrap();
     let groups: usize = args.next().unwrap().parse().unwrap();
     let mode = args.next().unwrap();
+    let charge = match args.next().as_deref() {
+        Some("charge") => true,
+        None => false,
+        _ => panic!("expected charge or no opening flag"),
+    };
     assert!(args.next().is_none() && matches!(mode.as_str(), "fixed" | "adaptive" | "buffered"));
-    assert!(bins >= 2 && workers > 0 && (2..=u32::MAX as usize).contains(&groups));
+    assert!(if charge { bins == 1 } else { bins >= 2 });
+    assert!(workers > 0 && (2..=u32::MAX as usize).contains(&groups));
 
     let selected = elkardia::entries(
         true,
@@ -45,7 +52,12 @@ fn main() {
             weapon_bins: bins,
         },
     });
-    let models = Horizon::prepare_many(&candidates, workers).unwrap();
+    let models = if charge {
+        Horizon::prepare_charge(&candidates, workers)
+    } else {
+        Horizon::prepare_many(&candidates, workers)
+    }
+    .unwrap();
     let (confirmation, counts, rows, refs, gains, pilot) = if mode != "fixed" {
         let goal = Precision {
             // Compare nominal allocation with a stricter planning target.

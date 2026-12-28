@@ -17,28 +17,30 @@ OMIT = (0, 136735, 112279, 112268, 136069, 117404)
 TARGET = {"adaptive": 0.08, "buffered": 0.065}
 
 
-def schedule():
+def schedule(charge):
+    bins = 1 if charge else 24
     # A rotation of the execution order, with a different seed per repeat.
     for i, seed in enumerate((511307, 616393, 717427, 818471, 919511)):
         modes = ["fast", "adaptive", "buffered", "fixed"]
         for name in modes[i % 4 :] + modes[: i % 4]:
             n = {"fast": 512, "fixed": 4096}.get(name, 128)
-            yield name, i, 4, 24, seed, n, name if name in TARGET else "fixed"
-    yield "serial", 0, 1, 24, 511307, 128, "buffered"
-    yield "independent", 0, 4, 48, 350017, 16384, "fixed"
+            yield name, i, 4, bins, seed, n, name if name in TARGET else "fixed"
+    yield "serial", 0, 1, bins, 511307, 128, "buffered"
+    yield "independent", 0, 4, 1 if charge else 48, 350017, 16384, "fixed"
 
 
-def run(binary, folder):
+def run(binary, folder, charge):
     with (folder / "precision.csv").open("x") as rows, (
         folder / "precision-times.csv"
     ).open("x") as times:
         writer = csv.writer(times, lineterminator="\n")
         writer.writerow(META)
         print("series,repeat," + FIELDS, file=rows)
-        for name, i, w, bins, seed, n, mode in schedule():
-            data, perf = measure(
-                [binary.resolve(), *map(str, (bins, w, seed, n, mode))]
-            )
+        for name, i, w, bins, seed, n, mode in schedule(charge):
+            cmd = [binary.resolve(), *map(str, (bins, w, seed, n, mode))]
+            if charge:
+                cmd.append("charge")
+            data, perf = measure(cmd)
             header, *lines = data.decode().splitlines()
             require(header == FIELDS and len(lines) == 6, name)
             for line in lines:
@@ -51,13 +53,13 @@ def run(binary, folder):
             print(name, i, perf["wall_s"], flush=True)
 
 
-def check(folder):
+def check(folder, charge):
     columns = FIELDS.split(",")
     predictions = read(folder / "precision.csv", ["series", "repeat", *columns])
     costs = read(folder / "precision-times.csv", META)
     require(len(predictions) == 6 * len(costs), "size")
     cases = {}
-    for j, (timing, params) in enumerate(zip(costs, schedule(), strict=True)):
+    for j, (timing, params) in enumerate(zip(costs, schedule(charge), strict=True)):
         name, i, w, bins, seed, n, mode = params
         rows = predictions[6 * j : 6 * j + 6]
         key = (name, i)
@@ -183,7 +185,12 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--run", type=Path, nargs=2, metavar=("BINARY", "FOLDER"))
     mode.add_argument("--check", type=Path)
+    parser.add_argument(
+        "--charge",
+        action="store_true",
+        help="use fixed swing times and the distributed opening off-hand delay",
+    )
     args = parser.parse_args()
     if args.run:
-        run(*args.run)
-    check(args.run[1] if args.run else args.check)
+        run(*args.run, args.charge)
+    check(args.run[1] if args.run else args.check, args.charge)
