@@ -1,9 +1,10 @@
-//! Warrior class entries with no outgoing DPS effect in the stationary
+//! Warrior, Fury and Slayer entries with no outgoing DPS effect in the stationary
 //! single-target control at 18428cd. No travel, interrupts, incoming damage,
 //! health-based rewards, equipment effects or scripted defensive actions.
 //! The evidence and the deliberately excluded cases live in
 //! data/fury_class_utility.csv and docs/gildra-engine/fury-class-utility.md.
-//! Do not reuse this predicate for a movement, tank or healing policy.
+//! For Fury and Slayer see docs/gildra-engine/fury-defensive.md.
+//! Do not reuse these predicates for a movement, tank or healing policy.
 
 pub(super) fn neutral_in_control(entry: u32) -> bool {
     match entry {
@@ -19,12 +20,32 @@ pub(super) fn neutral_in_control(entry: u32) -> bool {
     }
 }
 
+// Incoming-damage reduction, self-healing and the lethal-hit trigger.
+// Warpaint affects only Enrage effect 3, not its offensive effects.
+pub(super) fn fury_defensive(entry: u32) -> bool {
+    matches!(entry, 112263 | 112264 | 136890 | 136450)
+}
+
+// The caller must enforce the Slayer list and Slayer's Dominance. M70
+// marks all three NYI. Their documented movement and healing effects have
+// no feedback in this specific stationary law.
+pub(super) fn slayer_utility(entry: u32) -> bool {
+    matches!(entry, 117392 | 123408 | 117410)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::{
         armor::Armor,
-        fury::{equipped::ItemStats, priority::Branch, rotation::Grid, Fury},
+        fury::{
+            analytical::Failure,
+            equipped::ItemStats,
+            priority::Branch,
+            rotation::{Grid, RotationRates},
+            Fury,
+        },
+        spell,
         stock::Weapon,
         talent, Error,
     };
@@ -78,7 +99,8 @@ mod tests {
             assert!(
                 !matches!(
                     action,
-                    "impending_victory"
+                    "enraged_regeneration"
+                        | "impending_victory"
                         | "rallying_cry"
                         | "berserker_rage"
                         | "berserker_shout"
@@ -116,12 +138,7 @@ mod tests {
         );
     }
 
-    #[test]
-    fn both_sides_of_each_utility_choice_preserve_the_stationary_law() {
-        let choices = [(112210, 112211), (134213, 134214), (134254, 136627)];
-        for (a, b) in choices {
-            assert!(matches!(Fury::new(&[(a, 1), (b, 1)]), Err(Error::Choice)));
-        }
+    fn solve(branch: Branch, entries: &[(u32, u8)]) -> Result<RotationRates, Failure> {
         let weapon = Weapon {
             min: 300.,
             max: 420.,
@@ -133,26 +150,41 @@ mod tests {
             ratings: [600., 1000., 1000., 100.],
             ..Default::default()
         };
+        Fury::new(entries).unwrap().rotation(
+            branch,
+            "pandaren",
+            &[gear],
+            false,
+            [&weapon; 2],
+            Armor::RAID_90,
+            Grid::Five,
+        )
+    }
+
+    fn assert_same_law(reference: &RotationRates, result: &RotationRates) {
+        assert_eq!(result.states, reference.states);
+        assert_eq!(result.transitions, reference.transitions);
+        assert_eq!(result.generated, reference.generated);
+        assert_eq!(result.spent, reference.spent);
+        assert_eq!(result.enrage_uptime, reference.enrage_uptime);
+        assert_eq!(result.clap_dps, reference.clap_dps);
+        assert_eq!(result.dps, reference.dps);
+        assert_eq!(result.slayer_per_second, reference.slayer_per_second);
+        assert_eq!(result.bloodthirst_dps, reference.bloodthirst_dps);
+    }
+
+    #[test]
+    fn both_sides_of_each_utility_choice_preserve_the_stationary_law() {
+        let choices = [(112210, 112211), (134213, 134214), (134254, 136627)];
+        for (a, b) in choices {
+            assert!(matches!(Fury::new(&[(a, 1), (b, 1)]), Err(Error::Choice)));
+        }
         for branch in [Branch::Slayer, Branch::Thane] {
             let mut base = vec![(112182, 1), (112261, 1), (112265, 1), (112277, 1)];
             if branch == Branch::Thane {
                 base.push((112205, 1)); // Crackling Thunder must preserve damage in melee.
             }
-            let solve = |entries: &[(u32, u8)]| {
-                Fury::new(entries)
-                    .unwrap()
-                    .rotation(
-                        branch,
-                        "pandaren",
-                        std::slice::from_ref(&gear),
-                        false,
-                        [&weapon; 2],
-                        Armor::RAID_90,
-                        Grid::Five,
-                    )
-                    .unwrap()
-            };
-            let reference = solve(&base);
+            let reference = solve(branch, &base).unwrap();
             assert!(reference.dps > 0.);
             for alternate in [false, true] {
                 let mut build = base.clone();
@@ -163,15 +195,90 @@ mod tests {
                         .map(|t| (t.entry, 1)),
                 );
                 build.extend(choices.map(|(a, b)| (if alternate { b } else { a }, 1)));
-                let result = solve(&build);
-                assert_eq!(result.states, reference.states);
-                assert_eq!(result.transitions, reference.transitions);
-                assert_eq!(result.generated, reference.generated);
-                assert_eq!(result.spent, reference.spent);
-                assert_eq!(result.enrage_uptime, reference.enrage_uptime);
-                assert_eq!(result.clap_dps, reference.clap_dps);
-                assert_eq!(result.dps, reference.dps);
+                let result = solve(branch, &build).unwrap();
+                assert_same_law(&reference, &result);
             }
+        }
+    }
+
+    #[test]
+    fn defensive_links_target_only_incoming_damage_and_healing() {
+        for (entry, id, tree, hero) in [
+            (112263, 208154, 2, 0),
+            (112264, 184364, 2, 0),
+            (136890, 383468, 2, 0),
+            (136450, 1265361, 2, 0),
+            (117392, 444776, 3, 60),
+            (123408, 444777, 3, 60),
+            (117410, 444770, 3, 60),
+        ] {
+            let t = talent(entry).unwrap();
+            assert_eq!((t.spell, t.tree, t.hero, t.ranks), (id, tree, hero, 1));
+            assert!(t.specs.contains(&72));
+            assert_eq!(fury_defensive(entry), tree == 2);
+            assert_eq!(slayer_utility(entry), tree == 3);
+            assert!(!neutral_in_control(entry));
+        }
+        let warpaint = &spell(208154).unwrap().effects[0];
+        assert_eq!(warpaint.targets, &[184362]);
+        assert!(warpaint.title.contains("Spell Effect 3"));
+        let enrage = &spell(184362).unwrap().effects[2];
+        assert_eq!((enrage.index, enrage.id), (3, 737717));
+        assert!(enrage.title.contains("Damage Taken"));
+        let regen = spell(184364).unwrap().effects;
+        assert!(regen[0].title.contains("Damage Taken"));
+        assert_eq!(regen[1].targets, &[117313]);
+        assert!(spell(117313).unwrap().effects[0]
+            .title
+            .contains("Direct Heal"));
+        let duration = &spell(383468).unwrap().effects[0];
+        assert_eq!(duration.targets, &[184364]);
+        assert!(duration.title.contains("Spell Duration"));
+        assert!(spell(1265361).unwrap().effects[0]
+            .title
+            .contains("Absorb Overkill"));
+    }
+
+    #[test]
+    fn defensive_and_slayer_choices_preserve_damage_and_resources() {
+        for branch in [Branch::Slayer, Branch::Thane] {
+            let mut base = vec![(112182, 1), (112261, 1), (112265, 1), (112277, 1)];
+            if branch == Branch::Slayer {
+                base.push((117411, 1));
+            }
+            let reference = solve(branch, &base).unwrap();
+            assert!(reference.enrage_uptime > 0. && reference.bloodthirst_dps > 0.);
+            let mut build = base;
+            build.extend([(112263, 1), (112264, 1), (136890, 1), (136450, 1)]);
+            assert_same_law(&reference, &solve(branch, &build).unwrap());
+            if branch == Branch::Slayer {
+                assert!(reference.slayer_per_second > 0.);
+                for choice in [117392, 123408] {
+                    let mut with_choice = build.clone();
+                    with_choice.extend([(choice, 1), (117410, 1)]);
+                    assert_same_law(&reference, &solve(branch, &with_choice).unwrap());
+                }
+            }
+        }
+        assert!(matches!(
+            Fury::new(&[(117392, 1), (123408, 1)]),
+            Err(Error::Choice)
+        ));
+    }
+
+    #[test]
+    fn slayer_utility_requires_its_list_and_dominance() {
+        for id in [117392, 123408, 117410] {
+            let mut base = vec![(112261, 1), (112265, 1), (112277, 1), (id, 1)];
+            assert!(
+                matches!(solve(Branch::Slayer,&base),Err(Failure::UnsupportedTalent(t)) if t==id)
+            );
+            // Put the utility talent before Dominance to verify rejection
+            // by the utility guard itself even when Dominance is present.
+            base.push((117411, 1));
+            assert!(
+                matches!(solve(Branch::Thane,&base),Err(Failure::UnsupportedTalent(t)) if t==id)
+            );
         }
     }
 }

@@ -1182,7 +1182,17 @@ impl Fury {
                 {
                     ()
                 }
-                id if super::utility::neutral_in_control(id) => (),
+                id if super::utility::neutral_in_control(id)
+                    || super::utility::fury_defensive(id) =>
+                {
+                    ()
+                }
+                id if branch == Branch::Slayer
+                    && self.entry(117411).is_some()
+                    && super::utility::slayer_utility(id) =>
+                {
+                    ()
+                }
                 id => return Err(Failure::UnsupportedTalent(id)),
             }
         }
