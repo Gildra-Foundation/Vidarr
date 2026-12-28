@@ -27,6 +27,7 @@ fn main() {
     let mut execute = false;
     let mut sudden = false;
     let mut slayer_only = false;
+    let mut demise = false;
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
         match arg.as_str() {
@@ -34,15 +35,25 @@ fn main() {
             "--execute" => execute = true,
             "--sudden" => sudden = true,
             "--slayer-only" => slayer_only = true,
-            other => {
-                weapon_bins = other
-                    .strip_prefix("--bins=")
-                    .expect("expected --heroes, --execute, --sudden, --slayer-only or --bins=N")
-                    .parse()
-                    .expect("invalid weapon bins")
-            }
+            "--demise" => demise = true,
+            other => weapon_bins = other
+                .strip_prefix("--bins=")
+                .expect(
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise or --bins=N",
+                )
+                .parse()
+                .expect("invalid weapon bins"),
         }
     }
+    assert!(
+        !demise || (slayer_only && sudden && heroes),
+        "--demise needs --slayer-only --heroes --sudden"
+    );
+    let demise_header = if demise {
+        ",sd_rppm_per_s,demise_per_s"
+    } else {
+        ""
+    };
     let bin_header = if weapon_bins == 1 { "" } else { ",weapon_bins" };
     let bin_value = if weapon_bins == 1 {
         String::new()
@@ -77,7 +88,7 @@ fn main() {
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}");
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -121,6 +132,9 @@ fn main() {
                     ]),
                 }
             }
+            if demise {
+                active.push((117385, 1));
+            }
             let fury = Fury::new(&active).unwrap();
             let r = fury
                 .rotation(
@@ -143,6 +157,14 @@ fn main() {
                 "{profile} {name} {:.3} ms",
                 start.elapsed().as_secs_f64() * 1000.
             );
+            let demise_values = if demise {
+                format!(
+                    ",{:.9},{:.9}",
+                    r.sudden_death_rppm_per_second, r.imminent_demise_per_second
+                )
+            } else {
+                String::new()
+            };
             let extra = if execute || sudden {
                 format!(
                     ",{},{:.8},{:.8},{:.6}",
@@ -174,7 +196,7 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
