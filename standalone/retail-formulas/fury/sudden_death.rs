@@ -189,6 +189,84 @@ impl SuddenDeath {
     }
 }
 
+/// Variable-speed counterpart of the finite pull law. All four clocks
+/// use real elapsed thirds of a microsecond. Even the largest one (1000 s
+/// of bad-luck history) fits in a u32. No clock is rescaled by haste.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
+pub(super) struct Dynamic {
+    stacks: u8,
+    remaining: u32,
+    icd: u32,
+    gap: u32,
+    blp: u32,
+}
+
+impl Dynamic {
+    pub(super) fn stacks(self) -> u8 {
+        self.stacks
+    }
+
+    pub(super) fn advance(&mut self, thirds: u64) {
+        let dt = thirds.min(u64::from(u32::MAX)) as u32;
+        self.remaining = self.remaining.saturating_sub(dt);
+        if self.remaining == 0 {
+            self.stacks = 0;
+        }
+        self.icd = self.icd.saturating_sub(dt);
+        self.gap = self.gap.saturating_add(dt).min(u32::from(GAP) * 3000);
+    }
+
+    /// Also used by an immediate or delayed Imminent Demise grant. It
+    /// refreshes the shared aura at cap but leaves the natural ICD and
+    /// both RPPM clocks alone. The caller resets Execute on either grant.
+    pub(super) fn grant(&mut self, law: SuddenDeath) {
+        self.stacks = self.stacks.saturating_add(1).min(law.max_stacks);
+        self.remaining = u32::from(law.duration_ms) * 3000;
+    }
+
+    /// Execute checks the aura after both of its possible grants.
+    pub(super) fn consume(&mut self) -> bool {
+        if self.stacks == 0 {
+            return false;
+        }
+        self.stacks -= 1;
+        if self.stacks == 0 {
+            self.remaining = 0;
+        }
+        true
+    }
+
+    /// [No natural grant, natural grant] at the instant of a foreground
+    /// special, before consuming any charges. Pass the unscaled law from
+    /// sudden_death_with_haste(1., 1.) and the current general haste time
+    /// multiplier, including precombat haste but excluding swing bonuses.
+    /// A delayed hit never adds an attempt.
+    pub(super) fn attempts(
+        mut self,
+        mut law: SuddenDeath,
+        action: Option<Action>,
+        haste: f64,
+    ) -> Result<[(Self, f64, bool); 2], Error> {
+        law.rppm /= haste;
+        if !law.rppm.is_finite() || law.rppm <= 0. {
+            return Err(Error::Stats);
+        }
+        if !SuddenDeath::eligible(action) || self.icd > 0 || self.gap == 0 {
+            return Ok([(self, 1., false), (self, 0., false)]);
+        }
+        // sim/proc_rng.cpp:48–76,100–119. Apply the rate at this instant
+        // to the sum of the capped gaps, including the current gap.
+        self.blp = (self.blp + self.gap).min(BLP * 3000);
+        let p = law.chance(f64::from(self.gap) / 3000., f64::from(self.blp) / 3000.);
+        self.gap = 0;
+        let mut success = self;
+        success.grant(law);
+        success.icd = u32::from(law.icd_ms) * 3000;
+        success.blp = 0;
+        Ok([(self, 1. - p, false), (success, p, true)])
+    }
+}
+
 /// The stationary age and gap use unhasted milliseconds. On a finite
 /// horizon these same two fields hold the exact pull clocks below.
 #[derive(Hash, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
@@ -674,6 +752,107 @@ mod tests {
             .unwrap()
             .renewal(1500, gcd_us)
             .unwrap()
+    }
+
+    #[test]
+    fn dynamic_matches_pull_through_delayed_grants_and_double_grant_consumption() {
+        let base = demise(1_500_000).law;
+        let fixed = demise(1_281_011);
+        let haste = fixed.gcd_us as f64 / 1_500_000.;
+        let mut compact = fixed.pull();
+        let mut exact = Dynamic::default();
+        for i in 0..180 {
+            let (action, delay) = match i % 9 {
+                0 => (Some(Action::Rampage), Some(fixed.rampage_us)),
+                1 => (Some(Action::Execute), Some(0)),
+                2 => (Some(Action::Execute), None),
+                3..=5 => (None, None),
+                _ => (Some(Action::Bloodthirst), None),
+            };
+            let branches = if let Some(us) = delay {
+                fixed.with_demise(compact, action, 1500, us).unwrap()
+            } else {
+                fixed.row(compact, action, 1500).unwrap()
+            };
+            let mut rows = exact.attempts(base, action, haste).unwrap();
+            for ((s, p, proc), edge) in rows.iter_mut().zip(branches) {
+                assert_eq!((*p, *proc), (edge.probability, edge.proc));
+                let at = 3 * delay.unwrap_or(0);
+                s.advance(at);
+                if delay.is_some() {
+                    s.grant(base);
+                }
+                assert_eq!(
+                    action == Some(Action::Execute) && s.consume(),
+                    edge.consumed
+                );
+                s.advance(3 * fixed.gcd_us - at);
+                assert_eq!(s.stacks(), edge.next.stacks);
+                assert_eq!(u64::from(s.remaining), fixed.remaining_thirds(edge.next));
+            }
+            let pick = usize::from((i % 37 == 1 || rows[0].1 == 0.) && rows[1].2);
+            exact = rows[pick].0;
+            compact = branches[pick].next;
+        }
+    }
+
+    #[test]
+    fn dynamic_uses_current_haste_on_the_entire_capped_drought() {
+        let base = demise(1_500_000).law;
+        let action = Some(Action::Bloodthirst);
+        let mut s = Dynamic::default();
+        for i in 0..300 {
+            s.advance(100_000_000);
+            let haste = if i % 2 == 0 { 0.8 } else { 1. };
+            let [miss, hit] = s.attempts(base, action, haste).unwrap();
+            let accumulated = ((i + 1) as f64 * 3500.).min(1e6);
+            let law = SuddenDeath {
+                rppm: base.rppm / haste,
+                ..base
+            };
+            assert_eq!(hit.1, law.chance(3500., accumulated));
+            s = miss.0;
+        }
+        assert_eq!(s.blp, BLP * 3000);
+        for bad in [0., f64::INFINITY, f64::NAN, -1.] {
+            assert!(s.attempts(base, action, bad).is_err());
+        }
+    }
+
+    #[test]
+    fn dynamic_delayed_grant_after_a_faster_gcd_keeps_fractional_icd_and_gap() {
+        let base = demise(1_500_000).law;
+        let action = Some(Action::Rampage);
+        let mut s = Dynamic::default();
+        s.advance(1);
+        let (natural, p, _) = s.attempts(base, action, 1.).unwrap()[1];
+        assert!(p > 0.);
+        s = natural;
+        let lock = u64::from(base.icd_ms) * 3000;
+        s.advance(750_000 * 3);
+        // The next Execute consumes the natural grant before hand four.
+        let [blocked, _] = s.attempts(base, Some(Action::Execute), 0.5).unwrap();
+        assert_eq!(blocked, (s, 1., false));
+        assert!(s.consume());
+        s.advance(150_000 * 3);
+        s.grant(base);
+        assert_eq!(s.stacks(), 1);
+        s.advance(lock - 900_000 * 3 - 1);
+        assert_eq!(s.attempts(base, action, 0.7).unwrap()[0], (s, 1., false));
+        s.advance(1);
+        let [miss, hit] = s.attempts(base, action, 0.7).unwrap();
+        assert!(hit.2);
+        let gap = f64::from(base.icd_ms.min(GAP));
+        assert_eq!(hit.1, (base.rppm / 0.7 / 60_000.) * gap);
+        assert_eq!(hit.0.stacks(), 2);
+        assert_eq!(miss.0.stacks(), 1);
+        let mut end = miss.0;
+        end.advance(u64::from(end.remaining) - 1);
+        assert_eq!(end.stacks(), 1);
+        end.advance(1);
+        assert!(!end.consume());
+        end.advance(u64::MAX);
+        assert_eq!(end.gap, u32::from(GAP) * 3000);
     }
 
     #[test]
