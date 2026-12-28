@@ -170,6 +170,7 @@ mod tests {
                 assert!(
                     (r.dps - r.slayer_dps - (a.charge + a.white + a.rampage) / 0.9).abs() < 1e-6
                 );
+                assert!((a.swings - 2.).abs() < 1e-9);
                 assert!(a.wild >= 0. && a.wild <= 0.9 + 1e-9);
                 assert!((r.reck_seconds - 0.9).abs() < 1e-9);
             }

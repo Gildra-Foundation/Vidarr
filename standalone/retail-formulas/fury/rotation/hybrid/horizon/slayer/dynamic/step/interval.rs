@@ -26,6 +26,10 @@ impl View<'_> {
                     _ => 1,
                 };
                 let white = self.law.white(x, idx);
+                #[cfg(feature = "slayer-audit")]
+                {
+                    r.audit.swings += if idx == 2 { 2. } else { 1. };
+                }
                 r.hit(
                     Direct::White,
                     white.damage

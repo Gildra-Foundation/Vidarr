@@ -3,6 +3,8 @@
 #[derive(Clone, Copy, Default, PartialEq, Debug)]
 pub struct Audit {
     pub white: f64,
+    /// Both hands, including misses and simultaneous contacts.
+    pub swings: f64,
     pub charge: f64,
     pub rampage: f64,
     pub blow: f64,
@@ -34,6 +36,7 @@ pub struct Audit {
 impl Audit {
     pub(super) fn add(&mut self, r: Self, p: f64) {
         self.white += r.white * p;
+        self.swings += r.swings * p;
         self.charge += r.charge * p;
         self.rampage += r.rampage * p;
         self.blow += r.blow * p;

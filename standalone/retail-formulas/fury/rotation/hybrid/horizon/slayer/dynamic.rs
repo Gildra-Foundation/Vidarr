@@ -473,6 +473,7 @@ impl<'a> View<'a> {
                     * self.model(&x).physical;
                 super::super::audit::Audit {
                     white,
+                    swings: if _off_us == 0 { 2. } else { 1. },
                     charge: self.h.opening - white,
                     ..Default::default()
                 }
