@@ -92,6 +92,54 @@ impl<const N: usize> Product<N> {
         std::mem::take(first)
     }
 
+    // A small residual alone cannot distinguish multiple closed classes.
+    // In the Boolean semiring compute U <- U ∪ preimage_B(U), starting
+    // with an atom of the candidate law. If every state can reach that
+    // atom, the finite product has exactly one closed class. This tests
+    // the product, not the (possibly irreducible) union of all factors.
+    fn unique(&self, x: &[f64]) -> bool {
+        let n = x.len();
+        let anchor = x
+            .iter()
+            .enumerate()
+            .max_by(|a, b| a.1.total_cmp(b.1))
+            .unwrap()
+            .0;
+        let mut reached = vec![false; n];
+        reached[anchor] = true;
+        let mut coeff = vec![reached.clone(); self.delays + 1];
+        for _ in 0..n.min(256) {
+            for c in &mut coeff {
+                c.copy_from_slice(&reached);
+            }
+            for k in self.factors.iter().rev() {
+                for _ in 0..k.power {
+                    coeff.rotate_right(1);
+                    let (front, rest) = coeff.split_first_mut().unwrap();
+                    let mut start = 0;
+                    for (row, v) in k.rows.iter().zip(front) {
+                        let end = row.end as usize;
+                        let dest = &rest[row.delay as usize - 1];
+                        *v = k.edges[start..end].iter().any(|&(j, _)| dest[j as usize]);
+                        start = end;
+                    }
+                }
+            }
+            let mut changed = false;
+            for (hit, &pre) in reached.iter_mut().zip(&coeff[0]) {
+                changed |= pre && !*hit;
+                *hit |= pre;
+            }
+            if reached.iter().all(|&v| v) {
+                return true;
+            }
+            if !changed {
+                break;
+            }
+        }
+        false
+    }
+
     fn balance(self, n: usize) -> Result<(Rates<N>, f64), Error> {
         let mut x = vec![1. / n as f64; n];
         let mut sums = vec![0.; N + 1];
@@ -107,7 +155,7 @@ impl<const N: usize> Product<N> {
             }
             if measure {
                 let duration = sums[N];
-                if residual > 1e-10 || duration <= 0. || !duration.is_finite() {
+                if residual > 1e-10 || duration <= 0. || !duration.is_finite() || !self.unique(&x) {
                     break;
                 }
                 let per_second = std::array::from_fn(|i| sums[i] / duration);
@@ -305,6 +353,31 @@ mod tests {
         assert!((r.per_second[0] - exact.rates[0]).abs() < 1e-11);
         assert_eq!(r.states, 2);
         assert!(r.residual < 1e-10);
+    }
+
+    #[test]
+    fn reject_distinct_closed_classes_of_the_product() {
+        let swap = |power| {
+            stationary::<_, _, Error, 1>(
+                false,
+                &[Band { mode: (), power }],
+                1_000_000,
+                1,
+                1,
+                |s, _| {
+                    Ok(vec![Outcome {
+                        next: !s,
+                        probability: 1.,
+                        seconds: 1.,
+                        rewards: [f64::from(s)],
+                    }])
+                },
+            )
+        };
+        // A single swap is periodic but irreducible. Two give the
+        // identity: a uniform initial guess also has zero residual.
+        assert_eq!(swap(1).unwrap().0.per_second, [0.5]);
+        assert_eq!(swap(2).unwrap_err(), Error::NonUniqueOrIllConditioned);
     }
 
     #[test]
