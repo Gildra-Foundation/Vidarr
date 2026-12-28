@@ -182,5 +182,6 @@ pub mod sudden_death;
 pub mod executioner;
 pub mod cooldowns;
 mod bloodbath;
+mod odyn;
 mod cold_steel;
 mod utility;
