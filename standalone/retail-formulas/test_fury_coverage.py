@@ -151,6 +151,15 @@ class Inventory(unittest.TestCase):
         self.assertEqual(actions["auto_attack"]["apl_priority_evaluated"], "no")
         self.assertEqual(actions["auto_attack"]["rotation_reward"], "weapon_dps")
 
+    def test_finite_pull_scope_does_not_change_the_stationary_two_strike_control(self):
+        rows = {r["entry"]: r for r in self.talents}
+        self.assertIn("без первого", rows[112268]["two_strikes_scope"])
+        self.assertIn("Bloodbath", rows[112268]["rotation_scope"])
+        self.assertIn("35% включительно", rows[112279]["rotation_scope"])
+        self.assertIn("RPPM", rows[112301]["rotation_scope"])
+        for entry in (112268, 112279):
+            self.assertIn("конечном интервале Thane", rows[entry]["dps_evidence"])
+
     def test_odyn_requires_background_avatar_and_only_enables_thane_line_101(self):
         by_entry = {r["entry"]: r for r in self.talents}
         talent = by_entry[136735]

@@ -9,10 +9,10 @@ Elkardia,thane,Fury,90395,112264,1,Enraged Regeneration,admitted,accepted,ней
 Elkardia,thane,Fury,90396,112265,1,Raging Blow,admitted,accepted,отдельный вклад ранга не проверен
 Elkardia,thane,Fury,90397,112266,2,Spite,admitted,accepted,изменение в контроле двух атак
 Elkardia,thane,Fury,90398,119112,1,Powerful Enrage,admitted,accepted,отдельный вклад ранга не проверен
-Elkardia,thane,Fury,90399,112268,1,Fresh Meat,admitted,accepted,изменение в контроле двух атак
+Elkardia,thane,Fury,90399,112268,1,Fresh Meat,admitted,accepted,изменение DPS на конечном интервале Thane в Rust с фоновой Avatar
 Elkardia,thane,Fury,90403,112272,1,Focus in Chaos,admitted,accepted,отдельный вклад ранга не проверен
 Elkardia,thane,Fury,90408,112277,1,Rampage,admitted,accepted,отдельный вклад ранга не проверен
-Elkardia,thane,Fury,90410,112279,1,Massacre,admitted,accepted,отдельный вклад ранга не проверен
+Elkardia,thane,Fury,90410,112279,1,Massacre,admitted,accepted,изменение DPS на конечном интервале Thane в Rust с фоновой Avatar
 Elkardia,thane,Fury,90412,112281,1,Recklessness,admitted,accepted,отдельный вклад ранга не проверен
 Elkardia,thane,Fury,90421,112292,2,Deft Experience,admitted,accepted,изменение в контроле двух атак
 Elkardia,thane,Fury,90425,112296,1,Critical Thinking,admitted,accepted,изменение в контроле двух атак
@@ -78,14 +78,14 @@ MID1,slayer,Fury,90395,112264,1,Enraged Regeneration,admitted,accepted,нейт�
 MID1,slayer,Fury,90396,112265,1,Raging Blow,admitted,accepted,отдельный вклад ранга не проверен
 MID1,slayer,Fury,90397,112266,2,Spite,admitted,accepted,изменение в контроле двух атак
 MID1,slayer,Fury,90398,112267,1,Frenzied Enrage,missing,blocked,не проверено
-MID1,slayer,Fury,90399,112268,1,Fresh Meat,admitted,accepted,изменение в контроле двух атак
+MID1,slayer,Fury,90399,112268,1,Fresh Meat,admitted,accepted,изменение DPS на конечном интервале Thane в Rust с фоновой Avatar
 MID1,slayer,Fury,90401,112270,1,Bloodborne,admitted,accepted,изменение DPS в одноцелевом контроле Rust
 MID1,slayer,Fury,90402,112271,1,"Cold Steel, Hot Blood",admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID1,slayer,Fury,90403,112272,1,Focus in Chaos,admitted,accepted,отдельный вклад ранга не проверен
 MID1,slayer,Fury,90406,112275,1,Frenzy,missing,blocked,не проверено
 MID1,slayer,Fury,90407,112276,1,Hack and Slash,admitted,accepted,отдельный вклад ранга не проверен
 MID1,slayer,Fury,90408,112277,1,Rampage,admitted,accepted,отдельный вклад ранга не проверен
-MID1,slayer,Fury,90410,112279,1,Massacre,admitted,accepted,отдельный вклад ранга не проверен
+MID1,slayer,Fury,90410,112279,1,Massacre,admitted,accepted,изменение DPS на конечном интервале Thane в Rust с фоновой Avatar
 MID1,slayer,Fury,90412,112281,1,Recklessness,admitted,blocked,отдельный вклад ранга не проверен
 MID1,slayer,Fury,90415,112284,1,Bladestorm,missing,blocked,не проверено
 MID1,slayer,Fury,90425,112296,2,Critical Thinking,admitted,accepted,изменение в контроле двух атак
@@ -153,14 +153,14 @@ MID2,slayer,Fury,90395,112264,1,Enraged Regeneration,admitted,accepted,нейт�
 MID2,slayer,Fury,90396,112265,1,Raging Blow,admitted,accepted,отдельный вклад ранга не проверен
 MID2,slayer,Fury,90397,112266,2,Spite,admitted,accepted,изменение в контроле двух атак
 MID2,slayer,Fury,90398,112267,1,Frenzied Enrage,missing,blocked,не проверено
-MID2,slayer,Fury,90399,112268,1,Fresh Meat,admitted,accepted,изменение в контроле двух атак
+MID2,slayer,Fury,90399,112268,1,Fresh Meat,admitted,accepted,изменение DPS на конечном интервале Thane в Rust с фоновой Avatar
 MID2,slayer,Fury,90401,112270,1,Bloodborne,admitted,accepted,изменение DPS в одноцелевом контроле Rust
 MID2,slayer,Fury,90402,112271,1,"Cold Steel, Hot Blood",admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID2,slayer,Fury,90403,112272,1,Focus in Chaos,admitted,accepted,отдельный вклад ранга не проверен
 MID2,slayer,Fury,90406,112275,1,Frenzy,missing,blocked,не проверено
 MID2,slayer,Fury,90407,112276,1,Hack and Slash,admitted,accepted,отдельный вклад ранга не проверен
 MID2,slayer,Fury,90408,112277,1,Rampage,admitted,accepted,отдельный вклад ранга не проверен
-MID2,slayer,Fury,90410,112279,1,Massacre,admitted,accepted,отдельный вклад ранга не проверен
+MID2,slayer,Fury,90410,112279,1,Massacre,admitted,accepted,изменение DPS на конечном интервале Thane в Rust с фоновой Avatar
 MID2,slayer,Fury,90412,112281,1,Recklessness,admitted,blocked,отдельный вклад ранга не проверен
 MID2,slayer,Fury,90415,112284,1,Bladestorm,missing,blocked,не проверено
 MID2,slayer,Fury,90425,112296,2,Critical Thinking,admitted,accepted,изменение в контроле двух атак
