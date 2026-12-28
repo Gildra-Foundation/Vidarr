@@ -79,9 +79,12 @@ fn main() {
         (counts.len(), rows.len(), refs.len(), gains.len()),
         (6, 6, 5, 5)
     );
-    println!("omit,bins,mode,seed,groups,confirmation_seed,count,dps,se,reference_dps,gain_pct,gain_se_pp,pilot_se_pp,work");
+    let standings = Horizon::standings(rows[0].dps, &gains, 5, 2.).unwrap();
+    println!("omit,bins,mode,seed,groups,confirmation_seed,count,dps,se,reference_dps,gain_pct,gain_se_pp,pilot_se_pp,work,paired_dps,rank,contender");
     for (i, omit) in OMIT.into_iter().enumerate() {
         let r = &rows[i];
+        let rank = standings.iter().position(|v| v.index == i).unwrap() + 1;
+        let standing = standings[rank - 1];
         let count = counts[i];
         // A shorter confirmation uses only the matching baseline prefix.
         let (reference, gain, se) = if i == 0 {
@@ -96,8 +99,8 @@ fn main() {
             Some(p) => p[i - 1].standard_error_pp.to_string(),
         };
         println!(
-            "{omit},{bins},{mode},{seed},{groups},{confirmation},{count},{},{},{reference},{gain},{se},{initial},{}",
-            r.dps, r.standard_error, r.work
+            "{omit},{bins},{mode},{seed},{groups},{confirmation},{count},{},{},{reference},{gain},{se},{initial},{},{},{rank},{}",
+            r.dps, r.standard_error, r.work, standing.paired_dps,u8::from(standing.contender)
         );
     }
 }

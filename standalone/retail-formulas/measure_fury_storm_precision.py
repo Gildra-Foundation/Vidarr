@@ -11,7 +11,7 @@ from measure_hybrid_scaling import measure, PARAMS
 from measure_fury_storm_horizon import read, require
 from measure_fury_storm_wounds import following_seed
 
-FIELDS = "omit,bins,mode,seed,groups,confirmation_seed,count,dps,se,reference_dps,gain_pct,gain_se_pp,pilot_se_pp,work"
+FIELDS = "omit,bins,mode,seed,groups,confirmation_seed,count,dps,se,reference_dps,gain_pct,gain_se_pp,pilot_se_pp,work,paired_dps,rank,contender"
 META = ["series", "repeat", "workers", *PARAMS, "sha256"]
 OMIT = (0, 136735, 112279, 112268, 136069, 117404)
 TARGET = {"adaptive": 0.08, "buffered": 0.065}
@@ -105,15 +105,46 @@ def check(folder):
                 require(base == float(rows[0]["dps"]), key)
             if not omit:
                 require(gain == err == 0, key)
+        lower = sorted(float(r["gain_pct"]) - 2 * float(r["gain_se_pp"]) for r in rows)
+        order = sorted(rows, key=lambda r: -float(r["gain_pct"]))
+        for rank, r in enumerate(order, 1):
+            gain = float(r["gain_pct"])
+            require(int(r["rank"]) == rank, key)
+            require(
+                isclose(
+                    float(r["paired_dps"]),
+                    float(rows[0]["dps"]) * (1 + gain / 100),
+                    rel_tol=1e-12,
+                ),
+                key,
+            )
+            require(
+                int(r["contender"])
+                == int(gain + 2 * float(r["gain_se_pp"]) >= lower[-5]),
+                key,
+            )
         cases[key] = rows, (wall, user + system, rss / 1024), timing["sha256"]
     require(cases["serial", 0][2] == cases["buffered", 0][2], "worker invariance")
     ref = cases["independent", 0][0]
     for s in dict.fromkeys(k[0] for k in cases):
         trials = [v for (k, i), v in cases.items() if k == s]
         time, cpu, rss = zip(*(v[1] for v in trials))
-        dps, gains, errors = [], [], []
+        dps, gains, errors, projected = [], [], [], []
+        raw_match = paired_match = extra = 0
+        expected = [r["rank"] for r in ref]
         for rows, _, _ in trials:
+            raw = sorted(rows, key=lambda r: -float(r["dps"]))
+            raw_match += all(
+                int(r["omit"])
+                == next(int(v["omit"]) for v in ref if int(v["rank"]) == j)
+                for j, r in enumerate(raw, 1)
+            )
+            paired_match += [r["rank"] for r in rows] == expected
+            extra += sum(int(r["contender"]) for r in rows) - 5
             for j, (r, q) in enumerate(zip(rows, ref, strict=True)):
+                projected.append(
+                    abs(100 * (float(r["paired_dps"]) / float(q["dps"]) - 1))
+                )
                 dps.append(abs(100 * (float(r["dps"]) / float(q["dps"]) - 1)))
                 if j:
                     gains.append(abs(float(r["gain_pct"]) - float(q["gain_pct"])))
@@ -136,6 +167,14 @@ def check(folder):
             len(errors),
             "worst",
             max(errors),
+            "projected mean/max",
+            mean(projected),
+            max(projected),
+            "full order raw/paired",
+            raw_match,
+            paired_match,
+            "extra",
+            extra,
         )
 
 
