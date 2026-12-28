@@ -28,10 +28,13 @@ FIELDS = (
     "reck_casts execute_casts rampage_casts odyn_casts final_interval_damage decisions "
     "gushing_dps rend_dps gushing_applications rend_applications work"
 ).split()
-BLADE_FIELDS = FIELDS[:-1] + (
-    "bladestorm_dps bladestorm_casts bladestorm_ticks bladestorm_rage bolt_dps "
-    "bolt_casts locked_seconds demise_stacks_spent overwhelmed_seconds blade_cdr_seconds work"
-).split()
+BLADE_FIELDS = (
+    FIELDS[:-1]
+    + (
+        "bladestorm_dps bladestorm_casts bladestorm_ticks bladestorm_rage bolt_dps "
+        "bolt_casts locked_seconds demise_stacks_spent overwhelmed_seconds blade_cdr_seconds work"
+    ).split()
+)
 META = ["file", "repeat", "workers", *PARAMS, "sha256"]
 
 
@@ -143,6 +146,7 @@ def blade_metrics(c, x, omit):
         require(x["bladestorm_dps"] == x["bladestorm_rage"] == 0, label)
     else:
         require(x["bladestorm_dps"] > 0 and x["bladestorm_rage"] > 0, label)
+        require(5 * ticks - tol <= x["bladestorm_rage"] <= 7.5 * ticks + tol, label)
 
 
 def metrics(c, row, omit, base, blade=False):
@@ -165,6 +169,21 @@ def metrics(c, row, omit, base, blade=False):
     )
     if blade:
         blade_metrics(c, x, omit)
+        if omit == 117383:
+            # At one target Culling Cyclone changes only the spin component.
+            delta = 0.2 * x["bladestorm_dps"]
+            require(isclose(base["bladestorm_dps"], 6 * delta), label)
+            require(isclose(base["dps"] - dps, delta), label)
+            changed = {
+                "dps",
+                "se",
+                "gain_pct",
+                "gain_se_pp",
+                "final_interval_damage",
+                "bladestorm_dps",
+            }
+            for k in x.keys() - changed:
+                require(isclose(base[k], x[k], abs_tol=tol), (label, k))
         parts += ("bladestorm_dps", "bolt_dps")
     require(sum(x[k] for k in parts) <= dps * (1 + tol), label)
     require(x["final_interval_damage"] <= seconds * dps * (1 + tol), label)
@@ -172,8 +191,10 @@ def metrics(c, row, omit, base, blade=False):
         0 < x["reck_seconds"] <= seconds + tol and x["reck_casts"] >= 1 - tol, label
     )
     casts = x["execute_casts"] + x["rampage_casts"] + x["odyn_casts"]
+    if blade:
+        casts += x["bladestorm_casts"] + x["bolt_casts"]
     # Each Gushing Wound comes from Bloodthirst/Bloodbath and each Rend
-    # from Whirlwind. Neither overlaps the three casts above on this list.
+    # from Whirlwind. Neither overlaps the counted casts above on this list.
     applications = x["gushing_applications"] + x["rend_applications"]
     require(
         x["decisions"] + tol >= max(1, casts + applications, x["slayer_hits"]), label

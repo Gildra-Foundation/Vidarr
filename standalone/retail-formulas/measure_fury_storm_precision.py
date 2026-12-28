@@ -102,9 +102,7 @@ def check(folder, charge, mid=None, blade=False):
     require(len(predictions) == width * len(costs), "size")
     cases = {}
     prior = {
-        (r["repeat"], r["omit"]): r
-        for r in predictions
-        if r["series"] == "buffered"
+        (r["repeat"], r["omit"]): r for r in predictions if r["series"] == "buffered"
     }
     for j, (timing, params) in enumerate(
         zip(costs, schedule(charge, mid, blade), strict=True)
