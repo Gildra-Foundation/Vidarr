@@ -5,79 +5,25 @@ use retail_formulas::{
     armor::Armor,
     fury::{
         analytical::Failure,
-        equipped::ItemStats,
         priority::Branch,
         rotation::{
             hybrid::{Budget, Storm},
             Grid, Resolution, Target,
         },
-        Fury,
     },
-    loadout::from_profile,
-    stock::Weapon,
 };
 
-const EXCLUDED: [u32; 8] = [
-    112281, 119139, 134032, // Recklessness, Reckless Abandon, Anger Management
-    137002, 137003, 137004, // Rampaging Berserker
-    136451, 136735, // Deep Wounds, Odyn's Fury
-];
-const COMPACT_ONLY: [u32; 3] = [112301, 136447, 136454]; // Sudden Death, Ragedrinker, Scent of Blood
+#[path = "support/elkardia.rs"]
+mod elkardia;
+use elkardia::{control, entries, GEAR, MAIN, OFF};
+#[cfg(test)]
+use retail_formulas::loadout::from_profile;
+
 const CASES: [(&str, u32); 3] = [
     ("base", 0),
     ("no_conductivity", 136069),
     ("no_power", 117404),
 ];
-const GEAR: [ItemStats; 1] = [ItemStats {
-    strength: 277.,
-    armor: 404.,
-    bonus_armor: 0.,
-    ratings: [327., 208., 236., 31.],
-}];
-const MAIN: Weapon = Weapon {
-    min: 54.,
-    max: 102.,
-    speed: 3.6,
-    dps: 21.814189910888672,
-};
-const OFF: Weapon = Weapon {
-    min: 52.,
-    max: 87.,
-    speed: 3.6,
-    dps: 19.32564926147461,
-};
-
-fn entries(extended: bool) -> Vec<(u32, u8)> {
-    let build = from_profile(72, include_str!("../../fury-poc/hero.simc")).unwrap();
-    let mut entries: Vec<_> = build
-        .active
-        .iter()
-        .filter(|s| matches!(s.talent().tree, 1..=3))
-        .map(|s| (s.talent().entry, s.rank()))
-        .collect();
-    assert_eq!(entries.len(), 70);
-    for id in EXCLUDED
-        .into_iter()
-        .chain(COMPACT_ONLY.into_iter().filter(|_| !extended))
-    {
-        let i = entries
-            .iter()
-            .position(|&(v, _)| v == id)
-            .expect("profile changed");
-        entries.remove(i);
-    }
-    entries
-}
-
-fn control(entries: &[(u32, u8)], omit: u32) -> Fury {
-    let mut selected = entries.to_vec();
-    if omit > 0 {
-        let i = selected.iter().position(|&(v, _)| v == omit).unwrap();
-        selected.remove(i);
-    }
-    Fury::at_level(&selected, 81).unwrap()
-}
-
 fn main() {
     let mut args = std::env::args().skip(1);
     let mode = args.next().unwrap();
@@ -92,7 +38,7 @@ fn main() {
         armor: Armor::RAID_81,
         health_pct: health as f64,
     };
-    let entries = entries(extended);
+    let entries = entries(extended, false);
     let builds = CASES.map(|(_, omit)| control(&entries, omit));
     let weapons = [&MAIN, &OFF];
     match args.next().as_deref() {
@@ -201,12 +147,12 @@ fn full_profile_stays_blocked_while_the_explicit_subsets_are_supported() {
         .map(|s| (s.talent().entry, s.rank()))
         .collect();
     let target = Armor::RAID_81.into();
-    let prepare = |build: Fury| {
+    let prepare = |build: retail_formulas::fury::Fury| {
         build.prepare_hybrid_storm("blood_elf", &GEAR, true, [&MAIN, &OFF], target, Grid::Five)
     };
     assert!(prepare(control(&raw, 0)).is_err());
     for extended in [false, true] {
-        let ranks = entries(extended);
+        let ranks = entries(extended, false);
         assert_eq!(ranks.len(), if extended { 62 } else { 59 });
         for (_, omit) in CASES {
             prepare(control(&ranks, omit)).unwrap();
