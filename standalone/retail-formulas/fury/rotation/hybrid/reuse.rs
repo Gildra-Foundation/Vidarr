@@ -119,16 +119,42 @@ pub(super) struct Law<'a> {
     pub outputs: Vec<(usize, f64)>,
 }
 
+/// One input key can admit several incompatible clocks or schedules.
+/// Keep the usual single index inline, and try every distinct law before
+/// adding another. Indices refer to the append-only, unsorted law list.
+#[derive(Default)]
+pub(super) struct Representatives<'a>(BTreeMap<&'a Key, (usize, Vec<usize>)>);
+
+impl<'a> Representatives<'a> {
+    pub(super) fn find_or_insert(
+        &mut self,
+        key: &'a Key,
+        next: usize,
+        mut compatible: impl FnMut(usize) -> Option<f64>,
+    ) -> Option<(usize, f64)> {
+        let (first, others) = self.0.entry(key).or_insert((next, Vec::new()));
+        if *first == next {
+            return None;
+        }
+        for index in std::iter::once(*first).chain(others.iter().copied()) {
+            if let Some(scale) = compatible(index) {
+                return Some((index, scale));
+            }
+        }
+        others.push(next);
+        None
+    }
+}
+
 pub(super) fn group(models: &[Storm]) -> Vec<Law<'_>> {
-    let mut representatives: BTreeMap<&Key, usize> = BTreeMap::new();
+    let mut representatives = Representatives::default();
     let mut laws: Vec<Law<'_>> = Vec::new();
     for (index, model) in models.iter().enumerate() {
-        let &mut id = representatives.entry(&model.key).or_insert(laws.len());
-        if let Some(law) = laws.get_mut(id) {
-            if let Some(scale) = multiplier(law.model, model) {
-                law.outputs.push((index, scale));
-                continue;
-            }
+        if let Some((id, scale)) = representatives
+            .find_or_insert(&model.key, laws.len(), |i| multiplier(laws[i].model, model))
+        {
+            laws[id].outputs.push((index, scale));
+            continue;
         }
         laws.push(Law {
             model,
@@ -148,6 +174,9 @@ pub(super) fn project(mut total: Values, scale: f64) -> Values {
     }
     total
 }
+
+#[cfg(test)]
+mod slayer;
 
 #[cfg(test)]
 mod tests {
