@@ -201,6 +201,9 @@ pub(super) struct Age {
     /// delayed Rampage hit. Stationary steps are full GCDs. PULL_EXTERNAL
     /// tags finite steps of a third of a GCD (at most 48 + 3 steps).
     external: u8,
+    /// Unhinged may trigger Demise inside the interval. Its clock
+    /// starts on the lattice and its tick offsets are integral ms.
+    extra_ms: u16,
 }
 
 // On this lattice a third of a GCD is at least 250 ms. Capped BLP
@@ -238,6 +241,7 @@ impl PullClock {
             age: self.age << 9 | self.capped,
             gap: self.ordinary << 4 | self.gap,
             external: PULL,
+            extra_ms: 0,
         }
     }
 }
@@ -362,9 +366,7 @@ impl Renewal {
         } else {
             let remaining = self.remaining_thirds(s);
             let partial_wait = action.is_none() && matches!(delta, 500 | 1000);
-            if (delta != self.gcd && !partial_wait)
-                || s.external < PULL_EXTERNAL + 6
-                || remaining == 0
+            if (delta != self.gcd && !partial_wait) || s.external < PULL_EXTERNAL || remaining == 0
             {
                 return Err(Error::Stats);
             }
@@ -418,18 +420,22 @@ impl Renewal {
             next.gap = next.gap.saturating_add(dt).min(limit.div_ceil(unit) as u16);
             let mut next = next.pack(stacks);
             if external.is_some() && !proc && stacks > 0 {
-                next.external = s.external + 2 * dt as u8;
+                next.external = s
+                    .external
+                    .checked_add(2 * dt as u8)
+                    .ok_or(Error::Overflow)?;
+                next.extra_ms = s.extra_ms;
             }
-            Branch {
+            Ok::<_, Error>(Branch {
                 probability,
                 proc,
                 attempt,
                 consumed,
                 active_seconds: active as f64 / 3e6,
                 next,
-            }
+            })
         };
-        Ok([term(false, 1. - chance), term(chance > 0., chance)])
+        Ok([term(false, 1. - chance)?, term(chance > 0., chance)?])
     }
 
     /// Time left in thirds of a microsecond. The two possible grant
@@ -458,7 +464,55 @@ impl Renewal {
         } else {
             self.rampage_us
         };
-        (3 * (duration + delay)).saturating_sub(steps * self.gcd_us)
+        (3 * (duration + delay + 1000 * u64::from(s.extra_ms))).saturating_sub(steps * self.gcd_us)
+    }
+
+    /// One forced grant at `at` thirds of a microsecond in this decision.
+    /// The caller already resolved natural RPPM once on the parent. There
+    /// can be at most two eligible background strikes in an interval, so
+    /// there can be at most one third-strike grant here.
+    pub(super) fn background_grant(
+        self,
+        incoming: Age,
+        branch: Branch,
+        start_degree: u64,
+        degrees: u64,
+        at: u64,
+    ) -> Result<Age, Error> {
+        if !self.is_pull(incoming)
+            || !self.is_pull(branch.next)
+            || start_degree >= 8
+            || !(1..=3).contains(&degrees)
+            || at > degrees * self.gcd_us
+            || branch.consumed
+        {
+            return Err(Error::Stats);
+        }
+        let mut next = branch.next;
+        let old = if branch.proc || self.remaining_thirds(incoming) > at {
+            incoming.stacks
+        } else {
+            0
+        };
+        next.stacks = (old + u8::from(branch.proc) + 1).min(self.law.max_stacks);
+        let offset = start_degree * self.gcd_us + at;
+        // The last tick can be clipped to the lattice. Store a pure
+        // degree age in that case, even if it is zero at the next row.
+        let mut elapsed = start_degree + degrees;
+        if offset.is_multiple_of(self.gcd_us) {
+            elapsed -= offset / self.gcd_us;
+            next.extra_ms = 0;
+        } else {
+            if !offset.is_multiple_of(3000) {
+                return Err(Error::Stats);
+            }
+            next.extra_ms = (offset / 3000).try_into().map_err(|_| Error::Overflow)?;
+        }
+        next.external = PULL_EXTERNAL + 2 * elapsed as u8;
+        if self.remaining_thirds(next) == 0 {
+            return Err(Error::Stats);
+        }
+        Ok(next)
     }
 
     fn remaining_us(self, s: Age) -> u64 {
@@ -513,6 +567,7 @@ impl Renewal {
             };
             b.active_seconds = (remaining.min(delay) + 3 * active) as f64 / 3e6;
             let delayed = u8::from(delay_us > 0);
+            b.next.extra_ms = 0;
             b.next.external = if self.is_pull(s) {
                 // A simultaneous natural grant already carries the same
                 // expiry. Otherwise keep a separate clock even at cap.
@@ -599,6 +654,7 @@ impl Renewal {
                     age,
                     gap,
                     external,
+                    extra_ms: 0,
                 },
             }
         };
@@ -892,8 +948,41 @@ mod tests {
     }
 
     #[test]
+    fn background_grants_keep_real_tick_offset_and_natural_history() {
+        let unit = 1_281_011;
+        let law = demise(unit);
+        let s = law.pull();
+        let miss = law.row(s, None, 1000).unwrap()[0];
+        let at = 3 * 2_985_000 - 6 * unit;
+        let grant = law.background_grant(s, miss, 6, 2, at).unwrap();
+        assert_eq!((grant.age, grant.gap), (miss.next.age, miss.next.gap));
+        let left = 36_000_000 + 3 * 2_985_000 - 8 * unit;
+        assert_eq!(law.remaining_thirds(grant), left);
+        let old = law.row(grant, Some(Action::Bloodthirst), 1500).unwrap()[0].next;
+        assert_eq!(law.remaining_thirds(old), left - 3 * unit);
+        let refreshed = law
+            .with_demise(old, Some(Action::Rampage), 1500, 900_000)
+            .unwrap()[0]
+            .next;
+        assert_eq!(refreshed.extra_ms, 0);
+        assert_eq!(
+            law.remaining_thirds(refreshed),
+            36_000_000 + 2_700_000 - 3 * unit
+        );
+        let last = law.background_grant(s, miss, 6, 2, 2 * unit).unwrap();
+        assert_eq!(law.remaining_thirds(last), 36_000_000);
+        assert_eq!(
+            law.row(last, Some(Action::Execute), 1500).unwrap()[0]
+                .next
+                .stacks,
+            0
+        );
+        assert!(law.background_grant(s, miss, 6, 2, 2 * unit + 1).is_err());
+    }
+
+    #[test]
     fn demise_grants_do_not_restart_the_natural_lockout_gap_or_tail() {
-        assert_eq!(std::mem::size_of::<Age>(), 6);
+        assert_eq!(std::mem::size_of::<Age>(), 8);
         let law = demise(1_500_000);
         let action = Some(Action::Bloodthirst);
         for age in [1500, 3000, law.age_cap] {
@@ -1008,6 +1097,7 @@ mod tests {
             gap: 1500,
             stacks: 2,
             external: 2 * 8 + 1,
+            extra_ms: 0,
         };
         let rampage = Some(Action::Rampage);
         assert_eq!(law.remaining_us(s), 900_000);
