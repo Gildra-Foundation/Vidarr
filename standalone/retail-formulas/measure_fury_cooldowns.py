@@ -53,9 +53,18 @@ class Series:
     flags = tuple(cd.BUTTONS)
     heroes = False
 
+    def execute_available(self, health):
+        return health == 15
+
+    @property
+    def arguments(self):
+        return (f"--{self.name}",)
+
     def prediction_fields(self, health):
         return (
-            schema(False, False, SOURCES if health == 15 else COMPONENTS)
+            schema(
+                False, False, SOURCES if self.execute_available(health) else COMPONENTS
+            )
             | EXTRA
             | self.extra
         )
@@ -135,7 +144,7 @@ def validate(data, branch, control, label, reference=False, series=STANDARD):
         active = (
             key not in HERO_ONLY
             and (key != "ww" or branch == "slayer")
-            and (key != "execute" or control.health == 15)
+            and (key != "execute" or series.execute_available(control.health))
         )
         if reference and key in HERO_ONLY:
             continue
@@ -175,7 +184,7 @@ def predictions(folder, series=STANDARD):
         digest = sha256(data).hexdigest()
         fields = series.prediction_fields(health)
         for row in rows(data, filename, fields):
-            if health == 100:
+            if health == 100 and not series.execute_available(health):
                 # The ordinary Rust header omits Execute. The joint report
                 # always has these columns, explicitly zero outside Execute.
                 row.update(
@@ -201,7 +210,7 @@ def predictions(folder, series=STANDARD):
             require(
                 profile in base.PROFILES and key not in frozen, f"{label} invalid case"
             )
-            control.validate(branch, series.heroes, health == 15)
+            control.validate(branch, series.heroes, series.execute_available(health))
             require(0 < int(row["states"]) <= int(row["links"]), f"{label} graph")
             values = {
                 k: number(v, label)
@@ -302,7 +311,7 @@ def run(binary, folder, simc, series=STANDARD):
     for health, filename in series.files.items():
         phase = ["--execute"] if health == 15 else []
         records.append(
-            measure([binary, "5", f"--{series.name}", *phase], folder / filename)
+            measure([binary, "5", *series.arguments, *phase], folder / filename)
         )
     predictions(folder, series)
     command = [
