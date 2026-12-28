@@ -208,11 +208,11 @@ pub(super) fn measure(
     // are no late manual grants. The full joint check also establishes
     // that no Bloodbath time has been lost at the boundary.
     let memory = (c.duration + LAG).div_ceil(c.unit) as usize;
-    // At fixed (packet ages, mode, action), only Enrage, the Hack
-    // multiplier and weapon phase affect the conditional reward. Each
+    // Keep every reward-relevant buff in the memo key, including the
+    // charges consumed by Bloodbath and the preceding Bloodthirst crit. Each
     // state still contributes to its own outgoing distribution.
     let mut group = None;
-    let mut memo: [Vec<((u64, bool, u8), Mark, [f64; 14])>; HITS.len()] =
+    let mut memo: [Vec<((u64, bool, u8, u8), Mark, [f64; 14])>; HITS.len()] =
         std::array::from_fn(|_| Vec::new());
     // The bleed has already been proved absent at every accelerated
     // cut. Only packet ages affect the exit distribution, and computing
@@ -236,7 +236,12 @@ pub(super) fn measure(
                     bucket.clear();
                 }
             }
-            let key = (s.enrage.min(c.unit + 1), s.hack > 0, s.weapon_phase);
+            let key = (
+                s.enrage.min(c.unit + 1),
+                s.hack > 0,
+                s.weapon_phase,
+                s.blood.damage_stacks(HITS[slot].0),
+            );
             let bucket = &mut memo[slot];
             if let Some(&(_, next, rewards)) = bucket.iter().find(|row| row.0 == key) {
                 return Ok((next, rewards));

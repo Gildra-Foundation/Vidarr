@@ -4,6 +4,7 @@
 //! waste. No encounter duration, event queue or sampled action sequence.
 mod blast;
 mod bleed;
+mod blood;
 mod power;
 mod power_age;
 mod priority_fold;
@@ -196,6 +197,7 @@ impl Grid {
 #[derive(Hash, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 struct State {
     sd: Age,
+    blood: blood::Auras,
     blast: stacks::Stacks,
     power: stacks::Stacks,
     // Number of credited extensions in the active manual window.
@@ -214,6 +216,7 @@ struct State {
 
 struct Model {
     power: Option<BurstOfPower>,
+    blood: blood::Terms,
     fold_blast_age: bool,
     fold_power_age: bool,
     stable_thunder_clock: bool,
@@ -250,6 +253,7 @@ struct Model {
 
 #[derive(Clone, Copy, Default)]
 struct Effect {
+    blood_crit: bool,
     probability: f64,
     damage: f64,
     enrage: u64,
@@ -437,7 +441,10 @@ impl Model {
                     *e = Effect {
                         probability: (if crit == 1 { t.bt_crit } else { 1. - t.bt_crit })
                             * if proc { t.enrage } else { 1. - t.enrage },
-                        damage: t.bt_hit[up] * if crit == 1 { t.bt_critical_factor } else { 1. },
+                        blood_crit: crit == 1,
+                        damage: t.bt_hit[up]
+                            * self.blood.bloodthirst(s.blood)
+                            * if crit == 1 { t.bt_critical_factor } else { 1. },
                         enrage: if active > 0 {
                             active + t.extension_us[crit]
                         } else {
@@ -449,6 +456,7 @@ impl Model {
             }
             Some(Action::RagingBlow | Action::CrushingBlow) => {
                 let damage = t.rb_mean[up]
+                    * self.blood.raging_blow(s.blood)
                     * self.lightning[up].raging_blow_multiplier
                     * if s.hack > 0 {
                         self.rampage.hack_multiplier
@@ -479,6 +487,7 @@ impl Model {
                 for (e, outcome) in effects.iter_mut().zip(self.rampage.outcomes()) {
                     *e = Effect {
                         probability: outcome.probability,
+                        blood_crit: false,
                         damage,
                         enrage: 1000 * self.rampage.enrage_ms,
                         returned: Rage::from_points(outcome.refund)?,
@@ -854,6 +863,11 @@ impl Model {
             .filter(|e| e.probability != 0.)
             .flat_map(|effect| storm::split(effect, q))
         {
+            let blood = self
+                .blood
+                .advance(s.blood, action, effect.blood_crit, delta, |ms| {
+                    self.elapsed(ms)
+                })?;
             if let Some(bonus) = consume {
                 effect.damage *= bonus.direct_multiplier;
                 effect.bonus_gain = bonus.bonus_rage;
@@ -1003,6 +1017,7 @@ impl Model {
                                 row.push(Outcome {
                                     next: State {
                                         power: power.next,
+                                        blood,
                                         sd: outcome.next,
                                         blast: b.next,
                                         extensions,
@@ -1105,7 +1120,7 @@ impl Fury {
                 112260 | 136452 | 137487 => (),
                 // Vicious Contempt is a strict target-health modifier on
                 // the direct strike only (sc_warrior.cpp:2661,2897).
-                136448 => (),
+                136448 | 136447 | 136454 => (),
                 136451 if !timed && self.entry(117385).is_none() => (),
                 // Berserk changes only AP. Its finite conditional reward
                 // currently requires the regular Slayer cooldown product.
@@ -1443,6 +1458,7 @@ impl Fury {
                 }
             }
             let mut model = Model {
+                blood: blood::Terms::new(self, strikes.gcd_us)?,
                 power,
                 fold_blast_age: false,
                 fold_power_age: false,

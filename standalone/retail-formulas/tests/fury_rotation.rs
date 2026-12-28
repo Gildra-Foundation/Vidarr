@@ -1232,3 +1232,56 @@ fn all_talent_blockers_are_visible_without_dropping_the_first_failure() {
         .next()
         .is_none());
 }
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "coupled critical trigger graph for release builds"
+)]
+fn blood_strike_bonuses_preserve_the_base_policy_with_deft_experience() {
+    for branch in [Branch::Slayer, Branch::Thane] {
+        let run = |extra: &[(u32, u8)]| {
+            let mut active = vec![(112292, 1)];
+            active.extend_from_slice(extra);
+            calc(branch, Grid::Five, &active, phase(100.)).unwrap()
+        };
+        let base = run(&[]);
+        let drink = run(&[(136447, 1)]);
+        let scent = run(&[(136454, 1)]);
+        let both = run(&[(136447, 1), (136454, 1)]);
+        assert!(drink.raging_blow_dps > base.raging_blow_dps);
+        assert!(scent.bloodthirst_dps > base.bloodthirst_dps);
+        close(drink.bloodthirst_dps, base.bloodthirst_dps);
+        close(scent.raging_blow_dps, base.raging_blow_dps);
+        close(both.dps + base.dps, drink.dps + scent.dps);
+        for r in [drink, scent, both] {
+            close(r.enrage_uptime, base.enrage_uptime);
+            close(r.generated, base.generated);
+            close(r.spent, base.spent);
+            close(r.weapon_dps, base.weapon_dps);
+        }
+    }
+}
+
+#[test]
+#[cfg_attr(debug_assertions, ignore = "cooldown products for release builds")]
+fn blood_buffs_cross_reckless_abandon_and_berserker_boundaries() {
+    let extra = [
+        (112281, 1),
+        (119139, 1),
+        (137004, 1),
+        (136447, 1),
+        (136454, 1),
+    ];
+    let run = |n| calc(Branch::Slayer, Grid::Five, &extra[..n], phase(100.)).unwrap();
+    let base = run(3);
+    let r = run(5);
+    assert!(r.crushing_blow_dps > base.crushing_blow_dps);
+    assert!(r.bloodbath_dps > base.bloodbath_dps);
+    assert!(r.bloodthirst_dps > base.bloodthirst_dps);
+    assert!(r.raging_blow_dps > base.raging_blow_dps);
+    close(r.bloodbath_dot_dps, base.bloodbath_dot_dps);
+    close(r.rampage_per_second, base.rampage_per_second);
+    close(r.generated, base.generated);
+    close(r.berserker.mean_stacks, base.berserker.mean_stacks);
+}
