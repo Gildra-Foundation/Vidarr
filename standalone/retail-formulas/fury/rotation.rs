@@ -5,6 +5,7 @@
 mod blast;
 mod bleed;
 mod projection;
+mod variants;
 mod windows;
 use super::{
     analytical::{Failure, StrikeTerms},
@@ -30,6 +31,7 @@ use crate::{
     stock::Weapon,
     Error, Ms,
 };
+pub use variants::{ThaneBonuses, ThaneDamage};
 
 /// A single, stationary target phase. The shorthand Armor input
 /// selects full health, where Execute requires a proc.
@@ -47,7 +49,7 @@ impl From<Armor> for Target {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct RotationRates {
     /// Stored base rows. A conditional proc may add channels to each row.
     pub states: usize,
@@ -204,6 +206,7 @@ struct Model {
     blast: Option<[ThunderBlast; 2]>,
     execute: Option<[Execute; 2]>,
     lightning: [LightningStrike; 2],
+    conductive: Option<[f64; 2]>,
 }
 
 #[derive(Clone, Copy, Default)]
@@ -262,6 +265,9 @@ enum Reward {
     BlastWasted,
     BlastExpired,
     BlastLightningPerSecond,
+    ConductiveDps,
+    ExtraBoltDps,
+    ConductiveExtraBoltDps,
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
@@ -786,6 +792,17 @@ impl Model {
                 rewards[count as usize] = 1.;
                 rewards[Reward::LightningDps as usize] = effect.lightning_damage;
                 rewards[Reward::LightningPerSecond as usize] = f64::from(effect.bolts);
+                if let Some(conductive) = self.conductive {
+                    // Evaluate the bonus at the instant of the parent strike.
+                    // Crit, Enrage and Avatar can all be correlated with it.
+                    let up = usize::from(s.enrage > 0);
+                    rewards[Reward::ConductiveDps as usize] =
+                        f64::from(effect.bolts) * conductive[up];
+                    if action == Some(Action::ThunderBlast) {
+                        rewards[Reward::ExtraBoltDps as usize] = self.lightning[up].damage;
+                        rewards[Reward::ConductiveExtraBoltDps as usize] = conductive[up];
+                    }
+                }
             } else {
                 rewards[Reward::IdleFraction as usize] = seconds;
             }
@@ -879,11 +896,34 @@ impl Fury {
         target: impl Into<Target>,
         resolution: impl Into<Resolution>,
     ) -> Result<RotationRates, Failure> {
+        self.solve(
+            branch,
+            race,
+            items,
+            full_plate,
+            weapons,
+            target.into(),
+            resolution.into(),
+            None,
+        )
+        .map(|(rates, _)| rates)
+    }
+
+    fn solve(
+        &self,
+        branch: Branch,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        weapons: [&Weapon; 2],
+        target: Target,
+        resolution: Resolution,
+        with_conductivity: Option<&Fury>,
+    ) -> Result<(RotationRates, variants::Bolts), Failure> {
         let Resolution {
             rage: grid,
             weapon_bins,
-        } = resolution.into();
-        let target = target.into();
+        } = resolution;
         if !(target.health_pct > 0. && target.health_pct <= 100.) {
             return Err(Error::Stats.into());
         }
@@ -1091,6 +1131,17 @@ impl Fury {
                 execute.map(|e| [e[0].minimum_cost, e[0].maximum_cost]),
                 clap.map(|c| c[0].cost),
             )?;
+            let lightning = [bolt(false)?, bolt(true)?];
+            let conductive = with_conductivity
+                .map(|other| {
+                    let amount = |up| {
+                        let modified =
+                            other.lightning_strikes(&stats, dps, critical, thunder(up))?;
+                        variants::bolt_damage(lightning[usize::from(up)], modified)
+                    };
+                    Ok::<_, Error>([amount(false)?, amount(true)?])
+                })
+                .transpose()?;
             Ok(Model {
                 bleed,
                 replaced,
@@ -1100,7 +1151,8 @@ impl Fury {
                 sd,
                 execute_health,
                 execute,
-                lightning: [bolt(false)?, bolt(true)?],
+                lightning,
+                conductive,
                 clap,
                 blast,
                 strikes,
@@ -1204,7 +1256,7 @@ impl Fury {
         {
             return Err(Failure::Chain(markov::Error::InvalidLaw));
         }
-        Ok(RotationRates {
+        let mut rates = RotationRates {
             blast_dps,
             blast_per_second,
             blast_granted_per_second,
@@ -1241,19 +1293,7 @@ impl Fury {
             execute_dps,
             execute_per_second: r.per_second[Reward::ExecutePerSecond as usize],
             execute_spend: r.per_second[Reward::ExecuteSpend as usize],
-            dps: execute_dps
-                + slayer_dps
-                + clap_dps
-                + blast_dps
-                + lightning_dps
-                + weapon_dps
-                + bloodthirst_dps
-                + raging_blow_dps
-                + rampage_dps
-                + whirlwind_dps
-                + bloodbath_dps
-                + crushing_blow_dps
-                + usage.bleed,
+            dps: 0.,
             states: r.states,
             transitions: r.transitions,
             residual: r.residual.max(residual),
@@ -1272,7 +1312,32 @@ impl Fury {
             spent,
             refunded,
             wasted,
-        })
+        };
+        rates.dps = rates.total_damage()?;
+        Ok((rates, variants::Bolts::from_rewards(&r.per_second)))
+    }
+}
+
+impl RotationRates {
+    fn total_damage(&self) -> Result<f64, Error> {
+        let dps = self.execute_dps
+            + self.slayer_dps
+            + self.clap_dps
+            + self.blast_dps
+            + self.lightning_dps
+            + self.weapon_dps
+            + self.bloodthirst_dps
+            + self.raging_blow_dps
+            + self.rampage_dps
+            + self.whirlwind_dps
+            + self.bloodbath_dps
+            + self.crushing_blow_dps
+            + self.bloodbath_dot_dps;
+        if dps.is_finite() {
+            Ok(dps)
+        } else {
+            Err(Error::Overflow)
+        }
     }
 }
 

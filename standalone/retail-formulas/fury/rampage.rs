@@ -6,7 +6,7 @@ use crate::{
     critical::CriticalDamage, shared_modifier, spell, Cost, Error, Lifetime, Ms, Op, Stats, Value,
 };
 
-const HITS: [u32; 4] = [184707, 184709, 201364, 201363];
+pub(super) const HITS: [u32; 4] = [184707, 184709, 201364, 201363];
 
 /// Conditions held through all four strikes. Berserk from this Rampage
 /// is the one exception: the added strength affects only strikes 2–4.

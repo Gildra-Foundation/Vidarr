@@ -20,7 +20,7 @@ pub struct ThunderState {
     pub burst_on_cooldown: bool,
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct LightningStrike {
     pub chance: f64,
     /// Expected Nature damage conditional on a proc, including crit.
