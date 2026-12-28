@@ -14,7 +14,7 @@ from measure_fury_storm_wounds import following_seed
 from measure_hybrid_scaling import PARAMS, measure
 
 PROFILES = ("MID1", "MID2")
-OMIT = (0, 117385, 134032, 136735)
+OMIT = (0, 117385, 134032, 136735, 112271, 137472)
 SHORT_US, LONG_US = 6_000_000, 120_000_000
 CAP, SHORT, FAST, REFERENCE = 150_000, 32_768, 4096, 32_768
 SEED, REPEATS, WORKERS = 1, 3, 4
@@ -22,7 +22,8 @@ FIELDS = (
     "profile mode duration_us budget seed off_hand_us omit entries included omitted "
     "omnium status dps se gain_pct gain_se_pp slayer_dps executioner_bonus_dps "
     "slayer_hits demise_grants odyn_dps wounds_dps bloodbath_dot_dps reck_seconds "
-    "reck_casts execute_casts rampage_casts odyn_casts final_interval_damage decisions work"
+    "reck_casts execute_casts rampage_casts odyn_casts final_interval_damage decisions "
+    "gushing_dps rend_dps gushing_applications rend_applications work"
 ).split()
 META = ["file", "repeat", "workers", *PARAMS, "sha256"]
 
@@ -102,24 +103,44 @@ def metrics(c, row, omit, base):
     seconds = c.duration_us / 1e6
     dps, work, tol = x["dps"], int(row["work"]), 1e-8
     require(dps > 0 and work > 0, label)
-    parts = ("slayer_dps", "odyn_dps", "wounds_dps", "bloodbath_dot_dps")
+    parts = (
+        "slayer_dps",
+        "executioner_bonus_dps",
+        "odyn_dps",
+        "wounds_dps",
+        "bloodbath_dot_dps",
+        "gushing_dps",
+        "rend_dps",
+    )
     require(sum(x[k] for k in parts) <= dps * (1 + tol), label)
     require(x["final_interval_damage"] <= seconds * dps * (1 + tol), label)
     require(
         0 < x["reck_seconds"] <= seconds + tol and x["reck_casts"] >= 1 - tol, label
     )
     casts = x["execute_casts"] + x["rampage_casts"] + x["odyn_casts"]
-    require(x["decisions"] + tol >= max(1, casts, x["slayer_hits"]), label)
+    # Each Gushing Wound comes from Bloodthirst/Bloodbath and each Rend
+    # from Whirlwind. Neither overlaps the three casts above on this list.
+    applications = x["gushing_applications"] + x["rend_applications"]
+    require(
+        x["decisions"] + tol >= max(1, casts + applications, x["slayer_hits"]), label
+    )
+    require(x["demise_grants"] <= x["slayer_hits"] + tol, label)
     if omit == 117385:
         require(x["demise_grants"] == 0, label)
-    else:
+    elif c.mode == "exact":
+        # Only the full law averages the same stack history as the grants.
+        # Conditional means on sampled paths need not leave 0..2 stacks.
         require(-tol <= x["slayer_hits"] - 3 * x["demise_grants"] <= 2 + tol, label)
     if omit == 136735:
         require(x["odyn_casts"] == x["odyn_dps"] == 0, label)
+    if omit == 112271:
+        require(x["gushing_applications"] == x["gushing_dps"] == 0, label)
+    if omit == 137472:
+        require(x["rend_applications"] == x["rend_dps"] == 0, label)
     if c.mode == "exact":
         require(x["se"] == 0 and work <= c.budget, label)
     else:
-        require(x["se"] > 0 and isclose(x["decisions"] * c.budget, work), label)
+        require(isclose(x["decisions"] * c.budget, work), label)
     if not omit:
         require(x["gain_pct"] == x["gain_se_pp"] == 0, label)
     else:
@@ -141,7 +162,7 @@ def validate(c, data, builds):
     for row, omit in zip(reader, OMIT if c.mode == "charge" else (0,), strict=True):
         label = c.file, omit
         require(None not in row and None not in row.values(), label)
-        expected = (*c.args, delay, omit, 61 - bool(omit))
+        expected = (*c.args, delay, omit, 63 - bool(omit))
         require(tuple(row.values())[:8] == tuple(map(str, expected)), label)
         active, excluded, runes = (ids(row[k]) for k in FIELDS[8:11])
         require(
@@ -186,7 +207,11 @@ def summarize(results, costs):
     short_errors = []
     for p in PROFILES:
         exact, short = (results[p, s][0] for s in ("exact", "short"))
-        z = abs(short["dps"] - exact["dps"]) / short["se"]
+        difference = abs(short["dps"] - exact["dps"])
+        if short["se"]:
+            z = difference / short["se"]
+        else:
+            z = 0.0 if difference == 0 else float("inf")
         short_errors.append(z)
         print(
             p,

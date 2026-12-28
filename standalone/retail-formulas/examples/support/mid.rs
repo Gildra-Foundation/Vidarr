@@ -12,9 +12,8 @@ use retail_formulas::{
     SLOT_NAMES,
 };
 
-const OMIT: [u32; 14] = [
-    112224, 112267, 112271, 112275, 112284, 117383, 117406, 117407, 117417, 123770, 136074, 136076,
-    136449, 137472,
+const OMIT: [u32; 12] = [
+    112224, 112267, 112275, 112284, 117383, 117406, 117407, 117417, 123770, 136074, 136076, 136449,
 ];
 
 pub struct Profile {
@@ -99,7 +98,7 @@ pub fn profile(index: usize) -> Profile {
     omitted.sort_unstable();
     omnium.sort_unstable();
     assert_eq!(omitted, OMIT);
-    assert_eq!(entries.len(), 61);
+    assert_eq!(entries.len(), 63);
     assert_eq!(omnium.len(), if index == 1 { 0 } else { 5 });
     let mut included: Vec<_> = entries.iter().map(|&(id, _)| id).collect();
     included.sort_unstable();

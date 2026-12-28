@@ -1,7 +1,7 @@
 //! MID1|MID2 exact|fixed|charge DURATION_US BUDGET SEED WORKERS
 //! For exact, supply a state cap and seed 0. Otherwise supply a sample count.
 //! Exact and fixed use one reduced Slayer build and a 50 ms off-hand delay.
-//! Charge pairs three single-entry omissions with that base over the full
+//! Charge pairs five single-entry omissions with that base over the full
 //! delay distribution. A positive gain means the omission improved DPS.
 #[path = "support/mid.rs"]
 mod mid;
@@ -19,9 +19,10 @@ const HEADER: &str = concat!(
     "included\tomitted\tomnium\tstatus\tdps\tse\tgain_pct\tgain_se_pp\t",
     "slayer_dps\texecutioner_bonus_dps\tslayer_hits\tdemise_grants\todyn_dps\t",
     "wounds_dps\tbloodbath_dot_dps\treck_seconds\treck_casts\texecute_casts\t",
-    "rampage_casts\todyn_casts\tfinal_interval_damage\tdecisions\twork"
+    "rampage_casts\todyn_casts\tfinal_interval_damage\tdecisions\t",
+    "gushing_dps\trend_dps\tgushing_applications\trend_applications\twork"
 );
-const OMIT: [u32; 4] = [0, 117385, 134032, 136735];
+const OMIT: [u32; 6] = [0, 117385, 134032, 136735, 112271, 137472];
 const FIXED: Pull = Pull {
     charge: true,
     off_hand_us: 50_000,
@@ -93,7 +94,7 @@ fn main() {
             ids(&profile.omnium),
         );
         if rows.is_empty() {
-            println!("{prefix}\tTooManyStates{}", "\t".repeat(19));
+            println!("{prefix}\tTooManyStates{}", "\t".repeat(23));
             continue;
         }
         let r = rows[i];
@@ -122,6 +123,10 @@ fn main() {
             r.odyn_casts,
             r.final_interval_damage,
             r.decisions,
+            r.gushing_dps,
+            r.rend_dps,
+            r.gushing_applications,
+            r.rend_applications,
         ]
         .map(|x| x.to_string())
         .join("\t");
