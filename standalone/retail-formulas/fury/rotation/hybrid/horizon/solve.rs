@@ -10,6 +10,9 @@ use std::{collections::BTreeMap, num::NonZeroUsize};
 /// Exact mode has no sampling error. Discretization and model bias remain.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Forecast {
+    /// Mean totals per window, populated only for variable-speed Slayer.
+    #[cfg(feature = "slayer-audit")]
+    pub slayer_audit: super::audit::Audit,
     pub dps: f64,
     pub standard_error: f64,
     pub lightning_dps: f64,
@@ -56,6 +59,8 @@ pub struct Forecast {
 
 impl Reward {
     pub(super) fn add(&mut self, r: Self, p: f64) {
+        #[cfg(feature = "slayer-audit")]
+        self.audit.add(r.audit, p);
         self.damage += p * r.damage;
         self.slayer += p * r.slayer;
         self.reap += p * r.reap;
@@ -171,6 +176,8 @@ impl Reward {
         }
         let time = n * seconds;
         Ok(Forecast {
+            #[cfg(feature = "slayer-audit")]
+            slayer_audit: self.audit.mean(n),
             dps: self.damage / time,
             standard_error: se / seconds,
             lightning_dps: self.lightning / time,

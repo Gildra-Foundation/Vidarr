@@ -65,7 +65,10 @@ fn main() {
     let common = p.candidate();
     assert_eq!(common.race, "pandaren");
     assert!(p.omitted.is_empty() && p.omnium.is_empty() && common.full_plate);
-    println!("case,extra,main,seconds,seed,groups,strength,armor,crit,haste,mastery,vers,dps,se,gain_pct,gain_se_pp,rampages,odyn_casts,odyn_dps");
+    print!("case,extra,main,seconds,seed,groups,strength,armor,crit,haste,mastery,vers,dps,se,gain_pct,gain_se_pp,rampages,odyn_casts,odyn_dps");
+    #[cfg(feature = "slayer-audit")]
+    print!(",auto,rampage,rb,blood,execute,whirlwind,charge,odyn_mh,odyn_oh,odyn_dot,odyn_ticks,rage,reck,wild,berserk,slayer,reap,blade,bolt,gushing,rend,wounds,bath_dot");
+    println!();
     for (name, profile, extra, seed) in [
         ("plate", "MID1", false, 490019),
         ("plate", "MID1", true, 490031),
@@ -89,7 +92,51 @@ fn main() {
             } else {
                 (gains[0].percent, gains[0].standard_error_pp)
             };
-            println!("{name},{},{i},{SECONDS},{seed},{N},{},{},{crit},{haste},{mastery},{vers},{},{},{gain},{se},{},{},{}",u8::from(extra),stats.strength,stats.armor,r.dps,r.standard_error,r.rampage_casts,r.odyn_casts,r.odyn_dps);
+            print!("{name},{},{i},{SECONDS},{seed},{N},{},{},{crit},{haste},{mastery},{vers},{},{},{gain},{se},{},{},{}",u8::from(extra),stats.strength,stats.armor,r.dps,r.standard_error,r.rampage_casts,r.odyn_casts,r.odyn_dps);
+            #[cfg(feature = "slayer-audit")]
+            {
+                let a = r.slayer_audit;
+                let t = SECONDS as f64;
+                let direct = [
+                    a.white / t,
+                    a.rampage / t,
+                    a.blow / t,
+                    a.blood / t + r.unhinged_dps,
+                    a.execute / t + r.executioner_bonus_dps,
+                    a.whirlwind / t,
+                    a.charge / t,
+                ];
+                let other = [
+                    r.slayer_dps,
+                    r.reap_dps,
+                    r.bladestorm_dps,
+                    r.bolt_dps,
+                    r.gushing_dps,
+                    r.rend_dps,
+                    r.wounds_dps,
+                    r.bloodbath_dot_dps,
+                ];
+                let odyn = [
+                    a.odyn_mh / t,
+                    a.odyn_oh / t,
+                    r.odyn_dps - (a.odyn_mh + a.odyn_oh) / t,
+                ];
+                let totals = [
+                    a.odyn_ticks,
+                    a.rage,
+                    100. * r.reck_seconds / t,
+                    100. * a.wild / t,
+                    100. * a.berserk / t,
+                ];
+                assert!(
+                    (direct.iter().chain(&other).sum::<f64>() + r.odyn_dps - r.dps).abs() < 1e-6
+                );
+                for value in direct.iter().chain(&odyn).chain(&totals).chain(&other) {
+                    assert!(value.is_finite() && *value >= -1e-7);
+                    print!(",{value}");
+                }
+            }
+            println!();
         }
     }
 }
@@ -97,6 +144,32 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(feature = "slayer-audit")]
+    #[test]
+    fn exact_and_sampled_rewards_partition_the_opening() {
+        use retail_formulas::fury::rotation::hybrid::Pull;
+        let p = mid::speed_profile(1);
+        for off_hand_us in [0, 50_000] {
+            let pull = Pull {
+                charge: true,
+                off_hand_us,
+            };
+            let models = Horizon::prepare_slayer_variable_pull(&[p.candidate()], pull, 1).unwrap();
+            let us = 900_000;
+            let exact = models[0].exact(us, 5000).unwrap();
+            let (rows, _) = Horizon::compare(&models, us, 50003, 64, 2).unwrap();
+            for r in [exact, rows[0]] {
+                let a = r.slayer_audit;
+                assert!(a.charge > 0. && a.white > 0. && a.rampage > 0. && a.rage > 0.);
+                assert!(
+                    (r.dps - r.slayer_dps - (a.charge + a.white + a.rampage) / 0.9).abs() < 1e-6
+                );
+                assert!(a.wild >= 0. && a.wild <= 0.9 + 1e-9);
+                assert!((r.reck_seconds - 0.9).abs() < 1e-9);
+            }
+        }
+    }
+
     #[test]
     fn plate_only_controls_keep_the_two_unenchanted_weapon_stats() {
         for (profile, extra, base, armor, ratings) in [

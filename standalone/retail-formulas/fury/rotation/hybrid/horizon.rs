@@ -1,6 +1,8 @@
 //! Finite Markov rewards on the Fury decision lattice. A single
 //! distribution crosses all health thresholds. Propagate it explicitly
 //! on small windows or sample only the joint successor on large ones.
+#[cfg(feature = "slayer-audit")]
+mod audit;
 mod delay;
 mod executioner;
 mod slayer;
@@ -113,6 +115,8 @@ struct Cursor {
 
 #[derive(Clone, Copy, Default)]
 struct Reward {
+    #[cfg(feature = "slayer-audit")]
+    audit: audit::Audit,
     // Keep passive Rend separate until the requested output is known.
     damage: f64,
     final_rend: f64,

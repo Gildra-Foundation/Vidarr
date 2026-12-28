@@ -139,8 +139,14 @@ impl View<'_> {
                         let outcomes = m.rampage.outcomes();
                         let w = weights(outcomes.map(|o| o.probability), draw);
                         let mut base = l;
-                        base.r.damage +=
-                            m.rampage.damage[0] * self.direct(&x) * x.auras.wrath(&self.law.auras);
+                        base.r.hit(
+                            Direct::Rampage,
+                            m.rampage.damage[0] * self.direct(&x) * x.auras.wrath(&self.law.auras),
+                        );
+                        #[cfg(feature = "slayer-audit")]
+                        {
+                            base.r.audit.rage += m.cost.points();
+                        }
                         base.r.rampages = 1.;
                         base.x.s.enrage = 1000 * m.rampage.enrage_ms;
                         base.x.s.enrage_pad = 0;
@@ -252,7 +258,14 @@ impl View<'_> {
         if background {
             lane.r.unhinged += damage;
         } else {
-            lane.r.damage += damage;
+            lane.r.hit(
+                if matches!(a, Action::Bloodthirst | Action::Bloodbath) {
+                    Direct::Blood
+                } else {
+                    Direct::Blow
+                },
+                damage,
+            );
         }
         for (e, q) in effects
             .into_iter()
@@ -339,7 +352,11 @@ impl View<'_> {
                 x.gain(m, spend, e.rage)?;
                 self.anger(x, spend)?;
                 r.executes = 1.;
-                r.damage += e.expected_damage() * scale;
+                r.hit(Direct::Execute, e.expected_damage() * scale);
+                #[cfg(feature = "slayer-audit")]
+                {
+                    r.audit.rage += spend.points();
+                }
                 if !reset {
                     x.s.execute = hasted(e.base_cooldown_ms, speed);
                 }
@@ -361,7 +378,10 @@ impl View<'_> {
             }
             Action::Whirlwind => {
                 x.gain(m, Rage::default(), m.whirlwind[0].rage)?;
-                r.damage += m.whirlwind[up].damage[..2].iter().sum::<f64>() * scale;
+                r.hit(
+                    Direct::Whirlwind,
+                    m.whirlwind[up].damage[..2].iter().sum::<f64>() * scale,
+                );
             }
             Action::OdynsFury => {
                 let spell = m.odyn.ok_or(Error::Entry)?.spell;
@@ -371,6 +391,12 @@ impl View<'_> {
                 x.s.enrage_pad = 0;
                 r.odyn += spell.hits.iter().sum::<f64>() * scale;
                 r.odyn_casts = 1.;
+                #[cfg(feature = "slayer-audit")]
+                {
+                    let [a, b, c, d] = spell.hits;
+                    r.audit.odyn_mh += (a + c) * scale;
+                    r.audit.odyn_oh += (b + d) * scale;
+                }
             }
             Action::Bladestorm => {
                 let hit = t.blade.as_ref().ok_or(Error::Entry)?.hit[0];

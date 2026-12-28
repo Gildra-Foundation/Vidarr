@@ -266,6 +266,10 @@ impl Dots {
                 r.bath += f64::from(bath) * model.bleed.ok_or(Error::Entry)?.damage[up] * scale;
             }
             if odyn != 0 {
+                #[cfg(feature = "slayer-audit")]
+                {
+                    r.audit.odyn_ticks += f64::from(odyn);
+                }
                 r.odyn += f64::from(odyn)
                     * model.odyn.ok_or(Error::Entry)?.spell.bleed.damage[up]
                     * scale;

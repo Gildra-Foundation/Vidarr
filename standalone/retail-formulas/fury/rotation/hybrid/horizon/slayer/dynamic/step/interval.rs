@@ -26,7 +26,10 @@ impl View<'_> {
                     _ => 1,
                 };
                 let white = self.law.white(x, idx);
-                r.damage += white.damage * speed.swing_damage * m.physical;
+                r.hit(
+                    Direct::White,
+                    white.damage * speed.swing_damage * m.physical,
+                );
                 let p = weights::<7>(
                     std::array::from_fn(|i| white.edges().get(i).map_or(0., |e| e.probability)),
                     draw,
@@ -87,15 +90,19 @@ impl View<'_> {
                 match impact {
                     Impact::Whirl(i) => {
                         let hits = &m.whirlwind[usize::from(x.s.enrage > 0)].damage;
-                        r.damage += scale * (hits[i] + hits[i + 1]);
+                        r.hit(Direct::Whirlwind, scale * (hits[i] + hits[i + 1]));
                     }
-                    Impact::Second => {
-                        r.damage += scale * x.auras.wrath(&self.law.auras) * m.rampage.damage[1]
-                    }
+                    Impact::Second => r.hit(
+                        Direct::Rampage,
+                        scale * x.auras.wrath(&self.law.auras) * m.rampage.damage[1],
+                    ),
                     Impact::Tail | Impact::Last => {
-                        r.damage += scale
-                            * x.auras.wrath(&self.law.auras)
-                            * m.rampage.damage[2..].iter().sum::<f64>();
+                        r.hit(
+                            Direct::Rampage,
+                            scale
+                                * x.auras.wrath(&self.law.auras)
+                                * m.rampage.damage[2..].iter().sum::<f64>(),
+                        );
                         let speed = self.law.speed(x);
                         self.law
                             .speed
@@ -121,6 +128,11 @@ impl View<'_> {
                     + r.wounds
                     + r.bath;
                 if x.elapsed == self.hp.length() {
+                    // Empty pull. Effective gains = spending plus terminal balance.
+                    #[cfg(feature = "slayer-audit")]
+                    {
+                        r.audit.rage += x.s.rage.points();
+                    }
                     r.final_damage = r.damage;
                     r.final_blade = r.bladestorm;
                     r.final_rend = r.rend;
@@ -245,6 +257,15 @@ impl View<'_> {
     }
 
     fn advance(&self, x: &mut Point, r: &mut Reward, speed: Speed, dt: u64) -> Result<(), Failure> {
+        #[cfg(feature = "slayer-audit")]
+        {
+            if x.speed.active(Active::default()).wild_strikes {
+                r.audit.wild += dt as f64 / 3e6;
+            }
+            if x.auras.berserk() > 0 {
+                r.audit.berserk += dt as f64 / 3e6;
+            }
+        }
         r.reck_time += dt.min(x.reck) as f64 / 3e6;
         r.locked_seconds += dt.min(x.spin.remaining) as f64 / 3e6;
         r.overwhelmed_seconds += dt.min(x.spin.target_left) as f64 / 3e6;

@@ -71,6 +71,36 @@ struct View<'a> {
     hp: Health,
 }
 
+// The ordinary build keeps just the common damage accumulator.
+enum Direct {
+    White,
+    Rampage,
+    Blow,
+    Blood,
+    Execute,
+    Whirlwind,
+}
+
+impl Reward {
+    #[inline]
+    fn hit(&mut self, _source: Direct, amount: f64) {
+        self.damage += amount;
+        #[cfg(feature = "slayer-audit")]
+        {
+            let a = &mut self.audit;
+            let part = match _source {
+                Direct::White => &mut a.white,
+                Direct::Rampage => &mut a.rampage,
+                Direct::Blow => &mut a.blow,
+                Direct::Blood => &mut a.blood,
+                Direct::Execute => &mut a.execute,
+                Direct::Whirlwind => &mut a.whirlwind,
+            };
+            *part += amount;
+        }
+    }
+}
+
 impl Law {
     pub fn new(
         c: &Candidate<'_>,
@@ -166,10 +196,7 @@ impl Law {
         let mut draw = Some(Ticket(rng.uniform()));
         let mut x = Point::default();
         view.open(self.off_us, &mut draw, |p, _| x = p)?;
-        let mut r = Reward {
-            damage: h.opening,
-            ..Reward::default()
-        };
+        let mut r = view.initial(self.off_us);
         while x.elapsed < hp.length() {
             let mut draw = Some(Ticket(rng.uniform()));
             let start = x.elapsed;
@@ -200,10 +227,7 @@ impl Law {
         view.open(off_us, &mut None, |x, p| {
             *frontier.entry(x).or_insert(0.) += p
         })?;
-        let mut sum = Reward {
-            damage: h.opening,
-            ..Default::default()
-        };
+        let mut sum = view.initial(off_us);
         let mut work = 0;
         let mut mass = 0.;
         while let Some((x, p)) = frontier.pop_first() {
@@ -315,6 +339,24 @@ impl<'a> View<'a> {
     }
     fn factor(&self, x: &Point) -> f64 {
         1. + self.slayer.rules.per_stack * f64::from(x.spin.target)
+    }
+
+    fn initial(&self, _off_us: u64) -> Reward {
+        Reward {
+            damage: self.h.opening,
+            #[cfg(feature = "slayer-audit")]
+            audit: {
+                let x = Point::default();
+                let white = self.law.white(&x, if _off_us == 0 { 2 } else { 0 }).damage
+                    * self.model(&x).physical;
+                super::super::audit::Audit {
+                    white,
+                    charge: self.h.opening - white,
+                    ..Default::default()
+                }
+            },
+            ..Default::default()
+        }
     }
 
     fn open(
