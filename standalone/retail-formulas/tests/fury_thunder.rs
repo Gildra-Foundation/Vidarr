@@ -2,7 +2,7 @@ use retail_formulas::{
     critical::CriticalDamage,
     fury::{
         equipped::Precombat,
-        thunder::{ThunderClap, ThunderState},
+        thunder::{ThunderBlast, ThunderClap, ThunderState},
         Fury,
     },
     Error,
@@ -10,7 +10,7 @@ use retail_formulas::{
 use std::io::{BufRead, BufReader};
 
 // 1000 AP plus trunc(6 * 100.16) from the main hand.
-// The off hand validates Dual Wield but adds no AP to these two attacks.
+// The off hand validates Dual Wield but adds no AP to these attacks.
 const WEAPONS: [f64; 2] = [100.16, 50.07];
 
 fn stats() -> Precombat {
@@ -36,6 +36,12 @@ fn clap(entries: &[u32], state: ThunderState) -> ThunderClap {
         .unwrap()
 }
 
+fn blast(entries: &[u32], state: ThunderState) -> ThunderBlast {
+    fury(entries)
+        .thunder_blast(&stats(), WEAPONS, CriticalDamage::default(), state)
+        .unwrap()
+}
+
 fn close(a: f64, b: f64) {
     assert!((a - b).abs() < 1e-10, "{a} vs {b}");
 }
@@ -51,10 +57,140 @@ fn raw_specialization_cost_and_damage_schools_are_pinned() {
         .unwrap();
     assert!(tc.contains(r#""School":["Physical"]"#));
     assert!(tc.contains(r#""Resource":["20 Rage (1) (id=306017) w/ Arms Warrior (id=137049)","20 Rage (1) (id=312437) w/ Fury Warrior (id=137050)"]"#));
+    let tb = rows
+        .find(|line| line.starts_with(r#"{"id":435222,"#))
+        .unwrap();
+    assert!(tb.contains(r#""School":["Stormstrike"]"#));
+    assert!(!tb.contains(r#""Resource":"#));
+    for action in [tc, tb] {
+        assert!(action.contains(r#""Category":["2242 (Type 0x0)"]"#));
+    }
     let bolt = rows
         .find(|line| line.starts_with(r#"{"id":435791,"#))
         .unwrap();
     assert!(bolt.contains(r#""School":["Nature"]"#));
+}
+
+#[test]
+fn blast_shares_recharge_but_not_cost_or_school_with_clap() {
+    let entries = [112205, 117382];
+    let state = ThunderState::default();
+    let tb = blast(&entries, state);
+    let tc = clap(&entries, state);
+    assert_eq!((tb.duration_ms, tb.max_stacks), (15000, 2));
+    close(tb.chance, 0.35);
+    assert_eq!((tb.base_cooldown_ms, tb.cooldown_ms), (6000, 4800));
+    assert_eq!(tb.cooldown_ms, tc.cooldown_ms);
+    assert_eq!((tc.cost.points(), tb.cost.points()), (20., 0.));
+    assert_eq!((tb.rage.points(), tb.lightning.chance), (2., 0.));
+    assert!(!tb.forced_lightning);
+    // Fury deregisters both passive effects of 435607. No 1.4 multiplier
+    // or extra point of rage on the replacement.
+    close(tb.damage, 2.34295 * 1600. * 1.22 * 1.08 * 1.25);
+}
+
+#[test]
+fn blast_combines_crashing_label_and_class_effects_with_conditional_buffs() {
+    let entries = [
+        112205, 117382, 117400, 117413, 112209, 112240, 112298, 137472, 112281, 112285, 119112,
+        119139, 136070,
+    ];
+    let f = fury(&entries);
+    for recklessness in [false, true] {
+        for avatar in [false, true] {
+            let state = ThunderState {
+                recklessness,
+                avatar,
+                enraged: true,
+                ..Default::default()
+            };
+            let tb = f
+                .thunder_blast(&stats(), WEAPONS, CriticalDamage::mountain(), state)
+                .unwrap();
+            let tc = clap(&entries, state);
+            let crit = if recklessness { 0.45 } else { 0.25 };
+            let storm = if avatar { 1.20 * 1.50 } else { 1. };
+            // Crashing Thunder contributes +5% on label 3159, +10% on
+            // Clap and Blast, and activates Barbaric Training's +10%/+5%.
+            let normal = 1600. * 2.34295 * 1.22 * 1.08 * 1.03 * 1.35 * 1.05 * 1.10 * 1.10;
+            close(tb.damage, normal * storm * (1. + crit * 1.04 * 1.05));
+            assert_eq!(tb.cost.points(), 0.);
+            assert_eq!(tb.rage.points(), if recklessness { 15. } else { 10. });
+            assert_eq!(tb.base_cooldown_ms, if avatar { 3000 } else { 6000 });
+            assert_eq!(tb.cooldown_ms, tc.cooldown_ms);
+            assert_eq!((tb.cleave_stacks, tb.cleave_ms), (4, 20000));
+            assert!(tb.applies_rend);
+            close(tb.chance, 0.35);
+        }
+    }
+}
+
+#[test]
+fn flashing_skies_adds_one_bolt_without_replacing_the_normal_chance() {
+    let mut entries = vec![112205, 117382, 117400, 118834, 112281, 112285];
+    let state = ThunderState {
+        avatar: true,
+        recklessness: true,
+        ..Default::default()
+    };
+    let normal = blast(&entries, state);
+    entries.push(117394);
+    let extra = blast(&entries, state);
+    assert!(!normal.forced_lightning);
+    assert!(extra.forced_lightning);
+    assert_eq!(extra.damage, normal.damage);
+    assert_eq!(extra.lightning.chance, normal.lightning.chance);
+    close(extra.lightning.chance, 0.25 * 1.30);
+    // The grant per bolt remains conditional and separate from Blast.
+    assert_eq!(
+        (extra.rage.points(), extra.lightning.rage.points()),
+        (3., 3.)
+    );
+    assert_eq!(extra.base_cooldown_ms, 6000);
+    close(extra.damage, 2.34295 * 1600. * 1.22 * 1.08 * 1.20 * 1.45);
+    assert!(Fury::new(&[(117394, 1), (118833, 1)]).is_err());
+}
+
+#[test]
+fn blast_caps_crit_and_keeps_stacks_independent_of_haste_and_lightning() {
+    let f = fury(&[112205, 117382, 117400, 117389, 112281, 112285, 112267]);
+    let state = ThunderState {
+        recklessness: true,
+        avatar: true,
+        enraged: true,
+        ..Default::default()
+    };
+    let tb = f
+        .thunder_blast(
+            &Precombat {
+                crit: 0.97,
+                ..stats()
+            },
+            WEAPONS,
+            CriticalDamage::default(),
+            state,
+        )
+        .unwrap();
+    close(tb.damage, 2.34295 * 1600. * 1.22 * 1.08 * 1.14 * 1.20 * 2.);
+    close(tb.lightning.chance, 0.25 * 1.30 * 1.30);
+    close(tb.chance, 0.35);
+    assert_eq!(tb.duration_ms, 15000);
+    assert_eq!(tb.cooldown_ms, 4173);
+}
+
+#[test]
+fn blast_requires_both_abilities_and_a_driver_for_the_guaranteed_bolt() {
+    for entries in [&[112205][..], &[117382], &[112205, 117382, 117394]] {
+        let err = fury(entries)
+            .thunder_blast(
+                &stats(),
+                WEAPONS,
+                CriticalDamage::default(),
+                ThunderState::default(),
+            )
+            .unwrap_err();
+        assert_eq!(err, Error::Entry);
+    }
 }
 
 #[test]

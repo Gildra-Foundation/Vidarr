@@ -1,6 +1,6 @@
-//! Live 18428cd, one target. Thunder Clap and Lightning Strike are
-//! distinct rewards. A Lightning roll occurs once per eligible cast,
-//! including Raging Blow, never separately for each weapon.
+//! Live 18428cd, one target. Thunder Clap and Thunder Blast share a
+//! cooldown. Lightning Strike is a separate reward with one chance per
+//! eligible cast. Flashing Skies adds a guaranteed bolt to Thunder Blast.
 //! Static player stats, successful hits, no item or raid effects.
 use super::{equipped::Precombat, rage::Rage, raw, Fury};
 use crate::{
@@ -9,6 +9,7 @@ use crate::{
 };
 
 const CLAP: u32 = 6343;
+const BLAST: u32 = 435222;
 const BOLT: u32 = 435791;
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -66,6 +67,28 @@ impl ThunderClap {
         }
         self.damage / (self.damage + self.lightning.expected_damage())
     }
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct ThunderBlast {
+    /// Stormstrike damage including crit, excluding Rend and all bolts.
+    /// Only pure physical direct damage faces armor (action.cpp:1677).
+    pub damage: f64,
+    pub cost: Rage,
+    pub rage: Rage,
+    pub base_cooldown_ms: Ms,
+    pub cooldown_ms: Ms,
+    /// One grant attempt per Bloodthirst or Bloodbath, independent of crit.
+    pub chance: f64,
+    /// Refresh the shared timer on grant, even at the stack limit.
+    pub duration_ms: Ms,
+    pub max_stacks: u8,
+    /// Flashing Skies adds a bolt after the usual chance. Both can occur.
+    pub forced_lightning: bool,
+    pub lightning: LightningStrike,
+    pub cleave_stacks: u16,
+    pub cleave_ms: Ms,
+    pub applies_rend: bool,
 }
 
 fn targeted(id: u32, index: u16, target: u32) -> Result<Bound, Error> {
@@ -130,7 +153,7 @@ impl Fury {
         {
             return Err(Error::Entry);
         }
-        // Both spells use default main-hand AP, player.cpp:5041–5119.
+        // All three spells use default main-hand AP, player.cpp:5041–5119.
         let power = self.power_factor();
         let base = if self.entry(134033).is_some() {
             stats.strength
@@ -212,22 +235,32 @@ impl Fury {
                     .ok_or(Error::Entry)?;
             }
         } else {
-            factor *= direct(137050, 10, CLAP)?;
+            factor *= direct(137050, 10, id)?;
+            if id == BLAST {
+                // Label 3159 is specific to Blast (sc_spell_data.inc:131478).
+                // Label and class modifiers multiply (player.cpp:15427–15428).
+                // Fury deregisters talent 435607 as a passive. Neither its
+                // 40% damage nor its extra rage applies (sc_warrior.cpp:7838).
+                factor *= direct(137050, 13, id)?;
+                if crashing {
+                    factor *= direct(436707, 2, id)?;
+                }
+            }
             if crashing {
-                factor *= direct(436707, 4, CLAP)?;
+                factor *= direct(436707, 4, id)?;
                 if self.entry(112209).is_some() {
                     // Crashing Thunder modifies Barbaric Training #3/#4.
                     // The Whirlwind and Raging Blow effects #5/#6 do not apply.
                     factor *= 1.
-                        + (targeted(383082, 3, CLAP)?.raw() + targeted(436707, 7, 383082)?.raw())
+                        + (targeted(383082, 3, id)?.raw() + targeted(436707, 7, 383082)?.raw())
                             / 100.;
                     bonus *= 1.
-                        + (targeted(383082, 4, CLAP)?.raw() + targeted(436707, 8, 383082)?.raw())
+                        + (targeted(383082, 4, id)?.raw() + targeted(436707, 8, 383082)?.raw())
                             / 100.;
                 }
             }
             if self.storm_surge(state) {
-                factor *= direct(107574, 9, CLAP)?;
+                factor *= direct(107574, 9, id)?;
             }
         }
         let value = amount * factor * (1. + crit.min(1.) * bonus);
@@ -243,9 +276,9 @@ impl Fury {
         state.avatar && self.entry(117400).is_some() && self.entry(136070).is_some()
     }
 
-    /// The same law applies to Thunder Clap, Raging Blow, Crushing Blow and
-    /// Execute (sc_warrior.cpp:4162, 5042, 5208, 4567). Do not apply it
-    /// twice to the two hands of a single Raging Blow.
+    /// The same law applies to Thunder Blast, Thunder Clap, Raging Blow,
+    /// Crushing Blow and Execute (sc_warrior.cpp:4026,4162,5042,5208,4567).
+    /// Apply once per cast, including attacks that use both weapons.
     pub fn lightning_strikes(
         &self,
         stats: &Precombat,
@@ -351,22 +384,132 @@ impl Fury {
             added,
             self.rage_rules(state.recklessness)?.generator_factor,
         )?;
-        let (cleave_stacks, cleave_ms) = if crashing && self.entry(112298).is_some() {
+        let (cleave_stacks, cleave_ms) = self.thunder_cleave()?;
+        let (base_cooldown_ms, cooldown_ms) = self.thunder_cooldown(CLAP, stats, state)?;
+        Ok(ThunderClap {
+            damage: self.thunder_hit(CLAP, &terms)?,
+            rage,
+            cost,
+            base_cooldown_ms,
+            cooldown_ms,
+            cleave_stacks,
+            cleave_ms,
+            applies_rend: crashing && self.entry(137472).is_some(),
+            lightning: self.lightning_law(&terms)?,
+        })
+    }
+
+    /// Foreground replacement while 435615 has a stack. The caller owns
+    /// readiness, stack consumption and the shared timer (sc_warrior.cpp:
+    /// 3960,4042,4069–4075,4194). The default non-periodic buff uses one
+    /// duration for all stacks (buff.cpp:1640–1650,2246–2261,2532–2552).
+    pub fn thunder_blast(
+        &self,
+        stats: &Precombat,
+        weapon_dps: [f64; 2],
+        critical: CriticalDamage,
+        state: ThunderState,
+    ) -> Result<ThunderBlast, Error> {
+        let talent = self.entry(117382).ok_or(Error::Entry)?;
+        let blast = spell(BLAST).ok_or(Error::Entry)?;
+        let buff = spell(435615).ok_or(Error::Entry)?;
+        // Blast has no power row of its own. Only the cooldown is shared
+        // with Clap (sc_spell_data.inc:209,23094,91595–91596).
+        if self.entry(112205).is_none()
+            || talent.talent().spell != 435607
+            || blast.cost != Cost::Absent
+            || blast.timing != spell(CLAP).ok_or(Error::Entry)?.timing
+            || !buff.effects().any(|e| e.effect.trigger == BLAST)
+        {
+            return Err(Error::Entry);
+        }
+        let Some(Lifetime::Finite(duration_ms)) = buff.timing.duration else {
+            return Err(Error::Entry);
+        };
+        let max_stacks =
+            u8::try_from(buff.max_stacks.ok_or(Error::Entry)?).map_err(|_| Error::Entry)?;
+        // The driver reads talent effect 1. The buff is unconditional
+        // after that check (sc_warrior.cpp:2740,2981,8527).
+        let Value::Number(Op::Fraction, chance) = talent
+            .effects()
+            .find(|e| e.effect.index == 1)
+            .ok_or(Error::Entry)?
+            .evaluate(Stats::default())?
+        else {
+            return Err(Error::Entry);
+        };
+        if max_stacks == 0 || duration_ms == 0 || !(0. ..=1.).contains(&chance) {
+            return Err(Error::Entry);
+        }
+        // The second execute is unconditional but the bolt action is
+        // created only with Lightning Strikes (sc_warrior.cpp:3975,4026–4040).
+        let forced_lightning = match self.entry(117394) {
+            Some(t) if t.talent().spell == 437079 && self.entry(117400).is_some() => true,
+            Some(_) => return Err(Error::Entry),
+            None => false,
+        };
+        let terms = self.thunder_offense(stats, weapon_dps, critical, state)?;
+        let crashing = self.entry(117413).is_some();
+        let added = if crashing {
+            targeted(436707, 5, BLAST)?.raw()
+        } else {
+            0.
+        };
+        // Explicit grant from #4 after passive flat modifiers. Automatic
+        // energize is disabled, so apply Recklessness just once at grant
+        // (sc_warrior.cpp:3950,3962,4016,9360–9378).
+        let rage = gain(
+            BLAST,
+            4,
+            added,
+            self.rage_rules(state.recklessness)?.generator_factor,
+        )?;
+        let (base_cooldown_ms, cooldown_ms) = self.thunder_cooldown(BLAST, stats, state)?;
+        let (cleave_stacks, cleave_ms) = self.thunder_cleave()?;
+        Ok(ThunderBlast {
+            damage: self.thunder_hit(BLAST, &terms)?,
+            rage,
+            cost: Rage::default(),
+            base_cooldown_ms,
+            cooldown_ms,
+            chance,
+            duration_ms,
+            max_stacks,
+            forced_lightning,
+            lightning: self.lightning_law(&terms)?,
+            cleave_stacks,
+            cleave_ms,
+            applies_rend: crashing && self.entry(137472).is_some(),
+        })
+    }
+
+    fn thunder_cleave(&self) -> Result<(u16, Ms), Error> {
+        if self.entry(117413).is_some() && self.entry(112298).is_some() {
             let buff = spell(85739).ok_or(Error::Entry)?;
             let Some(Lifetime::Finite(ms)) = buff.timing.duration else {
                 return Err(Error::Entry);
             };
-            (buff.max_stacks.ok_or(Error::Entry)?, ms)
+            Ok((buff.max_stacks.ok_or(Error::Entry)?, ms))
         } else {
-            (0, 0)
-        };
-        let mut base = spell_data.timing.cooldown_ms.ok_or(Error::Entry)? as f64;
+            Ok((0, 0))
+        }
+    }
+
+    fn thunder_cooldown(
+        &self,
+        id: u32,
+        stats: &Precombat,
+        state: ThunderState,
+    ) -> Result<(Ms, Ms), Error> {
+        let mut base = spell(id)
+            .and_then(|s| s.timing.cooldown_ms)
+            .ok_or(Error::Entry)? as f64;
         if self.storm_surge(state) {
-            base *= 1. + targeted(107574, 10, CLAP)?.raw() / 100.;
+            base *= 1. + targeted(107574, 10, id)?.raw() / 100.;
         }
         // Warrior #1 makes the shared Clap/Blast cooldown hasted.
         // attack.cpp:323, parse_effects.hpp:1143, timespan.hpp:132.
-        targeted(137047, 1, CLAP)?;
+        targeted(137047, 1, id)?;
         let mut haste = stats.attack_haste;
         if state.enraged && self.entry(112267).is_some() {
             haste /= 1. + raw(184362, 1) / 100.;
@@ -375,16 +518,6 @@ impl Fury {
         if !(1. ..Ms::MAX as f64).contains(&duration) {
             return Err(Error::Stats);
         }
-        Ok(ThunderClap {
-            damage: self.thunder_hit(CLAP, &terms)?,
-            rage,
-            cost,
-            base_cooldown_ms: base as Ms,
-            cooldown_ms: duration as Ms,
-            cleave_stacks,
-            cleave_ms,
-            applies_rend: crashing && self.entry(137472).is_some(),
-            lightning: self.lightning_law(&terms)?,
-        })
+        Ok((base as Ms, duration as Ms))
     }
 }
