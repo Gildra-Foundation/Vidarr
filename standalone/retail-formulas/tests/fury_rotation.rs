@@ -1374,3 +1374,55 @@ fn storm_of_blood_uses_only_available_sources_and_respects_bloodborne() {
         Err(Failure::UnsupportedTalent(137472))
     ));
 }
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "conditional critical bleed for release builds"
+)]
+fn cold_steel_couples_the_critical_grant_and_bleed_with_bloodborne() {
+    for branch in [Branch::Slayer, Branch::Thane] {
+        let run = |e: &[(u32, u8)]| calc(branch, Grid::Five, e, phase(15.)).unwrap();
+        let base = run(&[(112292, 1)]);
+        let no_source = run(&[(112292, 1), (112270, 1)]);
+        close(base.dps, no_source.dps);
+        close(no_source.gushing_dps + no_source.gushing_per_second, 0.);
+        let active = run(&[(112292, 1), (112271, 1)]);
+        let boosted = run(&[(112292, 1), (112271, 1), (112270, 1)]);
+        assert!(
+            active.gushing_per_second > 0.
+                && active.gushing_per_second < active.bloodthirst_per_second
+        );
+        assert!(
+            active.gushing_dps > 0. && active.gushing_uptime > 0. && active.gushing_uptime <= 1.
+        );
+        assert!(active.gushing_uptime <= 6. * active.gushing_per_second + 1e-8);
+        close(
+            active.gushing_effective_ticks_per_second * 2.,
+            active.gushing_uptime,
+        );
+        close(
+            active.generated + active.refunded,
+            active.spent + active.wasted,
+        );
+        close(active.gushing_uptime, boosted.gushing_uptime);
+        close(active.gushing_dps * 1.20, boosted.gushing_dps);
+        close(
+            active.dps - active.gushing_dps,
+            boosted.dps - boosted.gushing_dps,
+        );
+        close(active.generated, boosted.generated);
+    }
+}
+#[test]
+fn cold_steel_rejects_unmodeled_cooldown_and_demise_products() {
+    for extra in [
+        vec![(112271, 1), (112281, 1)],
+        vec![(112271, 1), (117411, 1), (112301, 1), (117385, 1)],
+    ] {
+        assert!(matches!(
+            calc(Branch::Slayer, Grid::Five, &extra, phase(100.)),
+            Err(Failure::UnsupportedTalent(112271))
+        ));
+    }
+}

@@ -93,6 +93,10 @@ pub struct RotationRates {
     pub bloodbath_per_second: f64,
     pub crushing_blow_dps: f64,
     pub crushing_blow_per_second: f64,
+    pub gushing_dps: f64,
+    pub gushing_per_second: f64,
+    pub gushing_effective_ticks_per_second: f64,
+    pub gushing_uptime: f64,
     pub rend_dps: f64,
     pub rend_uptime: f64,
     pub rend_applications_per_second: f64,
@@ -223,6 +227,7 @@ struct State {
 
 struct Model {
     power: Option<BurstOfPower>,
+    cold: Option<super::cold_steel::ColdSteel>,
     blood: blood::Terms,
     executioners_wrath: Option<wrath::Wrath>,
     fold_blast_age: bool,
@@ -331,6 +336,7 @@ enum Reward {
     PowerUptime,
     PowerRage,
     RampageReck,
+    Gushing,
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
@@ -891,6 +897,14 @@ impl Model {
                 effect.damage *= bonus.direct_multiplier;
                 effect.bonus_gain = bonus.bonus_rage;
             }
+            // The very same critical result extends Enrage, refreshes
+            // Ragedrinker and marks the bleed. Burst of Power can grant
+            // additional rage on this same Bloodthirst (M70:2678-2701).
+            let gushing = effect.blood_crit && self.cold.is_some();
+            if let Some(cold) = self.cold.filter(|_| effect.blood_crit) {
+                effect.bonus_gain =
+                    Rage::from_points(effect.bonus_gain.points() + cold.rage.points())?;
+            }
             // Power and Avatar share the same bolt count. Splitting
             // their probabilities before resolving the bolts is invalid.
             let mut power = power::branches(
@@ -951,6 +965,7 @@ impl Model {
                 .balance(s.rage, spend, gain)?
                 .ok_or(Error::Stats)?;
             let mut rewards = [0.; TERMS];
+            rewards[Reward::Gushing as usize] = f64::from(gushing);
             rewards[Reward::WeaponDps as usize] = autos * self.physical;
             if (self.capacitance || storm.is_some()) && during.avatar {
                 rewards[Reward::StormProcs as usize] = f64::from(procs);
@@ -1141,7 +1156,7 @@ impl Fury {
                 // Vicious Contempt is a strict target-health modifier on
                 // the direct strike only (sc_warrior.cpp:2661,2897).
                 136448 | 136447 | 136454 | 136453 | 112270 => (),
-                136451 if !timed && self.entry(117385).is_none() => (),
+                136451 | 112271 if !timed && self.entry(117385).is_none() => (),
                 // Thane never uses Whirlwind. Without Crashing Thunder
                 // and Thunder Clap this talent has no single-target source.
                 137472
@@ -1495,7 +1510,17 @@ impl Fury {
                     return Err(Error::Entry.into());
                 }
             }
+            let cold = self
+                .entry(112271)
+                .map(|_| self.cold_steel(race, &stats, dps, recklessness, avatar))
+                .transpose()?;
+            // No Unhinged or other off-GCD attacks are admitted. The
+            // shortest possible gap between two Bloodthirsts is one GCD.
+            if cold.is_some_and(|c| c.icd_ms * 1000 > strikes.gcd_us) {
+                return Err(Failure::UnsupportedHaste);
+            }
             let mut model = Model {
+                cold,
                 blood: blood::Terms::new(self, strikes.gcd_us)?,
                 executioners_wrath,
                 power,
@@ -1544,7 +1569,8 @@ impl Fury {
                 ww_delay,
                 wrath: self.entry(112255).is_some(),
             };
-            model.fold_blast_age = model.wounds.is_none()
+            model.fold_blast_age = model.cold.is_none()
+                && model.wounds.is_none()
                 && self.entry(137472).is_none()
                 && (self.entry(112285).is_some() || power.is_some())
                 && [112255, 112259, 117413]
@@ -1569,6 +1595,7 @@ impl Fury {
         let mut usage = windows::Usage::default();
         let mut wounds = markov::rolling::Rates::default();
         let mut rend = rend::Rates::default();
+        let mut gushing = rend::Rates::default();
         let demise = self.entry(117385).is_some();
         let (r, slayer_per_second, slayer_dps, residual, executioner, forced) = if timed {
             let (r, t) = windows::balance(self, branch, model, prepare)?;
@@ -1583,6 +1610,7 @@ impl Fury {
             let (model, base, periodic) = model.stationary_with_scent(branch)?;
             wounds = periodic;
             rend = rend::measure(self, &model, &base, race, &stats, dps)?;
+            gushing = rend::gushing(&model, &base)?;
             if let Some(proc) = dominance {
                 let stacks = model
                     .execute
@@ -1662,6 +1690,10 @@ impl Fury {
             crushing_blow_dps,
             bloodbath_per_second: r.per_second[Reward::BloodbathPerSecond as usize],
             crushing_blow_per_second: r.per_second[Reward::CrushingBlowPerSecond as usize],
+            gushing_dps: gushing.damage,
+            gushing_per_second: gushing.applications,
+            gushing_effective_ticks_per_second: gushing.effective,
+            gushing_uptime: gushing.uptime,
             rend_dps: rend.damage,
             rend_uptime: rend.uptime,
             rend_applications_per_second: rend.applications,
@@ -1705,6 +1737,7 @@ impl Fury {
                 .residual
                 .max(residual)
                 .max(wounds.residual)
+                .max(gushing.residual)
                 .max(rend.residual),
             weapon_dps,
             bloodthirst_dps,
@@ -1743,7 +1776,8 @@ impl RotationRates {
             + self.crushing_blow_dps
             + self.bloodbath_dot_dps
             + self.wounds_dps
-            + self.rend_dps;
+            + self.rend_dps
+            + self.gushing_dps;
         if dps.is_finite() {
             Ok(dps)
         } else {

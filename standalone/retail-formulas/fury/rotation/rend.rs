@@ -1,5 +1,5 @@
-//! Rend from Storm of Blood, Live M70. An observation on the stationary
-//! action law: Rend cannot feed back into the single-target Fury rotation.
+//! Pandemic refreshes for Rend and Gushing Wound, Live M70. An observation on the stationary
+//! action law. The immediate critical grant is already in the physical law.
 //! Only the conditional distribution of the bleed clock is shared within
 //! an action group. The original graph still determines all other rates.
 use super::{Action, Failure, Fury, Model, Reward, State, TERMS};
@@ -150,10 +150,37 @@ struct Group {
 // physical rows it contains. The clock closure approximates longer-range
 // dependence on rage, weapon phase and exact cooldown values within each
 // group. No unconditional proc rate is multiplied by an uptime.
-fn groups(model: &Model, base: &Balance<State, TERMS>) -> Result<Vec<Group>, Failure> {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Source {
+    Rend,
+    Gushing,
+}
+
+// One entry per physical row. For Gushing Wound, a Bloodthirst
+// contributes to two distinct rows, conditioned on its critical result.
+// Outgoing mass must retain that same result through the resource cap.
+#[derive(Clone, Copy, Default)]
+struct Labels {
+    by_crit: [Option<(usize, f64)>; 2],
+    conditional: bool,
+}
+
+impl Labels {
+    fn send(self, mass: f64, source: &mut Group) {
+        for (index, p) in self.by_crit.into_iter().flatten() {
+            *source.links.entry(index).or_default() += mass * p;
+        }
+    }
+}
+
+fn groups(
+    model: &Model,
+    base: &Balance<State, TERMS>,
+    source: Source,
+) -> Result<Vec<Group>, Failure> {
     let mut ids = HashMap::new();
     let mut result = Vec::new();
-    let mut group = vec![None; base.states.len()];
+    let mut group = vec![Labels::default(); base.states.len()];
     for (i, (&s, &mass)) in base.states.iter().zip(&base.mass).enumerate() {
         if mass == 0. {
             continue;
@@ -169,51 +196,112 @@ fn groups(model: &Model, base: &Balance<State, TERMS>) -> Result<Vec<Group>, Fai
             }
             (seconds * 1e6).round() as u64
         };
-        // Whirlwind applies once on the first MH hit. The Thunder spells
-        // require Crashing Thunder (sc_warrior.cpp:4063,4188,6537).
-        let applies = match action {
-            Some(Action::Whirlwind) => model.whirlwind[0].applies_rend,
-            Some(Action::ThunderClap) => model.clap.as_ref().ok_or(Error::Entry)?[0].applies_rend,
-            Some(Action::ThunderBlast) => model.blast.as_ref().ok_or(Error::Entry)?[0].applies_rend,
-            _ => false,
-        };
-        let key = (
-            action,
-            length,
-            s.enrage > 0,
-            s.enrage >= length,
-            s.rage >= model.cost,
-            s.bt == 0,
-            s.debt <= model.strikes.ready_debt,
-            s.clap.ready(),
-            s.blast.count,
-            s.execute == 0,
-        );
-        let k = *ids.entry(key).or_insert_with(|| {
-            result.push(Group {
+        let effects = model.effects(s, action, None)?;
+        let conditional = source == Source::Gushing && action == Some(Action::Bloodthirst);
+        group[i].conditional = conditional;
+        for crit in 0..=usize::from(conditional) {
+            let accept = |e: &super::Effect| !conditional || usize::from(e.blood_crit) == crit;
+            let share = if conditional {
+                effects
+                    .iter()
+                    .filter(|e| accept(e))
+                    .map(|e| e.probability)
+                    .sum()
+            } else {
+                1.
+            };
+            if share == 0. {
+                continue;
+            }
+            let mass = mass * share;
+            // Whirlwind applies once on the first MH hit. The Thunder spells
+            // require Crashing Thunder (sc_warrior.cpp:4063,4188,6537).
+            let applies = match (source, action) {
+                (Source::Gushing, _) => crit == 1,
+                (_, Some(Action::Whirlwind)) => model.whirlwind[0].applies_rend,
+                (_, Some(Action::ThunderClap)) => {
+                    model.clap.as_ref().ok_or(Error::Entry)?[0].applies_rend
+                }
+                (_, Some(Action::ThunderBlast)) => {
+                    model.blast.as_ref().ok_or(Error::Entry)?[0].applies_rend
+                }
+                _ => false,
+            };
+            let key = (
                 action,
-                length,
                 applies,
-                members: Vec::new(),
-                mass: 0.,
-                links: BTreeMap::new(),
+                length,
+                s.enrage > 0,
+                s.enrage >= length,
+                s.rage >= model.cost,
+                // Keep the entire cooldown for Gushing. A ready flag would
+                // mix one and two GCDs remaining, permitting a refresh
+                // after just two actions even without a Power reset.
+                // Burst of Power spends a charge to reset that cooldown.
+                if source == Source::Gushing {
+                    (s.bt, s.power.count)
+                } else {
+                    (s.bt.min(1), 0)
+                },
+                s.debt <= model.strikes.ready_debt,
+                s.clap.ready(),
+                s.blast.count,
+                s.execute == 0,
+            );
+            let k = *ids.entry(key).or_insert_with(|| {
+                result.push(Group {
+                    action,
+                    length,
+                    applies,
+                    members: Vec::new(),
+                    mass: 0.,
+                    links: BTreeMap::new(),
+                });
+                result.len() - 1
             });
-            result.len() - 1
-        });
-        group[i] = Some(k);
-        let g = &mut result[k];
-        g.mass += mass;
-        g.members.push(Member {
-            state: s,
-            mass,
-            enrage: model
-                .effects(s, action, None)?
-                .map(|e| (e.probability, e.enrage)),
-        });
+            group[i].by_crit[crit] = Some((k, share));
+            let g = &mut result[k];
+            g.mass += mass;
+            g.members.push(Member {
+                state: s,
+                mass,
+                enrage: effects.map(|e| {
+                    (
+                        if accept(&e) {
+                            e.probability / share
+                        } else {
+                            0.
+                        },
+                        e.enrage,
+                    )
+                }),
+            });
+        }
     }
     for &(i, j, p) in &base.edges {
-        if let (Some(a), Some(b)) = (group[i as usize], group[j as usize]) {
-            *result[a].links.entry(b).or_default() += base.mass[i as usize] * p;
+        let labels = group[i as usize];
+        if !labels.conditional {
+            if let Some((a, _)) = labels.by_crit[0] {
+                group[j as usize].send(base.mass[i as usize] * p, &mut result[a]);
+            }
+        }
+    }
+    // Only the critical rows need the unmerged edge law. Collapsed
+    // destinations can receive both outcomes at the rage cap.
+    if source == Source::Gushing {
+        let index: HashMap<_, _> = base.states.iter().copied().zip(&group).collect();
+        for (i, labels) in group.iter().enumerate().filter(|(_, l)| l.conditional) {
+            for e in model.row(base.states[i], None)? {
+                if e.probability == 0. {
+                    continue;
+                }
+                let crit = usize::from(e.rewards[Reward::Gushing as usize] > 0.);
+                let (a, _) = labels.by_crit[crit].ok_or(Error::Entry)?;
+                index
+                    .get(&e.next)
+                    .ok_or(markov::Error::InvalidLaw)?
+                    .send(base.mass[i] * e.probability, &mut result[a]);
+            }
         }
     }
     for g in &mut result {
@@ -321,7 +409,7 @@ pub(super) fn measure(
     if applications == 0. {
         return Ok(Rates::default());
     }
-    let groups = groups(model, base)?;
+    let groups = groups(model, base, Source::Rend)?;
     let bleed = terms(fury, race, stats, dps)?;
     let result = solve(&groups, bleed, model.strikes.gcd_us, |g, t| {
         g.members
@@ -333,6 +421,45 @@ pub(super) fn measure(
                     .map(|&(p, end)| p * bleed.damage[usize::from(end > t)])
                     .sum();
                 amount * m.mass * model.periodic_factor(m.state, g.action, t)
+            })
+            .sum::<f64>()
+            / g.mass
+    })?;
+    if (result.applications - applications).abs() > 1e-9 {
+        return Err(markov::Error::InvalidLaw.into());
+    }
+    Ok(result)
+}
+
+pub(super) fn gushing(model: &Model, base: &Balance<State, TERMS>) -> Result<Rates, Failure> {
+    let Some(cold) = model.cold else {
+        return Ok(Rates::default());
+    };
+    let rate = |reward: Reward| base.rates.per_second[reward as usize];
+    let applications = rate(Reward::Gushing);
+    if model.avatar
+        || model.recklessness
+        || model.replaced
+        || (applications - rate(Reward::BloodthirstPerSecond) * model.strikes.bt_crit).abs() > 1e-9
+    {
+        return Err(markov::Error::InvalidLaw.into());
+    }
+    if applications == 0. {
+        return Ok(Rates::default());
+    }
+    let groups = groups(model, base, Source::Gushing)?;
+    // Every application also refreshes Bloodborne, so the modifier is
+    // already included in cold.bleed. It outlasts even a capped refresh.
+    let result = solve(&groups, cold.bleed, model.strikes.gcd_us, |g, t| {
+        g.members
+            .iter()
+            .map(|m| {
+                let amount: f64 = m
+                    .enrage
+                    .iter()
+                    .map(|&(p, end)| p * cold.bleed.damage[usize::from(end > t)])
+                    .sum();
+                amount * m.mass
             })
             .sum::<f64>()
             / g.mass
