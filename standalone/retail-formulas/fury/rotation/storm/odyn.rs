@@ -256,7 +256,7 @@ pub(in crate::fury::rotation) mod tests {
                         hands: None,
                     }),
                     |_, _| Ok(None),
-                    |_, _, _, _, _| Ok(std::ops::ControlFlow::Continue(())),
+                    |_, _, _, _, _| Ok(std::ops::ControlFlow::Continue(None)),
                     Destinations::All(&mut rows),
                 )
                 .unwrap();

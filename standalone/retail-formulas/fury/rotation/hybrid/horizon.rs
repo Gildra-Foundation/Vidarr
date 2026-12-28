@@ -434,7 +434,6 @@ impl Horizon {
         let mut refreshed = BleedClock::default();
         let mut adjusted = None;
         let mut extra_direct = 0.;
-        let mut modified_dot = None;
         let before = *cursor;
         let window = match &self.slayer {
             Some(law) => law.window(&before, split, remaining)?,
@@ -557,28 +556,24 @@ impl Horizon {
                     factor,
                 )?;
                 [result.wounds, result.bath] = periodic.damage();
-                if remaining <= duration || result.overwhelmed_seconds > 0. {
-                    modified_dot = Some(match model.odyn {
-                        None => 0.,
-                        Some(c) => {
-                            c.reward_with_overwhelmed(
-                                model,
-                                s,
-                                action,
-                                effects,
-                                phases.odyn.as_ref().ok_or(Error::Entry)?,
-                                frame,
-                                left,
-                                length,
-                                factor,
-                            )?
-                            .1[0]
-                        }
-                    });
-                }
+                let odyn = if let Some(c) = model.odyn {
+                    Some(c.reward_with_overwhelmed(
+                        model,
+                        s,
+                        action,
+                        effects,
+                        phases.odyn.as_ref().ok_or(Error::Entry)?,
+                        frame,
+                        left,
+                        length,
+                        factor,
+                    )?)
+                } else {
+                    None
+                };
                 if remaining <= duration {
                     let hit = phases.prefix_hit(s, action, left, frame, length, hands)?;
-                    let dot = modified_dot.unwrap_or_default();
+                    let dot = odyn.map_or(0., |(_, amount)| amount[0]);
                     result.lightning = hit.lightning;
                     result.odyn = dot + result.odyn_casts * (hit.direct + extra_direct);
                     result.damage =
@@ -593,7 +588,7 @@ impl Horizon {
                 if let Some(f) = frame {
                     adjusted = Some(f.hit(s, action, model, effects, duration, hands)?);
                 }
-                Ok(ControlFlow::Continue(()))
+                Ok(ControlFlow::Continue(odyn))
             },
             destinations,
         )?;
@@ -634,8 +629,7 @@ impl Horizon {
             }
             mean
         };
-        let base_dot = mean[ODYN + 1];
-        let dot = modified_dot.unwrap_or(base_dot);
+        let dot = mean[ODYN + 1];
         match adjusted {
             Some(hit) => {
                 result.lightning = hit.lightning;
@@ -645,7 +639,7 @@ impl Horizon {
             None => {
                 result.lightning = mean[1];
                 result.odyn = mean[ODYN] + dot;
-                result.damage = mean[0] + (dot - base_dot);
+                result.damage = mean[0];
             }
         }
         result.damage +=

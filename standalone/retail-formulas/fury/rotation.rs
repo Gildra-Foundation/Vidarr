@@ -396,6 +396,9 @@ enum Reward {
 }
 const TERMS: usize = Reward::Count as usize;
 
+// A finite observer can supply the Odyn clock and rewards it has already priced.
+type OdynInterval = (u32, [f64; 2]);
+
 enum Destinations<'a> {
     All(&'a mut Vec<Outcome<State, TERMS>>),
     Sample(f64, &'a mut hybrid::Draw),
@@ -840,7 +843,7 @@ impl Model {
             |_, _| Ok(None),
             |action, ms, effects, _, _| {
                 observe(action, ms, effects)?;
-                Ok(std::ops::ControlFlow::Continue(()))
+                Ok(std::ops::ControlFlow::Continue(None))
             },
             Destinations::All(&mut row),
         )?;
@@ -865,7 +868,8 @@ impl Model {
             &[Effect; 4],
             Option<storm::berserk::Frame<'a>>,
             &[DeathBranch; 2],
-        ) -> Result<std::ops::ControlFlow<()>, Failure>,
+        )
+            -> Result<std::ops::ControlFlow<(), Option<OdynInterval>>, Failure>,
         mut destinations: Destinations<'_>,
     ) -> Result<(Ms, Rage), Failure> {
         let hold = finite.and_then(|f| f.hold);
@@ -1087,12 +1091,16 @@ impl Model {
         // over bolts, rage, weapon phases, Power and Sudden Death.
         // A terminal reward has no successor. Avoid computing and
         // sampling outcomes that cannot influence another decision.
-        if observe(action, delta, &effects, frame, &death)?.is_break() {
+        let std::ops::ControlFlow::Continue(priced) =
+            observe(action, delta, &effects, frame, &death)?
+        else {
             return Ok((delta, spend));
-        }
+        };
         // TickLaw integrates the same conditional outcomes once. No
         // independent proc draw and no armor reduction on periodic damage.
-        let (odyn, [dot, ticks]) = if let Some(cast) = self.odyn {
+        let (odyn, [dot, ticks]) = if let Some(interval) = priced {
+            interval
+        } else if let Some(cast) = self.odyn {
             let source = storm.and_then(|w| w.odyn).ok_or(Error::Entry)?;
             cast.reward(
                 self,

@@ -385,7 +385,7 @@ impl Storm {
                     left,
                     frame,
                 )?;
-                Ok(std::ops::ControlFlow::Continue(()))
+                Ok(std::ops::ControlFlow::Continue(None))
             },
             super::Destinations::Sample(u, &mut draw),
         )?;
