@@ -109,6 +109,37 @@ impl Key {
     }
 }
 
+// Only for variable Thane pulls, which always start with both cooldowns
+// ready. The queue checks Recklessness before Avatar, both are instant
+// and both clocks lose the same elapsed time and Anger Management credit.
+// A manual grant filling the cap also refreshes the same buff deadline.
+// A staggered cooldown start would have to bypass this equivalence.
+fn redundant_snap(build: &Fury, clap: bool) -> Result<bool, Error> {
+    if build.entry(118833).is_none() {
+        return Ok(false);
+    }
+    if build.entry(112281).is_none() {
+        return Ok(true);
+    }
+    // Validate before choosing a representative without Snap.
+    let reck = build.variable_recklessness()?;
+    if !clap {
+        return Ok(true);
+    }
+    if build.entry(112285).is_none() || build.entry(117402).is_none() {
+        return Ok(false);
+    }
+    let avatar = build.variable_avatar()?;
+    let cap = crate::spell(435615)
+        .and_then(|s| s.max_stacks)
+        .ok_or(Error::Entry)?;
+    Ok(reck.snap_induction
+        && reck.cooldown_ms == avatar.cooldown_ms
+        && reck.anger == avatar.anger
+        && cap > 0
+        && u16::from(avatar.storm_charges) >= cap)
+}
+
 /// Canonicalize inputs *before* preparing the large strength tables.
 /// These removals require the stationary single-target Thane list.
 /// Check every build first, even if an earlier key might match it.
@@ -133,18 +164,15 @@ pub(super) fn variable_thane(
         )?;
         let stance = c.build.entry(112182).is_some();
         let clap = c.build.entry(112205).is_some();
-        // Validate the activation before sharing with a build without Snap.
-        // Validation inside the representative's table may never see it.
-        if !clap && c.build.entry(118833).is_some() && c.build.entry(112281).is_some() {
-            c.build.variable_recklessness()?;
-        }
+        let skip_snap = redundant_snap(c.build, clap)?;
         key.talents.retain(|&(id, _)| {
             // Without Clap no charge can be consumed. With Clap, both
             // cooldowns and Bloodthirst can give usable Blast charges.
             !matches!(
                 id,
                 112284 | 112260 | 136452 | 137487 | 117395 | 118836 | 117414 | 118835
-            ) && (clap || !matches!(id, 117394 | 117382 | 118833))
+            ) && (clap || !matches!(id, 117394 | 117382))
+                && !(skip_snap && id == 118833)
                 && !utility::neutral_in_control(id)
                 && !utility::fury_defensive(id)
                 && !utility::inactive_on_list(id, stance, false)

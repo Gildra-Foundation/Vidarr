@@ -453,6 +453,63 @@ fn snap_can_be_spent_before_avatar_only_outside_the_queue_window() {
 }
 
 #[test]
+fn snap_shares_only_inert_or_saturated_grants_in_both_input_orders() {
+    use super::super::super::tests::candidate;
+    use crate::fury::Fury;
+    use std::sync::Arc;
+
+    // Sharing a saturated Snap with an empty choice never permits taking
+    // Flashing Skies on the same node.
+    assert!(matches!(
+        Fury::new(&[(117394, 1), (118833, 1)]),
+        Err(Error::Choice)
+    ));
+    for (extra, share) in [
+        (&[][..], true), // No Recklessness to trigger Snap.
+        (&[112285, 117402], true),
+        (&[112281, 112285, 117402], true),
+        (
+            &[112281, 112285, 117402, 119139, 134032, 117382, 112224],
+            true,
+        ),
+        (&[112281, 112285], false), // Avatar grants no charges.
+        (&[112281, 117402], false), // Background Avatar does not grant charges.
+    ] {
+        let builds = [false, true].map(|snap| {
+            let entries = [112261, 112265, 112277, 117400, 112205]
+                .into_iter()
+                .chain(extra.iter().copied())
+                .chain(snap.then_some(118833))
+                .map(|id| (id, 1))
+                .collect::<Vec<_>>();
+            Fury::new(&entries).unwrap()
+        });
+        let mut inputs = builds.each_ref().map(candidate);
+        for _ in 0..2 {
+            let mut pair = Horizon::prepare_thane_variable_charge(&inputs, 2).unwrap();
+            for (left, right) in pair[0].phases.iter().zip(&pair[1].phases) {
+                assert_eq!(Arc::ptr_eq(left, right), share);
+                assert_eq!(left.key == right.key, share);
+            }
+            assert_eq!(pair[0].share(&pair[1]).is_some(), share);
+            pair[0].set_variable_timing(SlayerTiming::M70).unwrap();
+            assert!(pair[0].share(&pair[1]).is_none());
+            pair[1].set_variable_timing(SlayerTiming::M70).unwrap();
+            let (rows, _) = Horizon::compare(&pair, 120_000_000, 56107, 32, 2).unwrap();
+            assert_eq!(rows[0] == rows[1], share);
+            for (input, row) in inputs.iter().zip(rows) {
+                let mut single =
+                    Horizon::prepare_thane_variable_charge(std::slice::from_ref(input), 1).unwrap();
+                single[0].set_variable_timing(SlayerTiming::M70).unwrap();
+                let (own, _) = Horizon::compare(&single, 120_000_000, 56107, 32, 1).unwrap();
+                assert_eq!(row, own[0]);
+            }
+            inputs.reverse();
+        }
+    }
+}
+
+#[test]
 fn unused_blast_drivers_share_preparation_only_when_clap_is_absent() {
     use super::super::super::tests::candidate;
     use crate::fury::Fury;
