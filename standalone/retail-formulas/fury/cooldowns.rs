@@ -191,31 +191,51 @@ impl Fury {
         Ok(cast)
     }
 
+    // M70:1778–1791,1831–1836,7445,8356. The same buff spell
+    // exists for a background proc even without the hard-cast talent.
+    pub(super) fn avatar_buff(&self) -> Result<&'static crate::Spell, Error> {
+        if self.entry(112285).is_none()
+            && !(self.entry(117400).is_some() && self.entry(117402).is_some())
+        {
+            return Err(Error::Entry);
+        }
+        spell(107574).ok_or(Error::Entry)
+    }
+
+    pub(super) fn storm_duration_ms(&self) -> Result<Ms, Error> {
+        let storm = self.entry(117402).ok_or(Error::Entry)?;
+        let seconds = self.raw(117402, 3);
+        if storm.talent().spell != 437134
+            || self.entry(117400).is_none()
+            || !(1. ..=f64::from(u32::MAX) / 3e6).contains(&seconds)
+            || seconds.fract() != 0.
+            || !(0. ..=100.).contains(&self.raw(117402, 2))
+        {
+            return Err(Error::Entry);
+        }
+        Ok(seconds as Ms * 1000)
+    }
+
     /// sc_warrior.cpp:1810–1836,4044. Avatar of the Storm also grants
     /// Thunder Blast and resets Thunder Clap. Capacitance extends Avatar.
     pub fn avatar_cooldown(&self) -> Result<Cooldown, Error> {
         let mut cast = self.activation(112285, 107574, 2)?;
-        if let Some(storm) = self.entry(117402) {
+        if self.entry(117402).is_some() {
             // sc_warrior.cpp:1774–1791,1825–1835,2386–2389,7864–7866.
             // Fury disables effect #4. The proc reads the base seconds
             // of #3 and uses the same zero-resource spell as a hard cast.
             let charges = self.raw(117402, 1);
-            let seconds = self.raw(117402, 3);
-            if storm.talent().spell != 437134
-                || [112205, 117400, 117382]
-                    .iter()
-                    .any(|id| self.entry(*id).is_none())
+            let duration = self.storm_duration_ms()?;
+            if [112205, 117382].iter().any(|id| self.entry(*id).is_none())
                 || cast.rage != Rage::default()
                 || !(1. ..=u8::MAX as f64).contains(&charges)
                 || charges.fract() != 0.
-                || !(1. ..cast.duration_ms as f64 / 1000.).contains(&seconds)
-                || seconds.fract() != 0.
-                || !(0. ..=100.).contains(&self.raw(117402, 2))
+                || duration >= cast.duration_ms
             {
                 return Err(Error::Entry);
             }
             cast.storm_charges = charges as u8;
-            cast.storm_duration_ms = seconds as Ms * 1000;
+            cast.storm_duration_ms = duration;
         }
         if let Some(cap) = self.entry(136068) {
             if cap.talent().spell != 1270724
@@ -242,6 +262,23 @@ impl Fury {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn background_avatar_has_the_same_buff_without_a_manual_cooldown() {
+        let triggered = Fury::new(&[(117400, 1), (117402, 1)]).unwrap();
+        let manual = Fury::new(&[(112285, 1)]).unwrap();
+        assert!(std::ptr::eq(
+            triggered.avatar_buff().unwrap(),
+            manual.avatar_buff().unwrap()
+        ));
+        assert_eq!(triggered.storm_duration_ms(), Ok(4000));
+        assert_eq!(triggered.avatar_cooldown(), Err(Error::Entry));
+        for id in [117400, 117402] {
+            let orphan = Fury::new(&[(id, 1)]).unwrap();
+            assert!(orphan.avatar_buff().is_err());
+            assert!(orphan.storm_duration_ms().is_err());
+        }
+    }
 
     #[test]
     fn single_target_lists_differ_on_avatar_and_check_the_bladestorm_timer() {

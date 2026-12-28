@@ -145,7 +145,6 @@ impl Fury {
         let has = |entry| self.entry(entry).is_some();
         for (on, entry) in [
             (active.berserker_stance, 112182),
-            (active.avatar, 112285),
             (active.wild_strikes, 112224),
         ] {
             if on && !has(entry) {
@@ -198,7 +197,12 @@ impl Fury {
             }
         }
         if active.avatar {
-            damage *= 1. + self.raw(112285, 3) / 100.;
+            let bonus = self
+                .avatar_buff()?
+                .effects()
+                .find(|e| e.effect.index == 3)
+                .ok_or(Error::Entry)?;
+            damage *= 1. + bonus.raw() / 100.;
         }
         if active.wild_strikes {
             period /= 1. + self.raw(112224, 2) / 100.;

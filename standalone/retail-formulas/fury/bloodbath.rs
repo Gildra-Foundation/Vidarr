@@ -132,8 +132,7 @@ impl Fury {
         }
         if avatar {
             damage *= self
-                .entry(112285)
-                .ok_or(Error::Entry)?
+                .avatar_buff()?
                 .effects()
                 .find_map(periodic)
                 .ok_or(Error::Entry)?;

@@ -148,7 +148,7 @@ impl Fury {
         // applies once. Fury's effect 7 is movement speed, and the extra
         // Storm Surge effects 9–10 do not target either attack.
         let avatar_factor = if avatar {
-            let buff = self.entry(112285).ok_or(Error::Entry)?;
+            let buff = self.avatar_buff()?;
             shared_modifier(&hits, |hit| {
                 buff.effects()
                     .find(|e| e.effect.index == 1)?

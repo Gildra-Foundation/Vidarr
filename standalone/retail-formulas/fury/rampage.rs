@@ -127,7 +127,7 @@ impl Fury {
         let has = |entry| self.entry(entry).is_some();
         if !has(112277)
             || (state.recklessness && !has(112281))
-            || (state.avatar && !has(112285))
+            || (state.avatar && self.avatar_buff().is_err())
             || (state.executioners_wrath && !has(136453))
             || (state.brutal_finish && !(has(117411) && has(123409)))
             || (state.overwhelmed > 0 && !has(117411))

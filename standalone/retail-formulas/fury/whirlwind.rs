@@ -64,7 +64,7 @@ impl Fury {
             return Err(Error::Stats);
         }
         let has = |id| self.entry(id).is_some();
-        if (state.avatar && !has(112285)) || (state.overwhelmed > 0 && !has(117411)) {
+        if state.overwhelmed > 0 && !has(117411) {
             return Err(Error::Entry);
         }
         let rage = self.rage_rules(state.recklessness)?.whirlwind(1)?;
@@ -74,12 +74,16 @@ impl Fury {
             * shared_modifier(&HITS, |hit| {
                 class.effects().find_map(|e| e.amount_factor(hit, false))
             })?;
-        for (on, entry) in [(dual, 112240), (state.avatar, 112285)] {
-            if let Some(t) = self.entry(entry).filter(|_| on) {
-                factor *= shared_modifier(&HITS, |hit| {
-                    t.effects().find_map(|e| e.amount_factor(hit, false))
-                })?;
-            }
+        if let Some(t) = self.entry(112240).filter(|_| dual) {
+            factor *= shared_modifier(&HITS, |hit| {
+                t.effects().find_map(|e| e.amount_factor(hit, false))
+            })?;
+        }
+        if state.avatar {
+            let buff = self.avatar_buff()?;
+            factor *= shared_modifier(&HITS, |hit| {
+                buff.effects().find_map(|e| e.amount_factor(hit, false))
+            })?;
         }
 
         // sc_warrior.cpp:6542–6554. At one target Carving Blades applies,
