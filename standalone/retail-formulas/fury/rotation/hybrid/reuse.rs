@@ -124,3 +124,56 @@ pub(super) fn project(mut total: Values, scale: f64) -> Values {
     }
     total
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::armor::Armor;
+    #[test]
+    fn only_damage_changes_can_share_the_base_draws() {
+        let w = Weapon {
+            min: 300.,
+            max: 420.,
+            speed: 3.6,
+            dps: 100.,
+        };
+        let build = |extras: &[u32], strength: f64, phase, grid| {
+            let ids: Vec<_> = [112261, 112265, 112277, 117400, 117402]
+                .into_iter()
+                .chain(extras.iter().copied())
+                .map(|id| (id, 1))
+                .collect();
+            Fury::new(&ids)
+                .unwrap()
+                .prepare_hybrid_storm(
+                    "pandaren",
+                    &[ItemStats {
+                        strength,
+                        ..Default::default()
+                    }],
+                    false,
+                    [&w; 2],
+                    Target {
+                        health_pct: phase,
+                        armor: Armor::RAID_90,
+                    },
+                    grid,
+                )
+                .unwrap()
+        };
+        let models = [
+            build(&[], 1300., 100., Grid::Five),
+            build(&[117404], 1300., 100., Grid::Five),
+            build(&[136069], 1300., 100., Grid::Five),
+            build(&[136069], 1300.1, 100., Grid::Five),
+            build(&[136069], 1300., 15., Grid::Five),
+            build(&[136069], 1300., 100., Grid::Exact),
+            build(&[136069, 117404], 1300., 100., Grid::Five),
+        ];
+        let laws = group(&models);
+        assert_eq!(laws.len(), 5);
+        assert_eq!(laws[0].outputs[1].0, 2);
+        assert!(laws[0].outputs[1].1 > 1.);
+        assert_eq!(laws[1].outputs[1].0, 6);
+    }
+}
