@@ -43,6 +43,7 @@ fn main() {
     let mut blast = false;
     let mut snap = false;
     let mut passives = false;
+    let mut burst_passives = false;
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
         match arg.as_str() {
@@ -56,10 +57,11 @@ fn main() {
             "--blast" => blast = true,
             "--snap" => snap = true,
             "--passives" => passives = true,
+            "--burst-passives" => burst_passives = true,
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast, --snap, --passives or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast, --snap, --passives, --burst-passives or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
@@ -70,7 +72,10 @@ fn main() {
         "--abandon already enables the cooldowns"
     );
     cooldowns |= abandon;
-    let thane_series = [blast, snap, passives].into_iter().filter(|x| *x).count();
+    let thane_series = [blast, snap, passives, burst_passives]
+        .into_iter()
+        .filter(|x| *x)
+        .count();
     assert!(
         thane_series == 0
             || (thane_series == 1 && !(heroes || sudden || slayer_only || demise || cooldowns)),
@@ -81,6 +86,8 @@ fn main() {
         "--cooldowns allows only --slayer-only, --execute and --bins=N"
     );
     blast = thane_series > 0;
+    snap |= burst_passives;
+    passives |= burst_passives;
     abandon |= snap;
     cooldowns |= snap;
     heroes |= blast;
@@ -111,7 +118,13 @@ fn main() {
     };
     // Only the Thane single-target list contains Avatar (apl.tsv:85–86).
     let variants: &[_] = if passives {
-        &[("thane", Branch::Thane, false, false, Thunder::Flashing)]
+        &[(
+            "thane",
+            Branch::Thane,
+            burst_passives,
+            burst_passives,
+            Thunder::Flashing,
+        )]
     } else if snap {
         &[
             ("thane", Branch::Thane, true, true, Thunder::Blast),
