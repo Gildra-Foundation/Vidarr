@@ -55,7 +55,7 @@ def actor(profile, branch, control):
     return cd.actor(profile, branch, control)
 
 
-def resources(player):
+def resources(player, *, min_cost=80):
     data = player["collected_data"]
     gains = [g for g in player["gains"] if "rage" in g]
     (activation,) = [g["rage"] for g in gains if g["name"] == "recklessness"]
@@ -69,7 +69,12 @@ def resources(player):
         "unexpected rage spenders",
     )
     rampage = spending["rampage"]
-    require(isclose(rampage["actual"], 80 * rampage["count"]), "Rampage cost")
+    require(
+        min_cost * rampage["count"] - 1e-8
+        <= rampage["actual"]
+        <= 80 * rampage["count"] + 1e-8,
+        "Rampage cost",
+    )
     return dict(
         simc_end_rage=data["combat_end_resource"]["rage"]["mean"],
         simc_wasted=data["resource_overflowed"]["rage"]["mean"] / cd.SECONDS,
@@ -134,7 +139,7 @@ def reference(report, profile, branch, control):
     return values
 
 
-def add_replacements(values, player):
+def add_replacements(values, player, *, min_cost=80):
     stats = {s["name"]: s for s in player["stats"]}
     base.check(stats["bloodbath"], id=335096)
     dot = stats["bloodbath_dot"]
@@ -164,5 +169,5 @@ def add_replacements(values, player):
         ),
         "Crushing Blow hands",
     )
-    values.update(resources(player))
+    values.update(resources(player, min_cost=min_cost))
     values.update(activation(values))

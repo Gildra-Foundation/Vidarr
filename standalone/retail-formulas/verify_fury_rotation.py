@@ -136,6 +136,7 @@ def actor(profile, branch, heroes=False, execute=False, *, control=None):
         for entry in getattr(control, "exclude_spec", ()):
             del spec[entry]
         spec.update(dict.fromkeys(control.spec_entries, 1))
+        spec.update(getattr(control, "spec_ranks", {}))
     extra = control.actions if control else ()
     attacks = control.attacks if control else ()
     priority = tuple(actions(branch, heroes, execute, extra=extra + attacks))

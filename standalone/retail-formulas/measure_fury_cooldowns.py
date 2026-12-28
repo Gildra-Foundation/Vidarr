@@ -51,6 +51,8 @@ class Series:
     check_predictions: Callable | None = None
 
     flags = tuple(cd.BUTTONS)
+    choices = {}
+    resource_check = None
     heroes = False
 
     def execute_available(self, health):
@@ -91,6 +93,7 @@ FILES, REFERENCE = STANDARD.files, STANDARD.reference
 def validate_clocks(data, control, label, reference):
     prefix = "simc_" if reference else ""
     for name, (_, _, duration) in cd.BUTTONS.items():
+        duration = getattr(control, "durations", {}).get(name, duration)
         rate = data[f"{prefix}{name}_per_s"]
         fraction = data[f"{prefix}{name}_uptime"]
         if name not in control.actions:
@@ -160,7 +163,9 @@ def validate(data, branch, control, label, reference=False, series=STANDARD):
         <= (1e-7 if reference else 5.01e-6),
         f"{label} total damage",
     )
-    if reference:
+    if series.resource_check is not None:
+        series.resource_check(data, control, label, reference)
+    elif reference:
         cost = data["simc_execute_spend"]
         casts = data["simc_execute_per_s"]
         require(
@@ -201,7 +206,8 @@ def predictions(folder, series=STANDARD):
             )
             profile, branch = row["profile"], row["branch"]
             require(
-                all(row[k] in ("0", "1") for k in series.flags), "invalid control flags"
+                all(row[k] in series.choices.get(k, ("0", "1")) for k in series.flags),
+                "invalid control flags",
             )
             flags = tuple(int(row[k]) for k in series.flags)
             control = series.adapter.Control(health, *flags)

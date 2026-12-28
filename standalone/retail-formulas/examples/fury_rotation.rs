@@ -40,6 +40,7 @@ fn main() {
     let mut demise = false;
     let mut cooldowns = false;
     let mut abandon = false;
+    let mut berserker = false;
     let mut blast = false;
     let mut snap = false;
     let mut passives = false;
@@ -61,6 +62,7 @@ fn main() {
             "--demise" => demise = true,
             "--cooldowns" => cooldowns = true,
             "--abandon" => abandon = true,
+            "--berserker" => berserker = true,
             "--blast" => blast = true,
             "--snap" => snap = true,
             "--passives" => passives = true,
@@ -75,7 +77,7 @@ fn main() {
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --storm-power, --power, --shared or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --berserker, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --storm-power, --power, --shared or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
@@ -90,6 +92,14 @@ fn main() {
         "choose one Avatar of the Storm control"
     );
     storm |= storm_full;
+    if berserker {
+        assert!(
+            !(abandon || cooldowns || heroes || sudden || demise || slayer_only),
+            "--berserker uses the Slayer Abandon controls"
+        );
+        slayer_only = true;
+        abandon = true;
+    }
     cooldowns |= abandon;
     let thane_series = [
         blast,
@@ -162,6 +172,11 @@ fn main() {
     } else {
         ""
     };
+    let berserker_header = if berserker {
+        ",berserker_rank,berserk_mean_stacks,berserk_uptime,berserk_granted_per_s,rampage_reck_per_s"
+    } else {
+        ""
+    };
     let abandon_header = if abandon {
         ",bloodbath_per_s,crushing_blow_per_s,bloodbath_dps,crushing_blow_dps,activation_rage_per_s,activation_waste_per_s,bloodbath_dot_dps,bloodbath_ticks_per_s"
     } else {
@@ -219,7 +234,14 @@ fn main() {
             ("thane", Branch::Thane, false, false, Thunder::None),
         ]
     };
-    let bonuses: &[&[u32]] = if storm_power {
+    let bonuses: &[&[u32]] = if berserker {
+        &[
+            &[137004],
+            &[137004, 137003],
+            &[137004, 137003, 137003],
+            &[137004, 137003, 137003, 137002],
+        ]
+    } else if storm_power {
         &[&[117402], &[117402, 117404]]
     } else if power {
         &[&[], &[117404]]
@@ -273,7 +295,7 @@ fn main() {
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}{blast_header}{snap_header}{passives_header}{surge_header}{cap_header}{storm_header}{power_header}");
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}{blast_header}{snap_header}{passives_header}{surge_header}{cap_header}{storm_header}{power_header}{berserker_header}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -317,7 +339,12 @@ fn main() {
             let storm_surge = selected.contains(&136070);
             let mountain = selected.contains(&117405);
             let conductivity = selected.contains(&136069);
-            if !shared {
+            if berserker {
+                // Node 110412 stores the middle two points in one ranked entry.
+                for run in selected.chunk_by(|a, b| a == b) {
+                    active.push((run[0], run.len() as u8));
+                }
+            } else if !shared {
                 active.extend(selected.iter().map(|&id| (id, 1)));
             }
             let thunder_blast = thunder != Thunder::None;
@@ -464,6 +491,19 @@ fn main() {
             } else {
                 String::new()
             };
+            let berserker_values = if berserker {
+                let b = r.berserker;
+                format!(
+                    ",{},{:.12},{:.12},{:.12},{:.12}",
+                    selected.len(),
+                    b.mean_stacks,
+                    b.uptime,
+                    b.granted_per_second,
+                    b.rampage_reck_per_second
+                )
+            } else {
+                String::new()
+            };
             let abandon_values = if abandon {
                 format!(
                     ",{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9}",
@@ -532,7 +572,7 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}{blast_values}{snap_value}{bonus_values}{surge_values}{cap_values}{storm_values}{power_values}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}{blast_values}{snap_value}{bonus_values}{surge_values}{cap_values}{storm_values}{power_values}{berserker_values}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
