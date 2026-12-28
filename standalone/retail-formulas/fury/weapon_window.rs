@@ -3,11 +3,13 @@
 //! periods are treated as independent. One bin drops serial correlation.
 //! More bins retain the joint law of resource and synchronized hand phase.
 //! No swing trajectory is generated.
+mod fixed;
 use super::{
     auto_attacks::{AutoAttacks, Hand, ResultKind},
     rage::Rage,
 };
 use crate::Error;
+pub(super) use fixed::{Arrivals, Schedule};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Copy)]
@@ -142,6 +144,8 @@ impl Iterator for Joint<'_> {
 pub(super) struct WeaponWindow {
     hands: [Weapon; 2],
     damage_rate: [f64; 2],
+    // Per hand and Enrage flag, including hit chance and crit.
+    damage: [[f64; 2]; 2],
     gains: [Rage; 4],
     gcd: ShortGcd,
     binned: BinnedGcd,
@@ -156,6 +160,9 @@ impl WeaponWindow {
             gcd: ShortGcd::default(),
             binned: BinnedGcd::default(),
             damage_rate: [normal.dps(), active.dps()],
+            damage: [[normal.main, active.main], [normal.off, active.off]].map(|hand| {
+                hand.map(|h| h.outcomes.iter().map(|o| o.probability * o.damage).sum())
+            }),
             gains: [
                 Rage::default(),
                 Rage::from_points(main.gain)?,
@@ -808,6 +815,7 @@ mod tests {
             binned: BinnedGcd::default(),
             hands: [hand(10.), hand(1.)],
             damage_rate: [1., 2.],
+            damage: [[1., 2.]; 2],
             gains: [0., 10., 1., 11.].map(|r| Rage::from_points(r).unwrap()),
         };
         let probabilities = |seconds, active| {
@@ -880,7 +888,7 @@ mod phase_tests {
         (9_200_000, 4_000_000, 6_000_000),
     ];
 
-    fn synced() -> WeaponWindow {
+    pub(super) fn synced() -> WeaponWindow {
         let w = Weapon {
             period: 3.6,
             hit: [0.81, 1.],
@@ -891,6 +899,7 @@ mod phase_tests {
             binned: BinnedGcd::default(),
             hands: [w, Weapon { gain: 2., ..w }],
             damage_rate: [10., 15.],
+            damage: [[24., 36.], [12., 18.]],
             gains: [0., 4., 2., 6.].map(|r| Rage::from_points(r).unwrap()),
         }
     }
@@ -1205,6 +1214,7 @@ mod phase_tests {
             ],
             gains: [0., 2. * gain, gain, 3. * gain].map(|r| Rage::from_points(r).unwrap()),
             damage_rate,
+            damage: [damage_rate; 2],
         };
         let before = window(1., [10., 20.]);
         let after = window(5., [1., 3.]);
