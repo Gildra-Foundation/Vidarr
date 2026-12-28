@@ -43,6 +43,7 @@ fn main() {
     let mut berserker = false;
     let mut anger = false;
     let mut wounds = false;
+    let mut strike_passives = false;
     let mut blast = false;
     let mut snap = false;
     let mut passives = false;
@@ -67,6 +68,7 @@ fn main() {
             "--berserker" => berserker = true,
             "--anger" => anger = true,
             "--wounds" => wounds = true,
+            "--strike-passives" => strike_passives = true,
             "--blast" => blast = true,
             "--snap" => snap = true,
             "--passives" => passives = true,
@@ -81,7 +83,7 @@ fn main() {
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --berserker, --anger, --wounds, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --storm-power, --power, --shared or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --berserker, --anger, --wounds, --strike-passives, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --storm-power, --power, --shared or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
@@ -264,7 +266,18 @@ fn main() {
         &[137004, 137003, 137003],
         &[137004, 137003, 137003, 137002],
     ];
-    let bonuses: &[&[u32]] = if berserker {
+    let passives_header_extra = if strike_passives {
+        assert!(
+            heroes && !(sudden || slayer_only || wounds || cooldowns || blast || demise),
+            "--strike-passives requires both --heroes lists"
+        );
+        ",barbaric_training,crushing_force"
+    } else {
+        ""
+    };
+    let bonuses: &[&[u32]] = if strike_passives {
+        &[&[], &[112209], &[134226], &[112209, 134226]]
+    } else if berserker {
         &tiers[usize::from(!anger)..]
     } else if storm_power {
         &[&[117402], &[117402, 117404]]
@@ -320,7 +333,7 @@ fn main() {
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}{blast_header}{snap_header}{passives_header}{surge_header}{cap_header}{storm_header}{power_header}{berserker_header}{anger_header}{wound_header}");
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}{blast_header}{snap_header}{passives_header}{surge_header}{cap_header}{storm_header}{power_header}{berserker_header}{anger_header}{wound_header}{passives_header_extra}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -453,6 +466,15 @@ fn main() {
                 if fresh { "solve" } else { "reuse" },
                 start.elapsed().as_secs_f64() * 1000.
             );
+            let passives_extra = if strike_passives {
+                format!(
+                    ",{},{}",
+                    u8::from(selected.contains(&112209)),
+                    u8::from(selected.contains(&134226))
+                )
+            } else {
+                String::new()
+            };
             let power_values = if power || storm_power {
                 let p = &r.power;
                 format!(
@@ -622,7 +644,7 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}{blast_values}{snap_value}{bonus_values}{surge_values}{cap_values}{storm_values}{power_values}{berserker_values}{anger_values}{wound_values}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}{blast_values}{snap_value}{bonus_values}{surge_values}{cap_values}{storm_values}{power_values}{berserker_values}{anger_values}{wound_values}{passives_extra}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);

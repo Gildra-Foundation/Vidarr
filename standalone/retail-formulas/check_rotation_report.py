@@ -183,7 +183,7 @@ def executioner(r, label, reference, slayer):
     return values
 
 
-def cases(name, data, weapon_bins=1):
+def cases(name, data, weapon_bins=1, *, actor_factory=actor):
     heroes = name.startswith("heroes-")
     execute = "execute-" in name
     sources = {**COMPONENTS, "execute": ("execute",)} if execute else COMPONENTS
@@ -206,7 +206,7 @@ def cases(name, data, weapon_bins=1):
         if execute:
             require(row.pop("execute_phase") == "1", f"{label} execute phase")
         if reference:
-            digest = sha256(actor(*pair, heroes, execute).encode()).hexdigest()
+            digest = sha256(actor_factory(*pair, heroes, execute).encode()).hexdigest()
             require(row.pop("actor_sha256") == digest, f"{label} actor hash")
             require(
                 (row["n"], row["seconds"], row["seed"]) == ("300", "1200", str(SEED)),
