@@ -38,6 +38,7 @@ impl Fury {
     pub(super) fn race_id(&self, race: &str) -> Result<u8, Error> {
         match (self.level(), race) {
             (81, "blood_elf") => Ok(10),
+            (90, "human") => Ok(1),
             (90, "pandaren") => Ok(24),
             (90, "dwarf") => Ok(3),
             _ => Err(Error::Entry),
@@ -87,8 +88,14 @@ impl Fury {
                 *v += extra;
             }
         }
-        let bonuses = Ratings::secondary(totals.ratings)
-            .convert_at([1.; 4], Scale::for_level(self.level())?)?;
+        // M70 20598#1 (11597), player.cpp:5822–5887. The Human Spirit
+        // multiplies each summed rating before rounding and diminishing returns.
+        let ratings = Ratings::secondary(totals.ratings);
+        let bonuses = if id == 1 {
+            ratings.human()?
+        } else {
+            ratings.convert_at([1.; 4], Scale::for_level(self.level())?)?
+        };
         let (armor, extra) = self.armor_terms(totals.armor + totals.bonus_armor);
         let plate = plate_factor(full_plate);
         let unscaled = f64::from(base.strength) + totals.strength + extra;
@@ -215,11 +222,40 @@ mod tests {
                 fury.precombat("blood_elf", &[], false),
                 Err(Error::Entry)
             ));
-            for (race, strength) in [("dwarf", 622.), ("pandaren", 620.)] {
+            for (race, strength) in [("dwarf", 622.), ("pandaren", 620.), ("human", 620.)] {
                 let stats = fury.precombat(race, &[], false).unwrap();
                 assert_eq!((stats.strength, stats.crit), (strength, 0.05));
             }
         }
+    }
+
+    #[test]
+    fn human_spirit_rounds_summed_ratings_before_diminishing_returns() {
+        let fury = Fury::new(&[]).unwrap();
+        let gear = [
+            ItemStats {
+                strength: 124.,
+                armor: 1001.,
+                ratings: [12., 16., 690., 275.],
+                ..ItemStats::default()
+            },
+            ItemStats {
+                strength: 124.,
+                ratings: [13., 16., 690., 275.],
+                ..ItemStats::default()
+            },
+        ];
+        let stats = fury.precombat("human", &gear, false).unwrap();
+        // 25 * 1.02 = 25.5 rounds up. Per-item rounding would leave 25.
+        // Mastery alone crosses the first DR threshold of 30 points.
+        assert_eq!(
+            (stats.strength, stats.attack_power, stats.armor),
+            (868., 868., 1001.)
+        );
+        assert_eq!(stats.crit, 0.05 + 26. / 4600.);
+        assert_eq!(stats.attack_haste, 1. / (1. + 33. / 4400.));
+        assert!((stats.mastery_points - (8. + 30. + 0.9 * 28. / 46.)).abs() < 1e-12);
+        assert_eq!(stats.damage_versatility, 561. / 5400.);
     }
 
     fn item_for_total(strength: f64) -> ItemStats {
