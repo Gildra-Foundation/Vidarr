@@ -1,7 +1,53 @@
 //! A shortlist borrows the prepared models. Rechecking keeps the same
 //! candidate identities, duration and paired reference. It starts at the
 //! first block after the screening range, without pooling samples.
-use super::{super::Standing, Error, Failure, Forecast, Horizon, Stream};
+use super::{super::Standing, markov, paired, Error, Failure, Forecast, Gain, Horizon, Stream};
+
+// The canonical reducer emits every candidate exactly once per group
+// when all counts match. A shared law can emit nonadjacent indices. Keep
+// one group in original order, never the full sample matrix.
+pub(super) struct Leader {
+    slot: usize,
+    damage: Vec<f64>,
+    pairs: Vec<paired::Pairs>,
+    used: usize,
+}
+
+impl Leader {
+    fn new(slot: usize, n: usize) -> Self {
+        Self {
+            slot,
+            damage: vec![0.; n],
+            pairs: (0..n).map(|_| paired::Pairs::default()).collect(),
+            used: 0,
+        }
+    }
+
+    pub(super) fn observe(&mut self, index: usize, damage: f64, time: f64) {
+        self.damage[index] = damage;
+        self.used += 1;
+        if self.used == self.damage.len() {
+            let base = self.damage[self.slot];
+            for (p, &d) in self.pairs.iter_mut().zip(&self.damage) {
+                p.add((base, time), (d, time));
+            }
+            self.used = 0;
+        }
+    }
+
+    fn finish(self) -> Result<Vec<Gain>, Failure> {
+        if self.used != 0 {
+            return Err(Error::Stats.into());
+        }
+        self.pairs
+            .into_iter()
+            .map(|p| {
+                p.finish()
+                    .ok_or_else(|| Failure::Chain(markov::Error::NonFiniteRate))
+            })
+            .collect()
+    }
+}
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Ranked {
@@ -31,6 +77,7 @@ fn rank(
     workers: usize,
     top: usize,
     width: f64,
+    leader: Option<&mut Leader>,
 ) -> Result<Vec<Ranked>, Failure> {
     if top == 0 || !width.is_finite() || width < 0. {
         return Err(Error::Stats.into());
@@ -41,6 +88,7 @@ fn rank(
         seed,
         &vec![groups; indices.len()],
         workers,
+        leader,
     )?;
     let order = Horizon::standings(results.estimates[0].dps, &results.gains, top, width)?;
     let mut rows: Vec<_> = order
@@ -82,6 +130,7 @@ impl Horizon {
             workers,
             top,
             width,
+            None,
         )?;
         Ok(Screen {
             models,
@@ -142,6 +191,28 @@ impl Screen<'_> {
     /// request one more independent comparison if the leaders overlap.
     /// Always reserve from the initial seed, including all earlier rounds.
     pub fn confirm(self, groups: usize, workers: usize) -> Result<Self, Failure> {
+        Ok(self.recheck(groups, workers, false)?.0)
+    }
+
+    /// During an independent confirmation, also measure each gain against
+    /// the *previously frozen* winner on these same draws. Returned gains
+    /// follow ranking() order and use the previous winner's DPS as denominator.
+    /// No extra samples. Keep the equipped-relative ranking and its wider
+    /// contender flags unchanged for callers requiring the old criterion.
+    pub fn confirm_against_leader(
+        self,
+        groups: usize,
+        workers: usize,
+    ) -> Result<(Self, Vec<Gain>), Failure> {
+        self.recheck(groups, workers, true)
+    }
+
+    fn recheck(
+        self,
+        groups: usize,
+        workers: usize,
+        paired_leader: bool,
+    ) -> Result<(Self, Vec<Gain>), Failure> {
         let base = &self.rows[0];
         if groups <= base.groups {
             return Err(Error::Stats.into());
@@ -155,6 +226,19 @@ impl Screen<'_> {
             .filter(|r| r.standing.index == 0 || r.standing.contender)
             .map(|r| r.standing.index)
             .collect();
+        let mut leader = if paired_leader {
+            let winner = self
+                .rows
+                .iter()
+                .find(|r| r.rank == 1)
+                .ok_or(Error::Stats)?
+                .standing
+                .index;
+            let slot = indices.binary_search(&winner).map_err(|_| Error::Stats)?;
+            Some(Leader::new(slot, indices.len()))
+        } else {
+            None
+        };
         let rows = rank(
             self.models,
             &indices,
@@ -164,12 +248,17 @@ impl Screen<'_> {
             workers,
             1,
             self.width,
+            leader.as_mut(),
         )?;
-        Ok(Self {
-            rows,
-            reserved,
-            ..self
-        })
+        let gains = leader.map(Leader::finish).transpose()?.unwrap_or_default();
+        Ok((
+            Self {
+                rows,
+                reserved,
+                ..self
+            },
+            gains,
+        ))
     }
 }
 
@@ -177,6 +266,51 @@ impl Screen<'_> {
 mod tests {
     use super::super::super::tests::models;
     use super::*;
+
+    #[test]
+    fn paired_leader_uses_the_second_stream_after_index_filtering() {
+        let models = models(&[&[], &[], &[136069], &[], &[136069]]);
+        let pilot = || {
+            let mut s = Horizon::screen(&models, 4_000_000, 991, 16, 2, 1, 2.).unwrap();
+            for r in &mut s.rows {
+                r.standing.contender = matches!(r.standing.index, 2 | 3 | 4);
+                r.rank = [5, 4, 2, 3, 1][r.standing.index];
+            }
+            s
+        };
+        let (confirmed, leader) = pilot().confirm_against_leader(128, 3).unwrap();
+        assert_eq!(
+            confirmed.ranking(),
+            pilot().confirm(128, 1).unwrap().ranking()
+        );
+        assert_eq!(leader.len(), 4);
+        let seed = confirmed.ranking()[0].seed;
+        // Two pairs of shared laws with nonadjacent slots. Recompute the
+        // comparison with the frozen leader literally in slot zero.
+        let indices = [4, 0, 2, 3, 4];
+        let direct = Horizon::reduce(
+            indices.iter().map(|&i| &models[i]),
+            4_000_000,
+            seed,
+            &[128; 5],
+            1,
+            None,
+        )
+        .unwrap();
+        // Reordering a shared law reverses the Lightning multiplier.
+        // Multiplication by its reciprocal can change the last bits.
+        assert_eq!(leader.len(), direct.gains.len());
+        for (x, y) in leader.iter().zip(&direct.gains) {
+            assert!((x.percent - y.percent).abs() < 1e-11);
+            assert!((x.standard_error_pp - y.standard_error_pp).abs() < 1e-11);
+            assert!((x.unpaired_error_pp - y.unpaired_error_pp).abs() < 1e-11);
+        }
+        let (_, serial) = pilot().confirm_against_leader(128, 1).unwrap();
+        assert_eq!(leader, serial);
+        assert!(leader[0].percent < 0.);
+        assert_eq!(leader[3].percent, 0.);
+        assert!(leader[3].standard_error_pp < 1e-12);
+    }
 
     #[test]
     fn retaining_leaders_never_drops_a_wide_outsider_or_the_baseline() {
