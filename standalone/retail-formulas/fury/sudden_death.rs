@@ -197,8 +197,9 @@ pub(super) struct Age {
     age: u16,
     gap: u16,
     /// Zero for stationary renewal, PULL for finite renewal. Imminent
-    /// Demise stores twice the elapsed GCDs plus one for the delayed
-    /// Rampage hit, tagged with PULL_EXTERNAL on a finite horizon.
+    /// Demise stores twice the elapsed steps plus a low bit for the
+    /// delayed Rampage hit. Stationary steps are full GCDs. PULL_EXTERNAL
+    /// tags finite steps of a third of a GCD (at most 48 + 3 steps).
     external: u8,
 }
 
@@ -359,11 +360,15 @@ impl Renewal {
         let external = if s.external == PULL {
             None
         } else {
-            let remaining = self.remaining_us(s);
-            if delta != self.gcd || s.external < PULL_EXTERNAL + 2 || remaining == 0 {
+            let remaining = self.remaining_thirds(s);
+            let partial_wait = action.is_none() && matches!(delta, 500 | 1000);
+            if (delta != self.gcd && !partial_wait)
+                || s.external < PULL_EXTERNAL + 6
+                || remaining == 0
+            {
                 return Err(Error::Stats);
             }
-            Some(remaining * 3)
+            Some(remaining)
         };
         let dt = u16::try_from(delta / 500).map_err(|_| Error::Stats)?;
         let limit = u64::from(GAP) * 3000;
@@ -413,7 +418,7 @@ impl Renewal {
             next.gap = next.gap.saturating_add(dt).min(limit.div_ceil(unit) as u16);
             let mut next = next.pack(stacks);
             if external.is_some() && !proc && stacks > 0 {
-                next.external = s.external + 2;
+                next.external = s.external + 2 * dt as u8;
             }
             Branch {
                 probability,
@@ -427,32 +432,37 @@ impl Renewal {
         Ok([term(false, 1. - chance), term(chance > 0., chance)])
     }
 
-    /// Exact time left on the shared aura in the fixed-GCD Slayer list.
-    /// The two possible grant offsets are zero and Rampage's fourth hit
-    /// (sc_warrior.cpp:5723,5798). No rounding to a whole GCD.
-    fn remaining_us(self, s: Age) -> u64 {
+    /// Time left in thirds of a microsecond. The two possible grant
+    /// offsets are zero and Rampage's fourth hit (sc_warrior.cpp:5723,5798).
+    /// Keep the fractional remainder through the comparison at that hit.
+    fn remaining_thirds(self, s: Age) -> u64 {
         if s.stacks == 0 {
             return 0;
         }
         let duration = u64::from(self.law.duration_ms) * 1000;
         if s.external == 0 {
-            return duration.saturating_sub((f64::from(s.age) * self.us_per_unit).round() as u64);
+            return 3 * duration
+                .saturating_sub((f64::from(s.age) * self.us_per_unit).round() as u64);
         }
         if s.external == PULL {
             let age = u64::from(PullClock::from_age(s).age) * self.gcd_us;
-            return duration.saturating_sub(age / 3);
+            return (3 * duration).saturating_sub(age);
         }
-        let external = if self.is_pull(s) {
-            s.external & !PULL_EXTERNAL
+        let steps = if self.is_pull(s) {
+            u64::from((s.external & !PULL_EXTERNAL) >> 1)
         } else {
-            s.external
+            3 * u64::from(s.external >> 1)
         };
-        let delay = if external & 1 == 0 {
+        let delay = if s.external & 1 == 0 {
             0
         } else {
             self.rampage_us
         };
-        (duration + delay).saturating_sub(u64::from(external >> 1) * self.gcd_us)
+        (3 * (duration + delay)).saturating_sub(steps * self.gcd_us)
+    }
+
+    fn remaining_us(self, s: Age) -> u64 {
+        self.remaining_thirds(s) / 3
     }
 
     /// Conditional on the caller's Imminent Demise counter reaching its
@@ -482,15 +492,16 @@ impl Renewal {
             return Err(Error::Stats);
         }
         let mut branches = self.row(s, action, delta)?;
+        let delay = 3 * delay_us;
         for b in &mut branches {
             // The RPPM grant is at cast time. The old stacks can expire
             // between the cast and the extra Rampage grant.
             let remaining = if b.proc {
-                duration
+                3 * duration
             } else {
-                self.remaining_us(s)
+                self.remaining_thirds(s)
             };
-            let old = if remaining > delay_us { s.stacks } else { 0 };
+            let old = if remaining > delay { s.stacks } else { 0 };
             let available = (old + u8::from(b.proc) + 1).min(self.law.max_stacks);
             // sc_warrior.cpp:4534–4548: both grants precede the decrement.
             b.consumed = action == Some(Action::Execute);
@@ -500,20 +511,20 @@ impl Renewal {
             } else {
                 0
             };
-            b.active_seconds = (remaining.min(delay_us) + active) as f64 / 1e6;
-            let expiry = 2 + u8::from(delay_us > 0);
+            b.active_seconds = (remaining.min(delay) + 3 * active) as f64 / 3e6;
+            let delayed = u8::from(delay_us > 0);
             b.next.external = if self.is_pull(s) {
                 // A simultaneous natural grant already carries the same
                 // expiry. Otherwise keep a separate clock even at cap.
                 if b.next.stacks == 0 || (delay_us == 0 && b.proc) {
                     PULL
                 } else {
-                    PULL_EXTERNAL | expiry
+                    PULL_EXTERNAL | (2 * 3 + delayed)
                 }
             } else if b.next.stacks == 0 || (delay_us == 0 && Ms::from(b.next.age) == delta) {
                 0
             } else {
-                expiry
+                2 + delayed
             };
         }
         Ok(branches)
@@ -721,6 +732,12 @@ mod tests {
             let remaining = 12_000_000 + delay - 8 * gcd;
             assert_eq!(law.remaining_us(s), remaining);
             assert!(law.row(s, action, 500).is_err());
+            assert!(law.with_demise(s, action, 1000, delay).is_err());
+            let wait = law.row(s, None, 500).unwrap()[0];
+            assert_eq!(law.remaining_thirds(wait.next), 3 * remaining - gcd);
+            let end = law.row(wait.next, None, 1000).unwrap()[0];
+            assert_eq!(end.active_seconds, (3 * remaining - gcd) as f64 / 3e6);
+            assert_eq!((end.next.stacks, end.next.external), (0, PULL));
             let [expired, natural] = law.row(s, action, 1500).unwrap();
             assert_eq!(expired.active_seconds, remaining as f64 / 1e6);
             assert_eq!((expired.next.stacks, expired.next.external), (0, PULL));
@@ -736,6 +753,73 @@ mod tests {
             assert_eq!(both.active_seconds, gcd as f64 / 1e6);
             for branch in [refresh, both] {
                 assert_eq!(law.remaining_us(branch.next), 12_000_000 + delay - gcd);
+            }
+        }
+    }
+
+    #[test]
+    fn pull_delayed_grant_survives_two_intervals_and_a_partial_wait() {
+        let law = demise(1_281_011);
+        let rampage = Some(Action::Rampage);
+        let [first, _] = law
+            .with_demise(law.pull(), rampage, 1500, law.rampage_us)
+            .unwrap();
+        let mut state = first.next;
+        for action in [Action::Bladestorm, Action::StormBolt] {
+            let miss = law.row(state, Some(action), 1500).unwrap()[0];
+            assert!(miss.attempt && !miss.proc);
+            state = miss.next;
+        }
+        let wait = law.row(state, None, 1000).unwrap()[0];
+        assert!(!wait.attempt);
+        assert_eq!(wait.active_seconds, (2 * law.gcd_us) as f64 / 3e6);
+        assert_eq!(
+            law.remaining_thirds(wait.next),
+            3 * 12_900_000 - 11 * law.gcd_us
+        );
+        let rest = law.row(wait.next, None, 500).unwrap()[0];
+        assert_eq!(rest.next, law.row(state, None, 1500).unwrap()[0].next);
+        let [_, proc] = law.row(wait.next, Some(Action::Bloodthirst), 1500).unwrap();
+        assert!(proc.proc);
+        assert_eq!((proc.next.stacks, proc.next.external), (2, PULL));
+    }
+
+    #[test]
+    fn pull_fractional_expiry_compares_both_grants_to_the_fourth_hit() {
+        let rampage = Some(Action::Rampage);
+        for forced in [false, true] {
+            // At 25 thirds the old aura expires exactly at the new hit
+            // for the center GCD. Also check sub-microsecond overlaps.
+            let tie = if forced { 1_440_000 } else { 1_332_000 };
+            let near: (Ms, u64, i64) = if forced {
+                (37, 972_973, -1)
+            } else {
+                (23, 1_447_826, 2)
+            };
+            for (steps, gcd, overlap) in [(25, tie - 1, 25), (25, tie, 0), (25, tie + 1, -25), near]
+            {
+                let law = demise(gcd);
+                let delay = law.rampage_us;
+                let mut s = if forced {
+                    law.with_demise(law.pull(), rampage, 1500, delay).unwrap()[0].next
+                } else {
+                    let ready = law.row(law.pull(), None, 1500).unwrap()[0].next;
+                    law.row(ready, Some(Action::Bloodthirst), 1500).unwrap()[1].next
+                };
+                for _ in 1..steps / 3 {
+                    s = law.row(s, None, 1500).unwrap()[0].next;
+                }
+                s = law.row(s, None, 500 * (steps % 3)).unwrap()[0].next;
+                assert_eq!(law.remaining_thirds(s) as i64, 3 * delay as i64 + overlap);
+                let [extra, both] = law.with_demise(s, rampage, 1500, delay).unwrap();
+                assert_eq!(extra.next.stacks, 1 + u8::from(overlap > 0));
+                assert_eq!(
+                    extra.active_seconds,
+                    (3 * gcd as i64 + overlap.min(0)) as f64 / 3e6
+                );
+                assert!(both.proc);
+                assert_eq!(both.next.stacks, 2);
+                assert_eq!(both.active_seconds, gcd as f64 / 1e6);
             }
         }
     }
