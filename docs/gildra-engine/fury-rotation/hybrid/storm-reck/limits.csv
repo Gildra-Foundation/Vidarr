@@ -1,0 +1,8 @@
+build,series,profile,health,variant,error
+prior,matrix,extended,100,reck,UnsupportedTalent(136451)
+prior,matrix,extended,15,reck,UnsupportedTalent(136451)
+prior,matrix,compact,100,abandon,Chain(TooManyStates)
+prior,matrix,proc,100,reck,Chain(TooManyStates)
+prior,matrix,proc,15,reck,Chain(TooManyStates)
+cache,matrix,extended,100,reck,UnsupportedTalent(136451)
+cache,matrix,extended,15,reck,UnsupportedTalent(136451)
