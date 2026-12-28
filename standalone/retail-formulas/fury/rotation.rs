@@ -1144,11 +1144,15 @@ impl Model {
                 s.opportunist
             };
             let opportunist = u64::from(opportunist).saturating_sub(duration) as u32;
-            let blood = self
-                .blood
-                .advance(s.blood, action, effect.blood_crit, delta, |ms| {
-                    self.elapsed(ms)
-                })?;
+            let blood = if finite.is_some() {
+                self.blood
+                    .advance_fixed(s.blood, action, effect.blood_crit, duration, t.gcd_us)?
+            } else {
+                self.blood
+                    .advance(s.blood, action, effect.blood_crit, delta, |ms| {
+                        self.elapsed(ms)
+                    })?
+            };
             if let Some(bonus) = consume {
                 effect.damage *= bonus.direct_multiplier;
                 effect.bonus_gain = bonus.bonus_rage;

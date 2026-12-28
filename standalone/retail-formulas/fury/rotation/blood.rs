@@ -10,11 +10,77 @@ use crate::markov::{
 };
 use crate::{shared_modifier, spell, Error, Lifetime, Ms, Op};
 
-#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+// A background strike can refresh either aura between decision boundaries.
+// Keep the same four bytes per aura as Stacks. The two high bits count
+// charges, the next marks ages in thirds of a microsecond. Other solvers
+// still use their original cumulative base milliseconds.
+#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+struct Clock(u32);
+
+impl Clock {
+    const STACK: u32 = 1 << 30;
+    const FIXED: u32 = 1 << 29;
+
+    fn count(self) -> u8 {
+        (self.0 / Self::STACK) as u8
+    }
+
+    fn age(self) -> u32 {
+        self.0 & (Self::FIXED - 1)
+    }
+
+    fn grant(&mut self, cap: u8) {
+        self.0 = u32::from((self.count() + 1).min(cap)) * Self::STACK;
+    }
+
+    fn spend(&mut self) {
+        if self.count() > 0 {
+            self.0 -= Self::STACK;
+            if self.count() == 0 {
+                self.0 = 0;
+            }
+        }
+    }
+
+    fn lattice(self, duration: u64, delta: Ms, elapsed: impl Fn(Ms) -> u64) -> Result<Self, Error> {
+        if self.0 & Self::FIXED != 0 {
+            return Err(Error::Entry);
+        }
+        let mut s = Stacks {
+            count: self.count(),
+            age: self.age() as u16,
+        };
+        s.hold(duration, delta, elapsed)?;
+        Ok(Self(u32::from(s.count) * Self::STACK + u32::from(s.age)))
+    }
+
+    fn age_thirds(self, gcd_us: u64, gcd_ms: Ms) -> u64 {
+        let age = u64::from(self.age());
+        if self.0 & Self::FIXED != 0 {
+            age
+        } else {
+            3 * age * gcd_us / gcd_ms
+        }
+    }
+
+    fn fixed(self, duration: u64, delta: u64, gcd_us: u64) -> Self {
+        if self.count() == 0 {
+            return Self::default();
+        }
+        let age = self.age_thirds(gcd_us, 1500).saturating_add(delta);
+        if age >= 3 * duration {
+            Self::default()
+        } else {
+            Self(u32::from(self.count()) * Self::STACK + Self::FIXED + age as u32)
+        }
+    }
+}
+
+#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub(super) struct Auras {
-    scent: Stacks,
-    drink: Stacks,
-    borne: Stacks,
+    scent: Clock,
+    drink: Clock,
+    borne: Clock,
 }
 
 #[derive(Clone, Copy)]
@@ -51,10 +117,11 @@ fn modifier(
     let Some(Lifetime::Finite(ms)) = aura.timing.duration else {
         return Err(Error::Entry);
     };
-    // These sources are manually triggered at most once per GCD in
-    // this list. An extra background strike would invalidate this bound.
+    // Rampage alone grants Scent. Ragedrinker and Bloodborne refresh
+    // on the strike itself, with no ICD on either buff.
     if aura.id != id
         || ms == 0
+        || (id != 1265399 && aura.timing.internal_ms.unwrap_or(0) != 0)
         || driver.proc_percent.unwrap_or(0) < 100
         || aura.proc_percent.is_some_and(|p| p < 100)
         || [driver, aura]
@@ -67,7 +134,11 @@ fn modifier(
         aura.effects().find_map(|e| e.amount_factor(hit, periodic))
     })? - 1.;
     let cap = u8::try_from(aura.max_stacks.unwrap_or(1)).map_err(|_| Error::Overflow)?;
-    if cap == 0 || !per_stack.is_finite() || per_stack <= 0. {
+    if !(1..=3).contains(&cap)
+        || ms > u64::from(Clock::FIXED) / 3000
+        || !per_stack.is_finite()
+        || per_stack <= 0.
+    {
         return Err(Error::Entry);
     }
     Ok(Some(Modifier {
@@ -134,12 +205,13 @@ impl Model {
 
 impl Auras {
     pub(super) fn periodic_age(self) -> u16 {
-        self.borne.age
+        debug_assert_eq!(self.borne.0 & Clock::FIXED, 0);
+        self.borne.age() as u16
     }
     pub(super) fn damage_stacks(self, action: Action) -> u8 {
         match action {
-            Action::Bloodthirst | Action::Bloodbath => self.scent.count,
-            Action::RagingBlow | Action::CrushingBlow => self.drink.count,
+            Action::Bloodthirst | Action::Bloodbath => self.scent.count(),
+            Action::RagingBlow | Action::CrushingBlow => self.drink.count(),
             _ => 0,
         }
     }
@@ -184,12 +256,12 @@ impl Terms {
     pub(super) fn bloodthirst(&self, a: Auras) -> f64 {
         1. + self
             .scent
-            .map_or(0., |m| m.per_stack * f64::from(a.scent.count))
+            .map_or(0., |m| m.per_stack * f64::from(a.scent.count()))
     }
     pub(super) fn raging_blow(&self, a: Auras) -> f64 {
         1. + self
             .drink
-            .map_or(0., |m| m.per_stack * f64::from(a.drink.count))
+            .map_or(0., |m| m.per_stack * f64::from(a.drink.count()))
     }
     /// Bloodborne refreshes after the hit. Read the updated lifetime
     /// on the ensuing open-left tick interval, including extended bleeds.
@@ -202,8 +274,14 @@ impl Terms {
         let Some(m) = self.borne else { return (0, 0.) };
         let end = if refresh {
             m.duration_us
+        } else if a.borne.count() == 0 {
+            0
+        } else if a.borne.0 & Clock::FIXED != 0 {
+            // The first inactive instant, for callers paying whole-us ticks.
+            m.duration_us.saturating_sub(u64::from(a.borne.age()) / 3)
         } else {
-            a.borne.remains(m.duration_us, elapsed)
+            m.duration_us
+                .saturating_sub(elapsed(u64::from(a.borne.age())))
         };
         (end, m.per_stack)
     }
@@ -219,42 +297,83 @@ impl Terms {
         let Some(m) = self.borne else { return (0, 0.) };
         let end = if refresh {
             3 * m.duration_us
+        } else if a.borne.count() == 0 {
+            0
         } else {
-            a.borne
-                .remains(3 * m.duration_us, |age| 3 * age * gcd_us / gcd_ms)
+            (3 * m.duration_us).saturating_sub(a.borne.age_thirds(gcd_us, gcd_ms))
         };
         (end, m.per_stack)
     }
 
     pub(super) fn advance(
         &self,
-        mut a: Auras,
+        a: Auras,
         action: Option<Action>,
         critical: bool,
         delta: Ms,
         elapsed: impl Fn(Ms) -> u64,
+    ) -> Result<Auras, Error> {
+        self.update(a, action, critical, |clock, duration| {
+            clock.lattice(duration, delta, &elapsed)
+        })
+    }
+
+    /// Hit at the start of this segment, followed by delta thirds of a
+    /// microsecond. Both background blood strikes have the same aura law.
+    pub(super) fn background(
+        &self,
+        a: Auras,
+        hit: bool,
+        crit: bool,
+        delta: u64,
+        gcd_us: u64,
+    ) -> Result<Auras, Error> {
+        self.advance_fixed(a, hit.then_some(Action::Bloodthirst), crit, delta, gcd_us)
+    }
+
+    /// A finite decision carries the real deadline from every earlier
+    /// segment. At a refresh, even at the stack limit, age restarts at zero.
+    pub(super) fn advance_fixed(
+        &self,
+        a: Auras,
+        action: Option<Action>,
+        critical: bool,
+        delta: u64,
+        gcd_us: u64,
+    ) -> Result<Auras, Error> {
+        self.update(a, action, critical, |clock, duration| {
+            Ok(clock.fixed(duration, delta, gcd_us))
+        })
+    }
+
+    fn update(
+        &self,
+        mut a: Auras,
+        action: Option<Action>,
+        critical: bool,
+        hold: impl Fn(Clock, u64) -> Result<Clock, Error>,
     ) -> Result<Auras, Error> {
         let strike = matches!(action, Some(Action::Bloodthirst | Action::Bloodbath));
         if let Some(m) = self.scent {
             if action == Some(Action::Rampage) {
                 a.scent.grant(m.cap);
             }
-            if strike && a.scent.count > 0 {
-                a.scent.spend()?;
+            if strike {
+                a.scent.spend();
             }
-            a.scent.hold(m.duration_us, delta, &elapsed)?;
+            a.scent = hold(a.scent, m.duration_us)?;
         }
         if let Some(m) = self.drink {
             if strike && critical {
                 a.drink.grant(m.cap);
             }
-            a.drink.hold(m.duration_us, delta, &elapsed)?;
+            a.drink = hold(a.drink, m.duration_us)?;
         }
         if let Some(m) = self.borne {
             if strike {
                 a.borne.grant(m.cap);
             }
-            a.borne.hold(m.duration_us, delta, elapsed)?;
+            a.borne = hold(a.borne, m.duration_us)?;
         }
         Ok(a)
     }
@@ -263,6 +382,88 @@ impl Terms {
 #[cfg(test)]
 mod tests {
     use super::{Action::*, *};
+
+    fn all() -> Terms {
+        let fury = Fury::new(&[(136447, 1), (136454, 1), (112270, 1), (136451, 1)]).unwrap();
+        Terms::new(&fury, 1_000_001).unwrap()
+    }
+
+    #[test]
+    fn fractional_background_crit_then_normal_decisions_keep_real_deadlines() {
+        let t = all();
+        let gcd = 1_000_001;
+        let refresh = t.background(Auras::default(), true, true, 1, gcd).unwrap();
+        assert_eq!(t.periodic_thirds(refresh, false, gcd, 1500).0, 23_999_999);
+        assert_eq!(t.periodic(refresh, false, |_| unreachable!()).0, 8_000_000);
+        let edge = t
+            .advance_fixed(refresh, Some(RagingBlow), false, 11_999_998, gcd)
+            .unwrap();
+        assert_eq!(t.raging_blow(edge), 1.1);
+        let expired = t.background(edge, false, false, 1, gcd).unwrap();
+        assert_eq!(t.raging_blow(expired), 1.);
+        let at = t
+            .advance_fixed(expired, None, false, 11_999_999, gcd)
+            .unwrap();
+        assert_eq!(t.periodic_thirds(at, false, gcd, 1500).0, 1);
+        assert_eq!(
+            t.background(at, false, false, 1, gcd).unwrap(),
+            Auras::default()
+        );
+        assert_eq!(
+            t.advance_fixed(at, Some(Bloodbath), true, 1, gcd).unwrap(),
+            refresh
+        );
+    }
+
+    #[test]
+    fn noncritical_background_refreshes_bloodborne_and_consumes_only_one_scent() {
+        let t = all();
+        let gcd = 1_000_001;
+        let mut a = Auras::default();
+        for _ in 0..2 {
+            a = t
+                .advance_fixed(a, Some(Rampage), false, 3 * gcd, gcd)
+                .unwrap();
+        }
+        assert_eq!(a.damage_stacks(Bloodbath), 2);
+        let hit = t.background(a, true, true, 11_999_999, gcd).unwrap();
+        assert_eq!(hit.damage_stacks(Bloodthirst), 1);
+        assert_eq!(hit.damage_stacks(RagingBlow), 1);
+        let ordinary = t.background(hit, true, false, 1, gcd).unwrap();
+        assert_eq!(ordinary.damage_stacks(Bloodbath), 0);
+        assert_eq!(ordinary.damage_stacks(CrushingBlow), 0);
+        assert_eq!(t.periodic_thirds(ordinary, false, gcd, 1500).0, 23_999_999);
+    }
+
+    #[test]
+    fn a_partitioned_wait_has_one_key_and_keeps_the_original_state_size() {
+        assert_eq!(
+            std::mem::size_of::<Auras>(),
+            3 * std::mem::size_of::<Stacks>()
+        );
+        let t = all();
+        let gcd = 1_000_001;
+        let start = Auras::default();
+        let lattice = t
+            .advance(start, Some(Bloodthirst), true, 500, |ms| {
+                (ms * gcd + 750) / 1500
+            })
+            .unwrap();
+        let split = t
+            .background(lattice, false, false, 3 * gcd + 2, gcd)
+            .unwrap();
+        let fixed = t.background(start, true, true, 4 * gcd + 2, gcd).unwrap();
+        assert_eq!(split, fixed);
+        let more = t.advance_fixed(split, None, false, gcd - 1, gcd).unwrap();
+        assert_eq!(
+            more,
+            t.background(start, true, true, 5 * gcd + 1, gcd).unwrap()
+        );
+        assert_eq!(
+            t.periodic_thirds(more, false, gcd, 1500).0,
+            24_000_000 - 5 * gcd - 1
+        );
+    }
     #[test]
     fn bloodborne_refreshes_on_either_strike_and_ignores_critical_outcome() {
         let fury = Fury::new(&[(112270, 1), (136451, 1)]).unwrap();
