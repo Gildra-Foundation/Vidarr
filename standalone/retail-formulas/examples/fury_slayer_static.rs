@@ -133,11 +133,28 @@ fn gear(armor: u32, override_ratings: bool) -> ItemStats {
 }
 
 fn main() {
-    let workers = std::env::args().nth(1).unwrap().parse().unwrap();
+    let mut args = std::env::args().skip(1);
+    let workers = args.next().unwrap().parse().unwrap();
+    // The follow-up on the largest residual never overwrites the original comparison.
+    let wild = match args.next().as_deref() {
+        None => false,
+        Some("wild") => true,
+        _ => panic!("expected WORKERS [wild]"),
+    };
+    assert!(args.next().is_none());
+    let groups = if wild { GROUPS * 4 } else { GROUPS };
     let profile = mid::speed_profile(1);
-    println!("race,case,armor,rating,seed,groups,seconds,entries,strength,effective_armor,dps,se,gain_pct,gain_se_pp,rampages");
+    print!("race,case,armor,rating,seed,groups,seconds,entries,strength,effective_armor,dps,se,gain_pct,gain_se_pp,rampages");
+    #[cfg(feature = "slayer-audit")]
+    if wild {
+        print!(",rage,auto,swings,wild_pct,blow,execute,rampage,rend");
+    }
+    println!();
     for (i, case) in cases(&profile.entries).into_iter().enumerate() {
-        let seed = 5400013 + i as u64;
+        if wild && case.name != "112224" {
+            continue;
+        }
+        let seed = if wild { 548033 } else { 5400013 + i as u64 };
         let build = Fury::new(&case.entries).unwrap();
         let items = [false, true].map(|hi| [gear(case.armor, hi)]);
         let inputs = items.each_ref().map(|gear| {
@@ -153,7 +170,7 @@ fn main() {
         for m in &mut models {
             m.set_variable_timing(SlayerTiming::M70).unwrap();
         }
-        let (f, g) = Horizon::compare(&models, US, seed, GROUPS, workers).unwrap();
+        let (f, g) = Horizon::compare(&models, US, seed, groups, workers).unwrap();
         let mut entries = case.entries;
         entries.sort_unstable();
         let label = entries
@@ -168,8 +185,8 @@ fn main() {
             } else {
                 (g[0].percent, g[0].standard_error_pp)
             };
-            println!(
-                "{},{},{},{},{seed},{GROUPS},150,{label},{},{},{},{},{gain},{se},{}",
+            print!(
+                "{},{},{},{},{seed},{groups},150,{label},{},{},{},{},{gain},{se},{}",
                 case.race,
                 case.name,
                 case.armor,
@@ -180,6 +197,25 @@ fn main() {
                 r.standard_error,
                 r.rampage_casts
             );
+            #[cfg(feature = "slayer-audit")]
+            if wild {
+                let t = US as f64 / 1e6;
+                let a = r.slayer_audit;
+                for value in [
+                    a.rage,
+                    a.white / t,
+                    a.swings,
+                    100. * a.wild / t,
+                    a.blow / t,
+                    a.execute / t + r.executioner_bonus_dps,
+                    a.rampage / t,
+                    r.rend_dps,
+                ] {
+                    assert!(value.is_finite() && value >= 0.);
+                    print!(",{value}");
+                }
+            }
+            println!();
         }
     }
 }
