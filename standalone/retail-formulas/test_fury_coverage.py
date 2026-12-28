@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from fury_coverage import DOCS, ROOT, render, tables
+import fury_profile_coverage as profiles
 
 
 class Inventory(unittest.TestCase):
@@ -432,6 +433,40 @@ class Inventory(unittest.TestCase):
                 check=True,
             )
             subprocess.run([probe], input=cases, text=True, check=True)
+            # Exercise the same native decoder as the three real inputs,
+            # including the selector and MID2's five separate Omnium runes.
+            subprocess.run(
+                [
+                    "rustc",
+                    "--edition=2021",
+                    "--extern",
+                    f"retail_formulas={library}",
+                    "examples/fury_profile_talents.rs",
+                    "-o",
+                    probe,
+                ],
+                cwd=ROOT,
+                check=True,
+            )
+            active = subprocess.check_output([probe], text=True)
+            records = profiles.inventory(self.tables, active)
+            self.assertEqual(profiles.PATH.read_bytes(), render(records))
+            counts = Counter((r["profile"], r["individual_admission"]) for r in records)
+            self.assertEqual(
+                counts,
+                {
+                    ("Elkardia", "admitted"): 37,
+                    ("Elkardia", "missing"): 33,
+                    ("MID1", "admitted"): 35,
+                    ("MID1", "missing"): 40,
+                    ("MID2", "admitted"): 35,
+                    ("MID2", "missing"): 40,
+                    ("MID2", "outside"): 5,
+                },
+            )
+            for invalid in ("MID1 134032 17", "Elkardia 117411 1", "MID1 112261 1"):
+                with self.assertRaises(ValueError):
+                    profiles.inventory(self.tables, active + invalid + "\n")
 
 
 # Each allowed entry must actually change one of the two predicted damages
