@@ -216,6 +216,32 @@ impl WeaponWindow {
         Ok(self)
     }
 
+    // Common support for the next pair of synchronized attacks, expressed
+    // in units of 1/bins microseconds. The support has width one period
+    // in those units. Its left endpoint carries no point mass.
+    fn bin_support(&self, phase: u8, bins: u8) -> Result<(u64, u64), Error> {
+        let period = self.hands[0].period;
+        let ticks = (period * 1e6).round() as u64;
+        if phase >= bins
+            || self.hands[1].period != period
+            || ticks == 0
+            || ticks > u64::MAX / u64::from(bins)
+        {
+            return Err(Error::Stats);
+        }
+        Ok((ticks, u64::from(bins - 1 - phase) * ticks))
+    }
+
+    /// Can an attack land before this cut? Uniform hand phases always
+    /// assign positive mass to a nonempty interval.
+    pub(super) fn can_swing(&self, end: u64, phase: u8, bins: u8) -> Result<bool, Error> {
+        if bins == 1 && phase == 0 {
+            return Ok(end > 0);
+        }
+        let (_, start) = self.bin_support(phase, bins)?;
+        Ok(end.checked_mul(u64::from(bins)).ok_or(Error::Overflow)? > start)
+    }
+
     /// Expected damage of both hands on [from, to), in microseconds from
     /// the row origin. Every piece uses the original phase and unchanged
     /// periods, even if its damage rates come from a different stack count.
@@ -235,18 +261,14 @@ impl WeaponWindow {
             (to - from) as f64 / 1e6
         } else {
             let period = self.hands[0].period;
-            let ticks = (period * 1e6).round() as u64;
+            let (ticks, start) = self.bin_support(phase, bins)?;
             let bins = u64::from(bins);
-            if self.hands[1].period != period || ticks == 0 || ticks > u64::MAX / bins {
-                return Err(Error::Stats);
-            }
             to.checked_mul(bins).ok_or(Error::Overflow)?;
             // Each complete period contributes one pair. In the remainder
             // the next pair is uniform over the bin counted from the right:
             // in units of 1/bins microseconds its support has width ticks.
             // Keep both integrals in integers until subtraction. Their sum
             // of whole and partial terms fits since to,ticks <= MAX / bins.
-            let start = (bins - 1 - u64::from(phase)) * ticks;
             let integral = |t: u64| {
                 let rem = t % ticks;
                 t - rem + (rem * bins).saturating_sub(start).min(ticks)
@@ -956,6 +978,17 @@ mod phase_tests {
     #[test]
     fn damage_between_integrates_exact_bin_edges_and_checks_bounds() {
         let w = synced();
+        for bins in [1, 2, 4, 7, 24, 48, 255] {
+            for phase in 0..bins {
+                let start = 3_600_000 * u64::from(bins - 1 - phase) / u64::from(bins);
+                for end in [0, start, start + 1, 7_200_001] {
+                    assert_eq!(
+                        w.can_swing(end, phase, bins).unwrap(),
+                        w.damage_between(0, end, false, phase, bins).unwrap() > 0.
+                    );
+                }
+            }
+        }
         // Phase 1/4 puts the first pair uniformly in [1.8, 2.7) seconds.
         let at = |from, to| w.damage_between(from, to, false, 1, 4).unwrap();
         assert_eq!(at(0, 1_800_000), 0.);

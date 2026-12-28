@@ -196,11 +196,27 @@ impl<'a> Frame<'a> {
             lightning: 0.,
             autos: 0.,
         };
+        let end = (length + 1) / 3;
+        let can_swing = original
+            .autos
+            .can_swing(end, s.weapon_phase, original.weapon_bins)?;
+        let mut last = None;
         for e in effects.into_iter().filter(|e| e.probability > 0.) {
             let p = e.probability;
             hit.direct += p * e.damage * factor;
             hit.lightning += p * e.lightning_damage;
-            let normal = self.swings(s, length, e.enrage, s.storm.0.into())?;
+            if !can_swing {
+                continue;
+            }
+            // Outcomes often differ in their bolt count or crit flag but
+            // share the same two intervals for auto damage. Keep the
+            // probability accumulation order and integrate each cut once.
+            let cut = e.enrage.min(end);
+            if !matches!(last, Some((t, _, _)) if t == cut) {
+                last = Some((cut, self.swings(s, length, cut, s.storm.0.into())?, None));
+            }
+            let (_, normal, started) = last.as_mut().unwrap();
+            let normal = *normal;
             let start = match e.bolts {
                 0 => 0.,
                 1 => q,
@@ -208,7 +224,14 @@ impl<'a> Frame<'a> {
                 _ => return Err(Error::Entry.into()),
             };
             let adjusted = if start > 0. {
-                let up = self.swings(s, length, e.enrage, length)?;
+                let up = match *started {
+                    Some(up) => up,
+                    None => {
+                        let up = self.swings(s, length, cut, length)?;
+                        *started = Some(up);
+                        up
+                    }
+                };
                 normal + start * (up - normal)
             } else {
                 normal
