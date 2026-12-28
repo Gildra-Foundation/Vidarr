@@ -2,8 +2,8 @@
 
 Run all predictions before the independent all-build reference. --match adds
 all-build trials on the same confirmation streams. --check reads files only.
-Use --unhinged for the ten-build Unhinged and Opportunist study, including
-when matching or reading that study's archive.
+Use --unhinged for ten fixed-speed builds or --haste for sixteen builds
+on the variable clock. Pass the same flag when reading the archive.
 """
 
 import argparse
@@ -15,16 +15,18 @@ from statistics import mean, median
 from tempfile import TemporaryDirectory
 from typing import NamedTuple
 
-from measure_fury_slayer_horizon import BLADE_OMIT, PROFILES, ids
+from measure_fury_slayer_horizon import BLADE_OMIT, HASTE, PROFILES, ids
 from measure_fury_storm_horizon import read, require
 from measure_fury_storm_wounds import following_seed
 from measure_hybrid_scaling import PARAMS, measure
 
 CONTROLS = tuple(map(str, (*BLADE_OMIT, 117406)))
 UNHINGED_CONTROLS = (*CONTROLS, "136074", "123770")
+HASTE_CONTROLS = (*UNHINGED_CONTROLS, *map(str, HASTE), ",".join(map(str, HASTE)))
 SEEDS = (511307, 616393, 717427, 818471, 919511)
 REFERENCE_SEED = 1309331
 SCREEN, VERIFY, REFERENCE = 512, 4096, 32768
+HASTE_REFERENCE = 16384
 FIELDS = (
     "omit entries seed count dps se gain_pct gain_se_pp paired_dps rank contender reap_dps"
 ).split()
@@ -47,13 +49,13 @@ class Trial(NamedTuple):
         return ("reference",) if self.trial == "reference" else ("screen", "verify")
 
 
-def schedule(matched=False):
+def schedule(matched=False, haste=False):
     # following_seed advances only the high word. Different low words
     # keep the distinct trials and the all-build reference disjoint.
     require(
         len({s % 2**32 for s in (*SEEDS, REFERENCE_SEED)}) == len(SEEDS) + 1, "seeds"
     )
-    for i, seed in enumerate(SEEDS, 1):
+    for i, seed in enumerate(SEEDS[:3] if haste else SEEDS, 1):
         if matched:
             seed = following_seed(seed, SCREEN)
         for profile in PROFILES:
@@ -78,14 +80,16 @@ def check_unhinged(x, label, tag):
         require(crits <= bt + bb + 1e-8, tag)
 
 
-def standings(data, labels, seed, count, top, key, unhinged=False):
+def standings(data, labels, seed, count, top, key, unhinged=False, haste=False):
     reader = csv.DictReader(data.decode().splitlines(), delimiter="\t")
-    fields = FIELDS + EXTRA if unhinged else FIELDS
+    fields = FIELDS + EXTRA if unhinged or haste else FIELDS
     require(reader.fieldnames == fields, key)
     rows = {}
     for row, label in zip(reader, labels, strict=True):
         tag = key, label
-        entries = (70 if unhinged else 68) - (len(ids(label)) if label != "0" else 0)
+        entries = (75 if haste else 70 if unhinged else 68) - (
+            len(ids(label)) if label != "0" else 0
+        )
         require(None not in row and None not in row.values(), tag)
         require(
             tuple(row.values())[:4] == (label, str(entries), str(seed), str(count)), tag
@@ -95,7 +99,7 @@ def standings(data, labels, seed, count, top, key, unhinged=False):
         require(x["dps"] > 0 and x["se"] >= 0 and x["gain_se_pp"] >= 0, tag)
         require(0 <= x["reap_dps"] <= x["dps"], tag)
         require((x["reap_dps"] == 0) == (label in ("117406", "117385")), tag)
-        if unhinged:
+        if unhinged or haste:
             check_unhinged(x, label, tag)
         if label == "0":
             require(x["gain_pct"] == x["gain_se_pp"] == 0, tag)
@@ -117,13 +121,24 @@ def standings(data, labels, seed, count, top, key, unhinged=False):
     return rows
 
 
-def validate(c, payload, matched=False, unhinged=False):
-    controls = UNHINGED_CONTROLS if unhinged else CONTROLS
+def validate(c, payload, matched=False, unhinged=False, haste=False):
+    controls = HASTE_CONTROLS if haste else UNHINGED_CONTROLS if unhinged else CONTROLS
     if matched:
-        return standings(payload[0], controls, c.seed, VERIFY, 1, c, unhinged)
+        return standings(payload[0], controls, c.seed, VERIFY, 1, c, unhinged, haste)
     if c.trial == "reference":
-        return standings(payload[0], controls, c.seed, REFERENCE, 1, c, unhinged)
-    screen = standings(payload[0], controls, c.seed, SCREEN, 5, (c, "screen"), unhinged)
+        return standings(
+            payload[0],
+            controls,
+            c.seed,
+            HASTE_REFERENCE if haste else REFERENCE,
+            1,
+            c,
+            unhinged,
+            haste,
+        )
+    screen = standings(
+        payload[0], controls, c.seed, SCREEN, 5, (c, "screen"), unhinged, haste
+    )
     # Include the equipped base for matched gains even if it missed the cut.
     selected = [k for k in controls if k == "0" or screen[k]["contender"]]
     verify = standings(
@@ -134,6 +149,7 @@ def validate(c, payload, matched=False, unhinged=False):
         1,
         (c, "verify"),
         unhinged,
+        haste,
     )
     return screen, verify
 
@@ -143,33 +159,35 @@ def paths(folder, matched):
     return folder / f"{prefix}forecasts.tsv", folder / f"{prefix}measurements.csv"
 
 
-def run(binary, folder, matched=False, unhinged=False):
+def run(binary, folder, matched=False, unhinged=False, haste=False):
     binary = binary.resolve(strict=True)
     folder = folder.resolve()
     if matched:
-        load(folder, unhinged=unhinged)
+        load(folder, unhinged=unhinged, haste=haste)
     else:
         folder.mkdir(parents=True, exist_ok=False)
     results, timings = paths(folder, matched)
     with results.open("xb") as forecasts, timings.open("x", newline="") as times:
-        header = UNHINGED_HEADER if unhinged else HEADER
+        header = UNHINGED_HEADER if unhinged or haste else HEADER
         forecasts.write(PREFIX + header)
         writer = csv.writer(times, lineterminator="\n")
         writer.writerow(META)
-        for c in schedule(matched):
+        for c in schedule(matched, haste):
             stages = c.stages(matched)
             with TemporaryDirectory(dir=folder) as tmp:
                 dest = Path(tmp) / "results"
                 cmd = [binary, c.profile, str(c.seed), str(c.workers), dest]
                 if len(stages) == 1:
                     cmd.append(stages[0])
-                if unhinged:
+                if haste:
+                    cmd.append("haste")
+                elif unhinged:
                     cmd.append("unhinged")
                 stdout, perf = measure(cmd)
                 files = [dest / f"{stage}.tsv" for stage in stages]
                 require(not stdout and set(dest.iterdir()) == set(files), c)
                 payload = [path.read_bytes() for path in files]
-            validate(c, payload, matched, unhinged)
+            validate(c, payload, matched, unhinged, haste)
             for stage, data in zip(stages, payload, strict=True):
                 require(data.startswith(header) and data.endswith(b"\n"), c)
                 prefix = f"{c.profile}\t{c.trial}\t{stage}\t".encode()
@@ -182,7 +200,7 @@ def run(binary, folder, matched=False, unhinged=False):
             print(*c, perf["wall_s"], flush=True)
 
 
-def summarize(profile, trials, ref, costs):
+def summarize(profile, trials, ref, costs, haste=False):
     winner = min(ref, key=lambda k: ref[k]["rank"])
     possible = {k for k, x in ref.items() if x["contender"]}
     print(profile, "reference order", sorted(ref, key=lambda k: ref[k]["rank"]))
@@ -216,7 +234,7 @@ def summarize(profile, trials, ref, costs):
         "all candidates at confirmation budget",
         VERIFY * len(ref),
         "reference groups",
-        REFERENCE * len(ref),
+        (HASTE_REFERENCE if haste else REFERENCE) * len(ref),
     )
     for index, stage in enumerate(("screen", "verify")):
         dps, gains, errors = [], [], []
@@ -273,9 +291,9 @@ def summarize(profile, trials, ref, costs):
     return counts
 
 
-def load(folder, matched=False, unhinged=False):
+def load(folder, matched=False, unhinged=False, haste=False):
     forecasts, timings = paths(folder, matched)
-    header = UNHINGED_HEADER if unhinged else HEADER
+    header = UNHINGED_HEADER if unhinged or haste else HEADER
     blocks = {}
     with forecasts.open("rb") as stream:
         require(stream.readline() == PREFIX + header, "forecast header")
@@ -285,14 +303,14 @@ def load(folder, matched=False, unhinged=False):
             blocks.setdefault(key, bytearray(header)).extend(row)
     expected = [
         (c.profile, c.trial, stage)
-        for c in schedule(matched)
+        for c in schedule(matched, haste)
         for stage in c.stages(matched)
     ]
     require(list(blocks) == expected, "stage coverage")
     times = read(timings, META)
     results, hashes = {}, {}
     costs = {p: {"parallel": [], "serial": [], "reference": []} for p in PROFILES}
-    for c, timing in zip(schedule(matched), times, strict=True):
+    for c, timing in zip(schedule(matched, haste), times, strict=True):
         require(tuple(timing.values())[:4] == tuple(map(str, c)), c)
         wall, user, system, rss = (float(timing[k]) for k in PARAMS)
         require(
@@ -308,15 +326,15 @@ def load(folder, matched=False, unhinged=False):
         require(
             hashes.setdefault((c.profile, c.seed), digest) == digest, ("workers", c)
         )
-        results[c.profile, c.trial] = validate(c, payload, matched, unhinged)
+        results[c.profile, c.trial] = validate(c, payload, matched, unhinged, haste)
     return results, costs
 
 
-def compare_full(folder, results, costs, unhinged=False):
-    full, times = load(folder, matched=True, unhinged=unhinged)
+def compare_full(folder, results, costs, unhinged=False, haste=False):
+    full, times = load(folder, matched=True, unhinged=unhinged, haste=haste)
     for profile in PROFILES:
         wins = 0
-        for i in range(1, len(SEEDS) + 1):
+        for i in range(1, len(costs[profile]["parallel"]) + 1):
             key = profile, str(i)
             _, verify = results[key]
             all_rows = full[key]
@@ -329,7 +347,13 @@ def compare_full(folder, results, costs, unhinged=False):
             wins += winner == pick
             if winner != pick:
                 print(*key, "matched full winner", winner, "verified pick", pick)
-        print(profile, "matched full winner agreements", wins, "of", len(SEEDS))
+        print(
+            profile,
+            "matched full winner agreements",
+            wins,
+            "of",
+            len(costs[profile]["parallel"]),
+        )
         for j, metric in enumerate(("wall", "CPU")):
             a = [t[j] for t in times[profile]["parallel"]]
             b = [t[j] for t in costs[profile]["parallel"]]
@@ -344,25 +368,30 @@ def compare_full(folder, results, costs, unhinged=False):
             )
 
 
-def check(folder, unhinged=False):
-    results, costs = load(folder, unhinged=unhinged)
+def check(folder, unhinged=False, haste=False):
+    results, costs = load(folder, unhinged=unhinged, haste=haste)
     total = []
     for profile in PROFILES:
-        trials = [results[profile, str(i)] for i in range(1, len(SEEDS) + 1)]
+        trials = [
+            results[profile, str(i)]
+            for i in range(1, len(costs[profile]["parallel"]) + 1)
+        ]
         total.append(
-            summarize(profile, trials, results[profile, "reference"], costs[profile])
+            summarize(
+                profile, trials, results[profile, "reference"], costs[profile], haste
+            )
         )
     print(
         "Combined counts",
         tuple(map(sum, zip(*total))),
         "of",
-        len(SEEDS) * len(PROFILES),
+        sum(len(v["parallel"]) for v in costs.values()),
     )
     print(
         "Trials share one reference per profile. The 2 SE bands describe sampling uncertainty only."
     )
     if any(path.exists() for path in paths(folder, True)):
-        compare_full(folder, results, costs, unhinged)
+        compare_full(folder, results, costs, unhinged, haste)
 
 
 if __name__ == "__main__":
@@ -371,14 +400,24 @@ if __name__ == "__main__":
     mode.add_argument("--run", type=Path, nargs=2, metavar=("BINARY", "NEW_DIR"))
     mode.add_argument("--match", type=Path, nargs=2, metavar=("BINARY", "EXISTING_DIR"))
     mode.add_argument("--check", type=Path, metavar="DIR")
-    parser.add_argument(
+    series = parser.add_mutually_exclusive_group()
+    series.add_argument(
+        "--haste",
+        action="store_true",
+        help="use the 75-entry profile and 15 controls on the variable clock",
+    )
+    series.add_argument(
         "--unhinged",
         action="store_true",
         help="use ten builds with Unhinged and Opportunist",
     )
     args = parser.parse_args()
     if args.run:
-        run(*args.run, unhinged=args.unhinged)
+        run(*args.run, unhinged=args.unhinged, haste=args.haste)
     if args.match:
-        run(*args.match, matched=True, unhinged=args.unhinged)
-    check(args.check or (args.run or args.match)[1], unhinged=args.unhinged)
+        run(*args.match, matched=True, unhinged=args.unhinged, haste=args.haste)
+    check(
+        args.check or (args.run or args.match)[1],
+        unhinged=args.unhinged,
+        haste=args.haste,
+    )

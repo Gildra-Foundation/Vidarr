@@ -1,4 +1,4 @@
-//! MID1|MID2 SEED WORKERS NEW_DIR [reference|full] [unhinged]
+//! MID1|MID2 SEED WORKERS NEW_DIR [reference|full] [unhinged|haste]
 //! With neither stage argument, persist the shortlist before rechecking it.
 //! The separate reference command never opens the earlier prediction.
 #[allow(dead_code)]
@@ -58,7 +58,8 @@ fn save(
 
 fn main() -> std::io::Result<()> {
     let mut args: Vec<_> = std::env::args().skip(1).collect();
-    let unhinged = args.len() > 4 && args.last().is_some_and(|s| s == "unhinged");
+    let haste = args.len() > 4 && args.last().is_some_and(|s| s == "haste");
+    let unhinged = haste || (args.len() > 4 && args.last().is_some_and(|s| s == "unhinged"));
     if unhinged {
         args.pop();
     }
@@ -74,19 +75,28 @@ fn main() -> std::io::Result<()> {
     let workers = args[2].parse().unwrap();
     let dir = Path::new(&args[3]);
     fs::create_dir(dir)?;
-    let profiles = mid::reap_controls(profile, unhinged);
+    let profiles = if haste {
+        mid::speed_controls(profile)
+    } else {
+        mid::reap_controls(profile, unhinged)
+    };
     let inputs = profiles
         .iter()
         .map(mid::Profile::candidate)
         .collect::<Vec<_>>();
-    let models = Horizon::prepare_slayer_charge(&inputs, workers).unwrap();
+    let models = if haste {
+        Horizon::prepare_slayer_variable_charge(&inputs, workers)
+    } else {
+        Horizon::prepare_slayer_charge(&inputs, workers)
+    }
+    .unwrap();
     if args.len() == 5 {
         // Compare equal precision on every retained row using the exact
         // same confirmation blocks. Reference uses a separate larger range.
         let (file, count) = if args[4] == "full" {
             ("full.tsv", 4096)
         } else {
-            ("reference.tsv", 32768)
+            ("reference.tsv", if haste { 16384 } else { 32768 })
         };
         let reference = Horizon::screen(&models, 120_000_000, seed, count, workers, 1, 2.).unwrap();
         return save(&dir.join(file), reference.ranking(), &profiles, unhinged);

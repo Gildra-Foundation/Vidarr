@@ -7,23 +7,29 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+import measure_fury_slayer_horizon as horizon
 import measure_fury_slayer_verify as study
 
 
-def payload(labels, seed, count, top, unhinged=False):
-    data = bytearray(study.UNHINGED_HEADER if unhinged else study.HEADER)
+def payload(labels, seed, count, top, unhinged=False, haste=False):
+    data = bytearray(study.UNHINGED_HEADER if unhinged or haste else study.HEADER)
+    controls = (
+        study.HASTE_CONTROLS
+        if haste
+        else study.UNHINGED_CONTROLS if unhinged else study.CONTROLS
+    )
     for i, label in enumerate(labels):
         # The equipped baseline is last. Keep gains fixed across shortlists.
-        gain = (study.UNHINGED_CONTROLS if unhinged else study.CONTROLS).index(label)
+        gain = controls.index(label)
         rank = len(labels) if not i else len(labels) - i
         dps = 100 + gain
-        entries = (70 if unhinged else 68) - (
+        entries = (75 if haste else 70 if unhinged else 68) - (
             len(study.ids(label)) if label != "0" else 0
         )
         contender = int(rank <= top)
         reap = 0 if label in ("117406", "117385") else 1
         extra = ""
-        if unhinged:
+        if unhinged or haste:
             values = (
                 (0,) * 5 if label in ("112284,117383", "136074") else (5, 1.5, 3, 2, 20)
             )
@@ -90,22 +96,60 @@ class Verify(unittest.TestCase):
         controls = study.UNHINGED_CONTROLS
         self.assertEqual(controls, (*study.CONTROLS, "136074", "123770"))
 
+        self.check_round_trip(controls, "unhinged", 32768)
+
+    def test_haste_schedule_preserves_each_omission_and_the_joint_control(self):
+        controls = study.HASTE_CONTROLS
+        self.assertEqual(
+            controls,
+            (
+                *study.UNHINGED_CONTROLS,
+                "112224",
+                "112267",
+                "112275",
+                "136076",
+                "136449",
+                "112224,112267,112275,136076,136449",
+            ),
+        )
+        long = list(study.schedule(haste=True))
+        self.assertEqual(
+            [x.trial for x in long if x.profile == "MID1"],
+            ["1", "2", "3", "serial", "reference"],
+        )
+        self.assertEqual(len(list(study.schedule(matched=True, haste=True))), 6)
+        self.check_round_trip(controls, "haste", 16384)
+        ref = long[-1]
+        data = payload(controls, ref.seed, 16384, 1, haste=True)
+        for malformed in (
+            data.replace(b"0\t75\t", b"0\t70\t", 1),
+            data.replace(b"\t70\t", b"\t74\t"),
+            payload(controls, ref.seed, 32768, 1, haste=True),
+        ):
+            with self.assertRaises(ValueError):
+                study.validate(ref, [malformed], haste=True)
+
+    def check_round_trip(self, controls, flag, reference):
+        mode = {flag: True}
+
         def fake_measure(cmd):
             _, _, seed, _, dest, *suffix = cmd
-            self.assertEqual(suffix.pop(), "unhinged")
+            self.assertEqual(suffix.pop(), flag)
             seed = int(seed)
             dest.mkdir()
             if suffix:
                 [stage] = suffix
-                count = {"reference": 32768, "full": 4096}[stage]
+                count = {"reference": reference, "full": 4096}[stage]
                 (dest / f"{stage}.tsv").write_bytes(
-                    payload(controls, seed, count, 1, True)
+                    payload(controls, seed, count, 1, **mode)
                 )
             else:
-                (dest / "screen.tsv").write_bytes(payload(controls, seed, 512, 5, True))
+                (dest / "screen.tsv").write_bytes(
+                    payload(controls, seed, 512, 5, **mode)
+                )
                 selected = ("0", *controls[-5:])
                 (dest / "verify.tsv").write_bytes(
-                    payload(selected, study.following_seed(seed, 512), 4096, 1, True)
+                    payload(selected, study.following_seed(seed, 512), 4096, 1, **mode)
                 )
             return b"", dict.fromkeys(study.PARAMS, 1)
 
@@ -113,12 +157,61 @@ class Verify(unittest.TestCase):
             study, "measure", fake_measure
         ), redirect_stdout(StringIO()):
             folder = Path(tmp) / "results"
-            study.run(Path(__file__), folder, unhinged=True)
+            study.run(Path(__file__), folder, **mode)
             with self.assertRaises(ValueError):
                 study.run(Path(__file__), folder, matched=True)
-            study.run(Path(__file__), folder, matched=True, unhinged=True)
-            study.check(folder, unhinged=True)
-            rows, _ = study.load(folder, unhinged=True)
+            study.run(Path(__file__), folder, matched=True, **mode)
+            study.check(folder, **mode)
+            rows, _ = study.load(folder, **mode)
             ref = rows[self.trial.profile, "reference"]
             self.assertEqual(ref["136074"]["unhinged_rage"], 0)
             self.assertEqual(ref["123770"]["unhinged_bt"], 1.5)
+
+    def test_variable_horizon_uses_actual_odd_contacts_and_all_75_entries(self):
+        c = next(horizon.cases(haste=True))
+        self.assertEqual((c.mode, c.budget, c.seed), ("exact", 150000, 0))
+        active = sorted(horizon.BLADE_REQUIRED | horizon.BLADE_EXCLUDED)
+        active = list(range(1, 76 - len(active))) + active
+        fields = horizon.CONTACT_FIELDS
+        row = dict.fromkeys(fields, 0)
+        row.update(zip(fields[:8], (*c.args, 50000, 0, 75)))
+        row.update(
+            included=",".join(map(str, active)),
+            omitted="",
+            omnium="",
+            status="ok",
+            dps=5000,
+            reck_casts=1,
+            reck_seconds=4,
+            decisions=5,
+            work=123,
+            bladestorm_casts=1,
+            bladestorm_ticks=5.5,
+            bladestorm_rage=41.25,
+            bladestorm_dps=500,
+            unhinged_dps=100,
+            unhinged_bb=2.5,
+            unhinged_crits=1.5,
+            unhinged_rage=25,
+            gushing_applications=1.5,
+        )
+
+        def parse(**changes):
+            data = (
+                "\t".join(fields)
+                + "\n"
+                + "\t".join(map(str, (row | changes).values()))
+                + "\n"
+            ).encode()
+            return horizon.validate(c, data, {}, haste=True)
+
+        self.assertEqual(parse()[0]["unhinged_bb"], 2.5)
+        for bad in (
+            dict(unhinged_bb=3.0),
+            dict(unhinged_bb=1.0),
+            dict(omitted="112267"),
+            dict(entries=70),
+            dict(unhinged_crits=2),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                parse(**bad)

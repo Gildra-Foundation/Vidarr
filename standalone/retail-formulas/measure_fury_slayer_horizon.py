@@ -18,6 +18,8 @@ OMIT = (0, 117385, 134032, 136735, 112271, 137472)
 BLADE_OMIT = (0, "112284,117383", 117383, 117385, 117417, 117407, "112198,118850")
 BLADE_REQUIRED = {112198, 112284, 117383, 117385, 117407, 117417, 118850}
 BLADE_EXCLUDED = {112224, 112267, 112275, 117406, 123770, 136074, 136076, 136449}
+HASTE = (112224, 112267, 112275, 136076, 136449)
+HASTE_US = 4_000_000
 SHORT_US, LONG_US = 6_000_000, 120_000_000
 CAP, SHORT, FAST, REFERENCE = 150_000, 32_768, 4096, 32_768
 SEED, REPEATS, WORKERS = 1, 3, 4
@@ -62,13 +64,14 @@ class Case(NamedTuple):
         return self.profile, self.mode, self.duration_us, self.budget, self.seed
 
 
-def cases(unhinged=False):
-    if unhinged:
+def cases(unhinged=False, haste=False):
+    if unhinged or haste:
+        duration = HASTE_US if haste else SHORT_US
         # Long rankings are measured separately with fury_slayer_verify.
         for p in PROFILES:
             for i in range(1, REPEATS + 1):
-                yield Case(p, "exact", "exact", SHORT_US, CAP, 0, repeat=i)
-                yield Case(p, "short", "fixed", SHORT_US, SHORT, 48017, repeat=i)
+                yield Case(p, "exact", "exact", duration, CAP, 0, repeat=i)
+                yield Case(p, "short", "fixed", duration, SHORT, 48017, repeat=i)
             yield Case(p, "cap", "exact", LONG_US, CAP, 0)
         return
     # Reserve distinct blocks of the Rust stream for each sampled series.
@@ -91,16 +94,18 @@ def archive(data):
     return data.replace(b"\t\n", b'\t""\n')
 
 
-def run(binary, folder, blade=False, unhinged=False):
+def run(binary, folder, blade=False, unhinged=False, haste=False):
     binary = binary.resolve(strict=True)
     folder.mkdir(parents=True, exist_ok=False)
     frozen = {}
     with (folder / "measurements.csv").open("x", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(META)
-        for c in cases(unhinged):
+        for c in cases(unhinged, haste):
             command = [binary, *map(str, (*c.args, c.workers))]
-            if unhinged:
+            if haste:
+                command.append("haste")
+            elif unhinged:
                 command.append("unhinged")
             elif blade:
                 command.append("blade")
@@ -130,7 +135,7 @@ def ids(text):
     return set(values)
 
 
-def blade_metrics(c, x, omit):
+def blade_metrics(c, x, omit, haste=False):
     label = c.file, omit
     tol = 1e-8
     seconds = c.duration_us / 1e6
@@ -140,7 +145,9 @@ def blade_metrics(c, x, omit):
     # Each cast has an immediate pair and four more intervals, plus up to
     # three from Demise. A horizon can truncate the last cast or projectile.
     require(spent <= 3 * casts + tol, label)
-    require(casts - tol <= ticks <= 5 * casts + spent + tol, label)
+    require(casts <= ticks + tol, label)
+    if not haste:
+        require(ticks <= 5 * casts + spent + tol, label)
     require(bolts <= casts + tol, label)
     require(x["blade_cdr_seconds"] <= 25 * x["execute_casts"] + tol, label)
     if omit == "112284,117383":
@@ -164,7 +171,7 @@ def blade_metrics(c, x, omit):
         require(5 * ticks - tol <= x["bladestorm_rage"] <= 7.5 * ticks + tol, label)
 
 
-def metrics(c, row, omit, base, blade=False, unhinged=False):
+def metrics(c, row, omit, base, blade=False, unhinged=False, haste=False):
     label = c.file, omit
     fields = CONTACT_FIELDS if unhinged else BLADE_FIELDS if blade else FIELDS
     x = {k: float(row[k]) for k in fields[12:]}
@@ -183,7 +190,7 @@ def metrics(c, row, omit, base, blade=False, unhinged=False):
         "rend_dps",
     )
     if blade:
-        blade_metrics(c, x, omit)
+        blade_metrics(c, x, omit, haste)
         if omit == 117383:
             # At one target Culling Cyclone changes only the spin component.
             delta = 0.2 * x["bladestorm_dps"]
@@ -200,7 +207,18 @@ def metrics(c, row, omit, base, blade=False, unhinged=False):
             for k in x.keys() - changed:
                 require(isclose(base[k], x[k], abs_tol=tol), (label, k))
         parts += ("bladestorm_dps", "bolt_dps")
-    if unhinged:
+    if haste:
+        # A speed change inside Bladestorm may alter the number of pairs.
+        # The instant pair is even. Each cast can end with at most one
+        # more even than odd contact, also when the horizon clips a cast.
+        odd = x["unhinged_bb"] + x["unhinged_bt"]
+        unmatched = x["bladestorm_ticks"] - 2 * odd
+        require(-tol <= unmatched <= x["bladestorm_casts"] + tol, label)
+        require(0 < odd and x["unhinged_crits"] <= odd + tol, label)
+        require(x["unhinged_dps"] > 0 and x["unhinged_rage"] > 0, label)
+        require(x["unhinged_crits"] <= x["gushing_applications"] + tol, label)
+        parts += ("unhinged_dps",)
+    elif unhinged:
         # Both extra hits on this specific six-second opening land
         # under Reckless Abandon. No other blood attack occurs.
         require(isclose(x["unhinged_bb"], 2.0) and x["unhinged_bt"] == 0, label)
@@ -219,11 +237,10 @@ def metrics(c, row, omit, base, blade=False, unhinged=False):
     # Each Gushing Wound comes from Bloodthirst/Bloodbath and each Rend
     # from Whirlwind. Neither overlaps the counted casts above on this list.
     applications = x["gushing_applications"] + x["rend_applications"]
-    if unhinged:
+    if unhinged or haste:
         applications -= x["unhinged_crits"]
-    require(
-        x["decisions"] + tol >= max(1, casts + applications, x["slayer_hits"]), label
-    )
+    foreground = x["slayer_hits"] - x.get("unhinged_bt", 0.0)
+    require(x["decisions"] + tol >= max(1, casts + applications, foreground), label)
     require(x["demise_grants"] <= x["slayer_hits"] + tol, label)
     if omit == 117385:
         require(x["demise_grants"] == 0, label)
@@ -254,7 +271,9 @@ def metrics(c, row, omit, base, blade=False, unhinged=False):
     return x
 
 
-def validate(c, data, builds, blade=False, unhinged=False):
+def validate(c, data, builds, blade=False, unhinged=False, haste=False):
+    unhinged = unhinged or haste
+    blade = blade or unhinged
     fields = CONTACT_FIELDS if unhinged else BLADE_FIELDS if blade else FIELDS
     controls = BLADE_OMIT if blade else OMIT
     reader = csv.DictReader(data.decode().splitlines(), delimiter="\t")
@@ -269,7 +288,7 @@ def validate(c, data, builds, blade=False, unhinged=False):
             *c.args,
             delay,
             omit,
-            (70 if unhinged else 67 if blade else 63) - len(removed),
+            (75 if haste else 70 if unhinged else 67 if blade else 63) - len(removed),
         )
         require(tuple(row.values())[:8] == tuple(map(str, expected)), label)
         active, excluded, runes = (ids(row[k]) for k in fields[8:11])
@@ -282,7 +301,7 @@ def validate(c, data, builds, blade=False, unhinged=False):
         active.update(removed)
         excluded.difference_update(removed)
         if blade:
-            extra = CONTACTS if unhinged else set()
+            extra = CONTACTS | set(HASTE) if haste else CONTACTS if unhinged else set()
             require(
                 BLADE_REQUIRED | extra <= active and excluded == BLADE_EXCLUDED - extra,
                 label,
@@ -297,11 +316,11 @@ def validate(c, data, builds, blade=False, unhinged=False):
             )
         else:
             require(row["status"] == "ok", label)
-            rows[omit] = metrics(c, row, omit, rows.get(0), blade, unhinged)
+            rows[omit] = metrics(c, row, omit, rows.get(0), blade, unhinged, haste)
     return rows
 
 
-def summarize(results, costs):
+def summarize(results, costs, haste=False):
     walls = {}
     for key, times in costs.items():
         wall, cpu, rss = zip(*times)
@@ -337,7 +356,9 @@ def summarize(results, costs):
             CAP,
         )
         if (p, "fast") not in results:
-            require(z <= 4 and isclose(exact["unhinged_dps"], short["unhinged_dps"]), p)
+            require(z <= 4, p)
+            if not haste:
+                require(isclose(exact["unhinged_dps"], short["unhinged_dps"]), p)
             continue
         fast, ref = (results[p, s] for s in ("fast", "reference"))
         print(
@@ -370,9 +391,9 @@ def summarize(results, costs):
     print("Maximum short disagreement in SE units", max(short_errors))
 
 
-def check(folder, blade=False, unhinged=False):
-    blade = blade or unhinged
-    schedule = list(cases(unhinged))
+def check(folder, blade=False, unhinged=False, haste=False):
+    blade = blade or unhinged or haste
+    schedule = list(cases(unhinged, haste))
     require(
         {p.name for p in folder.glob("*.tsv")} == {c.file for c in schedule}, "coverage"
     )
@@ -395,13 +416,13 @@ def check(folder, blade=False, unhinged=False):
         require(sha256(data).hexdigest() == timing["sha256"], c)
         key = c.profile, c.series
         if key not in results:
-            results[key] = validate(c, data, builds, blade, unhinged)
+            results[key] = validate(c, data, builds, blade, unhinged, haste)
     if blade:
         # Both supplied MID inputs encode the same talents, but differ in
         # gear and Omnium runes. Compare the restored base after every omission.
         require(builds["MID1"][:2] == builds["MID2"][:2], "MID talent selections")
     print(len(records), "processes verified")
-    summarize(results, costs)
+    summarize(results, costs, haste)
     return results, costs
 
 
@@ -445,6 +466,11 @@ if __name__ == "__main__":
     action.add_argument("--compare", nargs=2, type=Path, metavar=("SEPARATE", "SHARED"))
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
+        "--haste",
+        action="store_true",
+        help="compare the 75-entry variable clock to exact propagation and test the long cap",
+    )
+    mode.add_argument(
         "--unhinged",
         action="store_true",
         help="compare six-second 70-entry forecasts and test the long exact cap",
@@ -460,10 +486,10 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     if args.run:
-        run(args.binary, args.run, args.blade, args.unhinged)
+        run(args.binary, args.run, args.blade, args.unhinged, args.haste)
     if args.compare:
-        if args.unhinged:
+        if args.unhinged or args.haste:
             parser.error("--compare expects long charge series")
         compare(*args.compare, blade=args.blade)
     else:
-        check(args.run or args.check, args.blade, args.unhinged)
+        check(args.run or args.check, args.blade, args.unhinged, args.haste)

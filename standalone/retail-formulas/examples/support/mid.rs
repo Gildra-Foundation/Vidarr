@@ -32,6 +32,7 @@ const OMIT: [u32; 12] = [
 const BLADE: [u32; 4] = [112284, 117383, 117407, 117417];
 // Remove Reap, Unhinged and Opportunist one at a time in this order.
 const VERIFY_EXTRAS: [u32; 3] = [117406, 136074, 123770];
+const HASTE: [u32; 5] = [112224, 112267, 112275, 136076, 136449];
 
 #[allow(dead_code)]
 pub const UNHINGED_FIELDS: &str =
@@ -130,7 +131,11 @@ pub fn reap_controls(index: usize, unhinged: bool) -> Vec<Profile> {
     } else {
         &VERIFY_EXTRAS[..1]
     };
-    let mut profiles = vec![load(index, true, extra)];
+    variations(load(index, true, extra), extra)
+}
+
+fn variations(base: Profile, extra: &[u32]) -> Vec<Profile> {
+    let mut profiles = vec![base];
     for omit in BLADE_CONTROLS
         .into_iter()
         .chain(extra.iter().map(std::slice::from_ref))
@@ -145,16 +150,29 @@ pub fn unhinged_profile(index: usize) -> Profile {
     load(index, true, &VERIFY_EXTRAS)
 }
 
-/// Only for static tests of the complete talent set. The fixed-speed
-/// decision solver must still reject variable-haste profiles.
-#[cfg(test)]
+/// The original 75-entry profile, preserving all selected ranks.
 #[allow(dead_code)]
 pub(super) fn speed_profile(index: usize) -> Profile {
-    let extra = OMIT
-        .into_iter()
-        .filter(|id| !BLADE.contains(id))
-        .collect::<Vec<_>>();
-    load(index, true, &extra)
+    load(
+        index,
+        true,
+        &[VERIFY_EXTRAS.as_slice(), HASTE.as_slice()].concat(),
+    )
+}
+
+/// Same first ten labels as the Unhinged trial, then individual speed
+/// omissions and the prior 70-entry build on the new clock.
+#[allow(dead_code)]
+pub fn speed_controls(index: usize) -> Vec<Profile> {
+    let mut profiles = variations(speed_profile(index), &VERIFY_EXTRAS);
+    for omit in HASTE
+        .iter()
+        .map(std::slice::from_ref)
+        .chain([HASTE.as_slice()])
+    {
+        profiles.push(profiles[0].without(omit));
+    }
+    profiles
 }
 
 pub fn profile(index: usize, blade: bool) -> Profile {
