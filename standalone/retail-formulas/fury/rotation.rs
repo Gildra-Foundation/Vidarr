@@ -5,6 +5,7 @@
 mod blast;
 mod bleed;
 mod projection;
+mod thunder_clock;
 mod variants;
 mod windows;
 use super::{
@@ -100,6 +101,8 @@ pub struct RotationRates {
     pub clap_dps: f64,
     pub lightning_dps: f64,
     pub clap_per_second: f64,
+    /// Idle fraction solely due to the next grid point after Thunder readiness.
+    pub thunder_wait_rounding: f64,
     pub lightning_per_second: f64,
     pub bloodthirst_per_second: f64,
     pub raging_blow_per_second: f64,
@@ -173,7 +176,7 @@ struct State {
     rage: Rage,
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
     bt: Ms,
-    clap: Ms,
+    clap: thunder_clock::Remaining,
     execute: Ms,
     debt: Ms,
     enrage: u64,
@@ -202,6 +205,7 @@ struct Model {
     rb_gain: Rage,
     wrath: bool,
     physical: f64,
+    thunder_clock: thunder_clock::Clock,
     clap: Option<[ThunderClap; 2]>,
     blast: Option<[ThunderBlast; 2]>,
     execute: Option<[Execute; 2]>,
@@ -237,6 +241,7 @@ enum Reward {
     WhirlwindPerSecond,
     EnrageUptime,
     IdleFraction,
+    ThunderWaitRounding,
     Generated,
     Spent,
     Refunded,
@@ -335,10 +340,10 @@ impl Model {
                             && self.execute.is_some_and(|e| s.rage >= e[0].minimum_cost)
                     }
                     Action::ThunderClap => {
-                        s.blast.count == 0 && s.clap == 0 && self.thunder_ready(s)
+                        s.blast.count == 0 && s.clap.ready() && self.thunder_ready(s)
                     }
                     Action::ThunderBlast => {
-                        s.blast.count > 0 && s.clap == 0 && self.thunder_ready(s)
+                        s.blast.count > 0 && s.clap.ready() && self.thunder_ready(s)
                     }
                     _ => false,
                 },
@@ -689,13 +694,11 @@ impl Model {
         };
         // In the restricted Thane list no filler may be legal. Compare again
         // at the first strike cooldown. A mid-gap auto grant can then be late.
+        let clock = self
+            .thunder_clock
+            .interval(expiry.map(|(after, us)| (after.thunder_clock, us)));
         let clap = match action {
-            Some(Action::ThunderClap) => {
-                self.clap.as_ref().ok_or(Error::Entry)?[0].base_cooldown_ms
-            }
-            Some(Action::ThunderBlast) => {
-                self.blast.as_ref().ok_or(Error::Entry)?[0].base_cooldown_ms
-            }
+            Some(Action::ThunderClap | Action::ThunderBlast) => self.thunder_clock.full,
             _ => s.clap,
         };
         let execute = if action == Some(Action::Execute) {
@@ -703,7 +706,7 @@ impl Model {
         } else {
             s.execute
         };
-        let delta = if index.is_none() {
+        let (delta, wait_rounding) = if index.is_none() {
             let mut strikes = s.bt.min(s.debt.saturating_sub(t.ready_debt));
             if (self.execute_health || s.sd.stacks > 0)
                 && s.execute > 0
@@ -711,14 +714,15 @@ impl Model {
             {
                 strikes = strikes.min(s.execute);
             }
-            if s.clap > 0 && self.thunder_ready(s) {
-                strikes.min(s.clap)
+            if !s.clap.ready() && self.thunder_ready(s) {
+                clock.idle(s.clap, strikes)
             } else {
-                strikes
+                (strikes, 0.)
             }
         } else {
-            t.gcd_ms
+            (t.gcd_ms, 0.)
         };
+        let clap = clock.advance(clap, delta);
         let micros = self.elapsed(delta);
         let charges = self.charges(s, action, delta)?;
         let seconds = micros as f64 / 1e6;
@@ -805,6 +809,7 @@ impl Model {
                 }
             } else {
                 rewards[Reward::IdleFraction as usize] = seconds;
+                rewards[Reward::ThunderWaitRounding as usize] = wait_rounding;
             }
             rewards[Reward::EnrageUptime as usize] = enraged;
             rewards[Reward::Spent as usize] = spend.points();
@@ -850,7 +855,7 @@ impl Model {
                                     weapon_phase,
                                     rage,
                                     bt: bt.saturating_sub(delta),
-                                    clap: clap.saturating_sub(delta),
+                                    clap,
                                     // Above the health threshold, once the last
                                     // stack is gone the cooldown is unobservable:
                                     // any new stack resets it before use.
@@ -957,6 +962,14 @@ impl Fury {
                 }
                 117381 | 136075 if branch == Branch::Slayer && self.entry(117411).is_some() => (),
                 112205 if branch == Branch::Thane => (),
+                136070
+                    if branch == Branch::Thane
+                        && [112205, 112285, 117400]
+                            .iter()
+                            .all(|id| self.entry(*id).is_some()) =>
+                {
+                    ()
+                }
                 117382 if blast_selected => (),
                 117394 if blast_selected && self.entry(118833).is_none() => (),
                 118833
@@ -1143,6 +1156,7 @@ impl Fury {
                 })
                 .transpose()?;
             Ok(Model {
+                thunder_clock: thunder_clock::Clock::new(&strikes, clap.as_ref(), blast.as_ref())?,
                 bleed,
                 replaced,
                 recklessness,
@@ -1286,6 +1300,7 @@ impl Fury {
             executioner,
             clap_dps,
             clap_per_second,
+            thunder_wait_rounding: r.per_second[Reward::ThunderWaitRounding as usize],
             lightning_dps,
             lightning_per_second,
             slayer_dps,

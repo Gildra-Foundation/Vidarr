@@ -160,6 +160,7 @@ fn compare_all(actual: &RotationRates, full: RotationRates, additions: &[u32]) {
         clap_dps,
         lightning_dps,
         clap_per_second,
+        thunder_wait_rounding,
         lightning_per_second,
         bloodthirst_per_second,
         raging_blow_per_second,

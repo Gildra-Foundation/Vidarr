@@ -149,6 +149,12 @@ THANE = {
         entry: "Требует Lightning Strikes (117400). " + text
         for entry, text in (THANE_DAMAGE | THANE_NEUTRAL).items()
     },
+    136070: (
+        "Требует Lightning Strikes (117400), Thunder Clap (112205) и Avatar (112285). "
+        "Под Avatar прямой урон Thunder Clap и Thunder Blast увеличен на 50%, "
+        "скорость восстановления их общего кулдауна удвоена. На границах сохраняется "
+        "прогресс. Доля задержки до ближайшей точки сетки при простое в thunder_wait_rounding"
+    ),
     112205: "Thunder Clap по одной цели при наличии ярости и готовности. При активной ауре Thunder Blast недоступен",
     112285: (
         "На 20 с усиливает урон атак и автоатак на 20%. "
