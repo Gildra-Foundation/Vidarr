@@ -139,3 +139,37 @@ fn fierce_spends_on_both_lists_and_rearms_only_on_the_same_critical() {
         }
     }
 }
+
+#[test]
+fn shared_brutal_tracks_the_window_even_when_only_cyclone_requests_rend() {
+    let a = model(&[112284, 112281, 117417, 112198, 117407, 117383, 137472]);
+    let b = model(&[112284, 112281, 117417, 112198, 117407, 123409]);
+    let c = model(&[112284, 112281, 117417, 112198, 117407]);
+    assert_eq!(a.share(&b), Some(1.));
+    assert_eq!(c.share(&a), Some(1.));
+    let mut models = [a, b, c];
+    let run = |m: &[Horizon], workers| {
+        Horizon::compare(m, 41_000_000, 5101, 128, workers)
+            .unwrap()
+            .0
+    };
+    let [cyclone, brutal, plain] = models
+        .each_ref()
+        .map(|m| run(std::slice::from_ref(m), 1)[0]);
+    assert!(brutal.brutal_finish_bonus_dps > 0.);
+    assert_eq!(cyclone.brutal_finish_bonus_dps, 0.);
+    close(brutal.dps - plain.dps, brutal.brutal_finish_bonus_dps);
+    close(
+        cyclone.dps - plain.dps,
+        cyclone.rend_dps + 0.2 * plain.bladestorm_dps,
+    );
+    assert_eq!(brutal.bladestorm_dps, plain.bladestorm_dps);
+    #[cfg(feature = "slayer-audit")]
+    close(
+        brutal.slayer_audit.rampage - plain.slayer_audit.rampage,
+        brutal.brutal_finish_bonus_dps * 41.,
+    );
+    assert_eq!(run(&models, 3), [cyclone, brutal, plain]);
+    models.reverse();
+    assert_eq!(run(&models, 2), [plain, brutal, cyclone]);
+}

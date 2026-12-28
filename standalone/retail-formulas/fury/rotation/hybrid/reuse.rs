@@ -1,5 +1,5 @@
 //! Share draws only when all feedback inputs coincide. Thane permits
-//! a constant bolt multiplier. Slayer permits passive Rend and Culling Cyclone.
+//! a constant bolt multiplier. Slayer permits passive Rend, Cyclone and Brutal Finish.
 use super::super::{variants::bolt_damage, Grid};
 use super::{Fury, ItemStats, Resolution, Storm, Target, Values, Weapon};
 use crate::{fury::utility, Error};
@@ -27,6 +27,8 @@ impl Key {
     /// for the extra ticks, but cannot change a different strike.
     /// Culling Cyclone only scales the two Bladestorm hits. All
     /// recipients share the pre-Cyclone component on this target.
+    /// Brutal Finish adds only eligible Rampage damage. The shared
+    /// calculation tracks the window if any recipient needs it.
     pub(super) fn slayer(mut self) -> Self {
         // phase() has already required Slayer's Dominance and validated
         // the stationary melee priority. Mirror its utility guards here.
@@ -34,7 +36,7 @@ impl Key {
         let stance = self.talents.iter().any(|&(id, _)| id == 112182);
         let blade = self.talents.iter().any(|&(id, _)| id == 112284);
         self.talents.retain(|&(id, _)| {
-            !matches!(id, 137472 | 117383)
+            !matches!(id, 137472 | 117383 | 123409)
                 && !utility::neutral_in_control(id)
                 && !utility::fury_defensive(id)
                 && !utility::slayer_utility(id)
