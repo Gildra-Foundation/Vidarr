@@ -346,7 +346,16 @@ class Inventory(unittest.TestCase):
         self.assertEqual(row["spell"], 1261060)
         self.assertEqual(row["rotation_admission"], "slayer thane")
         self.assertEqual(row["rotation_reward"], "wounds_dps")
-        for token in ("262115", "112281", "112285", "117385", "99"):
+        for token in (
+            "262115",
+            "112281",
+            "112285",
+            "117385",
+            "99",
+            "фоновой Avatar of the Storm (117402)",
+            "Sudden Death (112301)",
+            "без Thunder Clap (112205) и Thunder Blast (117382)",
+        ):
             self.assertIn(token, row["rotation_scope"])
         self.assertIn("136451", self.commands["execute"]["rotation_note"])
         self.assertEqual(self.commands["execute"]["rotation_reward"], "execute_dps")
@@ -582,11 +591,21 @@ fn main() {
     for entries in [
         &[117400, 117402][..],
         &[117400, 117402, 136068, 136070, 117404],
+        &[117400, 117402, 117404, 136451, 112301],
         &[117400, 117402, 136068, 136070, 117404, 112285, 112205, 117382],
     ] {
         let selected: Vec<_> = entries.iter().map(|&id| (id, 1)).collect();
         let fury = Fury::new(&selected).unwrap();
         assert_eq!(fury.unsupported_rotation_talents(Branch::Thane).next(), None, "{entries:?}");
+    }
+    // A manual cooldown still excludes Deep Wounds in a Thane build.
+    for entries in [
+        &[117400, 117402, 117404, 136451, 112301, 112281][..],
+        &[117400, 117402, 117404, 136451, 112285, 112205, 117382],
+    ] {
+        let selected: Vec<_> = entries.iter().map(|&id| (id, 1)).collect();
+        let fury = Fury::new(&selected).unwrap();
+        assert!(fury.unsupported_rotation_talents(Branch::Thane).any(|id| id == 136451), "{entries:?}");
     }
     let weapon = Weapon { min: 300., max: 420., speed: 3.6, dps: 100. };
     let gear = ItemStats { armor: 2000., ..Default::default() };
