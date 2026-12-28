@@ -14,6 +14,7 @@ mod mixing;
 pub(crate) mod rolling;
 pub(crate) mod renewal;
 pub(crate) mod sample;
+pub(crate) mod parallel;
 
 pub struct Outcome<S, const N: usize> {
     pub next: S,
