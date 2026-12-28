@@ -83,8 +83,65 @@ impl StackTerms {
         delay: u64,
         physical: f64,
     ) -> Result<ExecutionerRates, Failure> {
+        let mass = joint
+            .mass
+            .iter()
+            .map(|x| x.iter().sum::<f64>())
+            .collect::<Vec<_>>();
+        let hits = joint.successes();
+        self.evaluate(
+            rows,
+            gcd,
+            delay,
+            physical,
+            &mass,
+            &hits,
+            |delayed, requests| joint.tails::<CAP>(delayed, requests),
+        )
+    }
+
+    pub(super) fn marked_rates<G, const N: usize>(
+        &self,
+        joint: &crate::markov::feedback::Projected<G, N>,
+        rows: &[(Action, bool)],
+        gcd: u64,
+        delay: u64,
+        physical: f64,
+    ) -> Result<ExecutionerRates, Failure> {
+        self.evaluate(
+            rows,
+            gcd,
+            delay,
+            physical,
+            &joint.mass,
+            &joint.hits,
+            |delayed, requests| {
+                crate::markov::marked::tails::<CAP>(&joint.mass, &joint.edges, delayed, requests)
+            },
+        )
+    }
+
+    fn evaluate(
+        &self,
+        rows: &[(Action, bool)],
+        gcd: u64,
+        delay: u64,
+        physical: f64,
+        mass: &[f64],
+        hits: &[f64],
+        count: impl FnOnce(
+            &[bool],
+            &[(usize, bool)],
+        )
+            -> Result<Vec<Vec<crate::markov::window::Tails<CAP>>>, crate::markov::Error>,
+    ) -> Result<ExecutionerRates, Failure> {
         let duration = self.lifetime;
-        if gcd == 0 || gcd <= delay || duration <= gcd || rows.len() != joint.mass.len() {
+        if gcd == 0
+            || gcd <= delay
+            || duration <= gcd
+            || rows.len() != mass.len()
+            || rows.len() != hits.len()
+        {
             return Err(Error::Stats.into());
         }
         // At offset t a success k decisions ago is still live iff
@@ -106,8 +163,7 @@ impl StackTerms {
             .iter()
             .map(|r| r.0 == Action::Rampage)
             .collect::<Vec<_>>();
-        let tails = joint.tails::<CAP>(&delayed, &requests)?;
-        let hits = joint.successes();
+        let tails = count(&delayed, &requests)?;
         let mut result = ExecutionerRates::default();
         let mut execute_mass = 0.;
         for (i, &(action, enraged)) in rows.iter().enumerate() {
@@ -139,7 +195,7 @@ impl StackTerms {
             }
             if action == Action::Execute {
                 let before = &tails[0][i];
-                let base = joint.mass[i].iter().sum::<f64>();
+                let base = mass[i];
                 execute_mass += base;
                 result.at_execute += before.mass.iter().sum::<f64>();
                 let (mut prev, mut prev_hit) = (base, hit);
