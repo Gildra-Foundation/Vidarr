@@ -6,6 +6,7 @@ mod blast;
 mod bleed;
 mod power;
 mod power_age;
+mod priority_fold;
 mod projection;
 mod stacks;
 mod storm;
@@ -202,6 +203,7 @@ struct Model {
     power: Option<BurstOfPower>,
     fold_blast_age: bool,
     fold_power_age: bool,
+    stable_thunder_clock: bool,
     bleed: Option<super::bloodbath::Bleed>,
     replaced: bool,
     recklessness: bool,
@@ -1015,6 +1017,11 @@ impl Model {
                 }
             }
         }
+        if self.stable_thunder_clock && self.fold_blast_age {
+            for e in &mut row {
+                self.fold_priority(&mut e.next);
+            }
+        }
         Ok(row)
     }
 }
@@ -1316,6 +1323,7 @@ impl Fury {
                 power,
                 fold_blast_age: false,
                 fold_power_age: false,
+                stable_thunder_clock: self.entry(136070).is_none(),
                 capacitance,
                 thunder_clock: thunder_clock::Clock::new(&strikes, clap.as_ref(), blast.as_ref())?,
                 bleed,
@@ -1361,7 +1369,7 @@ impl Fury {
                     .iter()
                     .all(|id| self.entry(*id).is_none())
                 && model.can_fold_blast_age();
-            if power.is_some() && self.entry(136070).is_none() {
+            if power.is_some() && model.stable_thunder_clock {
                 let manual = self
                     .entry(112285)
                     .map(|_| self.avatar_cooldown())
