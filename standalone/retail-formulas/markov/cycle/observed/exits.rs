@@ -49,10 +49,13 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
     /// The caller guarantees that the boundary mark is determined by
     /// the last 'memory' physical rows. The stronger finite-memory
     /// assumption need not hold for intermediate additive rewards.
+    /// The boundary update may omit quantities proven to expire at
+    /// every exit. The second pass still uses the full mark law.
     pub(crate) fn observe_regular<L: Ord + Copy, E: From<Error>, const K: usize>(
         &self,
         reset: L,
         memory: usize,
+        mut boundary: impl FnMut(S, M, &[f64; N], L) -> Result<L, E>,
         mut row: impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
     ) -> Result<[f64; K], E> {
         let Some(clock) = &self.product.credit else {
@@ -70,7 +73,7 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
             support.len().saturating_sub(memory),
             None,
             Some(&mut exits),
-            &mut row,
+            &mut |s, m, r, _, mark| Ok::<_, E>((boundary(s, m, r, mark)?, [])),
         )?;
         // Boundary E = sum E_d. Its physical marginal must agree with
         // the independently solved renewal distribution.

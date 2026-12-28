@@ -67,7 +67,14 @@ fn variable_prices_match_the_explicit_joint_chain_on_both_sides_of_a_tie() {
                 ))
             };
             let observed = b.observe_periodic(0u8, memory, mark_law).unwrap();
-            let fast = b.observe_regular(0u8, memory, mark_law).unwrap();
+            let fast = b
+                .observe_regular(
+                    0u8,
+                    memory,
+                    |s, m, r, h| mark_law(s, m, r, 1, h).map(|v| v.0),
+                    mark_law,
+                )
+                .unwrap();
             close(observed[0], fast[0]);
             close(observed[1], fast[1]);
 
@@ -266,10 +273,15 @@ fn a_long_branch_after_an_early_exit_cannot_freeze_a_rolling_reward() {
     .unwrap();
     b.require_expired(UNIT, |r| r[0] as u64 * 4 * UNIT).unwrap();
     let [uptime] = b
-        .observe_regular(0u8, 1, |_, _, r, _, mark| {
-            let active = mark + 4 * r[0] as u8;
-            Ok::<_, Error>((active.saturating_sub(1), [f64::from(active > 0) * SECONDS]))
-        })
+        .observe_regular(
+            0u8,
+            1,
+            |_, _, r, mark| Ok((mark + 4 * r[0] as u8).saturating_sub(1)),
+            |_, _, r, _, mark| {
+                let active = mark + 4 * r[0] as u8;
+                Ok::<_, Error>((active.saturating_sub(1), [f64::from(active > 0) * SECONDS]))
+            },
+        )
         .unwrap();
     close(uptime, 4. / 6.);
 }

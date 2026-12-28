@@ -214,81 +214,89 @@ pub(super) fn measure(
     let mut group = None;
     let mut memo: [Vec<((u64, bool, u8), Mark, [f64; 14])>; HITS.len()] =
         std::array::from_fn(|_| Vec::new());
-    let rewards = balance.observe_regular(Mark::default(), memory, |s, m, r, d, mark| {
-        if d != 1 {
-            return Err(Failure::from(markov::Error::InvalidLaw));
-        }
-        let slot = HITS
-            .iter()
-            .position(|&(_, count, _)| r[count as usize] > 0.)
-            .ok_or(Error::Entry)?;
-        if group != Some((m, mark)) {
-            group = Some((m, mark));
-            for bucket in &mut memo {
-                bucket.clear();
+    // The bleed has already been proved absent at every accelerated
+    // cut. Only packet ages affect the exit distribution, and computing
+    // their new mask needs neither damage multipliers nor tick rewards.
+    let boundary = |_: State, m: Mode, r: &[f64; TERMS], mark: Mark| {
+        let rampage = r[Reward::RampagePerSecond as usize] > 0.;
+        Ok::<_, Failure>(c.interval(mark, m.berserk_stacks, rampage)?.next(0))
+    };
+    let rewards =
+        balance.observe_regular(Mark::default(), memory, boundary, |s, m, r, d, mark| {
+            if d != 1 {
+                return Err(Failure::from(markov::Error::InvalidLaw));
             }
-        }
-        let key = (s.enrage.min(c.unit + 1), s.hack > 0, s.weapon_phase);
-        let bucket = &mut memo[slot];
-        if let Some(&(_, next, rewards)) = bucket.iter().find(|row| row.0 == key) {
-            return Ok((next, rewards));
-        }
-        let action = HITS[slot].0;
-        let rampage = action == Action::Rampage;
-        let window = c.interval(mark, m.berserk_stacks, rampage)?;
-        let (after, change) = m.expiry.unwrap_or((m.current, u64::MAX));
-        let terms = |t| at(if t < change { m.current } else { after }, window.count(t));
-        let first = terms(0);
-        let mut out = [0.; 14];
-        for e in first
-            .effects_at(s, Some(action), terms)?
-            .iter()
-            .filter(|e| e.probability > 0.)
-        {
-            let p = e.probability;
-            out[slot] += p * e.damage * first.physical;
-            for pair in window.cuts(change, e.enrage).windows(2) {
-                let (a, b) = (pair[0], pair[1]);
-                if a == b {
-                    continue;
+            let slot = HITS
+                .iter()
+                .position(|&(_, count, _)| r[count as usize] > 0.)
+                .ok_or(Error::Entry)?;
+            if group != Some((m, mark)) {
+                group = Some((m, mark));
+                for bucket in &mut memo {
+                    bucket.clear();
                 }
-                let n = window.count(a);
-                let seconds = p * (b - a) as f64 / 1e6;
-                out[7] += p
-                    * first.physical
-                    * terms(a).autos.damage_between(
-                        a,
-                        b,
-                        a < e.enrage,
-                        s.weapon_phase,
-                        first.weapon_bins,
-                    )?;
-                out[8] += seconds * f64::from(n);
-                out[9] += seconds * f64::from(n > 0);
             }
-        }
-        out[10] = f64::from(window.granted);
-        out[11] = f64::from(rampage && first.recklessness);
-        // Each regular GCD is shorter than one tick. Applications add an
-        // integer number of periods, so only a live prior bleed can tick.
-        let mut left = 0;
-        if let Some(b) = first.bleed {
-            let t = if mark.bleed_left > 0 {
-                (mark.bleed_left - 1) % b.period_us + 1
-            } else {
-                b.period_us
-            };
-            let tick = terms(t.min(c.unit));
-            let (remaining, [damage, ticks]) =
-                tick.bleed_reward(s, r, mark.bleed_left, c.unit, 1, None)?;
-            left = remaining;
-            out[12] = damage;
-            out[13] = ticks;
-        }
-        let next = window.next(left);
-        bucket.push((key, next, out));
-        Ok((next, out))
-    })?;
+            let key = (s.enrage.min(c.unit + 1), s.hack > 0, s.weapon_phase);
+            let bucket = &mut memo[slot];
+            if let Some(&(_, next, rewards)) = bucket.iter().find(|row| row.0 == key) {
+                return Ok((next, rewards));
+            }
+            let action = HITS[slot].0;
+            let rampage = action == Action::Rampage;
+            let window = c.interval(mark, m.berserk_stacks, rampage)?;
+            let (after, change) = m.expiry.unwrap_or((m.current, u64::MAX));
+            let terms = |t| at(if t < change { m.current } else { after }, window.count(t));
+            let first = terms(0);
+            let mut out = [0.; 14];
+            for e in first
+                .effects_at(s, Some(action), terms)?
+                .iter()
+                .filter(|e| e.probability > 0.)
+            {
+                let p = e.probability;
+                out[slot] += p * e.damage * first.physical;
+                for pair in window.cuts(change, e.enrage).windows(2) {
+                    let (a, b) = (pair[0], pair[1]);
+                    if a == b {
+                        continue;
+                    }
+                    let n = window.count(a);
+                    let seconds = p * (b - a) as f64 / 1e6;
+                    out[7] += p
+                        * first.physical
+                        * terms(a).autos.damage_between(
+                            a,
+                            b,
+                            a < e.enrage,
+                            s.weapon_phase,
+                            first.weapon_bins,
+                        )?;
+                    out[8] += seconds * f64::from(n);
+                    out[9] += seconds * f64::from(n > 0);
+                }
+            }
+            out[10] = f64::from(window.granted);
+            out[11] = f64::from(rampage && first.recklessness);
+            // Each regular GCD is shorter than one tick. Applications add an
+            // integer number of periods, so only a live prior bleed can tick.
+            let mut left = 0;
+            if let Some(b) = first.bleed {
+                let t = if mark.bleed_left > 0 {
+                    (mark.bleed_left - 1) % b.period_us + 1
+                } else {
+                    b.period_us
+                };
+                let tick = terms(t.min(c.unit));
+                let (remaining, [damage, ticks]) =
+                    tick.bleed_reward(s, r, mark.bleed_left, c.unit, 1, None)?;
+                left = remaining;
+                out[12] = damage;
+                out[13] = ticks;
+            }
+            let next = window.next(left);
+            bucket.push((key, next, out));
+            Ok((next, out))
+        })?;
     let r = &mut balance.rates.per_second;
     let stats = BerserkerRates {
         mean_stacks: rewards[8],
