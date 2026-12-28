@@ -12,6 +12,7 @@ struct Grid {
     unit: u64,
     manual: u64,
     trigger: u64,
+    earliest: [u64; 2],
     residuals: Vec<u64>,
 }
 
@@ -22,6 +23,7 @@ impl Grid {
         trigger: u64,
         count: usize,
         delays: usize,
+        earliest: [u64; 2],
     ) -> Result<Self, Error> {
         let span = (count as u64).checked_mul(unit).ok_or(Error::InvalidLaw)?;
         let max = (delays as u64).checked_mul(unit).ok_or(Error::InvalidLaw)?;
@@ -33,39 +35,55 @@ impl Grid {
         {
             return Err(Error::InvalidLaw);
         }
-        let mut residuals = vec![0];
-        for duration in [trigger, double] {
-            for j in 1..duration.div_ceil(unit) {
-                residuals.push(duration - unit * j);
-            }
-        }
-        residuals.sort_unstable();
-        residuals.dedup();
-        Ok(Self {
+        let mut grid = Self {
             unit,
             manual,
             trigger,
-            residuals,
-        })
+            earliest,
+            residuals: Vec::new(),
+        };
+        grid.residuals = grid.after_expiry(double);
+        Ok(grid)
     }
 
-    // Before manual expiry every column is an incoming remainder plus
-    // the common prefix. After that, both sources can be present.
+    // A grant can first arrive on a row starting after manual expiry.
+    // Its age includes that entire row, even across a cut. Thus an
+    // action requiring three units cannot leave a one-unit-old grant
+    // in the system. Keep *all* ages within these structural bounds.
+    fn after_expiry(&self, elapsed: u64) -> Vec<u64> {
+        let mut keys = vec![0];
+        for (min, duration) in self
+            .earliest
+            .into_iter()
+            .zip([self.trigger, 2 * self.trigger])
+        {
+            let last = elapsed.min(duration - 1) / self.unit;
+            for j in min..=last {
+                keys.push(duration - self.unit * j);
+            }
+        }
+        keys.sort_unstable();
+        keys.dedup();
+        keys
+    }
+
     fn keys(&self, degree: usize) -> Vec<u64> {
         let time = degree as u64 * self.unit;
-        let mut keys = Vec::new();
-        if time >= self.manual || degree == 0 {
-            keys.extend_from_slice(&self.residuals);
+        if degree == 0 || time >= self.manual + 2 * self.trigger {
+            return self.residuals.clone();
         }
-        if degree != 0 && time < self.manual + 2 * self.trigger {
-            keys.extend(
-                self.residuals
-                    .iter()
-                    .filter_map(|&r| (r + self.manual).checked_sub(time)),
-            );
-            keys.sort_unstable();
-            keys.dedup();
-        }
+        let mut keys = if time >= self.manual {
+            self.after_expiry(time - self.manual)
+        } else {
+            Vec::new()
+        };
+        keys.extend(
+            self.residuals
+                .iter()
+                .filter_map(|&r| (r + self.manual).checked_sub(time)),
+        );
+        keys.sort_unstable();
+        keys.dedup();
         keys
     }
 }
@@ -121,11 +139,14 @@ impl Shift {
             .iter()
             .map(|&r| index(r + prefix))
             .collect::<Result<_, _>>()?;
-        let grants = if !first && from.first() == Some(&0) {
-            [index(grid.trigger)?, index(2 * grid.trigger)?]
-        } else {
-            [0; 2]
-        };
+        let mut grants = [0; 2];
+        if !first && from.first() == Some(&0) {
+            for (i, dst) in grants.iter_mut().enumerate() {
+                if delay as u64 >= grid.earliest[i] {
+                    *dst = index((i as u64 + 1) * grid.trigger)?;
+                }
+            }
+        }
         Ok(Self {
             to: destinations,
             grants,
@@ -320,15 +341,7 @@ impl<S: Eq + Copy, M, const N: usize> Balance<S, M, N> {
         {
             return Err(Error::InvalidLaw.into());
         }
-        let grid = Grid::new(unit, manual, trigger, p.support.len(), p.delays)?;
-        let ranks = p.support.iter().map(|s| s.ranks()).collect::<Vec<_>>();
-        let mut start = Block::new(grid.keys(0), &ranks[0], &mut 0)?;
-        for (i, column) in p.support[0]
-            .indices()
-            .zip(start.mass.chunks_exact_mut(start.keys.len()))
-        {
-            column[0] = self.mass[i];
-        }
+        let mut earliest = [u64::MAX; 2];
         let ordinary = &p.factors[1];
         let mut grants = vec![[0.; 2]; ordinary.rows.len()];
         for (v, row) in grants.iter_mut().zip(&ordinary.rows) {
@@ -336,11 +349,25 @@ impl<S: Eq + Copy, M, const N: usize> Balance<S, M, N> {
                 continue;
             }
             *v = starts(&p.rewards[row.mean as usize].1);
+            for (min, &probability) in earliest.iter_mut().zip(v.iter()) {
+                if probability > 0. {
+                    *min = (*min).min(u64::from(row.delay));
+                }
+            }
             // Positive no-grant probability lets all incoming timers
             // coalesce within one period on the same base transitions.
             if v.iter().any(|x| !x.is_finite() || *x < 0.) || v[0] + v[1] >= 1. {
                 return Err(Error::InvalidLaw.into());
             }
+        }
+        let grid = Grid::new(unit, manual, trigger, p.support.len(), p.delays, earliest)?;
+        let ranks = p.support.iter().map(|s| s.ranks()).collect::<Vec<_>>();
+        let mut start = Block::new(grid.keys(0), &ranks[0], &mut 0)?;
+        for (i, column) in p.support[0]
+            .indices()
+            .zip(start.mass.chunks_exact_mut(start.keys.len()))
+        {
+            column[0] = self.mass[i];
         }
         let mut measure = false;
         let mut visits = Visits {
@@ -397,5 +424,20 @@ impl<S: Eq + Copy, M, const N: usize> Balance<S, M, N> {
             start = end;
         }
         Err(Error::NonUniqueOrIllConditioned.into())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn only_structurally_possible_grant_ages_get_columns() {
+        let grid = Grid::new(10, 95, 50, 20, 3, [3, u64::MAX]).unwrap();
+        assert_eq!(grid.keys(0), [0, 10, 20]);
+        assert_eq!(grid.keys(9), [5, 15, 25]);
+        assert_eq!(grid.keys(10), [0, 5, 15]);
+        assert_eq!(grid.keys(12), [0]);
+        assert_eq!(grid.keys(13), [0, 20]);
+        assert_eq!(grid.keys(14), [0, 10, 20]);
     }
 }
