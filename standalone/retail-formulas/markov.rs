@@ -7,6 +7,7 @@ pub mod iterative;
 pub mod rates;
 pub mod conditional;
 pub mod window;
+pub(crate) mod marked;
 
 pub struct Outcome<S, const N: usize> {
     pub next: S,
