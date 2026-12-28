@@ -1,4 +1,4 @@
-//! pick|full SEED WORKERS GROUPS [CONFIRM_GROUPS]. Keep race, stats,
+//! pick|winner|full SEED WORKERS GROUPS [CONFIRM_GROUPS]. Keep race, stats,
 //! weapon phases and points per tree fixed, without asserting path legality.
 #[path = "support/thane.rs"]
 mod thane;
@@ -84,13 +84,16 @@ fn main() -> io::Result<()> {
     let workers = args.next().unwrap().parse().unwrap();
     let groups = args.next().unwrap().parse().unwrap();
     let confirm = args.next().map(|n| n.parse::<usize>().unwrap());
-    assert!(args.next().is_none() && confirm.is_some() == (mode == "pick"));
-    assert!(matches!(mode.as_str(), "pick" | "full"));
+    assert!(args.next().is_none() && confirm.is_some() == (mode != "full"));
+    assert!(matches!(mode.as_str(), "pick" | "winner" | "full"));
     let models = prepare(workers);
     let mut out = io::BufWriter::new(io::stdout().lock());
     writeln!(out,"stage\tmask\tseed\tgroups\tdps\tse\tgain_pct\tgain_se_pp\trank\tcontender\tlightning\trampages\tclaps\trend")?;
-    let top = if confirm.is_some() { 5 } else { 1 };
-    let screen = Horizon::screen(&models, DURATION, seed, groups, workers, top, 2.).unwrap();
+    let top = if mode == "pick" { 5 } else { 1 };
+    let mut screen = Horizon::screen(&models, DURATION, seed, groups, workers, top, 2.).unwrap();
+    if mode == "winner" {
+        screen = screen.retain_top(5);
+    }
     if let Some(n) = confirm {
         save(&mut out, "screen", screen.ranking())?;
         let verified = screen.confirm(n, workers).unwrap();

@@ -95,6 +95,18 @@ impl Horizon {
 }
 
 impl Screen<'_> {
+    /// Keep a minimum number of point leaders in addition to *every*
+    /// uncertainty contender. Apply before freezing the ranking. Starting
+    /// with screen(top=1) and retain_top(5) protects plausible winners
+    /// without requiring exact membership at a noisy fifth-place boundary.
+    /// The equipped baseline is still confirmed outside this minimum.
+    pub fn retain_top(mut self, count: usize) -> Self {
+        for row in &mut self.rows {
+            row.standing.contender |= row.rank <= count;
+        }
+        self
+    }
+
     /// Freeze these rows before collecting any verification results.
     pub fn ranking(&self) -> &[Ranked] {
         &self.rows
@@ -165,6 +177,40 @@ impl Screen<'_> {
 mod tests {
     use super::super::super::tests::models;
     use super::*;
+
+    #[test]
+    fn retaining_leaders_never_drops_a_wide_outsider_or_the_baseline() {
+        let models = models(&[&[], &[], &[], &[], &[]]);
+        let mut s = Horizon::screen(&models, 1_000_000, 991, 8, 1, 1, 2.).unwrap();
+        // Non-monotone input indices. Index 4 may overtake the leader,
+        // index 2 is close only to the selection boundary.
+        for (r, (rank, keep)) in
+            s.rows
+                .iter_mut()
+                .zip([(5, false), (2, false), (3, false), (1, true), (4, true)])
+        {
+            r.rank = rank;
+            r.standing.contender = keep;
+        }
+        let screen = s.retain_top(2).retain_top(1);
+        assert_eq!(
+            screen
+                .ranking()
+                .iter()
+                .map(|r| r.standing.contender)
+                .collect::<Vec<_>>(),
+            [false, true, false, true, true]
+        );
+        let confirmed = screen.confirm(16, 2).unwrap();
+        assert_eq!(
+            confirmed
+                .ranking()
+                .iter()
+                .map(|r| r.standing.index)
+                .collect::<Vec<_>>(),
+            [0, 1, 3, 4]
+        );
+    }
 
     #[test]
     fn loss_uses_other_rows_and_the_winners_lower_band() {
