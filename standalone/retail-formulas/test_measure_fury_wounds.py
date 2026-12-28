@@ -1,4 +1,4 @@
-"""Contract checks with artificial aggregates. No SimC or Rust required."""
+"""Contract checks with synthetic and frozen aggregates. No SimC or Rust required."""
 
 import csv
 from hashlib import sha256
@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import check_fury_wounds_repeat as repeat
 import measure_fury_wounds as study
 import test_verify_fury_rotation as fixtures
 import verify_fury_rotation as base
@@ -67,6 +68,37 @@ def synthetic_reference(path):
 
 
 class Wounds(unittest.TestCase):
+    def test_repeat_is_bound_to_both_forecasts_and_both_sides_of_each_pair(self):
+        folder = repeat.FOLDER
+        phase = folder / "phase"
+        grids, actors = repeat.inputs(folder, phase)
+        path = folder / "repeat/execute.csv"
+        samples = repeat.audit(actors, path)
+        parts = repeat.decompose(phase, samples)
+        for key, row in repeat.gains(grids, samples).items():
+            self.assertAlmostEqual(sum(parts[key].values()), row["errors"][1], places=6)
+            self.assertGreater(row["se_bound"], row["se_zero_cov"])
+        original = read(path)
+        with TemporaryDirectory() as work:
+            copy = Path(work) / path.name
+            for field in (
+                "single_sha256",
+                "double_sha256",
+                "actor_sha256",
+                "seed",
+                "n",
+                "simc_dps",
+                "simc_wounds_ticks_per_s",
+            ):
+                invalid = [dict(original[0], **{field: "0"}), *original[1:]]
+                write(copy, invalid)
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    repeat.audit(actors, copy)
+            for invalid in [original[:-1], original + [original[0]]]:
+                write(copy, invalid)
+                with self.assertRaises(ValueError):
+                    repeat.audit(actors, copy)
+
     def test_priority_and_scope(self):
         for pair in base.CASES:
             text = wounds.actor(*pair)
