@@ -25,15 +25,17 @@ fn main() {
     };
     let mut heroes = false;
     let mut execute = false;
+    let mut sudden = false;
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
         match arg.as_str() {
             "--heroes" => heroes = true,
             "--execute" => execute = true,
+            "--sudden" => sudden = true,
             other => {
                 weapon_bins = other
                     .strip_prefix("--bins=")
-                    .expect("expected --heroes, --execute or --bins=N")
+                    .expect("expected --heroes, --execute, --sudden or --bins=N")
                     .parse()
                     .expect("invalid weapon bins")
             }
@@ -58,17 +60,22 @@ fn main() {
         (112272, 1),
         (119112, 1),
     ];
-    let extra = if execute {
+    let extra = if execute || sudden {
         ",execute_phase,execute_per_s,execute_spend,execute_dps"
     } else {
         ""
     };
-    let stacks_header = if execute && heroes {
+    let sd_header = if sudden {
+        ",sd_per_s,sd_consumed_per_s,sd_uptime,sd_tries_per_s"
+    } else {
+        ""
+    };
+    let stacks_header = if (execute || sudden) && heroes {
         ",executioner_uptime,executioner_mean_stacks,executioner_at_execute,executioner_bonus_dps,executioner_overflow_bound"
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{stacks_header}{bin_header}");
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -95,6 +102,9 @@ fn main() {
         for (name, branch) in [("slayer", Branch::Slayer), ("thane", Branch::Thane)] {
             let start = std::time::Instant::now();
             let mut active = entries.to_vec();
+            if sudden {
+                active.push((112301, 1));
+            }
             if heroes {
                 match branch {
                     Branch::Slayer => active.push((117411, 1)),
@@ -128,15 +138,29 @@ fn main() {
                 "{profile} {name} {:.3} ms",
                 start.elapsed().as_secs_f64() * 1000.
             );
-            let extra = if execute {
+            let extra = if execute || sudden {
                 format!(
-                    ",1,{:.8},{:.8},{:.6}",
-                    r.execute_per_second, r.execute_spend, r.execute_dps
+                    ",{},{:.8},{:.8},{:.6}",
+                    u8::from(execute),
+                    r.execute_per_second,
+                    r.execute_spend,
+                    r.execute_dps
                 )
             } else {
                 String::new()
             };
-            let stacks = if execute && heroes {
+            let sd = if sudden {
+                format!(
+                    ",{:.9},{:.9},{:.9},{:.9}",
+                    r.sudden_death_per_second,
+                    r.sudden_death_consumed_per_second,
+                    r.sudden_death_uptime,
+                    r.sudden_death_attempts_per_second
+                )
+            } else {
+                String::new()
+            };
+            let stacks = if (execute || sudden) && heroes {
                 let e = r.executioner.unwrap_or_default();
                 format!(
                     ",{:.9},{:.9},{:.9},{:.6},{:.12}",
@@ -145,7 +169,7 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{stacks}{bin_value}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
