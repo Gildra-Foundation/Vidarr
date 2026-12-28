@@ -30,6 +30,7 @@ fn main() {
     let mut slayer_only = false;
     let mut demise = false;
     let mut cooldowns = false;
+    let mut abandon = false;
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
         match arg.as_str() {
@@ -39,15 +40,26 @@ fn main() {
             "--slayer-only" => slayer_only = true,
             "--demise" => demise = true,
             "--cooldowns" => cooldowns = true,
+            "--abandon"=>abandon=true,
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
         }
     }
+    assert!(
+        !(abandon && cooldowns),
+        "--abandon already enables the cooldowns"
+    );
+    cooldowns |= abandon;
+    let abandon_header = if abandon {
+        ",bloodbath_per_s,crushing_blow_per_s,bloodbath_dps,crushing_blow_dps,activation_rage_per_s,activation_waste_per_s,bloodbath_dot_dps,bloodbath_ticks_per_s"
+    } else {
+        ""
+    };
     assert!(
         !cooldowns || !(heroes || sudden || demise),
         "--cooldowns allows only --slayer-only, --execute and --bins=N"
@@ -114,7 +126,7 @@ fn main() {
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}");
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -139,11 +151,14 @@ fn main() {
             ..Default::default()
         }];
         for &(name, branch, recklessness, avatar) in variants {
-            if slayer_only && branch != Branch::Slayer {
+            if (slayer_only && branch != Branch::Slayer) || (abandon && !recklessness) {
                 continue;
             }
             let start = std::time::Instant::now();
             let mut active = entries.to_vec();
+            if abandon {
+                active.push((119139, 1));
+            }
             if recklessness {
                 active.push((112281, 1));
             }
@@ -189,6 +204,21 @@ fn main() {
                 "{profile} {name} {:.3} ms",
                 start.elapsed().as_secs_f64() * 1000.
             );
+            let abandon_values = if abandon {
+                format!(
+                    ",{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9}",
+                    r.bloodbath_per_second,
+                    r.crushing_blow_per_second,
+                    r.bloodbath_dps,
+                    r.crushing_blow_dps,
+                    r.activation_rage_per_second,
+                    r.activation_waste_per_second,
+                    r.bloodbath_dot_dps,
+                    r.bloodbath_ticks_per_second
+                )
+            } else {
+                String::new()
+            };
             let cooldown_values = if cooldowns {
                 format!(
                     ",{},{},{:.9},{:.9},{:.9},{:.9},{:.9}",
@@ -242,7 +272,7 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
