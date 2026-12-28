@@ -36,6 +36,48 @@ impl View<'_> {
         x.queued.map_or(u64::MAX, |a| self.delay(x, a))
     }
 
+    // The single-target Thane list has no unconditional filler. While
+    // idle, skip only retries which are certain to find the same empty
+    // list. A white contact can supply the missing rage, a speed change
+    // can move a deadline, and a queue can open before its spell is ready.
+    fn idle(&self, x: &Point, speed: Speed, window: u64) -> u64 {
+        let queue = |t: u64| t.saturating_sub(window);
+        let mut wait = queue(x.s.bt.min(self.blow_delay(x, speed)));
+        let execute = self.h.phases[self.h.map[3]].phases.up.execute;
+        if execute.is_some_and(|e| x.s.rage >= e[0].minimum_cost) {
+            let gate = if x.sd.stacks() > 0 {
+                0
+            } else {
+                // Health eligibility itself is never queueable.
+                self.hp
+                    .execute_at(self.h.map[1] == 1)
+                    .saturating_sub(x.elapsed)
+            };
+            wait = wait.min(gate.max(queue(x.s.execute)));
+        }
+        for t in [
+            queue(x.cooldown),
+            queue(u64::from(x.s.odyn)),
+            x.hands[0],
+            x.hands[1],
+            x.s.enrage_thirds(),
+            x.speed.next_change().unwrap_or(0),
+            x.frenzy_pending,
+            x.tail,
+        ] {
+            if t > 0 {
+                wait = wait.min(t);
+            }
+        }
+        match self.law.timing.poll {
+            SlayerPoll::FixedMs(ms) if ms > 0 => {
+                let retry = u64::from(ms) * MS;
+                wait.div_ceil(retry) * retry
+            }
+            _ => wait,
+        }
+    }
+
     fn valid(&self, x: &Point, a: Action) -> bool {
         // action.cpp:111–146 revalidates availability and the target, not
         // the APL condition which originally selected the spell.
@@ -61,6 +103,9 @@ impl View<'_> {
         let retry = match timing.poll {
             SlayerPoll::AtDeadline => 0,
             SlayerPoll::FixedMs(ms) => u64::from(ms) * MS,
+            // Thane's unqueued idle rows pass through the retry law.
+            // A cancelled choice requires exactly one new poll.
+            SlayerPoll::Distributed | SlayerPoll::Mean if self.h.slayer.is_none() => MS,
             SlayerPoll::Distributed | SlayerPoll::Mean => 100 * MS,
         };
         let queued = x.queued.take();
@@ -135,15 +180,18 @@ impl View<'_> {
             s.bt = s.bt.saturating_sub(window);
             s.execute = s.execute.saturating_sub(window);
             s.odyn = s.odyn.saturating_sub(window as u32);
-            m.choose_timed(
+            match m.choose_timed(
                 s,
                 None,
                 blade.map(|_| x.spin.cd),
                 (self.hp.length() - x.elapsed) as f64 / 3e6,
                 gcd,
                 window,
-            )?
-            .ok_or(Error::Entry)?
+            )? {
+                Some(a) => a,
+                None if self.h.slayer.is_none() => return Ok((None, self.idle(x, speed, window))),
+                None => return Err(Error::Entry.into()),
+            }
         };
         if window > 0 {
             let wait = self.delay(x, action);
@@ -153,5 +201,114 @@ impl View<'_> {
             }
         }
         Ok((Some(action), duration))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::{tests::thane, Health, Rage, SlayerTiming};
+    use super::*;
+
+    fn idle() -> Point {
+        let mut x = Point {
+            hands: [173 * MS, 3000 * MS],
+            ..Point::default()
+        };
+        x.s.bt = 1000 * MS;
+        x.s.debt = 60_000 * MS;
+        x
+    }
+
+    #[test]
+    fn thane_waits_for_contact_and_only_a_landed_hit_enables_rampage() {
+        let h = thane(&[]);
+        let v = h
+            .variable
+            .as_ref()
+            .unwrap()
+            .view(&h, Health::new(10_000_000).unwrap())
+            .unwrap();
+        let mut x = idle();
+        x.s.rage = Rage::from_points(v.model(&x).cost.points() - 1.).unwrap();
+        let mut mass = [0.; 2];
+        v.row(x, &mut None, |mut y, p, r| {
+            assert_eq!(y.elapsed, 173 * MS);
+            assert!(y.hands[0] > 0 && r.damage > 0.);
+            assert_eq!(y.queued, None);
+            let landed = y.s.rage > x.s.rage;
+            mass[usize::from(landed)] += p;
+            let (action, wait) = v.decide(&mut y, &mut Reward::default())?;
+            assert_eq!(action, landed.then_some(Action::Rampage));
+            if !landed {
+                assert_eq!(wait, 827 * MS);
+            }
+            Ok(())
+        })
+        .unwrap();
+        assert!((mass[0] - 0.19).abs() < 1e-10);
+        assert!((mass[1] - 0.81).abs() < 1e-10);
+    }
+
+    #[test]
+    fn execute_waits_for_health_even_if_its_cooldown_would_queue_earlier() {
+        for extra in [&[][..], &[112279][..]] {
+            let mut h = thane(extra);
+            h.set_slayer_timing(SlayerTiming {
+                queue_ms: 250,
+                ..Default::default()
+            })
+            .unwrap();
+            let hp = Health::new(10_000_000).unwrap();
+            let v = h.variable.as_ref().unwrap().view(&h, hp).unwrap();
+            let mut x = idle();
+            x.s.rage = Rage::from_points(40.).unwrap();
+            x.elapsed = hp.execute_at(!extra.is_empty()) - 120 * MS;
+            x.s.execute = 300 * MS;
+            assert_eq!(
+                v.decide(&mut x, &mut Reward::default()).unwrap(),
+                (None, 120 * MS)
+            );
+            x.elapsed += 120 * MS;
+            x.s.execute -= 120 * MS;
+            assert_eq!(
+                v.decide(&mut x, &mut Reward::default()).unwrap(),
+                (None, 180 * MS)
+            );
+            assert_eq!(x.queued, Some(Action::Execute));
+        }
+    }
+
+    #[test]
+    fn idle_retries_cross_the_queue_window_without_advancing_the_hit() {
+        let mut h = thane(&[]);
+        for timing in [SlayerTiming::M70_FIXED, SlayerTiming::M70] {
+            h.set_slayer_timing(timing).unwrap();
+            let v = h
+                .variable
+                .as_ref()
+                .unwrap()
+                .view(&h, Health::new(10_000_000).unwrap())
+                .unwrap();
+            let mut x = idle();
+            x.hands = [2000 * MS; 2];
+            x.s.bt = 423 * MS;
+            let mut mass = 0.;
+            let mut second = 0.;
+            v.row(x, &mut None, |mut y, p, r| {
+                assert_eq!(r.damage, 0.);
+                assert_eq!(y.queued, None);
+                assert!((173 * MS..373 * MS).contains(&y.elapsed));
+                let (action, wait) = v.decide(&mut y, &mut Reward::default())?;
+                assert_eq!(action, None);
+                assert_eq!(y.queued, Some(Action::Bloodthirst));
+                assert_eq!(y.elapsed + wait, 423 * MS);
+                mass += p;
+                second += p * (y.elapsed as f64 / MS as f64 - 200.).powi(2);
+                Ok(())
+            })
+            .unwrap();
+            assert!((mass - 1.).abs() < 1e-10);
+            assert_eq!(second > 0., timing == SlayerTiming::M70);
+        }
     }
 }

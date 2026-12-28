@@ -476,6 +476,26 @@ mod tests {
     use super::super::tests::{build, candidate};
     use super::*;
     use crate::fury::rotation::hybrid::Pull;
+    pub(super) fn thane(extra: &[u32]) -> Horizon {
+        use crate::fury::{rotation::Branch, Fury};
+        let ids = [112261, 112265, 112277, 117400, 117402, 117404]
+            .into_iter()
+            .chain(extra.iter().copied())
+            .map(|id| (id, 1))
+            .collect::<Vec<_>>();
+        let build = Fury::new(&ids).unwrap();
+        Horizon::compile(
+            &[candidate(&build)],
+            Some(Pull::default()),
+            Branch::Thane,
+            1,
+            true,
+        )
+        .unwrap()
+        .pop()
+        .unwrap()
+    }
+
     pub(super) fn model(ids: &[u32]) -> Horizon {
         Horizon::prepare_slayer_variable_pull(&[candidate(&build(ids))], Pull::default(), 1)
             .unwrap()

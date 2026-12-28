@@ -46,7 +46,7 @@ impl View<'_> {
         let mode = self.law.timing.poll;
         if action.is_none()
             && x.queued.is_none()
-            && x.spin.remaining > 0
+            && (x.spin.remaining > 0 || self.slayer.is_none())
             && matches!(mode, SlayerPoll::Distributed | SlayerPoll::Mean)
         {
             return poll::visit(
