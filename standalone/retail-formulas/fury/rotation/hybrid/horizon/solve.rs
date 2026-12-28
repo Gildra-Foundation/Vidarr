@@ -1,4 +1,5 @@
 mod shortlist;
+use super::slayer::DirectBuff;
 use super::{
     super::{paired, reuse, Gain, Stream},
     markov, Clock, Error, Failure, Health, Horizon, Reward,
@@ -26,6 +27,8 @@ pub struct Forecast {
     pub unhinged_crits: f64,
     pub unhinged_rage: f64,
     pub bladestorm_dps: f64,
+    /// Already included in direct Rampage damage.
+    pub brutal_finish_bonus_dps: f64,
     pub bladestorm_casts: f64,
     pub bladestorm_ticks: f64,
     pub bladestorm_rage: f64,
@@ -98,13 +101,22 @@ impl Reward {
         self.final_damage += p * r.final_damage;
         self.final_rend += p * r.final_rend;
         self.final_blade += p * r.final_blade;
+        self.brutal += p * r.brutal;
+        self.final_brutal += p * r.final_brutal;
         self.final_lightning += p * r.final_lightning;
         self.decisions += p * r.decisions;
     }
 
     // Add each passive contribution only once. The common subtotal
     // stays identical to a separate run even for a requester without Rend.
-    fn passives(mut self, enabled: bool, cyclone: f64) -> Self {
+    fn passives(mut self, enabled: bool, cyclone: f64, brutal: DirectBuff) -> Self {
+        self.brutal *= brutal.extra;
+        self.damage += self.brutal;
+        self.final_damage += self.final_brutal * brutal.extra;
+        #[cfg(feature = "slayer-audit")]
+        {
+            self.audit.rampage += self.brutal;
+        }
         self.damage += self.bladestorm * (cyclone - 1.);
         self.final_damage += self.final_blade * (cyclone - 1.);
         self.bladestorm *= cyclone;
@@ -131,6 +143,7 @@ impl Reward {
             self.unhinged_crits,
             self.unhinged_rage,
             self.bladestorm,
+            self.brutal,
             self.bladestorm_casts,
             self.bladestorm_ticks,
             self.bladestorm_rage,
@@ -189,6 +202,7 @@ impl Reward {
             unhinged_crits: self.unhinged_crits / n,
             unhinged_rage: self.unhinged_rage / n,
             bladestorm_dps: self.bladestorm / time,
+            brutal_finish_bonus_dps: self.brutal / time,
             bladestorm_casts: self.bladestorm_casts / n,
             bladestorm_ticks: self.bladestorm_ticks / n,
             bladestorm_rage: self.bladestorm_rage / n,
@@ -343,11 +357,13 @@ struct Output {
     bolts: f64,
     rend: bool,
     cyclone: f64,
+    brutal: DirectBuff,
 }
 
 struct Law<'a> {
     count: usize,
     model: &'a Horizon,
+    brutal_window: u32,
     outputs: Vec<Output>,
 }
 
@@ -379,7 +395,11 @@ impl Horizon {
             }
         };
         totals
-            .passives(true, self.slayer.as_ref().map_or(1., |s| s.cyclone))
+            .passives(
+                true,
+                self.slayer.as_ref().map_or(1., |s| s.cyclone),
+                self.slayer.as_ref().map(|s| s.brutal).unwrap_or_default(),
+            )
             .finish(duration_us as f64 / 1e6, 1., 0., work as u64)
     }
 
@@ -457,10 +477,16 @@ impl Horizon {
         Ok((totals, work))
     }
 
-    fn sample(&self, health: Health, seed: u64, group: usize) -> Result<Reward, Failure> {
+    fn sample(
+        &self,
+        health: Health,
+        seed: u64,
+        group: usize,
+        brutal_window: u32,
+    ) -> Result<Reward, Failure> {
         let mut rng = Stream::new(seed, group);
         if let Some(v) = &self.variable {
-            return v.sample(self, health, &mut rng);
+            return v.sample(self, health, &mut rng, brutal_window);
         }
         let mut clock = Clock {
             health,
@@ -512,7 +538,7 @@ impl Horizon {
             if a.key != b.key {
                 return None;
             }
-            // Only passive Rend and Culling Cyclone differ on Slayer.
+            // Slayer shares only passive damage changes or neutral choices.
             let q = if self.slayer.is_some() {
                 1.
             } else {
@@ -566,10 +592,12 @@ impl Horizon {
             model.clock(duration_us)?;
             let rend = model.slayer.as_ref().is_some_and(|s| s.rend());
             let cyclone = model.slayer.as_ref().map_or(1., |s| s.cyclone);
+            let brutal = model.slayer.as_ref().map(|s| s.brutal).unwrap_or_default();
             let &mut j = by_key.entry(&model.phases[0].key).or_insert(laws.len());
             if let Some(law) = laws.get_mut(j) {
                 if let Some(q) = law.model.share(model) {
                     law.count = law.count.max(counts[i]);
+                    law.brutal_window = law.brutal_window.max(brutal.thirds);
                     if rend {
                         // Compute the superset even when the first or
                         // longest recipient omits Storm of Blood.
@@ -580,6 +608,7 @@ impl Horizon {
                         bolts: q,
                         rend,
                         cyclone,
+                        brutal,
                     });
                     continue;
                 }
@@ -587,11 +616,13 @@ impl Horizon {
             laws.push(Law {
                 count: counts[i],
                 model,
+                brutal_window: brutal.thirds,
                 outputs: vec![Output {
                     index: i,
                     bolts: 1.,
                     rend,
                     cyclone,
+                    brutal,
                 }],
             });
         }
@@ -635,7 +666,7 @@ impl Horizon {
             workers,
             |i| {
                 let (law, group) = locate(i);
-                law.model.sample(clock, seed, group)
+                law.model.sample(clock, seed, group, law.brutal_window)
             },
             |i, r| {
                 let (law, group) = locate(i);
@@ -645,12 +676,13 @@ impl Horizon {
                     bolts: q,
                     rend,
                     cyclone,
+                    brutal,
                 } in &law.outputs
                 {
                     if group >= counts[index] {
                         continue;
                     }
-                    let mut sample = r.passives(rend, cyclone);
+                    let mut sample = r.passives(rend, cyclone, brutal);
                     sample.damage += sample.lightning * (q - 1.);
                     sample.lightning *= q;
                     sample.final_damage += sample.final_lightning * (q - 1.);

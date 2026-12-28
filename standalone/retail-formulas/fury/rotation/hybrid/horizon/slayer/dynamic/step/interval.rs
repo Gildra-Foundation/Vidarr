@@ -92,17 +92,20 @@ impl View<'_> {
                         let hits = &m.whirlwind[usize::from(x.s.enrage > 0)].damage;
                         r.hit(Direct::Whirlwind, scale * (hits[i] + hits[i + 1]));
                     }
-                    Impact::Second => r.hit(
-                        Direct::Rampage,
+                    Impact::Second => r.rampage_hit(
+                        x,
                         scale * x.auras.wrath(&self.law.auras) * m.rampage.damage[1],
                     ),
                     Impact::Tail | Impact::Last => {
-                        r.hit(
-                            Direct::Rampage,
+                        r.rampage_hit(
+                            x,
                             scale
                                 * x.auras.wrath(&self.law.auras)
                                 * m.rampage.damage[2..].iter().sum::<f64>(),
                         );
+                        // The fourth hand consumes the buff after its own hit,
+                        // even when a faster GCD left the pair in the next row.
+                        x.brutal = 0;
                         let speed = self.law.speed(x);
                         if self.law.speed.frenzy_max > 0 {
                             // At least one GCD separates consecutive fourth hits.
@@ -149,6 +152,7 @@ impl View<'_> {
                     }
                     r.final_damage = r.damage;
                     r.final_blade = r.bladestorm;
+                    r.final_brutal = r.brutal;
                     r.final_rend = r.rend;
                 }
                 return emit(*x, lane.p, *r);
@@ -227,6 +231,7 @@ impl View<'_> {
         if x.spin.remaining == 0 {
             x.spin.demise = 0;
             x.spin.demise_left = 0;
+            x.brutal = self.brutal_window;
             x.spin.odd = false;
             let old = self.law.speed(x);
             self.law.speed.grant(&mut x.speed, Trigger::BladestormEnd)?;
@@ -309,6 +314,7 @@ impl View<'_> {
         ] {
             *t = t.saturating_sub(dt);
         }
+        x.brutal = x.brutal.saturating_sub(dt as u32);
         x.s.opportunist = x.s.opportunist.saturating_sub(dt as u32);
         x.s.odyn = x.s.odyn.saturating_sub(dt as u32);
         let enrage = x.s.enrage_thirds().saturating_sub(dt);

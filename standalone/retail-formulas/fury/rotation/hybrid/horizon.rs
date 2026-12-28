@@ -122,6 +122,8 @@ struct Reward {
     damage: f64,
     final_rend: f64,
     final_blade: f64,
+    brutal: f64,
+    final_brutal: f64,
     slayer: f64,
     reap: f64,
     unhinged: f64,

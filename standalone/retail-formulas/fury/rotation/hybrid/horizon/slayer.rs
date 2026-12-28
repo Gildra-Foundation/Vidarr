@@ -29,7 +29,7 @@ pub(super) fn phase(c: Candidate<'_>, variable: bool) -> Result<Storm, Failure> 
     let supported = |id| match id {
         112281 | 136451 | 136735 | 112271 | 137472 | 112284 | 117383 | 117407 | 117417 | 112198
         | 118850 | 117406 | 123770 | 136074 => true,
-        112224 | 112267 | 112275 | 136076 | 136449 => variable,
+        112224 | 112267 | 112275 | 136076 | 136449 | 123409 => variable,
         134032 => reck,
         137002..=137004 => reck && b.berserker_rank().is_ok(),
         _ => false,
@@ -93,6 +93,40 @@ struct Terms {
     gushing: Option<Bleed>,
 }
 
+/// A direct-only bonus. Deadlines are checked at each eligible contact.
+/// No independent draw or extra split of the interval is needed.
+#[derive(Clone, Copy, Default)]
+pub(super) struct DirectBuff {
+    pub thirds: u32,
+    pub extra: f64,
+}
+
+impl DirectBuff {
+    fn load(selected: bool, aura: u32, hits: &[u32]) -> Result<Self, Error> {
+        if !selected {
+            return Ok(Self::default());
+        }
+        let spell = crate::spell(aura).ok_or(Error::Entry)?;
+        let Some(crate::Lifetime::Finite(ms)) = spell.timing.duration else {
+            return Err(Error::Entry);
+        };
+        let thirds = u32::try_from(ms.checked_mul(3000).ok_or(Error::Overflow)?)
+            .map_err(|_| Error::Overflow)?;
+        let extra = crate::shared_modifier(hits, |hit| {
+            spell.effects().find_map(|e| e.amount_factor(hit, false))
+        })? - 1.;
+        if thirds == 0
+            || !extra.is_finite()
+            || extra <= 0.
+            || spell.proc_percent.unwrap_or(0) < 100
+            || spell.timing.internal_ms.unwrap_or(0) != 0
+        {
+            return Err(Error::Entry);
+        }
+        Ok(Self { thirds, extra })
+    }
+}
+
 pub(super) struct Slayer {
     levels: Vec<Terms>,
     duration_us: u64,
@@ -102,6 +136,7 @@ pub(super) struct Slayer {
     rules: spin::Rules,
     pub unhinged: bool,
     pub cyclone: f64,
+    pub brutal: DirectBuff,
 }
 
 #[derive(Clone, Copy, Default)]
@@ -219,6 +254,11 @@ impl Slayer {
         Ok(Self {
             unhinged,
             cyclone: b.cyclone(),
+            brutal: DirectBuff::load(
+                b.entry(123409).is_some(),
+                446918,
+                &crate::fury::rampage::HITS,
+            )?,
             rules: spin::Rules::prepare(c, levels[0].blade.as_ref(), unit)?,
             levels,
             duration_us,

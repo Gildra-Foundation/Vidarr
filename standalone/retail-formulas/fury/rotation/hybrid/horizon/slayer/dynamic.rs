@@ -2,6 +2,8 @@
 //! contract only the joint successors carrying feedback. Exact and
 //! conditional evaluation share the entire transition function.
 mod auras;
+#[cfg(test)]
+mod choices;
 mod dots;
 mod impact;
 mod poll;
@@ -50,6 +52,7 @@ struct Point {
     cooldown: u64,
     cold: u64,
     tail: u64,
+    brutal: u32,
     queued: Option<Action>,
     last_charge: bool,
     frenzy_pending: u64,
@@ -79,6 +82,7 @@ struct View<'a> {
     law: &'a Law,
     slayer: &'a Slayer,
     hp: Health,
+    brutal_window: u32,
 }
 
 // The ordinary build keeps just the common damage accumulator.
@@ -92,6 +96,14 @@ enum Direct {
 }
 
 impl Reward {
+    #[inline]
+    fn rampage_hit(&mut self, x: &Point, amount: f64) {
+        self.hit(Direct::Rampage, amount);
+        if x.brutal != 0 {
+            self.brutal += amount;
+        }
+    }
+
     #[inline]
     fn hit(&mut self, _source: Direct, amount: f64) {
         self.damage += amount;
@@ -202,16 +214,26 @@ impl Law {
     }
 
     fn view<'a>(&'a self, h: &'a Horizon, hp: Health) -> Result<View<'a>, Failure> {
+        let slayer = h.slayer.as_ref().ok_or(Error::Entry)?;
         Ok(View {
             h,
             law: self,
-            slayer: h.slayer.as_ref().ok_or(Error::Entry)?,
+            slayer,
+            brutal_window: slayer.brutal.thirds,
             hp,
         })
     }
 
-    pub fn sample(&self, h: &Horizon, hp: Health, rng: &mut Stream) -> Result<Reward, Failure> {
-        let view = self.view(h, hp)?;
+    pub fn sample(
+        &self,
+        h: &Horizon,
+        hp: Health,
+        rng: &mut Stream,
+        brutal_window: u32,
+    ) -> Result<Reward, Failure> {
+        let mut view = self.view(h, hp)?;
+        // A shared draw can represent a Cyclone user and a Brutal user.
+        view.brutal_window = brutal_window;
         let mut draw = Some(Ticket(rng.uniform()));
         let mut x = Point::default();
         view.open(self.off_us, &mut draw, |p, _| x = p)?;
@@ -415,7 +437,7 @@ mod tests {
     use super::super::tests::{build, candidate};
     use super::*;
     use crate::fury::rotation::hybrid::Pull;
-    fn model(ids: &[u32]) -> Horizon {
+    pub(super) fn model(ids: &[u32]) -> Horizon {
         Horizon::prepare_slayer_variable_pull(&[candidate(&build(ids))], Pull::default(), 1)
             .unwrap()
             .pop()

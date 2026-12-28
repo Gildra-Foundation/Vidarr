@@ -121,8 +121,8 @@ impl View<'_> {
                         let outcomes = m.rampage.outcomes();
                         let w = weights(outcomes.map(|o| o.probability), draw);
                         let mut base = l;
-                        base.r.hit(
-                            Direct::Rampage,
+                        base.r.rampage_hit(
+                            &x,
                             m.rampage.damage[0] * self.direct(&x) * x.auras.wrath(&self.law.auras),
                         );
                         #[cfg(feature = "slayer-audit")]
