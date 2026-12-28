@@ -26,16 +26,18 @@ fn main() {
     let mut heroes = false;
     let mut execute = false;
     let mut sudden = false;
+    let mut slayer_only = false;
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
         match arg.as_str() {
             "--heroes" => heroes = true,
             "--execute" => execute = true,
             "--sudden" => sudden = true,
+            "--slayer-only" => slayer_only = true,
             other => {
                 weapon_bins = other
                     .strip_prefix("--bins=")
-                    .expect("expected --heroes, --execute, --sudden or --bins=N")
+                    .expect("expected --heroes, --execute, --sudden, --slayer-only or --bins=N")
                     .parse()
                     .expect("invalid weapon bins")
             }
@@ -100,6 +102,9 @@ fn main() {
             ..Default::default()
         }];
         for (name, branch) in [("slayer", Branch::Slayer), ("thane", Branch::Thane)] {
+            if slayer_only && branch != Branch::Slayer {
+                continue;
+            }
             let start = std::time::Instant::now();
             let mut active = entries.to_vec();
             if sudden {
