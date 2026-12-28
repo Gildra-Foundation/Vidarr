@@ -104,6 +104,10 @@ class ExecuteControl:
         return (self.entry,)
 
     @property
+    def hero_entries(self):
+        return self.slayer_entries
+
+    @property
     def auras(self):
         return (self.aura, *self.extra_auras)
 
@@ -137,7 +141,9 @@ def actor(profile, branch, heroes=False, execute=False, *, control=None):
         a.split(",")[0] in extra for a in priority[len(extra) :]
     ):
         raise ValueError("missing, reordered or duplicate cooldown actions in APL")
-    hero = dict.fromkeys(control.slayer_entries, 1) if control else HEROES[branch]
+    hero = (
+        dict.fromkeys(control.hero_entries, 1) if control and heroes else HEROES[branch]
+    )
     lines = [
         f"warrior={profile}_{branch}",
         "spec=fury",
@@ -382,6 +388,8 @@ def reference(
     if heroes:
         values["simc_executioner_fraction"] = uptime.get("executioner", 0.0)
         lightning = LIGHTNING
+        if "thunder_blast" in additional:
+            lightning += ("lightning_strike_thunder_blast",)
         if execute:
             lightning += (EXECUTE_LIGHTNING,)
             values["simc_executioner_mean_stacks"] = (
@@ -412,6 +420,8 @@ def reference(
 def predictions(stream, heroes=False, execute=False):
     reader = csv.DictReader(stream)
     names = reader.fieldnames or []
+    if set(names) & {"thunder_blast", "flashing_skies"}:
+        raise ValueError("Thunder Blast requires its dedicated verifier")
     if set(names) & {"recklessness", "avatar"}:
         raise ValueError("cooldowns require their dedicated verifier")
     if any(name.startswith("sd_") for name in names):
