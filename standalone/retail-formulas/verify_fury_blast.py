@@ -27,6 +27,7 @@ class Control:
     flashing_skies: int
     actions = ()
     spec_entries = ()
+    bolts = BOLTS
 
     def validate(self, branch, heroes, execute):
         require(
@@ -167,7 +168,7 @@ def reference(report, profile, branch, control):
         )
     for unit in ("dps", "per_s"):
         values[f"simc_lightning_{unit}"] = fsum(
-            values[f"simc_{bolt}_{unit}"] for bolt in BOLTS
+            values[f"simc_{bolt}_{unit}"] for bolt in control.bolts
         )
     spent = number(player["collected_data"]["resource_lost"]["rage"]["mean"], "rage")
     rampage = 80 * values["simc_rampage_per_s"] * SECONDS

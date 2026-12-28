@@ -130,6 +130,11 @@ def activation(values):
 def reference(report, profile, branch, control):
     values = cd.reference(report, profile, branch, control)
     player = report["sim"]["players"][0]
+    add_replacements(values, player)
+    return values
+
+
+def add_replacements(values, player):
     stats = {s["name"]: s for s in player["stats"]}
     base.check(stats["bloodbath"], id=335096)
     dot = stats["bloodbath_dot"]
@@ -147,10 +152,12 @@ def reference(report, profile, branch, control):
     blow = stats["crushing_blow"]
     base.check(blow, id=335097)
     children = blow["children"]
+    expected = {("crushing_blow_mh", 335098), ("crushing_blow_oh", 335100)}
+    if f"simc_{base.CRUSHING_LIGHTNING}_dps" in values:
+        expected.add((base.CRUSHING_LIGHTNING, 435791))
     require(
-        len(children) == 2
-        and {(r["name"], r["id"]) for r in children}
-        == {("crushing_blow_mh", 335098), ("crushing_blow_oh", 335100)}
+        len(children) == len(expected)
+        and {(r["name"], r["id"]) for r in children} == expected
         and all(r["compound_amount"] > 0 for r in children)
         and isclose(
             fsum(r["compound_amount"] for r in children), blow["compound_amount"]
@@ -159,4 +166,3 @@ def reference(report, profile, branch, control):
     )
     values.update(resources(player))
     values.update(activation(values))
-    return values

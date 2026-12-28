@@ -52,6 +52,7 @@ ATTACKS = ("bloodthirst", "raging_blow", "rampage", "whirlwind")
 HEROES = {"slayer": {117411: 1}, "thane": {117400: 1, 117413: 1, 117389: 1}}
 LIGHTNING = ("lightning_strike_raging_blow", "lightning_strike_thunder_clap")
 EXECUTE_LIGHTNING = "lightning_strike_execute"
+CRUSHING_LIGHTNING = "lightning_strike_crushing_blow"
 SEED = 301901
 
 
@@ -390,6 +391,8 @@ def reference(
         lightning = LIGHTNING
         if "thunder_blast" in additional:
             lightning += ("lightning_strike_thunder_blast",)
+        if "crushing_blow" in additional:
+            lightning += (CRUSHING_LIGHTNING,)
         if execute:
             lightning += (EXECUTE_LIGHTNING,)
             values["simc_executioner_mean_stacks"] = (
@@ -420,7 +423,7 @@ def reference(
 def predictions(stream, heroes=False, execute=False):
     reader = csv.DictReader(stream)
     names = reader.fieldnames or []
-    if set(names) & {"thunder_blast", "flashing_skies"}:
+    if set(names) & {"thunder_blast", "flashing_skies", "snap_induction"}:
         raise ValueError("Thunder Blast requires its dedicated verifier")
     if set(names) & {"recklessness", "avatar"}:
         raise ValueError("cooldowns require their dedicated verifier")

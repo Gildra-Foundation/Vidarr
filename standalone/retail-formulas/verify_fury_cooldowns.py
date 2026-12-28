@@ -86,6 +86,23 @@ def reference(report, profile, branch, control):
         report, profile, branch, ITERATIONS, SECONDS, execute=execute, control=control
     )
     player = report["sim"]["players"][0]
+    add_clocks(values, player, control)
+    lost = number(player["collected_data"]["resource_lost"]["rage"]["mean"], "rage")
+    rampage = values["simc_rampage_per_s"] * SECONDS * 80
+    spend = lost - rampage
+    if execute:
+        cross_check_costs(player, ITERATIONS, spend, rampage)
+    else:
+        require(abs(spend) < 1e-7, "unexpected non-Rampage spend")
+        spend = 0.0
+    values.update(simc_spent=lost / SECONDS, simc_execute_spend=spend / SECONDS)
+    # One report has both phases. Keep the absent action explicitly zero.
+    values.setdefault("simc_execute_dps", 0.0)
+    values.setdefault("simc_execute_per_s", 0.0)
+    return values
+
+
+def add_clocks(values, player, control):
     buffs = {b["name"]: b for b in player["buffs"]}
     stats = {a["name"]: a for a in player["stats"]}
     times = []
@@ -114,21 +131,4 @@ def reference(report, profile, branch, control):
     if len(times) == 2:
         lower = fsum(max(0.0, x + y - 1) for x, y in zip(*times)) / SECONDS
         upper = fsum(min(x, y) for x, y in zip(*times)) / SECONDS
-    lost = number(player["collected_data"]["resource_lost"]["rage"]["mean"], "rage")
-    rampage = values["simc_rampage_per_s"] * SECONDS * 80
-    spend = lost - rampage
-    if execute:
-        cross_check_costs(player, ITERATIONS, spend, rampage)
-    else:
-        require(abs(spend) < 1e-7, "unexpected non-Rampage spend")
-        spend = 0.0
-    values.update(
-        simc_overlap_lower=lower,
-        simc_overlap_upper=upper,
-        simc_spent=lost / SECONDS,
-        simc_execute_spend=spend / SECONDS,
-    )
-    # One report has both phases. Keep the absent action explicitly zero.
-    values.setdefault("simc_execute_dps", 0.0)
-    values.setdefault("simc_execute_per_s", 0.0)
-    return values
+    values.update(simc_overlap_lower=lower, simc_overlap_upper=upper)
