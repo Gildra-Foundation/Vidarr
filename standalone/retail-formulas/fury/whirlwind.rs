@@ -14,7 +14,7 @@ pub struct WhirlwindState {
     pub overwhelmed: u8,
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Whirlwind {
     /// Three [main, off] pairs. Each amount includes its own crit expectation.
     pub damage: [f64; 6],

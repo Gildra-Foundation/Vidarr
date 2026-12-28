@@ -42,7 +42,7 @@ impl LightningStrike {
     }
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ThunderClap {
     /// Physical component before mitigation, excluding the bolt and Rend.
     pub damage: f64,
@@ -69,7 +69,7 @@ impl ThunderClap {
     }
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ThunderBlast {
     /// Stormstrike damage including crit, excluding Rend and all bolts.
     /// Only pure physical direct damage faces armor (action.cpp:1677).

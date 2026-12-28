@@ -4,7 +4,7 @@ use retail_formulas::{
     fury::{
         equipped::ItemStats,
         priority::Branch,
-        rotation::{Grid, Resolution, Target, ThaneBonuses},
+        rotation::{Grid, Resolution, StrikeBonuses, Target, ThaneBonuses},
         Fury,
     },
     stock::Weapon,
@@ -136,8 +136,8 @@ fn main() {
         "cooldown controls exclude heroes and require --slayer-only for --sudden"
     );
     assert!(
-        !shared || (snap || passives || burst_passives),
-        "--shared requires --snap, --passives or --burst-passives"
+        !shared || (snap || passives || burst_passives || strike_passives),
+        "--shared requires --snap, --passives, --burst-passives or --strike-passives"
     );
     blast = thane_series > 0;
     surge |= capacitance;
@@ -360,6 +360,7 @@ fn main() {
         // The profile, weapons, phase and resolution are fixed inside
         // this batch. The remaining key includes all feedback talents.
         let mut solutions = std::collections::BTreeMap::new();
+        let mut strikes = std::collections::BTreeMap::new();
         for (&(name, branch, recklessness, avatar, thunder), &selected) in variants
             .iter()
             .flat_map(|v| bonuses.iter().map(move |b| (v, b)))
@@ -436,8 +437,28 @@ fn main() {
                 rage: grid,
                 weapon_bins,
             };
-            let fresh = !shared || !solutions.contains_key(&active);
-            let r = if shared {
+            let fresh =
+                !shared || !(solutions.contains_key(&active) || strikes.contains_key(&active));
+            let r = if shared && strike_passives {
+                let solution = strikes.entry(active).or_insert_with_key(|build| {
+                    Fury::new(build)
+                        .unwrap()
+                        .strike_damage(
+                            branch,
+                            race,
+                            &items,
+                            false,
+                            [&main, &off],
+                            target,
+                            resolution,
+                        )
+                        .unwrap_or_else(|e| panic!("{profile}/{name}: {e:?}"))
+                });
+                solution.rates(StrikeBonuses {
+                    barbaric_training: selected.contains(&112209),
+                    crushing_force: selected.contains(&134226),
+                })
+            } else if shared {
                 let solution = solutions.entry(active).or_insert_with_key(|build| {
                     Fury::new(build)
                         .unwrap()

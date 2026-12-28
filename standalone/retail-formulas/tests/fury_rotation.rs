@@ -1101,3 +1101,107 @@ fn single_target_cleave_choices_only_buff_whirlwind_with_carving_blades() {
         }
     }
 }
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "compare eight independent stationary solutions in release builds"
+)]
+fn shared_strike_modifiers_match_full_laws_including_delayed_hits_and_thunder_blast() {
+    use retail_formulas::fury::rotation::StrikeBonuses;
+    let mh = Weapon {
+        min: 300.,
+        max: 420.,
+        speed: 3.6,
+        dps: 100.,
+    };
+    let oh = Weapon {
+        min: 270.,
+        max: 378.,
+        speed: 3.6,
+        dps: 90.,
+    };
+    for branch in [Branch::Slayer, Branch::Thane] {
+        let mut fixed = vec![
+            (112261, 1),
+            (112265, 1),
+            (112277, 1),
+            (112182, 1),
+            (112259, 1),
+            (112255, 1),
+            (112266, 2),
+            (112296, 2),
+            (136448, 1),
+        ];
+        if branch == Branch::Thane {
+            fixed.extend([
+                (112205, 1),
+                (117400, 1),
+                (117413, 1),
+                (117382, 1),
+                (117394, 1),
+            ]);
+        } else {
+            fixed.extend([(117411, 1), (117398, 1), (137487, 1)]);
+        }
+        let target = phase(15.);
+        let get = |entries: &[(u32, u8)]| {
+            Fury::new(entries).unwrap().strike_damage(
+                branch,
+                "dwarf",
+                &[gear()],
+                false,
+                [&mh, &oh],
+                target,
+                Grid::Five,
+            )
+        };
+        let prepared = get(&fixed).unwrap();
+        for mask in 0..4 {
+            let b = StrikeBonuses {
+                barbaric_training: mask & 1 != 0,
+                crushing_force: mask & 2 != 0,
+            };
+            let mut active = fixed.clone();
+            if b.barbaric_training {
+                active.push((112209, 1));
+            }
+            if b.crushing_force {
+                active.push((134226, 1));
+            }
+            let full = Fury::new(&active)
+                .unwrap()
+                .rotation(
+                    branch,
+                    "dwarf",
+                    &[gear()],
+                    false,
+                    [&mh, &oh],
+                    target,
+                    Grid::Five,
+                )
+                .unwrap();
+            let fast = prepared.rates(b).unwrap();
+            close(full.dps, fast.dps);
+            close(full.bloodthirst_dps, fast.bloodthirst_dps);
+            close(full.raging_blow_dps, fast.raging_blow_dps);
+            close(full.whirlwind_dps, fast.whirlwind_dps);
+            close(full.clap_dps, fast.clap_dps);
+            close(full.blast_dps, fast.blast_dps);
+            close(full.lightning_dps, fast.lightning_dps);
+            close(full.execute_dps, fast.execute_dps);
+            close(full.rampage_dps, fast.rampage_dps);
+            assert_eq!(fast.generated, full.generated);
+            assert_eq!(fast.states, full.states);
+            assert_eq!(fast.transitions, full.transitions);
+            assert_eq!(fast.enrage_uptime, full.enrage_uptime);
+            assert_eq!(fast.blast_dps > 0., branch == Branch::Thane);
+            assert_eq!(fast.whirlwind_dps > 0., branch == Branch::Slayer);
+        }
+        for id in [112281, 112285, 112209, 134226] {
+            let mut incompatible = fixed.clone();
+            incompatible.push((id, 1));
+            assert!(matches!(get(&incompatible),Err(Failure::UnsupportedTalent(t)) if t==id));
+        }
+    }
+}

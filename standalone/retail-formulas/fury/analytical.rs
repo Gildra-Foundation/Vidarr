@@ -44,6 +44,7 @@ struct State {
     debt: Ms,
 }
 
+#[derive(PartialEq)]
 pub(super) struct StrikeTerms {
     pub(super) gcd_ms: Ms,
     pub(super) gcd_us: u64,

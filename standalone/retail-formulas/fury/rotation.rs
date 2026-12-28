@@ -10,6 +10,7 @@ mod priority_fold;
 mod projection;
 mod stacks;
 mod storm;
+mod strike_damage;
 mod thunder_clock;
 mod variants;
 mod windows;
@@ -40,6 +41,7 @@ use crate::{
     Error, Ms,
 };
 pub use power::PowerRates;
+pub use strike_damage::{StrikeBonuses, StrikeDamage};
 pub use variants::{ThaneBonuses, ThaneDamage};
 pub use windows::BerserkerRates;
 
