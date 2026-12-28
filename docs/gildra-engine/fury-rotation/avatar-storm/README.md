@@ -33,7 +33,7 @@
 
 После первых 20 с режим зависит только от состояния. [Компилятор произведения матриц](../../../../standalone/retail-formulas/markov/cycle/compile.rs) один раз сохраняет соответствие состояния и его строки на этом участке, проверяя совпадение режимов при каждом повторе. Для каждой степени сохраняется собственное множество достижимых состояний. Отсечения по величине вероятности нет.
 
-С обоими талантами Raging Blow на low с Avatar of the Storm в каждой фазе требуется больше 1 048 576 состояний. Диагностический вариант `--avatar-storm-full` останавливается с `Chain(TooManyStates)` на первой такой строке, до high. Он не включён в таблицу. Нужна оптимизация совместного представления остатка Avatar и кулдаунов.
+В ревизии `a901c90d` с обоими талантами Raging Blow на low с Avatar of the Storm обе фазы превышали предел 1 048 576 состояний. Новая [проверка с обоими талантами](../avatar-storm-full/README.md) проходит при том же лимите. Там же приведено сравнение нового представления с этой серией при 100% здоровья.
 
 ## Воспроизведение
 
@@ -54,11 +54,4 @@ cargo build --offline --locked --release --example fury_rotation --target-dir "$
 python3 -B measure_fury_avatar_storm.py "$work/target/release/examples/fury_rotation" "$work/avatar-storm" \
   --simc ../../../m70/simc/engine/simc
 python3 -B measure_fury_avatar_storm.py --check "$work/avatar-storm"
-```
-
-Отдельно для воспроизведения ограничения размера запустите в той же оболочке обе команды. Ожидается ненулевой код завершения для каждой.
-
-```sh
-"$work/target/release/examples/fury_rotation" 5 --avatar-storm-full || echo "$?"
-"$work/target/release/examples/fury_rotation" 5 --avatar-storm-full --execute || echo "$?"
 ```
