@@ -199,7 +199,19 @@ impl Fury {
             })?,
             None => 1.,
         };
-        let rb_factor = 1. + (crit + extra).min(1.) * critical.bonus() * bonus;
+        // StrikePlan includes Spite's direct damage effect. Effect 2 has
+        // the same rank override (sc_warrior.cpp:7893–7898) but scales
+        // only the bonus part of a critical hit (action.cpp:1397–1409).
+        let spite_bonus = match self.entry(112266) {
+            Some(t) => shared_modifier(&HITS, |hit| {
+                t.effects()
+                    .find(|e| e.effect.index == 2)?
+                    .critical_bonus_factor(hit.id)
+            })?,
+            None => 1.,
+        };
+        let critical_bonus = critical.bonus() * spite_bonus;
+        let rb_factor = 1. + (crit + extra).min(1.) * critical_bonus * bonus;
         let hit = |id, active| {
             plan.direct(id, active).unwrap()
                 * (1. + stats.damage_versatility)
@@ -218,7 +230,7 @@ impl Fury {
             extension_us: [false, true]
                 .map(|crit| (self.extension_seconds(true, crit) * 1e6).round() as u64),
             bt_crit: (crit + self.raw(112292, 1) / 100.).min(1.),
-            bt_critical_factor: critical.expected(1.),
+            bt_critical_factor: 1. + critical_bonus,
             bt_hit: [false, true].map(|active| hit(23881, active)),
             rb_mean: [false, true].map(|active| {
                 // sc_warrior.cpp:1105,7834. Effect 2 is registered only during Enrage.
@@ -367,6 +379,33 @@ mod tests {
             .unwrap();
         assert_eq!(capped.bt_crit, 1.);
         close(capped.rb_mean[0], rb * (1. + 1.04 * 1.10));
+    }
+
+    #[test]
+    fn spite_scales_direct_hits_and_only_the_bonus_portion_of_crits() {
+        for rank in [1, 2] {
+            let f = Fury::new(&[(112266, rank), (112296, 2), (112281, 1)]).unwrap();
+            let mut stats = f.precombat("dwarf", &[], false).unwrap();
+            stats.strength = 1000.;
+            stats.crit = 0.15;
+            let spite = 1. + 0.025 * f64::from(rank);
+            let bt = 1600. * 4.24203 * 1.22;
+            let rb = (1600. + 0.5 * 1540.) * 2.06998 * 1.22;
+            for reck in [false, true] {
+                let t = f
+                    .strike_terms_active("dwarf", &stats, [100., 90.], reck, false)
+                    .unwrap();
+                let crit = if reck { 0.35 } else { 0.15 };
+                close(t.bt_crit, crit);
+                close(t.bt_hit[0], bt * spite);
+                close(t.bt_critical_factor, 1. + 1.04 * spite);
+                // Critical Thinking applies a separate multiplier to RB.
+                close(
+                    t.rb_mean[0],
+                    rb * spite * (1. + (crit + 0.10) * 1.04 * spite * 1.10),
+                );
+            }
+        }
     }
 
     #[test]
