@@ -52,25 +52,25 @@ def inputs(folder, phase):
     return (single, double), actors
 
 
-def run(actors, path, simc):
+def run(actors, path, simc, *, n=N, seconds=SECONDS, seed=SEED):
     base.verify_binary(simc)
     # The common settings() and report verifier read the same seed. Restore
     # their original value before checking the primary study again.
     original = base.SEED
     try:
-        base.SEED = SEED
+        base.SEED = seed
         with path.open("x", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=COLUMNS, lineterminator="\n")
             writer.writeheader()
             for i, (key, (text, one, two)) in enumerate(sorted(actors.items()), 1):
                 p, b, on = key
                 start = perf_counter()
-                report = base.native(simc, text, N, SECONDS)
+                report = base.native(simc, text, n, seconds)
                 elapsed = perf_counter() - start
                 values = (
-                    wounds.reference(report, p, b, N, SECONDS)
+                    wounds.reference(report, p, b, n, seconds)
                     if on
-                    else base.reference(report, p, b, N, SECONDS, execute=True)
+                    else base.reference(report, p, b, n, seconds, execute=True)
                 )
                 require(
                     values.keys() == (wounds.OBSERVED if on else SOURCES),
@@ -81,9 +81,9 @@ def run(actors, path, simc):
                         profile=p,
                         branch=b,
                         deep_wounds=on,
-                        n=N,
-                        seconds=SECONDS,
-                        seed=SEED,
+                        n=n,
+                        seconds=seconds,
+                        seed=seed,
                         actor_sha256=sha256(text.encode()).hexdigest(),
                         single_sha256=one,
                         double_sha256=two,
@@ -101,7 +101,7 @@ def run(actors, path, simc):
         base.SEED = original
 
 
-def audit(actors, path):
+def audit(actors, path, *, n=N, seconds=SECONDS, seed=SEED):
     samples = {}
     for row in rows(path.read_bytes(), path.name, set(COLUMNS)):
         pair = row["profile"], row["branch"]
@@ -112,9 +112,9 @@ def audit(actors, path):
         base.check(
             row,
             deep_wounds=str(on),
-            n=str(N),
-            seconds=str(SECONDS),
-            seed=str(SEED),
+            n=str(n),
+            seconds=str(seconds),
+            seed=str(seed),
             actor_sha256=sha256(text.encode()).hexdigest(),
             single_sha256=one,
             double_sha256=two,
@@ -171,11 +171,11 @@ def gains(grids, samples):
     return comparisons
 
 
-def show(grids, samples):
+def show(grids, samples, *, n=N, seconds=SECONDS):
     results = gains(grids, samples)
     elapsed = fsum(row["elapsed_s"] for row in samples.values())
     print(
-        f"SimC, {len(samples)} запусков по {N} × {SECONDS} с, суммарно {elapsed:.3f} с."
+        f"SimC, {len(samples)} запусков по {n} × {seconds} с, суммарно {elapsed:.3f} с."
     )
     print(
         "Прирост SimC в %, SE при нулевой ковариации, граница SE, ошибки прироста для одного и двух интервалов в п.п."
