@@ -926,7 +926,11 @@ impl Fury {
                 {
                     ()
                 }
-                117400 | 117413 | 117389 | 118834
+                // In this single-target law Ground Current has no secondary
+                // targets, Storm Bolt is absent from Thane's priority list
+                // and defensive effects cannot feed back into outgoing damage.
+                117400 | 117413 | 117389 | 118834 | 117405 | 136069 | 117397 | 117414 | 117395
+                | 118836 | 118835
                     if branch == Branch::Thane && self.entry(117400).is_some() =>
                 {
                     ()

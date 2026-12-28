@@ -237,13 +237,40 @@ class Inventory(unittest.TestCase):
             self.assertIn(str(other), row["rotation_scope"])
         self.assertIn("112281", by_entry[118833]["rotation_scope"])
         self.assertIn("lightning_dps", by_entry[117394]["rotation_scope"])
-        for entry in (117402, 136068, 136070):
+        for entry in (117402, 117404, 136068, 136070):
             self.assertFalse(by_entry[entry]["rotation_admission"])
+
+    def test_thane_damage_and_neutral_passives_have_explicit_limits(self):
+        by_entry = {r["entry"]: r for r in self.talents}
+        neutral = {117397, 117414, 118835, 117395, 118836}
+        for entry in neutral | {117405, 136069}:
+            row = by_entry[entry]
+            self.assertEqual(row["rotation_admission"], "thane")
+            self.assertIn("117400", row["rotation_scope"])
+            self.assertFalse(row["rotation_reward"])
+            self.assertIn("Rust", row["dps_evidence"])
+            self.assertEqual("нейтрален" in row["dps_evidence"], entry in neutral)
+            self.assertEqual("NYI" in row["rotation_scope"], entry in {118835, 117395})
+        for node, a, b in (
+            (94797, 117394, 118833),
+            (94798, 117395, 118836),
+            (94817, 117414, 118835),
+        ):
+            for entry, other in ((a, b), (b, a)):
+                row = by_entry[entry]
+                self.assertEqual((row["node"], row["kind"]), (node, "choice"))
+                self.assertIn(str(other), row["rotation_scope"])
+        self.assertIn("113344", by_entry[117405]["rotation_scope"])
+        self.assertIn("lightning_dps", by_entry[136069]["rotation_scope"])
+        for action in ("bloodthirst", "bloodbath", "rampage"):
+            self.assertIn("117405", self.commands[action]["rotation_note"])
+        self.assertIn("117414", self.commands["storm_bolt"]["rotation_note"])
+        self.assertNotIn("thane", self.commands["storm_bolt"]["priority_lists"])
 
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 50)
-        self.assertEqual(len({r["entry"] for r in admitted}), 42)
+        self.assertEqual(len(admitted), 57)
+        self.assertEqual(len({r["entry"] for r in admitted}), 49)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -352,8 +379,10 @@ fn main() {
         r.blast_granted_per_second, r.blast_wasted_per_second,
         r.blast_expired_per_second, r.blast_lightning_per_second,
     ];
-    for pair in [[117394, 118833], [118833, 117394]] {
-        assert!(matches!(Fury::new(&pair.map(|id| (id, 1))), Err(Error::Choice)));
+    for (a, b) in [(117394, 118833), (117395, 118836), (117414, 118835)] {
+        for pair in [[a, b], [b, a]] {
+            assert!(matches!(Fury::new(&pair.map(|id| (id, 1))), Err(Error::Choice)));
+        }
     }
     for branch in [Branch::Slayer, Branch::Thane] {
         Priority::prepare(branch).unwrap(); // compiles both single and multi-target lists
@@ -374,7 +403,8 @@ fn main() {
                 (_, 119139) => &[112281],
                 (Branch::Slayer, 117381 | 136075) => &[117411],
                 (Branch::Slayer, 117385) => &[117411, 112301],
-                (Branch::Thane, 117389 | 117413 | 118834) => &[117400],
+                (Branch::Thane, 117389 | 117413 | 118834 | 117405 | 136069
+                    | 117397 | 117414 | 118835 | 117395 | 118836) => &[117400],
                 (Branch::Thane, 117382) => &[117400, 112205],
                 (Branch::Thane, 117394) => &[117382, 117400, 112205],
                 (Branch::Thane, 118833) => &[117382, 117400, 112205, 112281],

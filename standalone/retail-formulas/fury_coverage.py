@@ -111,7 +111,44 @@ SLAYER = {
     ),
     136075: "Требует Slayer’s Dominance (117411). Срок каждого стака Executioner растёт с 12 до 18 с",
 }
+# Neutral only for the current single-target, outgoing-DPS law. Live
+# 18428cd sc_warrior.cpp:818–819,2326–2336,8172–8204 and spelltext_data.inc:
+# 21340,21425,21428,21517,21520. The model has no incoming damage,
+# survivability term or player-health-dependent offensive multiplier.
+THANE_NEUTRAL = {
+    117397: "Ground Current задевает только дополнительные цели. По одной цели урон не меняется",
+    117414: (
+        "Исключает Storm Shield (118835). Меняет число целей и кулдаун Storm Bolt (107570). "
+        "В одноцелевом списке Thane такого действия нет"
+    ),
+    118835: (
+        "Исключает Storm Bolts (117414). Щит союзнику при Intervene. "
+        "В SimC помечен NYI. В одноцелевой ротации нет Intervene и входящего урона"
+    ),
+    117395: (
+        "Исключает Steadfast as the Peaks (118836). Снижает входящий урон, "
+        "которого в этой модели нет. В SimC помечен NYI"
+    ),
+    118836: (
+        "Исключает Keep Your Feet on the Ground (117395). Меняет выносливость и здоровье. "
+        "В этой модели урон не зависит от собственного здоровья воина"
+    ),
+}
+THANE_DAMAGE = {
+    117405: (
+        "Увеличивает прямой урон Bloodthirst, Bloodbath и каждого из четырёх ударов Rampage "
+        "на 25%. Кровотечение Bloodbath (113344) не усиливается"
+    ),
+    136069: (
+        "Увеличивает прямой урон каждой Lightning Strike на 10% и отдельно умножает "
+        "бонусную часть крита на 1,10. Вклад входит в lightning_dps"
+    ),
+}
 THANE = {
+    **{
+        entry: "Требует Lightning Strikes (117400). " + text
+        for entry, text in (THANE_DAMAGE | THANE_NEUTRAL).items()
+    },
     112205: "Thunder Clap по одной цели при наличии ярости и готовности. При активной ауре Thunder Blast недоступен",
     112285: (
         "На 20 с усиливает урон атак и автоатак на 20%. "
@@ -286,10 +323,14 @@ def action_rows(groups, spells, talents):
                 "auto_attack": "Обе руки отдельно от выбора действия",
                 "recklessness": "До атаки в обеих ветках. При одновременной готовности применяется до Avatar",
                 "avatar": "У Thane до атаки. В одноцелевом списке Slayer ручного применения нет",
+                "bloodthirst": "У Thane Strength of the Mountain (117405) усиливает прямой удар на 25%",
+                "rampage": "У Thane Strength of the Mountain (117405) усиливает каждый из четырёх ударов на 25%",
+                "storm_bolt": "Только выбор по внешнему состоянию в списках Slayer. В Thane талант Storm Bolts (117414) не добавляет это действие",
                 "bloodbath": (
                     "Требует Reckless Abandon (119139) и активный Recklessness (112281). "
                     "Общий кулдаун с Bloodthirst. Прямой удар 335096 и кровотечение 113344 "
                     "учтены раздельно. Каждый удар продлевает кровотечение на 6 с без сдвига тиков. "
+                    "У Thane Strength of the Mountain (117405) усиливает только прямой удар на 25%. "
                     "Тики каждые 3 с учитывают действующие усиления и продолжаются после Recklessness. "
                     "Частота применений в bloodbath_per_s, тиков в bloodbath_ticks_per_s"
                 ),
@@ -318,6 +359,18 @@ def action_rows(groups, spells, talents):
                 "Только выбор по внешнему состоянию" if bound and not single else "",
             ),
         )
+
+
+def dps_evidence(entry):
+    if entry in CONTROL:
+        return "изменение в контроле двух атак"
+    if entry in THANE_NEUTRAL:
+        return "нейтрален по DPS в одноцелевом контроле Rust при указанных условиях"
+    if entry in THANE_DAMAGE:
+        return "изменение DPS в одноцелевом контроле Rust"
+    if entry in ROTATION:
+        return "отдельный вклад ранга не проверен"
+    return "не проверено"
 
 
 def tables():
@@ -367,15 +420,7 @@ def tables():
                     rotation_reward=PROCS.get(
                         entry, CASTS.get(token(name), "") if entry in ROTATION else ""
                     ),
-                    dps_evidence=(
-                        "изменение в контроле двух атак"
-                        if entry in CONTROL
-                        else (
-                            "отдельный вклад ранга не проверен"
-                            if entry in ROTATION
-                            else "не проверено"
-                        )
-                    ),
+                    dps_evidence=dps_evidence(entry),
                 )
             )
     return {

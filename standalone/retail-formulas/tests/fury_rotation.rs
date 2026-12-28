@@ -10,6 +10,14 @@ use retail_formulas::{
     stock::Weapon,
 };
 
+fn gear() -> ItemStats {
+    ItemStats {
+        strength: 1300.,
+        ratings: [600., 1000., 1000., 100.],
+        ..Default::default()
+    }
+}
+
 fn calc(
     branch: Branch,
     grid: impl Into<Resolution>,
@@ -43,12 +51,15 @@ fn calc(
         speed: 3.6,
         dps: 90.,
     };
-    let stats = ItemStats {
-        strength: 1300.,
-        ratings: [600., 1000., 1000., 100.],
-        ..Default::default()
-    };
-    build.rotation(branch, "pandaren", &[stats], false, [&mh, &oh], armor, grid)
+    build.rotation(
+        branch,
+        "pandaren",
+        &[gear()],
+        false,
+        [&mh, &oh],
+        armor,
+        grid,
+    )
 }
 
 fn close(x: f64, y: f64) {
@@ -247,6 +258,120 @@ fn thane_procs_are_counted_once_and_bypass_physical_armor() {
     close(r.spent, 80. * r.rampage_per_second);
     close(r.spent + r.wasted, r.refunded + r.generated);
     assert!(calc(Branch::Slayer, Grid::Five, &extra, Armor::RAID_90).is_err());
+}
+
+#[test]
+fn thane_passives_require_lightning_strikes_and_preserve_both_choice_nodes() {
+    for id in [117405, 136069, 117397, 117414, 117395, 118836, 118835] {
+        for branch in [Branch::Thane, Branch::Slayer] {
+            let extra = if branch == Branch::Thane {
+                vec![(id, 1)]
+            } else {
+                vec![(id, 1), (117400, 1)]
+            };
+            assert_eq!(
+                calc(branch, Grid::Five, &extra, Armor::RAID_90).unwrap_err(),
+                Failure::UnsupportedTalent(id)
+            );
+        }
+    }
+    for (a, b) in [(117395, 118836), (117414, 118835)] {
+        assert!(matches!(
+            Fury::new(&[(117400, 1), (a, 1), (b, 1)]),
+            Err(retail_formulas::Error::Choice)
+        ));
+    }
+}
+
+#[test]
+fn thane_passives_modify_only_their_own_damage_terms() {
+    let run = |entries: &[u32]| {
+        let mut extra = vec![
+            (112205, 1),
+            (117400, 1),
+            (117413, 1),
+            (117389, 1),
+            (112266, 2),
+        ];
+        extra.extend(entries.iter().map(|&id| (id, 1)));
+        calc(Branch::Thane, Grid::Five, &extra, Armor::RAID_90).unwrap()
+    };
+    let base = run(&[]);
+    assert!(base.bloodthirst_dps > 0. && base.rampage_dps > 0. && base.lightning_dps > 0.);
+    // At constant crit, Conductivity multiplies the direct bolt by 1.10
+    // and only its bonus on a critical hit by a second 1.10.
+    let crit = Fury::new(&[])
+        .unwrap()
+        .precombat("pandaren", &[gear()], false)
+        .unwrap()
+        .crit;
+    let bolt = 1.10 * (1. + 1.10 * crit) / (1. + crit);
+    for (entries, strength, conductivity) in [
+        (&[117405][..], 1.25, 1.),
+        (&[136069], 1., bolt),
+        (&[117405, 136069], 1.25, bolt),
+    ] {
+        let r = run(entries);
+        close(r.bloodthirst_dps, strength * base.bloodthirst_dps);
+        close(r.rampage_dps, strength * base.rampage_dps);
+        close(r.lightning_dps, conductivity * base.lightning_dps);
+        close(
+            r.dps - base.dps,
+            (strength - 1.) * (base.bloodthirst_dps + base.rampage_dps)
+                + (conductivity - 1.) * base.lightning_dps,
+        );
+        close(r.lightning_per_second, base.lightning_per_second);
+        close(r.generated, base.generated);
+        close(r.spent, base.spent);
+    }
+    // One target, no Storm Bolt or Intervene, no incoming damage and
+    // no offensive multiplier driven by the warrior's own health.
+    for id in [117397, 117414, 117395, 118836, 118835] {
+        let r = run(&[id]);
+        assert_eq!((r.states, r.transitions), (base.states, base.transitions));
+        close(r.dps, base.dps);
+        close(r.lightning_dps, base.lightning_dps);
+        close(r.generated, base.generated);
+        close(r.spent, base.spent);
+        close(r.enrage_uptime, base.enrage_uptime);
+    }
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "periodic Markov products for release builds"
+)]
+fn thane_passives_compose_with_snap_avatar_and_reckless_abandon() {
+    let mut extra = vec![
+        (112205, 1),
+        (117400, 1),
+        (117413, 1),
+        (117389, 1),
+        (117382, 1),
+        (118833, 1),
+        (112281, 1),
+        (112285, 1),
+        (119139, 1),
+    ];
+    let base = calc(Branch::Thane, Grid::Five, &extra, Armor::RAID_90).unwrap();
+    extra.extend([117405, 136069, 117397, 117414, 118836].map(|id| (id, 1)));
+    let r = calc(Branch::Thane, Grid::Five, &extra, Armor::RAID_90).unwrap();
+    verify_charges(&r, true);
+    assert!(r.bloodbath_dot_dps > 0. && r.bloodbath_dps > 0.);
+    close(r.bloodbath_dot_dps, base.bloodbath_dot_dps);
+    close(r.bloodbath_dps, 1.25 * base.bloodbath_dps);
+    close(r.bloodthirst_dps, 1.25 * base.bloodthirst_dps);
+    close(r.rampage_dps, 1.25 * base.rampage_dps);
+    close(r.lightning_per_second, base.lightning_per_second);
+    assert!(r.lightning_dps > 1.10 * base.lightning_dps);
+    close(r.blast_dps, base.blast_dps);
+    close(r.generated, base.generated);
+    close(
+        r.dps - base.dps,
+        0.25 * (base.bloodbath_dps + base.bloodthirst_dps + base.rampage_dps) + r.lightning_dps
+            - base.lightning_dps,
+    );
 }
 
 #[test]
