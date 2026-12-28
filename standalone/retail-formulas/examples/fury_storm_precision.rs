@@ -1,0 +1,103 @@
+//! BINS WORKERS SEED GROUPS adaptive|buffered|fixed
+//! Compare five one-entry omissions to the same full 120-second build.
+#[path = "support/elkardia.rs"]
+mod elkardia;
+use elkardia::{control, GEAR, MAIN, OFF};
+use retail_formulas::{
+    armor::Armor,
+    fury::rotation::{
+        hybrid::{Candidate, Horizon, Precision},
+        Grid, Resolution,
+    },
+};
+
+const OMIT: [u32; 6] = [0, 136735, 112279, 112268, 136069, 117404];
+const DURATION_US: u64 = 120_000_000;
+
+fn main() {
+    let mut args = std::env::args().skip(1);
+    let bins: u8 = args.next().unwrap().parse().unwrap();
+    let workers: usize = args.next().unwrap().parse().unwrap();
+    let seed: u64 = args.next().unwrap().parse().unwrap();
+    let groups: usize = args.next().unwrap().parse().unwrap();
+    let mode = args.next().unwrap();
+    assert!(args.next().is_none() && matches!(mode.as_str(), "fixed" | "adaptive" | "buffered"));
+    assert!(bins >= 2 && workers > 0 && (2..=u32::MAX as usize).contains(&groups));
+
+    let selected = elkardia::entries(
+        true,
+        &[
+            112281, 119139, 134032, 137004, 137003, 137002, 136451, 136735,
+        ],
+    );
+    assert_eq!(selected.len(), 70);
+    assert!(OMIT[1..].iter().all(|&id| selected.contains(&(id, 1))));
+    let builds = OMIT.map(|id| control(&selected, id));
+    let candidates = builds.each_ref().map(|build| Candidate {
+        build,
+        race: "blood_elf",
+        items: &GEAR,
+        full_plate: true,
+        weapons: [&MAIN, &OFF],
+        target: Armor::RAID_81.into(),
+        resolution: Resolution {
+            rage: Grid::Exact,
+            weapon_bins: bins,
+        },
+    });
+    let models = Horizon::prepare_many(&candidates, workers).unwrap();
+    let (confirmation, counts, rows, refs, gains, pilot) = if mode != "fixed" {
+        let goal = Precision {
+            // Compare nominal allocation with a stricter planning target.
+            target_se_pp: if mode == "buffered" { 0.065 } else { 0.08 },
+            min_batches: 128,
+            max_batches: 4096,
+        };
+        let r =
+            Horizon::compare_adaptive(&models, DURATION_US, seed, groups, goal, workers).unwrap();
+        assert_eq!(
+            r.met,
+            r.gains
+                .iter()
+                .all(|g| g.standard_error_pp <= goal.target_se_pp)
+        );
+        assert_eq!(r.pilot_gains.len(), OMIT.len() - 1);
+        (
+            r.seed,
+            r.counts,
+            r.estimates,
+            r.references,
+            r.gains,
+            Some(r.pilot_gains),
+        )
+    } else {
+        let (rows, gains) = Horizon::compare(&models, DURATION_US, seed, groups, workers).unwrap();
+        let refs = vec![rows[0].dps; OMIT.len() - 1];
+        (seed, vec![groups; OMIT.len()], rows, refs, gains, None)
+    };
+    assert_eq!(
+        (counts.len(), rows.len(), refs.len(), gains.len()),
+        (6, 6, 5, 5)
+    );
+    println!("omit,bins,mode,seed,groups,confirmation_seed,count,dps,se,reference_dps,gain_pct,gain_se_pp,pilot_se_pp,work");
+    for (i, omit) in OMIT.into_iter().enumerate() {
+        let r = &rows[i];
+        let count = counts[i];
+        // A shorter confirmation uses only the matching baseline prefix.
+        let (reference, gain, se) = if i == 0 {
+            (r.dps, 0., 0.)
+        } else {
+            let g = gains[i - 1];
+            (refs[i - 1], g.percent, g.standard_error_pp)
+        };
+        let initial = match &pilot {
+            None => String::new(),
+            Some(_) if i == 0 => "0".to_string(),
+            Some(p) => p[i - 1].standard_error_pp.to_string(),
+        };
+        println!(
+            "{omit},{bins},{mode},{seed},{groups},{confirmation},{count},{},{},{reference},{gain},{se},{initial},{}",
+            r.dps, r.standard_error, r.work
+        );
+    }
+}
