@@ -1,4 +1,9 @@
-"""Independent Thane controls for manual and background Avatar activations."""
+"""Independent, reduced Thane controls for manual and background Avatar.
+
+Both sides omit Improved Raging Blow (112259) and Wrath and Fury (112255)
+from the standard specialization talents. Flashing Skies stays active.
+Only the Avatar of the Storm selection changes within each pair.
+"""
 
 from dataclasses import dataclass, field
 
@@ -13,8 +18,8 @@ PROC = "avatar_avatar_of_the_storm"
 # M70 Live warrior tree. Flashing Skies stays active. Capacitance and
 # Storm Surge stay disabled in both builds.
 TALENTS = {
-    (0, 0): "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAYADAAjxwYbYwwCGAAAYgFYBCAZAsAAAAAAAAA",
-    (0, 1): "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAYADAAjxwYbYwwCGAAAYgFYBaAIDgFAAAAAAAAA",
+    (0, 0): "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAYADAAwwYbYwwCGAAAYgFYBCAZAsAAAAAAAAA",
+    (0, 1): "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAYADAAwwYbYwwCGAAAYgFYBaAIDgFAAAAAAAAA",
 }
 MODES = tuple(("thane", *flags) for flags in TALENTS)
 
@@ -25,6 +30,7 @@ class Control(blast.Control):
     flashing_skies: int = field(init=False, default=1)
     capacitance: int
     avatar_of_the_storm: int
+    exclude_spec = (112259, 112255)
     spec_entries = (112285,)
     actions = ("avatar",)
     auras = ("avatar", "thunder_blast")

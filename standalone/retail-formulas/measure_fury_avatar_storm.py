@@ -1,5 +1,7 @@
 """Measure manual Avatar and Avatar of the Storm on two Thane profiles.
 
+Both builds omit Improved Raging Blow and Wrath and Fury. Generate fresh
+--avatar-storm forecasts for this reduced talent list in both health phases.
 Use BINARY NEW_FOLDER [--simc PATH] to freeze both sets of predictions
 before external verification. Use --check FOLDER for a fully offline audit.
 """

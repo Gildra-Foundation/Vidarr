@@ -99,10 +99,9 @@ class AvatarStorm(unittest.TestCase):
         self.folder = Path(tmp.name) / "avatar-storm"
 
     def test_hash_and_action_list(self):
+        alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
         def bits(text):
-            alphabet = (
-                "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-            )
             return "".join(format(alphabet.index(c), "06b")[::-1] for c in text)
 
         for health in study.cd.HEALTH:
@@ -110,7 +109,17 @@ class AvatarStorm(unittest.TestCase):
                 ctl = verify.Control(health, cap, active)
                 text = verify.actor("low", branch, ctl)
                 self.assertIn("112205:1", text)
-                self.assertIn("/112285:1\n", text)
+                for profile in base.PROFILES:
+                    actor = verify.actor(profile, branch, ctl)
+                    self.assertIn(
+                        "spec_talents=112261:1/112265:1/112277:1/112268:1/"
+                        "112299:2/112272:1/119112:1/112285:1\n",
+                        actor,
+                    )
+                    # No changes to the common specialization loadout.
+                    other = blast.actor(profile, branch, blast.Control(health, 1, 1))
+                    self.assertIn("/112259:1/", other)
+                    self.assertIn("/112255:1/", other)
                 self.assertIn(
                     "hero_talents=117400:1/117413:1/117389:1/117382:1/117394:1"
                     + "/117402:1" * active
@@ -129,6 +138,21 @@ class AvatarStorm(unittest.TestCase):
                 changed = source[:280] + "110100" + source[281:]
                 if active:
                     changed = changed[:345] + "1100" + changed[346:]
+                # Reject the previous control even if the rest of the
+                # report has the same profile, APL and talent selection.
+                report = fixture("low", ctl)
+                original = changed.ljust((len(changed) + 5) // 6 * 6, "0")
+                report["sim"]["players"][0]["talents"] = "".join(
+                    alphabet[int(original[i : i + 6][::-1], 2)]
+                    for i in range(0, len(original), 6)
+                )
+                with self.assertRaisesRegex(ValueError, "talents"):
+                    verify.reference(report, "low", branch, ctl)
+                # Full nodes 90390 (112259) and 90387 (112255) are now
+                # absent. Drop from right to left to preserve bit indices.
+                for bit in (239, 234):
+                    self.assertEqual(changed[bit : bit + 4], "1100")
+                    changed = changed[:bit] + "0" + changed[bit + 4 :]
                 self.assertEqual(
                     bits(ctl.talents), changed.ljust((len(changed) + 5) // 6 * 6, "0")
                 )
@@ -196,6 +220,19 @@ class AvatarStorm(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     list(measure.compare(self.folder, "unused"))
                 native.assert_not_called()
+
+    def test_full_talent_schema_is_rejected(self):
+        self.folder.mkdir()
+        for health, filename in measure.SERIES.files.items():
+            write(
+                self.folder / filename,
+                [
+                    dict(row, improved_raging_blow=1, wrath_and_fury=1)
+                    for row in forecasts(health)
+                ],
+            )
+        with self.assertRaises(ValueError):
+            measure.predictions(self.folder)
 
     def test_frozen_predictions_and_offline_audit(self):
         commands = []

@@ -130,9 +130,12 @@ def actor(profile, branch, heroes=False, execute=False, *, control=None):
         return "/".join(f"{e}:{rank}" for e, rank in tree.items())
 
     traits = CLASS | {112205: 1} if heroes and branch == "thane" else CLASS
+    spec = SPEC.copy()
     if control:
         control.validate(branch, heroes, execute)
-    spec = SPEC | dict.fromkeys(control.spec_entries, 1) if control else SPEC
+        for entry in getattr(control, "exclude_spec", ()):
+            del spec[entry]
+        spec.update(dict.fromkeys(control.spec_entries, 1))
     extra = control.actions if control else ()
     attacks = control.attacks if control else ()
     priority = tuple(actions(branch, heroes, execute, extra=extra + attacks))
