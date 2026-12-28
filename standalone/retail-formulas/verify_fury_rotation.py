@@ -55,10 +55,12 @@ EXECUTE_LIGHTNING = "lightning_strike_execute"
 SEED = 301901
 
 
-def actions(branch, heroes=False, execute=False):
+def actions(branch, heroes=False, execute=False, *, extra=()):
     if branch not in BRANCHES:
         raise ValueError("unknown branch")
-    allowed = ATTACKS + (("thunder_clap",) if heroes and branch == "thane" else ())
+    allowed = (
+        ATTACKS + extra + (("thunder_clap",) if heroes and branch == "thane" else ())
+    )
     if execute:
         allowed += ("execute",)
     with (ROOT / "apl.tsv").open() as stream:
@@ -93,6 +95,16 @@ class ExecuteControl:
     slayer_entries: tuple[int, ...] = ()
     extra_auras: tuple[str, ...] = ()
 
+    actions = ()
+
+    @property
+    def spec_entries(self):
+        return (self.entry,)
+
+    @property
+    def auras(self):
+        return (self.aura, *self.extra_auras)
+
     def validate(self, branch, heroes, execute):
         if (
             not execute
@@ -113,7 +125,13 @@ def actor(profile, branch, heroes=False, execute=False, *, control=None):
     traits = CLASS | {112205: 1} if heroes and branch == "thane" else CLASS
     if control:
         control.validate(branch, heroes, execute)
-    spec = SPEC | {control.entry: 1} if control else SPEC
+    spec = SPEC | dict.fromkeys(control.spec_entries, 1) if control else SPEC
+    extra = control.actions if control else ()
+    priority = tuple(actions(branch, heroes, execute, extra=extra))
+    if priority[: len(extra)] != extra or any(
+        a.split(",")[0] in extra for a in priority[len(extra) :]
+    ):
+        raise ValueError("missing, reordered or duplicate cooldown actions in APL")
     hero = dict.fromkeys(control.slayer_entries, 1) if control else HEROES[branch]
     lines = [
         f"warrior={profile}_{branch}",
@@ -137,9 +155,9 @@ def actor(profile, branch, heroes=False, execute=False, *, control=None):
         "actions.precombat=snapshot_stats",
         "actions.precombat+=/berserker_stance,toggle=on",
         "actions=auto_attack,sync_weapons=1",
-        *(f"actions+=/{a}" for a in actions(branch, heroes, execute)),
+        *(f"actions+=/{a}" for a in priority),
     ]
-    if execute:
+    if execute or control:
         # This is an option on the enemy, not on the active warrior.
         health = control.health if control else 15
         lines.extend(
@@ -246,8 +264,7 @@ def verify_actor(p, profile, branch, heroes=False, *, control=None):
     check(stance, name="berserker_stance", uptime=100)
     names = {"enrage", "executioner"} if heroes and branch == "slayer" else {"enrage"}
     if control:
-        names.add(control.aura)
-        names.update(control.extra_auras)
+        names.update(control.auras)
     uptime = {buff["name"]: buff["uptime"] / 100 for buff in p["buffs"]}
     if (
         set(uptime) != names
@@ -314,7 +331,7 @@ def reference(
         raise ValueError("unexpected raid modifiers")
     (target,) = s["targets"]
     check(target, level=93)
-    if execute:
+    if execute or control:
         health = control.health if control else 15
         check(target, name=f"execute_target_{health}")
     check(target["collected_data"]["buffed_stats"]["stats"], armor=1470)
@@ -341,9 +358,10 @@ def reference(
         # without casting Rampage. The total must still reconcile below.
         if branch == "slayer" and "rampage" not in by_name:
             available.remove("rampage")
-    if set(by_name) != available | {"berserker_stance", "bloodthirst_heal"} or len(
-        by_name
-    ) != len(p["stats"]):
+    expected = available | {"berserker_stance", "bloodthirst_heal"}
+    if control:
+        expected.update(control.actions)
+    if set(by_name) != expected or len(by_name) != len(p["stats"]):
         raise ValueError("unexpected action set")
     if execute:
         verify_execute(by_name["execute"], heroes and branch == "thane")
@@ -387,6 +405,8 @@ def reference(
 def predictions(stream, heroes=False, execute=False):
     reader = csv.DictReader(stream)
     names = reader.fieldnames or []
+    if set(names) & {"recklessness", "avatar"}:
+        raise ValueError("cooldowns require their dedicated verifier")
     if any(name.startswith("sd_") for name in names):
         raise ValueError("Sudden Death requires its dedicated verifier")
     if len(set(names)) != len(names) or not {"profile", "branch", "dps"}.issubset(
