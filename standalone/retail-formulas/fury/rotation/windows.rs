@@ -203,7 +203,7 @@ pub(super) fn balance(
     };
     let (rates, seconds, [bleed, ticks]) = if let Some(periodic) = models[0].bleed {
         let balance = cycle::balance(
-            State::default(),
+            &[State::default()],
             &bands,
             unit,
             divisor,
@@ -222,7 +222,7 @@ pub(super) fn balance(
         (balance.rates, balance.seconds, reward)
     } else {
         let (rates, seconds) = cycle::stationary(
-            State::default(),
+            &[State::default()],
             &bands,
             unit,
             divisor,

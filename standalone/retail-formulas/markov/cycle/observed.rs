@@ -22,10 +22,12 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         let mut cells = n;
         let mut sums = [0.; K];
         for (k, &mode) in self.product.factors.iter().zip(&self.modes) {
-            for _ in 0..k.power {
+            for degree in k.degrees.clone() {
                 let (front, rest) = blocks.split_first_mut().unwrap();
                 for (mark, source) in std::mem::take(front) {
-                    for (i, (&p, r)) in source.iter().zip(&k.rows).enumerate() {
+                    for i in self.product.support[degree].indices() {
+                        let p = source[i];
+                        let r = &k.rows[i];
                         if p > 0. {
                             let (next, reward) = row(
                                 self.states[i],
@@ -117,7 +119,7 @@ mod tests {
                 power: 4,
             },
         ];
-        let b = balance::<_, _, Error, 1>(false, &bands, 1_000_000, 1, 2, |s, m| Ok(law(s, m)))
+        let b = balance::<_, _, Error, 1>(&[false], &bands, 1_000_000, 1, 2, |s, m| Ok(law(s, m)))
             .unwrap();
         let reward = |s: bool, left: u64, grant: f64, d: u64| {
             let remaining = left + 2 * grant as u64;
