@@ -1,0 +1,193 @@
+//! Fury's two instant, non-damaging cooldowns in Live 18428cd. Both
+//! derive from warrior_spell_t, so neither attempts Sudden Death or
+//! Slayer's Strike (sc_warrior.cpp:1630–1719). Neither sets use_off_gcd:
+//! in the default APL, check readiness at the normal decision and repeat
+//! selection with the new buff at the same time (player.cpp:4351,6984).
+//! Single-target Slayer uses only Recklessness (line 47). Thane checks
+//! Recklessness and then Avatar before the first attack (lines 85–87).
+use super::{rage::Rage, Fury};
+use crate::{spell, Cost, Error, Lifetime, Ms, Op, Stats, Value};
+
+/// One manual activation from an inactive aura, without item effects.
+/// Both timers use wall time. Apply the uncapped grant before the new
+/// aura. Subsequent damage and rage use the attack-specific formulas.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Cooldown {
+    pub cooldown_ms: Ms,
+    pub duration_ms: Ms,
+    pub rage: Rage,
+}
+
+impl Fury {
+    fn activation(&self, entry: u32, id: u32, energize: u16) -> Result<Cooldown, Error> {
+        // Anger Management shortens both cooldowns on rage expenditure
+        // (sc_warrior.cpp:1512–1516). A fixed timer would be incorrect.
+        if self.entry(134032).is_some()
+            || self.entry(entry).ok_or(Error::Entry)?.talent().spell != id
+        {
+            return Err(Error::Entry);
+        }
+        let cast = spell(id).ok_or(Error::Entry)?;
+        let t = cast.timing;
+        // sc_spell_data.inc:93,3513 have zero cast time and GCD. Zero
+        // fields are omitted in the extracted records. Warrior 137047
+        // #2 cannot haste a zero GCD (action.cpp:1278).
+        let (Some(cooldown_ms), Some(Lifetime::Finite(duration_ms))) = (t.cooldown_ms, t.duration)
+        else {
+            return Err(Error::Entry);
+        };
+        if cast.cost != Cost::Absent
+            || t.cast_ms.unwrap_or(0) != 0
+            || t.gcd_ms.unwrap_or(0) != 0
+            || t.charges.is_some()
+            || cooldown_ms <= duration_ms
+            || duration_ms == 0
+        {
+            return Err(Error::Entry);
+        }
+        let grant = cast
+            .effects()
+            .find(|e| e.effect.index == energize && e.effect.resource == "rage")
+            .ok_or(Error::Entry)?;
+        let Value::Number(Op::Resource, points) = grant.evaluate(Stats::default())? else {
+            return Err(Error::Entry);
+        };
+        Ok(Cooldown {
+            cooldown_ms,
+            duration_ms,
+            rage: Rage::from_points(points)?,
+        })
+    }
+
+    /// sc_warrior.cpp:7143–7175. Snap Induction and Rampaging Berserker III
+    /// require additional auras. Reckless Abandon's grant is included here,
+    /// but replacing Bloodthirst and Raging Blow is the caller's responsibility.
+    pub fn recklessness_cooldown(&self) -> Result<Cooldown, Error> {
+        if self.entry(118833).is_some() || self.entry(137002).is_some() {
+            return Err(Error::Entry);
+        }
+        let mut cast = self.activation(112281, 1719, 3)?;
+        if let Some(talent) = self.entry(119139) {
+            // The constructor replaces energize_amount and switches to
+            // ON_CAST. warrior_spell_t::execute grants it before triggering
+            // the aura, so the new 1.5x generator factor cannot apply.
+            let grant = talent
+                .effects()
+                .find(|e| {
+                    e.effect.index == 1
+                        && e.effect.op == Op::Flat
+                        && e.effect.targets.contains(&1719)
+                })
+                .ok_or(Error::Entry)?;
+            cast.rage = Rage::from_points(grant.raw() / 10.)?;
+        }
+        Ok(cast)
+    }
+
+    /// sc_warrior.cpp:1810–1836,4044. Avatar of the Storm also grants
+    /// Thunder Blast and resets Thunder Clap. Capacitance extends Avatar.
+    pub fn avatar_cooldown(&self) -> Result<Cooldown, Error> {
+        if self.entry(117402).is_some() || self.entry(136068).is_some() {
+            return Err(Error::Entry);
+        }
+        self.activation(112285, 107574, 2)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn single_target_lists_differ_on_avatar_and_check_the_bladestorm_timer() {
+        use crate::fury::priority::{Action::*, Branch, Conditions, Priority};
+        let slayer = Priority::prepare(Branch::Slayer).unwrap();
+        let thane = Priority::prepare(Branch::Thane).unwrap();
+        let state = Conditions {
+            rage: 85.,
+            enrage_remains: 3.,
+            sudden_death: true,
+            ..Default::default()
+        };
+        let ready = |a| matches!(a, Recklessness | Avatar | Rampage | Execute);
+        for policy in [&slayer, &thane] {
+            assert_eq!(policy.choose(state, ready).unwrap(), Some(Recklessness));
+        }
+        // sc_warrior.cpp:7946 registers the timer even without the talent.
+        // cooldown.cpp:551 checks up(), independently of action eligibility.
+        let active = Conditions {
+            recklessness: true,
+            bladestorm_ready: true,
+            ..state
+        };
+        let attacks = |a| matches!(a, Avatar | Rampage | Execute);
+        assert_eq!(thane.choose(active, attacks).unwrap(), Some(Avatar));
+        assert_eq!(slayer.choose(active, attacks).unwrap(), Some(Rampage));
+        let locked = Conditions {
+            bladestorm_ready: false,
+            ..active
+        };
+        assert_eq!(slayer.choose(locked, attacks).unwrap(), Some(Execute));
+    }
+
+    #[test]
+    fn both_live_spells_have_no_gcd_and_no_hasted_recharge() {
+        let fury = Fury::new(&[(112281, 1), (112285, 1)]).unwrap();
+        let warrior = spell(137047).unwrap();
+        for (id, cast, duration_ms) in [
+            (1719, fury.recklessness_cooldown().unwrap(), 12_000),
+            (107574, fury.avatar_cooldown().unwrap(), 20_000),
+        ] {
+            assert_eq!(
+                cast,
+                Cooldown {
+                    cooldown_ms: 90_000,
+                    duration_ms,
+                    rage: Rage::default()
+                }
+            );
+            let haste = |index| {
+                warrior
+                    .effects()
+                    .find(|e| e.effect.index == index)
+                    .unwrap()
+                    .effect
+                    .targets
+                    .contains(&id)
+            };
+            assert!(!haste(1)); // Hasted Cooldown Duration
+            assert!(haste(2)); // Hasted Global Cooldown
+            assert_eq!(spell(id).unwrap().timing.gcd_ms, None);
+        }
+    }
+
+    #[test]
+    fn reckless_abandon_grants_once_before_the_buff_and_cap() {
+        let fury = Fury::new(&[(112281, 1), (119139, 1)]).unwrap();
+        let cast = fury.recklessness_cooldown().unwrap();
+        assert_eq!(cast.rage.points(), 50.);
+        let rules = fury.rage_rules(true).unwrap();
+        assert_eq!(rules.generator_factor, 1.5);
+        let balance = rules
+            .balance(Rage::from_points(70.).unwrap(), Rage::default(), cast.rage)
+            .unwrap()
+            .unwrap();
+        assert_eq!(balance.remaining.points(), 100.);
+        assert_eq!(balance.wasted.points(), 20.);
+    }
+
+    #[test]
+    fn require_the_selected_button_and_reject_unmodeled_effects() {
+        let empty = Fury::new(&[]).unwrap();
+        assert_eq!(empty.avatar_cooldown(), Err(Error::Entry));
+        assert_eq!(empty.recklessness_cooldown(), Err(Error::Entry));
+        for id in [134032, 118833, 137002] {
+            let fury = Fury::new(&[(112281, 1), (id, 1)]).unwrap();
+            assert_eq!(fury.recklessness_cooldown(), Err(Error::Entry));
+        }
+        for id in [134032, 117402, 136068] {
+            let fury = Fury::new(&[(112285, 1), (id, 1)]).unwrap();
+            assert_eq!(fury.avatar_cooldown(), Err(Error::Entry));
+        }
+    }
+}

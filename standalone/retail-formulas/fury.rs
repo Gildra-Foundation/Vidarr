@@ -167,3 +167,4 @@ pub mod dominance;
 pub mod execute;
 pub mod sudden_death;
 pub mod executioner;
+pub mod cooldowns;
