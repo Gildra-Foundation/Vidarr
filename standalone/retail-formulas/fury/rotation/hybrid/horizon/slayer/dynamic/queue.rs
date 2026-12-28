@@ -113,7 +113,7 @@ impl View<'_> {
                 }
                 let mut wait = duration.min(x.spin.remaining);
                 if bolt {
-                    wait = wait.min(x.spin.bolt);
+                    wait = wait.min(x.spin.bolt - window);
                 }
                 return Ok((
                     None,

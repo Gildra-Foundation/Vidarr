@@ -124,6 +124,11 @@ impl View<'_> {
             // moves later, the next row continues waiting for the same spell.
             let wait = self.pending_delay(x);
             if x.elapsed == b.end || wait == 0 {
+                if wait == 0 && x.elapsed < b.end {
+                    // A queued wait has no new foreground hit. Its incoming
+                    // Rampage pair advances only by the actual elapsed time.
+                    x.tail = b.incoming.saturating_sub(x.elapsed - b.start);
+                }
                 // Cyclone and Rend are passive outputs shared by multiple
                 // builds. Reward::passives adds those exactly once later.
                 r.damage += r.slayer

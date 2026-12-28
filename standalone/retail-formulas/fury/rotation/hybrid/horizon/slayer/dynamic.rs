@@ -504,6 +504,52 @@ mod tests {
     }
 
     #[test]
+    fn early_charge_completion_preserves_a_pending_rampage_tail() {
+        let mut h = model(&[]);
+        h.set_slayer_timing(SlayerTiming::M70).unwrap();
+        let law = h.variable.as_ref().unwrap();
+        let v = law.view(&h, Health::new(4_000_000).unwrap()).unwrap();
+        for tail in [100, 124] {
+            let mut x = Point {
+                hands: [99 * 3000, 500 * 3000],
+                last_charge: true,
+                queued: Some(Action::RagingBlow),
+                tail: tail * 3000,
+                ..Point::default()
+            };
+            x.s.debt =
+                law.timing
+                    .ready_debt(v.model(&x).strikes.ready_debt, law.recharge, law.speed(&x))
+                    + 99 * 3000;
+            assert_eq!(v.pending_delay(&x), 100 * 3000);
+            let mut n = 0;
+            v.row(x, &mut None, |y, _, _| {
+                assert_eq!(y.elapsed, 99 * 3000);
+                assert_eq!(y.tail, (tail - 99) * 3000);
+                n += 1;
+                Ok(())
+            })
+            .unwrap();
+            assert!(n > 0);
+        }
+    }
+
+    #[test]
+    fn fixed_retries_wake_when_bolt_becomes_queueable() {
+        let mut h = model(&[112284, 112198, 117417]);
+        h.set_slayer_timing(SlayerTiming::M70_FIXED).unwrap();
+        let law = h.variable.as_ref().unwrap();
+        let v = law.view(&h, Health::new(4_000_000).unwrap()).unwrap();
+        let mut x = Point::default();
+        x.spin.remaining = 150 * 3000;
+        x.spin.bolt = 300 * 3000;
+        assert_eq!(
+            v.decide(&mut x, &mut Reward::default()).unwrap(),
+            (None, 100 * 3000)
+        );
+    }
+
+    #[test]
     fn frenzy_waits_past_the_fourth_rampage_contact() {
         let mut h = model(&[112275]);
         h.set_slayer_timing(SlayerTiming::M70).unwrap();

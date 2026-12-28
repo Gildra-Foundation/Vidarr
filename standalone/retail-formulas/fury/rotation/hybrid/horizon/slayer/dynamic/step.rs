@@ -9,6 +9,7 @@ struct Band {
     start: u64,
     end: u64,
     cuts: Cuts,
+    incoming: u64,
 }
 #[derive(Clone, Copy)]
 struct Lane {
@@ -71,10 +72,12 @@ impl View<'_> {
     ) -> Result<(), Failure> {
         let m = self.model(&x);
         let speed = self.law.speed(&x);
-        let (cuts, tail) = self.law.layout.split(x.tail, action, duration)?;
+        let incoming = x.tail;
+        let (cuts, tail) = self.law.layout.split(incoming, action, duration)?;
         x.tail = tail;
         let band = Band {
             cuts,
+            incoming,
             start: x.elapsed,
             end: (x.elapsed + duration).min(self.hp.length()),
         };
