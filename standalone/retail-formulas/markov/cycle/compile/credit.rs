@@ -213,6 +213,7 @@ pub(crate) fn accelerated<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N:
         delays,
         links: graph.links,
         credit: Some(Credit {
+            unit,
             classes,
             costs,
             nodes,

@@ -16,6 +16,7 @@ pub(crate) use compile::accelerated;
 #[cfg(test)]
 mod conditional_tests;
 mod observed;
+mod strips;
 mod support;
 use super::{
     rates::{Rates, Rewards, MAX_LINKS, MAX_STATES},
@@ -52,6 +53,7 @@ struct Kernel {
 // reductions, one elapsed degree can have several distinct residuals.
 // The packed polynomial then has a separate stride for each cost.
 struct Credit {
+    unit: u64,
     classes: Vec<Vec<usize>>,
     costs: Vec<u64>,
     nodes: Vec<Residual>,
@@ -237,11 +239,17 @@ impl<const N: usize> Product<N> {
             x[i] = mass;
         }
         let mut sums = vec![0.; N + 3];
+        let mut strips = strips::Strips::new(self, n);
         let mut measure = false;
         const DEPTH: usize = 16;
         let mut history: Vec<(Vec<f64>, Vec<f64>)> = Vec::new();
         for _ in 0..256 {
-            let mut y = self.apply(&x, measure.then_some(sums.as_mut_slice()));
+            // Validate convergence and measure rewards with the original
+            // sparse product, independent of the iteration layout.
+            let mut y = match &mut strips {
+                Some(plan) if !measure => plan.apply(self, &x),
+                _ => self.apply(&x, measure.then_some(sums.as_mut_slice())),
+            };
             let total: f64 = y.iter().sum();
             let residual: f64 = x.iter().zip(&y).map(|(a, b)| (a - b).abs()).sum();
             if !residual.is_finite() || (total - 1.).abs() > 1e-10 {

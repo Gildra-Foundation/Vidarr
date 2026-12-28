@@ -273,3 +273,42 @@ fn a_long_branch_after_an_early_exit_cannot_freeze_a_rolling_reward() {
         .unwrap();
     close(uptime, 4. / 6.);
 }
+
+#[test]
+fn batched_columns_match_sparse_products_and_clear_reused_buffers() {
+    use crate::markov::cycle::strips::Strips;
+    for deadline in [8 * UNIT - 1, 8 * UNIT, 8 * UNIT + 1] {
+        let bands = [
+            band(0, 1),
+            band(1, 2),
+            band(2, deadline.div_ceil(UNIT) as usize - 3),
+        ];
+        let b = accelerated(&[false, true], &bands, UNIT, deadline, |s, m| {
+            Ok::<_, Error>((law(s, m), credit(s, m)))
+        })
+        .unwrap();
+        let p = &b.product;
+        let mut plan = Strips::new(p, 2).unwrap();
+        for x in [[1., 0.], [0.2, 0.8], [0., 1.], [0., 0.], [0.5, 0.5]] {
+            let got = plan.apply(p, &x);
+            let want = p.apply(&x, None);
+            for (v, w) in got.into_iter().zip(want) {
+                close(v, w);
+            }
+        }
+    }
+}
+
+#[test]
+fn fine_credit_denominations_keep_the_sparse_product() {
+    use crate::markov::cycle::strips::Strips;
+    let unit = 90 * UNIT;
+    let b = accelerated(&[false], &[band(0, 2)], unit, 2 * unit, |s, _| {
+        let mut edges = deterministic(s, !s);
+        edges[0].seconds = unit as f64 / 1e6;
+        Ok::<_, Error>((edges, 1))
+    })
+    .unwrap();
+    assert!(Strips::new(&b.product, b.states.len()).is_none());
+    close(b.seconds, 180. * SECONDS);
+}
