@@ -261,6 +261,7 @@ struct Model {
     fold_power_age: bool,
     stable_thunder_clock: bool,
     bleed: Option<super::bloodbath::Bleed>,
+    thunder_rend: Option<super::bloodbath::Bleed>,
     wounds: Option<super::bloodbath::Bleed>,
     replaced: bool,
     recklessness: bool,
@@ -1877,14 +1878,21 @@ impl Fury {
             };
             let bolt = |active| self.lightning_strikes(&stats, dps, critical, thunder(active));
             // The stationary single-target Slayer list contains no Thunder Clap.
-            let clap = if !variable && self.entry(112205).is_some() {
+            let dynamic_thane = variable && branch == Branch::Thane;
+            let clap = if (!variable || dynamic_thane) && self.entry(112205).is_some() {
                 let cast = |active| self.thunder_clap(&stats, dps, critical, thunder(active));
                 Some([cast(false)?, cast(true)?])
             } else {
                 None
             };
-            let blast = if blast_selected {
-                let cast = |active| self.thunder_blast(&stats, dps, critical, thunder(active));
+            // M70:4067–4075. The replacement needs Clap and a stack.
+            // Snap and manual Avatar can supply one without the BT driver.
+            let manual_grant = dynamic_thane
+                && clap.is_some()
+                && ((self.entry(112285).is_some() && self.entry(117402).is_some())
+                    || (self.entry(118833).is_some() && self.entry(112281).is_some()));
+            let blast = if blast_selected || manual_grant {
+                let cast = |active| self.variable_blast(&stats, dps, critical, thunder(active));
                 Some([cast(false)?, cast(true)?])
             } else {
                 None
@@ -1990,6 +1998,18 @@ impl Fury {
                 capacitance,
                 thunder_clock: thunder_clock::Clock::new(&strikes, clap.as_ref(), blast.as_ref())?,
                 bleed,
+                thunder_rend: if dynamic_thane && clap.is_some_and(|c| c[0].applies_rend) {
+                    Some(rend::active_terms(
+                        self,
+                        race,
+                        &stats,
+                        dps,
+                        recklessness,
+                        avatar,
+                    )?)
+                } else {
+                    None
+                },
                 wounds: if normal.applies_deep_wounds {
                     Some(self.deep_wounds_bleed(race, &stats, dps, recklessness, avatar)?)
                 } else {
@@ -2029,7 +2049,8 @@ impl Fury {
                 ww_delay,
                 wrath: self.entry(112255).is_some(),
             };
-            model.fold_blast_age = model.cold.is_none()
+            model.fold_blast_age = !variable
+                && model.cold.is_none()
                 && model.wounds.is_none()
                 && self.entry(137472).is_none()
                 && (self.entry(112285).is_some() || power.is_some())
@@ -2040,7 +2061,7 @@ impl Fury {
                     .iter()
                     .all(|id| self.entry(*id).is_none())
                 && model.can_fold_blast_age();
-            if power.is_some() && model.stable_thunder_clock {
+            if !variable && power.is_some() && model.stable_thunder_clock {
                 let manual = self
                     .entry(112285)
                     .map(|_| self.avatar_cooldown())

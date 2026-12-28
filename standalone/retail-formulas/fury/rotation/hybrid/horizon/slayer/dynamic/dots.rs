@@ -197,8 +197,16 @@ impl Dots {
                     r.gushing_applications += 1.;
                 }
             }
-            Action::Whirlwind => {
-                if let Some(b) = law.and_then(|law| law.levels[0].rend) {
+            Action::Whirlwind | Action::ThunderClap | Action::ThunderBlast => {
+                // M70 sc_warrior.cpp:4063,4188. With Crashing Thunder
+                // both replacements apply the same Rend on impact, once
+                // per parent even when Flashing Skies adds another bolt.
+                let bleed = if action == Action::Whirlwind {
+                    law.and_then(|law| law.levels[0].rend)
+                } else {
+                    model.thunder_rend
+                };
+                if let Some(b) = bleed {
                     self.rend.apply(b.duration_us, rend_period(attack_haste)?)?;
                     r.rend_applications += 1.;
                 }
@@ -274,12 +282,14 @@ impl Dots {
             r.wounds += weight * model.wounds.ok_or(Error::Entry)?.damage[up] * scale;
         }
         if rend > 0. {
-            let terms = law
-                .ok_or(Error::Entry)?
-                .levels
-                .get(2 * usize::from(level) + usize::from(reck))
-                .ok_or(Error::Entry)?;
-            r.rend += rend * terms.rend.ok_or(Error::Entry)?.damage[up] * scale;
+            let bleed = match law {
+                Some(slayer) => slayer
+                    .levels
+                    .get(2 * usize::from(level) + usize::from(reck))
+                    .and_then(|terms| terms.rend),
+                None => model.thunder_rend,
+            };
+            r.rend += rend * bleed.ok_or(Error::Entry)?.damage[up] * scale;
         }
         if gushing > 0. {
             // Use tick-time Avatar, Recklessness and strength. ColdSteel.bleed
@@ -333,6 +343,67 @@ mod tests {
         assert_eq!(dots, Dots::default());
         assert_eq!(r.rend_applications, 2.);
         assert_eq!(rend_period(0.750_2).unwrap(), 2_251 * 3000);
+    }
+
+    #[test]
+    fn clap_and_blast_share_rend_and_price_each_tick_under_current_buffs() {
+        use crate::fury::{priority::Branch, Fury};
+
+        for extra in [&[137472][..], &[117413], &[117413, 137472]] {
+            let ids = [
+                112261, 112265, 112277, 117400, 117402, 112205, 117382, 117394, 112281, 112285,
+            ]
+            .into_iter()
+            .chain(extra.iter().copied())
+            .map(|id| (id, 1))
+            .collect::<Vec<_>>();
+            let build = Fury::new(&ids).unwrap();
+            let c = candidate(&build);
+            let prepare = build
+                .model_factory_timed(
+                    Branch::Thane,
+                    c.race,
+                    c.items,
+                    c.full_plate,
+                    c.weapons,
+                    c.target,
+                    c.resolution,
+                    None,
+                    true,
+                )
+                .unwrap();
+            let plain = prepare(false, false, 0).unwrap();
+            let avatar = prepare(false, true, 0).unwrap();
+            let reck = prepare(true, false, 0).unwrap();
+            let mut dots = Dots::default();
+            let mut r = Reward::default();
+            dots.apply(None, &plain, Action::ThunderClap, false, 1., &mut r)
+                .unwrap();
+            dots.advance(None, &plain, 0, false, false, 1., 1., 1., 2 * SEC, &mut r)
+                .unwrap();
+            dots.apply(None, &avatar, Action::ThunderBlast, false, 0.5, &mut r)
+                .unwrap();
+            if extra.len() == 1 {
+                assert_eq!(dots, Dots::default());
+                assert_eq!(r.rend_applications, 0.);
+                continue;
+            }
+            assert_eq!(r.rend_applications, 2.);
+            assert_eq!(dots.rend.left, (19 * SEC + SEC / 2) as u32);
+            assert_eq!(dots.next_tick(), Some(SEC));
+            let tick = |m: &Model| m.thunder_rend.unwrap().damage[0];
+            close(tick(&avatar), 1.2 * tick(&plain));
+            assert!(tick(&reck) > tick(&plain));
+            dots.advance(None, &avatar, 0, false, false, 1.2, 1., 0.5, SEC, &mut r)
+                .unwrap();
+            close(r.rend, 1.2 * tick(&avatar));
+            assert_eq!(dots.next_tick(), Some(3 * SEC / 2));
+            dots.advance(None, &reck, 0, true, false, 1., 1., 1., 3 * SEC / 2, &mut r)
+                .unwrap();
+            close(r.rend, 1.2 * tick(&avatar) + tick(&reck));
+            assert_eq!(dots.next_tick(), Some(3 * SEC));
+            assert_eq!(r.damage, 0.);
+        }
     }
 
     #[test]

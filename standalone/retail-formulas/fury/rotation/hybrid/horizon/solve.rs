@@ -597,7 +597,10 @@ impl Horizon {
         let mut by_key = reuse::Representatives::default();
         for (i, model) in models.enumerate() {
             model.clock(duration_us)?;
-            let rend = model.slayer.as_ref().is_some_and(|s| s.rend());
+            let rend = model.slayer.as_ref().map_or_else(
+                || model.phases[0].phases.up.thunder_rend.is_some(),
+                |s| s.rend(),
+            );
             let cyclone = model.slayer.as_ref().map_or(1., |s| s.cyclone);
             let brutal = model.slayer.as_ref().map(|s| s.brutal).unwrap_or_default();
             let fierce = model.fierce();
