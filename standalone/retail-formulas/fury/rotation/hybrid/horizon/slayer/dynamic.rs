@@ -27,7 +27,7 @@ use crate::{
     },
     markov::{self, sample::Stream},
 };
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, sync::Arc};
 pub use timing::SlayerTiming;
 
 pub(in crate::fury::rotation::hybrid::horizon) struct Law {
@@ -44,6 +44,9 @@ pub(in crate::fury::rotation::hybrid::horizon) struct Law {
     layout: impact::Layout,
     sd: Option<SuddenDeath>,
     rates: Vec<Speed>,
+    // [Berserk × Recklessness × Avatar][health]. Immutable tables stay
+    // shared, including the aliased columns of builds without Avatar.
+    snapshots: Vec<[Arc<Model>; 4]>,
     periods: [f64; 2],
     // Per strength, Recklessness, Enrage, ready/locked ICD and hand mask.
     white: Vec<[WhiteLaw; 3]>,
@@ -172,10 +175,12 @@ impl Law {
 
     pub fn new(
         c: &Candidate<'_>,
-        phase: &Storm,
+        phases: &[Arc<Storm>],
+        map: [usize; 4],
         off_us: u64,
         charge: Rage,
     ) -> Result<Self, Failure> {
+        let phase = &phases[0];
         let b = c.build;
         let base = b.precombat(c.race, c.items, c.full_plate)?;
         let stance = b.entry(112182).is_some();
@@ -204,10 +209,27 @@ impl Law {
         if auras.levels() > levels {
             return Err(Error::Entry.into());
         }
+        if phases
+            .iter()
+            .any(|p| p.stacks.as_ref().map_or(0, |t| t.clock.levels()) != levels)
+        {
+            return Err(Error::Entry.into());
+        }
+        let mut snapshots = Vec::with_capacity(4 * (1 + usize::from(levels)));
         let mut white = Vec::new();
         for level in 0..=levels {
             let (stats, _) = b.precombat_with_berserk(c.race, c.items, c.full_plate, level)?;
             for recklessness in [false, true] {
+                for avatar in [false, true] {
+                    snapshots.push(map.map(|slot| {
+                        let t = &phases[slot];
+                        let modes = t
+                            .stacks
+                            .as_ref()
+                            .map_or(&t.phases, |s| s.level(&t.phases, level));
+                        Arc::clone(modes.shared_snapshot(recklessness, avatar))
+                    }));
+                }
                 if recklessness && phase.phases.cast().is_none() {
                     break;
                 }
@@ -256,6 +278,7 @@ impl Law {
             )
             .map_err(|_| Error::Overflow)?,
             rates,
+            snapshots,
             auras,
             white,
             layout: impact::Layout::new(m.rampage_delay, m.ww_delay)?,
@@ -426,8 +449,9 @@ impl<'a> View<'a> {
             .as_ref()
             .map_or(&t.phases, |s| s.level(&t.phases, x.auras.berserk()))
     }
+    #[inline]
     fn model(&self, x: &Point) -> &'a Model {
-        self.phases(x).snapshot(x.reck > 0, x.s.storm.0 > 0)
+        &self.law.snapshots[2 * x.level() + usize::from(x.s.storm.0 > 0)][self.hp.index(x.elapsed)]
     }
     fn terms(&self, x: &Point) -> Result<&'a Terms, Failure> {
         Ok(&self.slayer.ok_or(Error::Entry)?.levels[x.level()])
@@ -529,6 +553,49 @@ mod tests {
             .unwrap()
             .pop()
             .unwrap()
+    }
+
+    #[test]
+    fn compiled_snapshots_alias_the_original_models_in_every_health_band() {
+        for h in [
+            model(&[]),
+            model(&[112281, 112301, 137004, 137003]),
+            thane(&[112281, 112285, 137002, 137003, 137004]),
+        ] {
+            let law = h.variable.as_ref().unwrap();
+            let hp = Health::new(120_000_000).unwrap();
+            let v = law.view(&h, hp).unwrap();
+            for level in 0..=law.auras.levels() {
+                for reck in [false, true] {
+                    for avatar in [false, true] {
+                        for (i, elapsed) in [0, 234_000_000, 234_000_001, 288_000_000]
+                            .into_iter()
+                            .enumerate()
+                        {
+                            let t = &h.phases[h.map[i]];
+                            let p = t
+                                .stacks
+                                .as_ref()
+                                .map_or(&t.phases, |s| s.level(&t.phases, level));
+                            let index = 4 * usize::from(level)
+                                + 2 * usize::from(reck)
+                                + usize::from(avatar);
+                            let original = p.snapshot(reck, avatar);
+                            assert!(std::ptr::eq(original, &*law.snapshots[index][i]));
+                            if level == 0 {
+                                let mut x = Point {
+                                    elapsed,
+                                    reck: u64::from(reck),
+                                    ..Default::default()
+                                };
+                                x.s.storm.0 = u32::from(avatar);
+                                assert!(std::ptr::eq(v.model(&x), original));
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     #[test]

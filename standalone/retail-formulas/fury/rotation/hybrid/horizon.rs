@@ -408,7 +408,8 @@ impl Horizon {
                     variable: if variable {
                         Some(Box::new(slayer::dynamic::Law::new(
                             c,
-                            m,
+                            &phases,
+                            map,
                             pull.ok_or(Error::Entry)?.off_hand_us,
                             charge,
                         )?))

@@ -123,6 +123,14 @@ impl Phases {
     /// Constant terms on one interval between aura deadlines.
     #[inline]
     pub(in crate::fury::rotation) fn snapshot(&self, reck: bool, avatar: bool) -> &Model {
+        self.shared_snapshot(reck, avatar)
+    }
+
+    pub(in crate::fury::rotation) fn shared_snapshot(
+        &self,
+        reck: bool,
+        avatar: bool,
+    ) -> &Arc<Model> {
         if let Some(t) = self.timed.as_ref().filter(|_| reck) {
             if avatar {
                 &t.up
