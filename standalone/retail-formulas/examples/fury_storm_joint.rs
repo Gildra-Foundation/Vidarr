@@ -38,7 +38,7 @@ fn main() {
         armor: Armor::RAID_81,
         health_pct: health as f64,
     };
-    let entries = entries(extended, false);
+    let entries = entries(extended, false, false);
     let builds = CASES.map(|(_, omit)| control(&entries, omit));
     let weapons = [&MAIN, &OFF];
     match args.next().as_deref() {
@@ -152,7 +152,7 @@ fn full_profile_stays_blocked_while_the_explicit_subsets_are_supported() {
     };
     assert!(prepare(control(&raw, 0)).is_err());
     for extended in [false, true] {
-        let ranks = entries(extended, false);
+        let ranks = entries(extended, false, false);
         assert_eq!(ranks.len(), if extended { 62 } else { 59 });
         for (_, omit) in CASES {
             prepare(control(&ranks, omit)).unwrap();

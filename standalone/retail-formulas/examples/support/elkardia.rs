@@ -30,7 +30,7 @@ pub const OFF: Weapon = Weapon {
     dps: 19.32564926147461,
 };
 
-pub fn entries(extended: bool, wounds: bool) -> Vec<(u32, u8)> {
+pub fn entries(extended: bool, wounds: bool, reck: bool) -> Vec<(u32, u8)> {
     let build = from_profile(72, include_str!("../../../fury-poc/hero.simc")).unwrap();
     let mut entries: Vec<_> = build
         .active
@@ -42,6 +42,7 @@ pub fn entries(extended: bool, wounds: bool) -> Vec<(u32, u8)> {
     for id in EXCLUDED
         .into_iter()
         .filter(|&id| !wounds || id != 136451)
+        .filter(|&id| !reck || !matches!(id, 112281 | 119139))
         .chain(COMPACT_ONLY.into_iter().filter(|_| !extended))
     {
         let i = entries
