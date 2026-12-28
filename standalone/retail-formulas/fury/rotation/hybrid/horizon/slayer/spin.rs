@@ -177,6 +177,7 @@ pub struct Window {
     prior: Aura,
     granted: Aura,
     ticks: [Tick; 4],
+    refreshes: bool,
     n: usize,
     pub hold: Option<(u64, Rage)>,
     pub next: Spin,
@@ -201,9 +202,14 @@ impl Window {
     }
 
     pub fn periodic(&self, at: u64, p: f64) -> f64 {
-        for t in self.ticks[..self.n].iter().rev() {
-            if at >= t.at {
-                return self.factor(t.after);
+        // Without Overwhelming Blades a pre-existing Execute debuff
+        // can expire between two pairs. Only an actual application
+        // guarantees that the target stays marked through this interval.
+        if self.refreshes {
+            for t in self.ticks[..self.n].iter().rev() {
+                if at >= t.at {
+                    return self.factor(t.after);
+                }
             }
         }
         let base = self.prior.after(at).stacks;
@@ -265,6 +271,7 @@ impl Slayer {
         if spin.active() || split.action == Some(Action::Bladestorm) {
             let table = self.cast().ok_or(Error::Entry)?;
             let hit = table.hit[0];
+            w.refreshes = hit.overwhelmed_after > 0;
             if !spin.active() {
                 let schedule = hit.schedule(spin.demise.stacks)?;
                 spin.cooldown = hit.cooldown_ms * 3000;
@@ -588,6 +595,24 @@ mod tests {
         assert_eq!(plain.slayer, exact.slayer);
         assert_eq!(active.slayer, plain.slayer * 1.05);
         assert_eq!(price(3 * m.unit).damage, price(3 * m.unit + 1).damage);
+    }
+
+    #[test]
+    fn a_pair_without_overwhelming_blades_cannot_refresh_an_execute_debuff() {
+        let m = model(&build(&[112284, 117417]));
+        let law = m.slayer.as_ref().unwrap();
+        let mut c = m.initial(Rage::default());
+        c.spin.target = Aura {
+            left: m.unit,
+            stacks: 4,
+        };
+        let split = law.locked(&c, true).unwrap()[0];
+        let w = law.window(&c, split, 10 * m.unit).unwrap();
+        assert_eq!(w.ticks[0].after, 4);
+        assert_eq!(w.periodic(m.unit - 1, 0.), 1.04);
+        assert_eq!(w.periodic(m.unit, 0.), 1.);
+        assert_eq!(w.uptime, m.unit);
+        assert_eq!(w.next.target, Aura::default());
     }
 
     #[test]
