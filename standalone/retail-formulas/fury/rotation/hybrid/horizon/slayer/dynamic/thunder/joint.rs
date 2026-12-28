@@ -265,3 +265,53 @@ fn activation_sources_and_flashing_keep_distinct_tables() {
     }
     assert!(a[4].lightning_dps > a[3].lightning_dps);
 }
+
+#[cfg(feature = "slayer-audit")]
+#[test]
+fn charge_reck_and_thunder_conserve_rage_in_both_solvers() {
+    use super::super::super::tests::candidate;
+    use crate::fury::{rotation::hybrid::Pull, Fury};
+    let builds = [false, true].map(|free| {
+        let entries = [
+            112261, 112265, 112277, 117400, 112205, 112281, 119139, 117382, 117402, 112285, 117394,
+            118834, 117404, 112271, 112301,
+        ]
+        .into_iter()
+        .chain(free.then_some(117413))
+        .map(|id| (id, 1))
+        .collect::<Vec<_>>();
+        Fury::new(&entries).unwrap()
+    });
+    let inputs = builds.each_ref().map(candidate);
+    let pull = Pull {
+        charge: true,
+        off_hand_us: 50_000,
+    };
+    let mut models = Horizon::prepare_thane_variable_pull(&inputs, pull, 2).unwrap();
+    for h in &mut models {
+        h.set_variable_timing(SlayerTiming::M70).unwrap();
+    }
+    let (forecasts, _) = Horizon::compare(&models, 120_000_000, 5401, 64, 2).unwrap();
+    for (i, h) in models.iter().enumerate() {
+        let long = forecasts[i];
+        assert!(long.clap_casts > 0. && long.blast_casts > 0.);
+        assert!(long.slayer_audit.blood_casts > 0. && long.slayer_audit.blow_casts > 0.);
+        assert!(long.slayer_audit.execute_spent > 0.);
+        assert!(long.slayer_audit.wasted_rage > 0.);
+        let cost = frame(h, 120_000_000).model(&Point::default()).cost.points();
+        for f in [h.exact(3_000_000, 50_000).unwrap(), long] {
+            let a = f.slayer_audit;
+            assert!(a.charge > 0. && f.reck_casts > 0. && f.avatar_casts > 0.);
+            close(a.raw_rage - a.wasted_rage, a.rage);
+            close(a.rampage_spent, f.rampage_casts * cost);
+            close(
+                a.thunder_spent,
+                f.clap_casts * if i == 0 { 20. } else { 0. },
+            );
+            close(
+                a.rage,
+                a.rampage_spent + a.thunder_spent + a.execute_spent + a.final_rage,
+            );
+        }
+    }
+}

@@ -16,6 +16,17 @@ pub struct Audit {
     pub odyn_ticks: f64,
     /// Effective gains after overflow, including refunds.
     pub rage: f64,
+    /// Foreground BT/BB and RB/CB casts. Excludes Unhinged.
+    pub blood_casts: f64,
+    pub blow_casts: f64,
+    /// Independent ledger of uncapped grants and overflow, including
+    /// the pull and refunds. Neither quantity feeds future decisions.
+    pub raw_rage: f64,
+    pub wasted_rage: f64,
+    pub rampage_spent: f64,
+    pub execute_spent: f64,
+    pub thunder_spent: f64,
+    pub final_rage: f64,
     pub wild: f64,
     pub berserk: f64,
 }
@@ -33,6 +44,14 @@ impl Audit {
         self.odyn_oh += r.odyn_oh * p;
         self.odyn_ticks += r.odyn_ticks * p;
         self.rage += r.rage * p;
+        self.blood_casts += r.blood_casts * p;
+        self.blow_casts += r.blow_casts * p;
+        self.raw_rage += r.raw_rage * p;
+        self.wasted_rage += r.wasted_rage * p;
+        self.rampage_spent += r.rampage_spent * p;
+        self.execute_spent += r.execute_spent * p;
+        self.thunder_spent += r.thunder_spent * p;
+        self.final_rage += r.final_rage * p;
         self.wild += r.wild * p;
         self.berserk += r.berserk * p;
     }

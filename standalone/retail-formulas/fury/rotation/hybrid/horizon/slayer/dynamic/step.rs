@@ -148,6 +148,7 @@ impl View<'_> {
                         #[cfg(feature = "slayer-audit")]
                         {
                             base.r.audit.rage += m.cost.points();
+                            base.r.audit.rampage_spent += m.cost.points();
                         }
                         base.r.rampages = 1.;
                         base.x.s.enrage = 1000 * m.rampage.enrage_ms;
@@ -165,7 +166,9 @@ impl View<'_> {
                             }
                             let mut child = base;
                             child.p *= q;
-                            child.x.gain(m, m.cost, Rage::from_points(o.refund)?)?;
+                            child
+                                .r
+                                .gain(&mut child.x, m, m.cost, Rage::from_points(o.refund)?)?;
                             let s = &mut child.x.s;
                             s.debt = s
                                 .debt
@@ -367,7 +370,7 @@ impl View<'_> {
                     };
                 }
                 x.s.fresh_meat = false;
-                x.gain(m, Rage::default(), gain)?;
+                r.gain(x, m, Rage::default(), gain)?;
                 x.s.enrage = e.enrage;
                 x.s.enrage_pad = e.enrage_pad;
             } else {
@@ -385,7 +388,7 @@ impl View<'_> {
                         && t.ready_debt > 0
                         && x.s.debt > self.law.timing.ready_debt(t.ready_debt, t.recharge, speed);
                 }
-                x.gain(m, Rage::default(), m.rb_gain)?;
+                r.gain(x, m, Rage::default(), m.rb_gain)?;
             }
             self.apply(&mut l, a, e.blood_crit, speed)?;
             if e.bolts > 0 {
@@ -445,13 +448,14 @@ impl View<'_> {
             Action::Execute => {
                 let e = m.execute.ok_or(Error::Entry)?[up];
                 let spend = e.cost(x.s.rage).ok_or(Error::Stats)?;
-                x.gain(m, spend, e.rage)?;
+                r.gain(x, m, spend, e.rage)?;
                 self.anger(x, spend)?;
                 r.executes = 1.;
                 r.hit(Direct::Execute, e.expected_damage() * scale);
                 #[cfg(feature = "slayer-audit")]
                 {
                     r.audit.rage += spend.points();
+                    r.audit.execute_spent += spend.points();
                 }
                 if !reset {
                     x.s.execute = self.law.timing.cooldown(e.base_cooldown_ms, speed);
@@ -488,18 +492,19 @@ impl View<'_> {
                     self.law.thunder.spend(x)?;
                     (b.cost, b.rage, b.base_cooldown_ms)
                 };
-                x.gain(m, cost, gain)?;
+                r.gain(x, m, cost, gain)?;
                 if cost != Rage::default() {
                     self.anger(x, cost)?;
                     #[cfg(feature = "slayer-audit")]
                     {
                         r.audit.rage += cost.points();
+                        r.audit.thunder_spent += cost.points();
                     }
                 }
                 x.thunder.clap = self.law.timing.cooldown(cd, speed);
             }
             Action::Whirlwind => {
-                x.gain(m, Rage::default(), m.whirlwind[0].rage)?;
+                r.gain(x, m, Rage::default(), m.whirlwind[0].rage)?;
                 r.hit(
                     Direct::Whirlwind,
                     m.whirlwind[up].damage[..2].iter().sum::<f64>() * scale,
@@ -507,7 +512,7 @@ impl View<'_> {
             }
             Action::OdynsFury => {
                 let spell = m.odyn.ok_or(Error::Entry)?.spell;
-                x.gain(m, Rage::default(), spell.rage)?;
+                r.gain(x, m, Rage::default(), spell.rage)?;
                 x.s.odyn = (3000 * spell.cooldown_ms) as u32;
                 x.s.enrage = m.strikes.duration_us;
                 x.s.enrage_pad = 0;

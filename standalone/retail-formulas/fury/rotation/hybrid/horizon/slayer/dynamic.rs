@@ -108,6 +108,17 @@ enum Direct {
 
 impl Reward {
     #[inline]
+    fn gain(&mut self, x: &mut Point, m: &Model, spend: Rage, gain: Rage) -> Result<(), Failure> {
+        let _lost = x.gain(m, spend, gain)?;
+        #[cfg(feature = "slayer-audit")]
+        {
+            self.audit.raw_rage += gain.points();
+            self.audit.wasted_rage += _lost.points();
+        }
+        Ok(())
+    }
+
+    #[inline]
     fn rampage_hit(&mut self, x: &Point, amount: f64) {
         self.hit(Direct::Rampage, amount);
         if x.brutal != 0 {
@@ -135,8 +146,14 @@ impl Reward {
             let part = match _source {
                 Direct::White => &mut a.white,
                 Direct::Rampage => &mut a.rampage,
-                Direct::Blow => &mut a.blow,
-                Direct::Blood => &mut a.blood,
+                Direct::Blow => {
+                    a.blow_casts += 1.;
+                    &mut a.blow
+                }
+                Direct::Blood => {
+                    a.blood_casts += 1.;
+                    &mut a.blood
+                }
                 Direct::Execute => &mut a.execute,
                 Direct::Whirlwind => &mut a.whirlwind,
             };
@@ -285,8 +302,8 @@ impl Law {
         }
         let mut draw = Some(Ticket(rng.uniform()));
         let mut x = Point::default();
-        view.open(self.off_us, &mut draw, |p, _| x = p)?;
         let mut r = view.initial(self.off_us);
+        view.open(self.off_us, &mut draw, &mut r, |p, _| x = p)?;
         r.alternative.damage = r.damage;
         while x.elapsed < hp.length() {
             let mut draw = Some(Ticket(rng.uniform()));
@@ -326,10 +343,10 @@ impl Law {
     ) -> Result<(Reward, usize), Failure> {
         let view = self.view(h, hp)?;
         let mut frontier = BTreeMap::new();
-        view.open(off_us, &mut None, |x, p| {
+        let mut sum = view.initial(off_us);
+        view.open(off_us, &mut None, &mut sum, |x, p| {
             *frontier.entry(x).or_insert(0.) += p
         })?;
-        let mut sum = view.initial(off_us);
         let mut work = 0;
         let mut mass = 0.;
         while let Some((x, p)) = frontier.pop_first() {
@@ -414,13 +431,14 @@ impl Point {
     fn level(&self) -> usize {
         2 * usize::from(self.auras.berserk()) + usize::from(self.reck > 0)
     }
-    fn gain(&mut self, m: &Model, spend: Rage, gain: Rage) -> Result<(), Failure> {
-        self.s.rage = m
+    #[inline]
+    fn gain(&mut self, m: &Model, spend: Rage, gain: Rage) -> Result<Rage, Failure> {
+        let balance = m
             .rage
             .balance(self.s.rage, spend, gain)?
-            .ok_or(Error::Stats)?
-            .remaining;
-        Ok(())
+            .ok_or(Error::Stats)?;
+        self.s.rage = balance.remaining;
+        Ok(balance.wasted)
     }
 }
 
@@ -467,6 +485,7 @@ impl<'a> View<'a> {
         &self,
         off_us: u64,
         draw: &mut Option<Ticket>,
+        _initial: &mut Reward,
         mut emit: impl FnMut(Point, f64),
     ) -> Result<(), Failure> {
         let mut x = Point::default();
@@ -487,8 +506,13 @@ impl<'a> View<'a> {
                 (Some(d), Some(u)) => d.offset(u.0) * 1000,
                 _ => off_us,
             };
-            y.gain(model, Rage::default(), edge.rage)?;
-            y.gain(model, Rage::default(), self.law.charge)?;
+            let _white = y.gain(model, Rage::default(), edge.rage)?;
+            let _charge = y.gain(model, Rage::default(), self.law.charge)?;
+            #[cfg(feature = "slayer-audit")]
+            {
+                _initial.audit.raw_rage += q * (edge.rage.points() + self.law.charge.points());
+                _initial.audit.wasted_rage += q * (_white.points() + _charge.points());
+            }
             y.hands = [0, 3 * delay];
             self.law.repeat(&mut y, speed, edge.trigger)?;
             emit(y, q);

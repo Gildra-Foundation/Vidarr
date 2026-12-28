@@ -43,7 +43,7 @@ impl View<'_> {
                     }
                     let mut l = lane;
                     l.p *= q;
-                    l.x.gain(m, Rage::default(), e.rage)?;
+                    l.r.gain(&mut l.x, m, Rage::default(), e.rage)?;
                     self.law.repeat(&mut l.x, speed, e.trigger)?;
                     // A unit edge is the sole successor. Continue in
                     // place without retaining the parent on the stack.
@@ -161,6 +161,7 @@ impl View<'_> {
                     #[cfg(feature = "slayer-audit")]
                     {
                         r.audit.rage += x.s.rage.points();
+                        r.audit.final_rage = x.s.rage.points();
                     }
                     r.final_damage = r.damage;
                     r.final_lightning = r.lightning;
@@ -242,7 +243,7 @@ impl View<'_> {
         r.bladestorm += (first + second) * m.physical;
         r.bladestorm_ticks += 1.;
         r.bladestorm_rage += hit.rage.points();
-        x.gain(m, Rage::default(), hit.rage)?;
+        r.gain(x, m, Rage::default(), hit.rage)?;
         if x.spin.remaining == 0 {
             x.spin.demise = 0;
             x.spin.demise_left = 0;

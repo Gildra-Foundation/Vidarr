@@ -24,7 +24,7 @@ impl View<'_> {
         let a = crate::fury::rotation::storm::avatar_weights(e.bolts, proc.avatar_chance);
         // Power's own ICD permits only one refresh for the whole group.
         let b = m.power.map_or(Ok(0.), |p| p.trigger_probability(e.bolts))?;
-        lane.x.gain(m, Rage::default(), e.bonus_gain)?;
+        lane.r.gain(&mut lane.x, m, Rage::default(), e.bonus_gain)?;
         let joint = std::array::from_fn::<_, 6, _>(|i| a[i % 3] * if i < 3 { 1. - b } else { b });
         for (i, q) in weights(joint, draw).into_iter().enumerate() {
             if q == 0. {

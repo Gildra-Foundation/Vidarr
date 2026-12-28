@@ -140,7 +140,12 @@ impl View<'_> {
                     x.queued = Some(Action::Recklessness);
                     return Ok((None, x.cooldown));
                 }
-                phase.activate(&mut x.s)?;
+                let _grant = phase.activate(&mut x.s)?;
+                #[cfg(feature = "slayer-audit")]
+                {
+                    r.audit.raw_rage += _grant[0];
+                    r.audit.wasted_rage += _grant[1];
+                }
                 x.reck = MS * cast.duration_ms;
                 x.cooldown = MS * cast.cooldown_ms;
                 if cast.snap_induction {
@@ -159,7 +164,7 @@ impl View<'_> {
                     x.queued = Some(Action::Avatar);
                     return Ok((None, x.thunder.avatar_cd));
                 }
-                x.gain(self.model(x), Default::default(), cast.rage)?;
+                r.gain(x, self.model(x), Default::default(), cast.rage)?;
                 self.law.thunder.activate(x, cast, timing)?;
                 r.avatars = 1.;
             }
