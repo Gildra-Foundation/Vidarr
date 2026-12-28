@@ -75,7 +75,7 @@ fn brutal_checks_each_landing_and_the_previous_pair_can_consume_it() {
 
 #[test]
 fn fierce_spends_on_both_lists_and_rearms_only_on_the_same_critical() {
-    let h = model(&[117384, 112284, 136074, 112271, 112281, 119139]);
+    let h = model(&[117384, 112284, 136074, 112271, 112281, 119139, 112274]);
     let v = h
         .variable
         .as_ref()
@@ -101,41 +101,53 @@ fn fierce_spends_on_both_lists_and_rearms_only_on_the_same_critical() {
                     Action::Bloodthirst
                 });
             }
-            let run = |fierce| {
+            let run = |fierce, craze_left| {
                 let mut mass = [0.; 2];
                 let mut damage = 0.;
-                v.row(Point { fierce, ..x }, &mut None, |y, p, r| {
-                    let crit = r.gushing_applications > 0.;
-                    if background {
-                        assert_eq!(r.unhinged_crits, f64::from(crit));
-                        assert_eq!(r.unhinged_bb, f64::from(bath));
-                        assert_eq!(r.unhinged_bt, f64::from(!bath));
-                    }
-                    assert_eq!(
-                        y.fierce,
-                        if crit {
-                            36_000_000 - if background { 0 } else { 3_000 }
-                        } else {
-                            0
+                v.row(
+                    Point {
+                        fierce,
+                        craze_left,
+                        craze: if craze_left > 0 { 5 } else { 0 },
+                        ..x
+                    },
+                    &mut None,
+                    |y, p, r| {
+                        assert_eq!((y.craze, y.craze_left), (0, 0));
+                        let crit = r.gushing_applications > 0.;
+                        if background {
+                            assert_eq!(r.unhinged_crits, f64::from(crit));
+                            assert_eq!(r.unhinged_bb, f64::from(bath));
+                            assert_eq!(r.unhinged_bt, f64::from(!bath));
                         }
-                    );
-                    mass[usize::from(crit)] += p;
-                    damage += p * if background {
-                        r.unhinged
-                    } else {
-                        r.damage - r.slayer
-                    };
-                    Ok(())
-                })
+                        assert_eq!(
+                            y.fierce,
+                            if crit {
+                                36_000_000 - if background { 0 } else { 3_000 }
+                            } else {
+                                0
+                            }
+                        );
+                        mass[usize::from(crit)] += p;
+                        damage += p * if background {
+                            r.unhinged
+                        } else {
+                            r.damage - r.slayer
+                        };
+                        Ok(())
+                    },
+                )
                 .unwrap();
                 close(mass.iter().sum(), 1.);
                 close(mass[1], v.model(&x).strikes.bt_crit);
                 assert!(mass[0] > 0. && damage > 0.);
                 damage
             };
-            let plain = run(0);
-            close(run(3_001), plain * 1.2);
-            close(run(3_000), plain * if background { 1. } else { 1.2 });
+            let plain = run(0, 0);
+            close(run(3_001, 3_001), plain * 1.50);
+            close(run(0, 3_000), plain * if background { 1. } else { 1.25 });
+            close(run(3_001, 0), plain * 1.2);
+            close(run(3_000, 0), plain * if background { 1. } else { 1.2 });
         }
     }
 }
@@ -172,4 +184,41 @@ fn shared_brutal_tracks_the_window_even_when_only_cyclone_requests_rend() {
     assert_eq!(run(&models, 3), [cyclone, brutal, plain]);
     models.reverse();
     assert_eq!(run(&models, 2), [plain, brutal, cyclone]);
+}
+
+#[test]
+fn bloodcraze_refreshes_one_stack_per_blow_including_at_cap() {
+    let h = model(&[112274, 112281, 119139]);
+    let v = h
+        .variable
+        .as_ref()
+        .unwrap()
+        .view(&h, Health::new(1_000).unwrap())
+        .unwrap();
+    for replaced in [false, true] {
+        for start in [0, 2, 5] {
+            let x = Point {
+                hands: [5_000_000; 2],
+                cooldown: 24_000_000,
+                reck: if replaced { 10_000_000 } else { 0 },
+                queued: Some(if replaced {
+                    Action::CrushingBlow
+                } else {
+                    Action::RagingBlow
+                }),
+                craze: start,
+                craze_left: if start == 0 { 0 } else { 1 },
+                ..Point::default()
+            };
+            let mut mass = 0.;
+            v.row(x, &mut None, |y, p, _| {
+                assert_eq!(y.craze, (start + 1).min(5));
+                assert_eq!(y.craze_left, 60_000_000 - 3_000);
+                mass += p;
+                Ok(())
+            })
+            .unwrap();
+            close(mass, 1.);
+        }
+    }
 }

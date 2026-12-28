@@ -54,6 +54,8 @@ struct Point {
     tail: u64,
     brutal: u32,
     fierce: u32,
+    craze_left: u32,
+    craze: u8,
     queued: Option<Action>,
     last_charge: bool,
     frenzy_pending: u64,

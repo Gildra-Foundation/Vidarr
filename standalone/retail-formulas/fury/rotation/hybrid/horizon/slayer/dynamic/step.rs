@@ -252,8 +252,20 @@ impl View<'_> {
                 .iter()
                 .map(|e| e.probability * e.damage)
                 .sum::<f64>();
-        if blood && lane.x.fierce > 0 {
-            damage *= 1. + self.slayer.fierce.extra;
+        if blood {
+            if lane.x.fierce > 0 {
+                damage *= 1. + self.slayer.fierce.extra;
+            }
+            if lane.x.craze > 0 {
+                damage *= 1. + f64::from(lane.x.craze) * self.slayer.craze.extra;
+                lane.x.craze = 0;
+                lane.x.craze_left = 0;
+            }
+        } else if self.slayer.craze_cap > 0 {
+            // A blow refreshes the entire stack, including at the cap.
+            // Neither the hand count nor a reset changes the one grant.
+            lane.x.craze = lane.x.craze.saturating_add(1).min(self.slayer.craze_cap);
+            lane.x.craze_left = self.slayer.craze.thirds;
         }
         if background {
             lane.r.unhinged += damage;
