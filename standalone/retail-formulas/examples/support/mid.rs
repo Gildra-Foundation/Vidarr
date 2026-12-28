@@ -17,6 +17,9 @@ pub const CONTROLS: [u32; 6] = [0, 117385, 134032, 136735, 112271, 137472];
 const OMIT: [u32; 12] = [
     112224, 112267, 112275, 112284, 117383, 117406, 117407, 117417, 123770, 136074, 136076, 136449,
 ];
+// Bladestorm, Culling Cyclone, Overwhelming Blades and Unrelenting Onslaught.
+// Unhinged (136074) is still omitted.
+const BLADE: [u32; 4] = [112284, 117383, 117407, 117417];
 
 pub struct Profile {
     pub included: Vec<u32>,
@@ -46,15 +49,15 @@ impl Profile {
         }
     }
 
-    /// Remove one active entry while keeping every other original rank.
-    pub fn without(&self, omit: u32) -> Self {
+    /// Remove active entries together while keeping every other original rank.
+    pub fn without(&self, omit: &[u32]) -> Self {
         let mut entries = self.entries.clone();
-        let i = entries.iter().position(|&(id, _)| id == omit).unwrap();
-        entries.remove(i);
+        entries.retain(|(id, _)| !omit.contains(id));
+        assert_eq!(entries.len() + omit.len(), self.entries.len());
         let mut included = self.included.clone();
-        included.retain(|&id| id != omit);
+        included.retain(|id| !omit.contains(id));
         let mut omitted = self.omitted.clone();
-        omitted.push(omit);
+        omitted.extend_from_slice(omit);
         omitted.sort_unstable();
         Self {
             included,
@@ -68,14 +71,14 @@ impl Profile {
 }
 
 pub fn controls(index: usize) -> Vec<Profile> {
-    let mut profiles = vec![profile(index)];
+    let mut profiles = vec![profile(index, false)];
     for &omit in &CONTROLS[1..] {
-        profiles.push(profiles[0].without(omit));
+        profiles.push(profiles[0].without(&[omit]));
     }
     profiles
 }
 
-pub fn profile(index: usize) -> Profile {
+pub fn profile(index: usize, blade: bool) -> Profile {
     let text = match index {
         1 => include_str!("../../../fury-poc/inputs/MID1.simc"),
         2 => include_str!("../../../fury-poc/inputs/MID2.simc"),
@@ -91,6 +94,10 @@ pub fn profile(index: usize) -> Profile {
     assert_eq!(field("level"), "90");
     assert_eq!(field("spec"), "fury");
     let selected = from_profile(72, text).unwrap();
+    let excluded: Vec<_> = OMIT
+        .into_iter()
+        .filter(|id| !blade || !BLADE.contains(id))
+        .collect();
     let mut entries = Vec::new();
     let mut omitted = Vec::new();
     let mut omnium = Vec::new();
@@ -98,7 +105,7 @@ pub fn profile(index: usize) -> Profile {
         let talent = selection.talent();
         let id = talent.entry;
         match talent.tree {
-            1..=3 if OMIT.contains(&id) => omitted.push(id),
+            1..=3 if excluded.contains(&id) => omitted.push(id),
             1..=3 => entries.push((id, selection.rank())),
             4 => assert_eq!(talent.hero, 60, "expected Slayer"),
             6 => omnium.push(id),
@@ -107,11 +114,14 @@ pub fn profile(index: usize) -> Profile {
     }
     omitted.sort_unstable();
     omnium.sort_unstable();
-    assert_eq!(omitted, OMIT);
-    assert_eq!(entries.len(), 63);
+    assert_eq!(omitted, excluded);
+    assert_eq!(entries.len(), if blade { 67 } else { 63 });
     assert_eq!(omnium.len(), if index == 1 { 0 } else { 5 });
     let mut included: Vec<_> = entries.iter().map(|&(id, _)| id).collect();
     included.sort_unstable();
+    if blade {
+        assert!(BLADE.iter().all(|id| included.contains(id)));
+    }
 
     let stock = stock::profile(field("warrior").trim_matches('"')).unwrap();
     assert_eq!(stock.spec, 72);

@@ -15,6 +15,9 @@ from measure_hybrid_scaling import PARAMS, measure
 
 PROFILES = ("MID1", "MID2")
 OMIT = (0, 117385, 134032, 136735, 112271, 137472)
+BLADE_OMIT = (0, "112284,117383", 117383, 117385, 117417, 117407, "112198,118850")
+BLADE_REQUIRED = {112198, 112284, 117383, 117385, 117407, 117417, 118850}
+BLADE_EXCLUDED = {112224, 112267, 112275, 117406, 123770, 136074, 136076, 136449}
 SHORT_US, LONG_US = 6_000_000, 120_000_000
 CAP, SHORT, FAST, REFERENCE = 150_000, 32_768, 4096, 32_768
 SEED, REPEATS, WORKERS = 1, 3, 4
@@ -24,6 +27,10 @@ FIELDS = (
     "slayer_hits demise_grants odyn_dps wounds_dps bloodbath_dot_dps reck_seconds "
     "reck_casts execute_casts rampage_casts odyn_casts final_interval_damage decisions "
     "gushing_dps rend_dps gushing_applications rend_applications work"
+).split()
+BLADE_FIELDS = FIELDS[:-1] + (
+    "bladestorm_dps bladestorm_casts bladestorm_ticks bladestorm_rage bolt_dps "
+    "bolt_casts locked_seconds demise_stacks_spent overwhelmed_seconds blade_cdr_seconds work"
 ).split()
 META = ["file", "repeat", "workers", *PARAMS, "sha256"]
 
@@ -68,7 +75,7 @@ def archive(data):
     return data.replace(b"\t\n", b'\t""\n')
 
 
-def run(binary, folder):
+def run(binary, folder, blade=False):
     binary = binary.resolve(strict=True)
     folder.mkdir(parents=True, exist_ok=False)
     frozen = {}
@@ -76,7 +83,10 @@ def run(binary, folder):
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(META)
         for c in cases():
-            data, perf = measure([binary, *map(str, (*c.args, c.workers))])
+            command = [binary, *map(str, (*c.args, c.workers))]
+            if blade:
+                command.append("blade")
+            data, perf = measure(command)
             data = archive(data)
             if c.file in frozen:
                 require(frozen[c.file] == data, ("worker or repeat disagreement", c))
@@ -102,9 +112,43 @@ def ids(text):
     return set(values)
 
 
-def metrics(c, row, omit, base):
+def blade_metrics(c, x, omit):
     label = c.file, omit
-    x = {k: float(row[k]) for k in FIELDS[12:]}
+    tol = 1e-8
+    seconds = c.duration_us / 1e6
+    casts, ticks = x["bladestorm_casts"], x["bladestorm_ticks"]
+    spent, bolts = x["demise_stacks_spent"], x["bolt_casts"]
+    require(max(x["locked_seconds"], x["overwhelmed_seconds"]) <= seconds + tol, label)
+    # Each cast has an immediate pair and four more intervals, plus up to
+    # three from Demise. A horizon can truncate the last cast or projectile.
+    require(spent <= 3 * casts + tol, label)
+    require(casts - tol <= ticks <= 5 * casts + spent + tol, label)
+    require(bolts <= casts + tol, label)
+    require(x["blade_cdr_seconds"] <= 25 * x["execute_casts"] + tol, label)
+    if omit == "112284,117383":
+        require(casts == ticks == spent == x["locked_seconds"] == 0, label)
+    elif c.mode == "charge":
+        require(casts > 0 and x["locked_seconds"] > 0, label)
+    if omit == 117385:
+        require(spent == 0, label)
+    if omit == 117417:
+        require(x["blade_cdr_seconds"] == 0, label)
+    if omit in ("112284,117383", 117417, "112198,118850"):
+        require(bolts == 0, label)
+    elif c.mode == "charge":
+        require(bolts > 0 and x["bolt_dps"] > 0, label)
+    if bolts == 0:
+        require(x["bolt_dps"] == 0, label)
+    if ticks == 0:
+        require(x["bladestorm_dps"] == x["bladestorm_rage"] == 0, label)
+    else:
+        require(x["bladestorm_dps"] > 0 and x["bladestorm_rage"] > 0, label)
+
+
+def metrics(c, row, omit, base, blade=False):
+    label = c.file, omit
+    fields = BLADE_FIELDS if blade else FIELDS
+    x = {k: float(row[k]) for k in fields[12:]}
     for k, v in x.items():
         require(isfinite(v) and (v >= 0 or k == "gain_pct"), (label, k))
     seconds = c.duration_us / 1e6
@@ -119,6 +163,9 @@ def metrics(c, row, omit, base):
         "gushing_dps",
         "rend_dps",
     )
+    if blade:
+        blade_metrics(c, x, omit)
+        parts += ("bladestorm_dps", "bolt_dps")
     require(sum(x[k] for k in parts) <= dps * (1 + tol), label)
     require(x["final_interval_damage"] <= seconds * dps * (1 + tol), label)
     require(
@@ -161,37 +208,41 @@ def metrics(c, row, omit, base):
     return x
 
 
-def validate(c, data, builds):
+def validate(c, data, builds, blade=False):
+    fields = BLADE_FIELDS if blade else FIELDS
+    controls = BLADE_OMIT if blade else OMIT
     reader = csv.DictReader(data.decode().splitlines(), delimiter="\t")
-    require(reader.fieldnames == FIELDS, c.file)
+    require(reader.fieldnames == fields, c.file)
     rows = {}
     delay = "" if c.mode == "charge" else 50_000
-    for row, omit in zip(reader, OMIT if c.mode == "charge" else (0,), strict=True):
+    for row, omit in zip(reader, controls if c.mode == "charge" else (0,), strict=True):
         label = c.file, omit
         require(None not in row and None not in row.values(), label)
-        expected = (*c.args, delay, omit, 63 - bool(omit))
+        removed = ids(str(omit)) if omit else set()
+        expected = (*c.args, delay, omit, (67 if blade else 63) - len(removed))
         require(tuple(row.values())[:8] == tuple(map(str, expected)), label)
-        active, excluded, runes = (ids(row[k]) for k in FIELDS[8:11])
+        active, excluded, runes = (ids(row[k]) for k in fields[8:11])
         require(
             len(active) == int(row["entries"]) and len(active | excluded) == 75, label
         )
         require(not (active & excluded or (active | excluded) & runes), label)
         require(len(runes) == (5 if c.profile == "MID2" else 0), label)
-        if omit:
-            require(omit in excluded, label)
-            active.add(omit)
-            excluded.remove(omit)
+        require(removed <= excluded, label)
+        active.update(removed)
+        excluded.difference_update(removed)
+        if blade:
+            require(BLADE_REQUIRED <= active and excluded == BLADE_EXCLUDED, label)
         build = active, excluded, runes
         require(builds.setdefault(c.profile, build) == build, label)
         if c.series == "cap":
             require(
                 row["status"] == "TooManyStates"
-                and not any(row[k] for k in FIELDS[12:]),
+                and not any(row[k] for k in fields[12:]),
                 label,
             )
         else:
             require(row["status"] == "ok", label)
-            rows[omit] = metrics(c, row, omit, rows.get(0))
+            rows[omit] = metrics(c, row, omit, rows.get(0), blade)
     return rows
 
 
@@ -243,7 +294,9 @@ def summarize(results, costs):
         ref_order = sorted(ref, key=lambda i: -ref[i]["gain_pct"])
         print(p, "fast/reference order by omitted entry", fast_order, ref_order)
         errors = []
-        for omit in OMIT[1:]:
+        for omit in fast:
+            if not omit:
+                continue
             a, b = fast[omit], ref[omit]
             errors.append(abs(a["gain_pct"] - b["gain_pct"]))
             print(
@@ -259,7 +312,7 @@ def summarize(results, costs):
     print("Maximum short disagreement in SE units", max(short_errors))
 
 
-def check(folder):
+def check(folder, blade=False):
     schedule = list(cases())
     require(
         {p.name for p in folder.glob("*.tsv")} == {c.file for c in schedule}, "coverage"
@@ -283,15 +336,19 @@ def check(folder):
         require(sha256(data).hexdigest() == timing["sha256"], c)
         key = c.profile, c.series
         if key not in results:
-            results[key] = validate(c, data, builds)
+            results[key] = validate(c, data, builds, blade)
+    if blade:
+        # Both supplied MID inputs encode the same talents, but differ in
+        # gear and Omnium runes. Compare the restored base after every omission.
+        require(builds["MID1"][:2] == builds["MID2"][:2], "MID talent selections")
     print(len(records), "processes verified")
     summarize(results, costs)
     return results, costs
 
 
-def compare(separate, shared):
-    a, prior = check(separate)
-    b, current = check(shared)
+def compare(separate, shared, blade=False):
+    a, prior = check(separate, blade)
+    b, current = check(shared, blade)
     count = 0
     for key, rows in a.items():
         for omit, row in rows.items():
@@ -327,6 +384,9 @@ if __name__ == "__main__":
     action.add_argument("--run", type=Path, metavar="NEW_DIR")
     action.add_argument("--check", type=Path, metavar="DIR")
     action.add_argument("--compare", nargs=2, type=Path, metavar=("SEPARATE", "SHARED"))
+    parser.add_argument(
+        "--blade", action="store_true", help="use the 67-entry MID Bladestorm controls"
+    )
     target = Path(
         os.environ.get("CARGO_TARGET_DIR", Path(__file__).with_name("target"))
     )
@@ -335,8 +395,8 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     if args.run:
-        run(args.binary, args.run)
+        run(args.binary, args.run, args.blade)
     if args.compare:
-        compare(*args.compare)
+        compare(*args.compare, blade=args.blade)
     else:
-        check(args.run or args.check)
+        check(args.run or args.check, args.blade)
