@@ -28,8 +28,8 @@ fn main() {
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
         match arg.as_str() {
-            "--heroes" if !execute => heroes = true,
-            "--execute" if !heroes => execute = true,
+            "--heroes" => heroes = true,
+            "--execute" => execute = true,
             other => {
                 weapon_bins = other
                     .strip_prefix("--bins=")
@@ -63,7 +63,12 @@ fn main() {
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{bin_header}");
+    let stacks_header = if execute && heroes {
+        ",executioner_uptime,executioner_mean_stacks,executioner_at_execute,executioner_bonus_dps,executioner_overflow_bound"
+    } else {
+        ""
+    };
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{stacks_header}{bin_header}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -131,7 +136,16 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{bin_value}",
+            let stacks = if execute && heroes {
+                let e = r.executioner.unwrap_or_default();
+                format!(
+                    ",{:.9},{:.9},{:.9},{:.6},{:.12}",
+                    e.uptime, e.mean_stacks, e.at_execute, e.bonus_dps, e.overflow_bound
+                )
+            } else {
+                String::new()
+            };
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{stacks}{bin_value}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
