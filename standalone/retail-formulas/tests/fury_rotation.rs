@@ -307,3 +307,63 @@ fn sudden_death_above_the_execute_threshold_consumes_stacks_and_rage() {
     close(r.generated + r.refunded, r.spent + r.wasted);
     assert!(r.residual < 1e-10);
 }
+
+#[test]
+fn imminent_demise_requires_both_its_proc_and_its_reward() {
+    for parent in [112301, 117411] {
+        assert_eq!(
+            calc(
+                Branch::Slayer,
+                Grid::Five,
+                &[(117385, 1), (parent, 1)],
+                phase(100.)
+            )
+            .unwrap_err(),
+            Failure::UnsupportedTalent(117385)
+        );
+    }
+    assert!(calc(
+        Branch::Thane,
+        Grid::Five,
+        &[(117411, 1), (112301, 1), (117385, 1)],
+        phase(100.)
+    )
+    .is_err());
+}
+
+#[test]
+#[cfg_attr(debug_assertions, ignore = "large coupled balance for release builds")]
+fn every_third_slayer_strike_feeds_back_into_execute_and_rage() {
+    let extra = [(117411, 1), (112301, 1), (117385, 1)];
+    let combined = calc(Branch::Slayer, Grid::Five, &extra, phase(100.)).unwrap();
+    let regular = calc(Branch::Slayer, Grid::Five, &extra[..2], phase(100.)).unwrap();
+    assert!(combined.residual < 1e-10);
+    assert!(combined.slayer_per_second > 0.);
+    close(
+        combined.imminent_demise_per_second * 3.,
+        combined.slayer_per_second,
+    );
+    close(
+        combined.sudden_death_per_second,
+        combined.imminent_demise_per_second + combined.sudden_death_rppm_per_second,
+    );
+    // Regular attacks on every GCD imply the same natural renewal rate.
+    close(
+        combined.sudden_death_rppm_per_second,
+        regular.sudden_death_per_second,
+    );
+    close(
+        combined.execute_per_second,
+        combined.sudden_death_consumed_per_second,
+    );
+    assert!(combined.execute_per_second > regular.execute_per_second);
+    assert!(combined.executioner.unwrap().at_execute > 0.);
+    close(
+        combined.generated + combined.refunded,
+        combined.wasted + combined.spent,
+    );
+    close(
+        combined.spent,
+        80. * combined.rampage_per_second + combined.execute_spend,
+    );
+}

@@ -50,7 +50,10 @@ pub struct RotationRates {
     pub transitions: usize,
     pub residual: f64,
     pub dps: f64,
+    /// Total grants, counting both triggers if they coincide.
     pub sudden_death_per_second: f64,
+    pub sudden_death_rppm_per_second: f64,
+    pub imminent_demise_per_second: f64,
     pub sudden_death_consumed_per_second: f64,
     pub sudden_death_uptime: f64,
     pub sudden_death_attempts_per_second: f64,
@@ -413,7 +416,62 @@ impl Model {
         Ok((joint.rates, executioner))
     }
 
-    fn row(&self, s: State) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
+    /// An extra Sudden Death stack every third Slayer's Strike feeds back
+    /// into the policy. Retain the full resource and timer state for the
+    /// action law. Project only the PRD and modulo counters onto groups
+    /// with the same action, Enrage, incoming stacks and Execute readiness.
+    fn demise(
+        &self,
+        proc: [Dominance; 2],
+        stacks: StackTerms,
+    ) -> Result<(markov::rates::Rates<TERMS>, f64, f64, ExecutionerRates), Failure> {
+        use Action::*;
+        let actions = [Bloodthirst, RagingBlow, Rampage, Whirlwind, Execute];
+        let gcd = self.strikes.gcd_us;
+        let kernels = actions
+            .map(|a| proc[0].kernel(a, (gcd + 500) / 1000))
+            .into_iter()
+            .collect::<Result<Vec<_>, _>>()?;
+        let delay = proc[0].rampage_delay_ms * 1000;
+        let cost = self.execute.ok_or(Error::Entry)?[0].minimum_cost;
+        let projection = markov::feedback::project::<3, _, _, _, _, Failure>(
+            State::default(),
+            &kernels,
+            |s| {
+                let a = self.choose(s)?.ok_or(Error::Entry)?;
+                let k = actions.iter().position(|&x| x == a).ok_or(Error::Entry)?;
+                Ok((
+                    (a, s.enrage > 0, s.sd.stacks, s.execute == 0, s.rage >= cost),
+                    k,
+                ))
+            },
+            |s, forced| self.row(s, forced.then_some(delay)),
+        )?;
+        let rows = projection
+            .labels
+            .iter()
+            .map(|&(a, up, ..)| (a, up))
+            .collect::<Vec<_>>();
+        let executioner = stacks.marked_rates(&projection, &rows, gcd, delay, self.physical)?;
+        let damage = rows
+            .iter()
+            .zip(&projection.hits)
+            .map(|(&(a, up), p)| p * proc[usize::from(up || a == Rampage)].damage)
+            .sum::<f64>()
+            * self.physical
+            / projection.mean_seconds;
+        let events = projection.hits.iter().sum::<f64>() / projection.mean_seconds;
+        if (events - 3. * projection.forced_per_second).abs() > 1e-10 {
+            return Err(markov::Error::NonUniqueOrIllConditioned.into());
+        }
+        Ok((projection.rates, events, damage, executioner))
+    }
+
+    fn row(
+        &self,
+        s: State,
+        demise_delay: Option<u64>,
+    ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
         let action = self.choose(s)?;
         let t = &self.strikes;
         let zero = Rage::default();
@@ -492,9 +550,18 @@ impl Model {
         } else {
             s.bt
         };
-        let death = match self.sd {
-            Some(sd) => sd.row(s.sd, action, delta)?,
-            None => [
+        let death = match (self.sd, demise_delay) {
+            (Some(sd), Some(delay)) => {
+                let offset = if action == Some(Action::Rampage) {
+                    delay
+                } else {
+                    0
+                };
+                sd.with_demise(s.sd, action, delta, offset)?
+            }
+            (Some(sd), None) => sd.row(s.sd, action, delta)?,
+            (None, Some(_)) => return Err(Error::Entry.into()),
+            (None, None) => [
                 DeathBranch {
                     probability: 1.,
                     ..Default::default()
@@ -571,6 +638,7 @@ impl Model {
                                 // stack is gone the cooldown is unobservable:
                                 // any new stack resets it before use.
                                 execute: if outcome.proc
+                                    || demise_delay.is_some()
                                     || (!self.execute_health && outcome.next.stacks == 0)
                                 {
                                     0
@@ -621,6 +689,14 @@ impl Fury {
                 | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 112301 | 119112
                 | 134031 | 134033 => (),
                 117411 if branch == Branch::Slayer => (),
+                117385
+                    if branch == Branch::Slayer
+                        && self.entry(117411).is_some()
+                        && self.entry(112301).is_some()
+                        && self.raw(117385, 1) == 3. =>
+                {
+                    ()
+                }
                 117381 | 136075 if branch == Branch::Slayer && self.entry(117411).is_some() => (),
                 112205 if branch == Branch::Thane => (),
                 117400 | 117413 | 117389 | 118834
@@ -754,22 +830,31 @@ impl Fury {
             ww_delay,
             wrath: self.entry(112255).is_some(),
         };
-        let base = markov::rates::balance_hashed(State::default(), |s| model.row(s))?;
-        let (slayer_per_second, slayer_dps, residual, executioner) = if let Some(proc) = dominance {
-            let stacks = execute
-                .map(|_| self.stack_terms(&stats, dps, critical))
-                .transpose()?;
-            let (extra, executioner) = model.slayer(&base, proc, stacks)?;
-            (
-                extra.events_per_second,
-                extra.reward_per_second,
-                extra.residual,
-                executioner,
-            )
+        let demise = self.entry(117385).is_some();
+        let (r, slayer_per_second, slayer_dps, residual, executioner, forced) = if demise {
+            let stacks = self.stack_terms(&stats, dps, critical)?;
+            let (r, events, damage, stacks) =
+                model.demise(dominance.ok_or(Error::Entry)?, stacks)?;
+            (r, events, damage, 0., Some(stacks), events / 3.)
         } else {
-            (0., 0., 0., None)
+            let base = markov::rates::balance_hashed(State::default(), |s| model.row(s, None))?;
+            if let Some(proc) = dominance {
+                let stacks = execute
+                    .map(|_| self.stack_terms(&stats, dps, critical))
+                    .transpose()?;
+                let (extra, executioner) = model.slayer(&base, proc, stacks)?;
+                (
+                    base.rates,
+                    extra.events_per_second,
+                    extra.reward_per_second,
+                    extra.residual,
+                    executioner,
+                    0.,
+                )
+            } else {
+                (base.rates, 0., 0., 0., None, 0.)
+            }
         };
-        let r = base.rates;
         let execute_dps =
             r.per_second[Reward::ExecuteDps as usize] + executioner.map_or(0., |e| e.bonus_dps);
         let weapon_dps = r.per_second[Reward::WeaponDps as usize];
@@ -795,7 +880,9 @@ impl Fury {
             return Err(Failure::Chain(markov::Error::NonUniqueOrIllConditioned));
         }
         Ok(RotationRates {
-            sudden_death_per_second: r.per_second[Reward::SuddenDeath as usize],
+            sudden_death_per_second: r.per_second[Reward::SuddenDeath as usize] + forced,
+            sudden_death_rppm_per_second: r.per_second[Reward::SuddenDeath as usize],
+            imminent_demise_per_second: forced,
             sudden_death_consumed_per_second: r.per_second[Reward::SuddenDeathConsumed as usize],
             sudden_death_attempts_per_second: r.per_second[Reward::SuddenDeathAttempts as usize],
             sudden_death_uptime: r.per_second[Reward::SuddenDeathUptime as usize],
