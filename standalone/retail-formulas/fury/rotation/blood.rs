@@ -208,6 +208,24 @@ impl Terms {
         (end, m.per_stack)
     }
 
+    /// Keep a fractional wait in thirds until the tick/expiry comparison.
+    pub(super) fn periodic_thirds(
+        &self,
+        a: Auras,
+        refresh: bool,
+        gcd_us: u64,
+        gcd_ms: Ms,
+    ) -> (u64, f64) {
+        let Some(m) = self.borne else { return (0, 0.) };
+        let end = if refresh {
+            3 * m.duration_us
+        } else {
+            a.borne
+                .remains(3 * m.duration_us, |age| 3 * age * gcd_us / gcd_ms)
+        };
+        (end, m.per_stack)
+    }
+
     pub(super) fn advance(
         &self,
         mut a: Auras,
@@ -263,6 +281,21 @@ mod tests {
         assert_eq!(t.periodic(b, false, us).0, 6_500_000);
         let c = t.advance(b, Some(Execute), false, 6500, us).unwrap();
         assert_eq!(t.periodic(c, false, us).0, 0);
+    }
+    #[test]
+    fn bloodborne_preserves_both_fractional_deadlines() {
+        let fury = Fury::new(&[(112270, 1), (136451, 1)]).unwrap();
+        let t = Terms::new(&fury, 1_000_000).unwrap();
+        for gcd in [1_000_000, 1_000_001] {
+            let a = t
+                .advance(Auras::default(), Some(Bloodthirst), false, 500, |ms| {
+                    (ms * gcd + 750) / 1500
+                })
+                .unwrap();
+            assert_eq!(t.periodic_thirds(a, false, gcd, 1500).0, 24_000_000 - gcd);
+            assert_eq!(t.periodic_thirds(a, true, gcd, 1500).0, 24_000_000);
+            assert_eq!(t.periodic_thirds(Auras::default(), false, gcd, 1500).0, 0);
+        }
     }
     fn terms() -> Terms {
         let fury = Fury::new(&[(136447, 1), (136454, 1)]).unwrap();

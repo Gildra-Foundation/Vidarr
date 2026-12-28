@@ -41,15 +41,9 @@ impl Slayer {
                 result.rend_applications = 1.;
             }
             if *rend != Clock::default() {
-                // Bloodborne's lattice age advances by 500 ms per GCD
-                // third. Keep that fraction through the expiry comparison.
-                let (duration, bonus) = model.blood.periodic(state.blood, check, |_| 0);
-                let age = if check {
-                    0
-                } else {
-                    u64::from(state.blood.periodic_age()) * self.unit / 500
-                };
-                let end = (3 * duration).saturating_sub(age);
+                let (end, bonus) = model
+                    .blood
+                    .periodic_thirds(state.blood, check, self.unit, 1500);
                 let (next, [amount, _, _]) = rend.reward(length, 3 * b.period_us, |time| {
                     let tick = terms_at(time).rend.expect("Rend at every stack");
                     damage(time, tick.damage, None) * if time < end { 1. + bonus } else { 1. }

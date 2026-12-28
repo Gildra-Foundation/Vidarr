@@ -41,9 +41,12 @@ impl TickLaw {
     pub fn new(model: &Model, state: State, action: Option<Action>, effects: &[Effect; 4]) -> Self {
         let q = model.lightning[usize::from(state.enrage > 0)].avatar_chance;
         let refresh = matches!(action, Some(Action::Bloodthirst | Action::Bloodbath));
-        let (end, bonus) = model
-            .blood
-            .periodic(state.blood, refresh, |ms| model.elapsed(ms));
+        let (end, bonus) = model.blood.periodic_thirds(
+            state.blood,
+            refresh,
+            model.strikes.gcd_us,
+            model.strikes.gcd_ms,
+        );
         // A newly triggered four-second buff spans the whole parent GCD.
         // Marginalize Power and the other successors only for this tick.
         // The next state still comes from the original joint law.
@@ -60,7 +63,7 @@ impl TickLaw {
         Self {
             outcomes,
             avatar: u64::from(state.storm.0),
-            borne: (3 * end, bonus),
+            borne: (end, bonus),
         }
     }
 
