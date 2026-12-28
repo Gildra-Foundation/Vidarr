@@ -25,9 +25,18 @@ def forecasts(health):
         if not row["storm_surge"]:
             continue
         for enabled in (0, 1):
+            bolts = row["blast_lightning_per_s"]
+            if enabled:
+                bolts = (0.325 + row["flashing_skies"]) * row[
+                    "blast_per_s"
+                ] + 0.0975 / 91
             result.append(
                 dict(
                     row,
+                    blast_lightning_per_s=bolts,
+                    lightning_per_s=row["lightning_per_s"]
+                    - row["blast_lightning_per_s"]
+                    + bolts,
                     avatar_per_s=round(1 / 91, 9),
                     avatar_uptime=round((20 + 2 * enabled) / 91, 9),
                     recklessness_uptime=round(12 / 91, 9),
@@ -165,6 +174,14 @@ class Capacitance(unittest.TestCase):
                 1,
                 dict(
                     avatar_extensions_per_s=0.05, avatar_uptime=round(20 / 91 + 0.1, 9)
+                ),
+            ),
+            # Internally consistent uptime and count, but inconsistent
+            # with the probability of a bolt from Thunder Blast.
+            (
+                1,
+                dict(
+                    avatar_extensions_per_s=0.01, avatar_uptime=round(20 / 91 + 0.02, 9)
                 ),
             ),
             (1, dict(avatar_extensions_per_s=-0.01)),

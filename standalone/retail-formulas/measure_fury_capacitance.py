@@ -21,6 +21,19 @@ def check_predictions(frozen):
         base.check(
             row, storm_surge="1", recklessness="1", avatar="1", thunder_blast="1"
         )
+        if int(row["capacitance"]):
+            # One random roll per parent, p=25% with Gathering Clouds
+            # (+30%). Avatar adds another 30% to that chance. A guaranteed
+            # Flashing Skies bolt is separate. Recover the coupled rate
+            # of Blasts under Avatar independently of the uptime identity.
+            casts = float(row["blast_per_s"])
+            extra = float(row["avatar_extensions_per_s"])
+            chance = 0.25 * 1.30
+            bolts = (chance + 1 - choice) * casts + chance * 0.30 * extra
+            require(
+                abs(float(row["blast_lightning_per_s"]) - bolts) <= 1.17e-9,
+                f"{health} {profile} Blast lightning and Avatar extensions",
+            )
         # Use each row's actual extended uptime for the recharge budget.
         surge.check_predictions({(health, profile, branch, choice, 1): row})
 
