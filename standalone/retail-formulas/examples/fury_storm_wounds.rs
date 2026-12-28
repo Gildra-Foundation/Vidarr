@@ -1,6 +1,7 @@
 //! Compare the actual Thane lists with and without Deep Wounds.
 //! Arguments: lattice|compact|extended, 100|15, then matrix or
 //! sample WORKERS SEED GROUPS WARMUP BLOCKS BINS (0 = Five/1).
+//! adaptive takes the same pilot arguments plus TARGET_SE_PP MIN MAX.
 #[path = "support/elkardia.rs"]
 mod elkardia;
 use elkardia::{control, entries, GEAR, MAIN, OFF};
@@ -10,7 +11,7 @@ use retail_formulas::{
         analytical::Failure,
         priority::Branch,
         rotation::{
-            hybrid::{Budget, Storm},
+            hybrid::{Budget, Precision, Storm},
             Grid, Resolution, Target,
         },
     },
@@ -99,12 +100,17 @@ fn main() {
                 );
             }
         }
-        Some("sample") => {
+        Some(mode @ ("sample" | "adaptive")) => {
             let workers = args.next().unwrap().parse().unwrap();
             let seed = args.next().unwrap().parse().unwrap();
             let [batches, warmup, cycles] =
                 std::array::from_fn(|_| args.next().unwrap().parse().unwrap());
             let bins: u8 = args.next().unwrap().parse().unwrap();
+            let goal = (mode == "adaptive").then(|| Precision {
+                target_se_pp: args.next().unwrap().parse().unwrap(),
+                min_batches: args.next().unwrap().parse().unwrap(),
+                max_batches: args.next().unwrap().parse().unwrap(),
+            });
             assert!(args.next().is_none());
             let resolution = if bins == 0 {
                 Grid::Five.into()
@@ -119,18 +125,30 @@ fn main() {
                     .prepare_hybrid_storm("blood_elf", &gear, true, weapons, target, resolution)
                     .unwrap()
             });
-            let (rows, gains) = Storm::compare(
-                &models,
-                Budget {
-                    seed,
-                    batches,
-                    warmup,
-                    cycles,
-                },
-                workers,
-            )
-            .unwrap();
-            println!("{header},carry_per_s,se,wounds_se,execute_se,rb_se,rampage_se,gain_se_pp,unpaired_se_pp,steps,seed,groups,warmup,blocks,bins");
+            let pilot = Budget {
+                seed,
+                batches,
+                warmup,
+                cycles,
+            };
+            let (rows, gains, budget, suffix) = if let Some(goal) = goal {
+                let r = Storm::compare_adaptive(&models, pilot, goal, workers).unwrap();
+                let suffix = format!(
+                    "{seed},{batches},{},{},{},{},{},{}",
+                    r.pilot_gains[0].percent,
+                    r.pilot_gains[0].standard_error_pp,
+                    goal.target_se_pp,
+                    goal.min_batches,
+                    goal.max_batches,
+                    r.met
+                );
+                (r.estimates, r.gains, r.confirmation, suffix)
+            } else {
+                let (rows, gains) = Storm::compare(&models, pilot, workers).unwrap();
+                (rows, gains, pilot, ",,,,,,,".to_owned())
+            };
+            let Budget { seed, batches, .. } = budget;
+            println!("{header},carry_per_s,se,wounds_se,execute_se,rb_se,rampage_se,gain_se_pp,unpaired_se_pp,steps,seed,groups,warmup,blocks,bins,pilot_seed,pilot_groups,pilot_gain_pct,pilot_se_pp,target_se_pp,minimum,maximum,met");
             for (i, r) in rows.into_iter().enumerate() {
                 let (gain, se, independent) = if i == 0 {
                     (0., 0., 0.)
@@ -141,9 +159,9 @@ fn main() {
                         gains[0].unpaired_error_pp,
                     )
                 };
-                println!("{name},{health},{i},{},{gain},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{se},{independent},{},{seed},{batches},{warmup},{cycles},{bins}",r.dps,r.wounds_dps,r.wounds_ticks_per_second,r.wounds_effective_ticks_per_second,r.wounds_uptime,r.execute_per_second,r.raging_blow_per_second,r.rampage_per_second,r.lightning_dps,r.avatar_uptime,r.power_procs_per_second,r.wounds_carry_per_second,r.standard_error,r.wounds_standard_error,r.execute_standard_error,r.raging_blow_standard_error,r.rampage_standard_error,r.steps);
+                println!("{name},{health},{i},{},{gain},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{se},{independent},{},{seed},{batches},{warmup},{cycles},{bins},{suffix}",r.dps,r.wounds_dps,r.wounds_ticks_per_second,r.wounds_effective_ticks_per_second,r.wounds_uptime,r.execute_per_second,r.raging_blow_per_second,r.rampage_per_second,r.lightning_dps,r.avatar_uptime,r.power_procs_per_second,r.wounds_carry_per_second,r.standard_error,r.wounds_standard_error,r.execute_standard_error,r.raging_blow_standard_error,r.rampage_standard_error,r.steps);
             }
         }
-        _ => panic!("expected matrix or sample"),
+        _ => panic!("expected matrix, sample or adaptive"),
     }
 }
