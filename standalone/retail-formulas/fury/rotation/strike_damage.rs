@@ -1,12 +1,45 @@
-//! Reuse one stationary solution across damage-only talent choices.
+//! Delayed hit valuation and damage-only talent comparisons.
+//!
+//! The latter reuse one stationary solution across damage-only talent choices.
 //! For every affected source we require the *same* damage ratio in
 //! every local state, including both sides of an Enrage boundary and
 //! each Whirlwind hit. A changed hit rate, proc, cost, cooldown or
 //! non-uniform ratio must not be evaluated through this API.
 use super::{
-    Branch, CriticalDamage, Error, Failure, Fury, ItemStats, Resolution, RotationRates, Target,
-    ThunderState, Weapon, WhirlwindState,
+    storm, Action, Branch, CriticalDamage, Effect, Error, Failure, Fury, ItemStats, Model,
+    Resolution, RotationRates, State, Target, ThunderState, Weapon, WhirlwindState,
 };
+
+impl<'a> storm::Reck<'a> {
+    /// Each aura is gone at its deadline. Both deadlines and the impact
+    /// offset are in thirds of a microsecond, including after idle waits.
+    #[inline]
+    pub(super) fn at(&self, avatar_left: u64, offset: u64) -> &'a Model {
+        match (offset < self.left, offset < avatar_left) {
+            (true, true) => self.both,
+            (true, false) => self.down,
+            (false, true) => self.up,
+            (false, false) => self.plain,
+        }
+    }
+}
+
+impl Model {
+    pub(super) fn effects_during_recklessness(
+        &self,
+        s: State,
+        action: Option<Action>,
+        reck: storm::Reck<'_>,
+    ) -> Result<[Effect; 4], Failure> {
+        // Only Rampage and Whirlwind query delayed terms. Neither can
+        // trigger Lightning. Execute resolves both hands before its bolt
+        // and the subsequent background Avatar (M70:4534–4575,2386–2390).
+        // Immediate effects therefore keep the original parent table.
+        self.effects_at(s, action, |delay_us| {
+            reck.at(u64::from(s.storm.0), 3 * delay_us)
+        })
+    }
+}
 
 #[derive(Clone, Copy, Default)]
 pub struct StrikeBonuses {
@@ -170,6 +203,117 @@ impl StrikeDamage {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn delayed_hits_value_both_orders_of_expiry_and_exact_ties() {
+        use super::super::Grid;
+        use crate::armor::Armor;
+        let build = Fury::new(&[
+            (112261, 1),
+            (112265, 1),
+            (112277, 1),
+            (112281, 1),
+            (112285, 1),
+            (117400, 1),
+        ])
+        .unwrap();
+        let weapon = Weapon {
+            min: 300.,
+            max: 420.,
+            speed: 3.6,
+            dps: 100.,
+        };
+        let prepare = build
+            .model_factory(
+                Branch::Thane,
+                "pandaren",
+                &[],
+                false,
+                [&weapon; 2],
+                Target {
+                    health_pct: 15.,
+                    armor: Armor::RAID_90,
+                },
+                Grid::Five.into(),
+                None,
+            )
+            .unwrap();
+        let plain = prepare(false, false, 0).unwrap();
+        let down = prepare(true, false, 0).unwrap();
+        let up = prepare(false, true, 0).unwrap();
+        let both = prepare(true, true, 0).unwrap();
+        let cut = 3 * both.rampage_delay[1];
+        assert!(cut > 0 && cut + 1 < 3 * both.rampage_delay[2]);
+        let window = storm::Reck {
+            left: cut,
+            down: &down,
+            up: &up,
+            both: &both,
+            plain: &plain,
+        };
+        for (r, a, second) in [
+            (cut + 1, cut, &down),
+            (cut, cut + 1, &up),
+            (cut, cut, &plain),
+            (cut + 1, cut + 1, &both),
+        ] {
+            let state = State {
+                storm: storm::Reserve(a as u32),
+                ..State::default()
+            };
+            let effects = both
+                .effects_during_recklessness(
+                    state,
+                    Some(Action::Rampage),
+                    storm::Reck { left: r, ..window },
+                )
+                .unwrap();
+            let expected = both.rampage.damage[0]
+                + second.rampage.damage[1]
+                + plain.rampage.damage[2]
+                + plain.rampage.damage[3];
+            for effect in effects.iter().filter(|e| e.probability > 0.) {
+                assert_eq!(effect.damage, expected);
+                assert_eq!(effect.bolts, 0);
+            }
+        }
+
+        // Whirlwind hits in pairs. Enrage falls off at the middle pair,
+        // Recklessness just after it, and Avatar exactly at the last pair.
+        let [_, _, middle, _, last, _] = both.ww_delay;
+        let state = State {
+            enrage: middle,
+            storm: storm::Reserve((3 * last) as u32),
+            ..State::default()
+        };
+        let hits = both
+            .effects_during_recklessness(
+                state,
+                Some(Action::Whirlwind),
+                storm::Reck {
+                    left: 3 * middle + 1,
+                    ..window
+                },
+            )
+            .unwrap();
+        let expected: f64 = both.whirlwind[1].damage[..2]
+            .iter()
+            .chain(&both.whirlwind[0].damage[2..4])
+            .chain(&plain.whirlwind[0].damage[4..])
+            .sum();
+        assert_eq!(hits[0].damage, expected);
+        assert_eq!(hits[0].bolts, 0);
+
+        let effects = down
+            .effects_during_recklessness(State::default(), Some(Action::Execute), window)
+            .unwrap();
+        let bolt = effects
+            .iter()
+            .find(|e| e.bolts == 1 && e.probability > 0.)
+            .unwrap();
+        assert_eq!(bolt.damage, down.execute.unwrap()[0].expected_damage());
+        assert_eq!(bolt.lightning_damage, down.lightning[0].damage);
+    }
+
     #[test]
     fn inconsistent_local_rewards_are_rejected() {
         assert_eq!(factor([(0., 0.), (2., 3.), (4., 6.)]), Ok(1.5));
