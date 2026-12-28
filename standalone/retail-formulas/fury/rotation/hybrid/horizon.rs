@@ -225,7 +225,10 @@ impl Horizon {
     /// Change the time assumptions of a prepared variable-speed Slayer.
     /// No precomputed stat or damage terms depend on these clock choices.
     pub fn set_slayer_timing(&mut self, timing: SlayerTiming) -> Result<(), Failure> {
-        self.variable.as_mut().ok_or(Error::Entry)?.timing = timing;
+        self.variable
+            .as_mut()
+            .ok_or(Error::Entry)?
+            .configure(timing)?;
         Ok(())
     }
 

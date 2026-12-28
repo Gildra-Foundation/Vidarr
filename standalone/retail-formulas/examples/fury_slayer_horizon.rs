@@ -1,4 +1,4 @@
-//! MID1|MID2 exact|fixed|charge DURATION_US BUDGET SEED WORKERS [blade|unhinged|haste]
+//! MID1|MID2 exact|fixed|charge DURATION_US BUDGET SEED WORKERS [blade|unhinged|haste] [ms|queue|ms-queue|response|berserk|async]
 //! For exact, supply a state cap and seed 0. Otherwise supply a sample count.
 //! Exact and fixed use one Slayer build and a 50 ms off-hand delay.
 //! Charge pairs controls against the base over the full delay distribution.
@@ -269,6 +269,24 @@ mod tests {
                 sample.standard_error
             );
         }
+    }
+
+    #[test]
+    fn timing_is_part_of_the_sharing_key_and_is_reversible() {
+        use retail_formulas::fury::rotation::hybrid::SlayerTiming;
+        let p = mid::speed_profile(1);
+        let mut models =
+            Horizon::prepare_slayer_variable_pull(&[p.candidate(); 2], FIXED, 1).unwrap();
+        let run = |m: &[Horizon], n| Horizon::compare(m, 25_000_000, 50141, 128, n).unwrap().0;
+        let ideal = run(&models[..1], 1);
+        models[1].set_slayer_timing(SlayerTiming::M70).unwrap();
+        let corrected = run(&models[1..], 1);
+        assert_ne!(ideal, corrected);
+        assert_eq!(run(&models, 4), [ideal[0], corrected[0]]);
+        models[1]
+            .set_slayer_timing(SlayerTiming::default())
+            .unwrap();
+        assert_eq!(run(&models, 2), [ideal[0]; 2]);
     }
 
     #[test]

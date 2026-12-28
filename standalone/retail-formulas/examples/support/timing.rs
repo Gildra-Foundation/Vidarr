@@ -12,15 +12,20 @@ pub fn apply(models: &mut [Horizon], name: Option<&str>) {
             t.whole_ms = true;
             t.queue_ms = 250;
         }
-        "response" => {
+        "async" => t = SlayerTiming::M70,
+        "response" | "berserk" => {
             t = SlayerTiming {
-                whole_ms: true,
-                queue_ms: 250,
-                lag_ms: 5,
-                poll_ms: 100,
+                berserk_ms: if name == "response" {
+                    0
+                } else {
+                    SlayerTiming::M70.berserk_ms
+                },
+                executioner_ms: 0,
+                frenzy_ms: 0,
+                ..SlayerTiming::M70
             }
         }
-        _ => panic!("expected ms, queue, ms-queue or response"),
+        _ => panic!("expected ms, queue, ms-queue, response, berserk or async"),
     }
     for m in models {
         m.set_slayer_timing(t).unwrap();

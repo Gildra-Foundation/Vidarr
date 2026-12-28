@@ -50,6 +50,7 @@ struct Point {
     tail: u64,
     queued: Option<Action>,
     last_charge: bool,
+    frenzy_pending: u64,
     hands: [u64; 2],
     speed: haste::Timers,
     auras: auras::Timers,
@@ -109,6 +110,13 @@ impl Reward {
 }
 
 impl Law {
+    pub fn configure(&mut self, timing: SlayerTiming) -> Result<(), Error> {
+        self.auras
+            .delays(timing.berserk_ms, timing.executioner_ms)?;
+        self.timing = timing;
+        Ok(())
+    }
+
     pub fn new(
         c: &Candidate<'_>,
         phase: &Storm,
@@ -491,6 +499,30 @@ mod tests {
             v.decide(&mut x, &mut Reward::default()).unwrap().0,
             Some(Action::Rampage)
         );
+    }
+
+    #[test]
+    fn frenzy_waits_past_the_fourth_rampage_contact() {
+        let mut h = model(&[112275]);
+        h.set_slayer_timing(SlayerTiming::M70).unwrap();
+        let law = h.variable.as_ref().unwrap();
+        for (us, expected) in [(899_999, 0), (900_000, 0), (929_999, 0), (930_000, 1)] {
+            let v = law.view(&h, Health::new(us).unwrap()).unwrap();
+            let mut x = Point {
+                hands: [5_000_000; 2],
+                ..Point::default()
+            };
+            x.s.rage = v.model(&x).cost;
+            let mut mass = 0.;
+            v.row(x, &mut None, |y, p, r| {
+                assert_eq!(r.rampages, 1.);
+                assert_eq!(y.speed.buffs().frenzy, expected);
+                mass += p;
+                Ok(())
+            })
+            .unwrap();
+            assert!((mass - 1.).abs() < 1e-10);
+        }
     }
 
     #[test]

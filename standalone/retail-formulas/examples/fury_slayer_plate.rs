@@ -1,6 +1,6 @@
 //! Frozen M70 single-target controls. Both sets of plate use the same
 //! MID1 Pandaren, with static contributions only, no set bonuses or runes.
-//! Usage: fury_slayer_plate [workers] [ms|queue|ms-queue|response]. No result files are inputs.
+//! Usage: fury_slayer_plate [workers] [ms|queue|ms-queue|response|berserk|async]. No result files are inputs.
 #[allow(dead_code)]
 #[path = "support/mid.rs"]
 mod mid;

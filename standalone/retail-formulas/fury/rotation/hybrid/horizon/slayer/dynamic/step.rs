@@ -177,7 +177,15 @@ impl View<'_> {
         r.slayer += chance * strike.damage * scale;
         r.slayer_hits += chance;
         if execute {
-            r.executioner += t.execute.expected_bonus(up, x.auras.executioner(), chance) * scale;
+            let immediate = if self.law.timing.executioner_ms == 0 {
+                chance
+            } else {
+                0.
+            };
+            r.executioner += t
+                .execute
+                .expected_bonus(up, x.auras.executioner(), immediate)
+                * scale;
         }
         for (i, p) in weights([1. - chance, chance], draw).into_iter().enumerate() {
             if p == 0. {

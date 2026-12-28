@@ -1,4 +1,4 @@
-//! MID1|MID2 SEED WORKERS NEW_DIR [reference|full|refine] [unhinged|haste]
+//! MID1|MID2 SEED WORKERS NEW_DIR [reference|full|refine] [unhinged|haste] [ms|queue|ms-queue|response|berserk|async]
 //! With neither stage argument, persist the shortlist before rechecking it.
 //! The separate reference command never opens the earlier prediction.
 #[allow(dead_code)]

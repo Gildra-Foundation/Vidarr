@@ -104,10 +104,16 @@ impl View<'_> {
                                 * m.rampage.damage[2..].iter().sum::<f64>(),
                         );
                         let speed = self.law.speed(x);
-                        self.law
-                            .speed
-                            .grant(&mut x.speed, Trigger::FourthRampageHit)?;
-                        self.law.rescale(x, speed)?;
+                        if self.law.speed.frenzy_max > 0 {
+                            // At least one GCD separates consecutive fourth hits.
+                            x.frenzy_pending = u64::from(self.law.timing.frenzy_ms) * 3000;
+                            if x.frenzy_pending == 0 {
+                                self.law
+                                    .speed
+                                    .grant(&mut x.speed, Trigger::FourthRampageHit)?;
+                                self.law.rescale(x, speed)?;
+                            }
+                        }
                         return self
                             .dominance(lane, 1, false, draw, |l, _, d| self.sweep(b, l, d, emit));
                     }
@@ -156,6 +162,7 @@ impl View<'_> {
             let change = [
                 x.auras.next_change().unwrap_or(0),
                 x.speed.next_change().unwrap_or(0),
+                x.frenzy_pending,
                 x.s.enrage_thirds(),
                 x.reck,
                 x.spin.target_left,
@@ -314,6 +321,14 @@ impl View<'_> {
         x.sd.advance(dt);
         x.auras.advance(&self.law.auras, dt)?;
         x.speed.advance(dt);
+        if x.frenzy_pending > 0 {
+            x.frenzy_pending -= dt;
+            if x.frenzy_pending == 0 {
+                self.law
+                    .speed
+                    .grant(&mut x.speed, Trigger::FourthRampageHit)?;
+            }
+        }
         self.law.rescale(x, speed)
     }
 }
