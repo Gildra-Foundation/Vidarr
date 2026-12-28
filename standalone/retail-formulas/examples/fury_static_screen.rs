@@ -1,6 +1,6 @@
 //! Two disjoint plate slots with no other effects or uniqueness constraints.
 //! Use only validated offers from extract_fury_static.py, one realm at a time.
-//! static|pick|full MARKET BUDGET_COPPER WORKERS [SEED GROUPS BATCH_SIZE]
+//! static|curve|pick|full MARKET BUDGET_COPPER WORKERS [SEED GROUPS BATCH_SIZE]
 #[path = "support/thane.rs"]
 mod thane;
 
@@ -122,7 +122,7 @@ fn combinations(slots: &[Vec<Offer>; 2], budget: u64) -> (usize, Vec<(Cart, [Ite
 fn main() -> io::Result<()> {
     let mut args = std::env::args().skip(1);
     let mode = args.next().unwrap();
-    assert!(matches!(mode.as_str(), "static" | "pick" | "full"));
+    assert!(matches!(mode.as_str(), "static" | "curve" | "pick" | "full"));
     let data = std::fs::read_to_string(args.next().unwrap())?;
     let budget = args.next().unwrap().parse().unwrap();
     let workers: usize = args.next().unwrap().parse().unwrap();
@@ -148,7 +148,11 @@ fn main() -> io::Result<()> {
     if mode != "full" {
         let scores = Candidate::static_priorities(&inputs, workers).unwrap();
         ids.sort_unstable_by(|&a, &b| scores[b].total_cmp(&scores[a]).then(a.cmp(&b)));
-        ids.truncate(N);
+        // A lower budget only removes a suffix in cart order. Persisting
+        // all priorities lets an offline audit test every such cutoff.
+        if mode != "curve" {
+            ids.truncate(N);
+        }
         for (i, &id) in ids.iter().enumerate() {
             let cart = carts[id].0;
             writeln!(
@@ -163,7 +167,7 @@ fn main() -> io::Result<()> {
         }
         // Persist the five predictions before preparing even one rotation.
         out.flush()?;
-        if mode == "static" {
+        if mode == "static" || mode == "curve" {
             assert!(args.next().is_none());
             return Ok(());
         }
