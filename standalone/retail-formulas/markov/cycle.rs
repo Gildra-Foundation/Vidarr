@@ -9,6 +9,8 @@
 //! needed, even for long powers. No trajectory, encounter length, or
 //! independence assumption at changes of band enters these equations.
 mod compile;
+#[cfg(test)]
+mod conditional_tests;
 mod observed;
 mod support;
 use super::{
@@ -45,6 +47,8 @@ struct Kernel {
 struct Product<const N: usize> {
     factors: Vec<Kernel>,
     support: Vec<Support>,
+    // Empty for the ordinary fixed-band product, which indexes rows by state.
+    schedule: Vec<Vec<u32>>,
     rewards: Vec<(f64, [f64; N])>,
     delays: usize,
     links: usize,
@@ -56,26 +60,36 @@ impl<const N: usize> Product<N> {
         &self.factors[row.owner as usize].edges[row.start as usize..row.end as usize]
     }
 
+    #[inline]
+    fn indices(&self, degree: usize) -> impl Iterator<Item = (usize, usize)> + '_ {
+        let map = self.schedule.get(degree);
+        self.support[degree]
+            .indices()
+            .enumerate()
+            .map(move |(j, i)| (i, map.map_or(i, |v| v[j] as usize)))
+    }
+
     // Contract the product with an entire probability vector. For reward
     // evaluation accumulate the geometric sum of the decision blocks first.
     fn apply(&self, x: &[f64], mut totals: Option<&mut [f64]>) -> Vec<f64> {
         let n = x.len();
         let mut coeff = vec![vec![0.; n]; self.delays + 1];
         coeff[0].copy_from_slice(x);
-        let mut visits = vec![0.; n];
+        let mut visits = Vec::<f64>::new();
         for k in &self.factors {
             if totals.is_some() {
+                visits.resize(k.rows.len(), 0.);
                 visits.fill(0.);
             }
             for degree in k.degrees.clone() {
                 let (front, rest) = coeff.split_first_mut().unwrap();
-                for i in self.support[degree].indices() {
+                for (i, slot) in self.indices(degree) {
                     let mass = std::mem::take(&mut front[i]);
                     if mass != 0. {
                         if totals.is_some() {
-                            visits[i] += mass;
+                            visits[slot] += mass;
                         }
-                        let row = &k.rows[i];
+                        let row = &k.rows[slot];
                         let dest = &mut rest[row.delay as usize - 1];
                         for &(j, p) in self.edges(row) {
                             dest[j as usize] += mass * p;
@@ -130,8 +144,8 @@ impl<const N: usize> Product<N> {
                 for degree in k.degrees.clone().rev() {
                     coeff.rotate_right(1);
                     let (front, rest) = coeff.split_first_mut().unwrap();
-                    for i in self.support[degree].indices() {
-                        let row = &k.rows[i];
+                    for (i, slot) in self.indices(degree) {
+                        let row = &k.rows[slot];
                         let dest = &rest[row.delay as usize - 1];
                         front[i] = self.edges(row).iter().any(|&(j, _)| dest[j as usize]);
                     }
@@ -290,6 +304,42 @@ pub(crate) fn balance<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usi
         mass,
         states,
         modes: bands.iter().map(|b| b.mode).collect(),
+        product,
+    })
+}
+
+/// State-dependent mode selection for a finite product of delay matrices.
+/// The coefficient index is measured in units of unit_us / divisor.
+/// The mode must contain every aspect of that index used by the row law.
+/// Neither time nor a sampled path is added to the stationary state.
+pub(crate) fn conditional<S: Eq + Hash + Copy, M: Eq + Copy, E: From<Error>, const N: usize>(
+    origins: &[S],
+    count: usize,
+    unit_us: u64,
+    divisor: u64,
+    max_delay: usize,
+    mode: impl Fn(S, usize) -> M,
+    law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
+) -> Result<Balance<S, M, N>, E> {
+    if origins.is_empty()
+        || count == 0
+        || count > MAX_STATES
+        || divisor == 0
+        || unit_us < divisor
+        || max_delay == 0
+        || max_delay > 256
+    {
+        return Err(Error::InvalidLaw.into());
+    }
+    let (states, product, modes) =
+        compile::conditional(origins, count, unit_us, divisor, max_delay, mode, law)?;
+    let (rates, seconds, mass) = product.balance(states.len())?;
+    Ok(Balance {
+        rates,
+        seconds,
+        mass,
+        states,
+        modes,
         product,
     })
 }

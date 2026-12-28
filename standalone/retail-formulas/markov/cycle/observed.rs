@@ -16,19 +16,28 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         reset: L,
         mut row: impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
     ) -> Result<[f64; K], E> {
-        let n = self.mass.len();
+        // A mark cannot create new destinations. Pack every column
+        // using exactly the structural support of its target degree.
+        let support = &self.product.support;
+        let ranks: Vec<_> = support.iter().map(|s| s.ranks()).collect();
+        let initial: Vec<_> = support[0].indices().map(|i| self.mass[i]).collect();
+        let mut cells = initial.len();
         let mut blocks = vec![BTreeMap::new(); self.product.delays + 1];
-        blocks[0].insert(reset, self.mass.clone());
-        let mut cells = n;
+        blocks[0].insert(reset, initial);
         let mut sums = [0.; K];
-        for (k, &mode) in self.product.factors.iter().zip(&self.modes) {
+        for (index, k) in self.product.factors.iter().enumerate() {
             for degree in k.degrees.clone() {
                 let (front, rest) = blocks.split_first_mut().unwrap();
                 for (mark, source) in std::mem::take(front) {
-                    for i in self.product.support[degree].indices() {
-                        let p = source[i];
-                        let r = &k.rows[i];
+                    for (pos, (i, slot)) in self.product.indices(degree).enumerate() {
+                        let p = source[pos];
+                        let r = &k.rows[slot];
                         if p > 0. {
+                            let mode = self.modes[if self.product.schedule.is_empty() {
+                                index
+                            } else {
+                                slot
+                            }];
                             let (next, reward) = row(
                                 self.states[i],
                                 mode,
@@ -39,27 +48,30 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                             for (v, w) in sums.iter_mut().zip(reward) {
                                 *v += p * w;
                             }
+                            // An overshoot returns to degree zero, even
+                            // if the row would skip several coefficients.
+                            let target = ranks.get(degree + r.delay as usize).unwrap_or(&ranks[0]);
                             let dest = match rest[r.delay as usize - 1].entry(next) {
                                 Entry::Occupied(e) => e.into_mut(),
                                 Entry::Vacant(e) => {
-                                    cells += n;
+                                    cells += target.len;
                                     if cells > MAX_LINKS {
                                         return Err(Error::TooManyStates.into());
                                     }
-                                    e.insert(vec![0.; n])
+                                    e.insert(vec![0.; target.len])
                                 }
                             };
                             for &(j, prob) in self.product.edges(r) {
-                                dest[j as usize] += p * prob;
+                                dest[target.index(j)] += p * prob;
                             }
                         }
                     }
-                    cells -= n;
+                    cells -= source.len();
                 }
                 blocks.rotate_left(1);
             }
         }
-        let mut flow = vec![0.; n];
+        let mut flow = vec![0.; ranks[0].len];
         for block in blocks {
             for (mark, column) in block {
                 if mark != reset {
@@ -72,7 +84,7 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         }
         let residual: f64 = flow
             .iter()
-            .zip(&self.mass)
+            .zip(support[0].indices().map(|i| self.mass[i]))
             .map(|(x, y)| (x - y).abs())
             .sum();
         if !residual.is_finite() || residual > 1e-10 {

@@ -101,14 +101,12 @@ impl<S: Eq + Hash + Copy, const N: usize> Builder<S, N> {
     }
 }
 
-pub(super) fn product<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usize>(
+fn builder<S: Eq + Hash + Copy, E: From<Error>, const N: usize>(
     origins: &[S],
-    bands: &[Band<M>],
     unit_us: u64,
     divisor: u64,
     max_delay: usize,
-    mut law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
-) -> Result<(Vec<S>, Product<N>), E> {
+) -> Result<Builder<S, N>, E> {
     let mut graph = Builder {
         ids: HashMap::default(),
         states: Vec::new(),
@@ -129,19 +127,17 @@ pub(super) fn product<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usi
             return Err(Error::TooManyStates.into());
         }
     }
-    let mut count = 0usize;
-    for b in bands {
-        let start = count;
-        count = count
-            .checked_add(b.power)
-            .filter(|&n| n <= MAX_STATES)
-            .ok_or(Error::TooManyStates)?;
-        graph.factors.push(Kernel {
-            degrees: start..count,
-            rows: Vec::new(),
-            edges: Vec::new(),
-        });
-    }
+    Ok(graph)
+}
+
+// Both fixed factors and state-dependent mode selection use exactly
+// the same positive support and the same renewal cut.
+fn closure<S: Eq + Hash + Copy, E: From<Error>, const N: usize>(
+    mut graph: Builder<S, N>,
+    count: usize,
+    mut select: impl FnMut(&mut Builder<S, N>, u32, usize, usize) -> Result<Row, E>,
+) -> Result<(Vec<S>, Product<N>), E> {
+    let max_delay = graph.max_delay;
     let mut support = vec![Support::default(); count];
     let mut words = 0;
     let mut frontier = vec![Vec::<u32>::new(); max_delay + 1];
@@ -154,11 +150,11 @@ pub(super) fn product<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usi
     }
     let mut next = Vec::new();
     while !frontier[0].is_empty() {
-        for (owner, b) in bands.iter().enumerate() {
+        for owner in 0..graph.factors.len() {
             for degree in graph.factors[owner].degrees.clone() {
                 let (source, later) = frontier.split_first_mut().unwrap();
                 for id in source.drain(..) {
-                    let row = graph.get(id as usize, owner, b, &mut law)?;
+                    let row = select(&mut graph, id, owner, degree)?;
                     let delay = row.delay as usize;
                     let (mask, dest) = if degree + delay < count {
                         (&mut support[degree + delay], &mut later[delay - 1])
@@ -183,9 +179,102 @@ pub(super) fn product<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usi
         Product {
             factors: graph.factors,
             support,
+            schedule: Vec::new(),
             rewards: graph.store.values,
             delays: max_delay,
             links: graph.links,
         },
     ))
+}
+
+pub(super) fn product<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usize>(
+    origins: &[S],
+    bands: &[Band<M>],
+    unit_us: u64,
+    divisor: u64,
+    max_delay: usize,
+    mut law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
+) -> Result<(Vec<S>, Product<N>), E> {
+    let mut graph = builder(origins, unit_us, divisor, max_delay)?;
+    let mut count = 0usize;
+    for b in bands {
+        let start = count;
+        count = count
+            .checked_add(b.power)
+            .filter(|&n| n <= MAX_STATES)
+            .ok_or(Error::TooManyStates)?;
+        graph.factors.push(Kernel {
+            degrees: start..count,
+            rows: Vec::new(),
+            edges: Vec::new(),
+        });
+    }
+    closure(graph, count, |graph, id, owner, _| {
+        graph.get(id as usize, owner, &bands[owner], &mut law)
+    })
+}
+
+// A coefficient may select different modes for different states.
+// Only store row indices on the support. Repeated (state, mode) pairs
+// share the entire distribution and its conditional reward.
+pub(super) fn conditional<S: Eq + Hash + Copy, M: Eq + Copy, E: From<Error>, const N: usize>(
+    origins: &[S],
+    count: usize,
+    unit_us: u64,
+    divisor: u64,
+    max_delay: usize,
+    mode: impl Fn(S, usize) -> M,
+    mut law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
+) -> Result<(Vec<S>, Product<N>, Vec<M>), E> {
+    let mut graph = builder(origins, unit_us, divisor, max_delay)?;
+    graph.factors.push(Kernel {
+        degrees: 0..count,
+        rows: Vec::new(),
+        edges: Vec::new(),
+    });
+    let mut modes = Vec::new();
+    // A state normally appears in only a few modes. Thread those rows
+    // through compact indices rather than hashing large mode records.
+    const NONE: u32 = u32::MAX;
+    let mut heads = Vec::new();
+    let mut prev = Vec::new();
+    let mut order = vec![Vec::<(u32, u32)>::new(); count];
+    let (states, mut product) = closure(graph, count, |g, i, _, d| {
+        g.slots += 1;
+        if g.slots > MAX_LINKS {
+            return Err(E::from(Error::TooManyStates));
+        }
+        let s = g.states[i as usize];
+        let m = mode(s, d);
+        let source = i as usize;
+        if heads.len() <= source {
+            heads.resize(source + 1, NONE);
+        }
+        let mut id = heads[source];
+        while id != NONE && modes[id as usize] != m {
+            id = prev[id as usize];
+        }
+        if id == NONE {
+            let row = g.insert::<E>(0, law(s, m)?)?;
+            g.links += (row.end - row.start) as usize;
+            id = modes.len() as u32;
+            prev.push(heads[source]);
+            heads[source] = id;
+            modes.push(m);
+            g.factors[0].rows.push(row);
+        }
+        order[d].push((i, id));
+        Ok(g.factors[0].rows[id as usize])
+    })?;
+    drop((heads, prev));
+    product.schedule = order
+        .into_iter()
+        .map(|mut v| {
+            // The Boolean closure may rediscover a degree from a different
+            // origin. Match the ascending bit order of Support::indices.
+            v.sort_unstable_by_key(|e| e.0);
+            v.into_iter().map(|e| e.1).collect()
+        })
+        .collect();
+    Ok((states, product, modes))
 }

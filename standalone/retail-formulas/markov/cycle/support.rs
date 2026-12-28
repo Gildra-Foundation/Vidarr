@@ -35,3 +35,60 @@ impl Support {
         })
     }
 }
+
+/// Rank of a reachable state among the bits of a particular degree.
+/// One word prefix per 64 state ids suffices for any number of marks.
+pub(super) struct Ranks<'a> {
+    mask: &'a Support,
+    prefix: Vec<u32>,
+    pub len: usize,
+}
+
+impl Support {
+    pub fn ranks(&self) -> Ranks<'_> {
+        let mut count = 0;
+        let prefix = self
+            .0
+            .iter()
+            .map(|word| {
+                let previous = count;
+                count += word.count_ones();
+                previous
+            })
+            .collect();
+        Ranks {
+            mask: self,
+            prefix,
+            len: count as usize,
+        }
+    }
+}
+
+impl Ranks<'_> {
+    #[inline]
+    pub fn index(&self, id: u32) -> usize {
+        let k = id as usize / 64;
+        let bit = 1u64 << (id % 64);
+        let word = self.mask.0[k];
+        debug_assert_ne!(word & bit, 0);
+        (self.prefix[k] + (word & (bit - 1)).count_ones()) as usize
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn rank_matches_support_iteration_including_empty_words() {
+        let mut mask = Support::default();
+        let mut words = 0;
+        for i in [256, 0, 511, 61, 64, 63, 0, 200, 299, 235] {
+            mask.add(i, &mut words).unwrap();
+        }
+        let ranks = mask.ranks();
+        assert_eq!(ranks.len, 9);
+        for (x, id) in mask.indices().enumerate() {
+            assert_eq!(ranks.index(id as u32), x);
+        }
+    }
+}
