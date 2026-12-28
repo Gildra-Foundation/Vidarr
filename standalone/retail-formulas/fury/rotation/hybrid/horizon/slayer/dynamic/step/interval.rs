@@ -54,13 +54,13 @@ impl View<'_> {
             }
             if lane.pair {
                 lane.pair = false;
-                let t = self.terms(x).blade.as_ref().ok_or(Error::Entry)?;
+                let t = self.terms(x)?.blade.as_ref().ok_or(Error::Entry)?;
                 let speed = self.law.speed(x);
                 // Schedule the next period before Unhinged changes Enrage.
                 let gap = 3 * t.hit[0]
                     .schedule_at(x.spin.demise, speed.attack_haste)?
                     .period_us;
-                if self.slayer.unhinged && x.spin.odd {
+                if self.slayer.ok_or(Error::Entry)?.unhinged && x.spin.odd {
                     let a = if self.model(x).replaced {
                         Action::Bloodbath
                     } else {
@@ -224,9 +224,9 @@ impl View<'_> {
     fn pair(&self, l: &mut Lane, gap: u64) -> Result<(), Failure> {
         let Lane { x, r, .. } = l;
         let hit =
-            self.terms(x).blade.as_ref().ok_or(Error::Entry)?.hit[usize::from(x.s.enrage > 0)];
+            self.terms(x)?.blade.as_ref().ok_or(Error::Entry)?.hit[usize::from(x.s.enrage > 0)];
         let m = self.model(x);
-        let rules = self.slayer.rules;
+        let rules = self.slayer.ok_or(Error::Entry)?.rules;
         let first = hit.damage[0] * self.factor(x);
         x.spin.add(rules, hit.overwhelmed_after);
         let second = hit.damage[1] * self.factor(x)
@@ -266,15 +266,15 @@ impl View<'_> {
         pair: bool,
     ) -> Result<(), Failure> {
         let factor = if pair {
-            let hit = self.terms(x).blade.as_ref().ok_or(Error::Entry)?.hit[0];
-            let rules = self.slayer.rules;
+            let hit = self.terms(x)?.blade.as_ref().ok_or(Error::Entry)?.hit[0];
+            let rules = self.slayer.ok_or(Error::Entry)?.rules;
             1. + rules.per_stack * f64::from((x.spin.target + hit.overwhelmed_after).min(rules.cap))
         } else {
             self.factor(x)
         };
         x.dots.advance(
             self.slayer,
-            self.phases(x),
+            self.model(x),
             x.auras.berserk(),
             x.reck > 0,
             x.s.enrage > 0,

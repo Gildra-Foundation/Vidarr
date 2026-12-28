@@ -81,7 +81,7 @@ struct Spin {
 struct View<'a> {
     h: &'a Horizon,
     law: &'a Law,
-    slayer: &'a Slayer,
+    slayer: Option<&'a Slayer>,
     hp: Health,
     brutal_window: u32,
     alternative: Option<&'a Horizon>,
@@ -228,14 +228,14 @@ impl Law {
     }
 
     fn view<'a>(&'a self, h: &'a Horizon, hp: Health) -> Result<View<'a>, Failure> {
-        let slayer = h.slayer.as_ref().ok_or(Error::Entry)?;
+        let slayer = h.slayer.as_ref();
         Ok(View {
             h,
             law: self,
             slayer,
-            brutal_window: slayer.brutal.thirds,
+            brutal_window: slayer.map_or(0, |s| s.brutal.thirds),
             alternative: None,
-            fierce: slayer.fierce,
+            fierce: slayer.map(|s| s.fierce).unwrap_or_default(),
             hp,
         })
     }
@@ -409,13 +409,14 @@ impl<'a> View<'a> {
             .map_or(&t.phases, |s| s.level(&t.phases, x.auras.berserk()))
     }
     fn model(&self, x: &Point) -> &'a Model {
-        self.phases(x).slayer_model(x.reck > 0)
+        self.phases(x).snapshot(x.reck > 0, x.s.storm.0 > 0)
     }
-    fn terms(&self, x: &Point) -> &'a Terms {
-        &self.slayer.levels[x.level()]
+    fn terms(&self, x: &Point) -> Result<&'a Terms, Failure> {
+        Ok(&self.slayer.ok_or(Error::Entry)?.levels[x.level()])
     }
     fn factor(&self, x: &Point) -> f64 {
-        1. + self.slayer.rules.per_stack * f64::from(x.spin.target)
+        self.slayer
+            .map_or(1., |s| 1. + s.rules.per_stack * f64::from(x.spin.target))
     }
 
     fn initial(&self, _off_us: u64) -> Reward {

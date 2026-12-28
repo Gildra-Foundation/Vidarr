@@ -1,11 +1,11 @@
-//! Slayer periodic rewards in thirds of a microsecond. Advance across a
+//! Fury periodic rewards in thirds of a microsecond. Advance across a
 //! constant stat interval (0, dt]. The caller can split off the last third
 //! when a tick coincides with a change of aura, speed or target debuff.
 use super::super::{Action, Error, Failure, Reward, Slayer};
 use crate::{
     fury::{
         bloodbath::Bleed,
-        rotation::{hybrid::rolling::Rolling, storm::Phases},
+        rotation::{hybrid::rolling::Rolling, Model},
     },
     spell,
 };
@@ -179,27 +179,26 @@ impl Dots {
     // Unhinged. Only the original crit refreshes Gushing Wound.
     pub(super) fn apply(
         &mut self,
-        law: &Slayer,
-        phases: &Phases,
+        law: Option<&Slayer>,
+        model: &Model,
         action: Action,
         blood_crit: bool,
         attack_haste: f64,
         r: &mut Reward,
     ) -> Result<(), Failure> {
-        let base = &law.levels[0];
-        let model = &phases.up;
         match action {
             Action::Bloodthirst | Action::Bloodbath => {
                 if action == Action::Bloodbath {
                     self.bath.apply(model.bleed.ok_or(Error::Entry)?, 0)?;
                 }
-                if let Some(b) = base.gushing.filter(|_| blood_crit) {
+                if let Some(cold) = model.cold.filter(|_| blood_crit) {
+                    let b = cold.bleed;
                     self.gushing.apply(b.duration_us, thirds(b.period_us)?)?;
                     r.gushing_applications += 1.;
                 }
             }
             Action::Whirlwind => {
-                if let Some(b) = base.rend {
+                if let Some(b) = law.and_then(|law| law.levels[0].rend) {
                     self.rend.apply(b.duration_us, rend_period(attack_haste)?)?;
                     r.rend_applications += 1.;
                 }
@@ -232,8 +231,8 @@ impl Dots {
     /// option of sharing transitions between builds with and without Rend.
     pub(super) fn advance(
         &mut self,
-        law: &Slayer,
-        phases: &Phases,
+        law: Option<&Slayer>,
+        model: &Model,
         level: u8,
         reck: bool,
         enraged: bool,
@@ -260,36 +259,33 @@ impl Dots {
         }
         let up = usize::from(enraged);
         let scale = borne * overwhelmed;
-        if bath != 0 || odyn != 0 || weight > 0. {
-            let model = phases.slayer_model(reck);
-            if bath != 0 {
-                r.bath += f64::from(bath) * model.bleed.ok_or(Error::Entry)?.damage[up] * scale;
-            }
-            if odyn != 0 {
-                #[cfg(feature = "slayer-audit")]
-                {
-                    r.audit.odyn_ticks += f64::from(odyn);
-                }
-                r.odyn += f64::from(odyn)
-                    * model.odyn.ok_or(Error::Entry)?.spell.bleed.damage[up]
-                    * scale;
-            }
-            if weight > 0. {
-                r.wounds += weight * model.wounds.ok_or(Error::Entry)?.damage[up] * scale;
-            }
+        if bath != 0 {
+            r.bath += f64::from(bath) * model.bleed.ok_or(Error::Entry)?.damage[up] * scale;
         }
-        if gushing > 0. || rend > 0. {
+        if odyn != 0 {
+            #[cfg(feature = "slayer-audit")]
+            {
+                r.audit.odyn_ticks += f64::from(odyn);
+            }
+            r.odyn +=
+                f64::from(odyn) * model.odyn.ok_or(Error::Entry)?.spell.bleed.damage[up] * scale;
+        }
+        if weight > 0. {
+            r.wounds += weight * model.wounds.ok_or(Error::Entry)?.damage[up] * scale;
+        }
+        if rend > 0. {
             let terms = law
+                .ok_or(Error::Entry)?
                 .levels
                 .get(2 * usize::from(level) + usize::from(reck))
                 .ok_or(Error::Entry)?;
-            if rend > 0. {
-                r.rend += rend * terms.rend.ok_or(Error::Entry)?.damage[up] * scale;
-            }
-            if gushing > 0. {
-                // ColdSteel.bleed already contains the Bloodborne bonus.
-                r.gushing += gushing * terms.gushing.ok_or(Error::Entry)?.damage[up] * overwhelmed;
-            }
+            r.rend += rend * terms.rend.ok_or(Error::Entry)?.damage[up] * scale;
+        }
+        if gushing > 0. {
+            // Use tick-time Avatar, Recklessness and strength. ColdSteel.bleed
+            // already includes Bloodborne for the entire pandemic duration.
+            let bleed = model.cold.ok_or(Error::Entry)?.bleed;
+            r.gushing += gushing * bleed.damage[up] * overwhelmed;
         }
         Ok(())
     }
@@ -297,7 +293,7 @@ impl Dots {
 
 #[cfg(test)]
 mod tests {
-    use super::super::super::tests::{build, model};
+    use super::super::super::tests::{build, candidate, model};
     use super::*;
 
     const SEC: u64 = 3_000_000;
@@ -308,19 +304,19 @@ mod tests {
     #[test]
     fn rend_refresh_preserves_outstanding_interval_and_only_the_next_tick_reads_haste() {
         let m = model(&build(&[137472]));
-        let p = &m.phases[0].phases;
+        let p = m.phases[0].phases.snapshot(false, false);
         let law = m.slayer.as_ref().unwrap();
         let base = law.levels[0].rend.unwrap();
         let mut dots = Dots::default();
         let mut r = Reward::default();
         let advance = |dots: &mut Dots, dt, haste, r: &mut Reward| {
-            dots.advance(law, p, 0, false, false, 1., 1., haste, dt, r)
+            dots.advance(Some(law), p, 0, false, false, 1., 1., haste, dt, r)
                 .unwrap()
         };
-        dots.apply(law, p, Action::Whirlwind, false, 1., &mut r)
+        dots.apply(Some(law), p, Action::Whirlwind, false, 1., &mut r)
             .unwrap();
         advance(&mut dots, 2 * SEC, 1., &mut r);
-        dots.apply(law, p, Action::Whirlwind, false, 0.5, &mut r)
+        dots.apply(Some(law), p, Action::Whirlwind, false, 0.5, &mut r)
             .unwrap();
         assert_eq!(dots.next_tick(), Some(SEC));
         advance(&mut dots, SEC - 1, 0.5, &mut r);
@@ -342,23 +338,45 @@ mod tests {
     #[test]
     fn only_a_crit_refreshes_gushing_and_bloodborne_is_included_once() {
         let m = model(&build(&[112270, 112271, 112281, 119139]));
-        let p = &m.phases[0].phases;
+        let p = m.phases[0].phases.snapshot(true, false);
         let law = m.slayer.as_ref().unwrap();
         let mut dots = Dots::default();
         let mut r = Reward::default();
-        dots.apply(law, p, Action::Bloodthirst, true, 1., &mut r)
+        dots.apply(Some(law), p, Action::Bloodthirst, true, 1., &mut r)
             .unwrap();
-        dots.advance(law, p, 0, true, true, 1.2, 1.04, 0.7, 2 * SEC - 1, &mut r)
-            .unwrap();
+        dots.advance(
+            Some(law),
+            p,
+            0,
+            true,
+            true,
+            1.2,
+            1.04,
+            0.7,
+            2 * SEC - 1,
+            &mut r,
+        )
+        .unwrap();
         let before = dots;
-        dots.apply(law, p, Action::Bloodthirst, false, 1., &mut r)
+        dots.apply(Some(law), p, Action::Bloodthirst, false, 1., &mut r)
             .unwrap();
         assert_eq!(dots, before);
-        dots.apply(law, p, Action::Bloodbath, true, 1., &mut r)
+        dots.apply(Some(law), p, Action::Bloodbath, true, 1., &mut r)
             .unwrap();
         assert_eq!(dots.next_tick(), Some(1));
-        dots.advance(law, p, 0, false, false, 1.2, 1.04, 1., 1, &mut r)
-            .unwrap();
+        dots.advance(
+            Some(law),
+            m.phases[0].phases.snapshot(false, false),
+            0,
+            false,
+            false,
+            1.2,
+            1.04,
+            1.,
+            1,
+            &mut r,
+        )
+        .unwrap();
         close(r.gushing, law.levels[0].gushing.unwrap().damage[0] * 1.04);
         assert_eq!(r.gushing_applications, 2.);
         assert_eq!(r.bath, 0.);
@@ -367,27 +385,78 @@ mod tests {
     }
 
     #[test]
+    fn thane_ticks_use_active_avatar_and_recklessness_without_reapplying_bloodborne() {
+        use crate::fury::{priority::Branch, Fury};
+        let build = Fury::new(&[
+            (112261, 1),
+            (112265, 1),
+            (112277, 1),
+            (117400, 1),
+            (117402, 1),
+            (112281, 1),
+            (112270, 1),
+            (112271, 1),
+            (119139, 1),
+        ])
+        .unwrap();
+        let c = candidate(&build);
+        let prepare = build
+            .model_factory(
+                Branch::Thane,
+                c.race,
+                c.items,
+                c.full_plate,
+                c.weapons,
+                c.target,
+                c.resolution,
+                None,
+            )
+            .unwrap();
+        let cast = prepare(true, false, 0).unwrap();
+        let avatar = prepare(false, true, 0).unwrap();
+        let plain = prepare(false, false, 0).unwrap();
+        let mut r = Reward::default();
+        let mut dots = Dots::default();
+        dots.apply(None, &cast, Action::Bloodbath, true, 1., &mut r)
+            .unwrap();
+        let tick = |model: &Model| model.cold.unwrap().bleed.damage[0];
+        let bath = |model: &Model| model.bleed.unwrap().damage[0] * 1.2;
+        close(tick(&avatar), tick(&plain) * 1.2);
+        assert!(tick(&cast) > tick(&plain));
+        // Avatar covers the Gushing tick at 2s and Bloodbath at 3s.
+        // Ticks at 4s and 6s have neither buff, even on a shared deadline.
+        for (m, dt) in [(&cast, 2 * SEC - 1), (&avatar, SEC + 1), (&plain, 3 * SEC)] {
+            dots.advance(None, m, 0, m.recklessness, false, 1.2, 1., 1., dt, &mut r)
+                .unwrap();
+        }
+        assert_eq!(dots, Dots::default());
+        close(r.gushing, tick(&avatar) + 2. * tick(&plain));
+        close(r.bath, bath(&avatar) + bath(&plain));
+        assert_eq!(r.gushing_applications, 1.);
+        assert_eq!(r.damage, 0.);
+    }
+
+    #[test]
     fn rolling_execute_and_additive_bloodbath_keep_distinct_clocks_during_odyn() {
         let m = model(&build(&[112281, 119139, 112301, 136451, 136735]));
         let law = m.slayer.as_ref().unwrap();
-        let p = &m.phases[0].phases;
+        let p = m.phases[0].phases.snapshot(true, false);
         let mut dots = Dots::default();
         let mut r = Reward::default();
         for action in [Action::Bloodbath, Action::Execute, Action::OdynsFury] {
-            dots.apply(law, p, action, false, 1., &mut r).unwrap();
+            dots.apply(Some(law), p, action, false, 1., &mut r).unwrap();
         }
         let pay = |dots: &mut Dots, dt, r: &mut Reward| {
-            dots.advance(law, p, 0, true, true, 1., 1.05, 0.55, dt, r)
+            dots.advance(Some(law), p, 0, true, true, 1., 1.05, 0.55, dt, r)
                 .unwrap();
         };
         pay(&mut dots, SEC / 2, &mut r);
         for action in [Action::Bloodbath, Action::Execute] {
-            dots.apply(law, p, action, false, 1., &mut r).unwrap();
+            dots.apply(Some(law), p, action, false, 1., &mut r).unwrap();
         }
-        let model = p.slayer_model(true);
-        let wound = 1.05 * model.wounds.unwrap().damage[1];
-        let bath = 1.05 * model.bleed.unwrap().damage[1];
-        let odyn = 1.05 * model.odyn.unwrap().spell.bleed.damage[1];
+        let wound = 1.05 * p.wounds.unwrap().damage[1];
+        let bath = 1.05 * p.bleed.unwrap().damage[1];
+        let odyn = 1.05 * p.odyn.unwrap().spell.bleed.damage[1];
         let mut single = dots;
         let mut whole = Reward::default();
         pay(&mut single, 12 * SEC - SEC / 2, &mut whole);

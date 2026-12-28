@@ -191,12 +191,12 @@ impl View<'_> {
         draw: &mut Option<Ticket>,
         mut visit: impl FnMut(Lane, bool, &mut Option<Ticket>) -> Result<(), Failure>,
     ) -> Result<(), Failure> {
-        if n == 0 {
+        if n == 0 || self.slayer.is_none() {
             return visit(lane, false, draw);
         }
         let Lane { x, r, .. } = &mut lane;
         let up = x.s.enrage > 0;
-        let t = self.terms(x);
+        let t = self.terms(x)?;
         let strike = t.strike[usize::from(up)];
         let chance = if x.auras.ready() {
             strike.chance(x.auras.failures(), n)
@@ -256,14 +256,14 @@ impl View<'_> {
         let mut opportunist = t.opportunist_thirds;
         if blood {
             if lane.x.fierce > 0 {
-                if self.slayer.fierce.thirds > 0 {
+                if self.slayer.ok_or(Error::Entry)?.fierce.thirds > 0 {
                     damage *= 1. + self.fierce.extra;
                 } else {
                     other *= 1. + self.fierce.extra;
                 }
             }
         } else if let Some(h) = self.alternative {
-            let alt = self.phases_for(h, &lane.x).slayer_model(lane.x.reck > 0);
+            let alt = self.phases_for(h, &lane.x).snapshot(lane.x.reck > 0, false);
             opportunist = opportunist.max(alt.strikes.opportunist_thirds);
             if lane.x.s.opportunist > 0 {
                 // This is the only contact where the two direct formulas
@@ -344,7 +344,7 @@ impl View<'_> {
             .advance_fixed(x.s.blood, Some(a), crit, 0, self.h.unit)?;
         x.dots.apply(
             self.slayer,
-            self.phases(x),
+            self.model(x),
             a,
             crit,
             speed.attack_haste,
@@ -364,7 +364,6 @@ impl View<'_> {
         let Lane { x, r, .. } = l;
         let up = usize::from(x.s.enrage > 0);
         let m = self.model(x);
-        let t = self.terms(x);
         let scale = self.direct(x);
         match a {
             Action::Execute => {
@@ -381,10 +380,12 @@ impl View<'_> {
                 if !reset {
                     x.s.execute = self.law.timing.cooldown(e.base_cooldown_ms, speed);
                 }
-                if x.sd.consume() {
+                if x.sd.consume() && self.slayer.is_some() {
+                    let slayer = self.slayer.ok_or(Error::Entry)?;
+                    let t = self.terms(x)?;
                     let k = x.auras.executioner();
-                    let rules = self.slayer.rules;
-                    r.reap += self.slayer.reap(x.auras.berserk(), x.reck > 0, up != 0) * scale;
+                    let rules = slayer.rules;
+                    r.reap += slayer.reap(x.auras.berserk(), x.reck > 0, up != 0) * scale;
                     x.spin
                         .add(rules, k * rules.grants + t.reap.map_or(0, |t| t[0].add));
                     let saved = x.spin.cd.min(rules.reduction * u64::from(k));
@@ -420,7 +421,7 @@ impl View<'_> {
                 }
             }
             Action::Bladestorm => {
-                let hit = t.blade.as_ref().ok_or(Error::Entry)?.hit[0];
+                let hit = self.terms(x)?.blade.as_ref().ok_or(Error::Entry)?.hit[0];
                 x.spin.cd = 3000 * hit.cooldown_ms;
                 x.spin.remaining = 3 * hit
                     .schedule_at(x.spin.demise, speed.attack_haste)?
@@ -431,7 +432,12 @@ impl View<'_> {
                 r.demise_stacks_spent = f64::from(x.spin.demise);
             }
             Action::StormBolt => {
-                let bolt = t.blade.as_ref().and_then(|b| b.bolt).ok_or(Error::Entry)?[up];
+                let bolt = self
+                    .terms(x)?
+                    .blade
+                    .as_ref()
+                    .and_then(|b| b.bolt)
+                    .ok_or(Error::Entry)?[up];
                 x.spin.bolt = 3000 * bolt.cooldown_ms;
                 r.bolt_casts = 1.;
                 if length >= 3 * bolt.travel_us {

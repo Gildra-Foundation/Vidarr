@@ -13,7 +13,7 @@ fn brutal_grants_only_after_the_final_pair() {
         .unwrap()
         .view(&h, Health::new(1_000_000).unwrap())
         .unwrap();
-    assert_eq!(v.slayer.brutal.extra, 0.5);
+    assert_eq!(v.slayer.unwrap().brutal.extra, 0.5);
     for (us, expected) in [(1_000_001, 0), (1_000_000, 30_000_000)] {
         let mut x = Point {
             hands: [9_000_000; 2],

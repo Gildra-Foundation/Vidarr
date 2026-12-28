@@ -1,4 +1,4 @@
-//! Slayer aura deadlines in thirds of a microsecond. They are independent
+//! Fury aura deadlines in thirds of a microsecond. They are independent
 //! of the GCD at the grant and of every later change in attack speed.
 use crate::{
     fury::{rotation::wrath::Wrath, Fury},
@@ -56,16 +56,20 @@ pub(super) struct Rules {
 
 impl Rules {
     pub fn new(build: &Fury) -> Result<Self, Error> {
-        let dominance = build.entry(117411).ok_or(Error::Entry)?;
-        let executioner = Grants::new(
-            445584,
-            dominance.talent().spell,
-            build.executioner_duration_ms()?,
-            EXECUTIONER,
-        )?;
-        if executioner.cap != 5 {
-            return Err(Error::Entry);
-        }
+        let executioner = if let Some(dominance) = build.entry(117411) {
+            let executioner = Grants::new(
+                445584,
+                dominance.talent().spell,
+                build.executioner_duration_ms()?,
+                EXECUTIONER,
+            )?;
+            if executioner.cap != 5 {
+                return Err(Error::Entry);
+            }
+            executioner
+        } else {
+            Grants::default()
+        };
         let demise = if build.entry(117385).is_some() && build.entry(112301).is_some() {
             let count = build.raw(117385, 1);
             if !(1. ..=255.).contains(&count) || count.fract() != 0. {
@@ -127,7 +131,9 @@ impl Rules {
     pub fn delays(&mut self, berserk_ms: u8, executioner_ms: u8) -> Result<(), Error> {
         let delay = u32::from(executioner_ms) * 3000;
         // A second successful Strike cannot arrive while the first waits.
-        if delay >= self.executioner.icd || (self.lag > 0 && self.lag >= self.berserk.icd) {
+        if (self.executioner.icd > 0 && delay >= self.executioner.icd)
+            || (self.lag > 0 && self.lag >= self.berserk.icd)
+        {
             return Err(Error::Entry);
         }
         self.berserk_delay = u32::from(berserk_ms) * 3000;

@@ -114,16 +114,20 @@ impl Phases {
         )
     }
 
-    /// One stat snapshot. The variable Slayer law already split the
-    /// interval at the Recklessness deadline and has no Avatar column.
+    /// Constant terms on one interval between aura deadlines.
     #[inline]
-    pub(in crate::fury::rotation) fn slayer_model(&self, reck: bool) -> &Model {
-        if reck {
-            if let Some(t) = &self.timed {
-                return &t.down;
+    pub(in crate::fury::rotation) fn snapshot(&self, reck: bool, avatar: bool) -> &Model {
+        if let Some(t) = self.timed.as_ref().filter(|_| reck) {
+            if avatar {
+                &t.up
+            } else {
+                &t.down
             }
+        } else if avatar {
+            &self.up
+        } else {
+            &self.down
         }
-        &self.down
     }
 
     /// Slayer shares the decision and cooldown clocks but never enters

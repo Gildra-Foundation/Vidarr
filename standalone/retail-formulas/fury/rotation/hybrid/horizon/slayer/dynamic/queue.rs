@@ -93,7 +93,7 @@ impl View<'_> {
         let speed = self.law.speed(x);
         let gcd = timing.gcd_us(speed);
         let duration = 3 * gcd + u64::from(timing.lag_ms) * MS;
-        let blade = self.terms(x).blade.as_ref();
+        let blade = self.slayer.and_then(|s| s.levels[x.level()].blade.as_ref());
         let action = if let Some(a) = queued {
             a
         } else if x.spin.remaining > 0 {
