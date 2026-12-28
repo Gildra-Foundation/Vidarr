@@ -997,3 +997,42 @@ fn berserker_conditions_spending_and_all_strength_rewards_on_the_same_state() {
         2. * last.bloodbath_per_second,
     );
 }
+
+#[test]
+fn vicious_contempt_is_strictly_below_thirty_five_and_independent_of_execute() {
+    for branch in [Branch::Thane, Branch::Slayer] {
+        let run =
+            |pct, entries: &[(u32, u8)]| calc(branch, Grid::Five, entries, phase(pct)).unwrap();
+        let base = run(35., &[]);
+        let at = run(35., &[(136448, 1)]);
+        let below = run(34.99, &[(136448, 1)]);
+        close(base.dps, at.dps);
+        close(below.execute_per_second, 0.);
+        close(below.bloodthirst_dps, base.bloodthirst_dps * 1.25);
+        close(below.dps, base.dps + base.bloodthirst_dps * 0.25);
+        close(below.generated, base.generated);
+        close(below.enrage_uptime, base.enrage_uptime);
+    }
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "periodic Markov products for release builds"
+)]
+fn vicious_contempt_stacks_with_crushing_force_but_not_on_the_bloodbath_bleed() {
+    let run = |extra: &[(u32, u8)]| calc(Branch::Slayer, Grid::Five, extra, phase(15.)).unwrap();
+    let mut selected = vec![(112281, 1), (119139, 1), (134226, 1)];
+    let base = run(&selected);
+    selected.push((136448, 1));
+    let trained = run(&selected);
+    assert!(base.bloodbath_dot_dps > 0.);
+    close(trained.bloodbath_dot_dps, base.bloodbath_dot_dps);
+    close(trained.bloodbath_dps, 1.25 * base.bloodbath_dps);
+    close(trained.bloodthirst_dps, 1.25 * base.bloodthirst_dps);
+    close(trained.execute_dps, base.execute_dps);
+    close(
+        trained.dps - base.dps,
+        0.25 * (base.bloodthirst_dps + base.bloodbath_dps),
+    );
+}

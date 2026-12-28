@@ -1111,6 +1111,9 @@ impl Fury {
                 | 112255 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276
                 | 112277 | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 112301
                 | 119112 | 134031 | 134033 | 134226 => (),
+                // Vicious Contempt is a strict target-health modifier on
+                // the direct strike only (sc_warrior.cpp:2661,2897).
+                136448 => (),
                 136451 if !timed && self.entry(117385).is_none() => (),
                 // Berserk changes only AP. Its finite conditional reward
                 // currently requires the regular Slayer cooldown product.
@@ -1234,7 +1237,11 @@ impl Fury {
                 None
             };
             let replaced = bleed.is_some() && recklessness;
-            let strikes = self.strike_terms_active(race, &stats, dps, recklessness, avatar)?;
+            let mut strikes = self.strike_terms_active(race, &stats, dps, recklessness, avatar)?;
+            if target.health_pct < 35. && self.entry(136448).is_some() {
+                let factor = 1. + self.raw(136448, 1) / 100.;
+                strikes.bt_hit = strikes.bt_hit.map(|hit| hit * factor);
+            }
             let hands = |enraged| {
                 self.auto_attacks(
                     race,
