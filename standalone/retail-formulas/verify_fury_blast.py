@@ -70,7 +70,7 @@ def actor(profile, branch, control):
     )
 
 
-def buff_rates(player, control):
+def buff_rates(player, control, double_grants=0.0):
     starts = refreshes = overflow = expires = uptime = 0.0
     if control.thunder_blast:
         (buff,) = [b for b in player["buffs"] if b["name"] == "thunder_blast"]
@@ -80,14 +80,17 @@ def buff_rates(player, control):
         overflow = number(buff.get("overflow_total", 0), "overflow")
         expires = number(buff.get("expire_count", 0), "expirations")
         uptime = buff["uptime"] / 100
-        # Bloodthirst grants one stack, so every overflow wastes exactly one.
+        # Only a two-stack grant can waste two in one overflow event.
+        events = number(buff.get("overflow_stacks", 0), "overflow events")
         require(
-            isclose(overflow, buff.get("overflow_stacks", 0)), "invalid stack overflow"
+            events <= overflow + 1e-10
+            and overflow <= events + min(events, double_grants) + 1e-10,
+            "invalid stack overflow",
         )
     return dict(
         simc_blast_starts_per_s=starts / SECONDS,
         simc_blast_refreshes_per_s=refreshes / SECONDS,
-        simc_blast_granted_per_s=(starts + refreshes) / SECONDS,
+        simc_blast_granted_per_s=(starts + refreshes + double_grants) / SECONDS,
         simc_blast_wasted_per_s=overflow / SECONDS,
         simc_blast_expire_events_per_s=expires / SECONDS,
         simc_blast_uptime=uptime,
@@ -132,7 +135,7 @@ def grant(player, name, rate):
     return (rage["actual"] + rage["overflow"]) / count
 
 
-def reference(report, profile, branch, control):
+def reference(report, profile, branch, control, *, double_grants=0.0):
     execute = control.health == 15
     values = base.reference(
         report,
@@ -160,7 +163,7 @@ def reference(report, profile, branch, control):
     for action in ("execute", "thunder_blast", base.EXECUTE_LIGHTNING, BOLT):
         for unit in ("dps", "per_s"):
             values.setdefault(f"simc_{action}_{unit}", 0.0)
-    values.update(buff_rates(player, control))
+    values.update(buff_rates(player, control, double_grants))
     values.update(expiry_bounds(values))
     for action in ("thunder_clap", "thunder_blast"):
         values[f"simc_{action}_rage_per_cast_with_warmup"] = grant(

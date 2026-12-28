@@ -71,9 +71,12 @@ def validate_prediction(data, control, label):
         expected = 0.35 * (data["bt_per_s"] + data.get("bloodbath_per_s", 0))
         if data.get("snap_induction"):
             expected += data["recklessness_per_s"]
+        tolerance = 2.94e-9 if "bloodbath_per_s" in data else 2.26e-9
+        if data.get("avatar_of_the_storm"):
+            expected += 2 * data["avatar_per_s"]
+            tolerance += 1e-9
         require(
-            abs(grants - expected)
-            <= (2.94e-9 if "bloodbath_per_s" in data else 2.26e-9)
+            abs(grants - expected) <= tolerance
             and abs(
                 grants
                 - casts
@@ -128,15 +131,22 @@ def validate_reference(data, control, label):
     )
     grants = data["simc_blast_granted_per_s"]
     refreshes = data["simc_blast_refreshes_per_s"]
+    paired = data.get("simc_blast_from_avatar_per_s", 0)
+    waste = data["simc_blast_wasted_per_s"]
+    overflows = data.get("simc_blast_overflow_events_per_s", waste)
     opportunities = (
         data["simc_bloodthirst_per_s"]
         + data.get("simc_bloodbath_per_s", 0)
         + data.get("simc_blast_from_snap_per_s", 0)
+        + paired
     )
     require(
-        isclose(grants, data["simc_blast_starts_per_s"] + refreshes)
+        isclose(grants, data["simc_blast_starts_per_s"] + refreshes + paired / 2)
+        and paired <= grants + 1e-10
         and grants <= control.thunder_blast * opportunities + 1e-10
-        and data["simc_blast_wasted_per_s"] <= refreshes + 1e-10,
+        and overflows <= refreshes + 1e-10
+        and overflows <= waste + 1e-10
+        and waste <= overflows + min(overflows, paired / 2) + 1e-10,
         f"{label} reference stack grants",
     )
     for k, expected in verify.expiry_bounds(data).items():

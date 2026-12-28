@@ -374,6 +374,7 @@ def reference(
     expected = available | {"berserker_stance", "bloodthirst_heal"}
     if control:
         expected.update(control.actions)
+        expected.update(getattr(control, "background_actions", ()))
     if set(by_name) != expected or len(by_name) != len(p["stats"]):
         raise ValueError(
             f"unexpected action set, missing {expected - by_name.keys()}, extra {by_name.keys() - expected}"
