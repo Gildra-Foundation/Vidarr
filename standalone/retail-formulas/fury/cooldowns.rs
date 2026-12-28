@@ -8,12 +8,33 @@
 use super::{rage::Rage, Fury};
 use crate::{spell, Cost, Error, Lifetime, Ms, Op, Stats, Value};
 
+/// Fury uses effect #3 of 152278 for both Avatar and Recklessness.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct AngerManagement {
+    rage_per_second: u16,
+}
+
+impl AngerManagement {
+    /// Reduction for one actual cost, before refunds or subsequent grants.
+    /// Apply to each running cooldown at the spend, discarding any excess
+    /// (sc_warrior.cpp:1446-1455,1505-1516 and cooldown.cpp:254-277).
+    pub fn reduction_us(self, spend: Rage) -> Result<u64, Error> {
+        // timespan.hpp:74-76 casts (-rage / divisor) * 1000 to integer
+        // milliseconds toward zero. Keep the two double operations in order
+        // even at nominally integral boundaries such as 21.4 rage.
+        let ms = (spend.points() / f64::from(self.rage_per_second) * 1000.) as u64;
+        ms.checked_mul(1000).ok_or(Error::Overflow)
+    }
+}
+
 /// One manual activation from an inactive aura, without item effects.
 /// Both timers use wall time. Apply the uncapped grant before the new
 /// aura. Subsequent damage and rage use the attack-specific formulas.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Cooldown {
     pub cooldown_ms: Ms,
+    /// Subsequent spends shorten the remaining cooldown, never the aura.
+    pub anger: Option<AngerManagement>,
     pub duration_ms: Ms,
     pub rage: Rage,
     /// Simultaneous stacks granted on a manual Recklessness.
@@ -31,12 +52,34 @@ pub struct Cooldown {
 }
 
 impl Fury {
-    fn activation(&self, entry: u32, id: u32, energize: u16) -> Result<Cooldown, Error> {
-        // Anger Management shortens both cooldowns on rage expenditure
-        // (sc_warrior.cpp:1512–1516). A fixed timer would be incorrect.
-        if self.entry(134032).is_some()
-            || self.entry(entry).ok_or(Error::Entry)?.talent().spell != id
+    fn anger_management(&self) -> Result<Option<AngerManagement>, Error> {
+        let Some(talent) = self.entry(134032) else {
+            return Ok(None);
+        };
+        let timing = spell(152278).ok_or(Error::Entry)?.timing;
+        if talent.talent().spell != 152278
+            || talent.rank() != 1
+            || timing.internal_ms.is_some()
+            || timing.cooldown_ms.is_some()
         {
+            return Err(Error::Entry);
+        }
+        // The extracted Dummy aura carries a raw divisor, not a percent.
+        let divisor = talent
+            .effects()
+            .find(|e| e.effect.index == 3 && e.effect.id == 738451)
+            .ok_or(Error::Entry)?
+            .raw();
+        if !(1. ..=f64::from(u16::MAX)).contains(&divisor) || divisor.fract() != 0. {
+            return Err(Error::Entry);
+        }
+        Ok(Some(AngerManagement {
+            rage_per_second: divisor as u16,
+        }))
+    }
+
+    fn activation(&self, entry: u32, id: u32, energize: u16) -> Result<Cooldown, Error> {
+        if self.entry(entry).ok_or(Error::Entry)?.talent().spell != id {
             return Err(Error::Entry);
         }
         let cast = spell(id).ok_or(Error::Entry)?;
@@ -66,6 +109,7 @@ impl Fury {
         };
         Ok(Cooldown {
             cooldown_ms,
+            anger: self.anger_management()?,
             duration_ms,
             rage: Rage::from_points(points)?,
             berserk_stacks: 0,
@@ -243,6 +287,7 @@ mod tests {
                 cast,
                 Cooldown {
                     cooldown_ms: 90_000,
+                    anger: None,
                     duration_ms,
                     rage: Rage::default(),
                     berserk_stacks: 0,
@@ -264,6 +309,96 @@ mod tests {
             assert!(!haste(1)); // Hasted Cooldown Duration
             assert!(haste(2)); // Hasted Global Cooldown
             assert_eq!(spell(id).unwrap().timing.gcd_ms, None);
+        }
+    }
+
+    #[test]
+    fn anger_management_keeps_base_timers_and_truncates_each_spend_to_milliseconds() {
+        assert!(matches!(Fury::new(&[(134032, 2)]), Err(Error::Rank)));
+        let fury = Fury::new(&[(112281, 1), (112285, 1), (134032, 1)]).unwrap();
+        let reck = fury.recklessness_cooldown().unwrap();
+        let avatar = fury.avatar_cooldown().unwrap();
+        assert_eq!((reck.cooldown_ms, reck.duration_ms), (90_000, 12_000));
+        assert_eq!((avatar.cooldown_ms, avatar.duration_ms), (90_000, 20_000));
+        assert_eq!(reck.anger, avatar.anger);
+        let anger = reck.anger.unwrap();
+        assert_eq!(anger.rage_per_second, 20);
+        let reduce = |points| {
+            anger
+                .reduction_us(Rage::from_points(points).unwrap())
+                .unwrap()
+        };
+        assert_eq!(reduce(0.), 0);
+        assert_eq!(reduce(20.), 1_000_000);
+        assert_eq!(reduce(20.05), 1_002_000);
+        assert_eq!(reduce(21.4), 1_069_000);
+        assert_eq!(reduce(20.05) + reduce(20.05), 2_004_000);
+    }
+
+    #[test]
+    fn anger_management_uses_execute_cost_before_the_grant() {
+        use crate::{critical::CriticalDamage, fury::execute::ExecuteState};
+        for improved in [false, true] {
+            let mut talents = vec![(112281, 1), (134032, 1), (136453, 1)];
+            if improved {
+                talents.push((112300, 1));
+            }
+            let fury = Fury::new(&talents).unwrap();
+            let anger = fury.recklessness_cooldown().unwrap().anger.unwrap();
+            let cast = fury
+                .execute(
+                    &fury.precombat("dwarf", &[], false).unwrap(),
+                    [90.; 2],
+                    CriticalDamage::default(),
+                    ExecuteState::default(),
+                )
+                .unwrap();
+            assert_eq!(cast.rage.points(), if improved { 25. } else { 5. });
+            for (rage, reduction) in [(20., 1_000_000), (32.95, 1_647_000), (80., 2_000_000)] {
+                let spent = cast.cost(Rage::from_points(rage).unwrap()).unwrap();
+                assert_eq!(
+                    anger.reduction_us(spent).unwrap(),
+                    if improved { 0 } else { reduction }
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn anger_management_uses_discounted_rampage_cost_before_frothing_refund() {
+        use crate::{critical::CriticalDamage, fury::rampage::RampageState};
+        for (rank, reduction) in [(1, 3_250_000), (2, 2_500_000)] {
+            let fury = Fury::new(&[
+                (112277, 1),
+                (112216, 1),
+                (112281, 1),
+                (137004, 1),
+                (137003, rank),
+                (134032, 1),
+            ])
+            .unwrap();
+            let anger = fury.recklessness_cooldown().unwrap().anger.unwrap();
+            let (stats, raw) = fury.precombat_with_berserk("dwarf", &[], false, 0).unwrap();
+            for recklessness in [false, true] {
+                let cast = fury
+                    .rampage(
+                        &stats,
+                        [90.; 2],
+                        CriticalDamage::default(),
+                        RampageState {
+                            recklessness,
+                            strength_before_floor: Some(raw),
+                            ..Default::default()
+                        },
+                    )
+                    .unwrap();
+                assert_eq!(cast.refund, cast.cost * 0.1);
+                let spent = Rage::from_points(cast.cost).unwrap();
+                assert_eq!(
+                    anger.reduction_us(spent).unwrap(),
+                    if recklessness { reduction } else { 4_000_000 }
+                );
+            }
         }
     }
 
@@ -354,11 +489,11 @@ mod tests {
         let empty = Fury::new(&[]).unwrap();
         assert_eq!(empty.avatar_cooldown(), Err(Error::Entry));
         assert_eq!(empty.recklessness_cooldown(), Err(Error::Entry));
-        for id in [134032, 118833, 137002] {
+        for id in [118833, 137002] {
             let fury = Fury::new(&[(112281, 1), (id, 1)]).unwrap();
             assert_eq!(fury.recklessness_cooldown(), Err(Error::Entry));
         }
-        for id in [134032, 117402, 136068] {
+        for id in [117402, 136068] {
             let fury = Fury::new(&[(112285, 1), (id, 1)]).unwrap();
             assert_eq!(fury.avatar_cooldown(), Err(Error::Entry));
         }
