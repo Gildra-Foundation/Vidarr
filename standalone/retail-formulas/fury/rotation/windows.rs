@@ -1,7 +1,7 @@
 //! Shared manual cooldowns. Collapse the zero-time APL prefix into
 //! the law of the following decision. All nonzero holding rewards,
 //! including any idle overshoot, belong to the previous decision.
-mod berserker;
+pub(super) mod berserker;
 use super::super::cooldowns::AngerManagement;
 use super::{storm, Branch, Failure, Fury, Model, Rage, Reward, State, TERMS};
 use crate::{

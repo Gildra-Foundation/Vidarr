@@ -1317,10 +1317,10 @@ impl Fury {
                 {
                     ()
                 }
-                // Berserk changes only AP. Its finite conditional reward
-                // currently requires the regular Slayer cooldown product.
+                // The strength stacks are passive marks on either cooldown
+                // product. The rank also changes the base action law.
                 137002..=137004
-                    if branch == Branch::Slayer
+                    if (branch == Branch::Slayer || background_storm)
                         && self.entry(112281).is_some()
                         && self.entry(117411).is_none()
                         && self.berserker_rank().is_ok() =>
@@ -1802,7 +1802,10 @@ impl Fury {
                     self.storm_duration_ms()?,
                     self.recklessness_cooldown()?,
                 )?;
-                let (r, t) = phases.periodic()?;
+                let stacks = (self.berserker_rank()? > 0)
+                    .then(|| storm::berserk::Table::new(&phases, &prepare))
+                    .transpose()?;
+                let (r, t) = phases.periodic(stacks.as_ref())?;
                 usage = t;
                 (r, 0., 0., 0., None, 0.)
             } else if modes.background_storm {

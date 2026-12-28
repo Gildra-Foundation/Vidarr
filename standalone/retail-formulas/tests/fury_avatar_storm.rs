@@ -532,3 +532,32 @@ fn background_anger_conserves_gross_time_and_bloodbath_ticks() {
         assert!(r.bloodbath_dot_dps > 0.);
     }
 }
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "Berserk marks on the periodic Thane product"
+)]
+fn background_berserk_is_a_conditional_reward_on_the_same_rage_and_bolt_law() {
+    let ids = [
+        117400, 117402, 117404, 112281, 119139, 134032, 112300, 112279, 137004,
+    ];
+    let base = solve(&ids[..8]).unwrap();
+    let stacked = solve(&ids).unwrap();
+    close(stacked.rampage_per_second, base.rampage_per_second);
+    close(
+        stacked.berserker.granted_per_second,
+        stacked.rampage_per_second,
+    );
+    close(
+        stacked.berserker.mean_stacks,
+        8. * stacked.berserker.granted_per_second,
+    );
+    close(stacked.recklessness_uptime, base.recklessness_uptime);
+    close(stacked.power.procs_per_second, base.power.procs_per_second);
+    close(stacked.lightning_per_second, base.lightning_per_second);
+    assert!(stacked.rampage_dps > 1.1 * base.rampage_dps);
+    assert!(stacked.bloodbath_dot_dps > base.bloodbath_dot_dps);
+    assert!(stacked.lightning_dps > base.lightning_dps);
+    assert!(stacked.weapon_dps > base.weapon_dps);
+}

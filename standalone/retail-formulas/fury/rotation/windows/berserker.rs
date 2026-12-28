@@ -144,7 +144,7 @@ impl Interval {
 
 // One slot per direct damage reward. Identify the selected action
 // from the actual row, including the leading manual resource grant.
-const HITS: [(Action, Reward, Reward); 7] = [
+pub(in crate::fury::rotation) const HITS: [(Action, Reward, Reward); 7] = [
     (
         Action::Bloodthirst,
         Reward::BloodthirstPerSecond,

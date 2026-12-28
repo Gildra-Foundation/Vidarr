@@ -1,10 +1,11 @@
 //! Periodic reference for manual Recklessness with background Avatar.
 //! Degree is elapsed GCD thirds, not another coordinate of the combat state.
 use super::super::{
-    windows::{credit_us, Usage},
+    windows::{berserker::HITS, credit_us, BerserkerRates, Usage},
     wounds::storm::TickLaw,
     Action,
 };
+use super::berserk::{clock::Mark, Table};
 use super::{Failure, Phases, Reward, State, TERMS};
 use crate::{
     markov::{cycle, rates::Rates, Error::InvalidLaw},
@@ -18,7 +19,106 @@ struct Mode {
 }
 
 impl Phases {
-    pub(in crate::fury::rotation) fn periodic(&self) -> Result<(Rates<TERMS>, Usage), Failure> {
+    // The base balance already includes the rank-dependent Rampage cost
+    // and cooldown. Replace only damage terms, conditional on the mark
+    // and the original source row. No strength multiplier is applied to
+    // an average over different swing phases or different stack counts.
+    fn stack_rewards(
+        &self,
+        balance: &mut cycle::Balance<State, Mode, TERMS>,
+        table: &Table,
+    ) -> Result<(BerserkerRates, [f64; 2]), Failure> {
+        let clock = table.clock;
+        let unit = self.up.strikes.gcd_us;
+        let root = (Mark::default(), 0u64);
+        // A non-accelerated boundary can skip up to five degrees. On an
+        // accelerated clock the solver uses a lower bound in decisions.
+        let result = balance.observe_periodic(
+            root,
+            clock.memory() + 5,
+            |mut s, m, row, d, (mark, left)| -> Result<_, Failure> {
+                let slot = HITS
+                    .iter()
+                    .position(|&(_, count, _)| row[count as usize] > 0.);
+                let action = slot.map(|i| HITS[i].0);
+                if action.is_none() && row[Reward::IdleFraction as usize] == 0. {
+                    return Err(InvalidLaw.into());
+                }
+                let length = d * unit;
+                let frame = table.frame(self, mark, m.first, action)?;
+                let w = frame.window;
+                let mut out = [0.; 14];
+                if frame.active() {
+                    let hit = frame.hit(s, action, m.left, length)?;
+                    if let Some(i) = slot {
+                        out[i] = hit.direct;
+                    }
+                    out[7] = hit.lightning;
+                    out[8] = hit.autos;
+                    let [stacks, up] = w.integrals(length);
+                    out[9] = stacks as f64 / 3e6;
+                    out[10] = up as f64 / 3e6;
+                    out[11] = f64::from(w.granted);
+                } else {
+                    if let Some(i) = slot {
+                        out[i] = row[HITS[i].2 as usize];
+                    }
+                    out[7] = row[Reward::LightningDps as usize];
+                    out[8] = row[Reward::WeaponDps as usize];
+                }
+                let applied = action == Some(Action::Bloodbath);
+                let mut next = 0;
+                if applied || left > 0 {
+                    let terms = self.wounds.as_ref().ok_or(Error::Entry)?;
+                    if m.first {
+                        self.activate(&mut s)?;
+                    }
+                    let (model, expiry, window) = self.during(s, m.left);
+                    let effects = match window.reck {
+                        Some(reck) => model.effects_during_recklessness(s, action, reck)?,
+                        None => model.effects(s, action, expiry)?,
+                    };
+                    let (remain, [damage, ticks]) = terms.bath_reward(
+                        &TickLaw::new(model, s, action, &effects),
+                        m.left,
+                        length,
+                        applied,
+                        left,
+                        Some(frame),
+                    )?;
+                    next = remain;
+                    out[12] = damage;
+                    out[13] = ticks;
+                }
+                Ok(((w.next(d), next), out))
+            },
+        )?;
+        let r = &mut balance.rates.per_second;
+        for (i, (_, _, reward)) in HITS.iter().enumerate() {
+            r[*reward as usize] = result[i];
+        }
+        r[Reward::LightningDps as usize] = result[7];
+        r[Reward::WeaponDps as usize] = result[8];
+        let stacks = BerserkerRates {
+            mean_stacks: result[9],
+            uptime: result[10],
+            granted_per_second: result[11],
+            rampage_reck_per_second: r[Reward::RampageReck as usize],
+        };
+        if (stacks.mean_stacks - stacks.granted_per_second * clock.duration as f64 / 3e6).abs()
+            > 1e-8
+            || stacks.uptime > 1. + 1e-9
+            || stacks.uptime > stacks.mean_stacks + 1e-9
+        {
+            return Err(InvalidLaw.into());
+        }
+        Ok((stacks, [result[12], result[13]]))
+    }
+
+    pub(in crate::fury::rotation) fn periodic(
+        &self,
+        stacks: Option<&Table>,
+    ) -> Result<(Rates<TERMS>, Usage), Failure> {
         let cast = self.cast().ok_or(Error::Entry)?;
         if self.down.wounds.is_some() {
             // A rolling weight can survive a renewal. The hybrid carries the
@@ -52,7 +152,7 @@ impl Phases {
             first: d == 0,
             left: self.remaining(d as u64).min(6 * unit + 1),
         };
-        let balance = if let Some(anger) = cast.anger {
+        let mut balance = if let Some(anger) = cast.anger {
             // Compress identical aura modes. Elapsed degree determines the
             // aura and tick deadlines, while credit only changes the return
             // edge to the next activation. A pause can skip several degrees.
@@ -93,8 +193,7 @@ impl Phases {
                 law,
             )?
         };
-        let r = &balance.rates.per_second;
-        let [bleed, ticks] = if let Some(periodic) = &self.wounds {
+        if let Some(periodic) = &self.wounds {
             let source = periodic.bloodbath.as_ref().ok_or(Error::Entry)?;
             // Even vanishingly rare paths must have released all pending
             // ticks before a renewal with an accelerated deadline. A nonzero
@@ -110,6 +209,10 @@ impl Phases {
                     0
                 }
             })?;
+        }
+        let (berserker, [bleed, ticks]) = if let Some(table) = stacks {
+            self.stack_rewards(&mut balance, table)?
+        } else if let Some(periodic) = &self.wounds {
             let result = balance.observe(0u64, |mut s, m, row, d, left| -> Result<_, Failure> {
                 let applied = row[Reward::BloodbathPerSecond as usize] > 0.;
                 if !applied && left == 0 {
@@ -136,17 +239,21 @@ impl Phases {
                     None,
                 )
             })?;
+            (Default::default(), result)
+        } else {
+            (Default::default(), [0.; 2])
+        };
+        let r = &balance.rates.per_second;
+        if let Some(source) = self.wounds.as_ref().and_then(|b| b.bloodbath.as_ref()) {
             let expected = r[Reward::BloodbathPerSecond as usize] * source.ticks as f64;
-            if (result[1] - expected).abs() > 1e-8 {
+            if (ticks - expected).abs() > 1e-8 {
                 return Err(InvalidLaw.into());
             }
-            result
-        } else {
-            [0.; 2]
-        };
+        }
         let seconds = balance.seconds;
         let mut usage = Usage {
             anger: balance.clock,
+            berserker,
             reck: 1. / seconds,
             reck_up: cast.duration_ms as f64 / 1000. / seconds,
             avatar_up: self.proc_us as f64 / 1e6 * r[Reward::StormProcs as usize],
