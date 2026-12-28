@@ -48,8 +48,8 @@ fn main() {
         }
     }
     assert!(
-        !cooldowns || !(heroes || sudden || slayer_only || demise),
-        "--cooldowns allows only --execute and --bins=N"
+        !cooldowns || !(heroes || sudden || demise),
+        "--cooldowns allows only --slayer-only, --execute and --bins=N"
     );
     assert!(
         !demise || (slayer_only && sudden && heroes),
