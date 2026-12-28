@@ -272,6 +272,97 @@ fn anger_management_requires_a_manual_recklessness_and_background_avatar() {
 }
 
 #[test]
+fn berserk_grants_and_bleeds_balance_with_and_without_anger_management() {
+    let ids = [
+        117400, 117402, 117404, 112281, 119139, 112301, 136451, 112270,
+    ];
+    let (_, item, weapon, target) = setup(&ids, 15.).unwrap();
+    let mut models = Vec::new();
+    for anger in [false, true] {
+        let mut entries = vec![(112261, 1), (112265, 1), (112277, 1)];
+        entries.extend(ids.iter().map(|&id| (id, 1)));
+        if anger {
+            entries.push((134032, 1));
+        }
+        for rank in 0..=4 {
+            match rank {
+                1 => entries.push((137004, 1)),
+                2 => entries.push((137003, 1)),
+                3 => entries.last_mut().unwrap().1 = 2,
+                4 => entries.push((137002, 1)),
+                _ => (),
+            }
+            models.push(
+                Fury::new(&entries)
+                    .unwrap()
+                    .prepare_hybrid_storm(
+                        "pandaren",
+                        &[item],
+                        false,
+                        [&weapon; 2],
+                        target,
+                        retail_formulas::fury::rotation::Resolution {
+                            rage: Grid::Exact,
+                            weapon_bins: 24,
+                        },
+                    )
+                    .unwrap(),
+            );
+        }
+    }
+    let budget = Budget {
+        seed: 48131,
+        batches: 4,
+        warmup: 2,
+        cycles: 6,
+    };
+    let rows = Storm::estimate_many(&models, budget, 1).unwrap();
+    assert_eq!(rows, Storm::estimate_many(&models, budget, 4).unwrap());
+    for (group, variants) in rows.chunks_exact(5).enumerate() {
+        let base = &variants[0];
+        let first = &variants[1];
+        // Point one changes damage and stack history only.
+        assert_eq!(first.spent, base.spent);
+        assert_eq!(first.rampage_per_second, base.rampage_per_second);
+        assert_eq!(first.lightning_per_second, base.lightning_per_second);
+        assert!(first.dps > base.dps && first.lightning_dps > base.lightning_dps);
+        assert!(first.bloodbath_dot_dps > base.bloodbath_dot_dps);
+        assert!(first.wounds_dps > base.wounds_dps);
+        for (rank, r) in variants.iter().enumerate() {
+            let b = r.berserker;
+            assert_eq!(r.anger_reduction_per_second > 0., group == 1);
+            let duration = if rank == 4 { 18. } else { 12. };
+            close(r.recklessness_uptime, duration * r.recklessness_per_second);
+            close(
+                b.mean_stacks + r.berserk_carry_per_second,
+                8. * b.granted_per_second,
+            );
+            assert!(b.rampage_reck_per_second > 0.);
+            assert!(b.uptime <= 1. && b.uptime <= b.mean_stacks);
+            if rank == 4 {
+                // A manual package can suppress the delayed grant from
+                // Rampage on the same GCD.
+                let extra = b.granted_per_second - r.rampage_per_second;
+                assert!(extra >= 2. * r.recklessness_per_second - 1e-10);
+                assert!(extra <= 3. * r.recklessness_per_second + 1e-10);
+            } else if rank > 0 {
+                close(b.granted_per_second, r.rampage_per_second);
+            } else {
+                close(b.granted_per_second + b.mean_stacks, 0.);
+            }
+            close(
+                r.bloodbath_ticks_per_second + r.bloodbath_carry_per_second,
+                2. * r.bloodbath_per_second,
+            );
+            close(
+                r.wounds_effective_ticks_per_second + r.wounds_carry_per_second,
+                6. * r.execute_per_second,
+            );
+        }
+    }
+}
+
+#[test]
 fn both_bleeds_and_sudden_death_survive_recklessness_renewals() {
     let ids = [
         117400, 117402, 117404, 112281, 119139, 112301, 136451, 112270,
@@ -326,7 +417,7 @@ fn both_bleeds_and_sudden_death_survive_recklessness_renewals() {
             6. * r.execute_per_second,
         );
     }
-    for blocked in [137004, 112271, 136735] {
+    for blocked in [137002, 137003, 112271, 136735] {
         let mut more = ids.to_vec();
         more.push(blocked);
         assert!(matches!(sampled(&more,15.),Err(Failure::UnsupportedTalent(id)) if id==blocked));

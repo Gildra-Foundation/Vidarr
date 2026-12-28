@@ -81,7 +81,13 @@ impl Key {
 
 fn multiplier(base: &Storm, variant: &Storm) -> Option<f64> {
     let mut ratio: Option<f64> = None;
-    for (a, b) in base.phases.bolts().zip(variant.phases.bolts()) {
+    fn bolts(model: &Storm) -> impl Iterator<Item = super::super::LightningStrike> + '_ {
+        model
+            .phases
+            .bolts()
+            .chain(model.stacks.iter().flat_map(|t| t.bolts()))
+    }
+    for (a, b) in bolts(base).zip(bolts(variant)) {
         // Check the whole stochastic record in both Enrage and Avatar states.
         let damage = bolt_damage(a, b).ok()?;
         let q = damage / a.damage;

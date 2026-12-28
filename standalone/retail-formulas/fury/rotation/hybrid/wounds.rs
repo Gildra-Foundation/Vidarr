@@ -47,6 +47,7 @@ impl Path {
         effects: &[Effect; 4],
         terms: Option<&Terms>,
         reck_left: u64,
+        stacks: Option<super::storm::berserk::Frame<'_>>,
     ) -> Result<(), Failure> {
         match action {
             Some(Action::Bloodbath) if terms.is_none() => {
@@ -76,7 +77,13 @@ impl Path {
                 interval.length,
                 |t, weight| {
                     let reward = law.get_or_insert_with(tick);
-                    self.damage += weight * reward.amount(source, t, reck_left);
+                    let tick = stacks.map_or(source, |f| {
+                        f.periodic(t)
+                            .wounds
+                            .as_ref()
+                            .expect("same Deep Wounds clock")
+                    });
+                    self.damage += weight * reward.amount(tick, t, reck_left);
                     self.ticks += 1;
                     self.weight += weight;
                 },
@@ -90,7 +97,7 @@ impl Path {
                 interval.length,
                 applied,
                 self.bath_left,
-                None,
+                stacks,
             )?;
             self.bath_left = left;
             self.bath_casts += u64::from(applied);

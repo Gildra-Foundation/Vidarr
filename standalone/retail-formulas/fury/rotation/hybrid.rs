@@ -3,6 +3,7 @@
 //! Every immediate reward (including the damage of all Lightning branches)
 //! is integrated before the draw. No external simulator or saved rates.
 mod adaptive;
+mod berserk;
 mod paired;
 mod reuse;
 mod rolling;
@@ -11,7 +12,8 @@ pub use adaptive::{Precision, Refinement};
 pub use paired::Gain;
 
 use super::{
-    storm, Branch, Failure, Fury, ItemStats, Rage, Resolution, Reward, State, Target, Weapon, TERMS,
+    storm, Action, BerserkerRates, Branch, Failure, Fury, ItemStats, Rage, Resolution, Reward,
+    State, Target, Weapon, TERMS,
 };
 use crate::{
     markov::{self, sample::Stream},
@@ -62,6 +64,9 @@ pub struct Estimate {
     pub wounds_carry_per_second: f64,
     pub recklessness_per_second: f64,
     pub recklessness_uptime: f64,
+    pub berserker: BerserkerRates,
+    /// Closing minus opening pending Berserk stack-seconds per measured second.
+    pub berserk_carry_per_second: f64,
     /// Gross time saved by Anger Management before clipping, seconds per second.
     pub anger_reduction_per_second: f64,
     /// Unusable reduction plus the wait for the next eligible decision.
@@ -85,7 +90,8 @@ pub struct Estimate {
 const IMMEDIATE: usize = 19;
 const ACTIVATION: usize = IMMEDIATE + wounds::N;
 const CREDIT: usize = ACTIVATION + 4;
-const OUTPUTS: usize = CREDIT + 2;
+const STACKS: usize = CREDIT + 2;
+const OUTPUTS: usize = STACKS + berserk::N;
 type Immediate = [f64; IMMEDIATE];
 type Values = [f64; OUTPUTS];
 
@@ -268,9 +274,16 @@ impl Groups {
 pub struct Storm {
     key: reuse::Key,
     phases: storm::Phases,
+    stacks: Option<storm::berserk::Table>,
     period: u64,
     manual: u32,
     charges: u8,
+}
+
+#[derive(Default)]
+struct Path {
+    wounds: wounds::Path,
+    stacks: berserk::Ledger,
 }
 
 struct Step {
@@ -295,29 +308,34 @@ impl Storm {
         Ok(s)
     }
 
-    fn draw(
-        &self,
-        s: State,
-        u: f64,
-        path: &mut wounds::Path,
-        degree: u64,
-    ) -> Result<Step, Failure> {
+    fn draw(&self, s: State, u: f64, path: &mut Path, degree: u64) -> Result<Step, Failure> {
         let (model, expiry, storm) = self.phases.during(s, self.phases.remaining(degree));
         let mut draw = Draw::default();
+        let mut adjusted = None;
         let (delta, spent) = model.visit_expiring(
             s,
             None,
             expiry,
             Some(storm),
             |action, delta, effects| {
-                path.observe(
+                let left = storm.reck.map_or(0, |r| r.left);
+                let ticks = 3 * delta / model.strikes.gcd_ms;
+                let frame = path
+                    .stacks
+                    .advance(self, degree == 0, left > 0, action, ticks)?;
+                if let Some(f) = frame {
+                    let hit = f.hit(s, action, left, ticks * model.strikes.gcd_us)?;
+                    adjusted = Some((action, hit));
+                }
+                path.wounds.observe(
                     model,
                     s,
                     action,
                     delta,
                     effects,
                     self.phases.wounds.as_ref(),
-                    storm.reck.map_or(0, |r| r.left),
+                    left,
+                    frame,
                 )
             },
             super::Destinations::Sample(u, &mut draw),
@@ -326,7 +344,18 @@ impl Storm {
         if !(1..=6).contains(&ticks) || ticks * model.strikes.gcd_ms != 3 * delta {
             return Err(markov::Error::InvalidLaw.into());
         }
-        let (next, expected) = draw.finish()?;
+        let (next, mut expected) = draw.finish()?;
+        if let Some((action, hit)) = adjusted {
+            // Replace the entire immediate reward exactly once. Keep the
+            // original proc counts, resources and successor probabilities.
+            expected[0] = hit.direct + hit.lightning + hit.autos;
+            expected[1] = hit.lightning;
+            match action {
+                Some(Action::Bloodbath) => expected[13] = hit.direct,
+                Some(Action::CrushingBlow) => expected[15] = hit.direct,
+                _ => (),
+            }
+        }
         Ok(Step {
             next,
             expected,
@@ -371,13 +400,14 @@ impl Storm {
         let mut state = State::default();
         let mut total = [0.; OUTPUTS];
         let mut time = 0.;
-        let mut path = wounds::Path::default();
+        let mut path = Path::default();
         let cast = self.phases.cast();
         let accelerated = cast.and_then(|c| c.anger.map(|a| (a, c)));
         let unit = self.phases.up.strikes.gcd_us;
         for period in 0..rounds {
             if period == warmup {
-                path.start();
+                path.wounds.start();
+                path.stacks.start();
             }
             state = self.activate(state)?;
             if let Some(cast) = cast {
@@ -425,7 +455,8 @@ impl Storm {
                 }
             }
         }
-        let extra = path.totals(self.phases.wounds.as_ref())?;
+        total[STACKS..].copy_from_slice(&path.stacks.totals(self)?);
+        let extra = path.wounds.totals(self.phases.wounds.as_ref())?;
         total[0] += extra[3] + extra[9];
         total[IMMEDIATE..ACTIVATION].copy_from_slice(&extra);
         Ok((total, time, steps))
@@ -525,6 +556,7 @@ impl Storm {
             bloodbath_carry_per_second, recklessness_per_second, recklessness_uptime,
             activation_rage_per_second, activation_waste_per_second,
             anger_reduction_per_second, anger_excess_per_second,
+            mean_stacks, uptime, granted_per_second, rampage_reck_per_second, berserk_carry_per_second,
         ] = mean;
         // Use the same thirds-of-a-microsecond clock in both parts of
         // uptime. The ordinary rate denominator cancels in this ratio.
@@ -551,6 +583,13 @@ impl Storm {
             recklessness_uptime,
             anger_reduction_per_second,
             anger_excess_per_second,
+            berserker: BerserkerRates {
+                mean_stacks,
+                uptime,
+                granted_per_second,
+                rampage_reck_per_second,
+            },
+            berserk_carry_per_second,
             activation_rage_per_second,
             activation_waste_per_second,
             overlap,
@@ -630,14 +669,11 @@ impl Fury {
             resolution,
             None,
         )?;
-        for id in [112271, 118833, 117385, 137002, 137003, 137004]
-            .into_iter()
-            .chain(
-                [112281, 119139, 136451, 137472, 112301]
-                    .into_iter()
-                    .filter(|_| !background),
-            )
-        {
+        for id in [112271, 118833, 117385].into_iter().chain(
+            [112281, 119139, 136451, 137472, 112301]
+                .into_iter()
+                .filter(|_| !background),
+        ) {
             if self.entry(id).is_some() {
                 return Err(Failure::UnsupportedTalent(id));
             }
@@ -667,8 +703,12 @@ impl Fury {
             } else {
                 storm::Phases::new(down, up, self.storm_duration_ms()?, 0)?
             };
+            let stacks = (self.berserker_rank()? > 0)
+                .then(|| storm::berserk::Table::new(&phases, &prepare))
+                .transpose()?;
             return Ok(Storm {
                 key,
+                stacks,
                 period: phases.period().unwrap_or(64 * 3),
                 phases,
                 manual: 0,
@@ -689,6 +729,7 @@ impl Fury {
         let unit = up.strikes.gcd_us;
         Ok(Storm {
             key,
+            stacks: None,
             phases: storm::Phases::new(down, up, cast.storm_duration_ms, cast.blast_extension_ms)?,
             period: (3000 * cast.cooldown_ms).div_ceil(unit),
             manual: (3000 * cast.duration_ms)
@@ -747,7 +788,7 @@ mod tests {
                     .unwrap();
                 let mut state = State::default();
                 let mut stream = Stream::new(28391, 0);
-                let mut path = wounds::Path::default();
+                let mut path = Path::default();
                 for _ in 0..2 {
                     state = model.activate(state).unwrap();
                     model.phases.activate(&mut state).unwrap();
@@ -767,7 +808,7 @@ mod tests {
                             let mid = lo + edge.probability / 2.;
                             if edge.probability > 1e-12 {
                                 let Step { next, .. } = model
-                                    .draw(state, mid, &mut wounds::Path::default(), degree)
+                                    .draw(state, mid, &mut Path::default(), degree)
                                     .unwrap();
                                 assert!(next == edge.next);
                             }
