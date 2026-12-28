@@ -46,6 +46,8 @@ fn main() {
     let mut burst_passives = false;
     let mut surge = false;
     let mut capacitance = false;
+    let mut storm = false;
+    let mut storm_full = false;
     let mut shared = false;
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
@@ -63,11 +65,13 @@ fn main() {
             "--burst-passives" => burst_passives = true,
             "--capacitance" => capacitance = true,
             "--surge" => surge = true,
+            "--avatar-storm" => storm = true,
+            "--avatar-storm-full" => storm_full = true,
             "--shared" => shared = true,
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --shared or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --shared or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
@@ -77,11 +81,24 @@ fn main() {
         !(abandon && cooldowns),
         "--abandon already enables the cooldowns"
     );
+    assert!(
+        !(storm && storm_full),
+        "choose one Avatar of the Storm control"
+    );
+    storm |= storm_full;
     cooldowns |= abandon;
-    let thane_series = [blast, snap, passives, burst_passives, surge, capacitance]
-        .into_iter()
-        .filter(|x| *x)
-        .count();
+    let thane_series = [
+        blast,
+        snap,
+        passives,
+        burst_passives,
+        surge,
+        capacitance,
+        storm,
+    ]
+    .into_iter()
+    .filter(|x| *x)
+    .count();
     assert!(
         thane_series == 0
             || (thane_series == 1 && !(heroes || sudden || slayer_only || demise || cooldowns)),
@@ -100,7 +117,16 @@ fn main() {
     snap |= burst_passives || surge;
     passives |= burst_passives;
     abandon |= snap;
-    cooldowns |= snap;
+    cooldowns |= snap || storm;
+    capacitance |= storm;
+    surge |= storm;
+    let storm_header = if storm_full {
+        ",avatar_of_the_storm,avatar_procs_per_s,improved_raging_blow,wrath_and_fury"
+    } else if storm {
+        ",avatar_of_the_storm,avatar_procs_per_s"
+    } else {
+        ""
+    };
     heroes |= blast;
     let cap_header = if capacitance {
         ",capacitance,avatar_extensions_per_s"
@@ -138,7 +164,9 @@ fn main() {
         ""
     };
     // Only the Thane single-target list contains Avatar (apl.tsv:85–86).
-    let variants: &[_] = if passives {
+    let variants: &[_] = if storm {
+        &[("thane", Branch::Thane, false, true, Thunder::Flashing)]
+    } else if passives {
         &[(
             "thane",
             Branch::Thane,
@@ -176,7 +204,9 @@ fn main() {
             ("thane", Branch::Thane, false, false, Thunder::None),
         ]
     };
-    let bonuses: &[&[u32]] = if passives {
+    let bonuses: &[&[u32]] = if storm {
+        &[&[], &[117402]]
+    } else if passives {
         &[&[], &[117405], &[136069], &[117405, 136069]]
     } else if capacitance {
         &[&[136070], &[136070, 136068]]
@@ -224,7 +254,7 @@ fn main() {
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}{blast_header}{snap_header}{passives_header}{surge_header}{cap_header}");
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}{blast_header}{snap_header}{passives_header}{surge_header}{cap_header}{storm_header}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -260,6 +290,12 @@ fn main() {
             }
             let start = std::time::Instant::now();
             let mut active = entries.to_vec();
+            // The paired Storm controls isolate the aura without Improved
+            // Raging Blow or Wrath and Fury. Keep the larger configuration
+            // reproducible as a separate resource-limit diagnostic.
+            if storm && !storm_full {
+                active.retain(|&(id, _)| id != 112259 && id != 112255);
+            }
             let storm_surge = selected.contains(&136070);
             let mountain = selected.contains(&117405);
             let conductivity = selected.contains(&136069);
@@ -341,6 +377,18 @@ fn main() {
                 if fresh { "solve" } else { "reuse" },
                 start.elapsed().as_secs_f64() * 1000.
             );
+            let mut storm_values = if storm {
+                format!(
+                    ",{},{:.12}",
+                    u8::from(selected.contains(&117402)),
+                    r.avatar_procs_per_second
+                )
+            } else {
+                String::new()
+            };
+            if storm_full {
+                storm_values.push_str(",1,1");
+            }
             let cap_values = if capacitance {
                 format!(
                     ",{},{:.12}",
@@ -451,7 +499,7 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}{blast_values}{snap_value}{bonus_values}{surge_values}{cap_values}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}{blast_values}{snap_value}{bonus_values}{surge_values}{cap_values}{storm_values}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
