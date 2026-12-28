@@ -1,4 +1,5 @@
-//! Fury Sudden Death in Live 18428cd, without Imminent Demise or set bonuses.
+//! Fury Sudden Death in Live 18428cd, without set bonuses. Imminent Demise
+//! is a separate, conditional grant on a qualifying Slayer's Strike.
 //! A row is conditional on the actual foreground action at a decision.
 //! Failed and blocked attempts differ even when neither grants a stack.
 use super::{equipped::Precombat, priority::Action, Fury};
@@ -55,8 +56,8 @@ impl Fury {
         attack_haste: f64,
         spell_haste: f64,
     ) -> Result<SuddenDeath, Error> {
-        if self.entry(117385).is_some() {
-            // sc_warrior.cpp:2427–2434 has another source of free stacks.
+        if self.entry(117385).is_some() && self.entry(117411).is_none() {
+            // sc_warrior.cpp:2427–2434 requires Slayer's Dominance.
             return Err(Error::Entry);
         }
         let talent = self.entry(112301).ok_or(Error::Entry)?;
@@ -184,14 +185,17 @@ impl SuddenDeath {
     }
 }
 
-/// Balance-system coordinates in unhasted milliseconds. Both ages are
-/// capped. The long tail starts after the buff has expired, even if an
-/// Execute has already consumed it. No proc rate is imported.
+/// The capped RPPM age and gap use unhasted milliseconds. A fresh stack
+/// from Imminent Demise can outlive the aura granted by the last RPPM proc.
 #[derive(Hash, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
 pub(super) struct Age {
     pub stacks: u8,
     age: u16,
     gap: u16,
+    /// Zero for no stacks or a lifetime already implied by age. Otherwise
+    /// twice the number of whole GCDs since the granting cast, plus one
+    /// for the delayed Rampage impact. Uses the former padding byte.
+    external: u8,
 }
 
 #[derive(Clone, Copy, Default)]
@@ -204,15 +208,17 @@ pub(super) struct Branch {
     pub active_seconds: f64,
 }
 
-/// Preserve the exact refractory period and short-gap probabilities. Beyond
-/// the aura lifetime replace the survival tail by a geometric distribution
-/// with the same conditional mean for regular GCD opportunities. This
-/// preserves the renewal rate under that schedule, not serial correlation
-/// at arbitrarily long lags. With idle intervals scale the projected hazard
-/// by the actual eligible gap. This is an approximation for irregular APLs.
+/// Preserve the exact refractory period and short-gap probabilities. One
+/// aura lifetime after a natural proc, use a geometric tail with the same
+/// conditional mean for regular GCD opportunities. This preserves the
+/// renewal rate under that schedule. Long-range correlations and the
+/// projected hazard at irregular intervals remain approximations.
 #[derive(Clone, Copy)]
 pub(super) struct Renewal {
     law: SuddenDeath,
+    gcd: Ms,
+    gcd_us: u64,
+    rampage_us: u64,
     us_per_unit: f64,
     age_cap: u16,
     gap_cap: u16,
@@ -256,8 +262,18 @@ impl SuddenDeath {
             mean += survival;
             survival *= 1. - p;
         }
+        let fourth = spell(184367)
+            .and_then(|s| {
+                s.effects
+                    .iter()
+                    .find(|e| e.index == 5 && e.trigger == 201363)
+            })
+            .ok_or(Error::Entry)?;
         Ok(Renewal {
             law: self,
+            gcd,
+            gcd_us: micros,
+            rampage_us: 1000 * u64::from(fourth.delay_ms),
             us_per_unit: unit,
             age_cap: (lifetime * 1000. / unit).ceil() as u16,
             gap_cap: (gap * 1000. / unit).ceil() as u16,
@@ -267,6 +283,81 @@ impl SuddenDeath {
 }
 
 impl Renewal {
+    /// Exact time left on the shared aura in the fixed-GCD Slayer list.
+    /// The two possible grant offsets are zero and Rampage's fourth hit
+    /// (sc_warrior.cpp:5723,5798). No rounding to a whole GCD.
+    fn remaining_us(self, s: Age) -> u64 {
+        if s.stacks == 0 {
+            return 0;
+        }
+        let duration = u64::from(self.law.duration_ms) * 1000;
+        if s.external == 0 {
+            return duration.saturating_sub((f64::from(s.age) * self.us_per_unit).round() as u64);
+        }
+        let delay = if s.external & 1 == 0 {
+            0
+        } else {
+            self.rampage_us
+        };
+        (duration + delay).saturating_sub(u64::from(s.external >> 1) * self.gcd_us)
+    }
+
+    /// Conditional on the caller's Imminent Demise counter reaching its
+    /// threshold. The caller also resets Execute's cooldown on this grant.
+    /// Only the ordinary RPPM proc sets Branch.proc or restarts its clocks
+    /// (sc_warrior.cpp:1712–1717,2427–2434).
+    pub(super) fn with_demise(
+        self,
+        s: Age,
+        action: Option<Action>,
+        delta: Ms,
+        delay_us: u64,
+    ) -> Result<[Branch; 2], Error> {
+        let offset = match action {
+            Some(
+                Action::Bloodthirst | Action::RagingBlow | Action::CrushingBlow | Action::Execute,
+            ) => 0,
+            Some(Action::Rampage) => self.rampage_us,
+            _ => return Err(Error::Entry),
+        };
+        let duration = u64::from(self.law.duration_ms) * 1000;
+        if delta != self.gcd
+            || delay_us != offset
+            || delay_us > self.gcd_us
+            || (duration + delay_us).div_ceil(self.gcd_us) > 127
+        {
+            return Err(Error::Stats);
+        }
+        let mut branches = self.row(s, action, delta)?;
+        for b in &mut branches {
+            // The RPPM grant is at cast time. The old stacks can expire
+            // between the cast and the extra Rampage grant.
+            let remaining = if b.proc {
+                duration
+            } else {
+                self.remaining_us(s)
+            };
+            let old = if remaining > delay_us { s.stacks } else { 0 };
+            let available = (old + u8::from(b.proc) + 1).min(self.law.max_stacks);
+            // sc_warrior.cpp:4534–4548: both grants precede the decrement.
+            b.consumed = action == Some(Action::Execute);
+            b.next.stacks = available - u8::from(b.consumed);
+            let active = if b.next.stacks > 0 {
+                self.gcd_us - delay_us
+            } else {
+                0
+            };
+            b.active_seconds = (remaining.min(delay_us) + active) as f64 / 1e6;
+            b.next.external =
+                if b.next.stacks == 0 || (delay_us == 0 && Ms::from(b.next.age) == delta) {
+                    0
+                } else {
+                    2 + u8::from(delay_us > 0)
+                };
+        }
+        Ok(branches)
+    }
+
     pub(super) fn row(
         self,
         s: Age,
@@ -274,6 +365,12 @@ impl Renewal {
         delta: Ms,
     ) -> Result<[Branch; 2], Error> {
         let dt = u16::try_from(delta).map_err(|_| Error::Stats)?;
+        if s.stacks > self.law.max_stacks
+            || (s.external != 0
+                && (delta != self.gcd || s.external < 2 || self.remaining_us(s) == 0))
+        {
+            return Err(Error::Stats);
+        }
         let age_ms = f64::from(s.age) * self.us_per_unit / 1000.;
         let gap_ms = (f64::from(s.gap) * self.us_per_unit / 1000.).min(f64::from(GAP));
         let attempt =
@@ -298,11 +395,23 @@ impl Renewal {
             let gap = (if attempt { 0 } else { s.gap })
                 .saturating_add(dt)
                 .min(self.gap_cap);
-            let remaining = f64::from(self.law.duration_ms) - if proc { 0. } else { age_ms };
-            let active_seconds = if stacks > 0 {
-                (remaining.max(0.) * 0.001).min(f64::from(dt) * self.us_per_unit / 1e6)
-            } else {
+            let mut external = 0;
+            let active_seconds = if stacks == 0 {
                 0.
+            } else if s.external != 0 && !proc {
+                let remaining = self.remaining_us(s);
+                if remaining > self.gcd_us {
+                    external = s.external + 2;
+                } else {
+                    stacks = 0;
+                }
+                remaining.min(self.gcd_us) as f64 / 1e6
+            } else {
+                let remaining = f64::from(self.law.duration_ms) - if proc { 0. } else { age_ms };
+                if age >= self.age_cap {
+                    stacks = 0;
+                }
+                (remaining.max(0.) * 0.001).min(f64::from(dt) * self.us_per_unit / 1e6)
             };
             Branch {
                 probability,
@@ -311,9 +420,10 @@ impl Renewal {
                 consumed,
                 active_seconds,
                 next: Age {
-                    stacks: if age >= self.age_cap { 0 } else { stacks },
+                    stacks,
                     age,
                     gap,
+                    external,
                 },
             }
         };
@@ -325,6 +435,150 @@ impl Renewal {
 mod tests {
     use super::*;
     use crate::markov::{self, Outcome};
+
+    fn demise(gcd_us: u64) -> Renewal {
+        let f = Fury::new(&[(112301, 1), (117385, 1), (117411, 1)]).unwrap();
+        let haste = gcd_us as f64 / 1_500_000.;
+        f.sudden_death_with_haste(haste, haste)
+            .unwrap()
+            .renewal(1500, gcd_us)
+            .unwrap()
+    }
+
+    #[test]
+    fn demise_grants_do_not_restart_the_natural_lockout_gap_or_tail() {
+        assert_eq!(std::mem::size_of::<Age>(), 6);
+        let law = demise(1_500_000);
+        let action = Some(Action::Bloodthirst);
+        for age in [1500, 3000, law.age_cap] {
+            let s = Age {
+                age,
+                gap: 1500,
+                ..Age::default()
+            };
+            let original = law.row(s, action, 1500).unwrap();
+            let added = law.with_demise(s, action, 1500, 0).unwrap();
+            for (base, extra) in original.into_iter().zip(added) {
+                assert_eq!(extra.probability, base.probability);
+                assert_eq!((extra.attempt, extra.proc), (base.attempt, base.proc));
+                assert_eq!(
+                    (extra.next.age, extra.next.gap),
+                    (base.next.age, base.next.gap)
+                );
+                assert_eq!(extra.next.stacks, 1 + u8::from(extra.proc));
+                assert_eq!(law.remaining_us(extra.next), 10_500_000);
+                assert_eq!(extra.active_seconds, 1.5);
+            }
+            // Even a grant during the lockout allows an attempt as soon
+            // as 3 s have passed since the original natural proc.
+            let [miss, hit] = law.row(added[0].next, action, 1500).unwrap();
+            assert!(miss.attempt);
+            assert_eq!(law.remaining_us(miss.next), 9_000_000);
+            assert_eq!(law.remaining_us(hit.next), 10_500_000);
+            assert_eq!(hit.next.external, 0);
+            assert_eq!(
+                hit.probability,
+                law.row(original[0].next, action, 1500).unwrap()[1].probability
+            );
+        }
+    }
+
+    #[test]
+    fn execute_consumes_one_after_both_grants_at_the_cap() {
+        use crate::{critical::CriticalDamage, fury::execute::ExecuteState};
+        let f = Fury::new(&[(112301, 1), (117385, 1), (117411, 1)]).unwrap();
+        let stats = f.precombat("dwarf", &[], false).unwrap();
+        let law = demise(1_500_000);
+        for stacks in 0..=2 {
+            let s = Age {
+                age: 4500,
+                gap: 1500,
+                stacks,
+                ..Age::default()
+            };
+            for branch in law.with_demise(s, Some(Action::Execute), 1500, 0).unwrap() {
+                let cast = f
+                    .execute(
+                        &stats,
+                        [100., 90.],
+                        CriticalDamage::default(),
+                        ExecuteState {
+                            sudden_death: stacks,
+                            sudden_death_proc: branch.proc,
+                            imminent_demise_proc: true,
+                            ..ExecuteState::default()
+                        },
+                    )
+                    .unwrap();
+                assert!(branch.consumed && cast.consumes_sudden_death);
+                assert_eq!(branch.next.stacks, cast.sudden_death_remaining);
+                let up = stacks != 0 || branch.proc;
+                assert_eq!(branch.next.stacks, u8::from(up));
+                assert_eq!(branch.active_seconds, if up { 1.5 } else { 0. });
+                assert_eq!(
+                    law.remaining_us(branch.next),
+                    if up { 10_500_000 } else { 0 }
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn rampage_includes_only_overlap_before_the_delayed_refresh() {
+        let law = demise(1_281_011);
+        let action = Some(Action::Rampage);
+        // After nine intervals 470,901 us of the old aura remain. Both
+        // stacks expire before Rampage's last hit at 900,000 us.
+        let s = Age {
+            age: 13500,
+            gap: 1500,
+            stacks: 2,
+            ..Age::default()
+        };
+        let [miss, both] = law.with_demise(s, action, 1500, 900_000).unwrap();
+        assert_eq!(miss.next.stacks, 1);
+        assert_eq!(miss.active_seconds, 0.851912);
+        assert_eq!(both.next.stacks, 2);
+        assert_eq!(both.active_seconds, 1.281011);
+        for b in [miss, both] {
+            assert_eq!(law.remaining_us(b.next), 11_618_989);
+        }
+        let empty = Age {
+            age: law.age_cap,
+            gap: 1500,
+            ..Age::default()
+        };
+        let [only, paired] = law.with_demise(empty, action, 1500, 900_000).unwrap();
+        assert_eq!(only.active_seconds, 0.381011);
+        assert_eq!(paired.active_seconds, 1.281011);
+        assert_eq!((only.next.stacks, paired.next.stacks), (1, 2));
+    }
+
+    #[test]
+    fn shared_expiry_at_the_delayed_hit_and_invalid_intervals() {
+        let law = demise(1_500_000);
+        let s = Age {
+            age: law.age_cap,
+            gap: 1500,
+            stacks: 2,
+            external: 2 * 8 + 1,
+        };
+        let rampage = Some(Action::Rampage);
+        assert_eq!(law.remaining_us(s), 900_000);
+        let [expired, _] = law.row(s, rampage, 1500).unwrap();
+        assert_eq!(expired.active_seconds, 0.9);
+        assert_eq!((expired.next.stacks, expired.next.external), (0, 0));
+        let [fresh, _] = law.with_demise(s, rampage, 1500, 900_000).unwrap();
+        assert_eq!(fresh.next.stacks, 1);
+        assert_eq!(fresh.active_seconds, 1.5);
+        assert!(law.with_demise(s, rampage, 1500, 0).is_err());
+        assert!(law.with_demise(s, None, 1500, 0).is_err());
+        assert!(law.row(s, rampage, 1000).is_err());
+        assert!(demise(800_000)
+            .with_demise(Age::default(), rampage, 1500, 900_000)
+            .is_err());
+    }
+
     #[test]
     fn condensed_tail_preserves_regular_attempt_rate_and_non_consumed_uptime() {
         let f = Fury::new(&[(112301, 1)]).unwrap();
