@@ -10,6 +10,8 @@
 //! relative to that base, separated by commas (0 for the base).
 #[path = "support/mid.rs"]
 mod mid;
+#[path = "support/timing.rs"]
+mod timing;
 
 use retail_formulas::{
     fury::{
@@ -65,6 +67,7 @@ fn main() {
     let blade = flag.is_some();
     let haste = flag.as_deref() == Some("haste");
     let unhinged = haste || flag.as_deref() == Some("unhinged");
+    let timing = if haste { args.next() } else { None };
     assert!(args.next().is_none() && workers > 0 && duration_us > 0);
     match mode.as_str() {
         "exact" => assert!(budget > 0 && seed == 0),
@@ -82,13 +85,14 @@ fn main() {
         (false, _) => vec![mid::profile(index, blade)],
     };
     let inputs: Vec<_> = profiles.iter().map(mid::Profile::candidate).collect();
-    let models = match (charge, haste) {
+    let mut models = match (charge, haste) {
         (true, true) => Horizon::prepare_slayer_variable_charge(&inputs, workers),
         (false, true) => Horizon::prepare_slayer_variable_pull(&inputs, FIXED, workers),
         (true, false) => Horizon::prepare_slayer_charge(&inputs, workers),
         (false, false) => Horizon::prepare_slayer_pull(&inputs, FIXED, workers),
     }
     .unwrap();
+    timing::apply(&mut models, timing.as_deref());
     let (rows, gains) = if mode == "exact" {
         match models[0].exact(duration_us, budget) {
             Ok(r) => (vec![r], Vec::new()),

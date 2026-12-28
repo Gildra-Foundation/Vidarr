@@ -1,9 +1,11 @@
 //! Frozen M70 single-target controls. Both sets of plate use the same
 //! MID1 Pandaren, with static contributions only, no set bonuses or runes.
-//! Usage: fury_slayer_plate [workers]. No result files are inputs.
+//! Usage: fury_slayer_plate [workers] [ms|queue|ms-queue|response]. No result files are inputs.
 #[allow(dead_code)]
 #[path = "support/mid.rs"]
 mod mid;
+#[path = "support/timing.rs"]
+mod timing;
 use retail_formulas::{
     fury::{equipped::ItemStats, rotation::hybrid::Horizon},
     stock::Weapon,
@@ -60,7 +62,10 @@ fn items(profile: &str, extra: bool) -> ItemStats {
 }
 
 fn main() {
-    let workers = std::env::args().nth(1).map_or(4, |s| s.parse().unwrap());
+    let mut args = std::env::args().skip(1);
+    let workers = args.next().map_or(4, |s| s.parse().unwrap());
+    let timing = args.next();
+    assert!(args.next().is_none());
     let p = mid::speed_profile(1);
     let common = p.candidate();
     assert_eq!(common.race, "pandaren");
@@ -83,7 +88,8 @@ fn main() {
             c.weapons = [&WEAPONS[i], &WEAPONS[1 - i]];
             c
         });
-        let models = Horizon::prepare_slayer_variable_charge(&inputs, workers).unwrap();
+        let mut models = Horizon::prepare_slayer_variable_charge(&inputs, workers).unwrap();
+        timing::apply(&mut models, timing.as_deref());
         let (rows, gains) =
             Horizon::compare(&models, 1_000_000 * SECONDS, seed, N, workers).unwrap();
         for (i, r) in rows.iter().enumerate() {

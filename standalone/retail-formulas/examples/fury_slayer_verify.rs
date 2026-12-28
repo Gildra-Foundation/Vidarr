@@ -4,6 +4,8 @@
 #[allow(dead_code)]
 #[path = "support/mid.rs"]
 mod mid;
+#[path = "support/timing.rs"]
+mod timing;
 use retail_formulas::fury::rotation::hybrid::{Horizon, Ranked};
 use std::{
     fs::{self, File},
@@ -58,6 +60,11 @@ fn save(
 
 fn main() -> std::io::Result<()> {
     let mut args: Vec<_> = std::env::args().skip(1).collect();
+    let timing = if args.len() > 5 && args[args.len() - 2] == "haste" {
+        args.pop()
+    } else {
+        None
+    };
     let haste = args.len() > 4 && args.last().is_some_and(|s| s == "haste");
     let unhinged = haste || (args.len() > 4 && args.last().is_some_and(|s| s == "unhinged"));
     if unhinged {
@@ -88,12 +95,13 @@ fn main() -> std::io::Result<()> {
         .iter()
         .map(mid::Profile::candidate)
         .collect::<Vec<_>>();
-    let models = if haste {
+    let mut models = if haste {
         Horizon::prepare_slayer_variable_charge(&inputs, workers)
     } else {
         Horizon::prepare_slayer_charge(&inputs, workers)
     }
     .unwrap();
+    timing::apply(&mut models, timing.as_deref());
     if args.len() == 5 {
         // Compare equal precision on every retained row using the exact
         // same confirmation blocks. Reference uses a separate larger range.
