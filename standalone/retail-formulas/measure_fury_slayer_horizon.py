@@ -276,6 +276,39 @@ def check(folder):
             results[key] = validate(c, data, builds)
     print(len(records), "processes verified")
     summarize(results, costs)
+    return results, costs
+
+
+def compare(separate, shared):
+    a, prior = check(separate)
+    b, current = check(shared)
+    count = 0
+    for key, rows in a.items():
+        for omit, row in rows.items():
+            for field, value in row.items():
+                other = b[key][omit][field]
+                require(
+                    isclose(value, other, rel_tol=1e-10, abs_tol=1e-10),
+                    (key, omit, field, value, other),
+                )
+            count += 1
+    print(count, "paired forecasts verified")
+    for profile in PROFILES:
+        for workers in (1, WORKERS):
+            key = profile, "fast", workers
+            for j, label in enumerate(("wall", "CPU")):
+                before = median(x[j] for x in prior[key])
+                after = median(x[j] for x in current[key])
+                print(
+                    profile,
+                    workers,
+                    label,
+                    "separate/shared",
+                    before,
+                    after,
+                    "ratio",
+                    before / after,
+                )
 
 
 if __name__ == "__main__":
@@ -283,6 +316,7 @@ if __name__ == "__main__":
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--run", type=Path, metavar="NEW_DIR")
     action.add_argument("--check", type=Path, metavar="DIR")
+    action.add_argument("--compare", nargs=2, type=Path, metavar=("SEPARATE", "SHARED"))
     target = Path(
         os.environ.get("CARGO_TARGET_DIR", Path(__file__).with_name("target"))
     )
@@ -292,4 +326,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.run:
         run(args.binary, args.run)
-    check(args.run or args.check)
+    if args.compare:
+        compare(*args.compare)
+    else:
+        check(args.run or args.check)
