@@ -94,6 +94,12 @@ impl Fury {
 }
 
 impl SuddenDeath {
+    fn chance(&self, gap_ms: f64, blp_ms: f64) -> f64 {
+        let per_ms = self.rppm / 60_000.;
+        let protection = 1. + 3. * (blp_ms * per_ms - 1.5).max(0.);
+        (gap_ms * per_ms * protection).min(1.)
+    }
+
     // sc_warrior.cpp:1666,1706–1718. One check per foreground special
     // attack. Avatar and Recklessness derive from warrior_spell_t. Extra
     // hits, auto attacks and background actions never enter this list.
@@ -141,9 +147,7 @@ impl SuddenDeath {
         let attempt = Self::eligible(action) && state.icd_ms == 0 && state.since_attempt_ms != 0;
         let gap = if attempt { state.since_attempt_ms } else { 0 };
         let blp = (state.blp_ms + u32::from(gap)).min(BLP);
-        let per_ms = self.rppm / 60_000.;
-        let protection = 1. + 3. * (f64::from(blp) * per_ms - 1.5).max(0.);
-        let p = (f64::from(gap) * per_ms * protection).min(1.);
+        let p = self.chance(f64::from(gap), f64::from(blp));
         let dt = u16::try_from(elapsed_ms).unwrap_or(u16::MAX);
         let since_attempt_ms = (state.since_attempt_ms - gap).saturating_add(dt).min(GAP);
         let outcome = |proc: bool, probability| {
@@ -185,17 +189,55 @@ impl SuddenDeath {
     }
 }
 
-/// The capped RPPM age and gap use unhasted milliseconds. A fresh stack
-/// from Imminent Demise can outlive the aura granted by the last RPPM proc.
+/// The stationary age and gap use unhasted milliseconds. On a finite
+/// Thane horizon these same two fields hold the exact pull clocks below.
 #[derive(Hash, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
 pub(super) struct Age {
     pub stacks: u8,
     age: u16,
     gap: u16,
-    /// Zero for no stacks or a lifetime already implied by age. Otherwise
-    /// twice the number of whole GCDs since the granting cast, plus one
-    /// for the delayed Rampage impact. Uses the former padding byte.
+    /// Zero for ordinary renewal. Imminent Demise uses values >= 2
+    /// (twice the elapsed GCDs, plus one for the delayed Rampage hit).
+    /// The unused value 1 tags a finite Thane clock without growing Age.
     external: u8,
+}
+
+// On this lattice a third of a GCD is at least 250 ms. Capped BLP
+// consists of at most 4000 ordinary steps plus at most 286 capped 3.5 s
+// gaps. Store those counts separately to avoid rounding nonintegral GCDs.
+// One u16 holds 12 bits of ordinary steps and 4 of current gap (<=14).
+// The other holds 9 bits of capped gaps and 7 of aura age (12 s <=48).
+const PULL: u8 = 1;
+const OLD: u16 = 127;
+#[derive(Default, Clone, Copy)]
+struct PullClock {
+    age: u16,
+    gap: u16,
+    ordinary: u16,
+    capped: u16,
+}
+
+impl PullClock {
+    fn from_age(s: Age) -> Self {
+        Self {
+            age: s.age >> 9,
+            gap: s.gap & 15,
+            ordinary: s.gap >> 4,
+            capped: s.age & 511,
+        }
+    }
+
+    fn pack(self, stacks: u8) -> Age {
+        debug_assert!(
+            self.age <= OLD && self.gap < 16 && self.ordinary < 4096 && self.capped < 512
+        );
+        Age {
+            stacks,
+            age: self.age << 9 | self.capped,
+            gap: self.ordinary << 4 | self.gap,
+            external: PULL,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Default)]
@@ -283,6 +325,86 @@ impl SuddenDeath {
 }
 
 impl Renewal {
+    /// At the pull no proc has occurred, so the ICD is ready but the
+    /// RPPM gap is zero. Only eligible attempts later than t=0 count.
+    pub(super) fn pull(&self) -> Age {
+        PullClock {
+            age: OLD,
+            ..PullClock::default()
+        }
+        .pack(0)
+    }
+
+    /// Keep the full bad-luck history for a finite sequence. The short
+    /// and long gaps below are measured in thirds of a microsecond.
+    fn pull_row(self, s: Age, action: Option<Action>, delta: Ms) -> Result<[Branch; 2], Error> {
+        let unit = self.gcd_us;
+        if self.gcd != 1500
+            || !(750_000..=3_500_000).contains(&unit)
+            || self.law.duration_ms > 12_000
+            || self.law.icd_ms > self.law.duration_ms
+            || !delta.is_multiple_of(500)
+            || s.stacks > self.law.max_stacks
+        {
+            return Err(Error::Stats);
+        }
+        let dt = u16::try_from(delta / 500).map_err(|_| Error::Stats)?;
+        let limit = u64::from(GAP) * 3000;
+        let mut clock = PullClock::from_age(s);
+        let age = u64::from(clock.age) * unit;
+        let gap = u64::from(clock.gap) * unit;
+        let attempt =
+            SuddenDeath::eligible(action) && age >= u64::from(self.law.icd_ms) * 3000 && gap > 0;
+        let chance = if attempt {
+            if gap >= limit {
+                clock.capped += 1;
+            } else {
+                clock.ordinary += clock.gap;
+            }
+            clock.gap = 0;
+            let blp = u64::from(clock.capped) * limit + u64::from(clock.ordinary) * unit;
+            if blp >= u64::from(BLP) * 3000 {
+                // All further failed attempts see the same capped history.
+                clock.capped = BLP.div_ceil(u32::from(GAP)) as u16;
+                clock.ordinary = 0;
+            }
+            self.law.chance(
+                gap.min(limit) as f64 / 3000.,
+                (blp as f64 / 3000.).min(f64::from(BLP)),
+            )
+        } else {
+            0.
+        };
+        let term = |proc: bool, probability: f64| {
+            let mut next = if proc { PullClock::default() } else { clock };
+            let lifetime = u64::from(self.law.duration_ms) * 3000;
+            let remaining = lifetime.saturating_sub(u64::from(next.age) * unit);
+            let mut stacks = (s.stacks + u8::from(proc)).min(self.law.max_stacks);
+            let consumed = action == Some(Action::Execute) && stacks != 0;
+            stacks -= u8::from(consumed);
+            let elapsed = u64::from(dt) * unit;
+            let active = if stacks == 0 {
+                0
+            } else {
+                remaining.min(elapsed)
+            };
+            if remaining <= elapsed {
+                stacks = 0;
+            }
+            next.age = next.age.saturating_add(dt).min(OLD);
+            next.gap = next.gap.saturating_add(dt).min(limit.div_ceil(unit) as u16);
+            Branch {
+                probability,
+                proc,
+                attempt,
+                consumed,
+                active_seconds: active as f64 / 3e6,
+                next: next.pack(stacks),
+            }
+        };
+        Ok([term(false, 1. - chance), term(chance > 0., chance)])
+    }
+
     /// Exact time left on the shared aura in the fixed-GCD Slayer list.
     /// The two possible grant offsets are zero and Rampage's fourth hit
     /// (sc_warrior.cpp:5723,5798). No rounding to a whole GCD.
@@ -321,7 +443,8 @@ impl Renewal {
             _ => return Err(Error::Entry),
         };
         let duration = u64::from(self.law.duration_ms) * 1000;
-        if delta != self.gcd
+        if s.external == PULL
+            || delta != self.gcd
             || delay_us != offset
             || delay_us > self.gcd_us
             || (duration + delay_us).div_ceil(self.gcd_us) > 127
@@ -364,6 +487,9 @@ impl Renewal {
         action: Option<Action>,
         delta: Ms,
     ) -> Result<[Branch; 2], Error> {
+        if s.external == PULL {
+            return self.pull_row(s, action, delta);
+        }
         let dt = u16::try_from(delta).map_err(|_| Error::Stats)?;
         if s.stacks > self.law.max_stacks
             || (s.external != 0
@@ -443,6 +569,96 @@ mod tests {
             .unwrap()
             .renewal(1500, gcd_us)
             .unwrap()
+    }
+
+    #[test]
+    fn pull_has_no_icd_until_the_first_success() {
+        let law = demise(1_281_011);
+        let action = Some(Action::Bloodbath);
+        let [first, _] = law.row(law.pull(), action, 1500).unwrap();
+        assert!(!first.attempt);
+        let [miss, hit] = law.row(first.next, action, 1500).unwrap();
+        assert!(miss.attempt && hit.proc);
+        assert!((hit.probability - 1.281011 * law.law.rppm / 60.).abs() < 1e-14);
+        assert_eq!(hit.next.stacks, 1);
+        assert!(law.row(miss.next, action, 1500).unwrap()[0].attempt);
+        let locked = law.row(hit.next, action, 1500).unwrap()[0];
+        assert!(!locked.attempt);
+        let later = law.row(locked.next, action, 1500).unwrap()[0];
+        assert!(!later.attempt);
+        let [_, proc] = law.row(later.next, Some(Action::Execute), 1500).unwrap();
+        assert!(proc.attempt && proc.proc && proc.consumed);
+        assert_eq!(proc.next.stacks, 1);
+        assert!((proc.probability - 3.5 * law.law.rppm / 60.).abs() < 1e-14);
+        assert!(law.with_demise(law.pull(), action, 1500, 0).is_err());
+        assert!(law.row(law.pull(), action, 501).is_err());
+    }
+
+    #[test]
+    fn pull_matches_the_full_rppm_law_across_long_gaps_and_execute() {
+        let law = demise(1_200_000);
+        let mut compact = law.pull();
+        let mut exact = SuddenDeathState::default();
+        let mut protected = false;
+        // Include long droughts, partial waits, untriggerable actions
+        // and a success followed by an ICD. No sampled outcomes.
+        for i in 0..400 {
+            let action = match i % 8 {
+                1 => Some(Action::Recklessness),
+                2 | 4 => None,
+                5 => Some(Action::Execute),
+                _ => Some(Action::Bloodthirst),
+            };
+            let delta = [1500, 0, 1000, 1500, 3000, 1500, 1500, 1500][i % 8];
+            let dt = delta * 4 / 5;
+            let a = law.row(compact, action, delta).unwrap();
+            let b = law.law.outcomes(exact, action, dt).unwrap();
+            for (x, y) in a.into_iter().zip(b) {
+                assert_eq!(
+                    (x.attempt, x.proc, x.consumed),
+                    (y.attempt, y.proc, y.consumed)
+                );
+                assert!((x.probability - y.probability).abs() < 1e-14);
+                assert_eq!(x.next.stacks, y.next.stacks);
+                let active = if y.proc || exact.stacks > 0 {
+                    let lifetime = if y.proc {
+                        law.law.duration_ms
+                    } else {
+                        exact.remaining_ms
+                    };
+                    let count = (exact.stacks + u8::from(y.proc)).min(law.law.max_stacks);
+                    if count > u8::from(y.consumed) {
+                        dt.min(u64::from(lifetime))
+                    } else {
+                        0
+                    }
+                } else {
+                    0
+                };
+                assert!((x.active_seconds - active as f64 / 1000.).abs() < 1e-14);
+            }
+            protected |= exact.blp_ms as f64 * law.law.rppm / 60_000. > 1.5 && b[1].attempt;
+            let select = usize::from((i % 83 == 0 || b[0].probability == 0.) && b[1].proc);
+            compact = a[select].next;
+            exact = b[select].next;
+        }
+        assert!(protected);
+    }
+
+    #[test]
+    fn pull_blp_saturates_for_both_capped_and_short_gap_histories() {
+        let mut law = demise(750_000);
+        law.law.rppm = 0.1;
+        let action = Some(Action::Bloodthirst);
+        for (dt, ms) in [(500, 250.), (7500, 3500.)] {
+            let mut s = law.pull();
+            for _ in 0..5000 {
+                s = law.row(s, action, dt).unwrap()[0].next;
+            }
+            let next = law.row(s, action, dt).unwrap();
+            assert_eq!(next[0].next, s);
+            assert_eq!(next[1].probability, law.law.chance(ms, f64::from(BLP)));
+        }
     }
 
     #[test]
