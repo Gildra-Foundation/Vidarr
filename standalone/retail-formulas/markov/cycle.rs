@@ -1,0 +1,297 @@
+//! Markov renewal at successive activations of a shared fixed cooldown.
+//! A band contributes a power of its delay companion matrix. If P_d is
+//! the submatrix of rows holding for d units, this matrix maps
+//! (x0, x1, ...) to (x1 + x0 P_1, x2 + x0 P_2, ...). At the final cut,
+//! sum the columns: the first available decision starts the next cycle,
+//! including any overshoot in the *preceding* holding reward.
+//!
+//! Solve x = x B for the product B. Only a few coefficient vectors are
+//! needed, even for long powers. No trajectory, encounter length, or
+//! independence assumption at changes of band enters these equations.
+use super::{
+    rates::{Rates, Rewards, MAX_LINKS, MAX_STATES},
+    Error, Outcome,
+};
+use std::collections::HashMap;
+use std::hash::{BuildHasherDefault, DefaultHasher, Hash};
+
+#[derive(Clone, Copy)]
+pub(crate) struct Band<M> {
+    pub mode: M,
+    pub power: usize,
+}
+
+#[derive(Clone, Copy)]
+struct Row {
+    end: u32,
+    delay: u32,
+    mean: u32,
+}
+struct Kernel {
+    power: usize,
+    rows: Vec<Row>,
+    edges: Vec<(u32, f64)>,
+}
+
+struct Product<const N: usize> {
+    factors: Vec<Kernel>,
+    rewards: Vec<(f64, [f64; N])>,
+    delays: usize,
+    links: usize,
+}
+
+impl<const N: usize> Product<N> {
+    // Contract the product with an entire probability vector. For reward
+    // evaluation accumulate the geometric sum of the decision blocks first.
+    fn apply(&self, x: &[f64], mut totals: Option<&mut [f64]>) -> Vec<f64> {
+        let n = x.len();
+        let mut coeff = vec![vec![0.; n]; self.delays + 1];
+        coeff[0].copy_from_slice(x);
+        let mut visits = vec![0.; n];
+        for k in &self.factors {
+            if totals.is_some() {
+                visits.fill(0.);
+            }
+            for _ in 0..k.power {
+                let (front, rest) = coeff.split_first_mut().unwrap();
+                if totals.is_some() {
+                    for (v, &a) in visits.iter_mut().zip(front.iter()) {
+                        *v += a;
+                    }
+                }
+                let mut start = 0;
+                for (row, &mass) in k.rows.iter().zip(front.iter()) {
+                    let end = row.end as usize;
+                    if mass != 0. {
+                        let dest = &mut rest[row.delay as usize - 1];
+                        for &(j, p) in &k.edges[start..end] {
+                            dest[j as usize] += mass * p;
+                        }
+                    }
+                    start = end;
+                }
+                front.fill(0.);
+                coeff.rotate_left(1);
+            }
+            if let Some(t) = totals.as_deref_mut() {
+                for (row, &v) in k.rows.iter().zip(&visits) {
+                    let (seconds, rewards) = &self.rewards[row.mean as usize];
+                    t[N] += v * seconds;
+                    for (sum, &r) in t.iter_mut().zip(rewards) {
+                        *sum += v * r;
+                    }
+                }
+            }
+        }
+        let (first, rest) = coeff.split_first_mut().unwrap();
+        for other in rest {
+            for (p, q) in first.iter_mut().zip(other) {
+                *p += *q;
+            }
+        }
+        std::mem::take(first)
+    }
+
+    fn balance(self, n: usize) -> Result<(Rates<N>, f64), Error> {
+        let mut x = vec![1. / n as f64; n];
+        let mut sums = vec![0.; N + 1];
+        let mut measure = false;
+        for _ in 0..256 {
+            let mut y = self.apply(&x, measure.then_some(sums.as_mut_slice()));
+            let total: f64 = y.iter().sum();
+            let residual: f64 = x.iter().zip(&y).map(|(a, b)| (a - b).abs()).sum();
+            if !residual.is_finite() || (total - 1.).abs() > 1e-10 {
+                break;
+            }
+            if measure {
+                let duration = sums[N];
+                if residual > 1e-10 || duration <= 0. || !duration.is_finite() {
+                    break;
+                }
+                let per_second = std::array::from_fn(|i| sums[i] / duration);
+                if per_second.iter().any(|r| !r.is_finite()) {
+                    return Err(Error::NonFiniteRate);
+                }
+                return Ok((
+                    Rates {
+                        states: n,
+                        transitions: self.links,
+                        per_second,
+                        residual,
+                    },
+                    duration,
+                ));
+            }
+            measure = residual < 1e-11;
+            for v in &mut y {
+                *v /= total;
+            }
+            x = y;
+        }
+        Err(Error::NonUniqueOrIllConditioned)
+    }
+}
+
+/// A row must have a fixed holding time on the given rational microsecond
+/// lattice. Rows are shared by all powers of a factor. Enumerate the union
+/// of mode closures; unreachable cross-section states have zero mass.
+pub(crate) fn stationary<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usize>(
+    origin: S,
+    bands: &[Band<M>],
+    unit_us: u64,
+    divisor: u64,
+    max_delay: usize,
+    mut law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
+) -> Result<(Rates<N>, f64), E> {
+    if divisor == 0
+        || unit_us < divisor
+        || bands.is_empty()
+        || bands.iter().any(|b| b.power == 0)
+        || max_delay == 0
+        || max_delay > 256
+    {
+        return Err(Error::InvalidLaw.into());
+    }
+    let mut ids = HashMap::<S, u32, BuildHasherDefault<DefaultHasher>>::default();
+    ids.insert(origin, 0);
+    let mut states = vec![origin];
+    let mut factors: Vec<_> = bands
+        .iter()
+        .map(|b| Kernel {
+            power: b.power,
+            rows: Vec::new(),
+            edges: Vec::new(),
+        })
+        .collect();
+    let mut store = Rewards::default();
+    let mut links = 0;
+    let mut i = 0;
+    while i < states.len() {
+        for (k, b) in factors.iter_mut().zip(bands) {
+            let outcomes = law(states[i], b.mode)?;
+            let seconds = outcomes.first().ok_or(Error::InvalidLaw)?.seconds;
+            let d = (seconds * 1e6 * divisor as f64 / unit_us as f64).round() as usize;
+            if d == 0
+                || d > max_delay
+                || outcomes.iter().any(|o| o.seconds != seconds)
+                || ((unit_us as f64 * d as f64 / divisor as f64).round() - seconds * 1e6).abs()
+                    > 1e-7
+            {
+                return Err(Error::InvalidLaw.into());
+            }
+            let start = k.edges.len();
+            let mean = store.row::<_, E>(outcomes, |s, p| {
+                let j = *ids.entry(s).or_insert_with(|| {
+                    states.push(s);
+                    (states.len() - 1) as u32
+                });
+                if let Some((_, mass)) = k.edges[start..].iter_mut().find(|e| e.0 == j) {
+                    *mass += p;
+                } else {
+                    k.edges.push((j, p));
+                    links += 1;
+                    if links > MAX_LINKS || states.len() > MAX_STATES {
+                        return Err(Error::TooManyStates.into());
+                    }
+                }
+                Ok(())
+            })?;
+            k.rows.push(Row {
+                end: k.edges.len() as u32,
+                delay: d as u32,
+                mean,
+            });
+        }
+        i += 1;
+    }
+    drop(ids);
+    drop(states);
+    let rewards = store.values;
+    drop(store.known);
+    Product {
+        factors,
+        rewards,
+        delays: max_delay,
+        links,
+    }
+    .balance(i)
+    .map_err(Into::into)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn row(s: bool, active: bool) -> Vec<Outcome<bool, 1>> {
+        let p = if active {
+            0.8
+        } else if s {
+            0.4
+        } else {
+            0.1
+        };
+        let seconds = if s { 2. } else { 1. };
+        [(true, p), (false, 1. - p)]
+            .map(|(next, probability)| Outcome {
+                next,
+                probability,
+                seconds,
+                rewards: [f64::from(active && s)],
+            })
+            .into()
+    }
+    #[test]
+    fn product_matches_expanded_chain_including_gaps_and_overshoot() {
+        let bands = [
+            Band {
+                mode: true,
+                power: 2,
+            },
+            Band {
+                mode: false,
+                power: 3,
+            },
+        ];
+        let (r, period) =
+            stationary::<_, _, Error, 1>(false, &bands, 1_000_000, 1, 2, |s, m| Ok(row(s, m)))
+                .unwrap();
+        let exact = super::super::stationary((false, 0), |(s, t)| {
+            row(s, t < 2)
+                .into_iter()
+                .map(|e| {
+                    let end = t + e.seconds as u32;
+                    Outcome {
+                        next: (e.next, if end >= 5 { 0 } else { end }),
+                        probability: e.probability,
+                        seconds: e.seconds,
+                        rewards: [e.rewards[0], f64::from(t == 0)],
+                    }
+                })
+                .collect()
+        })
+        .unwrap();
+        assert!((period - 1. / exact.rates[1]).abs() < 1e-10);
+        assert!(period > 5. && period < 6.);
+        assert!((r.per_second[0] - exact.rates[0]).abs() < 1e-11);
+        assert_eq!(r.states, 2);
+        assert!(r.residual < 1e-10);
+    }
+
+    #[test]
+    fn never_round_an_unrepresentable_holding_law() {
+        let bands = [Band {
+            mode: true,
+            power: 1,
+        }];
+        for value in [0., 1.001, 2., 4.] {
+            assert_eq!(
+                stationary::<_, _, Error, 1>(false, &bands, 1_000_000, 1, 2, |s, m| {
+                    let mut edges = row(s, m);
+                    edges[0].seconds = value;
+                    Ok(edges)
+                })
+                .unwrap_err(),
+                Error::InvalidLaw
+            );
+        }
+    }
+}

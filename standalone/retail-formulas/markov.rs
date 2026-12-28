@@ -9,6 +9,7 @@ pub mod conditional;
 pub mod window;
 pub(crate) mod marked;
 pub(crate) mod feedback;
+pub(crate) mod cycle;
 
 pub struct Outcome<S, const N: usize> {
     pub next: S,
