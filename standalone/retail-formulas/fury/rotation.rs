@@ -1374,6 +1374,7 @@ impl Model {
                             let sd = &death[t.pick(death[0].probability)];
                             let blast = &charges[t.pick(charges[0].probability)];
                             let burst = &power[t.pick(power[0].probability)];
+                            draw.gushing = gushing;
                             draw.next = Some(destination(rage, sd, blast, burst));
                         }
                         continue;

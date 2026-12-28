@@ -129,7 +129,6 @@ impl Phases {
             || [&down, up].iter().any(|m| {
                 m.avatar
                     || m.strikes.gcd_us != unit
-                    || m.cold.is_some()
                     || m.clap.is_some()
                     || m.blast.is_some()
                     || m.replaced != (m.bleed.is_some() && m.recklessness)

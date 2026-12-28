@@ -1,11 +1,13 @@
 //! Finite single-target Slayer. The physical action is selected once, before
 //! the shared PRD outcome. Immediate damage integrates both outcomes. Only
 //! the successor needs to know which branch produced the new stacks.
+mod bleeds;
 use super::{
     super::{reuse, storm, Branch},
     executioner::Tracker,
     Action, Candidate, Error, Failure, Reward, Storm,
 };
+use crate::fury::bloodbath::Bleed;
 use crate::{
     critical::CriticalDamage,
     fury::{
@@ -21,22 +23,14 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
     let reck = b.entry(112281).is_some();
     let modes = b.rotation_modes(Branch::Slayer);
     // Keep the stationary guard intact. This path has its own cooldown,
-    // bleed and executioner clocks, but no Gushing Wound or Rend clock.
+    // pandemic, rolling bleed and executioner clocks.
     let supported = |id| match id {
-        112281 | 136451 | 136735 => true,
+        112281 | 136451 | 136735 | 112271 | 137472 => true,
         134032 => reck,
         137002..=137004 => reck && b.berserker_rank().is_ok(),
         _ => false,
     };
-    if let Some(id) = b
-        .rotation_blockers(modes)
-        .find(|&id| !supported(id))
-        .or_else(|| {
-            [112271, 137472]
-                .into_iter()
-                .find(|&id| b.entry(id).is_some())
-        })
-    {
+    if let Some(id) = b.rotation_blockers(modes).find(|&id| !supported(id)) {
         return Err(Failure::UnsupportedTalent(id));
     }
     let prepare = b.model_factory(
@@ -81,6 +75,8 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
 struct Terms {
     strike: [Dominance; 2],
     execute: StackTerms,
+    rend: Option<Bleed>,
+    gushing: Option<Bleed>,
 }
 
 pub(super) struct Slayer {
@@ -135,6 +131,26 @@ impl Slayer {
                 levels.push(Terms {
                     strike: [make(false)?, make(true)?],
                     execute: b.stack_terms_active(&stats, dps, crit, recklessness)?,
+                    rend: b
+                        .entry(137472)
+                        .map(|_| {
+                            crate::fury::rotation::rend::active_terms(
+                                b,
+                                c.race,
+                                &stats,
+                                dps,
+                                recklessness,
+                                false,
+                            )
+                        })
+                        .transpose()?,
+                    gushing: b
+                        .entry(112271)
+                        .map(|_| {
+                            b.cold_steel(c.race, &stats, dps, recklessness, false)
+                                .map(|t| t.bleed)
+                        })
+                        .transpose()?,
                 });
             }
         }
@@ -143,7 +159,9 @@ impl Slayer {
         let law = levels[0].strike[0];
         let rampage_us = law.rampage_delay_ms * 1000;
         let duration_us = b.executioner_duration_ms()? * 1000;
-        if rampage_us != model.rampage_delay[3]
+        if (levels[0].rend.is_some()
+            && (model.ww_delay[0] != 0 || !model.whirlwind[0].applies_rend))
+            || rampage_us != model.rampage_delay[3]
             || rampage_us >= unit
             || law.icd_ms * 1000 > unit
             || duration_us + rampage_us > 33 * unit

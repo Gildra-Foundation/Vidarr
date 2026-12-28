@@ -13,6 +13,10 @@ pub struct Forecast {
     pub lightning_dps: f64,
     /// Already included in DPS. Executioner is the increase on Execute.
     pub slayer_dps: f64,
+    pub gushing_dps: f64,
+    pub rend_dps: f64,
+    pub gushing_applications: f64,
+    pub rend_applications: f64,
     pub executioner_bonus_dps: f64,
     pub slayer_hits: f64,
     pub demise_grants: f64,
@@ -35,6 +39,10 @@ impl Reward {
     fn add(&mut self, r: Self, p: f64) {
         self.damage += p * r.damage;
         self.slayer += p * r.slayer;
+        self.gushing += p * r.gushing;
+        self.rend += p * r.rend;
+        self.gushing_applications += p * r.gushing_applications;
+        self.rend_applications += p * r.rend_applications;
         self.executioner += p * r.executioner;
         self.slayer_hits += p * r.slayer_hits;
         self.demise_grants += p * r.demise_grants;
@@ -57,6 +65,10 @@ impl Reward {
             self.damage,
             self.lightning,
             self.slayer,
+            self.gushing,
+            self.rend,
+            self.gushing_applications,
+            self.rend_applications,
             self.executioner,
             self.slayer_hits,
             self.demise_grants,
@@ -70,7 +82,14 @@ impl Reward {
         .iter()
         .all(|v| v.is_finite() && *v >= 0.)
             || self.reck_time > seconds * n * (1. + 1e-10)
-            || self.slayer + self.executioner + self.lightning + self.odyn + self.wounds + self.bath
+            || self.rend
+                + self.gushing
+                + self.slayer
+                + self.executioner
+                + self.lightning
+                + self.odyn
+                + self.wounds
+                + self.bath
                 > self.damage * (1. + 1e-10)
             || self.final_damage > self.damage * (1. + 1e-10)
         {
@@ -82,6 +101,10 @@ impl Reward {
             standard_error: se / seconds,
             lightning_dps: self.lightning / time,
             slayer_dps: self.slayer / time,
+            gushing_dps: self.gushing / time,
+            rend_dps: self.rend / time,
+            gushing_applications: self.gushing_applications / n,
+            rend_applications: self.rend_applications / n,
             executioner_bonus_dps: self.executioner / time,
             slayer_hits: self.slayer_hits / n,
             demise_grants: self.demise_grants / n,
@@ -111,6 +134,7 @@ impl Cursor {
             self.mark,
             self.pending.key(),
             self.tracker,
+            self.bleeds,
             self.s,
         )
     }
@@ -290,7 +314,7 @@ impl Horizon {
                     return Err(markov::Error::TooManyStates.into());
                 }
                 work += 1;
-                let (reward, terminal) =
+                let (reward, terminal, refreshed) =
                     self.resolve(&mut cursor, clock, None, &mut edges, first, split)?;
                 totals.add(reward, p);
                 if terminal {
@@ -299,6 +323,10 @@ impl Horizon {
                     for edge in &edges {
                         if edge.probability == 0. {
                             continue;
+                        }
+                        let mut cursor = cursor;
+                        if edge.rewards[super::super::Reward::Gushing as usize] > 0. {
+                            cursor.bleeds[1] = refreshed;
                         }
                         cursor.s = edge.next;
                         frontier.entry(cursor.key()).or_insert((cursor, 0.)).1 +=

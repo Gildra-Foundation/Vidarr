@@ -5,6 +5,7 @@ mod delay;
 mod executioner;
 mod slayer;
 use super::{Branch, Ticket};
+use crate::fury::rotation::rend::Clock as BleedClock;
 use executioner::Tracker;
 use slayer::{Slayer, Split};
 mod solve;
@@ -76,6 +77,7 @@ struct Cursor {
     mark: Mark,
     pending: Pending,
     tracker: Tracker,
+    bleeds: [BleedClock; 2],
     s: State,
 }
 
@@ -83,6 +85,10 @@ struct Cursor {
 struct Reward {
     damage: f64,
     slayer: f64,
+    gushing: f64,
+    rend: f64,
+    gushing_applications: f64,
+    rend_applications: f64,
     executioner: f64,
     slayer_hits: f64,
     demise_grants: f64,
@@ -322,6 +328,7 @@ impl Horizon {
             _ => (splits[0], draw),
         };
         self.resolve(cursor, clock, draw, edges, first, choice)
+            .map(|(r, last, _)| (r, last))
     }
 
     fn begin(&self, cursor: &mut Cursor, clock: Clock) -> Result<(bool, [Split; 2]), Failure> {
@@ -357,7 +364,7 @@ impl Horizon {
         edges: &mut Vec<Edge>,
         first: bool,
         split: Split,
-    ) -> Result<(Reward, bool), Failure> {
+    ) -> Result<(Reward, bool, BleedClock), Failure> {
         let elapsed = cursor.elapsed;
         let remaining = health.length() - elapsed;
         let table = &self.phases[self.map[health.index(elapsed)]];
@@ -398,6 +405,7 @@ impl Horizon {
             None => Destinations::All(edges),
         };
         let mut periodic = cursor.pending.path();
+        let mut refreshed = BleedClock::default();
         let mut adjusted = None;
         let (delta, spent) = model.visit_expiring(
             s,
@@ -425,9 +433,20 @@ impl Horizon {
                 let duration = (ms / 500) * self.unit;
                 let length = duration.min(remaining);
                 if let Some(law) = &self.slayer {
-                    if ms != 1500 {
+                    if ms != 1500 || length % 3 != 0 {
                         return Err(markov::Error::InvalidLaw.into());
                     }
+                    refreshed = law.bleeds(
+                        model,
+                        s,
+                        action,
+                        effects,
+                        frame,
+                        left,
+                        length / 3,
+                        &mut cursor.bleeds,
+                        &mut result,
+                    );
                     if split.offset <= length {
                         let level = frame.map_or(0, |f| f.window.count(split.offset));
                         law.reward(
@@ -478,7 +497,8 @@ impl Horizon {
                     result.odyn = dot + result.odyn_casts * hit.direct;
                     result.damage =
                         hit.direct + hit.lightning + hit.autos + dot + result.wounds + result.bath;
-                    result.damage += result.slayer + result.executioner;
+                    result.damage +=
+                        result.slayer + result.executioner + result.gushing + result.rend;
                     result.final_damage = result.damage;
                     result.final_lightning = hit.lightning;
                     return Ok(ControlFlow::Break(()));
@@ -496,9 +516,12 @@ impl Horizon {
         }
         if remaining <= duration {
             cursor.elapsed = health.length();
-            return Ok((result, true));
+            return Ok((result, true, refreshed));
         }
         let mean = if draw.is_some() {
+            if sampled.gushing {
+                cursor.bleeds[1] = refreshed;
+            }
             let (next, rewards) = sampled.finish()?;
             cursor.s = next;
             rewards
@@ -533,7 +556,12 @@ impl Horizon {
                 result.damage = mean[0];
             }
         }
-        result.damage += result.wounds + result.bath + result.slayer + result.executioner;
+        result.damage += result.wounds
+            + result.bath
+            + result.slayer
+            + result.executioner
+            + result.gushing
+            + result.rend;
         cursor.tracker = split.next;
         let saved = match cast.and_then(|c| c.anger) {
             Some(anger) => 3 * anger.reduction_us(spent)?,
@@ -543,7 +571,7 @@ impl Horizon {
         cursor.cooldown = cursor.cooldown.saturating_sub(saved + duration);
         cursor.reck = left.saturating_sub(duration);
         cursor.pending = periodic.pending();
-        Ok((result, false))
+        Ok((result, false, refreshed))
     }
 }
 

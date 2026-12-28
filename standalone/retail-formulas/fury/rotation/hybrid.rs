@@ -157,6 +157,8 @@ fn rewards(r: &[f64; TERMS]) -> Immediate {
 // Continue integrating the reward even after selecting a successor.
 #[derive(Default)]
 pub(super) struct Draw {
+    // The chosen Bloodthirst crit also determines the next bleed clock.
+    pub(super) gushing: bool,
     mass: f64,
     pub(super) next: Option<State>,
     expected: Immediate,

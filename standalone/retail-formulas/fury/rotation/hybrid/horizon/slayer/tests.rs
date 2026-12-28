@@ -57,7 +57,7 @@ fn blockers_are_local_to_the_solver_and_unmodeled_mechanics_fail_closed() {
     let _ = model(&b);
     let no_list = Fury::new(&[(112261, 1), (112265, 1), (112277, 1)]).unwrap();
     assert!(Horizon::prepare_slayer_pull(&[candidate(&no_list)], Pull::default(), 1).is_err());
-    for id in [117385, 112284, 117406, 112271, 137472, 112224] {
+    for id in [117385, 112284, 117406, 112224] {
         let b = build(&[id]);
         assert!(
             matches!(Horizon::prepare_slayer_pull(&[candidate(&b)],Pull::default(),1),
@@ -124,7 +124,7 @@ fn same_draw_drives_the_third_strike_stack_grant_and_cooldown_reset() {
     for (branch, draw, n) in [(miss, 0., 0), (hit, 1. - hit.chance / 2., 1)] {
         let mut exact = c;
         let mut edges = Vec::new();
-        let (r, last) = m
+        let (r, last, _) = m
             .resolve(&mut exact, clock, None, &mut edges, first, branch)
             .unwrap();
         assert!(!last && !edges.is_empty());
@@ -194,4 +194,106 @@ fn short_control_matches_full_propagation_and_is_thread_invariant() {
         ms[0].exact(us, 2),
         Err(Failure::Chain(markov::Error::TooManyStates))
     ));
+}
+
+#[test]
+fn one_bloodbath_crit_pays_rage_and_refreshes_the_matching_bleed_clock() {
+    let m = model(&build(&[112281, 119139, 112271, 112270]));
+    let mut c = m.initial(Rage::default());
+    c.s.debt = m.phases[0].phases.up.strikes.ready_debt + 1500;
+    let clock = m.clock(30_000_000).unwrap();
+    // An old partial tick at t=1s is paid only if there is NO refresh.
+    c.bleeds[1] = BleedClock::default().apply(1_000_000);
+    let mut parent = c;
+    let (first, [split, _]) = m.begin(&mut parent, clock).unwrap();
+    assert_eq!(split.action, Some(Action::Bloodbath));
+    let (active, _, _) = m.phases[0].phases.during(parent.s, parent.reck);
+    let cold = active.cold.unwrap();
+    let effects = active.effects(parent.s, split.action, None).unwrap();
+    let old: f64 = effects
+        .iter()
+        .filter(|e| !e.blood_crit)
+        .map(|e| {
+            e.probability * cold.bleed.damage[usize::from(e.enrage > 1_000_000)] * 1e6
+                / cold.bleed.period_us as f64
+        })
+        .sum();
+    let mut edges = Vec::new();
+    let (r, _, full) = m
+        .resolve(&mut parent, clock, None, &mut edges, first, split)
+        .unwrap();
+    assert_eq!(parent.bleeds[1], BleedClock::default());
+    assert_ne!(full, BleedClock::default());
+    close(r.gushing, old);
+    close(r.gushing_applications, active.strikes.bt_crit);
+    let mut p = 0.;
+    let mut eligible = 0.;
+    let mut plain = None;
+    for e in edges {
+        let mut sample = c;
+        let (pay, _) = m
+            .row(
+                &mut sample,
+                clock,
+                Some(p + 0.5 * e.probability),
+                &mut vec![],
+            )
+            .unwrap();
+        p += e.probability;
+        let crit = e.rewards[crate::fury::rotation::Reward::Gushing as usize] > 0.;
+        let generated = e.rewards[crate::fury::rotation::Reward::Generated as usize];
+        if crit {
+            eligible += e.probability;
+            close(generated, plain.unwrap() + cold.rage.points());
+        } else {
+            plain = Some(generated);
+        }
+        close(pay.gushing, r.gushing);
+        assert!(sample.s == e.next);
+        assert_eq!(
+            sample.bleeds[1],
+            if crit { full } else { BleedClock::default() }
+        );
+    }
+    close(p, 1.);
+    close(eligible, r.gushing_applications);
+}
+
+#[test]
+fn whirlwind_applies_rend_once_and_the_first_tick_reads_expiry_at_equality() {
+    let m = model(&build(&[112281, 137472]));
+    let mut c = m.initial(Rage::default());
+    c.cooldown = 90_000_000;
+    c.s.bt = 1500;
+    c.s.debt = m.phases[0].phases.up.strikes.ready_debt + 1500;
+    let clock = m.clock(30_000_000).unwrap();
+    let law = m.slayer.as_ref().unwrap();
+    let bleed = law.levels[0].rend.unwrap();
+    let t = bleed.period_us;
+    assert!(t > m.unit && t <= 2 * m.unit);
+    let amount = |end| {
+        let mut row = c;
+        row.reck = end;
+        let (start, _) = m.row(&mut row, clock, Some(0.5), &mut vec![]).unwrap();
+        assert_eq!(start.rend_applications, 1.);
+        assert_eq!(start.rend, 0.);
+        let (tick, _) = m.row(&mut row, clock, Some(0.5), &mut vec![]).unwrap();
+        tick.rend
+    };
+    close(amount(3 * t), bleed.damage[0]);
+    close(amount(3 * t + 1), law.levels[1].rend.unwrap().damage[0]);
+    assert!(amount(3 * t + 1) > amount(3 * t));
+}
+
+#[test]
+fn bleed_contributions_agree_with_the_full_frontier_across_refreshes() {
+    let b = build(&[112271, 112270, 137472]);
+    let ms = [model(&b)];
+    let time = 12_000_000;
+    let exact = ms[0].exact(time, 200_000).unwrap();
+    let s = Horizon::compare(&ms, time, 201, 4096, 4).unwrap().0[0];
+    assert!(exact.gushing_dps > 0. && exact.rend_dps > 0.);
+    assert!((s.dps - exact.dps).abs() < 5. * s.standard_error);
+    assert!((s.gushing_dps - exact.gushing_dps).abs() < 0.2 * exact.gushing_dps);
+    assert!((s.rend_dps - exact.rend_dps).abs() < 0.2 * exact.rend_dps);
 }

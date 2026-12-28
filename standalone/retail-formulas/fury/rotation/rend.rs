@@ -23,6 +23,17 @@ pub(super) struct Rates {
 // sc_spell_data.inc:19490,62468–62469: flag 436, no initial tick, no
 // hasted duration, no snapshot. Effect 2 adds zero target crit for Fury.
 fn terms(fury: &Fury, race: &str, stats: &Precombat, dps: [f64; 2]) -> Result<Bleed, Error> {
+    active_terms(fury, race, stats, dps, false, false)
+}
+
+pub(super) fn active_terms(
+    fury: &Fury,
+    race: &str,
+    stats: &Precombat,
+    dps: [f64; 2],
+    recklessness: bool,
+    avatar: bool,
+) -> Result<Bleed, Error> {
     if fury.entry(137472).ok_or(Error::Entry)?.talent().spell != 1299025
         || !spell(388539)
             .ok_or(Error::Entry)?
@@ -31,7 +42,8 @@ fn terms(fury: &Fury, race: &str, stats: &Precombat, dps: [f64; 2]) -> Result<Bl
     {
         return Err(Error::Entry);
     }
-    let mut bleed = fury.periodic_bleed((388539, 1024287), race, stats, dps, false, false)?;
+    let mut bleed =
+        fury.periodic_bleed((388539, 1024287), race, stats, dps, recklessness, avatar)?;
     // action.cpp:4288–4305 rounds the hasted tick interval to nearest ms.
     let ms = (bleed.period_us as f64 * stats.attack_haste / 1000.).round();
     if !(1. ..=bleed.duration_us as f64 / 1000.).contains(&ms) {
@@ -41,8 +53,8 @@ fn terms(fury: &Fury, race: &str, stats: &Precombat, dps: [f64; 2]) -> Result<Bl
     Ok(bleed)
 }
 
-#[derive(Clone, Copy, Default, PartialEq, Eq, Hash, Debug)]
-struct Clock {
+#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+pub(super) struct Clock {
     left: u64,
     elapsed: u64,
 }
@@ -51,7 +63,7 @@ impl Clock {
     // M70 action.cpp:4603–4604 and dot.cpp:941–969. Refresh at the
     // opening impact preserves elapsed tick progress and carries at most
     // 30% of base duration. A timer ending at this boundary has paid out.
-    fn apply(self, duration: u64) -> Self {
+    pub(super) fn apply(self, duration: u64) -> Self {
         Self {
             left: duration + self.left.min(3 * duration / 10),
             ..self
@@ -60,7 +72,12 @@ impl Clock {
 
     /// All periodic rewards in (0, length]. The last partial tick is
     /// valued at expiry (dot.cpp:1156–1167, action.cpp:5214–5216).
-    fn reward(self, length: u64, period: u64, value: impl Fn(u64) -> f64) -> (Self, [f64; 3]) {
+    pub(super) fn reward(
+        self,
+        length: u64,
+        period: u64,
+        value: impl Fn(u64) -> f64,
+    ) -> (Self, [f64; 3]) {
         let active = self.left.min(length);
         let full = (self.elapsed + active) / period;
         let elapsed = (self.elapsed + active) % period;
