@@ -2,8 +2,10 @@
 //! a deterministic function of its previous value, mode and source row.
 //! It can influence rewards but not transition probabilities. Lift the
 //! companion operator to (mark, state) only in this final contraction.
-use super::{Balance, Error, MAX_LINKS};
+use super::{support::Ranks, Balance, Error, MAX_LINKS};
 use std::collections::{btree_map::Entry, BTreeMap};
+
+type Columns<L> = BTreeMap<L, Vec<f64>>;
 
 impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
     /// `row` receives the conditional means and integer holding degree.
@@ -14,6 +16,26 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
     pub(crate) fn observe<L: Ord + Copy, E: From<Error>, const K: usize>(
         &self,
         reset: L,
+        row: impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
+    ) -> Result<[f64; K], E> {
+        self.observed_rates(reset, false, row)
+    }
+
+    /// For a finite-memory mark that can cross a cut but forgets its initial
+    /// value within one product. The first application constructs the joint
+    /// boundary law. The second measures rewards and verifies that law.
+    pub(crate) fn observe_periodic<L: Ord + Copy, E: From<Error>, const K: usize>(
+        &self,
+        reset: L,
+        row: impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
+    ) -> Result<[f64; K], E> {
+        self.observed_rates(reset, true, row)
+    }
+
+    fn observed_rates<L: Ord + Copy, E: From<Error>, const K: usize>(
+        &self,
+        reset: L,
+        periodic: bool,
         mut row: impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
     ) -> Result<[f64; K], E> {
         // A mark cannot create new destinations. Pack every column
@@ -21,10 +43,47 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         let support = &self.product.support;
         let ranks: Vec<_> = support.iter().map(|s| s.ranks()).collect();
         let initial: Vec<_> = support[0].indices().map(|i| self.mass[i]).collect();
-        let mut cells = initial.len();
-        let mut blocks = vec![BTreeMap::new(); self.product.delays + 1];
-        blocks[0].insert(reset, initial);
+        let mut boundary = BTreeMap::from([(reset, initial)]);
+        if periodic {
+            boundary = self.advance_marks(&ranks, boundary, None, &mut row)?;
+        }
         let mut sums = [0.; K];
+        let mut flow = self.advance_marks(&ranks, boundary.clone(), Some(&mut sums), &mut row)?;
+        if !periodic && flow.keys().any(|&mark| mark != reset) {
+            return Err(Error::InvalidLaw.into());
+        }
+        // Compare all (mark, state) cells, including marks present on
+        // only one side. Equal marginal laws need not imply stationarity.
+        for (mark, before) in boundary {
+            if let Some(after) = flow.get_mut(&mark) {
+                for (p, q) in after.iter_mut().zip(before) {
+                    *p -= q;
+                }
+            } else {
+                flow.insert(mark, before);
+            }
+        }
+        let residual: f64 = flow.into_values().flatten().map(f64::abs).sum();
+        if !residual.is_finite() || residual > 1e-10 {
+            return Err(Error::NonUniqueOrIllConditioned.into());
+        }
+        let rates = sums.map(|v| v / self.seconds);
+        if rates.iter().any(|v| !v.is_finite()) {
+            return Err(Error::NonFiniteRate.into());
+        }
+        Ok(rates)
+    }
+
+    fn advance_marks<L: Ord + Copy, E: From<Error>, const K: usize>(
+        &self,
+        ranks: &[Ranks<'_>],
+        initial: Columns<L>,
+        mut sums: Option<&mut [f64; K]>,
+        row: &mut impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
+    ) -> Result<Columns<L>, E> {
+        let mut cells: usize = initial.values().map(Vec::len).sum();
+        let mut blocks = vec![BTreeMap::new(); self.product.delays + 1];
+        blocks[0] = initial;
         for (index, k) in self.product.factors.iter().enumerate() {
             for degree in k.degrees.clone() {
                 let (front, rest) = blocks.split_first_mut().unwrap();
@@ -47,8 +106,10 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                                 u64::from(r.delay),
                                 mark,
                             )?;
-                            for (v, w) in sums.iter_mut().zip(reward) {
-                                *v += p * w;
+                            if let Some(totals) = sums.as_deref_mut() {
+                                for (v, w) in totals.iter_mut().zip(reward) {
+                                    *v += p * w;
+                                }
                             }
                             // An overshoot returns to degree zero, even
                             // if the row would skip several coefficients.
@@ -73,30 +134,22 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                 blocks.rotate_left(1);
             }
         }
-        let mut flow = vec![0.; ranks[0].len];
+        let mut flow = Columns::new();
         for block in blocks {
             for (mark, column) in block {
-                if mark != reset {
-                    return Err(Error::InvalidLaw.into());
-                }
-                for (v, p) in flow.iter_mut().zip(column) {
-                    *v += p;
+                match flow.entry(mark) {
+                    Entry::Vacant(e) => {
+                        e.insert(column);
+                    }
+                    Entry::Occupied(mut e) => {
+                        for (v, p) in e.get_mut().iter_mut().zip(column) {
+                            *v += p;
+                        }
+                    }
                 }
             }
         }
-        let residual: f64 = flow
-            .iter()
-            .zip(support[0].indices().map(|i| self.mass[i]))
-            .map(|(x, y)| (x - y).abs())
-            .sum();
-        if !residual.is_finite() || residual > 1e-10 {
-            return Err(Error::NonUniqueOrIllConditioned.into());
-        }
-        let rates = sums.map(|v| v / self.seconds);
-        if rates.iter().any(|v| !v.is_finite()) {
-            return Err(Error::NonFiniteRate.into());
-        }
-        Ok(rates)
+        Ok(flow)
     }
 }
 
@@ -163,6 +216,10 @@ mod tests {
         })
         .unwrap();
         assert!((rates[0] - exact.rates[0]).abs() < 1e-10);
+        let periodic = b
+            .observe_periodic::<_, Error, 1>(0u64, |s, _, r, d, left| Ok(reward(s, left, r[0], d)))
+            .unwrap();
+        assert!((periodic[0] - exact.rates[0]).abs() < 1e-10);
         assert_eq!(
             b.observe::<_, Error, 1>(false, |_, _, _, _, _| Ok((true, [0.]))),
             Err(Error::InvalidLaw)
@@ -170,6 +227,109 @@ mod tests {
         assert_eq!(
             b.observe::<_, Error, 1>(false, |_, _, _, _, _| Ok((false, [f64::NAN]))),
             Err(Error::NonFiniteRate)
+        );
+    }
+
+    #[test]
+    fn eight_second_stacks_cross_ninety_second_cut_with_six_second_bleed() {
+        // A three-second unit keeps the full joint reference small.
+        // Two stack opportunities at 84 and 87 s give correlated timers
+        // at the next cut. The bleed starts there and expires at 6 s.
+        let bands = [(0, 1), (1, 27), (2, 2)].map(|(mode, power)| Band {
+            mode,
+            power,
+            shared_before: None,
+        });
+        let transition = |s, mode| {
+            let mut edges = law(s, mode == 2);
+            for edge in &mut edges {
+                edge.seconds = 3.;
+            }
+            edges
+        };
+        let balance = balance::<_, _, Error, 1>(&[false], &bands, 3_000_000, 1, 1, |s, m| {
+            Ok(transition(s, m))
+        })
+        .unwrap();
+        let update = |s: bool, mode, grant, [a, b, bleed]: [u8; 3]| {
+            let (a, b) = if grant { (b, 8) } else { (a, b) };
+            let bleed = if mode == 0 {
+                assert_eq!(bleed, 0);
+                6
+            } else {
+                bleed
+            };
+            let stack_seconds = a.min(3) + b.min(3);
+            let overlap = a.min(bleed.min(3)) + b.min(bleed.min(3));
+            let reward = [
+                f64::from(stack_seconds),
+                f64::from(bleed.min(3)),
+                f64::from(overlap) * if s { 2. } else { 1. },
+            ];
+            ([a, b, bleed].map(|v| v.saturating_sub(3)), reward)
+        };
+        let observe = |s, mode, r: &[f64; 1], delay, mark| {
+            assert_eq!(delay, 1);
+            Ok::<_, Error>(update(s, mode, r[0] == 1., mark))
+        };
+        let reset = [0; 3];
+        assert_eq!(balance.observe(reset, observe), Err(Error::InvalidLaw));
+        let rates = balance.observe_periodic(reset, observe).unwrap();
+        let reference = stationary((false, 0, reset), |(s, time, mark)| {
+            let mode = if time == 0 {
+                0
+            } else if time >= 84 {
+                2
+            } else {
+                1
+            };
+            transition(s, mode)
+                .into_iter()
+                .map(|edge| {
+                    let (next, rewards) = update(s, mode, edge.rewards[0] == 1., mark);
+                    Outcome {
+                        next: (edge.next, (time + 3) % 90, next),
+                        seconds: edge.seconds,
+                        probability: edge.probability,
+                        rewards,
+                    }
+                })
+                .collect()
+        })
+        .unwrap();
+        for (rate, expected) in rates.iter().zip(reference.rates) {
+            assert!((rate - expected).abs() < 1e-10);
+        }
+        assert!((rates[0] * 90. - 8.).abs() < 1e-10);
+        assert!((rates[1] * 90. - 6.).abs() < 1e-10);
+        assert!(rates[2] > 0.);
+    }
+
+    #[test]
+    fn rejects_joint_drift_even_with_stationary_marginals() {
+        let band = Band {
+            mode: (),
+            power: 1,
+            shared_before: None,
+        };
+        let b = balance::<_, _, Error, 1>(&[false], &[band], 1_000_000, 1, 1, |s, _| {
+            Ok(vec![Outcome {
+                next: !s,
+                seconds: 1.,
+                probability: 1.,
+                rewards: [0.],
+            }])
+        })
+        .unwrap();
+        // After the first product the mark is opposite to the state.
+        // After the second it is equal. Both marginals stay uniform.
+        assert_eq!(
+            b.observe_periodic(None, |s, _, _, _, mark| Ok((mark.or(Some(s)), [1.]))),
+            Err(Error::NonUniqueOrIllConditioned)
+        );
+        assert_eq!(
+            b.observe_periodic(false, |_, _, _, _, mark| Ok((!mark, [1.]))),
+            Err(Error::NonUniqueOrIllConditioned)
         );
     }
 }
