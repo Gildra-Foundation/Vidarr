@@ -102,7 +102,22 @@ pub fn controls(index: usize, blade: bool) -> Vec<Profile> {
     profiles
 }
 
+// The verification trial has the same six paired omissions, plus a
+// separate Reap control. Preserve the earlier 63/67-entry experiments.
+#[allow(dead_code)]
+pub fn reap_controls(index: usize) -> Vec<Profile> {
+    let mut profiles = vec![load(index, true, true)];
+    for omit in BLADE_CONTROLS.into_iter().chain([&[117406][..]]) {
+        profiles.push(profiles[0].without(omit));
+    }
+    profiles
+}
+
 pub fn profile(index: usize, blade: bool) -> Profile {
+    load(index, blade, false)
+}
+
+fn load(index: usize, blade: bool, reap: bool) -> Profile {
     let text = match index {
         1 => include_str!("../../../fury-poc/inputs/MID1.simc"),
         2 => include_str!("../../../fury-poc/inputs/MID2.simc"),
@@ -121,6 +136,7 @@ pub fn profile(index: usize, blade: bool) -> Profile {
     let excluded: Vec<_> = OMIT
         .into_iter()
         .filter(|id| !blade || !BLADE.contains(id))
+        .filter(|&id| !reap || id != 117406)
         .collect();
     let mut entries = Vec::new();
     let mut omitted = Vec::new();
@@ -139,7 +155,16 @@ pub fn profile(index: usize, blade: bool) -> Profile {
     omitted.sort_unstable();
     omnium.sort_unstable();
     assert_eq!(omitted, excluded);
-    assert_eq!(entries.len(), if blade { 67 } else { 63 });
+    assert_eq!(
+        entries.len(),
+        if reap {
+            68
+        } else if blade {
+            67
+        } else {
+            63
+        }
+    );
     assert_eq!(omnium.len(), if index == 1 { 0 } else { 5 });
     let mut included: Vec<_> = entries.iter().map(|&(id, _)| id).collect();
     included.sort_unstable();

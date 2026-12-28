@@ -1,0 +1,77 @@
+//! MID1|MID2 SEED WORKERS NEW_DIR [reference|full]
+//! With no final argument, persist the shortlist before rechecking it.
+//! The separate reference command never opens the earlier prediction.
+#[allow(dead_code)]
+#[path = "support/mid.rs"]
+mod mid;
+use retail_formulas::fury::rotation::hybrid::{Horizon, Ranked};
+use std::{
+    fs::{self, File},
+    io::{BufWriter, Write},
+    path::Path,
+};
+
+fn save(path: &Path, rows: &[Ranked], profiles: &[mid::Profile]) -> std::io::Result<()> {
+    let mut out = BufWriter::new(File::create_new(path)?);
+    writeln!(out,"omit\tentries\tseed\tcount\tdps\tse\tgain_pct\tgain_se_pp\tpaired_dps\trank\tcontender\treap_dps")?;
+    for row in rows {
+        let s = row.standing;
+        let f = row.forecast;
+        let profile = &profiles[s.index];
+        writeln!(
+            out,
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
+            profile.omission(&profiles[0]),
+            profile.included.len(),
+            row.seed,
+            row.groups,
+            f.dps,
+            f.standard_error,
+            s.gain_pct,
+            s.standard_error_pp,
+            s.paired_dps,
+            row.rank,
+            u8::from(s.contender),
+            f.reap_dps
+        )?;
+    }
+    out.flush()?;
+    out.get_ref().sync_all()
+}
+
+fn main() -> std::io::Result<()> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    assert!(
+        args.len() == 4 || (args.len() == 5 && matches!(args[4].as_str(), "reference" | "full"))
+    );
+    let profile = match args[0].as_str() {
+        "MID1" => 1,
+        "MID2" => 2,
+        _ => panic!("expected MID1 or MID2"),
+    };
+    let seed = args[1].parse().unwrap();
+    let workers = args[2].parse().unwrap();
+    let dir = Path::new(&args[3]);
+    fs::create_dir(dir)?;
+    let profiles = mid::reap_controls(profile);
+    let inputs = profiles
+        .iter()
+        .map(mid::Profile::candidate)
+        .collect::<Vec<_>>();
+    let models = Horizon::prepare_slayer_charge(&inputs, workers).unwrap();
+    if args.len() == 5 {
+        // Compare equal precision on every retained row using the exact
+        // same confirmation blocks. Reference uses a separate larger range.
+        let (file, count) = if args[4] == "full" {
+            ("full.tsv", 4096)
+        } else {
+            ("reference.tsv", 32768)
+        };
+        let reference = Horizon::screen(&models, 120_000_000, seed, count, workers, 1, 2.).unwrap();
+        return save(&dir.join(file), reference.ranking(), &profiles);
+    }
+    let trial = Horizon::screen(&models, 120_000_000, seed, 512, workers, 5, 2.).unwrap();
+    save(&dir.join("screen.tsv"), trial.ranking(), &profiles)?;
+    let verified = trial.verify(4096, workers).unwrap();
+    save(&dir.join("verify.tsv"), &verified, &profiles)
+}
