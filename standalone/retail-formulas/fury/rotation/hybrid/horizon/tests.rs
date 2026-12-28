@@ -495,3 +495,29 @@ fn bloodcraze_increases_only_direct_blood_damage_across_thane_cooldowns() {
     assert_eq!(plain.decisions, buffed.decisions);
     assert!(plain.bloodbath_dot_dps > 0. && plain.lightning_dps > 0.);
 }
+
+#[test]
+fn no_storm_bolt_or_flashing_skies_without_thane_actions_on_the_list() {
+    let v = variants(
+        &[
+            &[112281, 119139, 112301, 117404],
+            &[112281, 119139, 112301, 117404, 112284, 112198, 118850],
+            &[112281, 119139, 112301, 117404, 117394],
+        ],
+        Some(Pull {
+            charge: true,
+            off_hand_us: 50_000,
+        }),
+    );
+    let run = |m: &Horizon| {
+        Horizon::compare(std::slice::from_ref(m), 45_000_000, 510071, 128, 2)
+            .unwrap()
+            .0[0]
+    };
+    let base = run(&v[0]);
+    assert!(base.lightning_dps > 0.);
+    assert_eq!(base.bladestorm_dps, 0.);
+    for m in &v[1..] {
+        assert_eq!(base, run(m));
+    }
+}

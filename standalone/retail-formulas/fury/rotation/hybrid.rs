@@ -789,12 +789,22 @@ impl Fury {
         let resolution = resolution.into();
         let modes = self.rotation_modes(Branch::Thane);
         let background = modes.background_storm;
-        // The sampled clock can carry the residual Deep Wounds weight
-        // through a cooldown boundary, unlike the periodic matrix.
-        if let Some(id) = self
-            .rotation_blockers(modes)
-            .find(|&id| !(background && matches!(id, 136451 | 112274)))
-        {
+        let supported = |id| {
+            background
+                && match id {
+                    // The joint law carries both timers across every cooldown.
+                    136451 | 112274 => true,
+                    // M70 apl_warrior.cpp:96–115. Thane never casts Bladestorm
+                    // or Storm Bolt here, even with both spells selected.
+                    112284 | 112198 | 118850 => true,
+                    // Flashing Skies only adds a bolt inside Thunder Blast
+                    // (sc_warrior.cpp:4037). Background Avatar grants no stacks.
+                    // This branch excludes Clap, Blast and manual Avatar.
+                    117394 => self.entry(118833).is_none(),
+                    _ => false,
+                }
+        };
+        if let Some(id) = self.rotation_blockers(modes).find(|&id| !supported(id)) {
             return Err(Failure::UnsupportedTalent(id));
         }
         let prepare = self.model_factory(
