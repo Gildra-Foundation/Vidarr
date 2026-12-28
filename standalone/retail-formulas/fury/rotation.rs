@@ -16,6 +16,7 @@ mod thunder_clock;
 mod variants;
 mod windows;
 mod wounds;
+mod wrath;
 use super::{
     analytical::{Failure, StrikeTerms},
     auto_attacks::Active,
@@ -198,6 +199,7 @@ impl Grid {
 struct State {
     sd: Age,
     blood: blood::Auras,
+    wrath_age: u16,
     blast: stacks::Stacks,
     power: stacks::Stacks,
     // Number of credited extensions in the active manual window.
@@ -217,6 +219,7 @@ struct State {
 struct Model {
     power: Option<BurstOfPower>,
     blood: blood::Terms,
+    executioners_wrath: Option<wrath::Wrath>,
     fold_blast_age: bool,
     fold_power_age: bool,
     stable_thunder_clock: bool,
@@ -482,7 +485,12 @@ impl Model {
                     .rampage_delay
                     .iter()
                     .enumerate()
-                    .map(|(i, &delay)| terms_at(delay).rampage.damage[i])
+                    .map(|(i, &delay)| {
+                        let bonus = self
+                            .executioners_wrath
+                            .map_or(1., |w| w.factor(self.elapsed(s.wrath_age.into()), delay));
+                        terms_at(delay).rampage.damage[i] * bonus
+                    })
                     .sum();
                 for (e, outcome) in effects.iter_mut().zip(self.rampage.outcomes()) {
                     *e = Effect {
@@ -823,6 +831,12 @@ impl Model {
             } else {
                 0
             };
+        let wrath_age = match self.executioners_wrath {
+            Some(w) => w.advance(s.wrath_age, action == Some(Action::Execute), delta, |ms| {
+                self.elapsed(ms)
+            })?,
+            None => 0,
+        };
         let charges = self.charges(s, action, delta)?;
         let seconds = micros as f64 / 1e6;
         let strike = matches!(action, Some(Action::Bloodthirst | Action::Bloodbath));
@@ -1017,6 +1031,7 @@ impl Model {
                                 row.push(Outcome {
                                     next: State {
                                         power: power.next,
+                                        wrath_age,
                                         blood,
                                         sd: outcome.next,
                                         blast: b.next,
@@ -1120,7 +1135,7 @@ impl Fury {
                 112260 | 136452 | 137487 => (),
                 // Vicious Contempt is a strict target-health modifier on
                 // the direct strike only (sc_warrior.cpp:2661,2897).
-                136448 | 136447 | 136454 => (),
+                136448 | 136447 | 136454 | 136453 => (),
                 136451 if !timed && self.entry(117385).is_none() => (),
                 // Berserk changes only AP. Its finite conditional reward
                 // currently requires the regular Slayer cooldown product.
@@ -1423,6 +1438,15 @@ impl Fury {
             } else {
                 None
             };
+            let executioners_wrath = if normal.executioners_wrath_ms > 0 && execute.is_some() {
+                // All hits must precede the next possible Execute refresh.
+                if rampage_delay.into_iter().any(|d| d >= strikes.gcd_us) {
+                    return Err(Failure::UnsupportedHaste);
+                }
+                Some(wrath::Wrath::new()?)
+            } else {
+                None
+            };
             let cost = Rage::from_points(rampage.cost)?;
             let grid = projection::Projection::new(
                 grid,
@@ -1459,6 +1483,7 @@ impl Fury {
             }
             let mut model = Model {
                 blood: blood::Terms::new(self, strikes.gcd_us)?,
+                executioners_wrath,
                 power,
                 fold_blast_age: false,
                 fold_power_age: false,

@@ -1285,3 +1285,25 @@ fn blood_buffs_cross_reckless_abandon_and_berserker_boundaries() {
     close(r.generated, base.generated);
     close(r.berserker.mean_stacks, base.berserker.mean_stacks);
 }
+
+#[test]
+#[cfg_attr(debug_assertions, ignore = "Execute and Rampage stationary rewards")]
+fn executioners_wrath_grants_rage_and_bonuses_only_after_execute() {
+    for branch in [Branch::Thane, Branch::Slayer] {
+        let run = |h, extra: &[(u32, u8)]| calc(branch, Grid::Five, extra, phase(h)).unwrap();
+        let start = run(100., &[]);
+        let no_execute = run(100., &[(136453, 1)]);
+        close(start.dps, no_execute.dps);
+        assert_eq!(start.states, no_execute.states);
+        let base = run(15., &[]);
+        let active = run(15., &[(136453, 1)]);
+        assert!(active.execute_per_second > 0.);
+        close(
+            active.generated + active.refunded,
+            active.spent + active.wasted,
+        );
+        let average = |r: &RotationRates| r.rampage_dps / r.rampage_per_second;
+        let ratio = average(&active) / average(&base);
+        assert!(ratio > 1. && ratio <= 1.1 + 1e-10, "{branch:?} {ratio}");
+    }
+}
