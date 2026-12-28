@@ -195,6 +195,21 @@ class Slayer(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA256"):
             slayer.audit(self.folder, True)
 
+    def test_two_bin_predictions_are_separate_from_the_single_bin_controls(self):
+        self.folder.mkdir()
+        for h in slayer.HEALTH:
+            write(
+                self.folder / f"demise-{h}.csv",
+                [dict(r, weapon_bins=2) for r in forecasts(h, True)],
+            )
+        self.assertEqual(
+            len(slayer.predictions(self.folder, True, prefix="demise", bins=2)), 4
+        )
+        with self.assertRaises(ValueError):
+            slayer.predictions(self.folder, True, prefix="demise", bins=3)
+        with self.assertRaises(ValueError):
+            slayer.predictions(self.folder, True, prefix="demise")
+
     def test_extended_control_keeps_both_frozen_predictions(self):
         self.bundle(False)
         source = read(self.folder / slayer.REFERENCE)

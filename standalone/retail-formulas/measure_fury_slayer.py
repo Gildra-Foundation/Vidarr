@@ -90,16 +90,20 @@ def validate_prediction(r, label, health, demise):
         )
 
 
-def predictions(folder, demise):
+def predictions(folder, demise, *, prefix="slayer", bins=1):
     fields = schema(False, True, SOURCES) | sudden.SD
     if demise:
         fields.update(("sd_rppm_per_s", "demise_per_s"))
+    if bins != 1:
+        fields.add("weapon_bins")
     frozen = {}
     for health in HEALTH:
-        path = folder / f"slayer-{health}.csv"
+        path = folder / f"{prefix}-{health}.csv"
         data = path.read_bytes()
         digest = sha256(data).hexdigest()
         for row in rows(data, path.name, fields):
+            if bins != 1:
+                base.check(row, weapon_bins=str(bins))
             profile = row["profile"]
             key = (health, profile)
             label = f"{path.name} {profile}"
