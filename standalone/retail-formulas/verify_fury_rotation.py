@@ -90,18 +90,31 @@ class ExecuteControl:
     aura: str
     talents: str
     health: int
+    slayer_entries: tuple[int, ...] = ()
+    extra_auras: tuple[str, ...] = ()
+
+    def validate(self, branch, heroes, execute):
+        if (
+            not execute
+            or heroes != bool(self.slayer_entries)
+            or (heroes and branch != "slayer")
+        ):
+            raise ValueError("spec control does not match the Execute action list")
 
 
 def actor(profile, branch, heroes=False, execute=False, *, control=None):
+    if branch not in BRANCHES:
+        raise ValueError("unknown branch")
     race, stats, weapons = PROFILES[profile]
 
     def entries(tree):
         return "/".join(f"{e}:{rank}" for e, rank in tree.items())
 
     traits = CLASS | {112205: 1} if heroes and branch == "thane" else CLASS
-    if control and (heroes or not execute):
-        raise ValueError("spec control requires the base Execute action list")
+    if control:
+        control.validate(branch, heroes, execute)
     spec = SPEC | {control.entry: 1} if control else SPEC
+    hero = dict.fromkeys(control.slayer_entries, 1) if control else HEROES[branch]
     lines = [
         f"warrior={profile}_{branch}",
         "spec=fury",
@@ -114,7 +127,7 @@ def actor(profile, branch, heroes=False, execute=False, *, control=None):
         *(f"reaction_time_{key}=0" for key in REACTION),
         f"class_talents={entries(traits)}/114644:1/114644:0",
         f"spec_talents={entries(spec)}",
-        *([f"hero_talents={entries(HEROES[branch])}"] if heroes else []),
+        *([f"hero_talents={entries(hero)}"] if heroes else []),
         *(f"gear_{name}={amount}" for name, amount in zip(STATS, stats, strict=True)),
         *(
             f"{slot}=blade_{slot},weapon=sword2h_3.6speed_{lo}min_{hi}max"
@@ -234,6 +247,7 @@ def verify_actor(p, profile, branch, heroes=False, *, control=None):
     names = {"enrage", "executioner"} if heroes and branch == "slayer" else {"enrage"}
     if control:
         names.add(control.aura)
+        names.update(control.extra_auras)
     uptime = {buff["name"]: buff["uptime"] / 100 for buff in p["buffs"]}
     if (
         set(uptime) != names
@@ -288,8 +302,8 @@ def verify_execute(parent, lightning):
 def reference(
     report, profile, branch, n, seconds, heroes=False, execute=False, *, control=None
 ):
-    if control and (heroes or not execute):
-        raise ValueError("spec control requires the base Execute action list")
+    if control:
+        control.validate(branch, heroes, execute)
     check(report, git_revision="18428cd", no_networking=True)
     s = report["sim"]
     check(s["options"], **settings(n, seconds))

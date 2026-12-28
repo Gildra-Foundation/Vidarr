@@ -61,8 +61,8 @@ def run(binary, folder, simc=SIMC, coarse_only=False):
         writer.writerows(measurements)
 
 
-def manifest(folder, paths):
-    names = [*(p.name for p in paths), REFERENCE]
+def manifest(folder, paths, reference=REFERENCE):
+    names = [*(p.name for p in paths), reference]
     columns = {"file", "seconds", "max_rss_kib", "sha256"}
     records = list(rows((folder / MANIFEST).read_bytes(), MANIFEST, columns))
     require(

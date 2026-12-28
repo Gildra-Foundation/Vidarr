@@ -92,21 +92,38 @@ def actor(profile, branch):
     return base.actor(profile, branch, execute=True, control=CONTROL)
 
 
-def reference(report, profile, branch, n, seconds):
+def reference(report, profile, branch, n, seconds, control=CONTROL):
     values = base.reference(
-        report, profile, branch, n, seconds, execute=True, control=CONTROL
+        report,
+        profile,
+        branch,
+        n,
+        seconds,
+        heroes=bool(control.slayer_entries),
+        execute=True,
+        control=control,
     )
     player = report["sim"]["players"][0]
-    (buff,) = [b for b in player["buffs"] if b["name"] == CONTROL.aura]
+    (buff,) = [b for b in player["buffs"] if b["name"] == control.aura]
     base.check(buff, spell=52437)
     starts = number(buff["start_count"], "starts")
     refreshes = number(buff.get("refresh_count", 0), "refreshes")
     rate = (starts + refreshes) / seconds
     casts = values["simc_execute_per_s"]
-    require(
-        starts > 0 and refreshes >= 0 and 0 < casts <= rate + 1e-10,
-        "Sudden Death triggers",
-    )
+    require(starts > 0 and refreshes >= 0 and casts > 0, "Sudden Death triggers")
+    consumed = casts if control.health == 100 else None
+    if "imminent_demise" in control.extra_auras:
+        # sc_warrior.cpp:4546–4551. The 445606 aura is triggered on a
+        # stack spend. Its applications do not count third-strike procs.
+        (mark,) = [b for b in player["buffs"] if b["name"] == "imminent_demise"]
+        base.check(mark, spell=445606)
+        count = number(mark["start_count"], "Imminent Demise starts")
+        count += number(mark.get("refresh_count", 0), "Imminent Demise refreshes")
+        consumed = count / seconds
+        if control.health == 100:
+            require(isclose(consumed, casts), "missing Sudden Death spend")
+    if consumed is not None:
+        require(0 < consumed <= min(casts, rate) + 1e-10, "Sudden Death triggers")
 
     # sim_t::combat_end omits the warmup from resource_lost, as it
     # does from num_executes. The only other spender is Rampage.
@@ -122,7 +139,7 @@ def reference(report, profile, branch, n, seconds):
     values.update(
         simc_sd_per_s=rate,
         simc_sd_refresh_per_s=refreshes / seconds,
-        simc_sd_consumed_per_s=casts,
+        simc_sd_consumed_per_s=consumed,
         simc_sd_uptime=buff["uptime"] / 100,
         simc_spent=lost / seconds,
         simc_execute_spend=max(0, spend) / seconds,
@@ -139,6 +156,8 @@ def cross_check_costs(player, n, spend, rampage):
     actions = {r["name"]: r for r in player["stats"]}
     direct = None
     for key, amount in (("rampage", rampage), ("execute", spend)):
+        if key == "rampage" and not amount and key not in actions:
+            continue
         action = actions[key]
         rage = action["resource_gain"]["rage"]
         actual = number(rage["actual"], key)
