@@ -928,7 +928,19 @@ impl Model {
         let reck = storm.and_then(|window| window.reck);
         let effects = match reck {
             Some(buff) => self.effects_during_recklessness(s, action, buff)?,
-            None => self.effects(s, action, expiry)?,
+            None => {
+                // Impacts are at integer microseconds. The first unbuffed
+                // impact is at ceil(deadline), even when the remaining
+                // third of a microsecond rounds to zero for weapon motion.
+                let impact = expiry.map(|(after, us)| {
+                    if !after.avatar && s.storm.0 > 0 && storm.is_some_and(|w| w.prefix == 0) {
+                        (after, u64::from(s.storm.0).div_ceil(3))
+                    } else {
+                        (after, us)
+                    }
+                });
+                self.effects(s, action, impact)?
+            }
         };
         // A periodic reward observes the parent once, before the fan-out
         // over bolts, rage, weapon phases, Power and Sudden Death.

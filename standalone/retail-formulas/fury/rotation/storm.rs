@@ -323,8 +323,7 @@ pub(super) fn grants(rewards: &[f64; TERMS]) -> [f64; 2] {
 #[cfg(test)]
 mod tests {
     use super::*;
-    #[test]
-    fn one_raging_blow_can_grant_power_and_avatar_from_the_same_bolt() {
+    fn background() -> Phases {
         use super::super::{Branch, Fury, Grid, Weapon};
         let build = Fury::new(&[
             (112261, 1),
@@ -353,13 +352,51 @@ mod tests {
                 None,
             )
             .unwrap();
-        let phases = Phases::new(
+        Phases::new(
             prepare(false, false, 0).unwrap(),
             prepare(false, true, 0).unwrap(),
             4000,
             0,
         )
-        .unwrap();
+        .unwrap()
+    }
+
+    #[test]
+    fn submicrosecond_avatar_reserve_covers_the_immediate_rampage_hit() {
+        let phases = background();
+        let cut = 3 * phases.up.rampage_delay[1] as u32;
+        for left in [1, cut, cut + 1] {
+            let state = State {
+                rage: Rage::from_points(100.).unwrap(),
+                storm: Reserve(left),
+                ..State::default()
+            };
+            let (m, expiry, window) = phases.at(state);
+            let rows = m.row_expiring(state, None, expiry, Some(window)).unwrap();
+            let expected = m
+                .rampage_delay
+                .iter()
+                .enumerate()
+                .map(|(i, &t)| {
+                    let table = if 3 * t < u64::from(left) {
+                        &phases.up
+                    } else {
+                        &phases.down
+                    };
+                    table.rampage.damage[i]
+                })
+                .sum::<f64>()
+                * m.physical;
+            assert!(expected > 0.);
+            for row in rows {
+                assert_eq!(row.rewards[Reward::RampageDps as usize], expected);
+            }
+        }
+    }
+
+    #[test]
+    fn one_raging_blow_can_grant_power_and_avatar_from_the_same_bolt() {
+        let phases = background();
         for left in [0, 12_000_000] {
             let state = State {
                 bt: phases.down.strikes.gcd_ms,
