@@ -159,7 +159,7 @@ def paths(folder, matched):
     return folder / f"{prefix}forecasts.tsv", folder / f"{prefix}measurements.csv"
 
 
-def run(binary, folder, matched=False, unhinged=False, haste=False):
+def run(binary, folder, matched=False, unhinged=False, haste=False, distributed=False):
     binary = binary.resolve(strict=True)
     folder = folder.resolve()
     if matched:
@@ -181,6 +181,8 @@ def run(binary, folder, matched=False, unhinged=False, haste=False):
                     cmd.append(stages[0])
                 if haste:
                     cmd.append("haste")
+                    if distributed:
+                        cmd.append("distributed")
                 elif unhinged:
                     cmd.append("unhinged")
                 stdout, perf = measure(cmd)
@@ -411,11 +413,28 @@ if __name__ == "__main__":
         action="store_true",
         help="use ten builds with Unhinged and Opportunist",
     )
+    series.add_argument(
+        "--distributed",
+        action="store_true",
+        help="use all 75 entries and the Bladestorm retry distribution",
+    )
     args = parser.parse_args()
+    args.haste |= args.distributed
     if args.run:
-        run(*args.run, unhinged=args.unhinged, haste=args.haste)
+        run(
+            *args.run,
+            unhinged=args.unhinged,
+            haste=args.haste,
+            distributed=args.distributed,
+        )
     if args.match:
-        run(*args.match, matched=True, unhinged=args.unhinged, haste=args.haste)
+        run(
+            *args.match,
+            matched=True,
+            unhinged=args.unhinged,
+            haste=args.haste,
+            distributed=args.distributed,
+        )
     check(
         args.check or (args.run or args.match)[1],
         unhinged=args.unhinged,

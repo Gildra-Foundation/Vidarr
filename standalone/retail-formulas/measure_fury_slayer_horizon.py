@@ -64,13 +64,14 @@ class Case(NamedTuple):
         return self.profile, self.mode, self.duration_us, self.budget, self.seed
 
 
-def cases(unhinged=False, haste=False):
+def cases(unhinged=False, haste=False, distributed=False):
     if unhinged or haste:
         duration = HASTE_US if haste else SHORT_US
+        short_cap = 400_000 if distributed else CAP
         # Long rankings are measured separately with fury_slayer_verify.
         for p in PROFILES:
             for i in range(1, REPEATS + 1):
-                yield Case(p, "exact", "exact", duration, CAP, 0, repeat=i)
+                yield Case(p, "exact", "exact", duration, short_cap, 0, repeat=i)
                 yield Case(p, "short", "fixed", duration, SHORT, 48017, repeat=i)
             yield Case(p, "cap", "exact", LONG_US, CAP, 0)
         return
@@ -94,17 +95,19 @@ def archive(data):
     return data.replace(b"\t\n", b'\t""\n')
 
 
-def run(binary, folder, blade=False, unhinged=False, haste=False):
+def run(binary, folder, blade=False, unhinged=False, haste=False, distributed=False):
     binary = binary.resolve(strict=True)
     folder.mkdir(parents=True, exist_ok=False)
     frozen = {}
     with (folder / "measurements.csv").open("x", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(META)
-        for c in cases(unhinged, haste):
+        for c in cases(unhinged, haste, distributed):
             command = [binary, *map(str, (*c.args, c.workers))]
             if haste:
                 command.append("haste")
+                if distributed:
+                    command.append("distributed")
             elif unhinged:
                 command.append("unhinged")
             elif blade:
@@ -391,9 +394,9 @@ def summarize(results, costs, haste=False):
     print("Maximum short disagreement in SE units", max(short_errors))
 
 
-def check(folder, blade=False, unhinged=False, haste=False):
+def check(folder, blade=False, unhinged=False, haste=False, distributed=False):
     blade = blade or unhinged or haste
-    schedule = list(cases(unhinged, haste))
+    schedule = list(cases(unhinged, haste, distributed))
     require(
         {p.name for p in folder.glob("*.tsv")} == {c.file for c in schedule}, "coverage"
     )
@@ -484,12 +487,31 @@ if __name__ == "__main__":
     parser.add_argument(
         "--binary", type=Path, default=target / "release/examples/fury_slayer_horizon"
     )
+    mode.add_argument(
+        "--distributed",
+        action="store_true",
+        help="use 75 entries and the retry distribution, with a larger 4 s state cap",
+    )
     args = parser.parse_args()
+    args.haste |= args.distributed
     if args.run:
-        run(args.binary, args.run, args.blade, args.unhinged, args.haste)
+        run(
+            args.binary,
+            args.run,
+            args.blade,
+            args.unhinged,
+            args.haste,
+            args.distributed,
+        )
     if args.compare:
         if args.unhinged or args.haste:
             parser.error("--compare expects long charge series")
         compare(*args.compare, blade=args.blade)
     else:
-        check(args.run or args.check, args.blade, args.unhinged, args.haste)
+        check(
+            args.run or args.check,
+            args.blade,
+            args.unhinged,
+            args.haste,
+            args.distributed,
+        )

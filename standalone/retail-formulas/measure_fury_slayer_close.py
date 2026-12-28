@@ -45,7 +45,7 @@ def destination(folder, c):
     return folder / f"{c.profile}-{c.trial}"
 
 
-def run(binary, folder):
+def run(binary, folder, distributed=False):
     binary = binary.resolve(strict=True)
     folder = folder.resolve()  # measure() runs the binary in a temporary directory.
     folder.mkdir(parents=True, exist_ok=False)
@@ -63,6 +63,7 @@ def run(binary, folder):
                     dest,
                     "refine",
                     "haste",
+                    *(["distributed"] if distributed else []),
                 ]
             )
             require(not stdout, c)
@@ -171,7 +172,12 @@ if __name__ == "__main__":
     mode.add_argument("--run", type=Path, nargs=2, metavar=("BINARY", "NEW_DIR"))
     mode.add_argument("--check", type=Path, metavar="DIR")
     parser.add_argument("--prior", type=Path, required=True)
+    parser.add_argument(
+        "--distributed",
+        action="store_true",
+        help="use the Bladestorm retry distribution",
+    )
     args = parser.parse_args()
     if args.run:
-        run(*args.run)
+        run(*args.run, distributed=args.distributed)
     check(args.check or args.run[1], args.prior)
