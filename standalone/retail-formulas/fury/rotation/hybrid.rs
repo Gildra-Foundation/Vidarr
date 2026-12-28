@@ -4,6 +4,7 @@
 //! is integrated before the draw. No external simulator or saved rates.
 mod adaptive;
 mod berserk;
+mod health;
 mod paired;
 mod reuse;
 mod rolling;
