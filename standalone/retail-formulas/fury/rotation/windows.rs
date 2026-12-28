@@ -486,6 +486,17 @@ pub(super) fn balance(
             law,
         )?
     };
+    // Every accelerated renewal must outlast the rolling bleed,
+    // including the build without any Berserk stacks.
+    if let Some(b) = models[0].bleed {
+        balance.require_expired(unit, |r| {
+            if r[Reward::BloodbathPerSecond as usize] > 0. {
+                b.duration_us
+            } else {
+                0
+            }
+        })?;
+    }
     let mut berserker = BerserkerRates::default();
     let [bleed, ticks] = if fury.berserker_rank()? > 0 {
         let (stacks, bleed) = berserker::measure(&mut balance, &models, prepare, berserk_stacks)?;
