@@ -2,10 +2,10 @@ profile,branch,tree,node,entry,rank,name,individual_admission,dps_evidence
 Elkardia,thane,Fury,90387,112255,1,Wrath and Fury,admitted,изменение в контроле двух атак
 Elkardia,thane,Fury,90388,119139,1,Reckless Abandon,admitted,отдельный вклад ранга не проверен
 Elkardia,thane,Fury,90390,112259,1,Improved Raging Blow,admitted,изменение в контроле двух атак
-Elkardia,thane,Fury,90391,112260,1,Rampaging Ruin,missing,не проверено
+Elkardia,thane,Fury,90391,112260,1,Rampaging Ruin,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 Elkardia,thane,Fury,90392,112261,1,Bloodthirst,admitted,отдельный вклад ранга не проверен
-Elkardia,thane,Fury,90394,112263,1,Warpaint,missing,не проверено
-Elkardia,thane,Fury,90395,112264,1,Enraged Regeneration,missing,не проверено
+Elkardia,thane,Fury,90394,112263,1,Warpaint,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+Elkardia,thane,Fury,90395,112264,1,Enraged Regeneration,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 Elkardia,thane,Fury,90396,112265,1,Raging Blow,admitted,отдельный вклад ранга не проверен
 Elkardia,thane,Fury,90397,112266,2,Spite,admitted,изменение в контроле двух атак
 Elkardia,thane,Fury,90398,119112,1,Powerful Enrage,admitted,отдельный вклад ранга не проверен
@@ -22,10 +22,10 @@ Elkardia,thane,Fury,90429,112300,1,Improved Execute,admitted,отдельный 
 Elkardia,thane,Fury,90430,112301,1,Sudden Death,admitted,отдельный вклад ранга не проверен
 Elkardia,thane,Fury,109962,136447,1,Ragedrinker,missing,не проверено
 Elkardia,thane,Fury,109966,136451,1,Deep Wounds,admitted,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-Elkardia,thane,Fury,109967,137487,1,Carving Blades,missing,не проверено
+Elkardia,thane,Fury,109967,137487,1,Carving Blades,admitted,изменение DPS в одноцелевом контроле Rust
 Elkardia,thane,Fury,109969,136454,1,Scent of Blood,missing,не проверено
 Elkardia,thane,Fury,110203,136735,1,Odyn's Fury,missing,не проверено
-Elkardia,thane,Fury,110330,136890,1,Invigorating Fury,missing,не проверено
+Elkardia,thane,Fury,110330,136890,1,Invigorating Fury,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 Elkardia,thane,Fury,110412,137002,1,Rampaging Berserker,missing,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 Elkardia,thane,Fury,110412,137003,2,Rampaging Berserker,missing,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 Elkardia,thane,Fury,110412,137004,1,Rampaging Berserker,missing,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
@@ -41,40 +41,40 @@ Elkardia,thane,Mountain Thane,109809,136068,1,Capacitance,admitted,отдель�
 Elkardia,thane,Mountain Thane,109810,136069,1,Conductivity,admitted,изменение DPS в одноцелевом контроле Rust
 Elkardia,thane,Mountain Thane,109811,136070,1,Storm Surge,admitted,отдельный вклад ранга не проверен
 Elkardia,thane,Warrior,90325,112182,1,Berserker Stance,admitted,отдельный вклад ранга не проверен
-Elkardia,thane,Warrior,90326,112183,1,Impending Victory,missing,не проверено
+Elkardia,thane,Warrior,90326,112183,1,Impending Victory,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
 Elkardia,thane,Warrior,90328,112185,1,War Machine,admitted,отдельный вклад ранга не проверен
-Elkardia,thane,Warrior,90332,112190,1,Second Wind,missing,не проверено
-Elkardia,thane,Warrior,90337,112198,1,Storm Bolt,missing,не проверено
-Elkardia,thane,Warrior,90344,112206,1,Fast Footwork,missing,не проверено
-Elkardia,thane,Warrior,90346,112208,1,Heroic Leap,missing,не проверено
-Elkardia,thane,Warrior,90347,112209,1,Barbaric Training,missing,не проверено
-Elkardia,thane,Warrior,90348,112211,1,Berserker Shout,missing,не проверено
-Elkardia,thane,Warrior,90351,112215,1,Wrecking Throw,missing,не проверено
+Elkardia,thane,Warrior,90332,112190,1,Second Wind,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+Elkardia,thane,Warrior,90337,112198,1,Storm Bolt,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+Elkardia,thane,Warrior,90344,112206,1,Fast Footwork,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+Elkardia,thane,Warrior,90346,112208,1,Heroic Leap,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+Elkardia,thane,Warrior,90347,112209,1,Barbaric Training,admitted,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
+Elkardia,thane,Warrior,90348,112211,1,Berserker Shout,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+Elkardia,thane,Warrior,90351,112215,1,Wrecking Throw,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
 Elkardia,thane,Warrior,90352,112216,1,Frothing Berserker,admitted,отдельный вклад ранга не проверен
-Elkardia,thane,Warrior,90353,112217,1,Pain and Gain,missing,не проверено
-Elkardia,thane,Warrior,90355,112219,1,Bounding Stride,missing,не проверено
+Elkardia,thane,Warrior,90353,112217,1,Pain and Gain,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+Elkardia,thane,Warrior,90355,112219,1,Bounding Stride,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 Elkardia,thane,Warrior,90366,112233,2,Armored to the Teeth,admitted,изменение в контроле двух атак
 Elkardia,thane,Warrior,90368,112235,2,Reinforced Plates,admitted,изменение в контроле двух атак
-Elkardia,thane,Warrior,90371,112238,1,Leeching Strikes,missing,не проверено
+Elkardia,thane,Warrior,90371,112238,1,Leeching Strikes,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 Elkardia,thane,Warrior,90373,112240,2,Dual Wield Specialization,admitted,отдельный вклад ранга не проверен
-Elkardia,thane,Warrior,90375,112242,1,Shockwave,missing,не проверено
-Elkardia,thane,Warrior,90380,112247,1,Champion's Spear,missing,не проверено
+Elkardia,thane,Warrior,90375,112242,1,Shockwave,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+Elkardia,thane,Warrior,90380,112247,1,Champion's Spear,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
 Elkardia,thane,Warrior,90381,112248,2,Cruel Strikes,admitted,изменение в контроле двух атак
-Elkardia,thane,Warrior,90382,112249,1,Double Time,missing,не проверено
-Elkardia,thane,Warrior,90385,112253,1,Spell Reflection,missing,не проверено
-Elkardia,thane,Warrior,92538,114644,1,Defensive Stance,missing,не проверено
-Elkardia,thane,Warrior,95956,118850,1,Honed Reflexes,missing,не проверено
+Elkardia,thane,Warrior,90382,112249,1,Double Time,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+Elkardia,thane,Warrior,90385,112253,1,Spell Reflection,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+Elkardia,thane,Warrior,92538,114644,1,Defensive Stance,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+Elkardia,thane,Warrior,95956,118850,1,Honed Reflexes,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
 Elkardia,thane,Warrior,108543,134032,1,Anger Management,missing,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-Elkardia,thane,Warrior,108705,134254,1,Intimidating Shout,missing,не проверено
-Elkardia,thane,Warrior,110118,136625,1,Javelineer,missing,не проверено
-Elkardia,thane,Warrior,110119,136626,1,Field Dressing,missing,не проверено
+Elkardia,thane,Warrior,108705,134254,1,Intimidating Shout,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+Elkardia,thane,Warrior,110118,136625,1,Javelineer,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+Elkardia,thane,Warrior,110119,136626,1,Field Dressing,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 Elkardia,thane,Warrior,110654,137472,1,Storm of Blood,missing,не проверено
 MID1,slayer,Fury,90387,112255,1,Wrath and Fury,admitted,изменение в контроле двух атак
 MID1,slayer,Fury,90388,119139,1,Reckless Abandon,admitted,отдельный вклад ранга не проверен
 MID1,slayer,Fury,90390,112259,1,Improved Raging Blow,admitted,изменение в контроле двух атак
 MID1,slayer,Fury,90392,112261,1,Bloodthirst,admitted,отдельный вклад ранга не проверен
-MID1,slayer,Fury,90394,112263,1,Warpaint,missing,не проверено
-MID1,slayer,Fury,90395,112264,1,Enraged Regeneration,missing,не проверено
+MID1,slayer,Fury,90394,112263,1,Warpaint,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID1,slayer,Fury,90395,112264,1,Enraged Regeneration,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID1,slayer,Fury,90396,112265,1,Raging Blow,admitted,отдельный вклад ранга не проверен
 MID1,slayer,Fury,90397,112266,2,Spite,admitted,изменение в контроле двух атак
 MID1,slayer,Fury,90398,112267,1,Frenzied Enrage,missing,не проверено
@@ -103,53 +103,53 @@ MID1,slayer,Slayer,94784,117381,1,Show No Mercy,admitted,отдельный вк
 MID1,slayer,Slayer,94786,117383,1,Culling Cyclone,missing,не проверено
 MID1,slayer,Slayer,94787,123770,1,Opportunist,missing,не проверено
 MID1,slayer,Slayer,94788,117385,1,Imminent Demise,admitted,отдельный вклад ранга не проверен
-MID1,slayer,Slayer,94795,117392,1,Relentless Pursuit,missing,не проверено
-MID1,slayer,Slayer,94801,117398,1,Slayer's Malice,missing,не проверено
+MID1,slayer,Slayer,94795,117392,1,Relentless Pursuit,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID1,slayer,Slayer,94801,117398,1,Slayer's Malice,admitted,изменение DPS в одноцелевом контроле Rust
 MID1,slayer,Slayer,94809,117406,1,Reap the Storm,missing,не проверено
 MID1,slayer,Slayer,94810,117407,1,Overwhelming Blades,missing,не проверено
-MID1,slayer,Slayer,94813,117410,1,Death Drive,missing,не проверено
+MID1,slayer,Slayer,94813,117410,1,Death Drive,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID1,slayer,Slayer,94814,117411,1,Slayer's Dominance,admitted,отдельный вклад ранга не проверен
 MID1,slayer,Slayer,94820,117417,1,Unrelenting Onslaught,missing,не проверено
 MID1,slayer,Slayer,109815,136074,1,Unhinged,missing,не проверено
 MID1,slayer,Slayer,109816,136075,1,Deadly Focus,admitted,отдельный вклад ранга не проверен
 MID1,slayer,Slayer,109817,136076,1,Violent Euphoria,missing,не проверено
 MID1,slayer,Warrior,90325,112182,1,Berserker Stance,admitted,отдельный вклад ранга не проверен
-MID1,slayer,Warrior,90326,112183,1,Impending Victory,missing,не проверено
+MID1,slayer,Warrior,90326,112183,1,Impending Victory,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
 MID1,slayer,Warrior,90328,112185,1,War Machine,admitted,отдельный вклад ранга не проверен
-MID1,slayer,Warrior,90331,112188,1,Rallying Cry,missing,не проверено
-MID1,slayer,Warrior,90332,112190,1,Second Wind,missing,не проверено
-MID1,slayer,Warrior,90337,112198,1,Storm Bolt,missing,не проверено
-MID1,slayer,Warrior,90344,112206,1,Fast Footwork,missing,не проверено
-MID1,slayer,Warrior,90346,112208,1,Heroic Leap,missing,не проверено
-MID1,slayer,Warrior,90347,112209,1,Barbaric Training,missing,не проверено
-MID1,slayer,Warrior,90348,112210,1,Fearless,missing,не проверено
+MID1,slayer,Warrior,90331,112188,1,Rallying Cry,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID1,slayer,Warrior,90332,112190,1,Second Wind,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID1,slayer,Warrior,90337,112198,1,Storm Bolt,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+MID1,slayer,Warrior,90344,112206,1,Fast Footwork,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID1,slayer,Warrior,90346,112208,1,Heroic Leap,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+MID1,slayer,Warrior,90347,112209,1,Barbaric Training,admitted,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
+MID1,slayer,Warrior,90348,112210,1,Fearless,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID1,slayer,Warrior,90352,112216,1,Frothing Berserker,admitted,отдельный вклад ранга не проверен
-MID1,slayer,Warrior,90353,112217,1,Pain and Gain,missing,не проверено
-MID1,slayer,Warrior,90355,112219,1,Bounding Stride,missing,не проверено
+MID1,slayer,Warrior,90353,112217,1,Pain and Gain,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID1,slayer,Warrior,90355,112219,1,Bounding Stride,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID1,slayer,Warrior,90360,112224,2,Wild Strikes,missing,изменение в контроле двух атак
 MID1,slayer,Warrior,90366,112233,2,Armored to the Teeth,admitted,изменение в контроле двух атак
 MID1,slayer,Warrior,90368,112235,2,Reinforced Plates,admitted,изменение в контроле двух атак
-MID1,slayer,Warrior,90371,112238,1,Leeching Strikes,missing,не проверено
+MID1,slayer,Warrior,90371,112238,1,Leeching Strikes,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID1,slayer,Warrior,90373,112240,2,Dual Wield Specialization,admitted,отдельный вклад ранга не проверен
 MID1,slayer,Warrior,90378,112245,1,Overwhelming Rage,admitted,отдельный вклад ранга не проверен
 MID1,slayer,Warrior,90381,112248,2,Cruel Strikes,admitted,изменение в контроле двух атак
-MID1,slayer,Warrior,90382,112249,1,Double Time,missing,не проверено
-MID1,slayer,Warrior,90385,112253,1,Spell Reflection,missing,не проверено
-MID1,slayer,Warrior,92538,114644,1,Defensive Stance,missing,не проверено
-MID1,slayer,Warrior,95956,118850,1,Honed Reflexes,missing,не проверено
+MID1,slayer,Warrior,90382,112249,1,Double Time,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID1,slayer,Warrior,90385,112253,1,Spell Reflection,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID1,slayer,Warrior,92538,114644,1,Defensive Stance,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+MID1,slayer,Warrior,95956,118850,1,Honed Reflexes,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
 MID1,slayer,Warrior,108542,134031,1,Stance Mastery,admitted,отдельный вклад ранга не проверен
 MID1,slayer,Warrior,108543,134032,1,Anger Management,admitted,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID1,slayer,Warrior,108544,134033,1,Battlefield Commander,admitted,отдельный вклад ранга не проверен
-MID1,slayer,Warrior,108685,134225,1,Resonant Voice,missing,не проверено
-MID1,slayer,Warrior,108705,136627,1,Piercing Howl,missing,не проверено
-MID1,slayer,Warrior,110119,136626,1,Field Dressing,missing,не проверено
+MID1,slayer,Warrior,108685,134225,1,Resonant Voice,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID1,slayer,Warrior,108705,136627,1,Piercing Howl,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID1,slayer,Warrior,110119,136626,1,Field Dressing,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID1,slayer,Warrior,110654,137472,1,Storm of Blood,missing,не проверено
 MID2,slayer,Fury,90387,112255,1,Wrath and Fury,admitted,изменение в контроле двух атак
 MID2,slayer,Fury,90388,119139,1,Reckless Abandon,admitted,отдельный вклад ранга не проверен
 MID2,slayer,Fury,90390,112259,1,Improved Raging Blow,admitted,изменение в контроле двух атак
 MID2,slayer,Fury,90392,112261,1,Bloodthirst,admitted,отдельный вклад ранга не проверен
-MID2,slayer,Fury,90394,112263,1,Warpaint,missing,не проверено
-MID2,slayer,Fury,90395,112264,1,Enraged Regeneration,missing,не проверено
+MID2,slayer,Fury,90394,112263,1,Warpaint,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID2,slayer,Fury,90395,112264,1,Enraged Regeneration,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID2,slayer,Fury,90396,112265,1,Raging Blow,admitted,отдельный вклад ранга не проверен
 MID2,slayer,Fury,90397,112266,2,Spite,admitted,изменение в контроле двух атак
 MID2,slayer,Fury,90398,112267,1,Frenzied Enrage,missing,не проверено
@@ -183,44 +183,44 @@ MID2,slayer,Slayer,94784,117381,1,Show No Mercy,admitted,отдельный вк
 MID2,slayer,Slayer,94786,117383,1,Culling Cyclone,missing,не проверено
 MID2,slayer,Slayer,94787,123770,1,Opportunist,missing,не проверено
 MID2,slayer,Slayer,94788,117385,1,Imminent Demise,admitted,отдельный вклад ранга не проверен
-MID2,slayer,Slayer,94795,117392,1,Relentless Pursuit,missing,не проверено
-MID2,slayer,Slayer,94801,117398,1,Slayer's Malice,missing,не проверено
+MID2,slayer,Slayer,94795,117392,1,Relentless Pursuit,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID2,slayer,Slayer,94801,117398,1,Slayer's Malice,admitted,изменение DPS в одноцелевом контроле Rust
 MID2,slayer,Slayer,94809,117406,1,Reap the Storm,missing,не проверено
 MID2,slayer,Slayer,94810,117407,1,Overwhelming Blades,missing,не проверено
-MID2,slayer,Slayer,94813,117410,1,Death Drive,missing,не проверено
+MID2,slayer,Slayer,94813,117410,1,Death Drive,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID2,slayer,Slayer,94814,117411,1,Slayer's Dominance,admitted,отдельный вклад ранга не проверен
 MID2,slayer,Slayer,94820,117417,1,Unrelenting Onslaught,missing,не проверено
 MID2,slayer,Slayer,109815,136074,1,Unhinged,missing,не проверено
 MID2,slayer,Slayer,109816,136075,1,Deadly Focus,admitted,отдельный вклад ранга не проверен
 MID2,slayer,Slayer,109817,136076,1,Violent Euphoria,missing,не проверено
 MID2,slayer,Warrior,90325,112182,1,Berserker Stance,admitted,отдельный вклад ранга не проверен
-MID2,slayer,Warrior,90326,112183,1,Impending Victory,missing,не проверено
+MID2,slayer,Warrior,90326,112183,1,Impending Victory,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
 MID2,slayer,Warrior,90328,112185,1,War Machine,admitted,отдельный вклад ранга не проверен
-MID2,slayer,Warrior,90331,112188,1,Rallying Cry,missing,не проверено
-MID2,slayer,Warrior,90332,112190,1,Second Wind,missing,не проверено
-MID2,slayer,Warrior,90337,112198,1,Storm Bolt,missing,не проверено
-MID2,slayer,Warrior,90344,112206,1,Fast Footwork,missing,не проверено
-MID2,slayer,Warrior,90346,112208,1,Heroic Leap,missing,не проверено
-MID2,slayer,Warrior,90347,112209,1,Barbaric Training,missing,не проверено
-MID2,slayer,Warrior,90348,112210,1,Fearless,missing,не проверено
+MID2,slayer,Warrior,90331,112188,1,Rallying Cry,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID2,slayer,Warrior,90332,112190,1,Second Wind,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID2,slayer,Warrior,90337,112198,1,Storm Bolt,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+MID2,slayer,Warrior,90344,112206,1,Fast Footwork,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID2,slayer,Warrior,90346,112208,1,Heroic Leap,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+MID2,slayer,Warrior,90347,112209,1,Barbaric Training,admitted,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
+MID2,slayer,Warrior,90348,112210,1,Fearless,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID2,slayer,Warrior,90352,112216,1,Frothing Berserker,admitted,отдельный вклад ранга не проверен
-MID2,slayer,Warrior,90353,112217,1,Pain and Gain,missing,не проверено
-MID2,slayer,Warrior,90355,112219,1,Bounding Stride,missing,не проверено
+MID2,slayer,Warrior,90353,112217,1,Pain and Gain,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID2,slayer,Warrior,90355,112219,1,Bounding Stride,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID2,slayer,Warrior,90360,112224,2,Wild Strikes,missing,изменение в контроле двух атак
 MID2,slayer,Warrior,90366,112233,2,Armored to the Teeth,admitted,изменение в контроле двух атак
 MID2,slayer,Warrior,90368,112235,2,Reinforced Plates,admitted,изменение в контроле двух атак
-MID2,slayer,Warrior,90371,112238,1,Leeching Strikes,missing,не проверено
+MID2,slayer,Warrior,90371,112238,1,Leeching Strikes,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID2,slayer,Warrior,90373,112240,2,Dual Wield Specialization,admitted,отдельный вклад ранга не проверен
 MID2,slayer,Warrior,90378,112245,1,Overwhelming Rage,admitted,отдельный вклад ранга не проверен
 MID2,slayer,Warrior,90381,112248,2,Cruel Strikes,admitted,изменение в контроле двух атак
-MID2,slayer,Warrior,90382,112249,1,Double Time,missing,не проверено
-MID2,slayer,Warrior,90385,112253,1,Spell Reflection,missing,не проверено
-MID2,slayer,Warrior,92538,114644,1,Defensive Stance,missing,не проверено
-MID2,slayer,Warrior,95956,118850,1,Honed Reflexes,missing,не проверено
+MID2,slayer,Warrior,90382,112249,1,Double Time,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID2,slayer,Warrior,90385,112253,1,Spell Reflection,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID2,slayer,Warrior,92538,114644,1,Defensive Stance,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
+MID2,slayer,Warrior,95956,118850,1,Honed Reflexes,admitted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
 MID2,slayer,Warrior,108542,134031,1,Stance Mastery,admitted,отдельный вклад ранга не проверен
 MID2,slayer,Warrior,108543,134032,1,Anger Management,admitted,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID2,slayer,Warrior,108544,134033,1,Battlefield Commander,admitted,отдельный вклад ранга не проверен
-MID2,slayer,Warrior,108685,134225,1,Resonant Voice,missing,не проверено
-MID2,slayer,Warrior,108705,136627,1,Piercing Howl,missing,не проверено
-MID2,slayer,Warrior,110119,136626,1,Field Dressing,missing,не проверено
+MID2,slayer,Warrior,108685,134225,1,Resonant Voice,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID2,slayer,Warrior,108705,136627,1,Piercing Howl,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
+MID2,slayer,Warrior,110119,136626,1,Field Dressing,admitted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID2,slayer,Warrior,110654,137472,1,Storm of Blood,missing,не проверено

@@ -59,7 +59,42 @@ COOLDOWN_LIMITS = (
 COOLDOWN_SCOPE = (
     "Базовое восстановление 90 с, без глобального кулдауна. " + COOLDOWN_LIMITS
 )
+with (ROOT / "data/fury_class_utility.csv").open() as stream:
+    CLASS_AUDIT = {int(r["entry"]): r for r in csv.DictReader(stream)}
+CLASS_NEUTRAL = {
+    k: r["reason"] for k, r in CLASS_AUDIT.items() if r["status"] == "neutral"
+}
+INACTIVE = {
+    **{k: r["reason"] for k, r in CLASS_AUDIT.items() if r["status"] == "inactive_apl"},
+    112198: "Без Bladestorm (112284) строка 68 в Slayer недоступна. В Thane команды Storm Bolt нет",
+    118850: "Без Bladestorm (112284) и прерываний нет доступного Storm Bolt и дебафа от Pummel",
+}
+INACTIVE[114644] += ". Требуется Berserker Stance (112182) до начала боя"
+FURY_NEUTRAL = {
+    112263: "Warpaint меняет только входящий урон при Enrage",
+    112264: "Получаемый урон и лечение. Активации защиты в списке нет",
+    136450: "Смертельного входящего урона нет",
+    136890: "Продление Enraged Regeneration и самоисцеление. Нет обратной связи с уроном",
+    112260: "Для Rampaging Ruin (1299944) допустимы только вторичные цели",
+    136452: "Порог Meat Cleaver для Whirlwind и Crashing Thunder составляет три цели",
+}
+SLAYER_NEUTRAL = {
+    k: "С 117411. NYI в M70. " + text
+    for k, text in {
+        117392: "Нет замедления и повторного сближения",
+        123408: "Нет повторного сближения и перемещения",
+        117410: "Самоисцеление не меняет исходящий урон",
+    }.items()
+}
+
 COMMON = {
+    **CLASS_NEUTRAL,
+    **INACTIVE,
+    **FURY_NEUTRAL,
+    112209: "Урон и бонусная часть критов Raging Blow, Crushing Blow и Whirlwind. С Crashing Thunder также Thunder Clap и Thunder Blast",
+    134226: "Прямой урон Bloodthirst и Bloodbath. Плоский модификатор бонуса крита не применяется в M70",
+    136448: "Только ниже 35% здоровья цели повышает прямой урон Bloodthirst и Bloodbath на 25%",
+    137487: "На одной цели усиливает Whirlwind на 50%. В списке Thane Whirlwind не используется",
     **{entry: text for entry, text in CONTROL.items() if entry != 112224},
     112182: "При выборе стойки множитель урона автоатак",
     112185: "Дополнительная ярость от автоатак",
@@ -108,6 +143,8 @@ BERSERKER_SCOPE = (
     "Нужны все предыдущие ступени узла 110412. Переполнение стаков не поддерживается"
 )
 SLAYER = {
+    **SLAYER_NEUTRAL,
+    117398: "С 117411. Урон обеих рук Raging Blow и Execute с учётом Executioner. Только второй эффект 444779",
     134032: (
         "Только список Slayer с Recklessness (112281) без Slayer’s Dominance (117411). "
         "Сокращение кулдауна на 1 с за 20 потраченной ярости до возвратов, с учётом скидок. "
@@ -424,11 +461,28 @@ def action_rows(groups, spells, talents):
 def dps_evidence(entry):
     if entry in CONTROL:
         return "изменение в контроле двух атак"
-    if entry in THANE_NEUTRAL:
+    if entry in INACTIVE:
+        return "действие недоступно в условиях контроля Rust. Урон при активации не проверен"
+    if (
+        entry in CLASS_NEUTRAL
+        or entry in SLAYER_NEUTRAL
+        or entry in FURY_NEUTRAL
+        or entry in THANE_NEUTRAL
+    ):
         return "нейтрален по DPS в одноцелевом контроле Rust при указанных условиях"
-    if entry in {117402, 117404, 134032, 136451, 137004, 137003, 137002}:
+    if entry in {
+        112209,
+        134226,
+        117402,
+        117404,
+        134032,
+        136451,
+        137004,
+        137003,
+        137002,
+    }:
         return "изменение DPS в одноцелевом контроле Rust со сверкой в SimC"
-    if entry in THANE_DAMAGE:
+    if entry in THANE_DAMAGE or entry in {117398, 136448, 137487}:
         return "изменение DPS в одноцелевом контроле Rust"
     if entry in ROTATION:
         return "отдельный вклад ранга не проверен"

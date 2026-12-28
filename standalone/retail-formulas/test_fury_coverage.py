@@ -335,10 +335,42 @@ class Inventory(unittest.TestCase):
         self.assertIn("136451", self.commands["execute"]["rotation_note"])
         self.assertEqual(self.commands["execute"]["rotation_reward"], "execute_dps")
 
+    def test_stationary_admission_does_not_count_inactive_actions_as_damage(self):
+        admitted = {r["entry"]: r for r in self.talents if r["rotation_admission"]}
+        neutral = {i for i, r in admitted.items() if "нейтрален" in r["dps_evidence"]}
+        inactive = {i for i, r in admitted.items() if "недоступно" in r["dps_evidence"]}
+        self.assertEqual(len(neutral), 32)
+        self.assertEqual(
+            inactive,
+            {
+                112183,
+                112198,
+                112208,
+                112214,
+                112215,
+                112242,
+                112247,
+                114644,
+                118850,
+                136625,
+            },
+        )
+        for i in neutral | inactive:
+            self.assertFalse(admitted[i]["rotation_reward"])
+        for i in (112198, 118850):
+            self.assertIn("112284", admitted[i]["rotation_scope"])
+        for i in (117392, 123408, 117410, 117398):
+            self.assertEqual(admitted[i]["rotation_admission"], "slayer")
+            self.assertIn("117411", admitted[i]["rotation_scope"])
+        for i in (112209, 134226):
+            self.assertIn("SimC", admitted[i]["dps_evidence"])
+        self.assertIn("35%", admitted[136448]["rotation_scope"])
+        self.assertIn("50%", admitted[137487]["rotation_scope"])
+
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 67)
-        self.assertEqual(len({r["entry"] for r in admitted}), 58)
+        self.assertEqual(len(admitted), 109)
+        self.assertEqual(len({r["entry"] for r in admitted}), 100)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -455,12 +487,12 @@ class Inventory(unittest.TestCase):
             self.assertEqual(
                 counts,
                 {
-                    ("Elkardia", "admitted"): 37,
-                    ("Elkardia", "missing"): 33,
-                    ("MID1", "admitted"): 35,
-                    ("MID1", "missing"): 40,
-                    ("MID2", "admitted"): 35,
-                    ("MID2", "missing"): 40,
+                    ("Elkardia", "admitted"): 62,
+                    ("Elkardia", "missing"): 8,
+                    ("MID1", "admitted"): 58,
+                    ("MID1", "missing"): 17,
+                    ("MID2", "admitted"): 58,
+                    ("MID2", "missing"): 17,
                     ("MID2", "outside"): 5,
                 },
             )
@@ -504,10 +536,11 @@ fn main() {
                 .unwrap_err();
             let prerequisites: &[u32] = match (branch, id) {
                 (_, 119139) => &[112281],
+                (_, 114644) => &[112182],
                 (Branch::Slayer, 134032 | 137004) => &[112281],
                 (Branch::Slayer, 137003) => &[112281, 137004],
                 (Branch::Slayer, 137002) => &[112281, 137004, 137003],
-                (Branch::Slayer, 117381 | 136075) => &[117411],
+                (Branch::Slayer, 117381 | 136075 | 117398 | 117392 | 123408 | 117410) => &[117411],
                 (Branch::Slayer, 117385) => &[117411, 112301],
                 (Branch::Thane, 117389 | 117413 | 118834 | 117404 | 117405 | 136069
                     | 117397 | 117414 | 118835 | 117395 | 118836) => &[117400],
