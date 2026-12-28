@@ -2,6 +2,7 @@
 //! The priority list is a function of resource and aura state. One row
 //! integrates all outcomes for that state, including conditional resource
 //! waste. No encounter duration, event queue or sampled action sequence.
+mod bleed;
 mod projection;
 mod windows;
 use super::{
@@ -60,6 +61,12 @@ pub struct RotationRates {
     /// Included in generated and wasted respectively.
     pub activation_rage_per_second: f64,
     pub activation_waste_per_second: f64,
+    pub bloodbath_dps: f64,
+    pub bloodbath_per_second: f64,
+    pub crushing_blow_dps: f64,
+    pub crushing_blow_per_second: f64,
+    pub bloodbath_dot_dps: f64,
+    pub bloodbath_ticks_per_second: f64,
     /// Total grants, counting both triggers if they coincide.
     pub sudden_death_per_second: f64,
     pub sudden_death_rppm_per_second: f64,
@@ -161,6 +168,8 @@ struct State {
 }
 
 struct Model {
+    bleed: Option<super::bloodbath::Bleed>,
+    replaced: bool,
     recklessness: bool,
     avatar: bool,
     rampage_delay: [u64; 4],
@@ -230,6 +239,10 @@ enum Reward {
     SuddenDeathUptime,
     ActivationRage,
     ActivationWaste,
+    BloodbathDps,
+    CrushingBlowDps,
+    BloodbathPerSecond,
+    CrushingBlowPerSecond,
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
@@ -254,8 +267,10 @@ impl Model {
                     ..Default::default()
                 },
                 |a| match a {
-                    Action::Bloodthirst => s.bt == 0,
-                    Action::RagingBlow => s.debt <= t.ready_debt,
+                    Action::Bloodthirst => !self.replaced && s.bt == 0,
+                    Action::Bloodbath => self.replaced && s.bt == 0,
+                    Action::RagingBlow => !self.replaced && s.debt <= t.ready_debt,
+                    Action::CrushingBlow => self.replaced && s.debt <= t.ready_debt,
                     Action::Rampage => s.rage >= self.cost,
                     Action::Whirlwind => true,
                     Action::Execute => {
@@ -294,7 +309,7 @@ impl Model {
         };
         let mut effects = [Effect::default(); 4];
         match action {
-            Some(Action::Bloodthirst) => {
+            Some(Action::Bloodthirst | Action::Bloodbath) => {
                 for (i, e) in effects.iter_mut().enumerate() {
                     let crit = i & 1;
                     let proc = i & 2 != 0;
@@ -312,7 +327,7 @@ impl Model {
                     };
                 }
             }
-            Some(Action::RagingBlow) => {
+            Some(Action::RagingBlow | Action::CrushingBlow) => {
                 let damage = t.rb_mean[up]
                     * self.lightning[up].raging_blow_multiplier
                     * if s.hack > 0 {
@@ -396,7 +411,7 @@ impl Model {
         // only to the same conditional branch as the unmitigated damage.
         if matches!(
             action,
-            Some(Action::RagingBlow | Action::ThunderClap | Action::Execute)
+            Some(Action::RagingBlow | Action::CrushingBlow | Action::ThunderClap | Action::Execute)
         ) {
             let proc = self.lightning[up];
             if proc.chance > 0. {
@@ -530,6 +545,16 @@ impl Model {
         let t = &self.strikes;
         let zero = Rage::default();
         let (index, grant, spend) = match action {
+            Some(Action::Bloodbath) => (
+                Some((Reward::BloodbathDps, Reward::BloodbathPerSecond)),
+                self.bt_gain,
+                zero,
+            ),
+            Some(Action::CrushingBlow) => (
+                Some((Reward::CrushingBlowDps, Reward::CrushingBlowPerSecond)),
+                self.rb_gain,
+                zero,
+            ),
             Some(Action::Bloodthirst) => (
                 Some((Reward::BloodthirstDps, Reward::BloodthirstPerSecond)),
                 self.bt_gain,
@@ -599,7 +624,7 @@ impl Model {
         };
         let micros = (delta * t.gcd_us + t.gcd_ms / 2) / t.gcd_ms;
         let seconds = micros as f64 / 1e6;
-        let bt = if action == Some(Action::Bloodthirst) {
+        let bt = if matches!(action, Some(Action::Bloodthirst | Action::Bloodbath)) {
             3 * t.gcd_ms
         } else {
             s.bt
@@ -758,6 +783,7 @@ impl Fury {
                 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276 | 112277
                 | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 112301 | 119112
                 | 134031 | 134033 => (),
+                119139 if self.entry(112281).is_some() => (),
                 112281 | 112285
                     if (entry.talent().entry == 112281 || branch == Branch::Thane)
                         && self.entry(117411).is_none()
@@ -815,6 +841,12 @@ impl Fury {
             None
         };
         let prepare = |recklessness, avatar| -> Result<Model, Failure> {
+            let bleed = if self.entry(119139).is_some() {
+                Some(self.bloodbath_bleed(race, &stats, dps, recklessness, avatar)?)
+            } else {
+                None
+            };
+            let replaced = bleed.is_some() && recklessness;
             let strikes = self.strike_terms_active(race, &stats, dps, recklessness, avatar)?;
             let hands = |enraged| {
                 self.auto_attacks(
@@ -926,6 +958,8 @@ impl Fury {
                 clap.map(|c| c[0].cost),
             )?;
             Ok(Model {
+                bleed,
+                replaced,
                 recklessness,
                 avatar,
                 rampage_delay,
@@ -942,8 +976,16 @@ impl Fury {
                 grid,
                 weapon_bins,
                 policy: Priority::prepare(branch).map_err(Failure::Priority)?,
-                bt_gain: rage.strike(Strike::Bloodthirst)?,
-                rb_gain: rage.strike(Strike::RagingBlow)?,
+                bt_gain: rage.strike(if replaced {
+                    Strike::Bloodbath
+                } else {
+                    Strike::Bloodthirst
+                })?,
+                rb_gain: rage.strike(if replaced {
+                    Strike::CrushingBlow
+                } else {
+                    Strike::RagingBlow
+                })?,
                 rage,
                 whirlwind: [ww(false)?, ww(true)?],
                 ww_delay,
@@ -1006,7 +1048,15 @@ impl Fury {
         if (generated + refunded - spent - wasted).abs() > 1e-7 {
             return Err(Failure::Chain(markov::Error::NonUniqueOrIllConditioned));
         }
+        let bloodbath_dps = r.per_second[Reward::BloodbathDps as usize];
+        let crushing_blow_dps = r.per_second[Reward::CrushingBlowDps as usize];
         Ok(RotationRates {
+            bloodbath_dps,
+            crushing_blow_dps,
+            bloodbath_per_second: r.per_second[Reward::BloodbathPerSecond as usize],
+            crushing_blow_per_second: r.per_second[Reward::CrushingBlowPerSecond as usize],
+            bloodbath_dot_dps: usage.bleed,
+            bloodbath_ticks_per_second: usage.ticks,
             recklessness_per_second: usage.reck,
             avatar_per_second: usage.avatar,
             recklessness_uptime: usage.reck_up,
@@ -1038,7 +1088,10 @@ impl Fury {
                 + bloodthirst_dps
                 + raging_blow_dps
                 + rampage_dps
-                + whirlwind_dps,
+                + whirlwind_dps
+                + bloodbath_dps
+                + crushing_blow_dps
+                + usage.bleed,
             states: r.states,
             transitions: r.transitions,
             residual: r.residual.max(residual),

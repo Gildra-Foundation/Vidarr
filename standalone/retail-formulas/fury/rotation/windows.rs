@@ -17,6 +17,8 @@ pub(super) struct Usage {
     pub reck_up: f64,
     pub avatar_up: f64,
     pub overlap: f64,
+    pub ticks: f64,
+    pub bleed: f64,
 }
 
 #[derive(Clone, Copy)]
@@ -153,19 +155,43 @@ pub(super) fn balance(
         }
         Ok(outcomes)
     };
-    let (rates, seconds) = cycle::stationary(
-        State::default(),
-        &bands,
-        unit,
-        divisor,
-        max_delay as usize,
-        law,
-    )?;
+    let (rates, seconds, [bleed, ticks]) = if let Some(periodic) = models[0].bleed {
+        let balance = cycle::balance(
+            State::default(),
+            &bands,
+            unit,
+            divisor,
+            max_delay as usize,
+            law,
+        )?;
+        let reward = balance.observe(0u64, |s, m, r, d, left| {
+            let expiry = m.expiry.map(|(i, us)| (&models[i], us));
+            models[m.current].bleed_reward(s, r, left, d * unit, divisor, expiry)
+        })?;
+        let expected = balance.rates.per_second[Reward::BloodbathPerSecond as usize]
+            * (periodic.duration_us / periodic.period_us) as f64;
+        if (reward[1] - expected).abs() > 1e-10 {
+            return Err(crate::markov::Error::InvalidLaw.into());
+        }
+        (balance.rates, balance.seconds, reward)
+    } else {
+        let (rates, seconds) = cycle::stationary(
+            State::default(),
+            &bands,
+            unit,
+            divisor,
+            max_delay as usize,
+            law,
+        )?;
+        (rates, seconds, [0., 0.])
+    };
     if (rates.per_second[Reward::ActivationRage as usize] * seconds - grant.points()).abs() > 1e-8 {
         return Err(crate::markov::Error::InvalidLaw.into());
     }
     let [reck, avatar] = durations;
     let usage = Usage {
+        bleed,
+        ticks,
         reck: f64::from(reck > 0) / seconds,
         avatar: f64::from(avatar > 0) / seconds,
         reck_up: reck as f64 / 1e6 / seconds,

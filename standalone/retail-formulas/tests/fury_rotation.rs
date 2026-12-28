@@ -108,7 +108,7 @@ fn unsupported_cooldown_interactions_are_explicit() {
         (Branch::Slayer, vec![(112285, 1)]),
         (Branch::Slayer, vec![(112281, 1), (117411, 1)]),
         (Branch::Thane, vec![(112285, 1), (112301, 1)]),
-        (Branch::Thane, vec![(112281, 1), (119139, 1)]),
+        (Branch::Thane, vec![(119139, 1)]),
         (Branch::Thane, vec![(112281, 1), (134032, 1)]),
     ] {
         assert!(matches!(
@@ -145,6 +145,79 @@ fn cooldown_windows_preserve_joint_rage_and_holding_times() {
             close(r.idle_fraction, 0.);
         }
     }
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "coupled cooldown and bleed products for release builds"
+)]
+fn reckless_abandon_accounts_for_grants_replacements_and_rolling_bleed() {
+    let extra = [(112281, 1), (119139, 1)];
+    let run = |armor| {
+        calc(
+            Branch::Slayer,
+            Grid::Five,
+            &extra,
+            Target {
+                health_pct: 15.,
+                armor,
+            },
+        )
+        .unwrap()
+    };
+    let r = run(Armor::RAID_90);
+    let bare = run(Armor {
+        effective_armor: 0.,
+        ..Armor::RAID_90
+    });
+    close(r.bloodbath_dot_dps, bare.bloodbath_dot_dps);
+    close(
+        r.dps - r.bloodbath_dot_dps,
+        0.7 * (bare.dps - bare.bloodbath_dot_dps),
+    );
+    close(
+        r.activation_rage_per_second,
+        50. * r.recklessness_per_second,
+    );
+    assert!(r.activation_waste_per_second > 0. && r.activation_waste_per_second <= r.wasted);
+    close(r.generated + r.refunded - r.wasted, r.spent);
+    close(r.spent, 80. * r.rampage_per_second + r.execute_spend);
+    assert!(r.bloodbath_dps > 0. && r.bloodbath_dot_dps > 0. && r.crushing_blow_dps > 0.);
+    assert!(
+        r.bloodthirst_per_second > r.bloodbath_per_second
+            && r.raging_blow_per_second > r.crushing_blow_per_second
+    );
+    close(r.bloodbath_ticks_per_second, 2. * r.bloodbath_per_second);
+    close(
+        r.dps,
+        r.weapon_dps
+            + r.bloodthirst_dps
+            + r.raging_blow_dps
+            + r.whirlwind_dps
+            + r.rampage_dps
+            + r.execute_dps
+            + r.bloodbath_dps
+            + r.bloodbath_dot_dps
+            + r.crushing_blow_dps,
+    );
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "Thane activation product for release builds"
+)]
+fn crushing_blow_grants_one_lightning_attempt_for_both_hands() {
+    let extra = [(112281, 1), (119139, 1), (117400, 1), (117389, 1)];
+    let r = calc(Branch::Thane, Grid::Five, &extra, phase(15.)).unwrap();
+    close(
+        r.lightning_per_second,
+        (r.raging_blow_per_second + r.crushing_blow_per_second + r.execute_per_second) * 0.325,
+    );
+    close(r.bloodbath_ticks_per_second, 2. * r.bloodbath_per_second);
+    assert!(r.crushing_blow_per_second > 0. && r.bloodbath_per_second > 0.);
+    close(r.generated + r.refunded - r.wasted, r.spent);
 }
 
 #[test]
