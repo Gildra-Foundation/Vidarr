@@ -53,60 +53,106 @@ impl<const K: usize> Joint<'_, K> {
             ];
             requests.len()
         ];
-        let mut source = vec![[0.; K]; n];
-        let mut target = vec![[0.; K]; n];
+        // After the most recent success the counter starts at a reset.
+        // Order counters by the minimum number of misses from any reset.
+        // Tail k+1 in m decisions can have at most m-k-1 such misses.
+        // The bound uses the union of all kernels, never a mass threshold.
+        let mut laws = self.laws.clone();
+        laws.sort_unstable_by_key(|&q| std::ptr::from_ref(q));
+        laws.dedup_by(|a, b| std::ptr::eq(*a, *b));
+        let mut possible = [false; K];
+        for q in &laws {
+            possible[q.reset as usize] = true;
+        }
+        let mut columns = Vec::with_capacity(K);
+        let mut rank = [usize::MAX; K];
+        let mut widths = vec![0];
+        for _ in 0..=max {
+            let first = columns.len();
+            for c in 0..K {
+                if possible[c] && rank[c] == usize::MAX {
+                    rank[c] = columns.len();
+                    columns.push(c);
+                }
+            }
+            widths.push(columns.len());
+            for &c in &columns[first..] {
+                for q in &laws {
+                    possible[q.miss[c] as usize] = true;
+                }
+            }
+        }
+        let mut target = vec![0.; columns.len() * n];
+        let mut source = vec![0.; columns.len() * n];
+        let mut success = vec![0.; n * (max + 1)];
+        let mut out_index = Vec::with_capacity(requests.len());
         for extra in [false, true] {
             let Some(limit) = requests.iter().filter(|q| q.1 == extra).map(|q| q.0).max() else {
                 continue;
             };
-            let mut success = vec![hits.clone(); limit + 1];
+            for row in success.chunks_exact_mut(n).take(limit + 1) {
+                row.copy_from_slice(&hits);
+            }
             for k in 0..C.min(limit + usize::from(extra)) {
-                target.fill([0.; K]);
                 if extra && k == 0 {
+                    let width = widths[1];
+                    target[..width * n].fill(0.);
                     for &(i, j, p) in self.edges {
                         let i = i as usize;
                         if delayed[i] {
-                            target[j as usize][self.laws[i].reset as usize] += p * hits[i];
+                            target[j as usize * width + rank[self.laws[i].reset as usize]] +=
+                                p * hits[i];
                         }
                     }
                 }
-                for m in 0..=limit {
+                let extra_count = usize::from(extra);
+                for m in k.saturating_sub(extra_count)..=limit {
+                    let depth = m + extra_count - k;
+                    let width = widths[depth];
+                    let next_width = if m < limit { widths[depth + 1] } else { 0 };
                     // For a fixed k, overwrite the previous order's reset
                     // masses after using them in the matrix product.
-                    let out_index = requests
-                        .iter()
-                        .enumerate()
-                        .filter(|(_, r)| **r == (m, extra))
-                        .map(|(i, _)| i)
-                        .collect::<Vec<_>>();
-                    for (i, ((x, y), q)) in target
-                        .iter()
-                        .zip(source.iter_mut())
-                        .zip(&self.laws)
-                        .enumerate()
-                    {
+                    out_index.clear();
+                    out_index.extend(
+                        requests
+                            .iter()
+                            .enumerate()
+                            .filter(|(_, r)| **r == (m, extra))
+                            .map(|(i, _)| i),
+                    );
+                    let current = &mut success[m * n..(m + 1) * n];
+                    source[..n * next_width].fill(0.);
+                    for (i, &q) in self.laws.iter().enumerate() {
+                        let x = &target[i * width..(i + 1) * width];
+                        let y = &mut source[i * next_width..(i + 1) * next_width];
                         let mut mass = 0.;
                         let mut hit = 0.;
-                        y.fill(0.);
-                        for c in 0..K {
-                            let w = x[c] * q.chance[c];
-                            y[q.miss[c] as usize] += x[c] - w;
-                            mass += x[c];
+                        for (&v, &c) in x.iter().zip(&columns) {
+                            let w = v * q.chance[c];
+                            if next_width > 0 {
+                                y[rank[q.miss[c] as usize]] += v - w;
+                            }
+                            mass += v;
                             hit += w;
                         }
-                        y[q.reset as usize] += success[m][i];
-                        success[m][i] = hit;
+                        if next_width > 0 {
+                            y[rank[q.reset as usize]] += current[i];
+                        }
+                        current[i] = hit;
                         for &r in &out_index {
                             results[r][i].mass[k] = mass;
                             results[r][i].hit[k] = hit;
                         }
                     }
                     if m < limit {
-                        target.fill([0.; K]);
+                        target[..n * next_width].fill(0.);
                         for &(i, j, p) in self.edges {
-                            let (from, to) = (&source[i as usize], &mut target[j as usize]);
-                            for c in 0..K {
-                                to[c] += from[c] * p;
+                            let a = i as usize * next_width;
+                            let b = j as usize * next_width;
+                            let from = &source[a..a + next_width];
+                            let to = &mut target[b..b + next_width];
+                            for (v, w) in to.iter_mut().zip(from) {
+                                *v += w * p;
                             }
                         }
                     }
@@ -136,6 +182,55 @@ impl<const K: usize> Joint<'_, K> {
 #[cfg(test)]
 mod tests {
     use crate::markov::{conditional::Kernel, rates, Error, Outcome};
+
+    #[test]
+    fn separated_resets_and_sparse_misses_match_the_count_polynomial() {
+        let b = rates::balance(0usize, |i| {
+            Ok::<_, Error>(vec![Outcome {
+                next: 1 - i,
+                probability: 1.,
+                seconds: 1.,
+                rewards: [1.],
+            }])
+        })
+        .unwrap();
+        let kernels = [
+            Kernel {
+                chance: [0.25; 6],
+                miss: [0, 4, 2, 1, 0, 3],
+                reset: 5,
+            },
+            Kernel {
+                chance: [0.5; 6],
+                miss: [4, 0, 2, 3, 5, 0],
+                reset: 1,
+            },
+        ];
+        let joint = b.joint(&kernels, |i| Ok::<_, Error>((i, 0.))).unwrap();
+        let values = joint
+            .tails::<5>(&[true, false], &[(2, false), (2, true), (4, false)])
+            .unwrap();
+        // Alternating base rows have mass 1/2. For two decisions the
+        // generating polynomial is (3+z)(1+z)/8. Only row 1 has a delayed
+        // third opportunity with probability 1/4. Four use the square.
+        let expected = [
+            [5., 1., 0., 0., 0.],
+            [23., 8., 1., 0., 0.],
+            [55., 31., 9., 1., 0.],
+        ];
+        for (index, denominators) in [[16., 16.], [16., 64.], [128., 128.]].iter().enumerate() {
+            for (row, &denominator) in denominators.iter().enumerate() {
+                let expected = expected[if index == 1 && row == 0 { 0 } else { index }];
+                for (k, &count) in expected.iter().enumerate() {
+                    let mass = count / denominator;
+                    assert!((values[index][row].mass[k] - mass).abs() < 1e-12);
+                    assert!(
+                        (values[index][row].hit[k] - mass * kernels[row].chance[0]).abs() < 1e-12
+                    );
+                }
+            }
+        }
+    }
 
     #[test]
     fn exact_binomial_counts_and_delayed_boundary() {
