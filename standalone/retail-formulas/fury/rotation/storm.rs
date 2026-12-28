@@ -11,23 +11,29 @@ use std::sync::Arc;
 /// sc_warrior.cpp:2386–2389,4026–4045. Both Lightning executions test
 /// the original aura before either scheduled background cast applies.
 /// Capacitance tests the same aura. Only *then* does the new window begin.
-pub(super) fn split(effect: Effect, q: f64) -> impl Iterator<Item = (Effect, u8)> {
+pub(super) fn avatar_weights(bolts: u8, q: f64) -> [f64; 3] {
     let no = 1. - q;
-    let weights = match effect.bolts {
+    match bolts {
         0 => [1., 0., 0.],
         1 => [no, q, 0.],
         2 => [no * no, 2. * no * q, q * q],
         _ => unreachable!("one ordinary check and at most one Flashing Skies bolt"),
-    };
-    weights.into_iter().enumerate().filter_map(move |(n, w)| {
-        (w > 0.).then_some((
-            Effect {
-                probability: effect.probability * w,
-                ..effect
-            },
-            n as u8,
-        ))
-    })
+    }
+}
+
+pub(super) fn split(effect: Effect, q: f64) -> impl Iterator<Item = (Effect, u8)> {
+    avatar_weights(effect.bolts, q)
+        .into_iter()
+        .enumerate()
+        .filter_map(move |(n, w)| {
+            (w > 0.).then_some((
+                Effect {
+                    probability: effect.probability * w,
+                    ..effect
+                },
+                n as u8,
+            ))
+        })
 }
 
 // Time is measured in thirds of a microsecond, like the exponents of

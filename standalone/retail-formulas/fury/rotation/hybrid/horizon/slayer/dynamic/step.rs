@@ -77,11 +77,19 @@ impl View<'_> {
         if self.slayer.is_none()
             && matches!(
                 action,
-                Some(Action::Execute | Action::RagingBlow | Action::CrushingBlow)
+                Some(
+                    Action::Execute
+                        | Action::RagingBlow
+                        | Action::CrushingBlow
+                        | Action::ThunderClap
+                        | Action::ThunderBlast
+                )
             )
         {
             let bolt = m.lightning[usize::from(x.s.enrage > 0)];
-            r.lightning = bolt.chance * bolt.damage;
+            let forced = action == Some(Action::ThunderBlast)
+                && m.blast.as_ref().is_some_and(|b| b[0].forced_lightning);
+            r.lightning = (bolt.chance + f64::from(forced)) * bolt.damage;
         }
         let speed = self.law.speed(&x);
         let incoming = x.tail;
@@ -175,7 +183,11 @@ impl View<'_> {
                     _ => {
                         if let Some(a) = action {
                             self.other(&mut l, a, speed, reset || forced, band.end - band.start)?;
-                            if a == Action::Execute && self.slayer.is_none() {
+                            if matches!(
+                                a,
+                                Action::Execute | Action::ThunderClap | Action::ThunderBlast
+                            ) && self.slayer.is_none()
+                            {
                                 let effects = m.effects(x.s, Some(a), None)?;
                                 let w = weights(effects.map(|e| e.probability), draw);
                                 for (e, p) in effects.into_iter().zip(w) {
@@ -376,10 +388,25 @@ impl View<'_> {
                 x.gain(m, Rage::default(), m.rb_gain)?;
             }
             self.apply(&mut l, a, e.blood_crit, speed)?;
-            if e.bolts == 0 {
-                visit(l, draw)?;
-            } else {
+            if e.bolts > 0 {
                 self.lightning(l, m, e, draw, &mut visit)?;
+            } else if let Some(b) = m.blast.as_ref().filter(|b| blood && b[0].chance > 0.) {
+                // One BT/BB charge attempt, conditionally independent of
+                // the critical hit and Enrage. Even the cap refreshes.
+                let p = b[0].chance;
+                let [miss, hit] = weights([1. - p, p], draw);
+                if miss > 0. {
+                    let mut child = l;
+                    child.p *= miss;
+                    visit(child, draw)?;
+                }
+                if hit > 0. {
+                    l.p *= hit;
+                    self.law.thunder.grant(&mut l.x, 1);
+                    visit(l, draw)?;
+                }
+            } else {
+                visit(l, draw)?;
             }
         }
         Ok(())
@@ -446,6 +473,30 @@ impl View<'_> {
                     }
                 }
                 x.auras.execute(&self.law.auras);
+            }
+            Action::ThunderClap | Action::ThunderBlast => {
+                let (cost, gain, cd) = if a == Action::ThunderClap {
+                    let c = m.clap.as_ref().ok_or(Error::Entry)?[up];
+                    r.claps = 1.;
+                    r.clap = c.damage * m.physical;
+                    (c.cost, c.rage, c.base_cooldown_ms)
+                } else {
+                    let b = m.blast.as_ref().ok_or(Error::Entry)?[up];
+                    r.blasts = 1.;
+                    // Stormstrike and both Lightning hits bypass armor.
+                    r.blast = b.damage;
+                    self.law.thunder.spend(x)?;
+                    (b.cost, b.rage, b.base_cooldown_ms)
+                };
+                x.gain(m, cost, gain)?;
+                if cost != Rage::default() {
+                    self.anger(x, cost)?;
+                    #[cfg(feature = "slayer-audit")]
+                    {
+                        r.audit.rage += cost.points();
+                    }
+                }
+                x.thunder.clap = self.law.timing.cooldown(cd, speed);
             }
             Action::Whirlwind => {
                 x.gain(m, Rage::default(), m.whirlwind[0].rage)?;

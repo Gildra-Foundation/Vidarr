@@ -15,16 +15,17 @@ impl View<'_> {
         if e.bolts == 0 {
             return visit(lane, draw);
         }
-        // Only Execute and the two Blows are parents in this priority
-        // list. They preserve Enrage and cannot force a second bolt.
-        if e.bolts != 1 || self.slayer.is_some() {
+        // One optional check per parent, plus Flashing Skies on Blast.
+        // Price both with the same snapshot used by Model::effects.
+        if e.bolts > 2 || self.slayer.is_some() {
             return Err(Error::Entry.into());
         }
         let proc = m.lightning[usize::from(lane.x.s.enrage > 0)];
-        let a = proc.avatar_chance;
-        let b = proc.burst_chance;
+        let a = crate::fury::rotation::storm::avatar_weights(e.bolts, proc.avatar_chance);
+        // Power's own ICD permits only one refresh for the whole group.
+        let b = m.power.map_or(Ok(0.), |p| p.trigger_probability(e.bolts))?;
         lane.x.gain(m, Rage::default(), e.bonus_gain)?;
-        let joint = [(1. - a) * (1. - b), a * (1. - b), (1. - a) * b, a * b];
+        let joint = std::array::from_fn::<_, 6, _>(|i| a[i % 3] * if i < 3 { 1. - b } else { b });
         for (i, q) in weights(joint, draw).into_iter().enumerate() {
             if q == 0. {
                 continue;
@@ -32,16 +33,22 @@ impl View<'_> {
             let mut child = lane;
             child.p *= q;
             let x = &mut child.x;
-            if i & 1 != 0 {
+            let grants = (i % 3) as u32;
+            if grants > 0 {
                 // A background cast cannot extend an existing Avatar.
                 if x.s.storm.0 != 0 || self.law.avatar_duration == 0 {
                     return Err(Error::Entry.into());
                 }
-                self.law
-                    .thunder
-                    .extend(x, self.law.avatar_duration, self.law.timing)?;
+                self.law.thunder.extend(
+                    x,
+                    self.law
+                        .avatar_duration
+                        .checked_mul(grants)
+                        .ok_or(Error::Overflow)?,
+                    self.law.timing,
+                )?;
             }
-            if i & 2 != 0 {
+            if i >= 3 {
                 // Refresh even at the cap. The cooldown is reset by a
                 // subsequent empowered Bloodthirst/Bloodbath, never here.
                 x.s.power.count = m.power.ok_or(Error::Entry)?.max_stacks;
