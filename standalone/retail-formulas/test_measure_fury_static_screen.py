@@ -1,6 +1,6 @@
 import unittest
 
-from measure_fury_static_screen import FIXTURE, eligible, read, thresholds
+from measure_fury_static_screen import FIXTURE, US, eligible, read, thresholds, jobs
 
 
 class StaticScreen(unittest.TestCase):
@@ -8,6 +8,19 @@ class StaticScreen(unittest.TestCase):
     def setUpClass(cls):
         cls.carts = eligible()
         cls.data = (FIXTURE.parent / "pick1.tsv").read_bytes()
+
+    def test_us_uses_separate_seeds_and_carts(self):
+        def seeds(trials):
+            return {x[3] for x in trials if x[3] is not None}
+
+        self.assertTrue(seeds(jobs()).isdisjoint(seeds(jobs(US))))
+        carts = eligible(US)
+        data = (FIXTURE.parent / "us-3676/pick1.tsv").read_bytes()
+        self.assertEqual(len(read(data, carts, US)["static"]), 5)
+        with self.assertRaises(ValueError):
+            read(data, self.carts)
+        with self.assertRaises(ValueError):
+            read(self.data, carts, US)
 
     def test_controls_cannot_be_substituted_for_predictions(self):
         phases = read(self.data, self.carts)

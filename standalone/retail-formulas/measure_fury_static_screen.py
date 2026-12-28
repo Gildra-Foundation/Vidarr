@@ -8,10 +8,24 @@ from math import isclose, isfinite
 from pathlib import Path
 from statistics import median, mean
 
-from extract_fury_static import FIXTURE
+from extract_fury_static import FIXTURE, REALM, US, checked
 from measure_hybrid_scaling import PARAMS, measure
 from measure_fury_storm_horizon import require
 
+MARKETS = {
+    REALM: (
+        FIXTURE,
+        "562831bc9f4c21f94572df18723af7778b6ae26187a4b947010839a970c8b352",
+        (148, 126, 10537, 3579),
+        0,
+    ),
+    US: (
+        FIXTURE.parent / "us-3676/market.tsv",
+        "19207fe8964be8928c1086c96d7a3def276b13c3f635573006dd897d5fa49779",
+        (59, 75, 1555, 465),
+        1000,
+    ),
+}
 BUDGET = 10_000_000
 SEEDS = (56113, 56123, 56131)
 FULL = 56333
@@ -19,14 +33,15 @@ HEADER = "job mode copper workers seed groups batch".split() + list(PARAMS) + ["
 COLUMNS = "stage rank index head_lot chest_lot price_copper priority dps se gain_pct gain_se_pp contender".split()
 
 
-def jobs():
+def jobs(realm=REALM):
+    offset = MARKETS[realm][3]
     for trial in range(1, 4):
         yield (f"static{trial}", "static", 8, None, None)
     yield ("serial", "static", 1, None, None)
     for trial, seed in enumerate(SEEDS, 1):
-        yield (f"pick{trial}", "pick", 8, seed, 4096)
-    yield ("check", "pick", 8, 56149, 16384)
-    yield ("full", "full", 8, FULL, 4096)
+        yield (f"pick{trial}", "pick", 8, seed + offset, 4096)
+    yield ("check", "pick", 8, 56149 + offset, 16384)
+    yield ("full", "full", 8, FULL + offset, 4096)
 
 
 def arguments(mode, workers, seed, groups):
@@ -38,19 +53,21 @@ def arguments(mode, workers, seed, groups):
     ]
 
 
-def run(binary, folder):
+def run(binary, folder, realm=REALM):
+    fixture, digest, _, _ = MARKETS[realm]
+    checked(fixture, digest)
     binary = binary.resolve(strict=True)
     folder.mkdir(parents=True)
     # This additional diagnostic freezes preselection for every cheaper
     # budget. Keep its extra I/O outside the timings of the five-row path.
-    data, _ = measure([binary, "curve", FIXTURE, str(BUDGET), "1"])
+    data, _ = measure([binary, "curve", fixture, str(BUDGET), "1"])
     (folder / "curve.tsv").write_bytes(data)
     with (folder / "runs.csv").open("x", newline="") as out:
         w = csv.writer(out, lineterminator="\n")
         w.writerow(HEADER)
-        for job, mode, workers, seed, groups in jobs():
+        for job, mode, workers, seed, groups in jobs(realm):
             args = arguments(mode, workers, seed, groups)
-            data, stats = measure([binary, mode, FIXTURE, *filter(None, args[1:])])
+            data, stats = measure([binary, mode, fixture, *filter(None, args[1:])])
             (folder / f"{job}.tsv").write_bytes(data)
             w.writerow(
                 [job, *args, *(stats[k] for k in PARAMS), sha256(data).hexdigest()]
@@ -59,9 +76,11 @@ def run(binary, folder):
             print(job, stats["wall_s"], flush=True)
 
 
-def eligible():
+def eligible(realm=REALM):
     """Reconstruct minimum-price representatives independently from the TSV."""
-    with FIXTURE.open() as src:
+    fixture, digest, coverage, _ = MARKETS[realm]
+    checked(fixture, digest)
+    with fixture.open() as src:
         head, chest = [], []
         for r in csv.DictReader(src, delimiter="\t"):
             stats = tuple(
@@ -80,17 +99,15 @@ def eligible():
         key = tuple(x + y for x, y in zip(a, b, strict=True))
         cart = p + q, h, c
         best[key] = min(best.get(key, cart), cart)
-    require(
-        (len(head), len(chest), total, len(best)) == (148, 126, 10537, 3579), "coverage"
-    )
+    require((len(head), len(chest), total, len(best)) == coverage, "coverage")
     return sorted(best.values())
 
 
-def read(data, carts):
+def read(data, carts, realm=REALM):
     lines = iter(data.decode().splitlines())
     require(
-        next(lines).split("\t")
-        == ["market", str(BUDGET), "148", "126", "10537", str(len(carts))],
+        next(lines).split("\t") == ["market", str(BUDGET), *map(str, MARKETS[realm][2])]
+        and len(carts) == MARKETS[realm][2][-1],
         "market",
     )
     rows = csv.DictReader(lines, delimiter="\t")
@@ -182,9 +199,9 @@ def thresholds(carts, priority, full):
     return trials, hits, won, leaders
 
 
-def check(folder):
-    carts = eligible()
-    curve = read((folder / "curve.tsv").read_bytes(), carts)
+def check(folder, realm=REALM):
+    carts = eligible(realm)
+    curve = read((folder / "curve.tsv").read_bytes(), carts, realm)
     require(set(curve) == {"static"} and len(curve["static"]) == len(carts), "curve")
     priorities = curve["static"]
     first = dict(list(priorities.items())[:5])
@@ -193,7 +210,7 @@ def check(folder):
     with (folder / "runs.csv").open() as src:
         reader = csv.reader(src)
         require(next(reader) == HEADER, "header")
-        for spec, row in zip(jobs(), reader, strict=True):
+        for spec, row in zip(jobs(realm), reader, strict=True):
             job, mode, *args = spec
             require(
                 len(row) == len(HEADER) and row[:7] == [job, *arguments(mode, *args)],
@@ -208,7 +225,7 @@ def check(folder):
             costs[job] = wall, user + sys_cpu, rss / 1024
             data = (folder / f"{job}.tsv").read_bytes()
             require(sha256(data).hexdigest() == row[-1], job)
-            phases = read(data, carts)
+            phases = read(data, carts, realm)
             require(
                 list(phases)
                 == {"static": ["static"], "pick": ["static", "pick"], "full": ["full"]}[
@@ -253,7 +270,8 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--run", type=Path, nargs=2, metavar=("BINARY", "NEW_FOLDER"))
     mode.add_argument("--check", type=Path)
+    parser.add_argument("--realm", type=int, choices=MARKETS, default=REALM)
     args = parser.parse_args()
     if args.run:
-        run(*args.run)
-    check(args.check or args.run[1])
+        run(*args.run, realm=args.realm)
+    check(args.check or args.run[1], args.realm)
