@@ -1,6 +1,7 @@
-//! Bloodbath bleed in Live 18428cd. Each application adds the full
-//! duration to any remaining bleed, preserving the next tick's phase
-//! (sc_warrior.cpp:2776–2785,2920–2923, action.cpp:4611, dot.cpp:941–974).
+//! Full tick values in Live 18428cd. Bloodbath adds a full duration
+//! (sc_warrior.cpp:2776–2785,2920–2923, action.cpp:4611). Deep Wounds
+//! rolls remaining tick weight into the refreshed bleed instead. The
+//! caller supplies the tick-time stats and handles each refresh law.
 use super::{equipped::Precombat, Fury};
 use crate::{critical::CriticalDamage, spell, Error, Lifetime, Op, Stats, Value};
 
@@ -25,10 +26,46 @@ impl Fury {
         recklessness: bool,
         avatar: bool,
     ) -> Result<Bleed, Error> {
-        let reck = self.entry(112281).ok_or(Error::Entry)?;
-        if self.entry(119139).is_none() {
+        if self.entry(112281).is_none() || self.entry(119139).is_none() {
             return Err(Error::Entry);
         }
+        self.periodic_bleed((113344, 126202), race, stats, dps, recklessness, avatar)
+    }
+
+    /// Execute's main-hand impact applies 262115 once (sc_warrior.cpp:
+    /// 4450–4456). The background attack explicitly permits critical ticks
+    /// and rolls weight (3797–3805). These are unit-weight tick values,
+    /// before the rolling multiplier in action.cpp:1456,4986–5004.
+    pub(super) fn deep_wounds_bleed(
+        &self,
+        race: &str,
+        stats: &Precombat,
+        dps: [f64; 2],
+        recklessness: bool,
+        avatar: bool,
+    ) -> Result<Bleed, Error> {
+        let driver = self.entry(136451).ok_or(Error::Entry)?;
+        if driver.talent().spell != 1261060
+            || !driver.effects().any(|e| {
+                e.effect.id == 1270663 && e.effect.op == Op::ProcLink && e.effect.trigger == 262115
+            })
+        {
+            return Err(Error::Entry);
+        }
+        // sc_spell_data.inc:10734,48165. Neither haste flag, no tick on
+        // application, and no EX_COMPUTE_ON_CAST on the periodic effect.
+        self.periodic_bleed((262115, 623125), race, stats, dps, recklessness, avatar)
+    }
+
+    fn periodic_bleed(
+        &self,
+        (id, effect): (u32, u32),
+        race: &str,
+        stats: &Precombat,
+        dps: [f64; 2],
+        recklessness: bool,
+        avatar: bool,
+    ) -> Result<Bleed, Error> {
         if dps.iter().any(|d| !d.is_finite() || *d <= 0.)
             || [
                 stats.strength,
@@ -41,13 +78,13 @@ impl Fury {
         {
             return Err(Error::Stats);
         }
-        let bleed = spell(113344).ok_or(Error::Entry)?;
+        let bleed = spell(id).ok_or(Error::Entry)?;
         let Some(Lifetime::Finite(duration_ms)) = bleed.timing.duration else {
             return Err(Error::Entry);
         };
         let tick = bleed
             .effects()
-            .find(|e| e.effect.id == 126202)
+            .find(|e| e.effect.id == effect)
             .ok_or(Error::Entry)?;
         // No tick on application, no haste scaling. Field period is in seconds.
         let duration_us = duration_ms.checked_mul(1000).ok_or(Error::Overflow)?;
@@ -67,9 +104,8 @@ impl Fury {
         else {
             return Err(Error::Entry);
         };
-        // Attribute 265 permits periodic crits (sc_spell_data.inc:3784,
-        // action.cpp:669,2069). Neither Spite nor Recklessness #13 targets
-        // 113344. Cruelty is applied only by the direct attacks.
+        // Both have attribute 265 (action.cpp:669,2069). Recklessness #4
+        // raises tick crit. Neither Spite nor #13 targets these bleeds.
         let critical = match race {
             "dwarf" => CriticalDamage::mountain(),
             "pandaren" => CriticalDamage::default(),
@@ -77,7 +113,9 @@ impl Fury {
         };
         let mut crit = stats.crit;
         if recklessness {
-            crit += reck
+            crit += self
+                .entry(112281)
+                .ok_or(Error::Entry)?
                 .effects()
                 .find_map(|e| e.critical_chance_delta(bleed.id))
                 .ok_or(Error::Entry)?;
@@ -220,5 +258,71 @@ mod tests {
             f.bloodbath_bleed("pandaren", &stats, [f64::NAN, 90.], false, false),
             Err(Error::Stats)
         );
+    }
+
+    #[test]
+    fn deep_wounds_uses_only_main_hand_ap_and_six_unhasted_tick_weights() {
+        let fury = Fury::new(&[(136451, 1)]).unwrap();
+        let mut stats = fury.precombat("pandaren", &[], false).unwrap();
+        stats.strength = 1000.;
+        stats.crit = 0.25;
+        stats.mastery_points = 10.;
+        let tick = fury
+            .deep_wounds_bleed("pandaren", &stats, [100.15, 75.], false, false)
+            .unwrap();
+        assert_eq!((tick.duration_us, tick.period_us), (6_000_000, 1_000_000));
+        let normal = 1600. * 0.242466 * 1.22 * 1.25;
+        close(tick.damage[0], normal);
+        close(tick.damage[1], normal * 1.14);
+        stats.attack_haste = 0.6;
+        let faster = fury
+            .deep_wounds_bleed("pandaren", &stats, [100.15, 300.], false, false)
+            .unwrap();
+        assert_eq!(faster, tick);
+    }
+
+    #[test]
+    fn deep_wounds_reads_crit_and_periodic_modifiers_on_each_tick() {
+        let fury = Fury::new(&[
+            (136451, 1),
+            (112281, 1),
+            (112285, 1),
+            (112240, 2),
+            (134033, 1),
+            (119112, 1),
+        ])
+        .unwrap();
+        let mut stats = fury.precombat("dwarf", &[], false).unwrap();
+        stats.strength = 1020.;
+        stats.damage_versatility = 0.07;
+        stats.mastery_points = 10.;
+        stats.crit = 0.90;
+        let base = 1669. * 0.242466 * 1.22 * 1.06 * 1.07;
+        for reck in [false, true] {
+            for avatar in [false, true] {
+                let tick = fury
+                    .deep_wounds_bleed("dwarf", &stats, [100.15, 90.], reck, avatar)
+                    .unwrap();
+                let crit = if reck { 1. } else { 0.90 };
+                let normal = base * (1. + 1.04 * crit) * if avatar { 1.20 } else { 1. };
+                close(tick.damage[0], normal);
+                close(tick.damage[1], normal * 1.35);
+            }
+        }
+    }
+
+    #[test]
+    fn deep_wounds_requires_its_driver_and_only_active_aura_talents() {
+        let plain = Fury::new(&[]).unwrap();
+        let stats = plain.precombat("pandaren", &[], false).unwrap();
+        let bleed = |f: &Fury, reck, avatar| {
+            f.deep_wounds_bleed("pandaren", &stats, [100.; 2], reck, avatar)
+        };
+        assert_eq!(bleed(&plain, false, false), Err(Error::Entry));
+        let fury = Fury::new(&[(136451, 1)]).unwrap();
+        assert_eq!(bleed(&fury, true, false), Err(Error::Entry));
+        assert_eq!(bleed(&fury, false, true), Err(Error::Entry));
+        let avatar = Fury::new(&[(136451, 1), (112285, 1)]).unwrap();
+        assert!(bleed(&avatar, false, true).is_ok());
     }
 }
