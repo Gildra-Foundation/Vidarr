@@ -49,6 +49,22 @@ class Series:
     metrics: frozenset[str] = frozenset()
     additional_damage: Callable | None = None
 
+    flags = tuple(cd.BUTTONS)
+    heroes = False
+
+    def prediction_fields(self, health):
+        return (
+            schema(False, False, SOURCES if health == 15 else COMPONENTS)
+            | EXTRA
+            | self.extra
+        )
+
+    def observed_fields(self):
+        return METRICS | self.metrics
+
+    def check(self, data, branch, control, label, reference=False):
+        validate(data, branch, control, label, reference, self)
+
     @property
     def files(self):
         return {health: f"{self.name}-{health}.csv" for health in cd.HEALTH}
@@ -156,11 +172,7 @@ def predictions(folder, series=STANDARD):
     for health, filename in series.files.items():
         data = (folder / filename).read_bytes()
         digest = sha256(data).hexdigest()
-        fields = (
-            schema(False, False, SOURCES if health == 15 else COMPONENTS)
-            | EXTRA
-            | series.extra
-        )
+        fields = series.prediction_fields(health)
         for row in rows(data, filename, fields):
             if health == 100:
                 # The ordinary Rust header omits Execute. The joint report
@@ -172,26 +184,30 @@ def predictions(folder, series=STANDARD):
                     execute_spend="0",
                 )
             base.check(
-                row, grid="Five", heroes="0", execute_phase=str(int(health == 15))
+                row,
+                grid="Five",
+                heroes=str(int(series.heroes)),
+                execute_phase=str(int(health == 15)),
             )
             profile, branch = row["profile"], row["branch"]
             require(
-                all(row[k] in ("0", "1") for k in cd.BUTTONS), "invalid cooldown flags"
+                all(row[k] in ("0", "1") for k in series.flags), "invalid control flags"
             )
-            control = series.adapter.Control(health, *(int(row[k]) for k in cd.BUTTONS))
-            key = health, profile, branch, control.recklessness, control.avatar
+            flags = tuple(int(row[k]) for k in series.flags)
+            control = series.adapter.Control(health, *flags)
+            key = health, profile, branch, *flags
             label = str(key)
             require(
                 profile in base.PROFILES and key not in frozen, f"{label} invalid case"
             )
-            control.validate(branch, False, health == 15)
+            control.validate(branch, series.heroes, health == 15)
             require(0 < int(row["states"]) <= int(row["links"]), f"{label} graph")
             values = {
                 k: number(v, label)
                 for k, v in row.items()
                 if k not in ("profile", "branch", "grid")
             }
-            validate(values, branch, control, label, series=series)
+            series.check(values, branch, control, label)
             frozen[key] = dict(row, health_pct=health, prediction_sha256=digest)
     require(
         len(frozen)
@@ -204,11 +220,10 @@ def predictions(folder, series=STANDARD):
 def compare(folder, simc, series=STANDARD):
     frozen = predictions(folder, series)
     base.verify_binary(simc)
-    # Require both priority lists and all requested buttons to exist
-    # before the first external measurement.
+    # Require every requested action list before the first external measurement.
     requests = []
-    for (health, profile, branch, reck, avatar), row in frozen.items():
-        control = series.adapter.Control(health, reck, avatar)
+    for (health, profile, branch, *flags), row in frozen.items():
+        control = series.adapter.Control(health, *flags)
         text = series.adapter.actor(profile, branch, control)
         requests.append((row, profile, branch, control, text))
     for row, profile, branch, control, text in requests:
@@ -230,24 +245,24 @@ def audit(folder, series=STANDARD):
         folder, [folder / f for f in series.files.values()], series.reference
     )
     frozen = predictions(folder, series)
+    metrics = series.observed_fields()
     fields = (
         set(next(iter(frozen.values())))
-        | METRICS
-        | series.metrics
+        | metrics
         | {"actor_sha256", "n", "seconds", "seed", "error_pct"}
     )
     cases = {}
     for row in rows((folder / series.reference).read_bytes(), series.reference, fields):
         profile, branch = row["profile"], row["branch"]
-        health, reck, avatar = (int(row[k]) for k in ("health_pct", *cd.BUTTONS))
-        key = health, profile, branch, reck, avatar
+        health, *flags = (int(row[k]) for k in ("health_pct", *series.flags))
+        key = health, profile, branch, *flags
         label = str(key)
         require(key in frozen and key not in cases, f"{label} invalid reference")
         require(
             all(row[k] == str(v) for k, v in frozen[key].items()),
             f"{label} frozen prediction mismatch",
         )
-        control = series.adapter.Control(health, reck, avatar)
+        control = series.adapter.Control(health, *flags)
         text = series.adapter.actor(profile, branch, control)
         base.check(
             row,
@@ -256,8 +271,8 @@ def audit(folder, series=STANDARD):
             seed=str(base.SEED),
             actor_sha256=sha256(text.encode()).hexdigest(),
         )
-        observed = {k: number(row[k], label) for k in METRICS | series.metrics}
-        validate(observed, branch, control, label, True, series)
+        observed = {k: number(row[k], label) for k in metrics}
+        series.check(observed, branch, control, label, True)
         error = 100 * (float(row["dps"]) / observed["simc_dps"] - 1)
         require(
             abs(number(row["error_pct"], label) - error) <= 1e-10,
