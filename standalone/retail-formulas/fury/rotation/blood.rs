@@ -2,7 +2,12 @@
 //! 5775-5778,8471-8473. Each buff is refreshed as a whole. A hit reads
 //! the old charges before consumption. The crit flag is shared with Deft
 //! Experience, not a second independent Bernoulli trial.
-use super::{stacks::Stacks, Action, Fury, Model, State};
+use super::{stacks::Stacks, Action, Branch, Failure, Fury, Model, Reward, State, TERMS};
+use crate::markov::{
+    rates::Balance,
+    renewal::{two_charges, Step},
+    rolling,
+};
 use crate::{shared_modifier, spell, Error, Lifetime, Ms, Op};
 
 #[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -73,6 +78,49 @@ fn modifier(
 }
 
 impl Model {
+    /// Outside cooldown windows and Imminent Demise, the Slayer law
+    /// advances one GCD on every edge. Factor out only Scent. All
+    /// crit-correlated effects remain in the physical graph.
+    pub(super) fn stationary_with_scent(
+        mut self,
+        branch: Branch,
+    ) -> Result<(Self, Balance<State, TERMS>, rolling::Rates), Failure> {
+        let scent = if branch == Branch::Slayer && self.blood.scent.is_some_and(|m| m.cap == 2) {
+            self.blood.scent.take()
+        } else {
+            None
+        };
+        let (mut base, periodic) = self.stationary()?;
+        if let Some(bonus) = scent {
+            let rows = base
+                .states
+                .iter()
+                .map(|&s| {
+                    let action = self.choose(s)?.ok_or(Error::Entry)?;
+                    Ok::<_, Failure>(match action {
+                        Action::Rampage => Step::Grant,
+                        Action::Bloodthirst => {
+                            let amount = self
+                                .effects(s, Some(action), None)?
+                                .iter()
+                                .map(|e| e.probability * e.damage)
+                                .sum::<f64>()
+                                * self.physical;
+                            Step::Spend(amount)
+                        }
+                        Action::Bloodbath => return Err(Error::Entry.into()),
+                        _ => Step::Other,
+                    })
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            let active_steps = (bonus.duration_us - 1) / self.strikes.gcd_us;
+            let (reward, residual) = two_charges(&base, &rows, active_steps as usize)?;
+            base.rates.per_second[Reward::BloodthirstDps as usize] += reward * bonus.per_stack;
+            base.rates.residual = base.rates.residual.max(residual);
+        }
+        Ok((self, base, periodic))
+    }
+
     pub(super) fn periodic_factor(&self, s: State, action: Option<Action>, offset_us: u64) -> f64 {
         let strike = matches!(action, Some(Action::Bloodthirst | Action::Bloodbath));
         let (end, bonus) = self.blood.periodic(s.blood, strike, |ms| self.elapsed(ms));

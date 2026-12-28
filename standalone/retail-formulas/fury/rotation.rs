@@ -1580,7 +1580,7 @@ impl Fury {
                 model.demise(dominance.ok_or(Error::Entry)?, stacks)?;
             (r, events, damage, 0., Some(stacks), events / 3.)
         } else {
-            let (base, periodic) = model.stationary()?;
+            let (model, base, periodic) = model.stationary_with_scent(branch)?;
             wounds = periodic;
             rend = rend::measure(self, &model, &base, race, &stats, dps)?;
             if let Some(proc) = dominance {
