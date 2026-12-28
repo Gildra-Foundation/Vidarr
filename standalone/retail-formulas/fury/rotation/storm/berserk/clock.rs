@@ -18,7 +18,7 @@ pub(in crate::fury::rotation) struct Mark {
 pub(in crate::fury::rotation) struct Clock {
     unit: u64,
     pub(in crate::fury::rotation) duration: u64,
-    pub(in crate::fury::rotation) cap: u8,
+    cap: u8,
     manual: u8,
     icd: u64,
     keep: u32,
@@ -70,6 +70,14 @@ impl Clock {
             icd,
             keep: ((1u64 << ages) - 1) as u32,
         })
+    }
+
+    // Successive delayed grants are at least one full GCD apart. Their
+    // equal lag cancels. In a half-open lifetime the maximum number is
+    // ceil(duration / GCD), plus at most one manual package.
+    pub(super) fn levels(self) -> u8 {
+        (self.duration.div_ceil(3 * self.unit) + u64::from(self.manual)).min(u64::from(self.cap))
+            as u8
     }
 
     // One old manual grant can suppress a new delayed grant during the
@@ -226,6 +234,20 @@ mod tests {
     use super::*;
 
     #[test]
+    fn bound_uses_half_open_intervals_and_caps_extreme_haste() {
+        for (unit, ordinary, manual) in [
+            (1_500_000, 6, 9),
+            (1_333_334, 6, 9),
+            (1_333_333, 7, 10),
+            (1_000_000, 8, 10),
+            (750_000, 10, 10),
+        ] {
+            assert_eq!(Clock::new(unit, 0).unwrap().levels(), ordinary);
+            assert_eq!(Clock::new(unit, 3).unwrap().levels(), manual);
+        }
+    }
+
+    #[test]
     fn exact_icd_boundary_including_a_short_idle_after_activation() {
         for unit in [1_496_999, 1_497_000, 1_497_001] {
             let clock = Clock::new(unit, 3).unwrap();
@@ -344,6 +366,7 @@ mod tests {
                     let mut begin = 0;
                     for end in cuts.into_iter().chain([length]) {
                         let n = count(now + begin);
+                        assert!(n <= c.levels());
                         assert_eq!(w.count(begin), n);
                         assert_eq!(w.count(end - 1), n);
                         expected[0] += u64::from(n) * (end - begin);

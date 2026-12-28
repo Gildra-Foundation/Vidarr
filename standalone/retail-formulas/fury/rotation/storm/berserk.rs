@@ -41,8 +41,9 @@ impl Table {
         {
             return Err(Error::Entry.into());
         }
-        let mut levels = Vec::with_capacity(clock.cap.into());
-        for k in 1..=clock.cap {
+        let limit = clock.levels();
+        let mut levels = Vec::with_capacity(limit.into());
+        for k in 1..=limit {
             let terms = Phases::timed(
                 prepare(false, false, k)?,
                 prepare(false, true, k)?,
