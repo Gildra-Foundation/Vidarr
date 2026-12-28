@@ -17,10 +17,11 @@ pub(super) struct Path {
     ticks: u64,
     weight: f64,
     active: u64,
+    elapsed: u64,
     damage: f64,
 }
 
-pub(super) const N: usize = 8;
+pub(super) const N: usize = 9;
 impl Path {
     pub fn start(&mut self) {
         *self = Self {
@@ -49,6 +50,7 @@ impl Path {
             return Ok(());
         };
         let interval = Terms::interval(model, action, delta)?;
+        self.elapsed += interval.length;
         let mut law = None;
         self.active += self.clock.advance(
             terms.period,
@@ -80,6 +82,7 @@ impl Path {
             self.weight,
             self.active as f64 / SECOND as f64,
             carry,
+            self.elapsed as f64 / SECOND as f64,
         ])
     }
 }

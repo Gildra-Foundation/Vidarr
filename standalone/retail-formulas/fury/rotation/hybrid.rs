@@ -385,9 +385,12 @@ impl Storm {
 
     fn finish(groups: Groups, steps: u64) -> Result<Estimate, Failure> {
         let (mean, se) = groups.rates()?;
-        let [dps, lightning_dps, avatar_uptime, power_procs_per_second, storm_procs_per_second, generated, refunded, spent, wasted, extensions_per_second, blast_per_second, clap_per_second, lightning_per_second, execute_per_second, raging_blow_per_second, rampage_per_second, wounds_dps, wounds_ticks_per_second, wounds_effective_ticks_per_second, wounds_uptime, wounds_carry_per_second] =
+        let [dps, lightning_dps, avatar_uptime, power_procs_per_second, storm_procs_per_second, generated, refunded, spent, wasted, extensions_per_second, blast_per_second, clap_per_second, lightning_per_second, execute_per_second, raging_blow_per_second, rampage_per_second, wounds_dps, wounds_ticks_per_second, wounds_effective_ticks_per_second, active, wounds_carry_per_second, elapsed] =
             mean;
-        if !(0. ..=1.).contains(&avatar_uptime) {
+        // Use the same thirds-of-a-microsecond clock in both parts of
+        // uptime. The ordinary rate denominator cancels in this ratio.
+        let wounds_uptime = if elapsed > 0. { active / elapsed } else { 0. };
+        if !(0. ..=1.).contains(&avatar_uptime) || !(0. ..=1.).contains(&wounds_uptime) {
             return Err(markov::Error::NonFiniteRate.into());
         }
         Ok(Estimate {

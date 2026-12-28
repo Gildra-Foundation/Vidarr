@@ -426,11 +426,28 @@ pub(crate) fn measure_at<S, const N: usize>(
             return Err(Error::NonFiniteRate);
         }
     }
+    // Tick counts and damage are per second of the base law. Uptime
+    // measures a fraction on the bleed clock, whose fractional waits
+    // may round to a different number of microseconds in that law.
+    let period_seconds = period as f64 / second;
+    if (result.uptime - result.ticks * period_seconds).abs() > 1e-8 {
+        return Err(Error::InvalidLaw);
+    }
+    if units_per_second != 1_000_000 {
+        let span = base
+            .mass
+            .iter()
+            .zip(rules)
+            .map(|(p, rule)| p * rule.length as f64)
+            .sum::<f64>()
+            / second;
+        if !span.is_finite() || span <= 0. {
+            return Err(Error::InvalidLaw);
+        }
+        result.uptime *= base.mean_seconds / span;
+    }
     let expected = ticks as f64 * op.sources.iter().sum::<f64>() / base.mean_seconds;
-    if (result.effective - expected).abs() > 1e-8
-        || (result.uptime - result.ticks * (period as f64 / second)).abs() > 1e-8
-        || result.uptime > 1. + 1e-9
-    {
+    if (result.effective - expected).abs() > 1e-8 || result.uptime > 1. + 1e-9 {
         return Err(Error::InvalidLaw);
     }
     Ok(result)
@@ -501,6 +518,14 @@ mod tests {
         close(scaled.damage, r.damage);
         close(scaled.uptime, r.uptime);
         close(scaled.effective, r.effective);
+        let mut fractional = thirds;
+        fractional[1].length += 1;
+        let rounded = measure_at(&base, &fractional, 3 * SEC, 6, 2, 3 * SEC, |_, _| 1.).unwrap();
+        close(
+            rounded.uptime,
+            9. * (3 * SEC) as f64 / (33 * SEC + 1) as f64,
+        );
+        close(rounded.effective, r.effective);
         assert!(measure_at(&base, &thirds, 3 * SEC, 6, 2, 0, |_, _| 1.).is_err());
     }
 
