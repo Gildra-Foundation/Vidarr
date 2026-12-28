@@ -145,6 +145,18 @@ pub fn unhinged_profile(index: usize) -> Profile {
     load(index, true, &VERIFY_EXTRAS)
 }
 
+/// Only for static tests of the complete talent set. The fixed-speed
+/// decision solver must still reject variable-haste profiles.
+#[cfg(test)]
+#[allow(dead_code)]
+pub(super) fn speed_profile(index: usize) -> Profile {
+    let extra = OMIT
+        .into_iter()
+        .filter(|id| !BLADE.contains(id))
+        .collect::<Vec<_>>();
+    load(index, true, &extra)
+}
+
 pub fn profile(index: usize, blade: bool) -> Profile {
     load(index, blade, &[])
 }
