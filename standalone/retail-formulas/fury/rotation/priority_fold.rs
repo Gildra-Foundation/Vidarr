@@ -50,7 +50,8 @@ fn fold(
         } else {
             1
         };
-        s.enrage = (s.enrage / gcd_us).min(limit) * gcd_us;
+        s.enrage = (s.enrage_thirds() / (3 * gcd_us)).min(limit) * gcd_us;
+        s.enrage_pad = 0;
     }
 
     // APL 87–98. An affordable Rampage and an available Blast both
@@ -121,6 +122,11 @@ mod tests {
             assert_eq!(reduced(s, 0).enrage, expected);
         }
         assert_eq!(reduced(s, 500).enrage, US);
+        s.enrage_pad = 1;
+        assert_eq!(reduced(s, 0).enrage_thirds(), 3 * US);
+        s.enrage = US;
+        assert_eq!(reduced(s, 0).enrage_thirds(), 0);
+        s.enrage_pad = 0;
         s.rage = Rage::from_points(100.).unwrap();
         assert_eq!(reduced(s, 0).enrage, 0);
         s.rage = Rage::from_points(75.).unwrap();

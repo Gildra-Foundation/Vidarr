@@ -238,6 +238,12 @@ struct State {
     hack: u64,
 }
 
+impl State {
+    fn enrage_thirds(&self) -> u64 {
+        3 * self.enrage - u64::from(self.enrage_pad)
+    }
+}
+
 struct Model {
     odyn: Option<storm::odyn::Cast>,
     power: Option<BurstOfPower>,
@@ -421,7 +427,7 @@ impl Model {
                 Conditions {
                     gcd: t.gcd_us as f64 / 1e6,
                     rage: s.rage.points(),
-                    enrage_remains: s.enrage as f64 / 1e6,
+                    enrage_remains: s.enrage_thirds() as f64 / 3e6,
                     hack_and_slash: s.hack > 0,
                     sudden_death: s.sd.stacks > 0,
                     wrath_and_fury: self.wrath,

@@ -137,10 +137,9 @@ mod tests {
         .unwrap()
     }
 
-    #[test]
-    fn one_priority_slot_grants_once_and_updates_bleeds_at_the_tick() {
+    fn prepared() -> super::super::Phases {
         use super::super::super::{Branch, Fury, Grid, Resolution, Weapon};
-        use super::super::{Phases, Reserve, Reward};
+        use super::super::Phases;
         use crate::armor::Armor;
         let build = Fury::new(&[
             (112261, 1),
@@ -176,7 +175,7 @@ mod tests {
                 None,
             )
             .unwrap();
-        let phases = Phases::timed(
+        Phases::timed(
             prepare(false, false, 0).unwrap(),
             prepare(false, true, 0).unwrap(),
             prepare(true, false, 0).unwrap(),
@@ -184,7 +183,30 @@ mod tests {
             4000,
             build.recklessness_cooldown().unwrap(),
         )
-        .unwrap();
+        .unwrap()
+    }
+
+    #[test]
+    fn fractional_expiry_before_one_gcd_prioritizes_rampage_over_bloodbath() {
+        let mut phases = prepared();
+        let model = &mut phases.timed.as_mut().unwrap().down;
+        // A 4s refresh followed by ten GCD thirds leaves exactly one
+        // third of a microsecond less than a full 923077 us GCD.
+        model.strikes.gcd_us = 923_077;
+        let mut s = State {
+            enrage: model.strikes.gcd_us,
+            rage: Rage::from_points(95.).unwrap(),
+            ..Default::default()
+        };
+        assert_eq!(model.choose(s).unwrap(), Some(Action::Bloodbath));
+        s.enrage_pad = 1;
+        assert_eq!(model.choose(s).unwrap(), Some(Action::Rampage));
+    }
+
+    #[test]
+    fn one_priority_slot_grants_once_and_updates_bleeds_at_the_tick() {
+        use super::super::{Reserve, Reward};
+        let phases = prepared();
         let base = &phases.down;
         let gcd = base.strikes.gcd_ms;
         let mut s = State {
