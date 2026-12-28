@@ -1,4 +1,5 @@
-//! Full tick values in Live 18428cd. Bloodbath adds a full duration
+//! Direct Bloodcraze bonus and full tick values in Live 18428cd.
+//! Bloodbath adds a full duration
 //! (sc_warrior.cpp:2776–2785,2920–2923, action.cpp:4611). Deep Wounds
 //! rolls remaining tick weight into the refreshed bleed instead. The
 //! caller supplies the tick-time stats and handles each refresh law.
@@ -15,6 +16,42 @@ pub(super) struct Bleed {
 }
 
 impl Fury {
+    /// Duration in ms, stack cap and fractional direct bonus per stack.
+    /// M70 sc_warrior.cpp:5037,5203 grants one stack on each blow.
+    /// All stacks refresh together, even at cap (buff.cpp:2221,2532).
+    /// Bloodthirst and Bloodbath consume them after impact, including
+    /// Unhinged (2761,3002). Other buffs multiply the single factor
+    /// 1 + stacks * bonus (parse_effects.hpp:1018, parse_effects.cpp:779).
+    pub(super) fn bloodcraze_rules(&self) -> Result<Option<(u64, u8, f64)>, Error> {
+        let Some(talent) = self.entry(112274) else {
+            return Ok(None);
+        };
+        let link = talent
+            .effects()
+            .find(|e| e.effect.index == 1 && e.effect.op == Op::ProcLink)
+            .ok_or(Error::Entry)?;
+        let aura = spell(link.effect.trigger).ok_or(Error::Entry)?;
+        let Some(Lifetime::Finite(ms)) = aura.timing.duration else {
+            return Err(Error::Entry);
+        };
+        let cap =
+            u8::try_from(aura.max_stacks.ok_or(Error::Entry)?).map_err(|_| Error::Overflow)?;
+        let bonus = crate::shared_modifier(&[23881, 335096], |hit| {
+            aura.effects().find_map(|e| e.amount_factor(hit, false))
+        })? - 1.;
+        if aura.id != 393951
+            || aura.proc_percent.unwrap_or(0) < 100
+            || aura.timing.internal_ms.unwrap_or(0) != 0
+            || ms == 0
+            || cap == 0
+            || !bonus.is_finite()
+            || bonus <= 0.
+        {
+            return Err(Error::Entry);
+        }
+        Ok(Some((ms, cap, bonus)))
+    }
+
     /// Evaluate at tick time, including after Recklessness has expired.
     /// Effect 126202 has no EX_COMPUTE_ON_CAST snapshot (action.cpp:2032,
     /// 2787–2812, sc_spell_data.inc:37511).
@@ -176,6 +213,25 @@ mod tests {
             (value - expected).abs() <= 1e-12 * expected,
             "{value} vs {expected}"
         );
+    }
+
+    #[test]
+    fn bloodcraze_is_a_linear_direct_bonus_on_both_blood_strikes() {
+        assert_eq!(Fury::new(&[]).unwrap().bloodcraze_rules(), Ok(None));
+        let f = Fury::new(&[(112274, 1)]).unwrap();
+        let (ms, cap, bonus) = f.bloodcraze_rules().unwrap().unwrap();
+        assert_eq!((ms, cap), (20_000, 5));
+        close(bonus, 0.05);
+        close(1. + f64::from(cap) * bonus, 1.25);
+        let aura = spell(393951).unwrap();
+        for id in [23881, 335096] {
+            assert!(aura
+                .effects()
+                .all(|e| e.critical_chance_delta(id).is_none()));
+        }
+        assert!(aura
+            .effects()
+            .all(|e| e.amount_factor(spell(113344).unwrap(), true).is_none()));
     }
 
     #[test]
