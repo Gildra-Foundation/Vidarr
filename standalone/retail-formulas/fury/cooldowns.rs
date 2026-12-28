@@ -135,6 +135,18 @@ impl Fury {
     /// sc_warrior.cpp:7143–7175. Reckless Abandon's grant is included here,
     /// but replacing Bloodthirst and Raging Blow is the caller's responsibility.
     pub fn recklessness_cooldown(&self) -> Result<Cooldown, Error> {
+        // The fixed rotation requires the complete Clap/Blast pair.
+        if self.entry(118833).is_some()
+            && (self.entry(112205).is_none() || self.entry(117382).is_none())
+        {
+            return Err(Error::Entry);
+        }
+        self.variable_recklessness()
+    }
+
+    /// Snap grants the buff independently of the Bloodthirst proc talent.
+    /// Availability of the consuming attack is checked by the rotation.
+    pub(super) fn variable_recklessness(&self) -> Result<Cooldown, Error> {
         let mut cast = self.activation(112281, 1719, 3)?;
         if self.berserker_rank()? == 4 {
             let talent = self.entry(137002).ok_or(Error::Entry)?;
@@ -175,9 +187,7 @@ impl Fury {
         if let Some(snap) = self.entry(118833) {
             // sc_warrior.cpp:7170 triggers 435615 once after the new
             // Recklessness aura, even without the resource modifier.
-            if [112205, 117400, 117382]
-                .iter()
-                .any(|id| self.entry(*id).is_none())
+            if self.entry(117400).is_none()
                 || self.entry(117394).is_some()
                 || snap.talent().spell != 456270
                 || !snap
@@ -219,6 +229,17 @@ impl Fury {
     /// sc_warrior.cpp:1810–1836,4044. Avatar of the Storm also grants
     /// Thunder Blast and resets Thunder Clap. Capacitance extends Avatar.
     pub fn avatar_cooldown(&self) -> Result<Cooldown, Error> {
+        if (self.entry(117402).is_some() || self.entry(136068).is_some())
+            && (self.entry(112205).is_none() || self.entry(117382).is_none())
+        {
+            return Err(Error::Entry);
+        }
+        self.variable_avatar()
+    }
+
+    /// The manual grant uses the same buff as Snap. An unavailable
+    /// Thunder Clap prevents spending, not granting (M70:1825–1829,4069–4074).
+    pub(super) fn variable_avatar(&self) -> Result<Cooldown, Error> {
         let mut cast = self.activation(112285, 107574, 2)?;
         if self.entry(117402).is_some() {
             // sc_warrior.cpp:1774–1791,1825–1835,2386–2389,7864–7866.
@@ -226,8 +247,7 @@ impl Fury {
             // of #3 and uses the same zero-resource spell as a hard cast.
             let charges = self.raw(117402, 1);
             let duration = self.storm_duration_ms()?;
-            if [112205, 117382].iter().any(|id| self.entry(*id).is_none())
-                || cast.rage != Rage::default()
+            if cast.rage != Rage::default()
                 || !(1. ..=u8::MAX as f64).contains(&charges)
                 || charges.fract() != 0.
                 || duration >= cast.duration_ms
@@ -237,25 +257,30 @@ impl Fury {
             cast.storm_charges = charges as u8;
             cast.storm_duration_ms = duration;
         }
-        if let Some(cap) = self.entry(136068) {
-            if cap.talent().spell != 1270724
-                || [112205, 117400, 117382]
-                    .iter()
-                    .any(|id| self.entry(*id).is_none())
-            {
-                return Err(Error::Entry);
-            }
-            let effect = cap
-                .effects()
-                .find(|e| e.effect.index == 1 && e.effect.op == Op::Seconds)
-                .ok_or(Error::Entry)?;
-            let ms = effect.raw();
-            if !(1. ..cast.duration_ms as f64).contains(&ms) || ms.fract() != 0. {
-                return Err(Error::Entry);
-            }
-            cast.blast_extension_ms = ms as Ms;
-        }
+        cast.blast_extension_ms = self.capacitance_ms()?;
         Ok(cast)
+    }
+
+    /// A Blast can extend either a manual or a background Avatar.
+    pub(super) fn capacitance_ms(&self) -> Result<Ms, Error> {
+        let Some(cap) = self.entry(136068) else {
+            return Ok(0);
+        };
+        if cap.talent().spell != 1270724 || self.entry(117400).is_none() {
+            return Err(Error::Entry);
+        }
+        let Some(Lifetime::Finite(duration_ms)) = self.avatar_buff()?.timing.duration else {
+            return Err(Error::Entry);
+        };
+        let effect = cap
+            .effects()
+            .find(|e| e.effect.index == 1 && e.effect.op == Op::Seconds)
+            .ok_or(Error::Entry)?;
+        let ms = effect.raw();
+        if !(1. ..duration_ms as f64).contains(&ms) || ms.fract() != 0. {
+            return Err(Error::Entry);
+        }
+        Ok(ms as Ms)
     }
 }
 
@@ -491,6 +516,51 @@ mod tests {
         assert_eq!((cast.storm_charges, cast.storm_duration_ms), (2, 4000));
         assert_eq!(cast.blast_extension_ms, 2000);
         assert_eq!(cast.rage, Rage::default());
+    }
+
+    #[test]
+    fn snap_and_manual_avatar_grants_do_not_require_the_bloodthirst_proc_or_clap() {
+        let mut entries = vec![
+            (112281, 1),
+            (112285, 1),
+            (119139, 1),
+            (117400, 1),
+            (117402, 1),
+            (118833, 1),
+            (136068, 1),
+            (134032, 1),
+        ];
+        for extra in [None, Some(112205), Some(117382)] {
+            if let Some(id) = extra {
+                entries.push((id, 1));
+            }
+            let b = Fury::new(&entries).unwrap();
+            let reck = b.variable_recklessness().unwrap();
+            let avatar = b.variable_avatar().unwrap();
+            assert!(reck.snap_induction);
+            assert_eq!(reck.rage.points(), 50.);
+            assert_eq!(avatar.storm_charges, 2);
+            assert_eq!(avatar.blast_extension_ms, 2000);
+            assert_eq!(avatar.anger, reck.anger);
+            assert!(reck.anger.is_some());
+            if extra == Some(117382) {
+                assert_eq!(b.recklessness_cooldown(), Ok(reck));
+                assert_eq!(b.avatar_cooldown(), Ok(avatar));
+            } else {
+                assert_eq!(b.recklessness_cooldown(), Err(Error::Entry));
+                assert_eq!(b.avatar_cooldown(), Err(Error::Entry));
+            }
+        }
+    }
+
+    #[test]
+    fn capacitance_reads_the_background_aura_without_a_manual_cast() {
+        let mut entries = vec![(117400, 1), (117402, 1)];
+        assert_eq!(Fury::new(&entries).unwrap().capacitance_ms(), Ok(0));
+        entries.push((136068, 1));
+        let b = Fury::new(&entries).unwrap();
+        assert_eq!(b.capacitance_ms(), Ok(2000));
+        assert_eq!(b.variable_avatar(), Err(Error::Entry));
     }
 
     #[test]
