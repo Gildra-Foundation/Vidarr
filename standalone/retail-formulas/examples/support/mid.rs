@@ -4,7 +4,10 @@ use retail_formulas::{
     armor::Armor,
     fury::{
         equipped::ItemStats,
-        rotation::{hybrid::Candidate, Grid, Resolution},
+        rotation::{
+            hybrid::{Candidate, Forecast},
+            Grid, Resolution,
+        },
         Fury,
     },
     loadout::from_profile,
@@ -26,8 +29,24 @@ const OMIT: [u32; 12] = [
     112224, 112267, 112275, 112284, 117383, 117406, 117407, 117417, 123770, 136074, 136076, 136449,
 ];
 // Bladestorm, Culling Cyclone, Overwhelming Blades and Unrelenting Onslaught.
-// Unhinged (136074) is still omitted.
 const BLADE: [u32; 4] = [112284, 117383, 117407, 117417];
+// Remove Reap, Unhinged and Opportunist one at a time in this order.
+const VERIFY_EXTRAS: [u32; 3] = [117406, 136074, 123770];
+
+#[allow(dead_code)]
+pub const UNHINGED_FIELDS: &str =
+    "\tunhinged_dps\tunhinged_bt\tunhinged_bb\tunhinged_crits\tunhinged_rage";
+
+#[allow(dead_code)]
+pub fn unhinged_metrics(r: &Forecast) -> [f64; 5] {
+    [
+        r.unhinged_dps,
+        r.unhinged_bt,
+        r.unhinged_bb,
+        r.unhinged_crits,
+        r.unhinged_rage,
+    ]
+}
 
 pub struct Profile {
     pub included: Vec<u32>,
@@ -102,22 +121,35 @@ pub fn controls(index: usize, blade: bool) -> Vec<Profile> {
     profiles
 }
 
-// The verification trial has the same six paired omissions, plus a
-// separate Reap control. Preserve the earlier 63/67-entry experiments.
+// The original verification adds only Reap. The larger trial adds both
+// Unhinged and Opportunist. Each remains active when its partner is omitted.
 #[allow(dead_code)]
-pub fn reap_controls(index: usize) -> Vec<Profile> {
-    let mut profiles = vec![load(index, true, true)];
-    for omit in BLADE_CONTROLS.into_iter().chain([&[117406][..]]) {
+pub fn reap_controls(index: usize, unhinged: bool) -> Vec<Profile> {
+    let extra = if unhinged {
+        &VERIFY_EXTRAS[..]
+    } else {
+        &VERIFY_EXTRAS[..1]
+    };
+    let mut profiles = vec![load(index, true, extra)];
+    for omit in BLADE_CONTROLS
+        .into_iter()
+        .chain(extra.iter().map(std::slice::from_ref))
+    {
         profiles.push(profiles[0].without(omit));
     }
     profiles
 }
 
-pub fn profile(index: usize, blade: bool) -> Profile {
-    load(index, blade, false)
+#[allow(dead_code)]
+pub fn unhinged_profile(index: usize) -> Profile {
+    load(index, true, &VERIFY_EXTRAS)
 }
 
-fn load(index: usize, blade: bool, reap: bool) -> Profile {
+pub fn profile(index: usize, blade: bool) -> Profile {
+    load(index, blade, &[])
+}
+
+fn load(index: usize, blade: bool, extra: &[u32]) -> Profile {
     let text = match index {
         1 => include_str!("../../../fury-poc/inputs/MID1.simc"),
         2 => include_str!("../../../fury-poc/inputs/MID2.simc"),
@@ -136,7 +168,7 @@ fn load(index: usize, blade: bool, reap: bool) -> Profile {
     let excluded: Vec<_> = OMIT
         .into_iter()
         .filter(|id| !blade || !BLADE.contains(id))
-        .filter(|&id| !reap || id != 117406)
+        .filter(|id| !extra.contains(id))
         .collect();
     let mut entries = Vec::new();
     let mut omitted = Vec::new();
@@ -155,22 +187,14 @@ fn load(index: usize, blade: bool, reap: bool) -> Profile {
     omitted.sort_unstable();
     omnium.sort_unstable();
     assert_eq!(omitted, excluded);
-    assert_eq!(
-        entries.len(),
-        if reap {
-            68
-        } else if blade {
-            67
-        } else {
-            63
-        }
-    );
+    assert_eq!(entries.len(), (if blade { 67 } else { 63 }) + extra.len());
     assert_eq!(omnium.len(), if index == 1 { 0 } else { 5 });
     let mut included: Vec<_> = entries.iter().map(|&(id, _)| id).collect();
     included.sort_unstable();
     if blade {
         assert!(BLADE.iter().all(|id| included.contains(id)));
     }
+    assert!(extra.iter().all(|id| included.contains(id)));
 
     let stock = stock::profile(field("warrior").trim_matches('"')).unwrap();
     assert_eq!(stock.spec, 72);

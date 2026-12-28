@@ -1,10 +1,11 @@
-//! MID1|MID2 exact|fixed|charge DURATION_US BUDGET SEED WORKERS [blade]
+//! MID1|MID2 exact|fixed|charge DURATION_US BUDGET SEED WORKERS [blade|unhinged]
 //! For exact, supply a state cap and seed 0. Otherwise supply a sample count.
 //! Exact and fixed use one reduced Slayer build and a 50 ms off-hand delay.
 //! Charge pairs controls against the base over the full delay distribution.
 //! A positive gain means the omission improved DPS. The blade flag includes
 //! four more selected talents and replaces the five original charge controls
-//! with six Bladestorm controls. The omit column lists all removed entries
+//! with six Bladestorm controls. The unhinged flag also adds Reap, Unhinged
+//! and Opportunist. The omit column lists all removed entries
 //! relative to that base, separated by commas (0 for the base).
 #[path = "support/mid.rs"]
 mod mid;
@@ -55,10 +56,11 @@ fn main() {
     let budget: usize = args.next().unwrap().parse().unwrap();
     let seed: u64 = args.next().unwrap().parse().unwrap();
     let workers: usize = args.next().unwrap().parse().unwrap();
-    let blade = match args.next().as_deref() {
-        None => false,
-        Some("blade") => true,
-        _ => panic!("expected blade or no flag"),
+    let (blade, unhinged) = match args.next().as_deref() {
+        None => (false, false),
+        Some("blade") => (true, false),
+        Some("unhinged") => (true, true),
+        _ => panic!("expected blade, unhinged or no flag"),
     };
     assert!(args.next().is_none() && workers > 0 && duration_us > 0);
     match mode.as_str() {
@@ -67,10 +69,11 @@ fn main() {
         _ => panic!("expected exact, fixed or charge"),
     }
 
-    let profiles = if mode == "charge" {
-        mid::controls(index, blade)
-    } else {
-        vec![mid::profile(index, blade)]
+    let profiles = match (mode.as_str(), unhinged) {
+        ("charge", true) => mid::reap_controls(index, true),
+        ("charge", false) => mid::controls(index, blade),
+        (_, true) => vec![mid::unhinged_profile(index)],
+        (_, false) => vec![mid::profile(index, blade)],
     };
     let inputs: Vec<_> = profiles.iter().map(mid::Profile::candidate).collect();
     let models = if mode == "charge" {
@@ -93,8 +96,9 @@ fn main() {
     } else {
         FIXED.off_hand_us.to_string()
     };
-    let extra = if blade { BLADE_FIELDS } else { "" };
-    let header = format!("{HEADER}{extra}\twork");
+    let blade_fields = if blade { BLADE_FIELDS } else { "" };
+    let extra = if unhinged { mid::UNHINGED_FIELDS } else { "" };
+    let header = format!("{HEADER}{blade_fields}{extra}\twork");
     println!("{header}");
     for (i, profile) in profiles.iter().enumerate() {
         let label = profile.omission(&profiles[0]);
@@ -154,6 +158,9 @@ fn main() {
                 r.overwhelmed_seconds,
                 r.blade_cdr_seconds,
             ]);
+        }
+        if unhinged {
+            metrics.extend(mid::unhinged_metrics(&r));
         }
         let metrics = metrics
             .iter()

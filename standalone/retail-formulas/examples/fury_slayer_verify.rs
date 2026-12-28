@@ -1,5 +1,5 @@
-//! MID1|MID2 SEED WORKERS NEW_DIR [reference|full]
-//! With no final argument, persist the shortlist before rechecking it.
+//! MID1|MID2 SEED WORKERS NEW_DIR [reference|full] [unhinged]
+//! With neither stage argument, persist the shortlist before rechecking it.
 //! The separate reference command never opens the earlier prediction.
 #[allow(dead_code)]
 #[path = "support/mid.rs"]
@@ -11,14 +11,25 @@ use std::{
     path::Path,
 };
 
-fn save(path: &Path, rows: &[Ranked], profiles: &[mid::Profile]) -> std::io::Result<()> {
+const HEADER: &str = concat!(
+    "omit\tentries\tseed\tcount\tdps\tse\tgain_pct\tgain_se_pp\t",
+    "paired_dps\trank\tcontender\treap_dps"
+);
+
+fn save(
+    path: &Path,
+    rows: &[Ranked],
+    profiles: &[mid::Profile],
+    unhinged: bool,
+) -> std::io::Result<()> {
     let mut out = BufWriter::new(File::create_new(path)?);
-    writeln!(out,"omit\tentries\tseed\tcount\tdps\tse\tgain_pct\tgain_se_pp\tpaired_dps\trank\tcontender\treap_dps")?;
+    let extra = if unhinged { mid::UNHINGED_FIELDS } else { "" };
+    writeln!(out, "{HEADER}{extra}")?;
     for row in rows {
         let s = row.standing;
         let f = row.forecast;
         let profile = &profiles[s.index];
-        writeln!(
+        write!(
             out,
             "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
             profile.omission(&profiles[0]),
@@ -34,13 +45,23 @@ fn save(path: &Path, rows: &[Ranked], profiles: &[mid::Profile]) -> std::io::Res
             u8::from(s.contender),
             f.reap_dps
         )?;
+        if unhinged {
+            for value in mid::unhinged_metrics(&f) {
+                write!(out, "\t{value}")?;
+            }
+        }
+        writeln!(out)?;
     }
     out.flush()?;
     out.get_ref().sync_all()
 }
 
 fn main() -> std::io::Result<()> {
-    let args: Vec<_> = std::env::args().skip(1).collect();
+    let mut args: Vec<_> = std::env::args().skip(1).collect();
+    let unhinged = args.len() > 4 && args.last().is_some_and(|s| s == "unhinged");
+    if unhinged {
+        args.pop();
+    }
     assert!(
         args.len() == 4 || (args.len() == 5 && matches!(args[4].as_str(), "reference" | "full"))
     );
@@ -53,7 +74,7 @@ fn main() -> std::io::Result<()> {
     let workers = args[2].parse().unwrap();
     let dir = Path::new(&args[3]);
     fs::create_dir(dir)?;
-    let profiles = mid::reap_controls(profile);
+    let profiles = mid::reap_controls(profile, unhinged);
     let inputs = profiles
         .iter()
         .map(mid::Profile::candidate)
@@ -68,10 +89,15 @@ fn main() -> std::io::Result<()> {
             ("reference.tsv", 32768)
         };
         let reference = Horizon::screen(&models, 120_000_000, seed, count, workers, 1, 2.).unwrap();
-        return save(&dir.join(file), reference.ranking(), &profiles);
+        return save(&dir.join(file), reference.ranking(), &profiles, unhinged);
     }
     let trial = Horizon::screen(&models, 120_000_000, seed, 512, workers, 5, 2.).unwrap();
-    save(&dir.join("screen.tsv"), trial.ranking(), &profiles)?;
+    save(
+        &dir.join("screen.tsv"),
+        trial.ranking(),
+        &profiles,
+        unhinged,
+    )?;
     let verified = trial.verify(4096, workers).unwrap();
-    save(&dir.join("verify.tsv"), &verified, &profiles)
+    save(&dir.join("verify.tsv"), &verified, &profiles, unhinged)
 }
