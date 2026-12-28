@@ -2,6 +2,7 @@
 //! the shared PRD outcome. Immediate damage integrates both outcomes. Only
 //! the successor needs to know which branch produced the new stacks.
 mod bleeds;
+pub(super) mod dynamic;
 pub(super) mod spin;
 use super::{
     super::{reuse, storm, Branch},
