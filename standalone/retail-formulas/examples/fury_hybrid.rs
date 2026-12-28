@@ -183,12 +183,10 @@ mod tests {
 
     #[test]
     fn unsupported_combinations_and_unusable_budgets_are_errors() {
-        for id in [112281, 136068, 136070] {
-            assert_eq!(
-                estimate(false, 100, true, TINY, &[(id, 1)]).unwrap_err(),
-                Failure::UnsupportedTalent(id)
-            );
-        }
+        assert_eq!(
+            estimate(false, 100, true, TINY, &[(112281, 1)]).unwrap_err(),
+            Failure::UnsupportedTalent(112281)
+        );
         for b in [
             Budget { batches: 1, ..TINY },
             Budget { cycles: 0, ..TINY },
@@ -204,5 +202,38 @@ mod tests {
         ] {
             assert!(estimate(false, 100, true, b, &[]).is_err());
         }
+    }
+}
+
+#[test]
+fn surge_and_capacitance_share_blast_bolts_and_the_original_aura_clock() {
+    let budget = Budget {
+        seed: 382,
+        batches: 4,
+        warmup: 2,
+        cycles: 12,
+    };
+    for health in [15, 100] {
+        let models = [
+            vec![],
+            vec![(136070, 1)],
+            vec![(136068, 1)],
+            vec![(136068, 1), (136070, 1)],
+        ]
+        .map(|extra| prepare(false, health, true, &extra).unwrap());
+        let rows = Storm::estimate_many(&models, budget, 3).unwrap();
+        for (i, r) in rows.iter().enumerate() {
+            assert_eq!(r.extensions_per_second > 0., i >= 2);
+            assert!(r.extensions_per_second <= r.blast_per_second);
+            assert!(r.storm_procs_per_second > 0. && r.power_procs_per_second > 0.);
+            // Each manual cast adds 20s, each background proc adds 4s,
+            // each extension 2s. A block can end up to two GCDs late.
+            let manual =
+                r.avatar_uptime - 4. * r.storm_procs_per_second - 2. * r.extensions_per_second;
+            assert!((manual - 20. / 90.).abs() < 0.02, "{r:?}");
+        }
+        let thunder = |r: &Estimate| r.clap_per_second + r.blast_per_second;
+        assert!(thunder(&rows[3]) > thunder(&rows[2]));
+        assert!(rows[3].avatar_uptime > rows[1].avatar_uptime);
     }
 }
