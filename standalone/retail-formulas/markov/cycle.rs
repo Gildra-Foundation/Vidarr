@@ -20,12 +20,18 @@ use std::hash::{BuildHasherDefault, DefaultHasher, Hash};
 pub(crate) struct Band<M> {
     pub mode: M,
     pub power: usize,
+    /// Optional guarantee by the caller: decisions and outcomes are
+    /// identical to this earlier band if its holding time ends strictly
+    /// before the indicated microsecond cutoff.
+    pub shared_before: Option<(usize, u64)>,
 }
 
 #[derive(Clone, Copy)]
 struct Row {
+    start: u32,
     end: u32,
-    delay: u32,
+    delay: u16,
+    owner: u16,
     mean: u32,
 }
 struct Kernel {
@@ -42,6 +48,11 @@ struct Product<const N: usize> {
 }
 
 impl<const N: usize> Product<N> {
+    #[inline]
+    fn edges(&self, row: &Row) -> &[(u32, f64)] {
+        &self.factors[row.owner as usize].edges[row.start as usize..row.end as usize]
+    }
+
     // Contract the product with an entire probability vector. For reward
     // evaluation accumulate the geometric sum of the decision blocks first.
     fn apply(&self, x: &[f64], mut totals: Option<&mut [f64]>) -> Vec<f64> {
@@ -60,16 +71,14 @@ impl<const N: usize> Product<N> {
                         *v += a;
                     }
                 }
-                let mut start = 0;
+
                 for (row, &mass) in k.rows.iter().zip(front.iter()) {
-                    let end = row.end as usize;
                     if mass != 0. {
                         let dest = &mut rest[row.delay as usize - 1];
-                        for &(j, p) in &k.edges[start..end] {
+                        for &(j, p) in self.edges(row) {
                             dest[j as usize] += mass * p;
                         }
                     }
-                    start = end;
                 }
                 front.fill(0.);
                 coeff.rotate_left(1);
@@ -117,12 +126,9 @@ impl<const N: usize> Product<N> {
                 for _ in 0..k.power {
                     coeff.rotate_right(1);
                     let (front, rest) = coeff.split_first_mut().unwrap();
-                    let mut start = 0;
                     for (row, v) in k.rows.iter().zip(front) {
-                        let end = row.end as usize;
                         let dest = &rest[row.delay as usize - 1];
-                        *v = k.edges[start..end].iter().any(|&(j, _)| dest[j as usize]);
-                        start = end;
+                        *v = self.edges(row).iter().any(|&(j, _)| dest[j as usize]);
                     }
                 }
             }
@@ -251,6 +257,11 @@ pub(crate) fn balance<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usi
     if divisor == 0
         || unit_us < divisor
         || bands.is_empty()
+        || bands.len() > u16::MAX as usize
+        || bands
+            .iter()
+            .enumerate()
+            .any(|(i, b)| b.shared_before.is_some_and(|(source, _)| source >= i))
         || bands.iter().any(|b| b.power == 0)
         || max_delay == 0
         || max_delay > 256
@@ -272,7 +283,26 @@ pub(crate) fn balance<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usi
     let mut links = 0;
     let mut i = 0;
     while i < states.len() {
-        for (k, b) in factors.iter_mut().zip(bands) {
+        for (owner, b) in bands.iter().enumerate() {
+            // The logical graph and discovery order are unchanged. Reuse
+            // both the edge slice and the mean of an identical row.
+            if let Some((source, cut)) = b.shared_before {
+                let base = factors[source].rows[i];
+                let micros = unit_us
+                    .checked_mul(u64::from(base.delay))
+                    .and_then(|v| v.checked_add(divisor / 2))
+                    .ok_or(Error::InvalidLaw)?
+                    / divisor;
+                if micros < cut {
+                    links += (base.end - base.start) as usize;
+                    if links > MAX_LINKS {
+                        return Err(Error::TooManyStates.into());
+                    }
+                    factors[owner].rows.push(base);
+                    continue;
+                }
+            }
+            let k = &mut factors[owner];
             let outcomes = law(states[i], b.mode)?;
             let seconds = outcomes.first().ok_or(Error::InvalidLaw)?.seconds;
             let d = (seconds * 1e6 * divisor as f64 / unit_us as f64).round() as usize;
@@ -303,7 +333,9 @@ pub(crate) fn balance<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usi
             })?;
             k.rows.push(Row {
                 end: k.edges.len() as u32,
-                delay: d as u32,
+                start: start as u32,
+                owner: owner as u16,
+                delay: d as u16,
                 mean,
             });
         }
@@ -353,10 +385,12 @@ mod tests {
     fn product_matches_expanded_chain_including_gaps_and_overshoot() {
         let bands = [
             Band {
+                shared_before: None,
                 mode: true,
                 power: 2,
             },
             Band {
+                shared_before: None,
                 mode: false,
                 power: 3,
             },
@@ -387,11 +421,57 @@ mod tests {
     }
 
     #[test]
+    fn share_only_rows_strictly_inside_the_common_interval() {
+        let run = |shared_before| {
+            let bands = [
+                Band {
+                    mode: false,
+                    power: 2,
+                    shared_before: None,
+                },
+                Band {
+                    mode: true,
+                    power: 1,
+                    shared_before,
+                },
+            ];
+            let mut calls = 0;
+            let b = balance::<_, _, Error, 1>(false, &bands, 1_000_000, 1, 2, |s, m| {
+                calls += 1;
+                // Both modes agree on the short row. The 2-second row
+                // reaching the boundary changes probabilities and reward.
+                Ok(row(s, s && m))
+            })?;
+            let held: usize = b.product.factors.iter().map(|k| k.edges.len()).sum();
+            Ok::<_, Error>((
+                b.rates.per_second,
+                b.seconds,
+                b.rates.transitions,
+                held,
+                calls,
+            ))
+        };
+        let full = run(None).unwrap();
+        let compressed = run(Some((0, 2_000_000))).unwrap();
+        assert_eq!(
+            (full.0, full.1, full.2),
+            (compressed.0, compressed.1, compressed.2)
+        );
+        assert_eq!((full.3, full.4), (8, 4));
+        assert_eq!((compressed.3, compressed.4), (6, 3));
+        assert_eq!(run(Some((1, 1))), Err(Error::InvalidLaw));
+    }
+
+    #[test]
     fn reject_distinct_closed_classes_of_the_product() {
         let swap = |power| {
             stationary::<_, _, Error, 1>(
                 false,
-                &[Band { mode: (), power }],
+                &[Band {
+                    mode: (),
+                    power,
+                    shared_before: None,
+                }],
                 1_000_000,
                 1,
                 1,
@@ -414,6 +494,7 @@ mod tests {
     #[test]
     fn never_round_an_unrepresentable_holding_law() {
         let bands = [Band {
+            shared_before: None,
             mode: true,
             power: 1,
         }];

@@ -25,9 +25,7 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
             for _ in 0..k.power {
                 let (front, rest) = blocks.split_first_mut().unwrap();
                 for (mark, source) in std::mem::take(front) {
-                    let mut start = 0;
                     for (i, (&p, r)) in source.iter().zip(&k.rows).enumerate() {
-                        let end = r.end as usize;
                         if p > 0. {
                             let (next, reward) = row(
                                 self.states[i],
@@ -49,11 +47,10 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                                     e.insert(vec![0.; n])
                                 }
                             };
-                            for &(j, prob) in &k.edges[start..end] {
+                            for &(j, prob) in self.product.edges(r) {
                                 dest[j as usize] += p * prob;
                             }
                         }
-                        start = end;
                     }
                     cells -= n;
                 }
@@ -110,10 +107,12 @@ mod tests {
     fn extended_mark_matches_full_joint_law_with_nonuniform_delays() {
         let bands = [
             Band {
+                shared_before: None,
                 mode: true,
                 power: 2,
             },
             Band {
+                shared_before: None,
                 mode: false,
                 power: 4,
             },

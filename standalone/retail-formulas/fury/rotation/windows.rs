@@ -101,6 +101,7 @@ pub(super) fn balance(
         }
         if split > base {
             bands.push(Band {
+                shared_before: None,
                 mode: Mode {
                     current,
                     activation: Rage::default(),
@@ -113,6 +114,7 @@ pub(super) fn balance(
             let remains = end - (j * unit + divisor / 2) / divisor;
             let after = if cuts[i + 1] == timer { 0 } else { current + 1 };
             bands.push(Band {
+                shared_before: None,
                 mode: Mode {
                     current,
                     activation: Rage::default(),
@@ -132,6 +134,24 @@ pub(super) fn balance(
             bands.insert(0, Band { power: 1, ..first });
         }
         bands[0].mode.activation = grant;
+    }
+    // A row ending before the first expiry has the full mode's law.
+    // The leading activation has its own cap and priority, so it cannot
+    // be used as a representative for any of the later coefficients.
+    let mut full = None;
+    for (i, b) in bands.iter_mut().enumerate() {
+        if b.mode.activation != Rage::default() {
+            continue;
+        }
+        if let Some((_, cut)) = b.mode.expiry {
+            if let Some((source, current)) = full {
+                if current == b.mode.current {
+                    b.shared_before = Some((source, cut));
+                }
+            }
+        } else {
+            full = Some((i, b.mode.current));
+        }
     }
     let law = |mut s: State, m: Mode| -> Result<_, Failure> {
         let model = &models[m.current];
