@@ -45,6 +45,7 @@ fn main() {
     let mut wounds = false;
     let mut strike_passives = false;
     let mut blood = false;
+    let mut cold = false;
     let mut blast = false;
     let mut snap = false;
     let mut passives = false;
@@ -71,6 +72,7 @@ fn main() {
             "--wounds" => wounds = true,
             "--strike-passives" => strike_passives = true,
             "--blood" => blood = true,
+            "--cold" => cold = true,
             "--blast" => blast = true,
             "--snap" => snap = true,
             "--passives" => passives = true,
@@ -85,7 +87,7 @@ fn main() {
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --berserker, --anger, --wounds, --strike-passives, --blood, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --storm-power, --power, --shared or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --berserker, --anger, --wounds, --strike-passives, --blood, --cold, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --storm-power, --power, --shared or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
@@ -268,7 +270,22 @@ fn main() {
         &[137004, 137003, 137003],
         &[137004, 137003, 137003, 137002],
     ];
-    let passives_header_extra = if blood {
+    let passives_header_extra = if cold {
+        assert!(
+            heroes
+                && !(blood
+                    || strike_passives
+                    || sudden
+                    || slayer_only
+                    || wounds
+                    || cooldowns
+                    || blast
+                    || demise
+                    || shared),
+            "--cold requires both --heroes lists and independent solutions"
+        );
+        ",cold_steel,bloodborne,gushing_dps,gushing_per_s,gushing_effective_ticks_per_s,gushing_uptime"
+    } else if blood {
         assert!(
             heroes
                 && !(strike_passives
@@ -291,7 +308,9 @@ fn main() {
     } else {
         ""
     };
-    let bonuses: &[&[u32]] = if blood {
+    let bonuses: &[&[u32]] = if cold {
+        &[&[], &[112271], &[112270], &[112271, 112270]]
+    } else if blood {
         &[&[], &[136447], &[136454], &[136447, 136454]]
     } else if strike_passives {
         &[&[], &[112209], &[134226], &[112209, 134226]]
@@ -505,7 +524,17 @@ fn main() {
                 if fresh { "solve" } else { "reuse" },
                 start.elapsed().as_secs_f64() * 1000.
             );
-            let passives_extra = if blood {
+            let passives_extra = if cold {
+                format!(
+                    ",{},{},{:.6},{:.10},{:.10},{:.10}",
+                    u8::from(selected.contains(&112271)),
+                    u8::from(selected.contains(&112270)),
+                    r.gushing_dps,
+                    r.gushing_per_second,
+                    r.gushing_effective_ticks_per_second,
+                    r.gushing_uptime
+                )
+            } else if blood {
                 format!(
                     ",{},{}",
                     u8::from(selected.contains(&136447)),
