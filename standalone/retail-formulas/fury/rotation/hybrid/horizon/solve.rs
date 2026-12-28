@@ -69,7 +69,7 @@ pub struct Forecast {
 }
 
 impl Reward {
-    pub(super) fn add(&mut self, r: Self, p: f64) {
+    pub(super) fn add(&mut self, r: &Self, p: f64) {
         #[cfg(feature = "slayer-audit")]
         self.audit.add(r.audit, p);
         self.damage += p * r.damage;
@@ -419,7 +419,7 @@ impl Horizon {
                 } else {
                     self.conditional(clock.delayed(ms)?, limit - work)?
                 };
-                sum.add(r, p);
+                sum.add(&r, p);
                 work += count;
             }
             (sum, work)
@@ -472,7 +472,7 @@ impl Horizon {
                         self.contacts(cursor, clock, first, split, None, |next, q| {
                             *frontier.entry(next).or_insert(0.) += p * q
                         })?;
-                    totals.add(reward, p);
+                    totals.add(&reward, p);
                     if terminal {
                         mass += p;
                     }
@@ -483,7 +483,7 @@ impl Horizon {
                 }
                 let (reward, terminal, (refreshed, consumed)) =
                     self.resolve(&mut cursor, clock, None, &mut edges, first, split)?;
-                totals.add(reward, p);
+                totals.add(&reward, p);
                 if terminal {
                     mass += p;
                 } else {
@@ -552,7 +552,7 @@ impl Horizon {
         let mut unused = Vec::new();
         loop {
             let (row, done) = self.row(&mut cursor, clock, Some(rng.uniform()), &mut unused)?;
-            totals.add(row, 1.);
+            totals.add(&row, 1.);
             if done {
                 return Ok(totals);
             }
@@ -766,7 +766,7 @@ impl Horizon {
                         let diff = sample.damage - rows[index].damage / n;
                         variance[index] += (n / (n + 1.)) * diff * diff;
                     }
-                    rows[index].add(sample, 1.);
+                    rows[index].add(&sample, 1.);
                 }
             },
         )?;

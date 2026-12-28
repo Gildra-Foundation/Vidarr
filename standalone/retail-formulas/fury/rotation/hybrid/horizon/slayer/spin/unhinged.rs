@@ -219,7 +219,7 @@ impl Lock<'_> {
                 + reward.bath
                 + reward.wounds
                 + reward.gushing;
-            total.add(reward, child.mass);
+            total.add(&reward, child.mass);
             if self.terminal && next.is_none() {
                 continue;
             }

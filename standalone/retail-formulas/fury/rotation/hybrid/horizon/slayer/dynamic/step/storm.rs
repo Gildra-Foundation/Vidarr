@@ -6,11 +6,11 @@ use crate::fury::rotation::Effect;
 impl View<'_> {
     pub(super) fn lightning(
         &self,
-        mut lane: Lane,
+        lane: &mut Lane,
         m: &Model,
         e: Effect,
         draw: &mut Option<Ticket>,
-        mut visit: impl FnMut(Lane, &mut Option<Ticket>) -> Result<(), Failure>,
+        mut visit: impl FnMut(&mut Lane, &mut Option<Ticket>) -> Result<(), Failure>,
     ) -> Result<(), Failure> {
         if e.bolts == 0 {
             return visit(lane, draw);
@@ -30,8 +30,8 @@ impl View<'_> {
             if q == 0. {
                 continue;
             }
-            let mut child = lane;
-            child.p *= q;
+            let mut scratch = None;
+            let child = lane.child(q, draw, &mut scratch);
             let x = &mut child.x;
             let grants = (i % 3) as u32;
             if grants > 0 {

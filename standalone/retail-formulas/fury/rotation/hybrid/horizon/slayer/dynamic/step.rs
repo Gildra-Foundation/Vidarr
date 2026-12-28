@@ -20,7 +20,38 @@ struct Lane {
     pair: bool,
 }
 
-type Emit<'a> = dyn FnMut(Point, f64, Reward) -> Result<(), Failure> + 'a;
+type Emit<'a> = dyn FnMut(&Lane) -> Result<(), Failure> + 'a;
+
+impl Lane {
+    fn new(x: Point) -> Self {
+        Self {
+            x,
+            r: Reward::default(),
+            p: 1.,
+            index: 0,
+            pair: false,
+        }
+    }
+
+    /// A draw always visits one successor with unit weight. It owns this
+    /// lane until the next decision. Only exact siblings need a saved parent.
+    #[inline]
+    fn child<'a>(
+        &'a mut self,
+        q: f64,
+        draw: &Option<Ticket>,
+        scratch: &'a mut Option<Self>,
+    ) -> &'a mut Self {
+        if draw.is_some() {
+            debug_assert_eq!(q, 1.);
+            self
+        } else {
+            let child = scratch.insert(*self);
+            child.p *= q;
+            child
+        }
+    }
+}
 
 impl Spin {
     fn add(&mut self, rules: super::super::spin::Rules, n: u8) {
@@ -32,17 +63,66 @@ impl Spin {
 }
 
 impl View<'_> {
+    pub(super) fn accumulate(
+        &self,
+        x: Point,
+        mut total: Reward,
+        rng: &mut Stream,
+    ) -> Result<Reward, Failure> {
+        let mut lane = Lane::new(x);
+        while lane.x.elapsed < self.hp.length() {
+            let mut draw = Some(Ticket(rng.uniform()));
+            let start = lane.x.elapsed;
+            let mut emitted = false;
+            self.transition(&mut lane, &mut draw, &mut |end| {
+                if emitted || end.p != 1. {
+                    return Err(markov::Error::InvalidLaw.into());
+                }
+                emitted = true;
+                total.add(&end.r, 1.);
+                if self.alternative.is_some() {
+                    let a = end.r.alternative;
+                    total.alternative.damage += a.damage;
+                    total.alternative.unhinged += a.unhinged;
+                    total.alternative.final_damage += a.final_damage;
+                    #[cfg(feature = "slayer-audit")]
+                    {
+                        total.alternative.blow += a.blow;
+                        total.alternative.blood += a.blood;
+                    }
+                }
+                Ok(())
+            })?;
+            if !emitted || lane.x.elapsed <= start || lane.x.elapsed > self.hp.length() {
+                return Err(markov::Error::InvalidLaw.into());
+            }
+        }
+        Ok(total)
+    }
+
     pub(super) fn row(
         &self,
-        mut x: Point,
+        x: Point,
         draw: &mut Option<Ticket>,
         mut emit: impl FnMut(Point, f64, Reward) -> Result<(), Failure>,
     ) -> Result<(), Failure> {
-        let mut r = Reward {
+        self.transition(&mut Lane::new(x), draw, &mut |l| emit(l.x, l.p, l.r))
+    }
+
+    fn transition(
+        &self,
+        lane: &mut Lane,
+        draw: &mut Option<Ticket>,
+        emit: &mut Emit<'_>,
+    ) -> Result<(), Failure> {
+        lane.r = Reward {
             decisions: 1.,
             ..Default::default()
         };
-        let (action, duration) = self.decide(&mut x, &mut r)?;
+        lane.index = 0;
+        lane.pair = false;
+        let x = &mut lane.x;
+        let (action, duration) = self.decide(x, &mut lane.r)?;
         let mode = self.law.timing.poll;
         if action.is_none()
             && x.queued.is_none()
@@ -54,24 +134,25 @@ impl View<'_> {
                 duration,
                 self.hp.length() - x.elapsed,
                 draw,
-                |wait, p, draw| self.run_interval(x, r, None, wait, p, draw, &mut emit),
+                |wait, p, draw| {
+                    let mut scratch = None;
+                    self.run_interval(lane.child(p, draw, &mut scratch), None, wait, draw, emit)
+                },
             );
         }
-        self.run_interval(x, r, action, duration, 1., draw, &mut emit)
+        self.run_interval(lane, action, duration, draw, emit)
     }
 
     fn run_interval(
         &self,
-        mut x: Point,
-        r: Reward,
+        lane: &mut Lane,
         action: Option<Action>,
         duration: u64,
-        mass: f64,
         draw: &mut Option<Ticket>,
         emit: &mut Emit<'_>,
     ) -> Result<(), Failure> {
-        let m = self.model(&x);
-        let mut r = r;
+        let Lane { x, r, .. } = &mut *lane;
+        let m = self.model(x);
         // The entire bolt reward is conditional only on the parent and
         // its old snapshot. Only its joint *consequences* need a draw.
         if self.slayer.is_none()
@@ -91,7 +172,7 @@ impl View<'_> {
                 && m.blast.as_ref().is_some_and(|b| b[0].forced_lightning);
             r.lightning = (bolt.chance + f64::from(forced)) * bolt.damage;
         }
-        let speed = self.law.speed(&x);
+        let speed = self.law.speed(x);
         let incoming = x.tail;
         let (cuts, tail) = self.law.layout.split(incoming, action, duration)?;
         x.tail = tail;
@@ -105,17 +186,16 @@ impl View<'_> {
             Some(sd) => x.sd.attempts(sd, action, speed.attack_haste)?,
             None => [(x.sd, 1., false), (x.sd, 0., false)],
         };
+        // Thunder and Execute read pre-spend stats even after the
+        // foreground action has mutated its successor.
+        let prior = x.s;
         for ((sd, _, reset), p) in death.into_iter().zip(weights(death.map(|d| d.1), draw)) {
             if p == 0. {
                 continue;
             }
-            let mut l = Lane {
-                x,
-                r,
-                p: mass * p,
-                index: 0,
-                pair: action == Some(Action::Bladestorm),
-            };
+            let mut scratch = None;
+            let l = lane.child(p, draw, &mut scratch);
+            l.pair = action == Some(Action::Bladestorm);
             l.x.sd = sd;
             if reset {
                 l.x.s.execute = 0;
@@ -130,7 +210,7 @@ impl View<'_> {
                 attempts,
                 action == Some(Action::Execute),
                 draw,
-                |mut l, forced, draw| match action {
+                |l, forced, draw| match action {
                     Some(
                         a @ (Action::Bloodthirst
                         | Action::Bloodbath
@@ -140,10 +220,11 @@ impl View<'_> {
                     Some(Action::Rampage) => {
                         let outcomes = m.rampage.outcomes();
                         let w = weights(outcomes.map(|o| o.probability), draw);
-                        let mut base = l;
+                        let base = l;
+                        let x = &base.x;
                         base.r.rampage_hit(
-                            &x,
-                            m.rampage.damage[0] * self.direct(&x) * x.auras.wrath(&self.law.auras),
+                            x,
+                            m.rampage.damage[0] * self.direct(x) * x.auras.wrath(&self.law.auras),
                         );
                         #[cfg(feature = "slayer-audit")]
                         {
@@ -155,7 +236,7 @@ impl View<'_> {
                         base.x.s.enrage_pad = 0;
                         base.x.auras.rampage(&self.law.auras)?;
                         self.anger(&mut base.x, m.cost)?;
-                        self.apply(&mut base, Action::Rampage, false, speed)?;
+                        self.apply(base, Action::Rampage, false, speed)?;
                         let recharge = self
                             .law
                             .timing
@@ -164,8 +245,8 @@ impl View<'_> {
                             if q == 0. {
                                 continue;
                             }
-                            let mut child = base;
-                            child.p *= q;
+                            let mut scratch = None;
+                            let child = base.child(q, draw, &mut scratch);
                             child
                                 .r
                                 .gain(&mut child.x, m, m.cost, Rage::from_points(o.refund)?)?;
@@ -185,18 +266,18 @@ impl View<'_> {
                     }
                     _ => {
                         if let Some(a) = action {
-                            self.other(&mut l, a, speed, reset || forced, band.end - band.start)?;
+                            self.other(l, a, speed, reset || forced, band.end - band.start)?;
                             if matches!(
                                 a,
                                 Action::Execute | Action::ThunderClap | Action::ThunderBlast
                             ) && self.slayer.is_none()
                             {
-                                let effects = m.effects(x.s, Some(a), None)?;
+                                let effects = m.effects(prior, Some(a), None)?;
                                 let w = weights(effects.map(|e| e.probability), draw);
                                 for (e, p) in effects.into_iter().zip(w) {
                                     if p > 0. {
-                                        let mut child = l;
-                                        child.p *= p;
+                                        let mut scratch = None;
+                                        let child = l.child(p, draw, &mut scratch);
                                         self.lightning(child, m, e, draw, |l, d| {
                                             self.sweep(&band, l, d, emit)
                                         })?;
@@ -233,16 +314,16 @@ impl View<'_> {
 
     fn dominance(
         &self,
-        mut lane: Lane,
+        lane: &mut Lane,
         n: u8,
         execute: bool,
         draw: &mut Option<Ticket>,
-        mut visit: impl FnMut(Lane, bool, &mut Option<Ticket>) -> Result<(), Failure>,
+        mut visit: impl FnMut(&mut Lane, bool, &mut Option<Ticket>) -> Result<(), Failure>,
     ) -> Result<(), Failure> {
         if n == 0 || self.slayer.is_none() {
             return visit(lane, false, draw);
         }
-        let Lane { x, r, .. } = &mut lane;
+        let Lane { x, r, .. } = &mut *lane;
         let up = x.s.enrage > 0;
         let t = self.terms(x)?;
         let strike = t.strike[usize::from(up)];
@@ -269,8 +350,8 @@ impl View<'_> {
             if p == 0. {
                 continue;
             }
-            let mut l = lane;
-            l.p *= p;
+            let mut scratch = None;
+            let l = lane.child(p, draw, &mut scratch);
             let grant = l.x.auras.strike(&self.law.auras, n, i == 1)?;
             if grant {
                 l.x.sd.grant(self.law.sd.ok_or(Error::Entry)?);
@@ -284,11 +365,11 @@ impl View<'_> {
 
     fn strike(
         &self,
-        mut lane: Lane,
+        lane: &mut Lane,
         a: Action,
         background: bool,
         draw: &mut Option<Ticket>,
-        mut visit: impl FnMut(Lane, &mut Option<Ticket>) -> Result<(), Failure>,
+        mut visit: impl FnMut(&mut Lane, &mut Option<Ticket>) -> Result<(), Failure>,
     ) -> Result<(), Failure> {
         let m = self.model(&lane.x);
         let t = &m.strikes;
@@ -337,9 +418,9 @@ impl View<'_> {
             if q == 0. {
                 continue;
             }
-            let mut l = lane;
-            l.p *= q;
-            let Lane { x, r, .. } = &mut l;
+            let mut scratch = None;
+            let l = lane.child(q, draw, &mut scratch);
+            let Lane { x, r, .. } = &mut *l;
             if blood {
                 // Both Unhinged and foreground hits consume the old aura.
                 // A critical contact then arms the next one with the same
@@ -390,7 +471,7 @@ impl View<'_> {
                 }
                 r.gain(x, m, Rage::default(), m.rb_gain)?;
             }
-            self.apply(&mut l, a, e.blood_crit, speed)?;
+            self.apply(l, a, e.blood_crit, speed)?;
             if e.bolts > 0 {
                 self.lightning(l, m, e, draw, &mut visit)?;
             } else if let Some(b) = m.blast.as_ref().filter(|b| blood && b[0].chance > 0.) {
@@ -399,8 +480,8 @@ impl View<'_> {
                 let p = b[0].chance;
                 let [miss, hit] = weights([1. - p, p], draw);
                 if miss > 0. {
-                    let mut child = l;
-                    child.p *= miss;
+                    let mut scratch = None;
+                    let child = l.child(miss, draw, &mut scratch);
                     visit(child, draw)?;
                 }
                 if hit > 0. {
@@ -557,3 +638,64 @@ impl View<'_> {
 
 mod interval;
 mod storm;
+
+#[cfg(test)]
+mod tests {
+    use super::super::tests::{model, thane};
+    use super::*;
+
+    #[test]
+    fn exact_siblings_keep_the_parent_and_draws_reuse_its_storage() {
+        let mut lane = Lane::new(Point::default());
+        let mut scratch = None;
+        for q in [0.25, 0.75] {
+            let child = lane.child(q, &None, &mut scratch);
+            assert_eq!(child.p, q);
+            assert_eq!(child.x.elapsed, 0);
+            child.x.elapsed = 99;
+        }
+        lane.child(1., &Some(Ticket(0.3)), &mut scratch).x.elapsed = 1;
+        assert_eq!((lane.p, lane.x.elapsed), (1., 1));
+    }
+
+    #[test]
+    fn reusing_a_lane_matches_a_fresh_row_at_each_decision() {
+        for mut h in [
+            model(&[112224, 112275, 112284, 112281, 112301, 117407, 136074]),
+            thane(&[112205, 112281, 112285, 117382, 117413, 137472]),
+        ] {
+            h.set_variable_timing(SlayerTiming::M70).unwrap();
+            let law = h.variable.as_ref().unwrap();
+            let v = law.view(&h, Health::new(120_000_000).unwrap()).unwrap();
+            let mut rng = Stream::new(55103, 0);
+            let mut lane = Lane::new(Point::default());
+            v.open(
+                0,
+                &mut Some(Ticket(rng.uniform())),
+                &mut Reward::default(),
+                |x, _| lane.x = x,
+            )
+            .unwrap();
+            while lane.x.elapsed < v.hp.length() {
+                let u = rng.uniform();
+                let mut next = None;
+                v.row(lane.x, &mut Some(Ticket(u)), |x, p, r| {
+                    assert!(next.replace((x, p, r)).is_none());
+                    Ok(())
+                })
+                .unwrap();
+                let (x, p, r) = next.unwrap();
+                let start = lane.x.elapsed;
+                let mut count = 0;
+                v.transition(&mut lane, &mut Some(Ticket(u)), &mut |end| {
+                    count += 1;
+                    assert_eq!((end.p, end.r.damage, end.r.decisions), (p, r.damage, 1.));
+                    Ok(())
+                })
+                .unwrap();
+                assert_eq!(count, 1);
+                assert!(x == lane.x && x.elapsed > start);
+            }
+        }
+    }
+}

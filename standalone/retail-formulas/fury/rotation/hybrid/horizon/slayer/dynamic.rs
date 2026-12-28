@@ -305,33 +305,7 @@ impl Law {
         let mut r = view.initial(self.off_us);
         view.open(self.off_us, &mut draw, &mut r, |p, _| x = p)?;
         r.alternative.damage = r.damage;
-        while x.elapsed < hp.length() {
-            let mut draw = Some(Ticket(rng.uniform()));
-            let start = x.elapsed;
-            view.row(x, &mut draw, |y, q, amount| {
-                if q != 1. || x.elapsed != start {
-                    return Err(markov::Error::InvalidLaw.into());
-                }
-                x = y;
-                r.add(amount, q);
-                if alternative.is_some() {
-                    let a = amount.alternative;
-                    r.alternative.damage += a.damage;
-                    r.alternative.unhinged += a.unhinged;
-                    r.alternative.final_damage += a.final_damage;
-                    #[cfg(feature = "slayer-audit")]
-                    {
-                        r.alternative.blow += a.blow;
-                        r.alternative.blood += a.blood;
-                    }
-                }
-                Ok(())
-            })?;
-            if x.elapsed <= start || x.elapsed > hp.length() {
-                return Err(markov::Error::InvalidLaw.into());
-            }
-        }
-        Ok(r)
+        view.accumulate(x, r, rng)
     }
 
     pub fn exact(
@@ -358,7 +332,7 @@ impl Law {
                 if y.elapsed <= x.elapsed || y.elapsed > hp.length() {
                     return Err(markov::Error::InvalidLaw.into());
                 }
-                sum.add(amount, p * q);
+                sum.add(&amount, p * q);
                 if y.elapsed == hp.length() {
                     mass += p * q;
                 } else {

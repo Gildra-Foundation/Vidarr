@@ -8,7 +8,7 @@ impl View<'_> {
     pub(super) fn sweep(
         &self,
         b: &Band,
-        mut lane: Lane,
+        lane: &mut Lane,
         draw: &mut Option<Ticket>,
         emit: &mut Emit<'_>,
     ) -> Result<(), Failure> {
@@ -45,14 +45,13 @@ impl View<'_> {
                     if q == 0. {
                         continue;
                     }
-                    let mut l = lane;
-                    l.p *= q;
+                    let mut scratch = None;
+                    let l = lane.child(q, draw, &mut scratch);
                     l.r.gain(&mut l.x, m, Rage::default(), e.rage)?;
                     self.law.repeat(&mut l.x, speed, e.trigger)?;
                     // A unit edge is the sole successor. Continue in
                     // place without retaining the parent on the stack.
                     if draw.is_some() {
-                        lane = l;
                         continue 'segment;
                     }
                     self.sweep(b, l, draw, emit)?;
@@ -79,14 +78,14 @@ impl View<'_> {
                         false,
                         draw,
                         |l, _, d| {
-                            self.strike(l, a, true, d, |mut l, d| {
-                                self.pair(&mut l, gap)?;
+                            self.strike(l, a, true, d, |l, d| {
+                                self.pair(l, gap)?;
                                 self.sweep(b, l, d, emit)
                             })
                         },
                     );
                 }
-                self.pair(&mut lane, gap)?;
+                self.pair(lane, gap)?;
                 continue;
             }
             let cut = b.cuts.get(lane.index);
@@ -174,7 +173,7 @@ impl View<'_> {
                     r.final_brutal = r.brutal;
                     r.final_rend = r.rend;
                 }
-                return emit(*x, lane.p, *r);
+                return emit(lane);
             }
             let mut dt = (b.end - x.elapsed)
                 .min(wait)
