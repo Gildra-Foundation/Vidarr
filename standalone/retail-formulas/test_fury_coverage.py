@@ -128,13 +128,14 @@ class Inventory(unittest.TestCase):
                 "execute": "slayer thane",
                 "raging_blow": "slayer thane",
                 "rampage": "slayer thane",
+                "odyns_fury": "thane",
                 "whirlwind": "slayer",
                 "thunder_clap": "thane",
                 "thunder_blast": "thane",
             },
         )
         self.assertEqual(
-            sum(len(r["rotation_action_lines"].split()) for r in priority), 36
+            sum(len(r["rotation_action_lines"].split()) for r in priority), 37
         )
         # The Slayer guard on line 52 can now see both buffs.
         self.assertFalse(
@@ -149,6 +150,34 @@ class Inventory(unittest.TestCase):
             self.assertFalse(actions[key]["rotation_reward"])
         self.assertEqual(actions["auto_attack"]["apl_priority_evaluated"], "no")
         self.assertEqual(actions["auto_attack"]["rotation_reward"], "weapon_dps")
+
+    def test_odyn_requires_background_avatar_and_only_enables_thane_line_101(self):
+        by_entry = {r["entry"]: r for r in self.talents}
+        talent = by_entry[136735]
+        action = self.commands["odyns_fury"]
+        self.assertEqual((talent["spell"], action["spell"]), (385059, 385059))
+        self.assertEqual(talent["rotation_admission"], "thane")
+        self.assertEqual(action["rotation_lists"], "thane")
+        self.assertEqual(action["rotation_action_lines"], "101")
+        self.assertIn("slayer", action["priority_lists"].split())
+        self.assertIn("136735", by_entry[117402]["rotation_scope"])
+        self.assertIn("Odyn’s Fury", by_entry[112270]["rotation_scope"])
+        for token in (
+            "117400",
+            "117402",
+            "112285",
+            "112205",
+            "117382",
+            "45 с",
+            "385060",
+            "112301",
+        ):
+            self.assertIn(token, talent["rotation_scope"])
+        for row in (talent, action):
+            self.assertEqual(row["rotation_reward"], "odyn_dps odyn_dot_dps")
+        self.assertIn("Rust", talent["dps_evidence"])
+        self.assertIn("только для списка Thane", talent["dps_evidence"])
+        self.assertNotIn("SimC", talent["dps_evidence"])
 
     def test_instant_cooldowns_only_modify_existing_sources(self):
         by_entry = {r["entry"]: r for r in self.talents}
@@ -416,9 +445,9 @@ class Inventory(unittest.TestCase):
 
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 115)
-        self.assertEqual(len({r["entry"] for r in admitted}), 106)
-        for branch, ranks, entries in [("slayer", 95, 86), ("thane", 107, 98)]:
+        self.assertEqual(len(admitted), 116)
+        self.assertEqual(len({r["entry"] for r in admitted}), 107)
+        for branch, ranks, entries in [("slayer", 95, 86), ("thane", 108, 99)]:
             selected = [
                 r["entry"]
                 for r in admitted
@@ -476,6 +505,8 @@ class Inventory(unittest.TestCase):
                 "crushing_blow_dps",
                 "raging_blow_dps",
                 "rampage_dps",
+                "odyn_dps",
+                "odyn_dot_dps",
                 "whirlwind_dps",
                 "clap_dps",
                 "blast_dps",
@@ -526,7 +557,7 @@ class Inventory(unittest.TestCase):
                 text=True,
                 check=True,
             )
-            subprocess.run([probe], input=cases, text=True, check=True)
+            subprocess.run([probe], cwd=ROOT, input=cases, text=True, check=True)
             # Exercise the same native decoder as the three real inputs,
             # including the selector and MID2's five separate Omnium runes.
             subprocess.run(
@@ -549,8 +580,7 @@ class Inventory(unittest.TestCase):
             self.assertEqual(
                 counts,
                 {
-                    ("Elkardia", "admitted"): 69,
-                    ("Elkardia", "missing"): 1,
+                    ("Elkardia", "admitted"): 70,
                     ("MID1", "admitted"): 62,
                     ("MID1", "missing"): 13,
                     ("MID2", "admitted"): 62,
@@ -558,15 +588,13 @@ class Inventory(unittest.TestCase):
                     ("MID2", "outside"): 5,
                 },
             )
-            self.assertEqual(
-                {
-                    r["entry"]
-                    for r in records
-                    if r["profile"] == "Elkardia"
-                    and r["individual_admission"] == "missing"
-                },
-                {136735},
-            )
+            accepted = {
+                r["entry"]
+                for r in records
+                if r["profile"] == "Elkardia" and r["selected_guard"] == "accepted"
+            }
+            self.assertEqual(len(accepted), 69)
+            self.assertIn(136735, accepted)
             mid = {
                 112271,
                 112281,
@@ -618,6 +646,10 @@ fn main() {
         r.blast_granted_per_second, r.blast_wasted_per_second,
         r.blast_expired_per_second, r.blast_lightning_per_second,
     ];
+    let _odyn_columns = |r: &RotationRates| [
+        r.odyn_per_second, r.odyn_dps, r.odyn_dot_dps,
+        r.odyn_ticks_per_second, r.odyn_rage_per_second,
+    ];
     for (a, b) in [(117394, 118833), (117395, 118836), (117414, 118835)] {
         for pair in [[a, b], [b, a]] {
             assert!(matches!(Fury::new(&pair.map(|id| (id, 1))), Err(Error::Choice)));
@@ -630,6 +662,8 @@ fn main() {
     // individual prerequisite probes below still cover partial manual builds.
     for entries in [
         &[117400, 117402][..],
+        &[117400, 117402, 136735],
+        &[117400, 117402, 136735, 112270],
         &[117400, 117402, 136068, 136070, 117404],
         &[117400, 117402, 117404, 136451, 112301],
         &[117400, 117402, 112281],
@@ -650,6 +684,7 @@ fn main() {
         &[117400, 117402, 117404, 136451, 112301, 112281][..],
         &[117400, 117402, 117404, 136451, 112301, 112281, 119139],
         &[117400, 117402, 117404, 136451, 112301, 112281, 119139, 134032],
+        &[117400, 117402, 117404, 136451, 112301, 112281, 119139, 134032, 136735],
         &[117400, 117402, 117404, 136451, 112285, 112205, 117382],
     ] {
         let selected: Vec<_> = entries.iter().map(|&id| (id, 1)).collect();
@@ -666,6 +701,18 @@ fn main() {
     let prepare = |selected: &[(u32, u8)]| Fury::new(selected).unwrap()
         .prepare_hybrid_storm("pandaren", &[gear], true, [&weapon, &weapon], Armor::RAID_90.into(), Grid::Five);
     prepare(&talents).unwrap();
+    // Check the whole decoded level-81 build through both admission paths.
+    // No item or combat results are required to prepare the hybrid model.
+    let text = std::fs::read_to_string("../fury-poc/hero.simc").unwrap();
+    let decoded = retail_formulas::loadout::from_profile(72, &text).unwrap();
+    let selected: Vec<_> = decoded.active.iter()
+        .filter(|s| matches!(s.talent().tree, 1..=3))
+        .map(|s| (s.talent().entry, s.rank())).collect();
+    assert_eq!(selected.len(), 70);
+    assert!(selected.contains(&(136735, 1)));
+    let full = Fury::at_level(&selected, 81).unwrap();
+    assert_eq!(full.unsupported_rotation_talents(Branch::Thane).collect::<Vec<_>>(), [136451]);
+    full.prepare_hybrid_storm("blood_elf", &[gear], true, [&weapon; 2], Armor::RAID_81.into(), Grid::Five).unwrap();
     // Check each valid prefix alongside Anger Management and both bleeds.
     // Only the matrix guard should reject carrying Deep Wounds here.
     let mut ranked = talents.clone();
@@ -696,6 +743,7 @@ fn main() {
                 (_, 114644) => &[112182],
                 (Branch::Slayer, 134032 | 137004) => &[112281],
                 (Branch::Thane, 134032 | 137004) => &[112281, 117400, 117402],
+                (Branch::Thane, 136735) => &[117400, 117402],
                 (Branch::Thane, 137003) => &[112281, 117400, 117402, 137004],
                 (Branch::Thane, 137002) => &[112281, 117400, 117402, 137004, 137003],
                 (Branch::Slayer, 137003) => &[112281, 137004],
@@ -723,7 +771,7 @@ fn main() {
                 let omitted = selected.remove(j + 1);
                 // Without Lightning Strikes, the guard rejects Avatar of the
                 // Storm before checking the talents that depend on its mode.
-                if branch == Branch::Thane && matches!(id, 134032 | 137002..=137004) && *required == 117400 {
+                if branch == Branch::Thane && matches!(id, 134032 | 136735 | 137002..=137004) && *required == 117400 {
                     let fury = Fury::new(&selected).unwrap();
                     assert!(fury.unsupported_rotation_talents(branch).any(|x| x == id));
                     assert_eq!(check(&selected), Failure::UnsupportedTalent(117402));
@@ -736,7 +784,7 @@ fn main() {
             let expected = if v[3+i] == 1 { Failure::Formula(Error::Entry) }
                            else { Failure::UnsupportedTalent(id) };
             assert_eq!(check(&selected), expected, "{branch:?} {id}/{rank}");
-            if branch == Branch::Thane && matches!(id, 137002..=137004) {
+            if branch == Branch::Thane && matches!(id, 136735 | 137002..=137004) {
                 let mut manual = selected.clone();
                 manual.extend([(112285, 1), (112205, 1), (117382, 1)]);
                 assert_eq!(check(&manual), Failure::UnsupportedTalent(id));

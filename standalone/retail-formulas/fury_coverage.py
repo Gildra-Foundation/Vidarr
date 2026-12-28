@@ -104,7 +104,7 @@ COMMON = {
     136447: "После крита Bloodthirst или Bloodbath усиливает обе руки Raging Blow и Crushing Blow на 10% в течение 4 с",
     136454: "Rampage даёт до двух зарядов с общим таймером 18 с. Bloodthirst или Bloodbath получает 10% за заряд и расходует один",
     112271: "Крит Bloodthirst даёт 4 ярости и накладывает Gushing Wound (385042) на 6 с с переносом до 30%. Без ручных кулдаунов (112281, 112285), фонового Avatar (117402) и Imminent Demise (117385)",
-    112270: "На 8 с после Bloodthirst или Bloodbath усиливает периодический урон Bloodbath, Deep Wounds, Gushing Wound и Rend на 20% в момент тика",
+    112270: "На 8 с после Bloodthirst или Bloodbath усиливает периодический урон Bloodbath, Deep Wounds, Odyn’s Fury, Gushing Wound и Rend на 20% в момент тика",
     136453: "Execute даёт 5 дополнительной ярости до Recklessness и на 4 с усиливает каждый попавший в окно удар Rampage на 10%",
     137472: "Rend от Whirlwind и с Crashing Thunder от Thunder Clap и Thunder Blast. При наличии источника только без ручных кулдаунов и Imminent Demise",
     136448: "Только ниже 35% здоровья цели повышает прямой урон Bloodthirst и Bloodbath на 25%",
@@ -240,6 +240,13 @@ THANE = {
         entry: "Требует Lightning Strikes (117400). " + text
         for entry, text in (THANE_DAMAGE | THANE_NEUTRAL).items()
     },
+    136735: (
+        "Odyn’s Fury (385059) доступен только " + THANE_BACKGROUND + ". "
+        "Строка 101 после Raging Blow. Кулдаун 45 с. Даёт 20 ярости (30 под Recklessness) "
+        "и обновляет Enrage на 4 с до четырёх ударов поочерёдно обеими руками. "
+        "У первого удара (385060) четыре отдельных тика с интервалом 1 с. "
+        "Одна проверка Sudden Death (112301) на применение"
+    ),
     117404: (
         "Требует Lightning Strikes (117400). Каждая молния даёт 15% на два заряда "
         "на общие 15 с с обновлением. Две одновременные молнии дают 27,75% на один прок. "
@@ -258,6 +265,7 @@ THANE = {
         "С фоновой Avatar матрица и гибрид допускают Recklessness (112281), "
         "Sudden Death (112301), Reckless Abandon (119139), Anger Management (134032) "
         "и все четыре ранга Rampaging Berserker (узел 110412) вместе. "
+        "Odyn’s Fury (136735) доступен только с фоновой Avatar. "
         "Сочетание Deep Wounds (136451) и Recklessness доступно только в гибриде с фоновой Avatar. "
         "При ручном Avatar гибрид исключает Recklessness. "
         "Частота срабатываний в avatar_procs_per_s для аналитического расчёта "
@@ -325,6 +333,7 @@ CASTS = {
     "execute": "execute_dps",
     "raging_blow": "raging_blow_dps",
     "rampage": "rampage_dps",
+    "odyns_fury": "odyn_dps odyn_dot_dps",
     "whirlwind": "whirlwind_dps",
     "thunder_clap": "clap_dps",
     "thunder_blast": "blast_dps",
@@ -425,8 +434,13 @@ def action_rows(groups, spells, talents):
                 raise ValueError(f"Different spell for {action}")
         bound = [r for r in lines if r["list"] in PRIORITY_LISTS]
         lists = [key for key in PRIORITY_LISTS if any(r["list"] == key for r in bound)]
+        # A command may occur in both APLs before both state laws support it.
         single = [
-            key for key in lists if key in ("slayer", "thane") and action in CASTS
+            key
+            for key in lists
+            if key in ("slayer", "thane")
+            and action in CASTS
+            and (action != "odyns_fury" or key == "thane")
         ]
         selected = [r for r in bound if r["list"] in single]
         # Slayer now admits Recklessness and Sudden Death together.
@@ -459,6 +473,11 @@ def action_rows(groups, spells, talents):
                     "Заряд Burst of Power (117404) усиливает удар и после расхода сбрасывает кулдаун"
                 ),
                 "rampage": "У Thane Strength of the Mountain (117405) усиливает каждый из четырёх ударов на 25%",
+                "odyns_fury": (
+                    "Только Thane с фоновой Avatar of the Storm (117402). "
+                    "Прямые удары и тики 385060 учтены раздельно. "
+                    "В списке Slayer пока только выбор по внешнему состоянию"
+                ),
                 "storm_bolt": "Только выбор по внешнему состоянию в списках Slayer. В Thane талант Storm Bolts (117414) не добавляет это действие",
                 "bloodbath": (
                     "Требует Reckless Abandon (119139) и активный Recklessness (112281). "
@@ -510,6 +529,8 @@ def dps_evidence(entry):
         return "нейтрален по DPS в одноцелевом контроле Rust при указанных условиях"
     if entry in {137002, 137003, 137004}:
         return "изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer"
+    if entry == 136735:
+        return "изменение DPS в одноцелевом контроле Rust только для списка Thane с фоновой Avatar"
     if entry in {
         112209,
         134226,

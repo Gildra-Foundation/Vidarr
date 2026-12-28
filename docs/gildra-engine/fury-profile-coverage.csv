@@ -24,7 +24,7 @@ Elkardia,thane,Fury,109962,136447,1,Ragedrinker,admitted,accepted,изменен
 Elkardia,thane,Fury,109966,136451,1,Deep Wounds,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 Elkardia,thane,Fury,109967,137487,1,Carving Blades,admitted,accepted,изменение DPS в одноцелевом контроле Rust
 Elkardia,thane,Fury,109969,136454,1,Scent of Blood,admitted,accepted,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-Elkardia,thane,Fury,110203,136735,1,Odyn's Fury,missing,blocked,не проверено
+Elkardia,thane,Fury,110203,136735,1,Odyn's Fury,admitted,accepted,изменение DPS в одноцелевом контроле Rust только для списка Thane с фоновой Avatar
 Elkardia,thane,Fury,110330,136890,1,Invigorating Fury,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 Elkardia,thane,Fury,110412,137002,1,Rampaging Berserker,admitted,accepted,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
 Elkardia,thane,Fury,110412,137003,2,Rampaging Berserker,admitted,accepted,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
@@ -95,7 +95,7 @@ MID1,slayer,Fury,90430,112301,1,Sudden Death,admitted,accepted,отдельны�
 MID1,slayer,Fury,109964,136449,1,Surge of Adrenaline,missing,blocked,не проверено
 MID1,slayer,Fury,109966,136451,1,Deep Wounds,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID1,slayer,Fury,109968,136453,1,Executioner's Wrath,admitted,accepted,изменение DPS в одноцелевом контроле Rust
-MID1,slayer,Fury,110203,136735,1,Odyn's Fury,missing,blocked,не проверено
+MID1,slayer,Fury,110203,136735,1,Odyn's Fury,missing,blocked,изменение DPS в одноцелевом контроле Rust только для списка Thane с фоновой Avatar
 MID1,slayer,Fury,110412,137002,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
 MID1,slayer,Fury,110412,137003,2,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
 MID1,slayer,Fury,110412,137004,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
@@ -170,7 +170,7 @@ MID2,slayer,Fury,90430,112301,1,Sudden Death,admitted,accepted,отдельны�
 MID2,slayer,Fury,109964,136449,1,Surge of Adrenaline,missing,blocked,не проверено
 MID2,slayer,Fury,109966,136451,1,Deep Wounds,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID2,slayer,Fury,109968,136453,1,Executioner's Wrath,admitted,accepted,изменение DPS в одноцелевом контроле Rust
-MID2,slayer,Fury,110203,136735,1,Odyn's Fury,missing,blocked,не проверено
+MID2,slayer,Fury,110203,136735,1,Odyn's Fury,missing,blocked,изменение DPS в одноцелевом контроле Rust только для списка Thane с фоновой Avatar
 MID2,slayer,Fury,110412,137002,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
 MID2,slayer,Fury,110412,137003,2,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
 MID2,slayer,Fury,110412,137004,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
