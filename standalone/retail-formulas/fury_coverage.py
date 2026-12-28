@@ -52,9 +52,14 @@ STRIKES = {
 # Static review of Fury::rotation and its component formulas. Distinguish
 # inputs rejected by its guard from effects active only in a specific state.
 # The separate two-strike control accepts Wild Strikes, this model does not.
+THANE_RECK_SD = (
+    "У Thane сочетание Recklessness (112281) и Sudden Death (112301) доступно "
+    "с Lightning Strikes (117400) и фоновой Avatar of the Storm (117402) "
+    "без ручного Avatar (112285), Thunder Clap (112205) и Thunder Blast (117382)"
+)
 COOLDOWN_LIMITS = (
     "Без Slayer’s Dominance (117411). С Anger Management (134032) только в списке Slayer. "
-    "С Sudden Death (112301) только в списке Slayer"
+    "В Slayer совместим с Sudden Death. " + THANE_RECK_SD
 )
 COOLDOWN_SCOPE = (
     "Базовое восстановление 90 с, без глобального кулдауна. " + COOLDOWN_LIMITS
@@ -125,7 +130,8 @@ COMMON = {
         "До двух стаков с общим сроком 12 с для обоих источников. "
         "Прок сбрасывает кулдаун Execute и снимает порог здоровья. "
         "Длинные интервалы между обычными проками учитываются приближённо. "
-        "С Recklessness (112281) и Reckless Abandon (119139) только в списке Slayer без 117411"
+        "В Slayer совместим с Recklessness и Reckless Abandon (119139) без 117411. "
+        + THANE_RECK_SD
     ),
     119112: "Мастерство под Enrage",
     119139: (
@@ -142,9 +148,10 @@ COMMON = {
         "У Thane строка 99 списка приоритетов поднимает Execute выше обычного Raging Blow. "
         "Совместим с фоновой Avatar of the Storm (117402) и Sudden Death (112301) "
         "без Thunder Clap (112205) и Thunder Blast (117382). "
-        "Без Recklessness (112281), ручного Avatar (112285) и Imminent Demise (117385). "
-        "Для стационарной матрицы нужны возможные паузы между наложениями от 7 с. "
-        "Гибрид переносит фазу и остаток между блоками"
+        "Без ручного Avatar (112285) и Imminent Demise (117385). Матрица исключает "
+        "Recklessness (112281) и требует возможных пауз между наложениями от 7 с. "
+        "Гибрид с фоновой Avatar допускает Recklessness и Reckless Abandon (119139), "
+        "сохраняет фазу и остаток между блоками"
     ),
 }
 BERSERKER_SCOPE = (
@@ -247,7 +254,10 @@ THANE = {
         "обновляет их срок и сбрасывает общий кулдаун. Обе молнии Flashing Skies проверяются "
         "до включения бафа. Гибрид учитывает совместное действие Storm Surge (136070), "
         "Capacitance (136068) и Burst of Power (117404) при ручном Avatar. "
-        "Сочетание с Recklessness (112281) в гибриде не поддерживается. "
+        "С фоновой Avatar матрица и гибрид допускают Recklessness (112281), "
+        "Sudden Death (112301) и Reckless Abandon (119139) вместе. "
+        "Сочетание Deep Wounds (136451) и Recklessness доступно только в гибриде с фоновой Avatar. "
+        "При ручном Avatar гибрид исключает Recklessness. "
         "Частота срабатываний в avatar_procs_per_s для аналитического расчёта "
         "и storm_procs_per_s для гибрида"
     ),

@@ -165,6 +165,10 @@ class Inventory(unittest.TestCase):
             self.assertFalse(row["rotation_reward"])
             for restricted in (117411, 112301, 134032):
                 self.assertIn(str(restricted), row["rotation_scope"])
+        for entry in (112281, 112301, 119139):
+            scope = by_entry[entry]["rotation_scope"]
+            for talent in (117400, 117402, 112285, 112205, 117382):
+                self.assertIn(str(talent), scope)
 
     def test_anger_management_requires_recklessness_on_slayer(self):
         passive = next(r for r in self.talents if r["entry"] == 134032)
@@ -279,6 +283,9 @@ class Inventory(unittest.TestCase):
             "117382",
             "117400",
             "112281",
+            "112301",
+            "119139",
+            "136451",
             "136070",
             "136068",
             "117404",
@@ -355,6 +362,8 @@ class Inventory(unittest.TestCase):
             "фоновой Avatar of the Storm (117402)",
             "Sudden Death (112301)",
             "без Thunder Clap (112205) и Thunder Blast (117382)",
+            "Матрица исключает Recklessness (112281)",
+            "Гибрид с фоновой Avatar допускает Recklessness и Reckless Abandon (119139)",
         ):
             self.assertIn(token, row["rotation_scope"])
         self.assertIn("136451", self.commands["execute"]["rotation_note"])
@@ -540,7 +549,7 @@ class Inventory(unittest.TestCase):
                 134032,
             }
             for p, expected in [
-                ("Elkardia", {112281, 136451}),
+                ("Elkardia", {136451}),
                 ("MID1", mid),
                 ("MID2", mid),
             ]:
@@ -592,23 +601,39 @@ fn main() {
         &[117400, 117402][..],
         &[117400, 117402, 136068, 136070, 117404],
         &[117400, 117402, 117404, 136451, 112301],
+        &[117400, 117402, 112281],
+        &[117400, 117402, 112281, 112301],
+        &[117400, 117402, 112281, 119139],
+        &[117400, 117402, 112281, 112301, 119139, 117404],
         &[117400, 117402, 136068, 136070, 117404, 112285, 112205, 117382],
     ] {
         let selected: Vec<_> = entries.iter().map(|&id| (id, 1)).collect();
         let fury = Fury::new(&selected).unwrap();
         assert_eq!(fury.unsupported_rotation_talents(Branch::Thane).next(), None, "{entries:?}");
     }
-    // A manual cooldown still excludes Deep Wounds in a Thane build.
+    // The profile CSV records matrix admission. Its Deep Wounds restriction
+    // must not obscure the new Recklessness and Sudden Death combination.
     for entries in [
         &[117400, 117402, 117404, 136451, 112301, 112281][..],
+        &[117400, 117402, 117404, 136451, 112301, 112281, 119139],
         &[117400, 117402, 117404, 136451, 112285, 112205, 117382],
     ] {
         let selected: Vec<_> = entries.iter().map(|&id| (id, 1)).collect();
         let fury = Fury::new(&selected).unwrap();
-        assert!(fury.unsupported_rotation_talents(Branch::Thane).any(|id| id == 136451), "{entries:?}");
+        assert_eq!(fury.unsupported_rotation_talents(Branch::Thane).collect::<Vec<_>>(),
+                   [136451], "{entries:?}");
     }
     let weapon = Weapon { min: 300., max: 420., speed: 3.6, dps: 100. };
     let gear = ItemStats { armor: 2000., ..Default::default() };
+    // The hybrid path can carry Deep Wounds across Recklessness boundaries
+    // with background Avatar. A manual Avatar does not get this exemption.
+    let mut talents = [112261, 112265, 112277, 117400, 117402, 117404,
+                       136451, 112301, 112281, 119139].map(|id| (id, 1)).to_vec();
+    let prepare = |selected: &[(u32, u8)]| Fury::new(selected).unwrap()
+        .prepare_hybrid_storm("pandaren", &[gear], true, [&weapon, &weapon], Armor::RAID_90.into(), Grid::Five);
+    prepare(&talents).unwrap();
+    talents.extend([(112285, 1), (112205, 1), (117382, 1)]);
+    assert!(matches!(prepare(&talents), Err(Failure::UnsupportedTalent(_))));
     for line in io::stdin().lock().lines() {
         let v: Vec<u32> = line.unwrap().split_whitespace().map(|x| x.parse().unwrap()).collect();
         let (id, rank) = (v[0], v[1] as u8);
