@@ -433,6 +433,8 @@ def predictions(stream, heroes=False, execute=False):
         raise ValueError("Thunder Blast requires its dedicated verifier")
     if set(names) & {"recklessness", "avatar"}:
         raise ValueError("cooldowns require their dedicated verifier")
+    if any(name.startswith("wounds_") for name in names):
+        raise ValueError("Deep Wounds requires its dedicated verifier")
     if any(name.startswith("sd_") for name in names):
         raise ValueError("Sudden Death requires its dedicated verifier")
     if len(set(names)) != len(names) or not {"profile", "branch", "dps"}.issubset(
