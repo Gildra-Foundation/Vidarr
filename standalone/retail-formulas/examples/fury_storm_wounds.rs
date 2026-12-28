@@ -28,7 +28,7 @@ fn main() {
         health_pct: health as f64,
     };
     let mut gear = GEAR;
-    let mut ranks = entries(name == "extended", true, false);
+    let mut ranks = entries(name == "extended", &[136451]);
     match name.as_str() {
         "lattice" => {
             // A second independent grid control. No haste gives an
