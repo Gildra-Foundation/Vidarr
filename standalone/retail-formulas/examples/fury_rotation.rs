@@ -44,6 +44,7 @@ fn main() {
     let mut anger = false;
     let mut wounds = false;
     let mut strike_passives = false;
+    let mut blood = false;
     let mut blast = false;
     let mut snap = false;
     let mut passives = false;
@@ -69,6 +70,7 @@ fn main() {
             "--anger" => anger = true,
             "--wounds" => wounds = true,
             "--strike-passives" => strike_passives = true,
+            "--blood" => blood = true,
             "--blast" => blast = true,
             "--snap" => snap = true,
             "--passives" => passives = true,
@@ -83,7 +85,7 @@ fn main() {
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --berserker, --anger, --wounds, --strike-passives, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --storm-power, --power, --shared or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --berserker, --anger, --wounds, --strike-passives, --blood, --blast, --snap, --passives, --burst-passives, --surge, --capacitance, --avatar-storm, --avatar-storm-full, --storm-power, --power, --shared or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
@@ -266,7 +268,21 @@ fn main() {
         &[137004, 137003, 137003],
         &[137004, 137003, 137003, 137002],
     ];
-    let passives_header_extra = if strike_passives {
+    let passives_header_extra = if blood {
+        assert!(
+            heroes
+                && !(strike_passives
+                    || sudden
+                    || slayer_only
+                    || wounds
+                    || cooldowns
+                    || blast
+                    || demise
+                    || shared),
+            "--blood requires both --heroes lists and independent solutions"
+        );
+        ",ragedrinker,scent_of_blood"
+    } else if strike_passives {
         assert!(
             heroes && !(sudden || slayer_only || wounds || cooldowns || blast || demise),
             "--strike-passives requires both --heroes lists"
@@ -275,7 +291,9 @@ fn main() {
     } else {
         ""
     };
-    let bonuses: &[&[u32]] = if strike_passives {
+    let bonuses: &[&[u32]] = if blood {
+        &[&[], &[136447], &[136454], &[136447, 136454]]
+    } else if strike_passives {
         &[&[], &[112209], &[134226], &[112209, 134226]]
     } else if berserker {
         &tiers[usize::from(!anger)..]
@@ -487,7 +505,13 @@ fn main() {
                 if fresh { "solve" } else { "reuse" },
                 start.elapsed().as_secs_f64() * 1000.
             );
-            let passives_extra = if strike_passives {
+            let passives_extra = if blood {
+                format!(
+                    ",{},{}",
+                    u8::from(selected.contains(&136447)),
+                    u8::from(selected.contains(&136454))
+                )
+            } else if strike_passives {
                 format!(
                     ",{},{}",
                     u8::from(selected.contains(&112209)),

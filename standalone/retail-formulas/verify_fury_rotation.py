@@ -429,6 +429,8 @@ def reference(
 def predictions(stream, heroes=False, execute=False):
     reader = csv.DictReader(stream)
     names = reader.fieldnames or []
+    if set(names) & {"ragedrinker", "scent_of_blood"}:
+        raise ValueError("Blood talents require their dedicated verifier")
     if set(names) & {"barbaric_training", "crushing_force"}:
         raise ValueError("Strike passives require their dedicated verifier")
     if set(names) & {"thunder_blast", "flashing_skies", "snap_induction"}:
