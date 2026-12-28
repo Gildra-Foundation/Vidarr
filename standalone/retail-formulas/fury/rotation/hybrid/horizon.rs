@@ -302,7 +302,7 @@ impl Horizon {
             layouts.push((map, plan.len() - start));
         }
         let mut tables = match branch {
-            Branch::Thane => Storm::prepare_many(&plan, workers)?,
+            Branch::Thane => Storm::thane_tables(&plan, workers, variable)?,
             Branch::Slayer => {
                 let mut phases = Vec::with_capacity(plan.len());
                 markov::parallel::ordered(

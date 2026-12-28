@@ -570,6 +570,14 @@ impl Storm {
         candidates: &[Candidate<'_>],
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
+        Self::thane_tables(candidates, workers, false)
+    }
+
+    fn thane_tables(
+        candidates: &[Candidate<'_>],
+        workers: usize,
+        variable: bool,
+    ) -> Result<Vec<Self>, Failure> {
         let limit = std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?;
         let mut models = Vec::with_capacity(candidates.len());
         markov::parallel::ordered(
@@ -577,13 +585,14 @@ impl Storm {
             limit,
             |i| {
                 let c = candidates[i];
-                c.build.prepare_hybrid_storm(
+                c.build.thane_phase(
                     c.race,
                     c.items,
                     c.full_plate,
                     c.weapons,
                     c.target,
                     c.resolution,
+                    variable,
                 )
             },
             |_, model| models.push(model),
@@ -786,7 +795,27 @@ impl Fury {
         target: Target,
         resolution: impl Into<Resolution>,
     ) -> Result<Storm, Failure> {
-        let resolution = resolution.into();
+        self.thane_phase(
+            race,
+            items,
+            full_plate,
+            weapons,
+            target,
+            resolution.into(),
+            false,
+        )
+    }
+
+    fn thane_phase(
+        &self,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        weapons: [&Weapon; 2],
+        target: Target,
+        resolution: Resolution,
+        variable: bool,
+    ) -> Result<Storm, Failure> {
         let modes = self.rotation_modes(Branch::Thane);
         let background = modes.background_storm;
         let supported = |id| {
@@ -794,6 +823,7 @@ impl Fury {
                 && match id {
                     // The joint law carries both timers across every cooldown.
                     136451 | 112274 => true,
+                    112224 | 112267 | 112275 | 136449 | 112271 => variable,
                     // M70 apl_warrior.cpp:96–115. Thane never casts Bladestorm
                     // or Storm Bolt here, even with both spells selected.
                     112284 | 112198 | 118850 => true,
@@ -807,7 +837,10 @@ impl Fury {
         if let Some(id) = self.rotation_blockers(modes).find(|&id| !supported(id)) {
             return Err(Failure::UnsupportedTalent(id));
         }
-        let prepare = self.model_factory(
+        if variable && !background {
+            return Err(Error::Entry.into());
+        }
+        let prepare = self.model_factory_timed(
             Branch::Thane,
             race,
             items,
@@ -816,12 +849,17 @@ impl Fury {
             target,
             resolution,
             None,
+            variable,
         )?;
-        for id in [112271, 118833, 117385].into_iter().chain(
-            [112281, 119139, 136451, 137472, 112301]
-                .into_iter()
-                .filter(|_| !background),
-        ) {
+        for id in [112271, 118833, 117385]
+            .into_iter()
+            .filter(|&id| !variable || id != 112271)
+            .chain(
+                [112281, 119139, 136451, 137472, 112301]
+                    .into_iter()
+                    .filter(|_| !background),
+            )
+        {
             if self.entry(id).is_some() {
                 return Err(Failure::UnsupportedTalent(id));
             }
@@ -852,7 +890,13 @@ impl Fury {
                 storm::Phases::new(down, up, self.storm_duration_ms()?, 0)?
             };
             let stacks = (self.berserker_rank()? > 0)
-                .then(|| storm::berserk::Table::new(&phases, &prepare))
+                .then(|| {
+                    if variable {
+                        storm::berserk::Table::with_minimum(&phases, &prepare, 750_000)
+                    } else {
+                        storm::berserk::Table::new(&phases, &prepare)
+                    }
+                })
                 .transpose()?;
             return Ok(Storm {
                 key,

@@ -250,6 +250,8 @@ impl State {
 }
 
 struct Model {
+    // Variable horizons have their own contact, bleed and cooldown deadlines.
+    variable: bool,
     odyn: Option<storm::odyn::Cast>,
     power: Option<BurstOfPower>,
     cold: Option<super::cold_steel::ColdSteel>,
@@ -1748,7 +1750,7 @@ impl Fury {
         target: Target,
         resolution: Resolution,
         with_conductivity: Option<&'a Fury>,
-        variable_slayer: bool,
+        variable: bool,
     ) -> Result<impl Fn(bool, bool, u8) -> Result<Model, Failure> + 'a, Failure> {
         let Resolution {
             rage: grid,
@@ -1803,18 +1805,11 @@ impl Fury {
                     },
                 )
             };
-            // A variable Slayer reads only the opening hand from this
+            // A variable horizon reads only the opening hand from this
             // fixed window. Its joint law compiles all later hands at
             // their actual speed, including Frenzied Enrage.
             let opening = hands(false)?;
-            let autos = WeaponWindow::new(
-                opening,
-                if variable_slayer {
-                    opening
-                } else {
-                    hands(true)?
-                },
-            )?;
+            let autos = WeaponWindow::new(opening, if variable { opening } else { hands(true)? })?;
             // Stack snapshots only integrate damage at the original hand
             // phase. Cache successor probabilities on the transition law.
             let autos = if stacks == 0 {
@@ -1834,7 +1829,7 @@ impl Fury {
                 true,
             )?;
             // The same eight-second Hack and Slash clock holds whole
-            // microseconds on the lattice and thirds on variable Slayer.
+            // microseconds on the lattice and thirds on a variable clock.
             // Bound both representations before narrowing in the hot path.
             if rampage.hack_buff_ms > u64::from(u32::MAX) / 3000 {
                 return Err(Error::Overflow.into());
@@ -1882,7 +1877,7 @@ impl Fury {
             };
             let bolt = |active| self.lightning_strikes(&stats, dps, critical, thunder(active));
             // The stationary single-target Slayer list contains no Thunder Clap.
-            let clap = if !variable_slayer && self.entry(112205).is_some() {
+            let clap = if !variable && self.entry(112205).is_some() {
                 let cast = |active| self.thunder_clap(&stats, dps, critical, thunder(active));
                 Some([cast(false)?, cast(true)?])
             } else {
@@ -1924,7 +1919,7 @@ impl Fury {
             };
             let executioners_wrath = if normal.executioners_wrath_ms > 0 && execute.is_some() {
                 // On the fixed lattice all hits must precede the next Execute refresh.
-                if !variable_slayer && rampage_delay.into_iter().any(|d| d >= strikes.gcd_us) {
+                if !variable && rampage_delay.into_iter().any(|d| d >= strikes.gcd_us) {
                     return Err(Failure::UnsupportedHaste);
                 }
                 Some(wrath::Wrath::new()?)
@@ -1957,7 +1952,8 @@ impl Fury {
             if let Some(b) = power {
                 // Both the parents of Lightning Strike and the two
                 // consumers take one GCD. Same-cast bolts share the ICD.
-                if 1000 * b.proc_icd_ms.max(b.consume_icd_ms) > strikes.gcd_us
+                let minimum = if variable { 750_000 } else { strikes.gcd_us };
+                if 1000 * b.proc_icd_ms.max(b.consume_icd_ms) > minimum
                     || lightning
                         .iter()
                         .any(|bolt| bolt.burst_chance != b.proc_chance)
@@ -1982,6 +1978,7 @@ impl Fury {
                 })
                 .transpose()?;
             let mut model = Model {
+                variable,
                 odyn,
                 cold,
                 blood: blood::Terms::new(self, strikes.gcd_us)?,

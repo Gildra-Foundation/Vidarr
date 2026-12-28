@@ -197,12 +197,15 @@ impl Phases {
                 .chain(timed.iter().flat_map(|t| [&*t.down, &*t.up]))
                 .any(|m| {
                     m.strikes.gcd_us != unit
-                        || m.ww_delay
-                            .iter()
-                            .chain(&m.rampage_delay)
-                            .any(|&us| us > unit)
+                        || m.variable != up.variable
+                        || (!m.variable
+                            && (m
+                                .ww_delay
+                                .iter()
+                                .chain(&m.rampage_delay)
+                                .any(|&us| us > unit)
+                                || m.cold.is_some()))
                         || (timed.is_none() && m.bleed.is_some())
-                        || m.cold.is_some()
                 })
         {
             return Err(Error::Entry.into());
