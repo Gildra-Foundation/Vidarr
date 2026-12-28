@@ -20,6 +20,12 @@ pub struct Cooldown {
     pub snap_induction: bool,
     /// Added once by Thunder Blast while Avatar is already active.
     pub blast_extension_ms: Ms,
+    /// Manual Avatar only. A nonzero grant also resets the shared
+    /// Thunder Clap/Blast cooldown before the next APL decision.
+    pub storm_charges: u8,
+    /// Duration per successful Lightning Strike check. No charges or
+    /// cooldown reset on these background applications.
+    pub storm_duration_ms: Ms,
 }
 
 impl Fury {
@@ -62,6 +68,8 @@ impl Fury {
             rage: Rage::from_points(points)?,
             snap_induction: false,
             blast_extension_ms: 0,
+            storm_charges: 0,
+            storm_duration_ms: 0,
         })
     }
 
@@ -109,10 +117,29 @@ impl Fury {
     /// sc_warrior.cpp:1810–1836,4044. Avatar of the Storm also grants
     /// Thunder Blast and resets Thunder Clap. Capacitance extends Avatar.
     pub fn avatar_cooldown(&self) -> Result<Cooldown, Error> {
-        if self.entry(117402).is_some() {
-            return Err(Error::Entry);
-        }
         let mut cast = self.activation(112285, 107574, 2)?;
+        if let Some(storm) = self.entry(117402) {
+            // sc_warrior.cpp:1774–1791,1825–1835,2386–2389,7864–7866.
+            // Fury disables effect #4. The proc reads the base seconds
+            // of #3 and uses the same zero-resource spell as a hard cast.
+            let charges = self.raw(117402, 1);
+            let seconds = self.raw(117402, 3);
+            if storm.talent().spell != 437134
+                || [112205, 117400, 117382]
+                    .iter()
+                    .any(|id| self.entry(*id).is_none())
+                || cast.rage != Rage::default()
+                || !(1. ..=u8::MAX as f64).contains(&charges)
+                || charges.fract() != 0.
+                || !(1. ..cast.duration_ms as f64 / 1000.).contains(&seconds)
+                || seconds.fract() != 0.
+                || !(0. ..=100.).contains(&self.raw(117402, 2))
+            {
+                return Err(Error::Entry);
+            }
+            cast.storm_charges = charges as u8;
+            cast.storm_duration_ms = seconds as Ms * 1000;
+        }
         if let Some(cap) = self.entry(136068) {
             if cap.talent().spell != 1270724
                 || [112205, 117400, 117382]
@@ -187,6 +214,8 @@ mod tests {
                     rage: Rage::default(),
                     snap_induction: false,
                     blast_extension_ms: 0,
+                    storm_charges: 0,
+                    storm_duration_ms: 0,
                 }
             );
             let haste = |index| {
@@ -239,6 +268,23 @@ mod tests {
             assert!(cast.snap_induction);
             assert_eq!(cast.rage.points(), expected);
         }
+    }
+
+    #[test]
+    fn storm_splits_manual_charges_and_background_duration_for_fury() {
+        let talents = [
+            (112285, 1),
+            (112205, 1),
+            (117400, 1),
+            (117382, 1),
+            (117402, 1),
+            (136068, 1),
+        ];
+        let cast = Fury::new(&talents).unwrap().avatar_cooldown().unwrap();
+        assert_eq!((cast.duration_ms, cast.cooldown_ms), (20_000, 90_000));
+        assert_eq!((cast.storm_charges, cast.storm_duration_ms), (2, 4000));
+        assert_eq!(cast.blast_extension_ms, 2000);
+        assert_eq!(cast.rage, Rage::default());
     }
 
     #[test]
