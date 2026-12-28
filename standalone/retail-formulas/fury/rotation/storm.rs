@@ -84,8 +84,7 @@ impl Phases {
         trigger: Ms,
         cast: Cooldown,
     ) -> Result<Self, Failure> {
-        if cast.anger.is_some()
-            || cast.berserk_stacks != 0
+        if cast.berserk_stacks != 0
             || cast.snap_induction
             || cast.duration_ms == 0
             || cast.duration_ms >= cast.cooldown_ms

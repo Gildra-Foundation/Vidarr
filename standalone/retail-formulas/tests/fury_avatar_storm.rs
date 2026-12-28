@@ -257,6 +257,21 @@ fn background_storm_shares_parent_bolts_with_power_and_has_no_manual_grants() {
 }
 
 #[test]
+fn anger_management_requires_a_manual_recklessness_and_background_avatar() {
+    for ids in [
+        &[117400, 117402, 134032][..],
+        &[117400, 117402, 112285, 112205, 117382, 134032],
+        &[117400, 117402, 112281, 112285, 112205, 117382, 134032],
+    ] {
+        assert!(matches!(
+            sampled(ids, 15.),
+            Err(Failure::UnsupportedTalent(134032))
+        ));
+        assert_eq!(solve(ids).unwrap_err(), Failure::UnsupportedTalent(134032));
+    }
+}
+
+#[test]
 fn both_bleeds_and_sudden_death_survive_recklessness_renewals() {
     let ids = [
         117400, 117402, 117404, 112281, 119139, 112301, 136451, 112270,
@@ -293,7 +308,7 @@ fn both_bleeds_and_sudden_death_survive_recklessness_renewals() {
             6. * r.execute_per_second,
         );
     }
-    for blocked in [134032, 137004, 112271, 136735] {
+    for blocked in [137004, 112271, 136735] {
         let mut more = ids.to_vec();
         more.push(blocked);
         assert!(matches!(sampled(&more,15.),Err(Failure::UnsupportedTalent(id)) if id==blocked));
@@ -474,4 +489,28 @@ fn ordinary_lightning_alone_can_trigger_avatar() {
     check(&storm, &ids);
     assert!(storm.avatar_procs_per_second > 0.);
     assert_eq!(storm.avatar_extensions_per_second, 0.);
+}
+
+#[test]
+#[cfg_attr(debug_assertions, ignore = "variable-delay cooldown product")]
+fn background_anger_conserves_gross_time_and_bloodbath_ticks() {
+    let ids = [
+        117400, 117402, 117404, 112281, 119139, 134032, 112300, 112279,
+    ];
+    for hp in [100., 15.] {
+        let r = solve_phase(&ids, hp).unwrap();
+        let casts = r.recklessness_per_second;
+        assert!(casts > 1. / 90.);
+        close(
+            90. * casts,
+            1. + r.anger_reduction_per_second - r.anger_excess_per_second,
+        );
+        close(r.anger_reduction_per_second, r.spent / 20.);
+        assert!(r.anger_excess_per_second > 0.);
+        close(r.recklessness_uptime, 12. * casts);
+        close(r.avatar_uptime, 4. * r.avatar_procs_per_second);
+        assert!(r.overlap > 0. && r.overlap < r.recklessness_uptime.min(r.avatar_uptime));
+        close(r.bloodbath_ticks_per_second, 2. * r.bloodbath_per_second);
+        assert!(r.bloodbath_dot_dps > 0.);
+    }
 }

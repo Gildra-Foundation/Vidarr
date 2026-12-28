@@ -1,6 +1,10 @@
 //! Periodic reference for manual Recklessness with background Avatar.
 //! Degree is elapsed GCD thirds, not another coordinate of the combat state.
-use super::super::{windows::Usage, wounds::storm::TickLaw, Action};
+use super::super::{
+    windows::{credit_us, Usage},
+    wounds::storm::TickLaw,
+    Action,
+};
 use super::{Failure, Phases, Reward, State, TERMS};
 use crate::{
     markov::{cycle, rates::Rates, Error::InvalidLaw},
@@ -44,19 +48,51 @@ impl Phases {
         };
         // Any single decision, including idle waits, lasts at most two
         // GCDs. Keep equality distinct for a tick at the right boundary.
-        let select = |_: State, d: usize| Mode {
+        let select = |d: usize| Mode {
             first: d == 0,
             left: self.remaining(d as u64).min(6 * unit + 1),
         };
-        let balance = cycle::conditional_tail(
-            &[State::default()],
-            end as usize..period as usize,
-            unit,
-            3,
-            6,
-            select,
-            law,
-        )?;
+        let balance = if let Some(anger) = cast.anger {
+            // Compress identical aura modes. Elapsed degree determines the
+            // aura and tick deadlines, while credit only changes the return
+            // edge to the next activation. A pause can skip several degrees.
+            let mut bands: Vec<cycle::Band<Mode>> = Vec::new();
+            for d in 0..period as usize {
+                let mode = select(d);
+                if let Some(last) = bands.last_mut().filter(|b| b.mode == mode) {
+                    last.power += 1;
+                } else {
+                    bands.push(cycle::Band {
+                        mode,
+                        power: 1,
+                        shared_before: None,
+                    });
+                }
+            }
+            cycle::accelerated_delayed(
+                &[State::default()],
+                &bands,
+                unit,
+                3,
+                6,
+                1000 * cast.cooldown_ms,
+                |s, m| {
+                    let rows = law(s, m)?;
+                    let saved = credit_us(anger, &rows)?;
+                    Ok::<_, Failure>((rows, saved))
+                },
+            )?
+        } else {
+            cycle::conditional_tail(
+                &[State::default()],
+                end as usize..period as usize,
+                unit,
+                3,
+                6,
+                |_, d| select(d),
+                law,
+            )?
+        };
         let r = &balance.rates.per_second;
         let [bleed, ticks] = if let Some(periodic) = &self.wounds {
             let source = periodic.bloodbath.as_ref().ok_or(Error::Entry)?;
@@ -95,6 +131,7 @@ impl Phases {
         };
         let seconds = balance.seconds;
         let mut usage = Usage {
+            anger: balance.clock,
             reck: 1. / seconds,
             reck_up: cast.duration_ms as f64 / 1000. / seconds,
             avatar_up: self.proc_us as f64 / 1e6 * r[Reward::StormProcs as usize],

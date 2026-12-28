@@ -1327,6 +1327,7 @@ impl Fury {
                 {
                     ()
                 }
+                134032 if background_storm && self.entry(112281).is_some() => (),
                 134032
                     if branch == Branch::Slayer
                         && self.entry(112281).is_some()
