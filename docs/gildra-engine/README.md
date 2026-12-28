@@ -66,11 +66,11 @@
 
 | Профиль | Допускаются по отдельности | Нет поддержки в этой ветке | Дополнительно блокирует сочетание | Проходят фильтр в составе билда |
 |---|---:|---:|---:|---:|
-| Элкардия, уровень 81, Mountain Thane | 65/70 | 5 | 5 | 60/70 |
+| Элкардия, уровень 81, Mountain Thane | 65/70 | 5 | 2 | 63/70 |
 | MID1, уровень 90, Slayer | 62/75 | 13 | 10 | 52/75 |
 | MID2, уровень 90, Slayer | 62/75 | 13 | 10 | 52/75 |
 
-В подсчёт входят защитные и вспомогательные таланты. Пять рун Omnium у MID2 учтены отдельно. У всех трёх персонажей выбраны Deep Wounds с ручным кулдауном и Recklessness с пока недоступным сочетанием талантов. У Элкардии это Sudden Death, у MID1 и MID2 — Slayer’s Dominance. Элкардия выбрала Avatar of the Storm, Capacitance и Storm Surge без активного Avatar и Thunder Clap. У обоих Slayer пока нельзя связать три записи Rampaging Berserker и Anger Management с Slayer’s Dominance, а Storm Bolt и Honed Reflexes с Bladestorm. У обоих Slayer также недоступны Gushing Wound от Cold Steel и Rend от Storm of Blood с ручными кулдаунами и Imminent Demise. При таких ограничениях расчёт останавливается. Общий DPS полных профилей пока неизвестен.
+В подсчёт входят защитные и вспомогательные таланты. Пять рун Omnium у MID2 учтены отдельно. У всех трёх персонажей выбраны Deep Wounds с ручным кулдауном и Recklessness с пока недоступным сочетанием талантов. У Элкардии это Sudden Death, у MID1 и MID2 — Slayer’s Dominance. У Элкардии фоновая Avatar of the Storm работает от молний. У неё нет ручной Avatar, Thunder Clap и Thunder Blast, поэтому Capacitance и Storm Surge не дают прибавки. Фоновые активации пока несовместимы с Recklessness и периодическим уроном Deep Wounds. У обоих Slayer пока нельзя связать три записи Rampaging Berserker и Anger Management с Slayer’s Dominance, а Storm Bolt и Honed Reflexes с Bladestorm. У обоих Slayer также недоступны Gushing Wound от Cold Steel и Rend от Storm of Blood с ручными кулдаунами и Imminent Demise. При таких ограничениях расчёт останавливается. Общий DPS полных профилей пока неизвестен.
 
 ### Связанная одноцелевая ротация
 

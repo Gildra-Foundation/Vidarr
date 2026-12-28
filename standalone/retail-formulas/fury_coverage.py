@@ -95,7 +95,7 @@ COMMON = {
     134226: "Прямой урон Bloodthirst и Bloodbath. Плоский модификатор бонуса крита не применяется в M70",
     136447: "После крита Bloodthirst или Bloodbath усиливает обе руки Raging Blow и Crushing Blow на 10% в течение 4 с",
     136454: "Rampage даёт до двух зарядов с общим таймером 18 с. Bloodthirst или Bloodbath получает 10% за заряд и расходует один",
-    112271: "Крит Bloodthirst даёт 4 ярости и накладывает Gushing Wound (385042) на 6 с с переносом до 30%. Без ручных кулдаунов (112281, 112285) и Imminent Demise (117385)",
+    112271: "Крит Bloodthirst даёт 4 ярости и накладывает Gushing Wound (385042) на 6 с с переносом до 30%. Без ручных кулдаунов (112281, 112285), фонового Avatar (117402) и Imminent Demise (117385)",
     112270: "На 8 с после Bloodthirst или Bloodbath усиливает периодический урон Bloodbath, Deep Wounds, Gushing Wound и Rend на 20% в момент тика",
     136453: "Execute даёт 5 дополнительной ярости до Recklessness и на 4 с усиливает каждый попавший в окно удар Rampage на 10%",
     137472: "Rend от Whirlwind и с Crashing Thunder от Thunder Clap и Thunder Blast. При наличии источника только без ручных кулдаунов и Imminent Demise",
@@ -140,7 +140,7 @@ COMMON = {
         "Execute основной рукой накладывает Deep Wounds (262115) на 6 с. "
         "Обновление сохраняет фазу тика и вес остатка. "
         "У Thane строка 99 списка приоритетов поднимает Execute выше обычного Raging Blow. "
-        "Без Recklessness (112281), Avatar (112285) и Imminent Demise (117385). "
+        "Без Recklessness (112281), Avatar (112285, 117402) и Imminent Demise (117385). "
         "Нужны возможные паузы между наложениями от 7 с"
     ),
 }
@@ -220,6 +220,10 @@ THANE_DAMAGE = {
         "бонусную часть крита на 1,10. Вклад входит в lightning_dps"
     ),
 }
+STORM_WITHOUT_THUNDER = (
+    "В режиме Avatar of the Storm (117402) без ручного Avatar (112285), Thunder Clap (112205) "
+    "и Thunder Blast (117382) не влияет на DPS. "
+)
 THANE = {
     **{
         entry: "Требует Lightning Strikes (117400). " + text
@@ -233,21 +237,28 @@ THANE = {
         "Кровотечение 113344 не усиливается. Частоты в power_procs_per_s и power_consumed_per_s"
     ),
     117402: (
-        "В этой модели нужны ручной Avatar (112285), Thunder Clap (112205), "
-        "Lightning Strikes (117400) и Thunder Blast (117382). Ручная активация "
-        "выдаёт 2 заряда, обновляет их срок и сбрасывает общий кулдаун. Вне Avatar "
-        "каждая молния с вероятностью 10% даёт 4 с без зарядов и сброса. Обе молнии "
-        "Flashing Skies проверяются до включения бафа. Срабатывания в avatar_procs_per_s"
+        "Требует Lightning Strikes (117400). Вне Avatar каждая молния с вероятностью 10% "
+        "даёт Avatar на 4 с без зарядов и сброса кулдауна. Молнии не продлевают активный баф. "
+        "Гибрид поддерживает этот прок без ручного Avatar (112285), Thunder Clap (112205) "
+        "и Thunder Blast (117382). При выборе всех трёх ручная активация выдаёт 2 заряда, "
+        "обновляет их срок и сбрасывает общий кулдаун. Обе молнии Flashing Skies проверяются "
+        "до включения бафа. Гибрид учитывает совместное действие Storm Surge (136070), "
+        "Capacitance (136068) и Burst of Power (117404) при ручном Avatar. "
+        "Сочетание с Recklessness (112281) в гибриде не поддерживается. "
+        "Частота срабатываний в avatar_procs_per_s для аналитического расчёта "
+        "и storm_procs_per_s для гибрида"
     ),
     136068: (
-        "Требует Lightning Strikes (117400), Thunder Clap (112205), Thunder Blast (117382) "
-        "и ручной Avatar (112285). Каждый Thunder Blast при действующем Avatar продлевает "
+        STORM_WITHOUT_THUNDER
+        + "Для продления нужны Lightning Strikes (117400), Thunder Clap, Thunder Blast "
+        "и ручной Avatar. Каждый Thunder Blast при действующем Avatar продлевает "
         "его на 2 с независимо от числа молний. Учитывается последующее изменение приоритета "
         "и восстановления со Storm Surge (136070). Число продлений в avatar_extensions_per_s. "
         "Без Avatar of the Storm перенос за 90 с не поддерживается"
     ),
     136070: (
-        "Требует Lightning Strikes (117400), Thunder Clap (112205) и Avatar (112285). "
+        STORM_WITHOUT_THUNDER
+        + "Для усиления нужны Lightning Strikes (117400), Thunder Clap и ручной Avatar. "
         "Под Avatar прямой урон Thunder Clap и Thunder Blast увеличен на 50%, "
         "скорость восстановления их общего кулдауна удвоена. На границах сохраняется "
         "прогресс. Доля задержки до ближайшей точки сетки при простое в thunder_wait_rounding"

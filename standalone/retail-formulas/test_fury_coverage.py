@@ -273,8 +273,24 @@ class Inventory(unittest.TestCase):
             (storm["spell"], storm["rotation_admission"]), (437134, "thane")
         )
         self.assertFalse(storm["rotation_reward"])
-        for token in ("112285", "112205", "117382", "117400", "avatar_procs_per_s"):
+        for token in (
+            "112285",
+            "112205",
+            "117382",
+            "117400",
+            "112281",
+            "136070",
+            "136068",
+            "117404",
+            "avatar_procs_per_s",
+            "storm_procs_per_s",
+        ):
             self.assertIn(token, storm["rotation_scope"])
+        for row in (storm, capacitance, surge):
+            self.assertIn("без ручного Avatar", row["rotation_scope"])
+        for row in (capacitance, surge):
+            self.assertIn("117402", row["rotation_scope"])
+            self.assertIn("не влияет на DPS", row["rotation_scope"])
         power = by_entry[117404]
         self.assertEqual(
             (power["spell"], power["rotation_admission"]), (437118, "thane")
@@ -515,7 +531,7 @@ class Inventory(unittest.TestCase):
                 134032,
             }
             for p, expected in [
-                ("Elkardia", {112281, 136451, 117402, 136068, 136070}),
+                ("Elkardia", {112281, 136451}),
                 ("MID1", mid),
                 ("MID2", mid),
             ]:
@@ -560,6 +576,17 @@ fn main() {
     }
     for branch in [Branch::Slayer, Branch::Thane] {
         Priority::prepare(branch).unwrap(); // compiles both single and multi-target lists
+    }
+    // Both supported Storm configurations pass the talent guard. The
+    // individual prerequisite probes below still cover partial manual builds.
+    for entries in [
+        &[117400, 117402][..],
+        &[117400, 117402, 136068, 136070, 117404],
+        &[117400, 117402, 136068, 136070, 117404, 112285, 112205, 117382],
+    ] {
+        let selected: Vec<_> = entries.iter().map(|&id| (id, 1)).collect();
+        let fury = Fury::new(&selected).unwrap();
+        assert_eq!(fury.unsupported_rotation_talents(Branch::Thane).next(), None, "{entries:?}");
     }
     let weapon = Weapon { min: 300., max: 420., speed: 3.6, dps: 100. };
     let gear = ItemStats { armor: 2000., ..Default::default() };
