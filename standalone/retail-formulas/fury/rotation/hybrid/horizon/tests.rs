@@ -364,3 +364,49 @@ fn the_delay_is_one_conditional_input_for_the_whole_horizon() {
     assert!(serial.0[0].standard_error > 0.);
     assert!((serial.0[0].dps - exact.dps).abs() < 5. * serial.0[0].standard_error);
 }
+
+#[test]
+fn a_noisy_pair_gets_two_new_means_and_cannot_exceed_its_ceiling() {
+    use super::super::{Precision, Stream};
+    let m = variants(
+        &[&[], &[112301], &[136069], &[112268]],
+        Some(Pull::default()),
+    );
+    let us = 7_000_000;
+    // With only two pilot groups, a low-rate proc can be completely
+    // absent. An artificially strict target exercises the hard ceiling.
+    let plan = Precision {
+        target_se_pp: 0.0001,
+        min_batches: 32,
+        max_batches: 64,
+    };
+    let seed = 375;
+    let pilot = 2;
+    let initial = Horizon::compare_adaptive(&m, us, seed, pilot, plan, 2).unwrap();
+    let result = Horizon::compare_checked(&m, us, seed, pilot, plan, 0.0002, 3).unwrap();
+    let retry = Stream::following_seed(seed, pilot + plan.max_batches, plan.max_batches).unwrap();
+    assert!(
+        result.seeds.contains(&retry),
+        "{:?} {:?}",
+        initial.pilot_gains,
+        initial.gains
+    );
+    assert!(!result.met);
+    assert_eq!(initial.estimates[0], result.estimates[0]);
+    for (i, &s) in result.seeds.iter().enumerate().skip(1) {
+        if initial.counts[i] == plan.max_batches || initial.gains[i - 1].standard_error_pp <= 0.0002
+        {
+            assert_eq!(s, initial.seed);
+            assert_eq!(result.gains[i - 1], initial.gains[i - 1]);
+        } else {
+            assert_eq!(s, retry);
+            assert_eq!(result.counts[i], plan.max_batches);
+        }
+        let (rows, gains) = Horizon::compare(&m, us, s, result.counts[i], 1).unwrap();
+        assert_eq!(result.references[i - 1], rows[0].dps);
+        assert_eq!(result.estimates[i], rows[i]);
+        assert_eq!(result.gains[i - 1], gains[i - 1]);
+    }
+    assert!(Horizon::compare_checked(&m, us, seed, pilot, plan, f64::NAN, 1).is_err());
+    assert!(Horizon::compare_checked(&m, us, seed, pilot, plan, 0., 1).is_err());
+}

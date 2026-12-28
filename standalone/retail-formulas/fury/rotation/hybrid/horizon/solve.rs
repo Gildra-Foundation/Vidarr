@@ -97,12 +97,15 @@ impl Cursor {
     }
 }
 
-/// Each gain compares a candidate to the baseline on the same prefix
-/// of independent groups. The baseline forecast uses the longest prefix.
+/// The display baseline uses the longest initial confirmation prefix.
+/// Each gain has a matching reference, including any independent retry.
 #[derive(Debug)]
 pub struct Assessment {
     pub pilot_gains: Vec<Gain>,
+    /// First confirmation seed, also used by the display baseline.
     pub seed: u64,
+    /// Actual confirmation seed for each estimate and its paired reference.
+    pub seeds: Vec<u64>,
     pub counts: Vec<usize>,
     pub estimates: Vec<Forecast>,
     pub references: Vec<f64>,
@@ -117,6 +120,58 @@ struct Results {
 }
 
 impl Horizon {
+    /// One independent replacement for each paired gain above the
+    /// requested uncertainty. The tighter planning target sizes the new
+    /// draws. Never pool a failed estimate with its replacement. All
+    /// retries share a new baseline, leaving the display scale untouched.
+    pub fn compare_checked(
+        models: &[Self],
+        duration_us: u64,
+        seed: u64,
+        pilot: usize,
+        plan: super::super::Precision,
+        acceptance_pp: f64,
+        workers: usize,
+    ) -> Result<Assessment, Failure> {
+        if !acceptance_pp.is_finite() || acceptance_pp < plan.target_se_pp {
+            return Err(Error::Stats.into());
+        }
+        let mut result = Self::compare_adaptive(models, duration_us, seed, pilot, plan, workers)?;
+        let mut indices = vec![0];
+        let mut counts = vec![0];
+        for (i, g) in result.gains.iter().enumerate() {
+            if g.standard_error_pp > acceptance_pp && result.counts[i + 1] < plan.max_batches {
+                let n = plan.size(result.counts[i + 1], g.standard_error_pp);
+                counts[0] = counts[0].max(n);
+                counts.push(n);
+                indices.push(i + 1);
+            }
+        }
+        if indices.len() > 1 {
+            let reserved = pilot.checked_add(plan.max_batches).ok_or(Error::Overflow)?;
+            let retry = Stream::following_seed(seed, reserved, counts[0]).ok_or(Error::Stats)?;
+            let rows = Self::reduce(
+                indices.iter().map(|&i| &models[i]),
+                duration_us,
+                retry,
+                &counts,
+                workers,
+            )?;
+            for (j, &i) in indices.iter().enumerate().skip(1) {
+                result.seeds[i] = retry;
+                result.counts[i] = counts[j];
+                result.references[i - 1] = rows.references[j - 1];
+                result.estimates[i] = rows.estimates[j];
+                result.gains[i - 1] = rows.gains[j - 1];
+            }
+        }
+        result.met = result
+            .gains
+            .iter()
+            .all(|g| g.standard_error_pp <= acceptance_pp);
+        Ok(result)
+    }
+
     /// Choose a separate budget for each comparison. Discard all pilot
     /// observations before estimating a single gain. A shortfall remains
     /// explicit even at the configured ceiling.
@@ -143,13 +198,14 @@ impl Horizon {
             estimates,
             references,
             gains,
-        } = Self::reduce(models, duration_us, next, &counts, workers)?;
+        } = Self::reduce(models.iter(), duration_us, next, &counts, workers)?;
         let met = gains
             .iter()
             .all(|g| g.standard_error_pp <= goal.target_se_pp);
         Ok(Assessment {
             pilot_gains,
             seed: next,
+            seeds: vec![next; models.len()],
             counts,
             estimates,
             references,
@@ -300,7 +356,7 @@ impl Horizon {
         workers: usize,
     ) -> Result<(Vec<Forecast>, Vec<Gain>), Failure> {
         let r = Self::reduce(
-            models,
+            models.iter(),
             duration_us,
             seed,
             &vec![groups; models.len()],
@@ -309,15 +365,15 @@ impl Horizon {
         Ok((r.estimates, r.gains))
     }
 
-    fn reduce(
-        models: &[Self],
+    fn reduce<'a>(
+        models: impl ExactSizeIterator<Item = &'a Self>,
         duration_us: u64,
         seed: u64,
         counts: &[usize],
         workers: usize,
     ) -> Result<Results, Failure> {
         let workers = NonZeroUsize::new(workers).ok_or(Error::Stats)?;
-        if models.is_empty()
+        if counts.is_empty()
             || counts.len() != models.len()
             || counts[0] > u32::MAX as usize
             || counts.iter().any(|&n| n < 2 || n > counts[0])
@@ -326,7 +382,7 @@ impl Horizon {
         }
         let mut laws: Vec<Law<'_>> = Vec::new();
         let mut by_key = BTreeMap::new();
-        for (i, model) in models.iter().enumerate() {
+        for (i, model) in models.enumerate() {
             model.clock(duration_us)?;
             let &mut j = by_key.entry(&model.phases[0].key).or_insert(laws.len());
             if let Some(law) = laws.get_mut(j) {
@@ -370,13 +426,13 @@ impl Horizon {
         };
         let clock = Health::new(duration_us)?;
         let time = duration_us as f64 / 1e6;
-        let mut rows = vec![Reward::default(); models.len()];
-        let mut variance = vec![0.; models.len()];
-        let mut pairs: Vec<_> = (1..models.len())
+        let mut rows = vec![Reward::default(); counts.len()];
+        let mut variance = vec![0.; counts.len()];
+        let mut pairs: Vec<_> = (1..counts.len())
             .map(|_| paired::Pairs::default())
             .collect();
         let mut base = 0.;
-        let mut references = vec![0.; models.len() - 1];
+        let mut references = vec![0.; counts.len() - 1];
         markov::parallel::ordered(
             jobs,
             workers,
