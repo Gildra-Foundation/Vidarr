@@ -98,6 +98,27 @@ impl Fury {
     }
 }
 
+impl super::rotation::hybrid::Candidate<'_> {
+    /// All rows must use the same build and external conditions for scores
+    /// to be comparable. Gear may vary, including both weapons. No RNG,
+    /// horizon, measured action frequencies or external weights are needed.
+    pub fn static_priorities(inputs: &[Self], workers: usize) -> Result<Vec<f64>, Failure> {
+        let n = std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?;
+        let mut scores = Vec::with_capacity(inputs.len());
+        crate::markov::parallel::ordered(
+            inputs.len(),
+            n,
+            |i| {
+                let c = inputs[i];
+                c.build
+                    .static_priority(c.race, c.items, c.full_plate, c.weapons)
+            },
+            |_, score| scores.push(score),
+        )?;
+        Ok(scores)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
