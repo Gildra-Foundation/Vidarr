@@ -119,6 +119,8 @@ class Inventory(unittest.TestCase):
                 if r["rotation_lists"]
             },
             {
+                "recklessness": "slayer thane",
+                "avatar": "thane",
                 "bloodthirst": "slayer thane",
                 "execute": "slayer thane",
                 "raging_blow": "slayer thane",
@@ -128,28 +130,49 @@ class Inventory(unittest.TestCase):
             },
         )
         self.assertEqual(
-            sum(len(r["rotation_action_lines"].split()) for r in priority), 24
+            sum(len(r["rotation_action_lines"].split()) for r in priority), 27
         )
+        # 52 requires both Recklessness and Sudden Death. The individual
+        # buffs are supported but their joint state is not.
         self.assertEqual(
-            actions["rampage"]["rotation_inactive_buff_lines"], "49 50 53 92"
+            {
+                a: r["rotation_inactive_buff_lines"]
+                for a, r in actions.items()
+                if r["rotation_inactive_buff_lines"]
+            },
+            {"execute": "52"},
         )
-        self.assertEqual(actions["thunder_clap"]["rotation_inactive_buff_lines"], "102")
-        # 52 still requires Recklessness. The Sudden Death guard on 61 is
-        # supported, though the unconditional Execute on 60 comes first.
-        self.assertEqual(actions["execute"]["rotation_inactive_buff_lines"], "52 56")
         self.assertEqual(
             actions["execute"]["rotation_action_lines"], "52 56 60 61 63 99 103"
         )
-        for key in ("thunder_blast", "recklessness"):
+        for key in ("thunder_blast", "recklessness", "avatar"):
             self.assertEqual(actions[key]["apl_priority_evaluated"], "yes")
             self.assertFalse(actions[key]["rotation_reward"])
         self.assertEqual(actions["auto_attack"]["apl_priority_evaluated"], "no")
         self.assertEqual(actions["auto_attack"]["rotation_reward"], "weapon_dps")
 
+    def test_instant_cooldowns_only_modify_existing_sources(self):
+        by_entry = {r["entry"]: r for r in self.talents}
+        for entry, spell, action, branches, lines in (
+            (112281, 1719, "recklessness", "slayer thane", "47 85"),
+            (112285, 107574, "avatar", "thane", "86"),
+        ):
+            row, command = by_entry[entry], self.commands[action]
+            self.assertEqual((row["spell"], command["spell"]), (spell, spell))
+            self.assertFalse(row["two_strikes_accepts"])
+            self.assertEqual(row["rotation_admission"], branches)
+            self.assertEqual(command["rotation_lists"], branches)
+            self.assertEqual(command["rotation_action_lines"], lines)
+            self.assertFalse(row["rotation_reward"])
+            for restricted in (117411, 112301, 134032, 119139):
+                self.assertIn(str(restricted), row["rotation_scope"])
+        for entry in (134032, 119139):
+            self.assertFalse(by_entry[entry]["rotation_admission"])
+
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 44)
-        self.assertEqual(len({r["entry"] for r in admitted}), 36)
+        self.assertEqual(len(admitted), 46)
+        self.assertEqual(len({r["entry"] for r in admitted}), 38)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -278,6 +301,19 @@ fn main() {
             let expected = if v[3+i] == 1 { Failure::Formula(Error::Entry) }
                            else { Failure::UnsupportedTalent(id) };
             assert_eq!(check(&selected), expected, "{branch:?} {id}/{rank}");
+            if matches!(id, 112281 | 112285) && v[3+i] == 1 {
+                for other in [112301, 117411] {
+                    if branch == Branch::Thane && other == 117411 {
+                        continue; // Slayer's Dominance is already excluded on Thane.
+                    }
+                    assert_eq!(check(&[(id, rank), (other, 1)]), Failure::UnsupportedTalent(id),
+                               "{branch:?} {id}/{rank} with {other}");
+                }
+                if id == 112285 {
+                    // Both instant buffs may be selected together on Thane.
+                    assert_eq!(check(&[(112281, 1), (112285, 1)]), expected);
+                }
+            }
         }
         let rates = |r| {
             let mut talents = match id {

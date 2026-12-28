@@ -52,6 +52,11 @@ STRIKES = {
 # Static review of Fury::rotation and its component formulas. Distinguish
 # inputs rejected by its guard from effects active only in a specific state.
 # The separate two-strike control accepts Wild Strikes, this model does not.
+COOLDOWN_SCOPE = (
+    "Восстановление 90 с, без глобального кулдауна. "
+    "Без Slayer’s Dominance (117411), Sudden Death (112301), "
+    "Anger Management (134032) и Reckless Abandon (119139)"
+)
 COMMON = {
     **{entry: text for entry, text in CONTROL.items() if entry != 112224},
     112182: "При выборе стойки множитель урона автоатак",
@@ -65,6 +70,11 @@ COMMON = {
     112276: "Восстановление зарядов и усиление Raging Blow после Rampage",
     112277: "Обязательная атака. Расход ярости и Enrage",
     112279: "Порог здоровья Execute и время восстановления",
+    112281: (
+        "На 12 с повышает шанс крита затронутых способностей на 20 п.п. "
+        "и генерацию ярости на 50%. Возвраты и ярость от Thorim’s Might не усиливаются. "
+        + COOLDOWN_SCOPE
+    ),
     112298: "В Slayer дополнительная ярость Whirlwind по одной цели. Урон по соседним целям не связан",
     112300: "Обнуляет стоимость Execute и даёт ярость",
     112301: (
@@ -98,6 +108,10 @@ SLAYER = {
 }
 THANE = {
     112205: "Thunder Clap по одной цели при наличии ярости и готовности",
+    112285: (
+        "На 20 с усиливает урон атак и автоатак на 20%. "
+        "При наличии Lightning Strikes умножает шанс молнии на 1,3. " + COOLDOWN_SCOPE
+    ),
     117400: "Lightning Strike от Raging Blow, Execute и доступного Thunder Clap",
     117413: "С Lightning Strikes меняет затраты, приток ярости и урон Thunder Clap",
     117389: "С Lightning Strikes меняет шанс молнии",
@@ -105,9 +119,11 @@ THANE = {
 }
 ROTATION = COMMON | SLAYER | THANE
 PRIORITY_LISTS = ("slayer", "slayer_aoe", "thane", "thane_aoe")
-# Model::choose supplies legality only for these six actions. The priority
-# list itself selects the subset occurring on each single-target branch.
+# The priority list selects the subset on each single-target branch.
+# The two instant buffs modify attacks without a direct damage reward.
 CASTS = {
+    "recklessness": "",
+    "avatar": "",
     "bloodthirst": "bloodthirst_dps",
     "execute": "execute_dps",
     "raging_blow": "raging_blow_dps",
@@ -209,15 +225,13 @@ def action_rows(groups, spells, talents):
             key for key in lists if key in ("slayer", "thane") and action in CASTS
         ]
         selected = [r for r in bound if r["list"] in single]
-        # Avatar and Recklessness are unavailable. Sudden Death is supplied
-        # by the state law, even on a line shadowed by a previous command.
-        # Mark their required positive guards, without trying to infer the
-        # reachability of other rows from a name or from the priority order.
+        # Neither instant cooldown can currently coexist with Sudden Death.
+        # Mark incompatible positive guards in this snapshot, independently
+        # of whether an earlier APL rule shadows the command.
         blocked = [
             r["line"]
             for r in selected
-            if "|" not in r["options"]
-            and re.match(r"^if=buff\.(avatar|recklessness)\.up(?:&|$)", r["options"])
+            if r["options"] == "if=buff.recklessness.up&buff.sudden_death.up"
         ]
         yield dict(
             action=action,
@@ -240,12 +254,15 @@ def action_rows(groups, spells, talents):
             ),
             rotation_note={
                 "auto_attack": "Обе руки отдельно от выбора действия",
+                "recklessness": "До атаки в обеих ветках. При одновременной готовности применяется до Avatar",
+                "avatar": "У Thane до атаки. В одноцелевом списке Slayer ручного применения нет",
                 "berserker_stance": "Фиксируется талантом. Переключение стойки не моделируется",
                 "thunder_clap": "Требует таланта Thunder Clap",
                 "execute": (
                     "Фиксированное здоровье до 20% включительно, с Massacre до 35%, "
                     "с Sudden Death при любом здоровье. В модели Fury Sudden Death сохраняет "
                     "стоимость 20–40 ярости без Improved Execute. У Slayer учтён Executioner. "
+                    "Строка 52 требует несовместимых в модели Recklessness и Sudden Death. "
                     "Строки 61 и 63 следуют за безусловной 60. Строка 99 требует недоступный Deep Wounds"
                 ),
             }.get(
