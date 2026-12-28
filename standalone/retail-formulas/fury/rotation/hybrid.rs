@@ -4,6 +4,8 @@
 //! is integrated before the draw. No external simulator or saved rates.
 mod paired;
 mod reuse;
+mod rolling;
+mod wounds;
 pub use paired::Gain;
 
 use super::{
@@ -31,6 +33,10 @@ pub struct Estimate {
     pub dps: f64,
     /// Sampling error across independent batches, excluding model bias.
     pub standard_error: f64,
+    pub wounds_standard_error: f64,
+    pub execute_standard_error: f64,
+    pub rampage_standard_error: f64,
+    pub raging_blow_standard_error: f64,
     pub lightning_dps: f64,
     pub avatar_uptime: f64,
     pub power_procs_per_second: f64,
@@ -43,14 +49,25 @@ pub struct Estimate {
     pub refunded: f64,
     pub spent: f64,
     pub wasted: f64,
+    pub execute_per_second: f64,
+    pub raging_blow_per_second: f64,
+    pub rampage_per_second: f64,
+    pub wounds_dps: f64,
+    pub wounds_ticks_per_second: f64,
+    pub wounds_effective_ticks_per_second: f64,
+    pub wounds_uptime: f64,
+    /// Closing minus opening pending tick weight, per measured second.
+    pub wounds_carry_per_second: f64,
     /// Joint draws used, including warmup. Shared draws count for each recipient.
     pub steps: u64,
 }
 
-const OUTPUTS: usize = 13;
+const IMMEDIATE: usize = 13;
+const OUTPUTS: usize = IMMEDIATE + wounds::N;
+type Immediate = [f64; IMMEDIATE];
 type Values = [f64; OUTPUTS];
 
-fn rewards(r: &[f64; TERMS]) -> Values {
+fn rewards(r: &[f64; TERMS]) -> Immediate {
     let v = |index: Reward| r[index as usize];
     let damage = v(Reward::WeaponDps)
         + v(Reward::BloodthirstDps)
@@ -84,7 +101,7 @@ fn rewards(r: &[f64; TERMS]) -> Values {
 struct Draw {
     mass: f64,
     next: Option<State>,
-    expected: Values,
+    expected: Immediate,
 }
 
 impl Draw {
@@ -108,7 +125,7 @@ impl Draw {
         }
     }
 
-    fn finish(self) -> Result<(State, Values), Failure> {
+    fn finish(self) -> Result<(State, Immediate), Failure> {
         if !self.mass.is_finite()
             || (self.mass - 1.).abs() > 1e-10
             || self.expected.iter().any(|x| !x.is_finite())
@@ -126,19 +143,21 @@ struct Groups {
     n: f64,
     total: Values,
     time: f64,
-    dd: f64,
-    dt: f64,
+    dd: Values,
+    dt: Values,
     tt: f64,
 }
 
 impl Groups {
     fn add(&mut self, total: Values, time: f64) {
         if self.n > 0. {
-            let d = total[0] - self.total[0] / self.n;
             let t = time - self.time / self.n;
             let w = self.n / (self.n + 1.);
-            self.dd += w * d * d;
-            self.dt += w * d * t;
+            for (i, &sample) in total.iter().enumerate() {
+                let d = sample - self.total[i] / self.n;
+                self.dd[i] += w * d * d;
+                self.dt[i] += w * d * t;
+            }
             self.tt += w * t * t;
         }
         for (sum, x) in self.total.iter_mut().zip(total) {
@@ -148,18 +167,18 @@ impl Groups {
         self.n += 1.;
     }
 
-    fn rates(&self) -> Result<(Values, f64), Failure> {
-        let rates = self.total.map(|v| v / self.time);
-        let dps = rates[0];
-        let residual = self.dd - 2. * dps * self.dt + dps * dps * self.tt;
-        let se = (residual.max(0.) * self.n / (self.n - 1.)).sqrt() / self.time;
-        if self.n < 2.
-            || self.time <= 0.
-            || !residual.is_finite()
-            || !se.is_finite()
-            || rates.iter().any(|v| !v.is_finite())
-        {
+    fn rates(&self) -> Result<(Values, Values), Failure> {
+        if self.n < 2. || self.time <= 0. || !self.time.is_finite() {
             return Err(markov::Error::NonFiniteRate.into());
+        }
+        let rates = self.total.map(|v| v / self.time);
+        let mut se = [0.; OUTPUTS];
+        for (i, &rate) in rates.iter().enumerate() {
+            let residual = self.dd[i] - 2. * rate * self.dt[i] + rate * rate * self.tt;
+            se[i] = (residual.max(0.) * self.n / (self.n - 1.)).sqrt() / self.time;
+            if !residual.is_finite() || !se[i].is_finite() || !rate.is_finite() {
+                return Err(markov::Error::NonFiniteRate.into());
+            }
         }
         Ok((rates, se))
     }
@@ -189,7 +208,12 @@ impl Storm {
         Ok(s)
     }
 
-    fn draw(&self, s: State, u: f64) -> Result<(State, Values, u64, f64), Failure> {
+    fn draw(
+        &self,
+        s: State,
+        u: f64,
+        path: &mut wounds::Path,
+    ) -> Result<(State, Immediate, u64, f64), Failure> {
         let (model, expiry, storm) = self.phases.at(s);
         let mut draw = Draw::default();
         let delta = model.visit_expiring(
@@ -197,7 +221,16 @@ impl Storm {
             None,
             expiry,
             Some(storm),
-            |_, _, _| Ok(()),
+            |action, delta, effects| {
+                path.observe(
+                    model,
+                    s,
+                    action,
+                    delta,
+                    effects,
+                    self.phases.wounds.as_ref(),
+                )
+            },
             |next, p, _, r| draw.add(u, next, p, r),
         )?;
         let ticks = 3 * delta / model.strikes.gcd_ms;
@@ -243,11 +276,16 @@ impl Storm {
         let mut state = State::default();
         let mut total = [0.; OUTPUTS];
         let mut time = 0.;
+        let mut path = wounds::Path::default();
         for period in 0..rounds {
+            if period == warmup {
+                path.start();
+            }
             state = self.activate(state)?;
             let mut degree = 0;
             while degree < self.period {
-                let (next, expected, ticks, seconds) = self.draw(state, rng.uniform())?;
+                let (next, expected, ticks, seconds) =
+                    self.draw(state, rng.uniform(), &mut path)?;
                 if period >= warmup {
                     for (s, x) in total.iter_mut().zip(expected) {
                         *s += x;
@@ -259,6 +297,9 @@ impl Storm {
                 steps += 1;
             }
         }
+        let extra = path.totals(self.phases.wounds.as_ref())?;
+        total[0] += extra[3];
+        total[IMMEDIATE..].copy_from_slice(&extra);
         Ok((total, time, steps))
     }
 
@@ -343,15 +384,19 @@ impl Storm {
     }
 
     fn finish(groups: Groups, steps: u64) -> Result<Estimate, Failure> {
-        let (mean, standard_error) = groups.rates()?;
-        let [dps, lightning_dps, avatar_uptime, power_procs_per_second, storm_procs_per_second, generated, refunded, spent, wasted, extensions_per_second, blast_per_second, clap_per_second, lightning_per_second] =
+        let (mean, se) = groups.rates()?;
+        let [dps, lightning_dps, avatar_uptime, power_procs_per_second, storm_procs_per_second, generated, refunded, spent, wasted, extensions_per_second, blast_per_second, clap_per_second, lightning_per_second, execute_per_second, raging_blow_per_second, rampage_per_second, wounds_dps, wounds_ticks_per_second, wounds_effective_ticks_per_second, wounds_uptime, wounds_carry_per_second] =
             mean;
         if !(0. ..=1.).contains(&avatar_uptime) {
             return Err(markov::Error::NonFiniteRate.into());
         }
         Ok(Estimate {
             dps,
-            standard_error,
+            standard_error: se[0],
+            execute_standard_error: se[IMMEDIATE],
+            raging_blow_standard_error: se[IMMEDIATE + 1],
+            rampage_standard_error: se[IMMEDIATE + 2],
+            wounds_standard_error: se[IMMEDIATE + 3],
             lightning_dps,
             avatar_uptime,
             power_procs_per_second,
@@ -364,6 +409,14 @@ impl Storm {
             blast_per_second,
             clap_per_second,
             lightning_per_second,
+            execute_per_second,
+            raging_blow_per_second,
+            rampage_per_second,
+            wounds_dps,
+            wounds_ticks_per_second,
+            wounds_effective_ticks_per_second,
+            wounds_uptime,
+            wounds_carry_per_second,
             steps,
         })
     }
@@ -371,8 +424,8 @@ impl Storm {
 
 impl Fury {
     /// Opt-in hybrid estimate for one stationary Mountain Thane phase.
-    /// This estimator covers at most one manual cooldown and no periodic
-    /// damage. Unsupported feedback is never silently discarded.
+    /// Supports Deep Wounds in the triggered-only branch. Manual Avatar
+    /// still excludes periodic effects.
     pub fn hybrid_storm(
         &self,
         race: &str,
@@ -410,10 +463,10 @@ impl Fury {
         )?;
         let background = self.rotation_modes(Branch::Thane).background_storm;
         for id in [
-            112281, 119139, 136451, 112271, 118833, 117385, 134032, 137002, 137003, 137004,
+            112281, 119139, 112271, 118833, 117385, 134032, 137002, 137003, 137004,
         ]
         .into_iter()
-        .chain([137472, 112301].into_iter().filter(|_| !background))
+        .chain([136451, 137472, 112301].into_iter().filter(|_| !background))
         {
             if self.entry(id).is_some() {
                 return Err(Failure::UnsupportedTalent(id));
@@ -517,11 +570,11 @@ mod tests {
         groups.add([50.; OUTPUTS], 3.);
         let (rates, se) = groups.rates().unwrap();
         assert_eq!(rates, [15.; OUTPUTS]);
-        assert_eq!(se, 2.5);
+        assert_eq!(se, [2.5; OUTPUTS]);
         let mut fixed = Groups::default();
         for t in [1., 3., 5.] {
             fixed.add([20. * t; OUTPUTS], t);
         }
-        assert_eq!(fixed.rates().unwrap(), ([20.; OUTPUTS], 0.));
+        assert_eq!(fixed.rates().unwrap(), ([20.; OUTPUTS], [0.; OUTPUTS]));
     }
 }

@@ -6,7 +6,10 @@ use retail_formulas::{
         analytical::Failure,
         equipped::ItemStats,
         priority::Branch,
-        rotation::{Grid, RotationRates, Target},
+        rotation::{
+            hybrid::{Budget, Storm},
+            Grid, RotationRates, Target,
+        },
         Fury,
     },
     stock::Weapon,
@@ -18,7 +21,7 @@ fn solve(talents: &[u32]) -> Result<RotationRates, Failure> {
     solve_phase(talents, 100.)
 }
 
-fn solve_phase(talents: &[u32], health_pct: f64) -> Result<RotationRates, Failure> {
+fn setup(talents: &[u32], health_pct: f64) -> Result<(Fury, ItemStats, Weapon, Target), Failure> {
     let mut entries = vec![(112261, 1), (112265, 1), (112277, 1)];
     entries.extend(talents.iter().map(|&id| (id, 1)));
     let item = ItemStats {
@@ -31,18 +34,119 @@ fn solve_phase(talents: &[u32], health_pct: f64) -> Result<RotationRates, Failur
         speed: 3.6,
         dps: 100.,
     };
-    Fury::new(&entries)?.rotation(
-        Branch::Thane,
-        "pandaren",
-        &[item],
-        false,
-        [&weapon, &weapon],
+    Ok((
+        Fury::new(&entries)?,
+        item,
+        weapon,
         Target {
             armor: Armor::RAID_90,
             health_pct,
         },
+    ))
+}
+
+fn solve_phase(talents: &[u32], health_pct: f64) -> Result<RotationRates, Failure> {
+    let (build, item, weapon, target) = setup(talents, health_pct)?;
+    build.rotation(
+        Branch::Thane,
+        "pandaren",
+        &[item],
+        false,
+        [&weapon; 2],
+        target,
         Grid::Five,
     )
+}
+
+fn sampled(talents: &[u32], health_pct: f64) -> Result<Storm, Failure> {
+    let (build, item, weapon, target) = setup(talents, health_pct)?;
+    build.prepare_hybrid_storm("pandaren", &[item], false, [&weapon; 2], target, Grid::Five)
+}
+
+#[test]
+fn the_clock_crosses_the_warmup_cut_and_changes_only_tick_damage_for_bloodborne() {
+    let builds = [
+        vec![117400, 117402, 117404],
+        vec![117400, 117402, 117404, 136451],
+        vec![117400, 117402, 117404, 136451, 112270],
+    ];
+    let budget = Budget {
+        seed: 3939,
+        batches: 4,
+        warmup: 1,
+        cycles: 2,
+    };
+    let models = builds.each_ref().map(|ids| sampled(ids, 15.).unwrap());
+    let (rows, gains) = Storm::compare(&models, budget, 3).unwrap();
+    let (plain, r, buff) = (rows[0], rows[1], rows[2]);
+    assert_eq!(plain.wounds_dps, 0.);
+    assert!(r.wounds_uptime > 0. && r.wounds_uptime <= 1.);
+    assert!(r.wounds_dps > 0. && buff.wounds_dps > r.wounds_dps);
+    assert_ne!(r.wounds_carry_per_second, 0.);
+    close(
+        r.wounds_effective_ticks_per_second + r.wounds_carry_per_second,
+        6. * r.execute_per_second,
+    );
+    close(r.dps - r.wounds_dps, buff.dps - buff.wounds_dps);
+    assert_eq!(r.wounds_ticks_per_second, buff.wounds_ticks_per_second);
+    assert_eq!(r.wounds_carry_per_second, buff.wounds_carry_per_second);
+    close(gains[0].percent, 100. * (r.dps / plain.dps - 1.));
+    let idle = builds[..2]
+        .iter()
+        .map(|ids| sampled(ids, 100.).unwrap())
+        .collect::<Vec<_>>();
+    let (_, gain) = Storm::compare(&idle, budget, 2).unwrap();
+    assert_eq!(gain[0].percent, 0.);
+    assert!(gain[0].standard_error_pp < 1e-10);
+}
+
+#[test]
+#[cfg_attr(debug_assertions, ignore = "paired hybrid and rolling product")]
+fn joint_hybrid_estimates_match_the_half_second_lattice() {
+    let ids = [117400, 117402, 117404, 136451];
+    let full = solve_phase(&ids, 15.).unwrap();
+    let sample = sampled(&ids, 15.)
+        .unwrap()
+        .estimate(
+            Budget {
+                seed: 430071,
+                batches: 64,
+                warmup: 4,
+                cycles: 64,
+            },
+            4,
+        )
+        .unwrap();
+    // A very rare Rampage (about one per 470 seconds) has much
+    // higher relative sampling noise than the total DPS.
+    for (a, b, se) in [
+        (sample.dps, full.dps, sample.standard_error),
+        (
+            sample.wounds_dps,
+            full.wounds_dps,
+            sample.wounds_standard_error,
+        ),
+        (
+            sample.execute_per_second,
+            full.execute_per_second,
+            sample.execute_standard_error,
+        ),
+        (
+            sample.raging_blow_per_second,
+            full.raging_blow_per_second,
+            sample.raging_blow_standard_error,
+        ),
+        (
+            sample.rampage_per_second,
+            full.rampage_per_second,
+            sample.rampage_standard_error,
+        ),
+    ] {
+        assert!((a - b).abs() < 5. * se, "{a} vs {b}, se {se}");
+    }
+    assert!((sample.dps / full.dps - 1.).abs() < 0.01);
+    assert!((sample.wounds_dps / full.wounds_dps - 1.).abs() < 0.01);
+    assert!((sample.wounds_ticks_per_second / full.wounds_ticks_per_second - 1.).abs() < 0.01);
 }
 
 #[test]
