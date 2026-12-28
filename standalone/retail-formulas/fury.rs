@@ -175,6 +175,7 @@ pub mod whirlwind;
 mod weapon_window;
 mod charge;
 pub mod thunder;
+pub mod storm_bolt;
 pub mod burst;
 pub mod rotation;
 pub mod dominance;
