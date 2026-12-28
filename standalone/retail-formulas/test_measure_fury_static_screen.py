@@ -1,4 +1,5 @@
 import unittest
+from measure_fury_static_screen import fixed_purchases
 
 from measure_fury_static_screen import FIXTURE, US, eligible, read, thresholds, jobs
 
@@ -54,6 +55,20 @@ class StaticScreen(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 read(bad, self.carts)
+
+    def test_fixed_purchase_uses_all_pairs_but_counts_each_choice_set_once(self):
+        # The same six possible totals under two fixed lots. The equipped
+        # row and a second more expensive copy of the sixth total are inert.
+        pairs = [((100 + i, h, i + 1), i) for h in (8, 9) for i in range(6)]
+        pairs += [((200, 8, 7), 5), ((0, 0, 0), 6), ((20, 8, 0), 6)]
+        priority = {i: {"priority": 7 - i} for i in range(7)}
+        full = {i: {"gain_pct": i} for i in range(7)}
+        self.assertEqual(
+            fixed_purchases(pairs, "head", priority, full), (1, 0, 0, 6, 5, 1)
+        )
+        self.assertEqual(
+            fixed_purchases(pairs, "chest", priority, full), (0, 0, 0, 0, 0, 0)
+        )
 
     def test_tied_prices_enter_at_once_and_a_missed_winner_is_counted(self):
         carts = [(price, 0, i) for i, price in enumerate([0, 5, 5, 10, 10, 10, 11])]

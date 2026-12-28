@@ -76,7 +76,7 @@ def run(binary, folder, realm=REALM):
             print(job, stats["wall_s"], flush=True)
 
 
-def eligible(realm=REALM):
+def candidates(realm):
     """Reconstruct minimum-price representatives independently from the TSV."""
     fixture, digest, coverage, _ = MARKETS[realm]
     checked(fixture, digest)
@@ -91,16 +91,58 @@ def eligible(realm=REALM):
                 (int(r["lot"]), int(r["price_copper"]), stats)
             )
     best = {}
-    total = 0
+    pairs = []
     for (h, p, a), (c, q, b) in product(head, chest):
         if p + q > BUDGET:
             continue
-        total += 1
         key = tuple(x + y for x, y in zip(a, b, strict=True))
         cart = p + q, h, c
         best[key] = min(best.get(key, cart), cart)
-    require((len(head), len(chest), total, len(best)) == coverage, "coverage")
-    return sorted(best.values())
+        pairs.append((cart, key))
+    require((len(head), len(chest), len(pairs), len(best)) == coverage, "coverage")
+    carts = sorted(best.values())
+    indices = {cart: i for i, cart in enumerate(carts)}
+    # Retain ALL feasible pairs so a fixed purchase can use a vector
+    # whose cheapest representative on the unrestricted market differs.
+    return carts, [(cart, indices[best[key]]) for cart, key in pairs]
+
+
+def eligible(realm=REALM):
+    return candidates(realm)[0]
+
+
+def fixed_purchases(pairs, slot, priority, full):
+    """Post-hoc sensitivity only. Both slots must be bought. Hold one lot fixed."""
+    groups = {}
+    for cart, i in pairs:
+        _, head, chest = cart
+        if not (head and chest):
+            continue
+        fixed = {"head": head, "chest": chest}[slot]
+        options = groups.setdefault(fixed, {})
+        options[i] = min(options.get(i, cart), cart)
+    distinct = set()
+    for options in groups.values():
+        if len(options) > 5:
+            distinct.add(tuple(sorted(options, key=options.get)))
+    first = hit = 0
+    worst = 0
+    losses = [0.0, 0.0]
+    for ids in distinct:
+        # Stable ties use the cheapest feasible pair *with* the fixed lot.
+        ranking = sorted(ids, key=lambda i: -float(priority[i]["priority"]))
+
+        def gain(i):
+            return full[i]["gain_pct"]
+
+        winner = max(ids, key=gain)
+        rank = ranking.index(winner) + 1
+        worst = max(worst, rank)
+        first += rank == 1
+        hit += rank <= 5
+        for j, k in enumerate([1, 5]):
+            losses[j] = max(losses[j], gain(winner) - max(map(gain, ranking[:k])))
+    return len(distinct), first, hit, worst, *losses
 
 
 def read(data, carts, realm=REALM):
@@ -200,7 +242,7 @@ def thresholds(carts, priority, full):
 
 
 def check(folder, realm=REALM):
-    carts = eligible(realm)
+    carts, pairs = candidates(realm)
     curve = read((folder / "curve.tsv").read_bytes(), carts, realm)
     require(set(curve) == {"static"} and len(curve["static"]) == len(carts), "curve")
     priorities = curve["static"]
@@ -253,6 +295,13 @@ def check(folder, realm=REALM):
     print(
         "budget thresholds, hits, wins and changes", thresholds(carts, priorities, full)
     )
+    for slot in ("head", "chest"):
+        print(
+            "fixed",
+            slot,
+            "groups, wins, top five, worst rank, max loss pp at 1 and 5",
+            fixed_purchases(pairs, slot, priorities, full),
+        )
     picks = [results[f"pick{i}"] for i in range(1, 4)]
     print("verified leaders", [next(iter(r)) for r in picks])
     differences = [
