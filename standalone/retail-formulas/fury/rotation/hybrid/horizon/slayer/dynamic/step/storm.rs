@@ -37,7 +37,9 @@ impl View<'_> {
                 if x.s.storm.0 != 0 || self.law.avatar_duration == 0 {
                     return Err(Error::Entry.into());
                 }
-                x.s.storm.0 = self.law.avatar_duration;
+                self.law
+                    .thunder
+                    .extend(x, self.law.avatar_duration, self.law.timing)?;
             }
             if i & 2 != 0 {
                 // Refresh even at the cap. The cooldown is reset by a

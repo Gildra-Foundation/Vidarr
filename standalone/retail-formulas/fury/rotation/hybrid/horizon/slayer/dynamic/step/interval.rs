@@ -140,6 +140,8 @@ impl View<'_> {
                 let rest = |unhinged| {
                     r.slayer
                         + r.lightning
+                        + r.clap
+                        + r.blast
                         + r.executioner
                         + unhinged
                         + r.bladestorm
@@ -326,7 +328,10 @@ impl View<'_> {
         ] {
             *t = t.saturating_sub(dt);
         }
-        x.s.storm.0 = x.s.storm.0.saturating_sub(dt as u32);
+        if x.s.storm.0 > 0 {
+            r.avatar_time += dt as f64 / 3e6;
+        }
+        self.law.thunder.advance(x, dt);
         if x.power_left > 0 {
             x.power_left = x.power_left.saturating_sub(dt as u32);
             if x.power_left == 0 {

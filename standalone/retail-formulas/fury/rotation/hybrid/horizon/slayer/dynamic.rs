@@ -11,6 +11,7 @@ pub use poll::SlayerPoll;
 mod queue;
 mod step;
 mod timing;
+mod thunder;
 use super::super::{weights, Health, Horizon, State, Ticket};
 use super::{Action, Candidate, Error, Failure, Reward, Slayer, Storm, Terms};
 use crate::{
@@ -37,6 +38,7 @@ pub(in crate::fury::rotation::hybrid::horizon) struct Law {
     avatar_white: f64,
     avatar_duration: u32,
     power_duration: u32,
+    thunder: thunder::Rules,
     auras: auras::Rules,
     speed: haste::Rules,
     layout: impact::Layout,
@@ -56,6 +58,7 @@ struct Point {
     cold: u64,
     // Both Burst charges share a fixed expiry, independent of haste.
     power_left: u32,
+    thunder: thunder::Time,
     tail: u64,
     brutal: u32,
     fierce: u32,
@@ -227,6 +230,7 @@ impl Law {
             } else {
                 0
             },
+            thunder: thunder::Rules::new(b, &phase.phases)?,
             power_duration: u32::try_from(
                 m.power
                     .map_or(0, |p| p.duration_ms)

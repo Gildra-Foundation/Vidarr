@@ -452,6 +452,7 @@ impl Model {
             target_time_to_die,
             self.strikes.gcd_us,
             0,
+            None,
         )
     }
 
@@ -463,16 +464,21 @@ impl Model {
         target_time_to_die: f64,
         gcd_us: u64,
         blade_tolerance: u64,
+        // Actual shared cooldown and buff remainder in thirds of a μs.
+        thunder: Option<(u64, u32)>,
     ) -> Result<Option<Action>, Failure> {
         // APL 89,93 distinguish only down, under two seconds and at
         // least two seconds left. The latter is the interior of a band.
-        let avatar_remains = if !self.avatar {
+        let avatar_remains = if thunder.is_some() {
+            f64::from(s.storm.0) / 3e6
+        } else if !self.avatar {
             0.
         } else {
             expiry
                 .filter(|(m, _)| !m.avatar)
                 .map_or(2., |(_, us)| us as f64 / 1e6)
         };
+        let clap_ready = thunder.map_or_else(|| s.clap.ready(), |(t, _)| t <= blade_tolerance);
         let t = &self.strikes;
         self.policy
             .choose(
@@ -490,7 +496,10 @@ impl Model {
                     target_time_to_die,
                     avatar_remains,
                     thunder_blast_stacks: s.blast.count,
-                    thunder_blast_remains: self.blast_remains(s.blast),
+                    thunder_blast_remains: thunder.map_or_else(
+                        || self.blast_remains(s.blast),
+                        |(_, left)| f64::from(left) / 3e6,
+                    ),
                     ..Default::default()
                 },
                 |a| match a {
@@ -509,10 +518,10 @@ impl Model {
                             && self.execute.is_some_and(|e| s.rage >= e[0].minimum_cost)
                     }
                     Action::ThunderClap => {
-                        s.blast.count == 0 && s.clap.ready() && self.thunder_ready(s)
+                        s.blast.count == 0 && clap_ready && self.thunder_ready(s)
                     }
                     Action::ThunderBlast => {
-                        s.blast.count > 0 && s.clap.ready() && self.thunder_ready(s)
+                        s.blast.count > 0 && clap_ready && self.thunder_ready(s)
                     }
                     _ => false,
                 },

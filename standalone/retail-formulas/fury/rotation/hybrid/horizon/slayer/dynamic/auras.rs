@@ -85,7 +85,7 @@ impl Rules {
             };
             let mut manual = 0;
             if build.entry(112281).is_some() {
-                let cast = build.recklessness_cooldown()?;
+                let cast = build.variable_recklessness()?;
                 if cast.berserk_stacks > 0 && cast.duration_ms < ms {
                     return Err(Error::Entry);
                 }

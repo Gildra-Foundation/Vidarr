@@ -17,6 +17,14 @@ pub struct Forecast {
     pub dps: f64,
     pub standard_error: f64,
     pub lightning_dps: f64,
+    /// Variable Thane only. Direct damage excludes Lightning and Rend.
+    /// Avatar seconds include extensions and background applications.
+    pub clap_dps: f64,
+    pub blast_dps: f64,
+    pub clap_casts: f64,
+    pub blast_casts: f64,
+    pub avatar_casts: f64,
+    pub avatar_seconds: f64,
     /// Already included in DPS. Executioner is the increase on Execute.
     pub slayer_dps: f64,
     pub reap_dps: f64,
@@ -90,6 +98,12 @@ impl Reward {
         self.slayer_hits += p * r.slayer_hits;
         self.demise_grants += p * r.demise_grants;
         self.lightning += p * r.lightning;
+        self.clap += p * r.clap;
+        self.blast += p * r.blast;
+        self.claps += p * r.claps;
+        self.blasts += p * r.blasts;
+        self.avatars += p * r.avatars;
+        self.avatar_time += p * r.avatar_time;
         self.odyn += p * r.odyn;
         self.wounds += p * r.wounds;
         self.bath += p * r.bath;
@@ -135,6 +149,12 @@ impl Reward {
         if ![
             self.damage,
             self.lightning,
+            self.clap,
+            self.blast,
+            self.claps,
+            self.blasts,
+            self.avatars,
+            self.avatar_time,
             self.slayer,
             self.reap,
             self.unhinged,
@@ -169,6 +189,7 @@ impl Reward {
         ]
         .iter()
         .all(|v| v.is_finite() && *v >= 0.)
+            || self.avatar_time > seconds * n * (1. + 1e-10)
             || self.reck_time > seconds * n * (1. + 1e-10)
             || self.rend
                 + self.gushing
@@ -179,6 +200,8 @@ impl Reward {
                 + self.bolt
                 + self.executioner
                 + self.lightning
+                + self.clap
+                + self.blast
                 + self.odyn
                 + self.wounds
                 + self.bath
@@ -194,6 +217,12 @@ impl Reward {
             dps: self.damage / time,
             standard_error: se / seconds,
             lightning_dps: self.lightning / time,
+            clap_dps: self.clap / time,
+            blast_dps: self.blast / time,
+            clap_casts: self.claps / n,
+            blast_casts: self.blasts / n,
+            avatar_casts: self.avatars / n,
+            avatar_seconds: self.avatar_time / n,
             slayer_dps: self.slayer / time,
             reap_dps: self.reap / time,
             unhinged_dps: self.unhinged / time,

@@ -203,8 +203,15 @@ impl View<'_> {
     }
 
     fn anger(&self, x: &mut Point, spend: Rage) -> Result<(), Failure> {
-        if let Some(a) = self.phases(x).cast().and_then(|c| c.anger) {
-            x.cooldown = x.cooldown.saturating_sub(3 * a.reduction_us(spend)?);
+        if let Some(a) = self
+            .phases(x)
+            .cast()
+            .or(self.law.thunder.manual)
+            .and_then(|c| c.anger)
+        {
+            let dt = 3 * a.reduction_us(spend)?;
+            x.cooldown = x.cooldown.saturating_sub(dt);
+            x.thunder.avatar_cd = x.thunder.avatar_cd.saturating_sub(dt);
         }
         Ok(())
     }

@@ -76,12 +76,16 @@ impl SlayerTiming {
         recharge: u64,
     ) -> Result<(), Error> {
         if !self.whole_ms {
-            let (hands, [bt, execute, debt]) =
-                old.rescale(new, x.hands, [x.s.bt, x.s.execute, x.s.debt])?;
+            let (hands, [bt, execute, debt, clap]) = old.rescale(
+                new,
+                x.hands,
+                [x.s.bt, x.s.execute, x.s.debt, x.thunder.clap],
+            )?;
             x.hands = hands;
             x.s.bt = bt;
             x.s.execute = execute;
             x.s.debt = debt;
+            x.thunder.clap = clap;
             return Ok(());
         }
         // attack.cpp:335–352. Multiplication and division each return a
@@ -99,6 +103,7 @@ impl SlayerTiming {
             let ratio = new.attack_haste / old.attack_haste;
             let scale = |t: u64| ((t / MS) as f64 * ratio) as u64 * MS;
             x.s.bt = scale(x.s.bt);
+            x.thunder.clap = scale(x.thunder.clap);
             x.s.execute = scale(x.s.execute);
             if x.s.debt > 0 {
                 let full = self.cooldown(recharge, old);

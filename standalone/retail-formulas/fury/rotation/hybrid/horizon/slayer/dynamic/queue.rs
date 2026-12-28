@@ -24,6 +24,8 @@ impl View<'_> {
             Action::Bloodthirst | Action::Bloodbath => x.s.bt,
             Action::CrushingBlow | Action::RagingBlow => self.blow_delay(x, self.law.speed(x)),
             Action::Recklessness => x.cooldown,
+            Action::Avatar => x.thunder.avatar_cd,
+            Action::ThunderClap | Action::ThunderBlast => x.thunder.clap,
             Action::Execute => x.s.execute,
             Action::OdynsFury => u64::from(x.s.odyn),
             Action::Bladestorm => x.spin.cd,
@@ -57,6 +59,14 @@ impl View<'_> {
         }
         for t in [
             queue(x.cooldown),
+            queue(x.thunder.avatar_cd),
+            if self.model(x).thunder_ready(x.s) {
+                queue(x.thunder.clap)
+            } else {
+                0
+            },
+            u64::from(x.thunder.blast_left),
+            u64::from(x.s.storm.0),
             queue(u64::from(x.s.odyn)),
             x.hands[0],
             x.hands[1],
@@ -84,6 +94,8 @@ impl View<'_> {
         let m = self.model(x);
         match a {
             Action::CrushingBlow | Action::Bloodbath => m.replaced,
+            Action::ThunderClap => x.s.blast.count == 0 && m.thunder_ready(x.s),
+            Action::ThunderBlast => x.s.blast.count > 0 && m.thunder_ready(x.s),
             Action::RagingBlow | Action::Bloodthirst => !m.replaced,
             Action::Execute => {
                 (m.execute_health || x.sd.stacks() > 0)
@@ -130,8 +142,25 @@ impl View<'_> {
                 phase.activate(&mut x.s)?;
                 x.reck = MS * cast.duration_ms;
                 x.cooldown = MS * cast.cooldown_ms;
+                if cast.snap_induction {
+                    self.law.thunder.grant(x, 1);
+                }
                 x.auras.manual(&self.law.auras)?;
                 r.casts = 1.;
+            }
+        }
+        // Thane checks Recklessness before Avatar, both at zero GCD.
+        // A cooldown already in the queue resolves before a fresh choice.
+        let queued = queued.filter(|a| *a != Action::Avatar);
+        if queued.is_none() && x.thunder.avatar_cd <= window {
+            if let Some(cast) = self.law.thunder.manual {
+                if x.thunder.avatar_cd > 0 {
+                    x.queued = Some(Action::Avatar);
+                    return Ok((None, x.thunder.avatar_cd));
+                }
+                x.gain(self.model(x), Default::default(), cast.rage)?;
+                self.law.thunder.activate(x, cast, timing)?;
+                r.avatars = 1.;
             }
         }
         let m = self.model(x);
@@ -187,6 +216,7 @@ impl View<'_> {
                 (self.hp.length() - x.elapsed) as f64 / 3e6,
                 gcd,
                 window,
+                Some((x.thunder.clap, x.thunder.blast_left)),
             )? {
                 Some(a) => a,
                 None if self.h.slayer.is_none() => return Ok((None, self.idle(x, speed, window))),
