@@ -134,6 +134,125 @@ where
     Ok(graph.balance::<L>()?)
 }
 
+/// Constrained residual extrapolation (Anderson mixing) of the coupled
+/// balance equations. Compute coefficients from the smaller joint marginal,
+/// then apply them to both distributions. This is only a solver step; the
+/// full unmodified marginal equations determine acceptance on every pass.
+const DEPTH: usize = 6;
+struct Candidate {
+    diff: Vec<f64>,
+    x: Vec<f64>,
+    z: Vec<f64>,
+}
+
+fn weights(history: &[Candidate]) -> Option<[f64; DEPTH]> {
+    // Solve min ||sum a_i r_i||^2 with sum a_i=1. A relative diagonal
+    // regularizer keeps nearly parallel residuals from dominating.
+    let n = history.len();
+    let mut gram = [[0.; DEPTH]; DEPTH];
+    let mut trace = 0.;
+    for i in 0..n {
+        for j in 0..=i {
+            gram[i][j] = history[i]
+                .diff
+                .iter()
+                .zip(&history[j].diff)
+                .map(|(x, y)| x * y)
+                .sum();
+        }
+        trace += gram[i][i];
+    }
+    let mut a = [0.; DEPTH];
+    for i in 0..n {
+        for j in 0..=i {
+            let v = gram[i][j] - (0..j).map(|k| gram[i][k] * gram[j][k]).sum::<f64>();
+            gram[i][j] = if i == j {
+                (v + trace * 1e-12).sqrt()
+            } else {
+                v / gram[j][j]
+            };
+        }
+        a[i] = (1. - (0..i).map(|j| gram[i][j] * a[j]).sum::<f64>()) / gram[i][i];
+    }
+    for i in (0..n).rev() {
+        a[i] = (a[i] - (i + 1..n).map(|j| gram[j][i] * a[j]).sum::<f64>()) / gram[i][i];
+    }
+    let total = a.iter().sum::<f64>();
+    for v in &mut a {
+        *v /= total;
+        if !v.is_finite() || v.abs() > 32. {
+            return None;
+        }
+    }
+    Some(a)
+}
+fn accelerate(
+    history: &mut Vec<Candidate>,
+    x: &mut [f64],
+    z: &mut [f64],
+    y: &[f64],
+    next: &[f64],
+    rows: &[Row],
+    stride: usize,
+) {
+    if history.len() == DEPTH {
+        history.remove(0);
+    }
+    let diff = z.iter().zip(next).map(|(a, b)| b - a).collect();
+    let smooth = |a: &[f64], b: &[f64]| {
+        a.iter()
+            .zip(b)
+            .map(|(x, y)| 0.25 * x + 0.75 * y)
+            .collect::<Vec<_>>()
+    };
+    history.push(Candidate {
+        diff,
+        x: smooth(x, y),
+        z: smooth(z, next),
+    });
+    let Some(a) = weights(history) else {
+        x.copy_from_slice(&history.last().unwrap().x);
+        z.copy_from_slice(&history.last().unwrap().z);
+        history.clear();
+        return;
+    };
+    x.fill(0.);
+    z.fill(0.);
+    for (r, w) in history.iter().zip(a) {
+        for (out, v) in x.iter_mut().zip(&r.x) {
+            *out += w * v;
+        }
+        for (out, v) in z.iter_mut().zip(&r.z) {
+            *out += w * v;
+        }
+    }
+    // Project the extrapolated guess into the feasible region. Every
+    // transition is still present in the next residual evaluation.
+    let mut total = 0.;
+    for v in x.iter_mut() {
+        *v = v.max(0.);
+        total += *v;
+    }
+    let mut marginal = vec![0.; z.len() / stride];
+    for (r, v) in rows.iter().zip(x) {
+        *v /= total;
+        marginal[r.group as usize] += *v;
+    }
+    for (p, v) in marginal.into_iter().zip(z.chunks_exact_mut(stride)) {
+        let mut sum = 0.;
+        for w in v.iter_mut() {
+            *w = w.max(0.);
+            sum += *w;
+        }
+        if sum > 0. {
+            for w in v {
+                *w *= p / sum;
+            }
+        } else {
+            v[0] = p;
+        }
+    }
+}
 impl<G: Copy, const K: usize, const N: usize> Graph<G, K, N> {
     fn balance<const L: usize>(&self) -> Result<Projected<G, N>, Error> {
         let n = self.rows.len();
@@ -146,8 +265,11 @@ impl<G: Copy, const K: usize, const N: usize> Graph<G, K, N> {
         let mut forced = vec![0.; m];
         let mut block = vec![0.; m * m * 2];
         for (i, r) in self.rows.iter().enumerate() {
-            z[r.group as usize * stride] += x[i];
+            for t in 0..L {
+                z[r.group as usize * stride + t * K] += x[i] / L as f64;
+            }
         }
+        let mut history = Vec::new();
         for _ in 0..1024 {
             block.fill(0.);
             y.fill(0.);
@@ -237,8 +359,7 @@ impl<G: Copy, const K: usize, const N: usize> Graph<G, K, N> {
             if !residual.is_finite() {
                 break;
             }
-            std::mem::swap(&mut x, &mut y);
-            std::mem::swap(&mut z, &mut next);
+            accelerate(&mut history, &mut x, &mut z, &y, &next, &self.rows, stride);
         }
         Err(Error::NonUniqueOrIllConditioned)
     }
