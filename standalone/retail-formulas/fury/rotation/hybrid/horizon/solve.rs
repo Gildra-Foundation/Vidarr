@@ -13,6 +13,7 @@ pub struct Forecast {
     pub lightning_dps: f64,
     /// Already included in DPS. Executioner is the increase on Execute.
     pub slayer_dps: f64,
+    pub reap_dps: f64,
     pub bladestorm_dps: f64,
     pub bladestorm_casts: f64,
     pub bladestorm_ticks: f64,
@@ -49,6 +50,7 @@ impl Reward {
     fn add(&mut self, r: Self, p: f64) {
         self.damage += p * r.damage;
         self.slayer += p * r.slayer;
+        self.reap += p * r.reap;
         self.bladestorm += p * r.bladestorm;
         self.bladestorm_casts += p * r.bladestorm_casts;
         self.bladestorm_ticks += p * r.bladestorm_ticks;
@@ -104,6 +106,7 @@ impl Reward {
             self.damage,
             self.lightning,
             self.slayer,
+            self.reap,
             self.bladestorm,
             self.bladestorm_casts,
             self.bladestorm_ticks,
@@ -134,6 +137,7 @@ impl Reward {
             || self.rend
                 + self.gushing
                 + self.slayer
+                + self.reap
                 + self.bladestorm
                 + self.bolt
                 + self.executioner
@@ -152,6 +156,7 @@ impl Reward {
             standard_error: se / seconds,
             lightning_dps: self.lightning / time,
             slayer_dps: self.slayer / time,
+            reap_dps: self.reap / time,
             bladestorm_dps: self.bladestorm / time,
             bladestorm_casts: self.bladestorm_casts / n,
             bladestorm_ticks: self.bladestorm_ticks / n,

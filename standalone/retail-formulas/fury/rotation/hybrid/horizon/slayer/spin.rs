@@ -344,7 +344,11 @@ impl Slayer {
             let k = (c.tracker.count() + u8::from(split.proc)).min(5);
             w.saved = spin.cooldown.min(rules.reduction * u64::from(k));
             spin.cooldown -= w.saved;
-            spin.target.add(k * rules.grants, rules.cap, rules.lifetime);
+            // The Reap hand reads the prior debuff. Only the consumed
+            // branch gets both subsequent grants (M70:1858,4554–4563).
+            let reap = self.levels[0].reap.map_or(0, |r| r[0].add);
+            spin.target
+                .add(reap + k * rules.grants, rules.cap, rules.lifetime);
             w.granted = spin.target;
             w.granted_uptime = length.min(spin.target.left);
             w.consumed = spin.after(duration);
@@ -482,6 +486,61 @@ mod tests {
             );
             assert_eq!(w.periodic(1, 0.5), 1. + 0.005 * f64::from(k));
             assert_eq!(w.direct().1, 0.);
+        }
+    }
+
+    #[test]
+    fn only_a_consuming_execute_pays_reap_before_both_target_grants() {
+        let m = model(&build(&[112301, 117385, 117406, 117407, 117417]));
+        let law = m.slayer.as_ref().unwrap();
+        let mut c = m.initial(Rage::from_points(60.).unwrap());
+        c.spin.target = Aura {
+            left: 60_000_000,
+            stacks: 1,
+        };
+        for _ in 0..2 {
+            c.tracker = law.split(c.tracker, Action::Bloodthirst).unwrap()[1].next;
+        }
+        let [miss, hit] = law.split(c.tracker, Action::Execute).unwrap();
+        assert!(hit.delay.is_some());
+        // At opening there is no natural RPPM gap. Only the third Strike
+        // can grant a charge on this same Execute.
+        for (split, consume) in [(miss, false), (hit, true)] {
+            let mut cursor = c;
+            let mut edges = Vec::new();
+            let (r, terminal, (_, on_consume)) = m
+                .resolve(
+                    &mut cursor,
+                    m.clock(20_000_000).unwrap(),
+                    None,
+                    &mut edges,
+                    false,
+                    split,
+                )
+                .unwrap();
+            assert!(!terminal);
+            assert!(edges
+                .iter()
+                .filter(|e| e.probability > 0.)
+                .all(
+                    |e| (e.rewards[crate::fury::rotation::Reward::SuddenDeathConsumed as usize]
+                        > 0.)
+                        == consume
+                ));
+            let hit = law.levels[0].reap.unwrap()[0];
+            let base = m.phases[0].phases.up.physical;
+            assert_eq!(
+                r.reap,
+                if consume {
+                    hit.damage * base * 1.01
+                } else {
+                    0.
+                }
+            );
+            assert_eq!(cursor.spin.target.stacks, 1);
+            if consume {
+                assert_eq!(on_consume.target.stacks, 5);
+            }
         }
     }
 

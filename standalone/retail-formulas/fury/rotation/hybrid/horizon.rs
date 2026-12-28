@@ -94,6 +94,7 @@ struct Reward {
     final_rend: f64,
     final_blade: f64,
     slayer: f64,
+    reap: f64,
     bladestorm: f64,
     bladestorm_casts: f64,
     bladestorm_ticks: f64,
@@ -539,6 +540,12 @@ impl Horizon {
                             1.
                         };
                         result.executioner *= 1. + window.direct().1;
+                        if consumed > 0. {
+                            result.reap = consumed
+                                * law.reap(level, left > 0, s.enrage > 0)
+                                * model.physical
+                                * (1. + window.direct().1);
+                        }
                     }
                 }
                 result.executes = f64::from(action == Some(Action::Execute));
@@ -580,7 +587,7 @@ impl Horizon {
                     result.damage =
                         hit.direct + hit.lightning + hit.autos + dot + result.wounds + result.bath;
                     result.damage += result.slayer + result.executioner + result.gushing;
-                    result.damage += extra_direct + result.bladestorm + result.bolt;
+                    result.damage += extra_direct + result.bladestorm + result.bolt + result.reap;
                     result.final_rend = result.rend;
                     result.final_blade = result.bladestorm;
                     result.final_damage = result.damage;
@@ -646,7 +653,7 @@ impl Horizon {
         }
         result.damage +=
             result.wounds + result.bath + result.slayer + result.executioner + result.gushing;
-        result.damage += extra_direct + result.bladestorm + result.bolt;
+        result.damage += extra_direct + result.bladestorm + result.bolt + result.reap;
         result.odyn += result.odyn_casts * extra_direct;
         cursor.tracker = split.next;
         let saved = match cast.and_then(|c| c.anger) {

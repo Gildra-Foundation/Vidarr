@@ -27,7 +27,7 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
     // pandemic, rolling bleed and executioner clocks.
     let supported = |id| match id {
         112281 | 136451 | 136735 | 112271 | 137472 | 112284 | 117383 | 117407 | 117417 | 112198
-        | 118850 => true,
+        | 118850 | 117406 => true,
         134032 => reck,
         137002..=137004 => reck && b.berserker_rank().is_ok(),
         _ => false,
@@ -78,6 +78,7 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
 struct Terms {
     strike: [Dominance; 2],
     blade: Option<spin::Cast>,
+    reap: Option<[crate::fury::reap::Reap; 2]>,
     execute: StackTerms,
     rend: Option<Bleed>,
     gushing: Option<Bleed>,
@@ -140,7 +141,17 @@ impl Slayer {
                         },
                     )
                 };
+                let reap = if [117406, 117385, 112301]
+                    .into_iter()
+                    .all(|id| b.entry(id).is_some())
+                {
+                    let hit = |enraged| b.reap(&stats, dps, crit, enraged, recklessness);
+                    Some([hit(false)?, hit(true)?])
+                } else {
+                    None
+                };
                 levels.push(Terms {
+                    reap,
                     strike: [make(false)?, make(true)?],
                     blade: spin::Cast::prepare(c, &stats, crit, recklessness)?,
                     execute: b.stack_terms_active(&stats, dps, crit, recklessness)?,
@@ -169,6 +180,11 @@ impl Slayer {
         }
         let model = &phase.phases.up;
         let unit = model.strikes.gcd_us;
+        // Only a consuming Execute can trigger Reap against one target.
+        // Successive Executes are at least one GCD apart, even on a reset.
+        if levels[0].reap.is_some_and(|r| r[0].icd_ms * 1000 > unit) {
+            return Err(Error::Entry.into());
+        }
         let law = levels[0].strike[0];
         let rampage_us = law.rampage_delay_ms * 1000;
         let duration_us = b.executioner_duration_ms()? * 1000;
@@ -234,6 +250,12 @@ impl Slayer {
                 ..common
             },
         ])
+    }
+
+    pub fn reap(&self, level: u8, reck: bool, enraged: bool) -> f64 {
+        self.levels[2 * usize::from(level) + usize::from(reck)]
+            .reap
+            .map_or(0., |pair| pair[usize::from(enraged)].damage)
     }
 
     pub fn reward(
