@@ -48,6 +48,7 @@ class Series:
     extra: frozenset[str] = frozenset()
     metrics: frozenset[str] = frozenset()
     additional_damage: Callable | None = None
+    check_predictions: Callable | None = None
 
     flags = tuple(cd.BUTTONS)
     heroes = False
@@ -214,6 +215,8 @@ def predictions(folder, series=STANDARD):
         == len(series.files) * len(base.PROFILES) * len(series.adapter.MODES),
         "incomplete predictions",
     )
+    if series.check_predictions:
+        series.check_predictions(frozen)
     return frozen
 
 
