@@ -90,6 +90,7 @@ impl Path {
                 interval.length,
                 applied,
                 self.bath_left,
+                None,
             )?;
             self.bath_left = left;
             self.bath_casts += u64::from(applied);

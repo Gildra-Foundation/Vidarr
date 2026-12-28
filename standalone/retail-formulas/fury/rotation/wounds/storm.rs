@@ -170,6 +170,7 @@ impl Terms {
         length: u64,
         applied: bool,
         left: u64,
+        stacks: Option<storm::berserk::Frame<'_>>,
     ) -> Result<(u64, [f64; 2]), Failure> {
         if !applied && left == 0 {
             return Ok((0, [0.; 2]));
@@ -190,7 +191,13 @@ impl Terms {
         let damage = (0..paid)
             .map(|i| {
                 let offset = left - (before - 1 - i) * source.period;
-                law.amount(source, offset, reck_left)
+                let tick = stacks.map_or(source, |f| {
+                    f.periodic(offset)
+                        .bloodbath
+                        .as_ref()
+                        .expect("same Bloodbath clock")
+                });
+                law.amount(tick, offset, reck_left)
             })
             .sum();
         Ok((remaining, [damage, paid as f64]))
@@ -303,18 +310,20 @@ mod tests {
             starts: 0.,
         };
         let (left, first) = terms
-            .bath_reward(&law, 3 * SECOND, 2 * SECOND, true, 0)
+            .bath_reward(&law, 3 * SECOND, 2 * SECOND, true, 0, None)
             .unwrap();
         assert_eq!((left, first), (4 * SECOND, [0., 0.]));
         // Extension at 2 s. The tick at 3 s retains Avatar and Bloodborne,
         // loses Enrage and Recklessness, and is paid exactly once at the cut.
-        let (left, second) = terms.bath_reward(&law, SECOND, SECOND, true, left).unwrap();
+        let (left, second) = terms
+            .bath_reward(&law, SECOND, SECOND, true, left, None)
+            .unwrap();
         assert_eq!((left, second), (9 * SECOND, [12. * 1.25, 1.]));
         let (left, end) = terms
-            .bath_reward(&law, 0, 10 * SECOND, false, left)
+            .bath_reward(&law, 0, 10 * SECOND, false, left, None)
             .unwrap();
         assert_eq!((left, end), (0, [30., 3.]));
-        assert!(terms.bath_reward(&law, 0, 1, true, u64::MAX).is_err());
+        assert!(terms.bath_reward(&law, 0, 1, true, u64::MAX, None).is_err());
     }
 
     #[test]

@@ -1,5 +1,6 @@
 //! Avatar of the Storm: a deterministic reserve of aura time in the
 //! joint law, including a possible carry across the manual renewal cut.
+pub(super) mod berserk;
 mod periodic;
 use super::super::cooldowns::Cooldown;
 use super::{wounds, Effect, Failure, Model, Outcome, Rage, Reward, State, WeaponWindow, TERMS};
@@ -84,8 +85,7 @@ impl Phases {
         trigger: Ms,
         cast: Cooldown,
     ) -> Result<Self, Failure> {
-        if cast.berserk_stacks != 0
-            || cast.snap_induction
+        if cast.snap_induction
             || cast.duration_ms == 0
             || cast.duration_ms >= cast.cooldown_ms
             || !WeaponWindow::independent_buffs(

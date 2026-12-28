@@ -1510,9 +1510,14 @@ impl Fury {
                     },
                 )
             };
-            let autos = WeaponWindow::new(hands(false)?, hands(true)?)?
-                .with_gcd(strikes.gcd_us)
-                .with_bins(weapon_bins)?;
+            let autos = WeaponWindow::new(hands(false)?, hands(true)?)?;
+            // Stack snapshots only integrate damage at the original hand
+            // phase. Cache successor probabilities on the transition law.
+            let autos = if stacks == 0 {
+                autos.with_gcd(strikes.gcd_us).with_bins(weapon_bins)?
+            } else {
+                autos
+            };
             let rampage = self.rampage_terms(
                 &stats,
                 dps,

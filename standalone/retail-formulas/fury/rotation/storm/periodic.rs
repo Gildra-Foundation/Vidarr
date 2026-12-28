@@ -133,6 +133,7 @@ impl Phases {
                     d * unit,
                     applied,
                     left,
+                    None,
                 )
             })?;
             let expected = r[Reward::BloodbathPerSecond as usize] * source.ticks as f64;
