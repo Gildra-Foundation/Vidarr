@@ -31,6 +31,7 @@ fn main() {
     let mut demise = false;
     let mut cooldowns = false;
     let mut abandon = false;
+    let mut blast = false;
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
         match arg.as_str() {
@@ -40,11 +41,12 @@ fn main() {
             "--slayer-only" => slayer_only = true,
             "--demise" => demise = true,
             "--cooldowns" => cooldowns = true,
-            "--abandon"=>abandon=true,
+            "--abandon" => abandon = true,
+            "--blast" => blast = true,
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
@@ -55,6 +57,16 @@ fn main() {
         "--abandon already enables the cooldowns"
     );
     cooldowns |= abandon;
+    assert!(
+        !blast || !(heroes || sudden || slayer_only || demise || cooldowns),
+        "--blast allows only --execute and --bins=N"
+    );
+    heroes |= blast;
+    let blast_header = if blast {
+        ",thunder_blast,flashing_skies,blast_per_s,blast_dps,blast_uptime,blast_granted_per_s,blast_wasted_per_s,blast_expired_per_s,blast_lightning_per_s"
+    } else {
+        ""
+    };
     let abandon_header = if abandon {
         ",bloodbath_per_s,crushing_blow_per_s,bloodbath_dps,crushing_blow_dps,activation_rage_per_s,activation_waste_per_s,bloodbath_dot_dps,bloodbath_ticks_per_s"
     } else {
@@ -74,17 +86,23 @@ fn main() {
         ""
     };
     // Only the Thane single-target list contains Avatar (apl.tsv:85–86).
-    let variants: &[_] = if cooldowns {
+    let variants: &[_] = if blast {
         &[
-            ("slayer", Branch::Slayer, true, false),
-            ("thane", Branch::Thane, true, false),
-            ("thane", Branch::Thane, false, true),
-            ("thane", Branch::Thane, true, true),
+            ("thane", Branch::Thane, false, false, false, false),
+            ("thane", Branch::Thane, false, false, true, false),
+            ("thane", Branch::Thane, false, false, true, true),
+        ]
+    } else if cooldowns {
+        &[
+            ("slayer", Branch::Slayer, true, false, false, false),
+            ("thane", Branch::Thane, true, false, false, false),
+            ("thane", Branch::Thane, false, true, false, false),
+            ("thane", Branch::Thane, true, true, false, false),
         ]
     } else {
         &[
-            ("slayer", Branch::Slayer, false, false),
-            ("thane", Branch::Thane, false, false),
+            ("slayer", Branch::Slayer, false, false, false, false),
+            ("thane", Branch::Thane, false, false, false, false),
         ]
     };
     let demise_header = if demise {
@@ -121,12 +139,12 @@ fn main() {
     } else {
         ""
     };
-    let stacks_header = if (execute || sudden) && heroes {
+    let stacks_header = if (execute || sudden) && heroes && !blast {
         ",executioner_uptime,executioner_mean_stacks,executioner_at_execute,executioner_bonus_dps,executioner_overflow_bound"
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}");
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}{blast_header}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -150,12 +168,18 @@ fn main() {
             ratings,
             ..Default::default()
         }];
-        for &(name, branch, recklessness, avatar) in variants {
+        for &(name, branch, recklessness, avatar, thunder_blast, flashing) in variants {
             if (slayer_only && branch != Branch::Slayer) || (abandon && !recklessness) {
                 continue;
             }
             let start = std::time::Instant::now();
             let mut active = entries.to_vec();
+            if thunder_blast {
+                active.push((117382, 1));
+            }
+            if flashing {
+                active.push((117394, 1));
+            }
             if abandon {
                 active.push((119139, 1));
             }
@@ -204,6 +228,22 @@ fn main() {
                 "{profile} {name} {:.3} ms",
                 start.elapsed().as_secs_f64() * 1000.
             );
+            let blast_values = if blast {
+                format!(
+                    ",{},{},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9}",
+                    u8::from(thunder_blast),
+                    u8::from(flashing),
+                    r.blast_per_second,
+                    r.blast_dps,
+                    r.blast_uptime,
+                    r.blast_granted_per_second,
+                    r.blast_wasted_per_second,
+                    r.blast_expired_per_second,
+                    r.blast_lightning_per_second
+                )
+            } else {
+                String::new()
+            };
             let abandon_values = if abandon {
                 format!(
                     ",{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9}",
@@ -263,7 +303,7 @@ fn main() {
             } else {
                 String::new()
             };
-            let stacks = if (execute || sudden) && heroes {
+            let stacks = if (execute || sudden) && heroes && !blast {
                 let e = r.executioner.unwrap_or_default();
                 format!(
                     ",{:.9},{:.9},{:.9},{:.6},{:.12}",
@@ -272,7 +312,7 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}{blast_values}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
