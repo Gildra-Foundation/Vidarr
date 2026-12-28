@@ -18,12 +18,17 @@ def inventory(catalog, selections):
     main, extra = catalog["fury-coverage.csv"], catalog["fury-coverage-extra.csv"]
     known = {(r["entry"], r["rank"]): r for r in main + extra}
     selected = {p: {} for p in PROFILES}
+    guards = {}
     for line in selections.splitlines():
-        p, entry, rank = line.split()
+        p, entry, rank, guard = line.split()
         key = int(entry), int(rank)
         if p not in selected or key not in known or key[0] in selected[p]:
             raise ValueError(f"Unknown or duplicate selection {line}")
         selected[p][key[0]] = known[key]
+        outside = known[key]["tree"] in {"Hero selector", "Omnium"}
+        if guard not in ({"outside"} if outside else {"accepted", "blocked"}):
+            raise ValueError(f"Invalid rotation guard {line}")
+        guards[p, key[0]] = guard
     result = []
     for p, build in selected.items():
         (selector,) = [s for s in build.values() if s["tree"] == "Hero selector"]
@@ -44,6 +49,9 @@ def inventory(catalog, selections):
                     else "missing"
                 )
             )
+            guard = guards[p, s["entry"]]
+            if status == "missing" and guard != "blocked":
+                raise ValueError(f"Unexpected admission for {p} {s['entry']}")
             result.append(
                 dict(
                     profile=p,
@@ -54,6 +62,7 @@ def inventory(catalog, selections):
                     rank=s["rank"],
                     name=s["name"],
                     individual_admission=status,
+                    selected_guard=guard,
                     dps_evidence=s["dps_evidence"],
                 )
             )
@@ -89,4 +98,11 @@ if __name__ == "__main__":
         counts = Counter(
             r["individual_admission"] for r in records if r["profile"] == profile
         )
-        print(profile, dict(counts))
+        conflicts = [
+            r["entry"]
+            for r in records
+            if r["profile"] == profile
+            and r["individual_admission"] == "admitted"
+            and r["selected_guard"] == "blocked"
+        ]
+        print(profile, dict(counts), "combination blockers", conflicts)

@@ -496,7 +496,29 @@ class Inventory(unittest.TestCase):
                     ("MID2", "outside"): 5,
                 },
             )
-            for invalid in ("MID1 134032 17", "Elkardia 117411 1", "MID1 112261 1"):
+            mid = {112281, 136451, 137002, 137003, 137004, 112198, 118850, 134032}
+            for p, expected in [
+                ("Elkardia", {112281, 136451, 117402, 136068, 136070}),
+                ("MID1", mid),
+                ("MID2", mid),
+            ]:
+                self.assertEqual(
+                    {
+                        r["entry"]
+                        for r in records
+                        if r["profile"] == p
+                        and r["individual_admission"] == "admitted"
+                        and r["selected_guard"] == "blocked"
+                    },
+                    expected,
+                )
+            for invalid in (
+                "MID1 134032 17 blocked",
+                "Elkardia 117411 1 accepted",
+                "MID1 112261 1 accepted",
+                "Elkardia 112224 1 accepted",
+                "Elkardia 112224 1 outside",
+            ):
                 with self.assertRaises(ValueError):
                     profiles.inventory(self.tables, active + invalid + "\n")
 

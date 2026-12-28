@@ -1205,3 +1205,30 @@ fn shared_strike_modifiers_match_full_laws_including_delayed_hits_and_thunder_bl
         }
     }
 }
+
+#[test]
+fn all_talent_blockers_are_visible_without_dropping_the_first_failure() {
+    // All five selections have an individual control. Their joint products
+    // are not all available in this stationary Thane configuration.
+    let extra = [
+        (112281, 1),
+        (136451, 1),
+        (117400, 1),
+        (117402, 1),
+        (136068, 1),
+        (136070, 1),
+        (112301, 1),
+    ];
+    let build = Fury::new(&extra).unwrap();
+    let blocked: Vec<_> = build.unsupported_rotation_talents(Branch::Thane).collect();
+    assert_eq!(blocked, [117402, 136068, 112281, 136451, 136070]);
+    assert!(matches!(
+        calc(Branch::Thane, Grid::Five, &extra, phase(15.)),
+        Err(Failure::UnsupportedTalent(117402))
+    ));
+    assert!(Fury::new(&[(112281, 1), (119139, 1)])
+        .unwrap()
+        .unsupported_rotation_talents(Branch::Thane)
+        .next()
+        .is_none());
+}

@@ -1050,64 +1050,50 @@ impl Model {
     }
 }
 
+#[derive(Clone, Copy)]
+struct RotationModes {
+    branch: Branch,
+    timed: bool,
+    blast_selected: bool,
+    capacitance: bool,
+}
+
 /// A branch selects its APL. Talents are never inferred from the list name.
 /// This calculation deliberately rejects effects missing from the state law.
 impl Fury {
-    pub fn rotation(
-        &self,
-        branch: Branch,
-        race: &str,
-        items: &[ItemStats],
-        full_plate: bool,
-        weapons: [&Weapon; 2],
-        target: impl Into<Target>,
-        resolution: impl Into<Resolution>,
-    ) -> Result<RotationRates, Failure> {
-        self.solve(
+    fn rotation_modes(&self, branch: Branch) -> RotationModes {
+        RotationModes {
             branch,
-            race,
-            items,
-            full_plate,
-            weapons,
-            target.into(),
-            resolution.into(),
-            None,
-        )
-        .map(|(rates, _)| rates)
+            timed: self.entry(112281).is_some() || self.entry(112285).is_some(),
+            blast_selected: branch == Branch::Thane
+                && [112205, 117400, 117382]
+                    .iter()
+                    .all(|id| self.entry(*id).is_some()),
+            capacitance: self.entry(136068).is_some(),
+        }
     }
 
-    fn solve(
-        &self,
-        branch: Branch,
-        race: &str,
-        items: &[ItemStats],
-        full_plate: bool,
-        weapons: [&Weapon; 2],
-        target: Target,
-        resolution: Resolution,
-        with_conductivity: Option<&Fury>,
-    ) -> Result<(RotationRates, variants::Bolts), Failure> {
-        let Resolution {
-            rage: grid,
-            weapon_bins,
-        } = resolution;
-        if !(target.health_pct > 0. && target.health_pct <= 100.) {
-            return Err(Error::Stats.into());
-        }
-        let timed = self.entry(112281).is_some() || self.entry(112285).is_some();
-        let blast_selected = branch == Branch::Thane
-            && [112205, 117400, 117382]
-                .iter()
-                .all(|id| self.entry(*id).is_some());
-        let has_storm = self.entry(117402).is_some();
-        if has_storm && (!blast_selected || self.entry(112285).is_none()) {
-            return Err(Failure::UnsupportedTalent(117402));
-        }
-        let capacitance = self.entry(136068).is_some();
-        if capacitance && (!blast_selected || self.entry(112285).is_none()) {
-            return Err(Failure::UnsupportedTalent(136068));
-        }
-        for entry in &self.0 {
+    /// Selected entries rejected by the stationary talent guard in this
+    /// particular build, in the same order used by rotation(). Passing
+    /// this check does not validate gear, point budgets or solver limits.
+    /// No talents are removed and no partial DPS is returned.
+    pub fn unsupported_rotation_talents(&self, branch: Branch) -> impl Iterator<Item = u32> + '_ {
+        self.rotation_blockers(self.rotation_modes(branch))
+    }
+
+    fn rotation_blockers(&self, modes: RotationModes) -> impl Iterator<Item = u32> + '_ {
+        let RotationModes {
+            branch,
+            timed,
+            blast_selected,
+            capacitance,
+        } = modes;
+        let unavailable = !blast_selected || self.entry(112285).is_none();
+        let first = [
+            (unavailable && self.entry(117402).is_some()).then_some(117402),
+            (unavailable && capacitance).then_some(136068),
+        ];
+        let rest = self.0.iter().filter_map(move |entry| {
             match entry.talent().entry {
                 112182 | 112185 | 112209 | 112216 | 112233 | 112235 | 112240 | 112245 | 112248
                 | 112255 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276
@@ -1174,8 +1160,7 @@ impl Fury {
                 {
                     ()
                 }
-                136068 if capacitance => (),
-                117402 if has_storm => (),
+                136068 | 117402 => (), // Checked first, above.
                 117404 if branch == Branch::Thane && self.entry(117400).is_some() => (),
                 117382 if blast_selected => (),
                 117394 if blast_selected && self.entry(118833).is_none() => (),
@@ -1214,9 +1199,64 @@ impl Fury {
                 {
                     ()
                 }
-                id => return Err(Failure::UnsupportedTalent(id)),
+                id => return Some(id),
             }
+            None
+        });
+        first.into_iter().flatten().chain(rest)
+    }
+
+    pub fn rotation(
+        &self,
+        branch: Branch,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        weapons: [&Weapon; 2],
+        target: impl Into<Target>,
+        resolution: impl Into<Resolution>,
+    ) -> Result<RotationRates, Failure> {
+        self.solve(
+            branch,
+            race,
+            items,
+            full_plate,
+            weapons,
+            target.into(),
+            resolution.into(),
+            None,
+        )
+        .map(|(rates, _)| rates)
+    }
+
+    fn solve(
+        &self,
+        branch: Branch,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        weapons: [&Weapon; 2],
+        target: Target,
+        resolution: Resolution,
+        with_conductivity: Option<&Fury>,
+    ) -> Result<(RotationRates, variants::Bolts), Failure> {
+        let Resolution {
+            rage: grid,
+            weapon_bins,
+        } = resolution;
+        if !(target.health_pct > 0. && target.health_pct <= 100.) {
+            return Err(Error::Stats.into());
         }
+        let modes = self.rotation_modes(branch);
+        if let Some(id) = self.rotation_blockers(modes).next() {
+            return Err(Failure::UnsupportedTalent(id));
+        }
+        let RotationModes {
+            timed,
+            blast_selected,
+            capacitance,
+            ..
+        } = modes;
         if [112261, 112265, 112277]
             .iter()
             .any(|id| self.entry(*id).is_none())
