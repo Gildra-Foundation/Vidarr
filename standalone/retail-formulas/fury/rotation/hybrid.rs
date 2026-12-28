@@ -291,7 +291,7 @@ impl Storm {
     ) -> Result<(State, Immediate, u64, f64), Failure> {
         let (model, expiry, storm) = self.phases.during(s, self.phases.remaining(degree));
         let mut draw = Draw::default();
-        let delta = model.visit_expiring(
+        let (delta, _) = model.visit_expiring(
             s,
             None,
             expiry,

@@ -745,8 +745,8 @@ impl Model {
         Ok(row)
     }
 
-    /// All outcomes of a decision share one holding interval. Consumers
-    /// that need only its expectation can avoid storing the full row.
+    /// All outcomes share one interval and one actual cost before refunds.
+    /// Return the exact cost so cooldowns never depend on a weighted sum.
     fn visit_expiring(
         &self,
         s: State,
@@ -755,7 +755,7 @@ impl Model {
         storm: Option<storm::Window<'_>>,
         observe: impl FnOnce(Option<Action>, Ms, &[Effect; 4]) -> Result<(), Failure>,
         mut destinations: Destinations<'_>,
-    ) -> Result<Ms, Failure> {
+    ) -> Result<(Ms, Rage), Failure> {
         let action = self.choose_in_window(s, expiry)?;
         // Certify the action and delay assumptions of blast::both_spent_before_expiry
         // over all reachable states, including the first after a manual reset.
@@ -1237,7 +1237,7 @@ impl Model {
                 }
             }
         }
-        Ok(delta)
+        Ok((delta, spend))
     }
 }
 

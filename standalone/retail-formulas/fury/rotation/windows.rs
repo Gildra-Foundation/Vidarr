@@ -2,6 +2,7 @@
 //! the law of the following decision. All nonzero holding rewards,
 //! including any idle overshoot, belong to the previous decision.
 mod berserker;
+use super::super::cooldowns::AngerManagement;
 use super::{storm, Branch, Failure, Fury, Model, Rage, Reward, State, TERMS};
 use crate::{
     markov::{
@@ -36,6 +37,20 @@ struct Mode {
     prefix: u64,
     // At most one aura boundary can fall inside any legal holding time.
     expiry: Option<(usize, u64)>,
+}
+
+/// Anger Management reads one gross spend at the decision boundary.
+/// Refunds and resource grants may still differ between destinations.
+pub(super) fn credit_us(
+    talent: AngerManagement,
+    outcomes: &[crate::markov::Outcome<State, TERMS>],
+) -> Result<u64, Failure> {
+    let cost = |e: &crate::markov::Outcome<State, TERMS>| e.rewards[Reward::Spent as usize];
+    let spent = cost(outcomes.first().ok_or(Error::Entry)?);
+    if outcomes.iter().any(|e| cost(e) != spent) {
+        return Err(crate::markov::Error::InvalidLaw.into());
+    }
+    Ok(talent.reduction_us(Rage::from_points(spent)?)?)
 }
 
 pub(super) fn balance(
@@ -296,14 +311,7 @@ pub(super) fn balance(
         }
         cycle::accelerated(&[State::default()], &bands, unit, timer, |s, m| {
             let outcomes = law(s, m)?;
-            // Expenditure is determined by the selected action and initial
-            // resource, before all optional refunds and incoming gains.
-            let cost = |e: &crate::markov::Outcome<State, TERMS>| e.rewards[Reward::Spent as usize];
-            let spent = cost(outcomes.first().ok_or(Error::Entry)?);
-            if outcomes.iter().any(|e| cost(e) != spent) {
-                return Err(crate::markov::Error::InvalidLaw.into());
-            }
-            let reduction = credit.reduction_us(Rage::from_points(spent)?)?;
+            let reduction = credit_us(credit, &outcomes)?;
             Ok::<_, Failure>((outcomes, reduction))
         })?
     } else if block_aura {
