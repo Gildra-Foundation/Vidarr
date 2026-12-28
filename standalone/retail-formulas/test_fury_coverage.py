@@ -324,10 +324,20 @@ class Inventory(unittest.TestCase):
             for token in ("112281", "117411", "134032", "110412"):
                 self.assertIn(token, row["rotation_scope"])
 
+    def test_deep_wounds_changes_thane_execute_and_keeps_a_separate_reward(self):
+        row = next(r for r in self.talents if r["entry"] == 136451)
+        self.assertEqual(row["spell"], 1261060)
+        self.assertEqual(row["rotation_admission"], "slayer thane")
+        self.assertEqual(row["rotation_reward"], "wounds_dps")
+        for token in ("262115", "112281", "112285", "117385", "99"):
+            self.assertIn(token, row["rotation_scope"])
+        self.assertIn("136451", self.commands["execute"]["rotation_note"])
+        self.assertEqual(self.commands["execute"]["rotation_reward"], "execute_dps")
+
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 66)
-        self.assertEqual(len({r["entry"] for r in admitted}), 57)
+        self.assertEqual(len(admitted), 67)
+        self.assertEqual(len({r["entry"] for r in admitted}), 58)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -364,6 +374,7 @@ class Inventory(unittest.TestCase):
             {
                 "weapon_dps",
                 "execute_dps",
+                "wounds_dps",
                 "bloodthirst_dps",
                 "bloodbath_dps",
                 "bloodbath_dot_dps",

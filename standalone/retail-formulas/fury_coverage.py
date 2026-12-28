@@ -95,6 +95,13 @@ COMMON = {
     ),
     134031: "Скорость автоатак в Berserker Stance",
     134033: "Множитель силы атаки",
+    136451: (
+        "Execute основной рукой накладывает Deep Wounds (262115) на 6 с. "
+        "Обновление сохраняет фазу тика и вес остатка. "
+        "У Thane строка 99 списка приоритетов поднимает Execute выше обычного Raging Blow. "
+        "Без Recklessness (112281), Avatar (112285) и Imminent Demise (117385). "
+        "Нужны возможные паузы между наложениями от 7 с"
+    ),
 }
 BERSERKER_SCOPE = (
     "Только список Slayer с Recklessness (112281) без 117411. Совместим с Anger Management (134032). "
@@ -253,7 +260,7 @@ CASTS = {
     "thunder_clap": "clap_dps",
     "thunder_blast": "blast_dps",
 }
-PROCS = {117411: "slayer_dps", 117400: "lightning_dps"}
+PROCS = {117411: "slayer_dps", 117400: "lightning_dps", 136451: "wounds_dps"}
 
 
 def rotation_lists(entry):
@@ -405,7 +412,7 @@ def action_rows(groups, spells, talents):
                     "с Sudden Death при любом здоровье. В модели Fury Sudden Death сохраняет "
                     "стоимость 20–40 ярости без Improved Execute. У Slayer учтён Executioner. "
                     "Строка 52 доступна при совместном действии Recklessness и Sudden Death в списке Slayer. "
-                    "Строки 61 и 63 следуют за безусловной 60. Строка 99 требует недоступный Deep Wounds"
+                    "Строки 61 и 63 следуют за безусловной 60. При выборе Deep Wounds (136451) строка 99 активна на Thane"
                 ),
             }.get(
                 action,
@@ -419,7 +426,7 @@ def dps_evidence(entry):
         return "изменение в контроле двух атак"
     if entry in THANE_NEUTRAL:
         return "нейтрален по DPS в одноцелевом контроле Rust при указанных условиях"
-    if entry in {117402, 117404, 134032, 137004, 137003, 137002}:
+    if entry in {117402, 117404, 134032, 136451, 137004, 137003, 137002}:
         return "изменение DPS в одноцелевом контроле Rust со сверкой в SimC"
     if entry in THANE_DAMAGE:
         return "изменение DPS в одноцелевом контроле Rust"
