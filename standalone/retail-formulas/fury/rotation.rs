@@ -1099,10 +1099,11 @@ impl Fury {
                 | 134031 | 134033 => (),
                 // Berserk changes only AP. Its finite conditional reward
                 // currently requires the regular Slayer cooldown product.
-                137004 | 137003 | 137002
+                137002..=137004
                     if branch == Branch::Slayer
                         && self.entry(112281).is_some()
-                        && self.entry(117411).is_none() =>
+                        && self.entry(117411).is_none()
+                        && self.berserker_rank().is_ok() =>
                 {
                     ()
                 }

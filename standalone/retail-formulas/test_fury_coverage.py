@@ -304,10 +304,22 @@ class Inventory(unittest.TestCase):
         self.assertIn("117414", self.commands["storm_bolt"]["rotation_note"])
         self.assertNotIn("thane", self.commands["storm_bolt"]["priority_lists"])
 
+    def test_110412_admission_is_limited_to_regular_recklessness_windows(self):
+        rows = [t for t in self.talents if t["node"] == 110412]
+        self.assertEqual(
+            sorted((t["entry"], t["rank"]) for t in rows),
+            [(137002, 1), (137003, 1), (137003, 2), (137004, 1)],
+        )
+        for row in rows:
+            self.assertEqual(row["rotation_admission"], "slayer")
+            self.assertFalse(row["rotation_reward"])
+            for token in ("112281", "117411", "134032", "110412"):
+                self.assertIn(token, row["rotation_scope"])
+
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 61)
-        self.assertEqual(len({r["entry"] for r in admitted}), 53)
+        self.assertEqual(len(admitted), 65)
+        self.assertEqual(len({r["entry"] for r in admitted}), 56)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -438,6 +450,9 @@ fn main() {
                 .unwrap_err();
             let prerequisites: &[u32] = match (branch, id) {
                 (_, 119139) => &[112281],
+                (Branch::Slayer, 137004) => &[112281],
+                (Branch::Slayer, 137003) => &[112281, 137004],
+                (Branch::Slayer, 137002) => &[112281, 137004, 137003],
                 (Branch::Slayer, 117381 | 136075) => &[117411],
                 (Branch::Slayer, 117385) => &[117411, 112301],
                 (Branch::Thane, 117389 | 117413 | 118834 | 117404 | 117405 | 136069
@@ -450,7 +465,12 @@ fn main() {
                 _ => &[],
             };
             let mut selected = vec![(id, rank)];
-            selected.extend(prerequisites.iter().map(|&entry| (entry, 1)));
+            selected.extend(prerequisites.iter().map(|&entry| (entry, if entry == 137003 {2} else {1})));
+            if branch == Branch::Slayer && id == 137002 {
+                let mut short = selected.clone();
+                short.last_mut().unwrap().1 = 1;
+                assert_eq!(check(&short), Failure::UnsupportedTalent(id));
+            }
             // Omit each prerequisite separately, keeping all others.
             for (j, required) in prerequisites.iter().enumerate() {
                 let omitted = selected.remove(j + 1);
