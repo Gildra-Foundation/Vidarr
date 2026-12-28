@@ -290,9 +290,8 @@ fn main() {
             }
             let start = std::time::Instant::now();
             let mut active = entries.to_vec();
-            // The paired Storm controls isolate the aura without Improved
-            // Raging Blow or Wrath and Fury. Keep the larger configuration
-            // reproducible as a separate resource-limit diagnostic.
+            // The two paired Storm series differ only by Improved Raging
+            // Blow and Wrath and Fury. Both compare the same aura toggle.
             if storm && !storm_full {
                 active.retain(|&(id, _)| id != 112259 && id != 112255);
             }

@@ -249,7 +249,80 @@ pub(super) fn balance(
         }
         Ok(outcomes)
     };
-    let balance = if let Some(active) = storm_active {
+    // APL 87–104: line 102 cannot preempt Execute with Wrath or without
+    // Execute. With no replacements, Hack and Slash or Recklessness,
+    // Blast follows urgent Rampage regardless of the Avatar deadline.
+    // Without Thunder acceleration or rage from bolts, the remaining
+    // Avatar time affects rewards and eligibility for a new grant,
+    // never the physical successor law.
+    let independent = storm_active.is_some()
+        && (models[0].wrath || models[0].execute.is_none())
+        && extra == 0
+        && durations[0] == 0
+        && [112276, 136070, 118834]
+            .iter()
+            .all(|id| fury.entry(*id).is_none())
+        && models.iter().all(|m| {
+            m.fold_blast_age == models[0].fold_blast_age
+                && !m.replaced
+                && !m.recklessness
+                && !m.capacitance
+                && m.bleed.is_none()
+                && m.lightning.iter().all(|l| l.rage == Rage::default())
+                && m.rampage_delay.iter().all(|&d| d < unit)
+        });
+    let balance = if independent {
+        let active = storm_active.ok_or(Error::Entry)?;
+        let off = Mode {
+            current: 0,
+            activation: Rage::default(),
+            snap: false,
+            storm_charges: 0,
+            prefix: 0,
+            expiry: None,
+        };
+        let count = (timer * divisor).div_ceil(unit) as usize;
+        let mut joint = cycle::balance(
+            &[State::default()],
+            &[
+                Band {
+                    mode: bands[0].mode,
+                    power: 1,
+                    shared_before: None,
+                },
+                Band {
+                    mode: off,
+                    power: count - 1,
+                    shared_before: None,
+                },
+            ],
+            unit,
+            divisor,
+            max_delay as usize,
+            |s, m| {
+                let mut outcomes = law(s, m)?;
+                storm::separate(&mut outcomes)?;
+                Ok::<_, Failure>(outcomes)
+            },
+        )?;
+        joint.rates = joint.aura(
+            unit,
+            durations[1] * divisor,
+            proc_us * divisor,
+            storm::grants,
+            |s, left| {
+                law(
+                    s,
+                    Mode {
+                        current: active,
+                        expiry: Some((0, (left + divisor / 2) / divisor)),
+                        ..off
+                    },
+                )
+            },
+        )?;
+        joint
+    } else if let Some(active) = storm_active {
         let [reck, avatar] = durations;
         let base: Vec<_> = bands
             .iter()
