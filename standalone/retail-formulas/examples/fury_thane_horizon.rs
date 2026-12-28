@@ -2,16 +2,12 @@
 //! "timing" compares the lattice, ideal, fixed and distributed clocks
 //! in a paired calculation. "mix" and the "thunder" suite probe
 //! mechanics without enforcing the point budget or tree paths.
-#[path = "support/elkardia.rs"]
-mod elkardia;
+#[path = "support/thane.rs"]
+mod thane;
 use retail_formulas::{
-    armor::Armor,
     fury::{
         analytical::Failure,
-        rotation::{
-            hybrid::{Candidate, Horizon, Pull, SlayerTiming},
-            Grid, Resolution,
-        },
+        rotation::hybrid::{Horizon, Pull, SlayerTiming},
         Fury,
     },
     markov,
@@ -76,7 +72,7 @@ fn thunder_profile(mut entries: Vec<(u32, u8)>, name: &str) -> Fury {
         }
     };
     entries.extend(added.iter().map(|&id| (id, 1)));
-    elkardia::control(&entries, omit)
+    thane::control(&entries, omit)
 }
 
 const MIX: [(u32, u8); 5] = [
@@ -88,21 +84,16 @@ const MIX: [(u32, u8); 5] = [
 ];
 
 fn profile(name: &str) -> Fury {
-    let mut entries = elkardia::entries(
-        true,
-        &[
-            112281, 119139, 134032, 137004, 137003, 137002, 136451, 136735,
-        ],
-    );
+    let mut entries = thane::selected();
     if name == "base" {
-        return elkardia::control(&entries, 0);
+        return thane::control(&entries, 0);
     }
     if THUNDER.contains(&name) {
         return thunder_profile(entries, name);
     }
     if name == "mix" {
         entries.extend(MIX);
-        return elkardia::control(&entries, 119112);
+        return thane::control(&entries, 119112);
     }
     let one = match name {
         "wild1" => (112224, 1),
@@ -114,26 +105,12 @@ fn profile(name: &str) -> Fury {
         _ => panic!("unknown variant"),
     };
     entries.push(one);
-    elkardia::control(&entries, if name == "enrage" { 119112 } else { 0 })
+    thane::control(&entries, if name == "enrage" { 119112 } else { 0 })
 }
 
 fn prepare(names: &[&str], clock: &str, charge: bool, workers: usize) -> Vec<Horizon> {
     let builds: Vec<_> = names.iter().map(|name| profile(name)).collect();
-    let inputs: Vec<_> = builds
-        .iter()
-        .map(|build| Candidate {
-            build,
-            race: "blood_elf",
-            items: &elkardia::GEAR,
-            full_plate: true,
-            weapons: [&elkardia::MAIN, &elkardia::OFF],
-            target: Armor::RAID_81.into(),
-            resolution: Resolution {
-                rage: Grid::Exact,
-                weapon_bins: 1,
-            },
-        })
-        .collect();
+    let inputs: Vec<_> = builds.iter().map(thane::candidate).collect();
     let mut models = match (clock, charge) {
         ("lattice", true) => Horizon::prepare_charge(&inputs, workers),
         ("lattice", false) => Horizon::prepare_pull(&inputs, PULL, workers),

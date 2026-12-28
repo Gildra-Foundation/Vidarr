@@ -3,50 +3,22 @@
 //! Both variable modes use M70 timing. Batch shares equivalent stat tables.
 #[path = "support/catalog.rs"]
 mod catalog;
-#[path = "support/elkardia.rs"]
-mod elkardia;
+#[path = "support/thane.rs"]
+mod thane;
 use retail_formulas::{
-    armor::Armor,
     fury::{
         analytical::Failure,
-        rotation::{
-            hybrid::{Candidate, Horizon, SlayerTiming},
-            Grid, Resolution,
-        },
-        Fury,
+        rotation::hybrid::{Horizon, SlayerTiming},
     },
     talent,
 };
+use thane::{candidate, selected};
 
 const THANE: u16 = 61;
 const SEED: u64 = 510071;
 
-fn selected() -> Vec<catalog::Entry> {
-    elkardia::entries(
-        true,
-        &[
-            112281, 119139, 134032, 137004, 137003, 137002, 136451, 136735,
-        ],
-    )
-}
-
-fn candidate(build: &Fury) -> Candidate<'_> {
-    Candidate {
-        build,
-        race: "blood_elf",
-        items: &elkardia::GEAR,
-        full_plate: true,
-        weapons: [&elkardia::MAIN, &elkardia::OFF],
-        target: Armor::RAID_81.into(),
-        resolution: Resolution {
-            rage: Grid::Exact,
-            weapon_bins: 1,
-        },
-    }
-}
-
 fn prepare(entries: &[catalog::Entry], workers: usize, variable: bool) -> Result<Horizon, Failure> {
-    let build = elkardia::control(entries, 0);
+    let build = thane::control(entries, 0);
     let input = candidate(&build);
     if variable {
         let mut model = Horizon::prepare_thane_variable_charge(&[input], workers)?
@@ -77,7 +49,7 @@ fn main() {
     if batch {
         let mut builds = Vec::new();
         for (&(id, _), entries) in &cases {
-            let b = elkardia::control(entries, 0);
+            let b = thane::control(entries, 0);
             match b.check_variable_thane_talents() {
                 Ok(()) => {
                     slots.push(Ok(builds.len()));
