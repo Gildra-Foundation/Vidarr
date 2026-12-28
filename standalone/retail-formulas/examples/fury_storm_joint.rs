@@ -1,5 +1,5 @@
 //! Restricted controls from Elkardia, never a fallback for a full profile.
-//! MODE (compact|extended) HEALTH (100|15) (matrix|sample) [threads seed batches warmup blocks]
+//! MODE (compact|extended) HEALTH (100|15) (matrix|sample) [threads seed batches warmup blocks [exact bins]]
 //! A sample block covers 64 GCDs. There is no manual cooldown or reset.
 use retail_formulas::{
     armor::Armor,
@@ -9,7 +9,7 @@ use retail_formulas::{
         priority::Branch,
         rotation::{
             hybrid::{Budget, Storm},
-            Grid, Target,
+            Grid, Resolution, Target,
         },
         Fury,
     },
@@ -147,6 +147,14 @@ fn main() {
             let seed = args.next().unwrap().parse().unwrap();
             let [batches, warmup, cycles] =
                 std::array::from_fn(|_| args.next().unwrap().parse().unwrap());
+            let resolution = match args.next().as_deref() {
+                None => Grid::Five.into(),
+                Some("exact") => Resolution {
+                    rage: Grid::Exact,
+                    weapon_bins: args.next().unwrap().parse().unwrap(),
+                },
+                _ => panic!("expected exact followed by weapon bins"),
+            };
             assert!(args.next().is_none());
             let budget = Budget {
                 seed,
@@ -156,7 +164,7 @@ fn main() {
             };
             let models = builds.map(|build| {
                 build
-                    .prepare_hybrid_storm("blood_elf", &GEAR, true, weapons, target, Grid::Five)
+                    .prepare_hybrid_storm("blood_elf", &GEAR, true, weapons, target, resolution)
                     .unwrap()
             });
             let (rows, gains) = Storm::compare(&models, budget, workers).unwrap();
