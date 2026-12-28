@@ -18,6 +18,8 @@ pub struct Screen<'a> {
     duration_us: u64,
     width: f64,
     rows: Vec<Ranked>,
+    origin: u64,
+    reserved: usize,
 }
 
 fn rank(
@@ -86,6 +88,8 @@ impl Horizon {
             duration_us,
             width,
             rows,
+            origin: seed,
+            reserved: groups,
         })
     }
 }
@@ -99,18 +103,27 @@ impl Screen<'_> {
     /// The equipped baseline is mandatory even outside the shortlist.
     /// On output, contender flags all plausible winners at the same width.
     pub fn verify(self, groups: usize, workers: usize) -> Result<Vec<Ranked>, Failure> {
+        Ok(self.confirm(groups, workers)?.rows)
+    }
+
+    /// Keep a frozen ranking with its original indices so a caller can
+    /// request one more independent comparison if the leaders overlap.
+    /// Always reserve from the initial seed, including all earlier rounds.
+    pub fn confirm(self, groups: usize, workers: usize) -> Result<Self, Failure> {
         let base = &self.rows[0];
         if groups <= base.groups {
             return Err(Error::Stats.into());
         }
-        let seed = Stream::following_seed(base.seed, base.groups, groups).ok_or(Error::Stats)?;
+        let seed =
+            Stream::following_seed(self.origin, self.reserved, groups).ok_or(Error::Stats)?;
+        let reserved = self.reserved.checked_add(groups).ok_or(Error::Overflow)?;
         let indices: Vec<_> = self
             .rows
             .iter()
             .filter(|r| r.standing.index == 0 || r.standing.contender)
             .map(|r| r.standing.index)
             .collect();
-        rank(
+        let rows = rank(
             self.models,
             &indices,
             self.duration_us,
@@ -119,6 +132,11 @@ impl Screen<'_> {
             workers,
             1,
             self.width,
-        )
+        )?;
+        Ok(Self {
+            rows,
+            reserved,
+            ..self
+        })
     }
 }

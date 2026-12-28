@@ -442,3 +442,33 @@ fn verify_uses_disjoint_groups_and_keeps_reference_and_tied_outsiders() {
     }
     assert!(Horizon::screen(&[], us, 1, 2, 1, 5, 2.).is_err());
 }
+
+#[test]
+fn further_confirmation_preserves_the_base_and_reserves_all_earlier_groups() {
+    let ms = models(&[&[], &[], &[136069], &[136069]]);
+    let us = 25_000_000;
+    let round = |workers| {
+        Horizon::screen(&ms, us, 777, 64, workers, 4, 0.)
+            .unwrap()
+            .confirm(128, workers)
+            .unwrap()
+    };
+    let first = round(1);
+    assert_eq!(first.ranking().len(), 4);
+    assert!(round(1).confirm(128, 1).is_err());
+    let last = first.confirm(256, 1).unwrap();
+    assert_eq!(last.ranking(), round(4).confirm(256, 4).unwrap().ranking());
+    let seed = super::super::Stream::following_seed(777, 64 + 128, 256).unwrap();
+    let control = Horizon::compare(&ms, us, seed, 256, 2).unwrap().0;
+    assert_eq!(
+        last.ranking()
+            .iter()
+            .map(|r| r.standing.index)
+            .collect::<Vec<_>>(),
+        [0, 2, 3]
+    );
+    for row in last.ranking() {
+        assert_eq!((row.groups, row.seed), (256, seed));
+        assert_eq!(row.forecast, control[row.standing.index]);
+    }
+}

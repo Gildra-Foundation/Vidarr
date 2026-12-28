@@ -1,4 +1,4 @@
-//! MID1|MID2 SEED WORKERS NEW_DIR [reference|full] [unhinged|haste]
+//! MID1|MID2 SEED WORKERS NEW_DIR [reference|full|refine] [unhinged|haste]
 //! With neither stage argument, persist the shortlist before rechecking it.
 //! The separate reference command never opens the earlier prediction.
 #[allow(dead_code)]
@@ -63,6 +63,10 @@ fn main() -> std::io::Result<()> {
     if unhinged {
         args.pop();
     }
+    let refine = haste && args.len() == 5 && args[4] == "refine";
+    if refine {
+        args.pop();
+    }
     assert!(
         args.len() == 4 || (args.len() == 5 && matches!(args[4].as_str(), "reference" | "full"))
     );
@@ -108,6 +112,25 @@ fn main() -> std::io::Result<()> {
         &profiles,
         unhinged,
     )?;
-    let verified = trial.verify(4096, workers).unwrap();
-    save(&dir.join("verify.tsv"), &verified, &profiles, unhinged)
+    let verified = trial.confirm(4096, workers).unwrap();
+    save(
+        &dir.join("verify.tsv"),
+        verified.ranking(),
+        &profiles,
+        unhinged,
+    )?;
+    // A single optional retry. If even this budget cannot resolve a
+    // winner, keep all flags visible rather than breaking ties by seed.
+    if refine
+        && verified
+            .ranking()
+            .iter()
+            .filter(|r| r.standing.contender)
+            .count()
+            > 1
+    {
+        let close = verified.verify(16384, workers).unwrap();
+        save(&dir.join("refine.tsv"), &close, &profiles, unhinged)?;
+    }
+    Ok(())
 }
