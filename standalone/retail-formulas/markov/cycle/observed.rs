@@ -18,24 +18,27 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         reset: L,
         row: impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
     ) -> Result<[f64; K], E> {
-        self.observed_rates(reset, false, row)
+        self.observed_rates(reset, None, row)
     }
 
     /// For a finite-memory mark that can cross a cut but forgets its initial
     /// value within one product. The first application constructs the joint
-    /// boundary law. The second measures rewards and verifies that law.
+    /// boundary law from the last `memory` lattice degrees. Earlier
+    /// degrees propagate the full state marginal without splitting it.
+    /// The second measures rewards and verifies the entire joint law.
     pub(crate) fn observe_periodic<L: Ord + Copy, E: From<Error>, const K: usize>(
         &self,
         reset: L,
+        memory: usize,
         row: impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
     ) -> Result<[f64; K], E> {
-        self.observed_rates(reset, true, row)
+        self.observed_rates(reset, Some(memory), row)
     }
 
     fn observed_rates<L: Ord + Copy, E: From<Error>, const K: usize>(
         &self,
         reset: L,
-        periodic: bool,
+        memory: Option<usize>,
         mut row: impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
     ) -> Result<[f64; K], E> {
         // A mark cannot create new destinations. Pack every column
@@ -44,12 +47,14 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         let ranks: Vec<_> = support.iter().map(|s| s.ranks()).collect();
         let initial: Vec<_> = support[0].indices().map(|i| self.mass[i]).collect();
         let mut boundary = BTreeMap::from([(reset, initial)]);
-        if periodic {
-            boundary = self.advance_marks(&ranks, boundary, None, &mut row)?;
+        if let Some(depth) = memory {
+            let start = support.len().saturating_sub(depth);
+            boundary = self.advance_marks(&ranks, boundary, start, None, &mut row)?;
         }
         let mut sums = [0.; K];
-        let mut flow = self.advance_marks(&ranks, boundary.clone(), Some(&mut sums), &mut row)?;
-        if !periodic && flow.keys().any(|&mark| mark != reset) {
+        let mut flow =
+            self.advance_marks(&ranks, boundary.clone(), 0, Some(&mut sums), &mut row)?;
+        if memory.is_none() && flow.keys().any(|&mark| mark != reset) {
             return Err(Error::InvalidLaw.into());
         }
         // Compare all (mark, state) cells, including marks present on
@@ -78,6 +83,7 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         &self,
         ranks: &[Ranks<'_>],
         initial: Columns<L>,
+        start: usize,
         mut sums: Option<&mut [f64; K]>,
         row: &mut impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
     ) -> Result<Columns<L>, E> {
@@ -99,13 +105,17 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                             } else {
                                 slot
                             }];
-                            let (next, reward) = row(
-                                self.states[i],
-                                mode,
-                                &self.product.rewards[r.mean as usize].1,
-                                u64::from(r.delay),
-                                mark,
-                            )?;
+                            let (next, reward) = if degree < start {
+                                (mark, [0.; K])
+                            } else {
+                                row(
+                                    self.states[i],
+                                    mode,
+                                    &self.product.rewards[r.mean as usize].1,
+                                    u64::from(r.delay),
+                                    mark,
+                                )?
+                            };
                             if let Some(totals) = sums.as_deref_mut() {
                                 for (v, w) in totals.iter_mut().zip(reward) {
                                     *v += p * w;
@@ -217,7 +227,9 @@ mod tests {
         .unwrap();
         assert!((rates[0] - exact.rates[0]).abs() < 1e-10);
         let periodic = b
-            .observe_periodic::<_, Error, 1>(0u64, |s, _, r, d, left| Ok(reward(s, left, r[0], d)))
+            .observe_periodic::<_, Error, 1>(0u64, 6, |s, _, r, d, left| {
+                Ok(reward(s, left, r[0], d))
+            })
             .unwrap();
         assert!((periodic[0] - exact.rates[0]).abs() < 1e-10);
         assert_eq!(
@@ -274,7 +286,12 @@ mod tests {
         };
         let reset = [0; 3];
         assert_eq!(balance.observe(reset, observe), Err(Error::InvalidLaw));
-        let rates = balance.observe_periodic(reset, observe).unwrap();
+        let rates = balance.observe_periodic(reset, 3, observe).unwrap();
+        assert_eq!(rates, balance.observe_periodic(reset, 30, observe).unwrap());
+        assert_eq!(
+            balance.observe_periodic(reset, 1, observe),
+            Err(Error::NonUniqueOrIllConditioned)
+        );
         let reference = stationary((false, 0, reset), |(s, time, mark)| {
             let mode = if time == 0 {
                 0
@@ -324,11 +341,11 @@ mod tests {
         // After the first product the mark is opposite to the state.
         // After the second it is equal. Both marginals stay uniform.
         assert_eq!(
-            b.observe_periodic(None, |s, _, _, _, mark| Ok((mark.or(Some(s)), [1.]))),
+            b.observe_periodic(None, 1, |s, _, _, _, mark| Ok((mark.or(Some(s)), [1.]))),
             Err(Error::NonUniqueOrIllConditioned)
         );
         assert_eq!(
-            b.observe_periodic(false, |_, _, _, _, mark| Ok((!mark, [1.]))),
+            b.observe_periodic(false, 1, |_, _, _, _, mark| Ok((!mark, [1.]))),
             Err(Error::NonUniqueOrIllConditioned)
         );
     }

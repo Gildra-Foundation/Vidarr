@@ -204,7 +204,17 @@ pub(super) fn measure(
             &table[index][usize::from(k - 1)]
         }
     };
-    let rewards = balance.observe_periodic(Mark::default(), |s, m, r, d, mark| {
+    // At the cut only packets younger than duration survive. There
+    // are no late manual grants. The full joint check also establishes
+    // that no Bloodbath time has been lost at the boundary.
+    let memory = (c.duration + LAG).div_ceil(c.unit) as usize;
+    // At fixed (packet ages, mode, action), only Enrage, the Hack
+    // multiplier and weapon phase affect the conditional reward. Each
+    // state still contributes to its own outgoing distribution.
+    let mut group = None;
+    let mut memo: [Vec<((u64, bool, u8), Mark, [f64; 14])>; HITS.len()] =
+        std::array::from_fn(|_| Vec::new());
+    let rewards = balance.observe_periodic(Mark::default(), memory, |s, m, r, d, mark| {
         if d != 1 {
             return Err(Failure::from(markov::Error::InvalidLaw));
         }
@@ -212,6 +222,17 @@ pub(super) fn measure(
             .iter()
             .position(|&(_, count, _)| r[count as usize] > 0.)
             .ok_or(Error::Entry)?;
+        if group != Some((m, mark)) {
+            group = Some((m, mark));
+            for bucket in &mut memo {
+                bucket.clear();
+            }
+        }
+        let key = (s.enrage.min(c.unit + 1), s.hack > 0, s.weapon_phase);
+        let bucket = &mut memo[slot];
+        if let Some(&(_, next, rewards)) = bucket.iter().find(|row| row.0 == key) {
+            return Ok((next, rewards));
+        }
         let action = HITS[slot].0;
         let rampage = action == Action::Rampage;
         let window = c.interval(mark, m.berserk_stacks, rampage)?;
@@ -264,7 +285,9 @@ pub(super) fn measure(
             out[12] = damage;
             out[13] = ticks;
         }
-        Ok((window.next(left), out))
+        let next = window.next(left);
+        bucket.push((key, next, out));
+        Ok((next, out))
     })?;
     let r = &mut balance.rates.per_second;
     let stats = BerserkerRates {
