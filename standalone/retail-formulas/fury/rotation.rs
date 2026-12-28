@@ -8,6 +8,7 @@ use super::{
     dominance::Dominance,
     equipped::ItemStats,
     execute::{Execute, ExecuteState},
+    executioner::{ExecutionerRates, StackTerms},
     priority::{Action, Branch, Conditions, Priority},
     rage::{Rage, RageRules},
     rampage::Rampage,
@@ -48,6 +49,7 @@ pub struct RotationRates {
     pub transitions: usize,
     pub residual: f64,
     pub dps: f64,
+    pub executioner: Option<ExecutionerRates>,
     pub execute_dps: f64,
     pub execute_per_second: f64,
     pub execute_spend: f64,
@@ -350,32 +352,50 @@ impl Model {
         Ok(effects)
     }
 
-    /// The current Slayer list has no Execute. Executioner cannot change
-    /// any decision or base reward in this subset, so condition the counter
-    /// on the full base state. Reject new actions until feedback is checked.
+    /// Without Sudden Death or Imminent Demise neither Executioner
+    /// nor Dominance affects the next decision. Keep the exact joint
+    /// PRD law and add the conditional Execute damage exactly once.
     fn slayer(
         &self,
         balance: &markov::rates::Balance<State, TERMS>,
         proc: [Dominance; 2],
-    ) -> Result<markov::conditional::Additional, Failure> {
+        stacks: Option<StackTerms>,
+    ) -> Result<(markov::conditional::Additional, Option<ExecutionerRates>), Failure> {
         use Action::*;
-        let actions = [Bloodthirst, RagingBlow, Rampage, Whirlwind];
+        let actions = [Bloodthirst, RagingBlow, Rampage, Whirlwind, Execute];
         let gcd = (self.strikes.gcd_us + 500) / 1000;
         let kernels = actions
             .map(|a| proc[0].kernel(a, gcd))
             .into_iter()
             .collect::<Result<Vec<_>, _>>()?;
-        balance.conditional(&kernels, |s| {
+        let joint = balance.joint(&kernels, |s| -> Result<_, Failure> {
             let action = self.choose(s)?.ok_or(Error::Entry)?;
             let index = actions
                 .iter()
                 .position(|&a| a == action)
                 .ok_or(Error::Entry)?;
-            // Bloodthirst checks before refreshing Enrage. Rampage checks
-            // on its fourth strike, after its guaranteed Enrage.
             let up = s.enrage > 0 || action == Rampage;
             Ok((index, self.physical * proc[usize::from(up)].damage))
-        })
+        })?;
+        let executioner = if let Some(stacks) = stacks {
+            let rows = balance
+                .states
+                .iter()
+                .map(|&s| -> Result<_, Failure> {
+                    Ok((self.choose(s)?.ok_or(Error::Entry)?, s.enrage > 0))
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            Some(stacks.rates(
+                &joint,
+                &rows,
+                self.strikes.gcd_us,
+                proc[0].rampage_delay_ms * 1000,
+                self.physical,
+            )?)
+        } else {
+            None
+        };
+        Ok((joint.rates, executioner))
     }
 
     fn row(&self, s: State) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
@@ -554,6 +574,7 @@ impl Fury {
                 | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 119112 | 134031
                 | 134033 => (),
                 117411 if branch == Branch::Slayer => (),
+                117381 | 136075 if branch == Branch::Slayer && self.entry(117411).is_some() => (),
                 112205 if branch == Branch::Thane => (),
                 117400 | 117413 | 117389 | 118834
                     if branch == Branch::Thane && self.entry(117400).is_some() =>
@@ -652,11 +673,6 @@ impl Fury {
         };
         let normal = attack(false)?;
         let execute = if normal.target_ready(target.health_pct) {
-            // Executioner affects both Execute hands. Its stack count and
-            // remaining duration are not represented by the PRD kernel.
-            if dominance.is_some() {
-                return Err(Failure::UnsupportedTalent(117411));
-            }
             Some([normal, attack(true)?])
         } else {
             None
@@ -681,18 +697,23 @@ impl Fury {
             wrath: self.entry(112255).is_some(),
         };
         let base = markov::rates::balance(State::default(), |s| model.row(s))?;
-        let (slayer_per_second, slayer_dps, residual) = if let Some(proc) = dominance {
-            let extra = model.slayer(&base, proc)?;
+        let (slayer_per_second, slayer_dps, residual, executioner) = if let Some(proc) = dominance {
+            let stacks = execute
+                .map(|_| self.stack_terms(&stats, dps, critical))
+                .transpose()?;
+            let (extra, executioner) = model.slayer(&base, proc, stacks)?;
             (
                 extra.events_per_second,
                 extra.reward_per_second,
                 extra.residual,
+                executioner,
             )
         } else {
-            (0., 0., 0.)
+            (0., 0., 0., None)
         };
         let r = base.rates;
-        let execute_dps = r.per_second[Reward::ExecuteDps as usize];
+        let execute_dps =
+            r.per_second[Reward::ExecuteDps as usize] + executioner.map_or(0., |e| e.bonus_dps);
         let weapon_dps = r.per_second[Reward::WeaponDps as usize];
         let bloodthirst_dps = r.per_second[Reward::BloodthirstDps as usize];
         let raging_blow_dps = r.per_second[Reward::RagingBlowDps as usize];
@@ -716,6 +737,7 @@ impl Fury {
             return Err(Failure::Chain(markov::Error::NonUniqueOrIllConditioned));
         }
         Ok(RotationRates {
+            executioner,
             clap_dps,
             clap_per_second,
             lightning_dps,

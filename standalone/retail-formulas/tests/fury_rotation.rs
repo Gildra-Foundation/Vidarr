@@ -220,16 +220,12 @@ fn improved_execute_and_massacre_change_the_rotation_at_thirty_five_percent() {
 }
 
 #[test]
-fn execute_checks_lightning_once_and_fails_closed_for_missing_executioner_stacks() {
+fn execute_checks_lightning_once_and_rejects_bad_target_health() {
     let extra = [(117400, 1)];
     let r = calc(Branch::Thane, Grid::Five, &extra, phase(15.)).unwrap();
     close(
         r.lightning_per_second,
         0.25 * (r.raging_blow_per_second + r.execute_per_second),
-    );
-    assert_eq!(
-        calc(Branch::Slayer, Grid::Five, &[(117411, 1)], phase(15.)).unwrap_err(),
-        Failure::UnsupportedTalent(117411)
     );
     for pct in [0., 100.1, -1., f64::NAN] {
         assert!(calc(Branch::Thane, Grid::Five, &[], phase(pct)).is_err());
@@ -263,4 +259,21 @@ fn phase_conditioning_preserves_the_stationary_resource_balance() {
         paired.spent + paired.wasted,
     );
     assert!(paired.residual < 1e-10);
+}
+
+#[test]
+fn executioner_and_dominance_share_a_single_proc_law() {
+    let run = |extra: &[(u32, u8)]| calc(Branch::Slayer, Grid::Five, extra, phase(15.)).unwrap();
+    let base = run(&[]);
+    let active = run(&[(117411, 1)]);
+    let stacks = active.executioner.unwrap();
+    assert!(stacks.at_execute > 0. && stacks.at_execute < 5.);
+    assert!(stacks.uptime > 0. && stacks.uptime < 1.);
+    assert!((stacks.mean_stacks - 12. * active.slayer_per_second).abs() < 0.001);
+    assert!(stacks.overflow_bound > 0. && stacks.overflow_bound < 0.001);
+    close(active.execute_dps - base.execute_dps, stacks.bonus_dps);
+    close(active.dps - base.dps, stacks.bonus_dps + active.slayer_dps);
+    close(active.execute_per_second, base.execute_per_second);
+    close(active.generated, base.generated);
+    assert!(base.executioner.is_none());
 }
