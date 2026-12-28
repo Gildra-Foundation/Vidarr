@@ -1,0 +1,2 @@
+variant	clock	mode	us	budget	seed	off_us	status	dps	se	gain_pct	gain_se_pp	lightning	bath	gushing	wounds	odyn	rampages	executes	reck_seconds	decisions	work
+base	distributed	exact	8000000	240000	0	50000	ok	12329.033316518411	0	0	0	339.98075235306834	558.9026741051688	0	0	0	2.9637672565256343	0	8.000000000000039	7.000000000000142	4742

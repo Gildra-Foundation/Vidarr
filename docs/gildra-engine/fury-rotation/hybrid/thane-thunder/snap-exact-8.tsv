@@ -1,0 +1,2 @@
+variant	clock	mode	us	budget	seed	off_us	status	dps	se	gain_pct	gain_se_pp	lightning	bath	gushing	wounds	odyn	rampages	executes	reck_seconds	decisions	work	avatar_seconds	avatar_casts	clap_dps	clap_casts	blast_dps	blast_casts	rend_dps	rend_applications
+snap	distributed	exact	8000000	240000	0	50000	ok	13927.88052714767	0	0	0	549.7714351168777	665.9429995927446	0	0	0	2.951250000000013	0	7.9999999999999245	6.999999999999936	5414	7.9999999999999245	1.0000000000000002	0	0	3117.6892101582766	1.9512500000000073	270.93702101662285	1.9512500000000073

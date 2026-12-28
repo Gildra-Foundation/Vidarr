@@ -1,0 +1,2 @@
+variant	clock	mode	us	budget	seed	off_us	status	dps	se	gain_pct	gain_se_pp	lightning	bath	gushing	wounds	odyn	rampages	executes	reck_seconds	decisions	work	avatar_seconds	avatar_casts	clap_dps	clap_casts	blast_dps	blast_casts	rend_dps	rend_applications
+flash	distributed	sample	8000000	32768	53023	50000	ok	15737.795333429607	3.621931940729859	0	0	2073.631610888607	665.6312632032528	0	0	0	2.806854248046875	0	8	7	229376	8	1	0	0	2884.361806890907	1.806854248046875	270.81019195062544	1.806854248046875
