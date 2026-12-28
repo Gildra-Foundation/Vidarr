@@ -119,6 +119,8 @@ fn unsupported_cooldown_interactions_are_explicit() {
         (Branch::Slayer, vec![(112285, 1)]),
         (Branch::Slayer, vec![(112281, 1), (117411, 1)]),
         (Branch::Thane, vec![(112285, 1), (112301, 1)]),
+        (Branch::Thane, vec![(112281, 1), (112301, 1)]),
+        (Branch::Slayer, vec![(112281, 1), (112301, 1), (117411, 1)]),
         (Branch::Thane, vec![(119139, 1)]),
         (Branch::Thane, vec![(112281, 1), (134032, 1)]),
     ] {
@@ -770,4 +772,38 @@ fn power_consumption_crosses_the_reckless_abandon_boundary() {
     close(p.procs_per_second, 0.15 * r.lightning_per_second);
     close(r.generated + r.refunded, r.spent + r.wasted);
     close(r.bloodbath_ticks_per_second, 2. * r.bloodbath_per_second);
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "joint cooldown and Sudden Death law for release builds"
+)]
+fn sudden_death_crosses_recklessness_and_its_replacement_attacks() {
+    for abandon in [false, true] {
+        let mut extra = vec![(112281, 1), (112301, 1)];
+        if abandon {
+            extra.push((119139, 1));
+        }
+        let r = calc(Branch::Slayer, Grid::Five, &extra, phase(100.)).unwrap();
+        assert!(r.residual < 1e-10);
+        assert!(r.sudden_death_attempts_per_second > r.sudden_death_per_second);
+        assert!(r.sudden_death_per_second >= r.sudden_death_consumed_per_second);
+        assert!(r.sudden_death_consumed_per_second > 0.);
+        close(r.sudden_death_consumed_per_second, r.execute_per_second);
+        close(r.generated + r.refunded, r.spent + r.wasted);
+        close(r.spent, 80. * r.rampage_per_second + r.execute_spend);
+        close(r.recklessness_uptime, 12. * r.recklessness_per_second);
+        close(
+            r.activation_rage_per_second,
+            if abandon {
+                50. * r.recklessness_per_second
+            } else {
+                0.
+            },
+        );
+        assert_eq!(r.bloodbath_per_second > 0., abandon);
+        assert_eq!(r.crushing_blow_per_second > 0., abandon);
+        close(r.bloodbath_ticks_per_second, 2. * r.bloodbath_per_second);
+    }
 }

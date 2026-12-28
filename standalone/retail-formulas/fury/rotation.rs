@@ -1090,8 +1090,13 @@ impl Fury {
                 | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 112301 | 119112
                 | 134031 | 134033 => (),
                 119139 if self.entry(112281).is_some() => (),
+                // On the Slayer list Recklessness does not interrupt the
+                // regular GCD lattice of Sudden Death attempts. Its stacks,
+                // ICD and previous attempt gap cross both cooldown boundaries.
+                // Dominance and its Execute modifiers need a separate coupling.
+                112281 if branch == Branch::Slayer && self.entry(117411).is_none() => (),
                 112281 | 112285
-                    if (entry.talent().entry == 112281 || branch == Branch::Thane)
+                    if branch == Branch::Thane
                         && self.entry(117411).is_none()
                         && self.entry(112301).is_none() =>
                 {

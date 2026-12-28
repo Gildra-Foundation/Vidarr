@@ -111,8 +111,8 @@ fn main() {
         "choose one Thane series and optionally --execute and --bins=N"
     );
     assert!(
-        !cooldowns || !(heroes || sudden || demise),
-        "--cooldowns allows only --slayer-only, --execute and --bins=N"
+        !cooldowns || !(heroes || demise || (sudden && !slayer_only)),
+        "cooldown controls exclude heroes and require --slayer-only for --sudden"
     );
     assert!(
         !shared || (snap || passives || burst_passives),
