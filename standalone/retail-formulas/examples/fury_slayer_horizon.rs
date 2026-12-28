@@ -29,14 +29,6 @@ const BLADE_FIELDS: &str = concat!(
     "\tbladestorm_dps\tbladestorm_casts\tbladestorm_ticks\tbladestorm_rage",
     "\tbolt_dps\tbolt_casts\tlocked_seconds\tdemise_stacks_spent\toverwhelmed_seconds\tblade_cdr_seconds"
 );
-const BLADE_CONTROLS: [&[u32]; 6] = [
-    &[112284, 117383], // Bladestorm and Culling Cyclone
-    &[117383],         // Culling Cyclone
-    &[117385],         // Imminent Demise
-    &[117417],         // Unrelenting Onslaught
-    &[117407],         // Overwhelming Blades
-    &[112198, 118850], // Storm Bolt and Honed Reflexes
-];
 const FIXED: Pull = Pull {
     charge: true,
     off_hand_us: 50_000,
@@ -75,16 +67,10 @@ fn main() {
         _ => panic!("expected exact, fixed or charge"),
     }
 
-    let profiles = match (mode.as_str(), blade) {
-        ("charge", false) => mid::controls(index),
-        ("charge", true) => {
-            let mut profiles = vec![mid::profile(index, true)];
-            for omit in BLADE_CONTROLS {
-                profiles.push(profiles[0].without(omit));
-            }
-            profiles
-        }
-        _ => vec![mid::profile(index, blade)],
+    let profiles = if mode == "charge" {
+        mid::controls(index, blade)
+    } else {
+        vec![mid::profile(index, blade)]
     };
     let inputs: Vec<_> = profiles.iter().map(mid::Profile::candidate).collect();
     let models = if mode == "charge" {
@@ -111,17 +97,7 @@ fn main() {
     let header = format!("{HEADER}{extra}\twork");
     println!("{header}");
     for (i, profile) in profiles.iter().enumerate() {
-        let omitted: Vec<_> = profile
-            .omitted
-            .iter()
-            .copied()
-            .filter(|id| !profiles[0].omitted.contains(id))
-            .collect();
-        let label = if omitted.is_empty() {
-            "0".to_owned()
-        } else {
-            ids(&omitted)
-        };
+        let label = profile.omission(&profiles[0]);
         let prefix = format!(
             "{name}\t{mode}\t{duration_us}\t{budget}\t{seed}\t{delay}\t{label}\t{}\t{}\t{}\t{}",
             profile.included.len(),

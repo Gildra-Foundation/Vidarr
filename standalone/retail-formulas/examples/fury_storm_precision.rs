@@ -1,6 +1,6 @@
-//! BINS WORKERS SEED GROUPS adaptive|buffered|checked|fixed [charge|MID1|MID2]
+//! BINS WORKERS SEED GROUPS adaptive|buffered|checked|fixed [charge|MID1|MID2] [blade]
 //! Use 1 and charge for the exact swing clock with a variable opening delay.
-//! Compare five one-entry omissions to the same full 120-second build.
+//! Compare five omissions, or six with MID blade, to the same 120-second base.
 #[path = "support/elkardia.rs"]
 mod elkardia;
 #[path = "support/mid.rs"]
@@ -32,6 +32,11 @@ fn main() {
         Some("charge") | None => None,
         _ => panic!("expected charge, MID1, MID2 or no opening flag"),
     };
+    let blade = match args.next().as_deref() {
+        None => false,
+        Some("blade") if mid.is_some() => true,
+        _ => panic!("blade requires MID1 or MID2"),
+    };
     assert!(
         args.next().is_none()
             && matches!(mode.as_str(), "fixed" | "adaptive" | "buffered" | "checked")
@@ -40,14 +45,17 @@ fn main() {
     assert!(workers > 0 && (2..=u32::MAX as usize).contains(&groups));
 
     let (models, omissions) = if let Some(index) = mid {
-        let profiles = mid::controls(index);
+        let profiles = mid::controls(index, blade);
         let candidates = profiles
             .iter()
             .map(mid::Profile::candidate)
             .collect::<Vec<_>>();
         (
             Horizon::prepare_slayer_charge(&candidates, workers).unwrap(),
-            mid::CONTROLS,
+            profiles
+                .iter()
+                .map(|p| p.omission(&profiles[0]))
+                .collect::<Vec<_>>(),
         )
     } else {
         let selected = elkardia::entries(
@@ -77,7 +85,7 @@ fn main() {
             Horizon::prepare_many(&candidates, workers)
         }
         .unwrap();
-        (models, OMIT)
+        (models, OMIT.iter().map(u32::to_string).collect())
     };
     let (confirmation, counts, rows, refs, gains, pilot) = if mode != "fixed" {
         let goal = Precision {
@@ -119,13 +127,20 @@ fn main() {
             None,
         )
     };
+    let size = omissions.len();
     assert_eq!(
         (counts.len(), rows.len(), refs.len(), gains.len()),
-        (6, 6, 5, 5)
+        (size, size, size - 1, size - 1)
     );
     let standings = Horizon::standings(rows[0].dps, &gains, 5, 2.).unwrap();
     println!("omit,bins,mode,seed,groups,confirmation_seed,count,dps,se,reference_dps,gain_pct,gain_se_pp,pilot_se_pp,work,paired_dps,rank,contender");
     for (i, omit) in omissions.into_iter().enumerate() {
+        // The paired omission is a single CSV cell, as in the TSV reference.
+        let omit = if omit.contains(',') {
+            format!("\"{omit}\"")
+        } else {
+            omit
+        };
         let r = &rows[i];
         let rank = standings.iter().position(|v| v.index == i).unwrap() + 1;
         let standing = standings[rank - 1];

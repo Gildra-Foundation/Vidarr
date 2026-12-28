@@ -12,7 +12,15 @@ use retail_formulas::{
     SLOT_NAMES,
 };
 
-pub const CONTROLS: [u32; 6] = [0, 117385, 134032, 136735, 112271, 137472];
+const CONTROLS: [&[u32]; 5] = [&[117385], &[134032], &[136735], &[112271], &[137472]];
+const BLADE_CONTROLS: [&[u32]; 6] = [
+    &[112284, 117383], // Bladestorm and Culling Cyclone
+    &[117383],         // Culling Cyclone
+    &[117385],         // Imminent Demise
+    &[117417],         // Unrelenting Onslaught
+    &[117407],         // Overwhelming Blades
+    &[112198, 118850], // Storm Bolt and Honed Reflexes
+];
 
 const OMIT: [u32; 12] = [
     112224, 112267, 112275, 112284, 117383, 117406, 117407, 117417, 123770, 136074, 136076, 136449,
@@ -49,8 +57,23 @@ impl Profile {
         }
     }
 
+    pub fn omission(&self, base: &Self) -> String {
+        let label = self
+            .omitted
+            .iter()
+            .filter(|id| !base.omitted.contains(id))
+            .map(u32::to_string)
+            .collect::<Vec<_>>()
+            .join(",");
+        if label.is_empty() {
+            "0".to_owned()
+        } else {
+            label
+        }
+    }
+
     /// Remove active entries together while keeping every other original rank.
-    pub fn without(&self, omit: &[u32]) -> Self {
+    fn without(&self, omit: &[u32]) -> Self {
         let mut entries = self.entries.clone();
         entries.retain(|(id, _)| !omit.contains(id));
         assert_eq!(entries.len() + omit.len(), self.entries.len());
@@ -70,10 +93,11 @@ impl Profile {
     }
 }
 
-pub fn controls(index: usize) -> Vec<Profile> {
-    let mut profiles = vec![profile(index, false)];
-    for &omit in &CONTROLS[1..] {
-        profiles.push(profiles[0].without(&[omit]));
+pub fn controls(index: usize, blade: bool) -> Vec<Profile> {
+    let mut profiles = vec![profile(index, blade)];
+    let controls: &[&[u32]] = if blade { &BLADE_CONTROLS } else { &CONTROLS };
+    for omit in controls {
+        profiles.push(profiles[0].without(omit));
     }
     profiles
 }
