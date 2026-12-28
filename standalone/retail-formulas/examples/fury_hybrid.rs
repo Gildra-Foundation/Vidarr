@@ -182,6 +182,23 @@ mod tests {
     }
 
     #[test]
+    fn comparisons_reuse_the_same_ordered_batches_for_each_contrast() {
+        let models = [true, false, true].map(|power| prepare(false, 100, power, &[]).unwrap());
+        let budget = Budget { batches: 9, ..TINY };
+        let (rows, gains) = Storm::compare(&models, budget, 1).unwrap();
+        assert_eq!(rows, Storm::estimate_many(&models, budget, 2).unwrap());
+        assert_eq!(
+            (rows.clone(), gains.clone()),
+            Storm::compare(&models, budget, 4).unwrap()
+        );
+        assert_eq!(gains.len(), 2);
+        assert!((gains[0].percent - 100. * (rows[1].dps / rows[0].dps - 1.)).abs() < 1e-12);
+        assert_eq!(gains[1].percent, 0.);
+        assert!(gains[1].standard_error_pp < 1e-12 && gains[1].unpaired_error_pp > 0.);
+        assert!(Storm::compare(&models[..1], budget, 2).is_err());
+    }
+
+    #[test]
     fn unsupported_combinations_and_unusable_budgets_are_errors() {
         assert_eq!(
             estimate(false, 100, true, TINY, &[(112281, 1)]).unwrap_err(),

@@ -2,6 +2,9 @@
 //! Only the state carrying feedback into the next decision is sampled.
 //! Every immediate reward (including the damage of all Lightning branches)
 //! is integrated before the draw. No external simulator or saved rates.
+mod paired;
+pub use paired::Gain;
+
 use super::{
     storm, Branch, Failure, Fury, ItemStats, Resolution, Reward, State, Target, Weapon, TERMS,
 };
@@ -21,7 +24,7 @@ pub struct Budget {
     pub cycles: usize,
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Estimate {
     pub dps: f64,
     /// Sampling error across independent batches, excluding model bias.
@@ -258,6 +261,44 @@ impl Storm {
         budget: Budget,
         workers: usize,
     ) -> Result<Vec<Estimate>, Failure> {
+        Self::reduce(models, budget, workers, |_, _| {})
+    }
+
+    /// Compare each subsequent candidate to the first on the same batch
+    /// streams. Reuse its totals in the ordered reduction, without a second
+    /// run or a batch-by-candidate allocation. Results follow input order.
+    pub fn compare(
+        models: &[Self],
+        budget: Budget,
+        workers: usize,
+    ) -> Result<(Vec<Estimate>, Vec<Gain>), Failure> {
+        if models.len() < 2 {
+            return Err(Error::Stats.into());
+        }
+        let mut pairs: Vec<_> = (1..models.len())
+            .map(|_| paired::Pairs::default())
+            .collect();
+        let mut baseline = (0., 0.);
+        let rows = Self::reduce(models, budget, workers, |index, sample| {
+            if index == 0 {
+                baseline = sample;
+            } else {
+                pairs[index - 1].add(baseline, sample);
+            }
+        })?;
+        let gains = pairs
+            .into_iter()
+            .map(|p| p.finish().ok_or(markov::Error::NonFiniteRate))
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok((rows, gains))
+    }
+
+    fn reduce(
+        models: &[Self],
+        budget: Budget,
+        workers: usize,
+        mut pair: impl FnMut(usize, (f64, f64)),
+    ) -> Result<Vec<Estimate>, Failure> {
         let workers = std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?;
         for model in models {
             model.validate(budget)?;
@@ -272,7 +313,9 @@ impl Storm {
             workers,
             |i| models[i % models.len()].batch(budget, i / models.len()),
             |i, (total, time, steps)| {
-                let (groups, sum) = &mut totals[i % models.len()];
+                let index = i % models.len();
+                pair(index, (total[0], time));
+                let (groups, sum) = &mut totals[index];
                 groups.add(total, time);
                 *sum += steps;
             },
