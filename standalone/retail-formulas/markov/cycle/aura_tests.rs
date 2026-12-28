@@ -185,3 +185,141 @@ fn reject_invalid_durations_and_unusable_grant_probabilities() {
         assert!(b.aura(UNIT, MANUAL, TRIGGER, |_| weights, active).is_err());
     }
 }
+
+fn always_active(s: bool, first: bool) -> Result<Row, Error> {
+    if first {
+        law(s, true)
+    } else {
+        active(s, holding(s))
+    }
+}
+
+// Joint weights by destination and grant count (0, 1, 2), divided by
+// 32. Inactive P(true) is 22/32 or 5/32, versus 12/32 or 24/32 when
+// active. Conditional grant distributions also differ by destination.
+fn weights(s: bool) -> [(bool, [u8; 3]); 2] {
+    if s {
+        [(true, [3, 1, 1]), (false, [13, 5, 9])]
+    } else {
+        [(true, [14, 5, 3]), (false, [3, 5, 2])]
+    }
+}
+
+fn inactive(s: bool) -> Result<Row, Error> {
+    let mut row = vec![];
+    // Deliberately interleave destinations with multiple outcome labels.
+    for count in (0..3).rev() {
+        for (next, w) in weights(s) {
+            let up = if count == 0 { 0. } else { seconds(holding(s)) };
+            row.push(Outcome {
+                next,
+                probability: f64::from(w[count]) / 32.,
+                seconds: seconds(holding(s)),
+                rewards: [
+                    0.,
+                    f64::from(count == 1),
+                    f64::from(count == 2),
+                    up,
+                    0.,
+                    up * f64::from(next),
+                ],
+            });
+        }
+    }
+    Ok(row)
+}
+
+fn expanded_coupled(
+    (s, left): (bool, u64),
+    first: bool,
+) -> Result<Vec<Outcome<(bool, u64), 6>>, Error> {
+    if first || left > 0 {
+        return expanded((s, left), first);
+    }
+    let mut row = vec![];
+    for (next, w) in weights(s) {
+        for (count, weight) in w.into_iter().enumerate() {
+            let duration = TRIGGER * count as u64;
+            let up = seconds(duration.min(holding(s)));
+            row.push(Outcome {
+                next: (next, duration.saturating_sub(holding(s))),
+                probability: f64::from(weight) / 32.,
+                seconds: seconds(holding(s)),
+                rewards: [
+                    0.,
+                    f64::from(count == 1),
+                    f64::from(count == 2),
+                    up,
+                    0.,
+                    if next { up } else { 0. },
+                ],
+            });
+        }
+    }
+    Ok(row)
+}
+
+#[test]
+fn coupled_aura_matches_explicit_joint_law_and_recomputes_cycle_length() {
+    let full = balance(&[(false, 0)], &BANDS, UNIT, 1, MAX_DELAY, expanded_coupled).unwrap();
+    let base = balance(&[false], &BANDS, UNIT, 1, MAX_DELAY, always_active).unwrap();
+    let mut partial = false;
+    let (rates, elapsed) = base
+        .coupled_aura(UNIT, MANUAL, TRIGGER, starts, inactive, |s, remaining| {
+            assert!(remaining < holding(s));
+            partial = true;
+            active(s, remaining)
+        })
+        .unwrap();
+    assert!(partial);
+    // Changed successor probabilities change the chance of a two-unit
+    // hold at the last decision, hence the normalizer of every reward.
+    assert!((full.seconds - base.seconds).abs() > 1e-5);
+    assert!((elapsed - full.seconds).abs() < 1e-10);
+    assert!(rates.residual < 1e-10);
+    for (a, b) in full.rates.per_second.into_iter().zip(rates.per_second) {
+        assert!(a > 0. && (a - b).abs() < 1e-10, "expanded {a}, coupled {b}");
+    }
+    let [manual, one, two, up, ..] = rates.per_second;
+    assert!((manual * elapsed - 1.).abs() < 1e-10);
+    assert!((up - manual * seconds(MANUAL) - (one + 2. * two) * seconds(TRIGGER)).abs() < 1e-10);
+}
+
+#[test]
+fn reject_invalid_joint_grants_support_and_holding_times() {
+    let base = balance(&[false], &BANDS, UNIT, 1, MAX_DELAY, always_active).unwrap();
+    for case in 0..5 {
+        let changed = |s| -> Result<Row, Error> {
+            let mut row = inactive(s)?;
+            match case {
+                // Both destinations still exist, but only one has a
+                // positive no-grant path. The row mean hides this.
+                0 => row.iter_mut().filter(|e| e.next).for_each(|e| {
+                    e.rewards[1] = 1.;
+                    e.rewards[2] = 0.;
+                }),
+                1 => row[0].rewards[1] = 1., // both indicators set
+                2 => row[0].rewards[2] = 0.5,
+                3 => row.iter_mut().for_each(|e| e.next = false),
+                _ => row
+                    .iter_mut()
+                    .for_each(|e| e.seconds = seconds(3 * UNIT - holding(s))),
+            }
+            Ok(row)
+        };
+        assert!(
+            base.coupled_aura(UNIT, MANUAL, TRIGGER, starts, changed, active)
+                .is_err(),
+            "case {case}"
+        );
+    }
+    let changed = |s, remaining| -> Result<Row, Error> {
+        let mut row = active(s, remaining)?;
+        row[0].probability = 0.5;
+        row[1].probability = 0.5;
+        Ok(row)
+    };
+    assert!(base
+        .coupled_aura(UNIT, MANUAL, TRIGGER, starts, inactive, changed)
+        .is_err());
+}

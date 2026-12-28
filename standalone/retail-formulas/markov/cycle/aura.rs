@@ -1,9 +1,11 @@
-//! Joint probabilities of a renewable aura and an autonomous base chain.
-//! The base row fixes its duration and successor law. When the aura is
-//! down, an independent grant adds zero, one or two durations. At the
-//! renewal cut the manual grant adds to any surviving duration. This is
+//! Joint probabilities of a renewable aura and a base chain.
+//! The base row fixes the duration and possible successors. When the aura is
+//! down, the joint law can change the probability of each successor and
+//! add zero, one or two durations. At the renewal cut the manual grant
+//! adds to any surviving duration. This is
 //! a block product of the same sparse matrices, with one column per
 //! distinct remainder. No edges are copied for the extra coordinate.
+mod coupled;
 use super::{support::Ranks, Balance, Error, Outcome, Product, Rates, Row, MAX_LINKS};
 use crate::markov::TOL;
 use std::collections::BTreeMap;
@@ -175,13 +177,21 @@ impl Visits {
     }
 }
 
+#[derive(Clone, Copy)]
+enum Grants<'a> {
+    Independent(&'a [[f64; 2]]),
+    // Indexed by ordinary kernel edge, not source. Already includes
+    // the probability of taking that edge while the aura is down.
+    Coupled(&'a [[f64; 3]]),
+}
+
 impl<const N: usize> Product<N> {
     fn transport(
         &self,
         grid: &Grid,
         ranks: &[Ranks<'_>],
         start: &Block,
-        grants: &[[f64; 2]],
+        grants: Grants<'_>,
         mut visits: Option<&mut Visits>,
     ) -> Result<Block, Error> {
         let mut used = start.mass.len();
@@ -217,7 +227,10 @@ impl<const N: usize> Product<N> {
                         .iter()
                         .map(|&left| {
                             if left == 0 {
-                                Ok(usize::MAX)
+                                match grants {
+                                    Grants::Independent(_) => Ok(usize::MAX),
+                                    Grants::Coupled(_) => v.bucket(0, k.rows.len()),
+                                }
                             } else {
                                 v.bucket(
                                     if left >= duration { u64::MAX } else { left },
@@ -236,15 +249,17 @@ impl<const N: usize> Product<N> {
                 let mass = &from.mass[pos * width..(pos + 1) * width];
                 let tmp = &mut scratch[..shift.width];
                 tmp.fill(0.);
-                for (&p, &j) in mass.iter().zip(&shift.to) {
+                // Shift the already active columns once. The down column
+                // either shares the row law or contributes per edge.
+                let skip = usize::from(down);
+                for (&p, &j) in mass[skip..].iter().zip(&shift.to[skip..]) {
                     tmp[j] += p;
                 }
-                if down {
-                    let [one, two] = grants[i];
-                    let p = mass[0];
-                    tmp[0] -= p * (one + two);
-                    tmp[shift.grants[0]] += p * one;
-                    tmp[shift.grants[1]] += p * two;
+                if let (true, Grants::Independent(weights)) = (down, grants) {
+                    let [one, two] = weights[i];
+                    tmp[0] += mass[0] * (1. - (one + two));
+                    tmp[shift.grants[0]] += mass[0] * one;
+                    tmp[shift.grants[1]] += mass[0] * two;
                 }
                 if let Some(v) = visits.as_deref_mut().filter(|_| !first) {
                     for (&p, &key) in mass.iter().zip(&buckets[delay - 1]) {
@@ -255,12 +270,16 @@ impl<const N: usize> Product<N> {
                 }
                 let dest = blocks.get_mut(delay - 1).unwrap_or(&mut result);
                 let rank = ranks.get(degree + delay).unwrap_or(&ranks[0]);
-                for &(j, q) in self.edges(row) {
+                for (idx, &(j, q)) in self.edges(row).iter().enumerate() {
                     let offset = rank.index(j) * shift.width;
-                    for (a, &b) in dest.mass[offset..offset + shift.width]
-                        .iter_mut()
-                        .zip(tmp.iter())
-                    {
+                    let out = &mut dest.mass[offset..offset + shift.width];
+                    if let (true, Grants::Coupled(weights)) = (down, grants) {
+                        let [zero, one, two] = weights[row.start as usize + idx];
+                        out[0] += mass[0] * zero;
+                        out[shift.grants[0]] += mass[0] * one;
+                        out[shift.grants[1]] += mass[0] * two;
+                    }
+                    for (a, &b) in out.iter_mut().zip(tmp.iter()) {
                         *a += b * q;
                     }
                 }
@@ -319,6 +338,47 @@ fn correction<S: Eq, const N: usize>(
 }
 
 impl<S: Eq + Copy, M, const N: usize> Balance<S, M, N> {
+    // The full probability vector at the renewal boundary is unknown.
+    // Once the joint fixed point is found, contract the same product
+    // again to integrate rewards and verify the residual.
+    fn joint(&self, grid: &Grid, grants: Grants<'_>) -> Result<(Block, Visits, f64), Error> {
+        let p = &self.product;
+        let ranks = p.support.iter().map(|s| s.ranks()).collect::<Vec<_>>();
+        let mut start = Block::new(grid.keys(0), &ranks[0], &mut 0)?;
+        for (i, column) in p.support[0]
+            .indices()
+            .zip(start.mass.chunks_exact_mut(start.keys.len()))
+        {
+            column[0] = self.mass[i];
+        }
+        let mut measure = false;
+        let mut visits = Visits {
+            keys: BTreeMap::new(),
+            counts: Vec::new(),
+        };
+        for _ in 0..128 {
+            let end = p.transport(grid, &ranks, &start, grants, measure.then_some(&mut visits))?;
+            let residual = end
+                .mass
+                .iter()
+                .zip(&start.mass)
+                .map(|(x, y)| (x - y).abs())
+                .sum::<f64>();
+            if !residual.is_finite() || (end.mass.iter().sum::<f64>() - 1.).abs() > 1e-10 {
+                return Err(Error::InvalidLaw);
+            }
+            if measure {
+                if residual > 1e-10 {
+                    return Err(Error::NonUniqueOrIllConditioned);
+                }
+                return Ok((start, visits, residual));
+            }
+            measure = residual < 1e-11;
+            start = end;
+        }
+        Err(Error::NonUniqueOrIllConditioned)
+    }
+
     /// Exactly two bands: one manual activation and a repeated ordinary
     /// kernel. The incoming base distribution is already stationary.
     /// The caller guarantees that, conditional on the source row, grant
@@ -361,69 +421,31 @@ impl<S: Eq + Copy, M, const N: usize> Balance<S, M, N> {
             }
         }
         let grid = Grid::new(unit, manual, trigger, p.support.len(), p.delays, earliest)?;
-        let ranks = p.support.iter().map(|s| s.ranks()).collect::<Vec<_>>();
-        let mut start = Block::new(grid.keys(0), &ranks[0], &mut 0)?;
-        for (i, column) in p.support[0]
-            .indices()
-            .zip(start.mass.chunks_exact_mut(start.keys.len()))
-        {
-            column[0] = self.mass[i];
-        }
-        let mut measure = false;
-        let mut visits = Visits {
-            keys: BTreeMap::new(),
-            counts: Vec::new(),
-        };
-        for _ in 0..128 {
-            let end = p.transport(
-                &grid,
-                &ranks,
-                &start,
-                &grants,
-                measure.then_some(&mut visits),
-            )?;
-            let residual = end
-                .mass
-                .iter()
-                .zip(&start.mass)
-                .map(|(x, y)| (x - y).abs())
-                .sum::<f64>();
-            if !residual.is_finite() || (end.mass.iter().sum::<f64>() - 1.).abs() > 1e-10 {
-                return Err(Error::InvalidLaw.into());
+        let (_, visits, residual) = self.joint(&grid, Grants::Independent(&grants))?;
+        let mut delta = [0.; N];
+        for (key, bucket) in visits.keys {
+            for (i, &w) in visits.counts[bucket].iter().enumerate() {
+                if w == 0. {
+                    continue;
+                }
+                let row = &ordinary.rows[i];
+                let duration = unit * u64::from(row.delay);
+                let outcomes = active(self.states[i], key.min(duration))?;
+                correction(p, &self.states, row, outcomes, &mut delta, w / self.seconds)?;
             }
-            if measure {
-                if residual > 1e-10 {
-                    return Err(Error::NonUniqueOrIllConditioned.into());
-                }
-                let mut delta = [0.; N];
-                for (key, bucket) in visits.keys {
-                    for (i, &w) in visits.counts[bucket].iter().enumerate() {
-                        if w == 0. {
-                            continue;
-                        }
-                        let row = &ordinary.rows[i];
-                        let duration = unit * u64::from(row.delay);
-                        let outcomes = active(self.states[i], key.min(duration))?;
-                        correction(p, &self.states, row, outcomes, &mut delta, w / self.seconds)?;
-                    }
-                }
-                let mut per_second = self.rates.per_second;
-                for (v, d) in per_second.iter_mut().zip(delta) {
-                    *v += d;
-                    if !v.is_finite() {
-                        return Err(Error::NonFiniteRate.into());
-                    }
-                }
-                return Ok(Rates {
-                    per_second,
-                    residual: self.rates.residual.max(residual),
-                    ..self.rates
-                });
-            }
-            measure = residual < 1e-11;
-            start = end;
         }
-        Err(Error::NonUniqueOrIllConditioned.into())
+        let mut per_second = self.rates.per_second;
+        for (v, d) in per_second.iter_mut().zip(delta) {
+            *v += d;
+            if !v.is_finite() {
+                return Err(Error::NonFiniteRate.into());
+            }
+        }
+        Ok(Rates {
+            per_second,
+            residual: self.rates.residual.max(residual),
+            ..self.rates
+        })
     }
 }
 
