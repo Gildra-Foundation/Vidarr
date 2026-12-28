@@ -213,6 +213,8 @@ impl Grid {
 
 #[derive(Hash, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 struct State {
+    // Only the first Bloodthirst or its replacement on a fresh target.
+    fresh_meat: bool,
     sd: Age,
     blood: blood::Auras,
     wrath_age: u16,
@@ -511,13 +513,14 @@ impl Model {
         let mut effects = [Effect::default(); 4];
         match action {
             Some(Action::Bloodthirst | Action::Bloodbath) => {
+                let chance = if s.fresh_meat { 1. } else { t.enrage };
                 for (i, e) in effects.iter_mut().enumerate() {
                     let crit = i & 1;
                     let proc = i & 2 != 0;
                     let active = if proc { t.duration_us } else { s.enrage };
                     *e = Effect {
                         probability: (if crit == 1 { t.bt_crit } else { 1. - t.bt_crit })
-                            * if proc { t.enrage } else { 1. - t.enrage },
+                            * if proc { chance } else { 1. - chance },
                         blood_crit: crit == 1,
                         damage: t.bt_hit[up]
                             * self.blood.bloodthirst(s.blood)
@@ -812,8 +815,12 @@ impl Model {
             demise_delay,
             expiry,
             storm,
+            None,
             |_, _| Ok(None),
-            |action, ms, effects, _| observe(action, ms, effects),
+            |action, ms, effects, _| {
+                observe(action, ms, effects)?;
+                Ok(std::ops::ControlFlow::Continue(()))
+            },
             Destinations::All(&mut row),
         )?;
         Ok(row)
@@ -827,13 +834,16 @@ impl Model {
         demise_delay: Option<u64>,
         expiry: Option<(&Self, u64)>,
         storm: Option<storm::Window<'_>>,
+        // None for a stationary phase. Otherwise the unhasted delay to
+        // the first decision lattice point with Execute available by HP.
+        execute_in: Option<Ms>,
         stacks: impl FnOnce(Option<Action>, Ms) -> Result<Option<storm::berserk::Frame<'a>>, Failure>,
         observe: impl FnOnce(
             Option<Action>,
             Ms,
             &[Effect; 4],
             Option<storm::berserk::Frame<'a>>,
-        ) -> Result<(), Failure>,
+        ) -> Result<std::ops::ControlFlow<()>, Failure>,
         mut destinations: Destinations<'_>,
     ) -> Result<(Ms, Rage), Failure> {
         let action = self.choose_in_window(s, expiry)?;
@@ -949,6 +959,9 @@ impl Model {
             {
                 strikes = strikes.min(s.execute);
             }
+            if let Some(wait) = execute_in.filter(|&t| t != 0) {
+                strikes = strikes.min(wait.max(s.execute));
+            }
             if s.odyn != 0 {
                 strikes = strikes.min(storm::odyn::Cast::wait(s.odyn, t.gcd_us, t.gcd_ms));
             }
@@ -1041,7 +1054,11 @@ impl Model {
         };
         // A periodic reward observes the parent once, before the fan-out
         // over bolts, rage, weapon phases, Power and Sudden Death.
-        observe(action, delta, &effects, frame)?;
+        // A terminal reward has no successor. Avoid computing and
+        // sampling outcomes that cannot influence another decision.
+        if observe(action, delta, &effects, frame)?.is_break() {
+            return Ok((delta, spend));
+        }
         // TickLaw integrates the same conditional outcomes once. No
         // independent proc draw and no armor reduction on periodic damage.
         let (odyn, [dot, ticks]) = if let Some(cast) = self.odyn {
@@ -1264,6 +1281,7 @@ impl Model {
                                    b: &blast::Branch,
                                    power: &power::Branch| {
                     let mut next = State {
+                        fresh_meat: s.fresh_meat && !strike,
                         power: power.next,
                         wrath_age,
                         blood,
@@ -1276,12 +1294,14 @@ impl Model {
                         rage,
                         bt: bt.saturating_sub(delta),
                         clap,
-                        // Above the health threshold, once the last
-                        // stack is gone the cooldown is unobservable:
-                        // any new stack resets it before use.
+                        // Only a fixed high-health phase may erase
+                        // this cooldown on consumption of the last stack.
+                        // A falling target can enter Execute range first.
                         execute: if outcome.proc
                             || demise_delay.is_some()
-                            || (!self.execute_health && outcome.next.stacks == 0)
+                            || (execute_in.is_none()
+                                && !self.execute_health
+                                && outcome.next.stacks == 0)
                         {
                             0
                         } else {

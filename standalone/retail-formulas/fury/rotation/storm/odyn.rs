@@ -187,6 +187,63 @@ mod tests {
     }
 
     #[test]
+    fn first_target_and_execute_deadlines_persist_across_phase_decisions() {
+        use super::super::super::Destinations;
+        let phases = prepared();
+        let base = &phases.down;
+        let gcd = base.strikes.gcd_ms;
+        let fresh = State {
+            fresh_meat: true,
+            ..Default::default()
+        };
+        for left in [0, 3_000_000] {
+            let (m, expiry, storm) = phases.during(fresh, left);
+            let row = m.row_expiring(fresh, None, expiry, Some(storm)).unwrap();
+            assert!(row.iter().all(|e| !e.next.fresh_meat && e.next.enrage > 0));
+            let stale = State::default();
+            let row = m.row_expiring(stale, None, expiry, Some(storm)).unwrap();
+            assert!(row.iter().any(|e| e.next.enrage == 0));
+        }
+        let waiting = State {
+            fresh_meat: true,
+            rage: Rage::from_points(40.).unwrap(),
+            bt: 2 * gcd,
+            debt: base.strikes.ready_debt + 2 * gcd,
+            odyn: 100_000_000,
+            ..Default::default()
+        };
+        let row = |s, execute_in| {
+            let (m, expiry, storm) = phases.during(s, 0);
+            let mut rows = vec![];
+            let (ms, _) = m
+                .visit_expiring(
+                    s,
+                    None,
+                    expiry,
+                    Some(storm),
+                    execute_in,
+                    |_, _| Ok(None),
+                    |_, _, _, _| Ok(std::ops::ControlFlow::Continue(())),
+                    Destinations::All(&mut rows),
+                )
+                .unwrap();
+            (ms, rows)
+        };
+        let (ms, idle) = row(waiting, Some(500));
+        assert_eq!(ms, 500);
+        assert!(idle.iter().all(|e| e.next.fresh_meat));
+        let mut proc = waiting;
+        proc.sd.stacks = 1;
+        assert_eq!(base.choose(proc).unwrap(), Some(Action::Execute));
+        let (ms, edges) = row(proc, Some(gcd));
+        assert_eq!(ms, gcd);
+        assert!(edges
+            .iter()
+            .all(|e| e.next.sd.stacks == 0 && e.next.execute > 0));
+        assert!(row(proc, None).1.iter().all(|e| e.next.execute == 0));
+    }
+
+    #[test]
     fn fractional_expiry_before_one_gcd_prioritizes_rampage_over_bloodbath() {
         let mut phases = prepared();
         let model = &mut phases.timed.as_mut().unwrap().down;

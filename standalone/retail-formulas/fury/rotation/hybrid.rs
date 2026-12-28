@@ -351,6 +351,7 @@ impl Storm {
             None,
             expiry,
             Some(storm),
+            None,
             |action, delta| {
                 let ticks = 3 * delta / model.strikes.gcd_ms;
                 path.stacks
@@ -371,7 +372,8 @@ impl Storm {
                     self.phases.wounds.as_ref(),
                     left,
                     frame,
-                )
+                )?;
+                Ok(std::ops::ControlFlow::Continue(()))
             },
             super::Destinations::Sample(u, &mut draw),
         )?;
