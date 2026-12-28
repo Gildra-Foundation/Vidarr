@@ -231,7 +231,14 @@ fn groups(
                 action,
                 applies,
                 length,
-                s.enrage > 0,
+                // Remaining Enrage time is correlated with Gushing's age.
+                // Two Enrages lasting this whole decision may disagree
+                // at the next tick, even when the action is identical.
+                if source == Source::Gushing {
+                    s.enrage
+                } else {
+                    s.enrage.min(1)
+                },
                 s.enrage >= length,
                 s.rage >= model.cost,
                 // Keep the entire cooldown for Gushing. A ready flag would
@@ -318,13 +325,28 @@ fn groups(
 
 fn solve(
     groups: &[Group],
+    source: Source,
     bleed: Bleed,
     gcd: u64,
     value: impl Fn(&Group, u64) -> f64,
 ) -> Result<Rates, markov::Error> {
     let grid = Grid::new(bleed.duration_us, bleed.period_us, gcd);
-    let law = markov::rates::balance_hashed((0usize, Clock::default()), |(i, clock)| {
+    let start = (0usize, Clock::default(), 0u64);
+    let law = markov::rates::balance_hashed(start, |(i, clock, horizon)| {
         let g = &groups[i];
+        // Bloodthirst can start Enrage and a new Gushing Wound together.
+        // The second tick coincides with Enrage expiry at four seconds.
+        // Expiry was registered first (buff.cpp:2497, dot.cpp:1145,
+        // event_manager.cpp:145-149). Projecting the phase even with
+        // exact mean can move mass across that discontinuity. Keep the
+        // first duration exact, including pauses and any early refresh.
+        // A refresh preserves the phase and never restarts this horizon.
+        let horizon = if source == Source::Gushing && g.applies && clock.left == 0 {
+            bleed.duration_us
+        } else {
+            horizon
+        }
+        .saturating_sub(g.length);
         let clock = if g.applies {
             clock.apply(bleed.duration_us)
         } else {
@@ -332,20 +354,27 @@ fn solve(
         };
         let (next, rewards) = clock.reward(g.length, bleed.period_us, |t| value(g, t));
         let mut row = Vec::new();
-        for (c, p) in grid.project(next) {
+        let mut push = |c, p| {
             for (&j, &q) in &g.links {
                 row.push(Outcome {
-                    next: (j, c),
+                    next: (j, c, horizon),
                     probability: p * q,
                     seconds: g.length as f64 / 1e6,
                     rewards,
                 });
             }
+        };
+        if horizon > 0 {
+            push(next, 1.);
+        } else {
+            for (c, p) in grid.project(next) {
+                push(c, p);
+            }
         }
         Ok::<_, markov::Error>(row)
     })?;
     let mut marginal = vec![0.; groups.len()];
-    for (&(i, _), &p) in law.states.iter().zip(&law.mass) {
+    for (&(i, _, _), &p) in law.states.iter().zip(&law.mass) {
         marginal[i] += p;
     }
     let difference = groups
@@ -411,20 +440,26 @@ pub(super) fn measure(
     }
     let groups = groups(model, base, Source::Rend)?;
     let bleed = terms(fury, race, stats, dps)?;
-    let result = solve(&groups, bleed, model.strikes.gcd_us, |g, t| {
-        g.members
-            .iter()
-            .map(|m| {
-                let amount: f64 = m
-                    .enrage
-                    .iter()
-                    .map(|&(p, end)| p * bleed.damage[usize::from(end > t)])
-                    .sum();
-                amount * m.mass * model.periodic_factor(m.state, g.action, t)
-            })
-            .sum::<f64>()
-            / g.mass
-    })?;
+    let result = solve(
+        &groups,
+        Source::Rend,
+        bleed,
+        model.strikes.gcd_us,
+        |g, t| {
+            g.members
+                .iter()
+                .map(|m| {
+                    let amount: f64 = m
+                        .enrage
+                        .iter()
+                        .map(|&(p, end)| p * bleed.damage[usize::from(end > t)])
+                        .sum();
+                    amount * m.mass * model.periodic_factor(m.state, g.action, t)
+                })
+                .sum::<f64>()
+                / g.mass
+        },
+    )?;
     if (result.applications - applications).abs() > 1e-9 {
         return Err(markov::Error::InvalidLaw.into());
     }
@@ -450,20 +485,26 @@ pub(super) fn gushing(model: &Model, base: &Balance<State, TERMS>) -> Result<Rat
     let groups = groups(model, base, Source::Gushing)?;
     // Every application also refreshes Bloodborne, so the modifier is
     // already included in cold.bleed. It outlasts even a capped refresh.
-    let result = solve(&groups, cold.bleed, model.strikes.gcd_us, |g, t| {
-        g.members
-            .iter()
-            .map(|m| {
-                let amount: f64 = m
-                    .enrage
-                    .iter()
-                    .map(|&(p, end)| p * cold.bleed.damage[usize::from(end > t)])
-                    .sum();
-                amount * m.mass
-            })
-            .sum::<f64>()
-            / g.mass
-    })?;
+    let result = solve(
+        &groups,
+        Source::Gushing,
+        cold.bleed,
+        model.strikes.gcd_us,
+        |g, t| {
+            g.members
+                .iter()
+                .map(|m| {
+                    let amount: f64 = m
+                        .enrage
+                        .iter()
+                        .map(|&(p, end)| p * cold.bleed.damage[usize::from(end > t)])
+                        .sum();
+                    amount * m.mass
+                })
+                .sum::<f64>()
+                / g.mass
+        },
+    )?;
     if (result.applications - applications).abs() > 1e-9 {
         return Err(markov::Error::InvalidLaw.into());
     }
@@ -573,6 +614,7 @@ mod tests {
                 row(gcd, true, 2),
                 row(15 * gcd, false, 0),
             ],
+            Source::Rend,
             Bleed {
                 duration_us: 15 * SEC,
                 period_us: 3 * SEC,
@@ -589,6 +631,60 @@ mod tests {
         close(rates.effective * 25.5, 7.);
         close(rates.damage * 25.5, 8.);
         assert!(rates.residual < 1e-10);
+    }
+
+    #[test]
+    fn fresh_gushing_and_enrage_expire_on_exact_boundaries() {
+        // A crit grants a fresh bleed. Condition on the outcome where
+        // Bloodthirst grants Enrage. Neither a pause nor an early bleed
+        // refresh changes the time of the second tick. A one-microsecond
+        // extension should move just that tick into the buff.
+        for gcd in [1_222_222u64, 1_184_919] {
+            for gap in [gcd, gcd / 3] {
+                for refresh in [false, true] {
+                    let lengths = [gcd, gap, gcd, gcd, 9 * SEC];
+                    let total = lengths.iter().sum::<u64>() as f64 / SEC as f64;
+                    let mut groups = Vec::new();
+                    let mut offset = 0;
+                    for (i, length) in lengths.into_iter().enumerate() {
+                        let applies = i == 0 || (refresh && i == 2);
+                        let mass = 1. / lengths.len() as f64;
+                        let mut enrage = [(0., 0); 4];
+                        enrage[0] = (1., (4 * SEC).saturating_sub(offset));
+                        groups.push(Group {
+                            action: applies.then_some(Action::Bloodthirst),
+                            length,
+                            applies,
+                            members: vec![Member {
+                                state: State::default(),
+                                mass,
+                                enrage,
+                            }],
+                            mass,
+                            links: BTreeMap::from([((i + 1) % lengths.len(), 1.)]),
+                        });
+                        offset += length;
+                    }
+                    for (extension, expected) in [(0, 1.), (1, 2.)] {
+                        let rates = solve(
+                            &groups,
+                            Source::Gushing,
+                            Bleed {
+                                duration_us: 6 * SEC,
+                                period_us: 2 * SEC,
+                                damage: [0., 1.],
+                            },
+                            gcd,
+                            |g, t| f64::from(g.members[0].enrage[0].1 + extension > t),
+                        )
+                        .unwrap();
+                        close(rates.damage * total, expected);
+                        close(rates.applications * total, if refresh { 2. } else { 1. });
+                        close(rates.effective * 2., rates.uptime);
+                    }
+                }
+            }
+        }
     }
 
     #[test]
@@ -614,6 +710,7 @@ mod tests {
             };
             let rates = solve(
                 &[cast, gap],
+                Source::Rend,
                 Bleed {
                     duration_us: 15 * SEC,
                     period_us: 3 * SEC,
