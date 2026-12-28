@@ -53,7 +53,7 @@ pub struct Profile {
     pub included: Vec<u32>,
     pub omitted: Vec<u32>,
     pub omnium: Vec<u32>,
-    entries: Vec<(u32, u8)>,
+    pub(super) entries: Vec<(u32, u8)>,
     build: Fury,
     race: &'static str,
     items: [ItemStats; 1],
