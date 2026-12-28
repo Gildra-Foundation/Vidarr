@@ -60,7 +60,7 @@ pub(super) fn phase(c: Candidate<'_>, variable: bool) -> Result<Storm, Failure> 
     } else {
         None
     };
-    let phases = storm::Phases::slayer(plain, timed)?;
+    let phases = storm::Phases::without_avatar(plain, timed)?;
     let stacks = (b.berserker_rank()? > 0)
         .then(|| {
             if variable {

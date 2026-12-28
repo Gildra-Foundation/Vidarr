@@ -95,7 +95,7 @@ impl Phases {
         trigger: Ms,
         cast: Cooldown,
     ) -> Result<Self, Failure> {
-        if cast.snap_induction
+        if (cast.snap_induction && !down.variable)
             || cast.duration_ms == 0
             || cast.duration_ms >= cast.cooldown_ms
             || !WeaponWindow::independent_buffs(
@@ -136,24 +136,24 @@ impl Phases {
         }
     }
 
-    /// Slayer shares the decision and cooldown clocks but never enters
-    /// Avatar. Alias each unused Avatar column to its ordinary model.
-    /// Delayed hand bounds are checked by the selected Slayer law.
-    pub fn slayer(down: Model, timed: Option<(Model, Cooldown)>) -> Result<Self, Failure> {
+    /// Alias the unused Avatar column for Slayer and for Thane builds
+    /// without either source of the aura.
+    pub fn without_avatar(down: Model, timed: Option<(Model, Cooldown)>) -> Result<Self, Failure> {
         let unit = down.strikes.gcd_us;
         let up = timed.as_ref().map_or(&down, |(m, _)| m);
         if unit == 0
             || down.recklessness
             || up.recklessness != timed.is_some()
             || timed.as_ref().is_some_and(|(_, c)| {
-                c.snap_induction || c.duration_ms == 0 || c.duration_ms >= c.cooldown_ms
+                (c.snap_induction && !down.variable)
+                    || c.duration_ms == 0
+                    || c.duration_ms >= c.cooldown_ms
             })
             || !WeaponWindow::independent_buffs(&down.autos, &down.autos, &up.autos, &up.autos)
             || [&down, up].iter().any(|m| {
                 m.avatar
                     || m.strikes.gcd_us != unit
-                    || m.clap.is_some()
-                    || m.blast.is_some()
+                    || (!m.variable && (m.clap.is_some() || m.blast.is_some()))
                     || m.replaced != (m.bleed.is_some() && m.recklessness)
             })
         {
@@ -196,7 +196,7 @@ impl Phases {
             || unit != down.strikes.gcd_us
             || !up.avatar
             || down.avatar
-            || proc_us < 2 * unit
+            || (proc_us < 2 * unit && !(down.variable && proc_us == 0))
             || (extension_us > 0 && extension_us <= unit)
             || [&down, &up]
                 .into_iter()

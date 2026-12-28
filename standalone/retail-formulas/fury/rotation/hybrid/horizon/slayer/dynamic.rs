@@ -225,7 +225,7 @@ impl Law {
             } else {
                 1.
             },
-            avatar_duration: if m.avatar {
+            avatar_duration: if m.avatar && b.entry(117402).is_some() {
                 (3000 * b.storm_duration_ms()?) as u32
             } else {
                 0
@@ -507,7 +507,16 @@ mod tests {
         let ids = [112261, 112265, 112277, 117400, 117402, 117404]
             .into_iter()
             .chain(extra.iter().copied())
-            .map(|id| (id, 1))
+            .map(|id| {
+                (
+                    id,
+                    if id == 137003 && extra.contains(&137002) {
+                        2
+                    } else {
+                        1
+                    },
+                )
+            })
             .collect::<Vec<_>>();
         let build = Fury::new(&ids).unwrap();
         Horizon::prepare_thane_variable_pull(&[candidate(&build)], Pull::default(), 1)
@@ -528,7 +537,7 @@ mod tests {
         use crate::fury::Fury;
         use std::sync::Arc;
         let inputs = [
-            0, 112188, 112284, 117394, 136069, 112224, 112271, 117404, 112205,
+            0, 112188, 112284, 117394, 136069, 112224, 112271, 117404, 119139,
         ]
         .map(|extra| {
             let ids = [112261, 112265, 112277, 117400, 117402, extra]
@@ -541,7 +550,7 @@ mod tests {
         let candidates = inputs.each_ref().map(candidate);
         assert!(matches!(
             Horizon::prepare_thane_variable_charge(&candidates, 2),
-            Err(Failure::UnsupportedTalent(117402))
+            Err(Failure::UnsupportedTalent(119139))
         ));
         let m = Horizon::prepare_thane_variable_charge(&candidates[..8], 2).unwrap();
         for (i, h) in m.iter().enumerate() {

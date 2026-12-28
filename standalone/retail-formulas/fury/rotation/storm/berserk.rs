@@ -43,8 +43,7 @@ impl Table {
         let clock = Clock::new(minimum_us, cast.berserk_stacks)?;
         if base.down.rampage_delay[0] != 0
             || base.down.rampage_delay[1..].iter().any(|&us| us <= 1000)
-            || base.down.clap.is_some()
-            || base.down.blast.is_some()
+            || (!base.down.variable && (base.down.clap.is_some() || base.down.blast.is_some()))
             || base.down.conductive.is_some()
         {
             return Err(Error::Entry.into());
@@ -53,7 +52,7 @@ impl Table {
         let mut levels = Vec::with_capacity(limit.into());
         for k in 1..=limit {
             let terms = if !base.up.avatar {
-                Phases::slayer(
+                Phases::without_avatar(
                     prepare(false, false, k)?,
                     Some((prepare(true, false, k)?, cast)),
                 )?

@@ -1,0 +1,267 @@
+//! Joint checks at the boundaries of manual cooldowns, delayed grants,
+//! threshold decisions and the two-bolt support.
+use super::super::{tests::thane, *};
+use super::MS;
+
+fn close(a: f64, b: f64) {
+    assert!((a - b).abs() < 1e-10 * b.abs().max(1.), "{a} vs {b}");
+}
+
+fn frame(h: &Horizon, us: u64) -> View<'_> {
+    h.variable
+        .as_ref()
+        .unwrap()
+        .view(h, Health::new(us).unwrap())
+        .unwrap()
+}
+
+fn input(a: Action) -> Point {
+    Point {
+        queued: Some(a),
+        hands: [2000 * MS; 2],
+        cooldown: 50000 * MS,
+        ..Default::default()
+    }
+}
+
+#[test]
+fn manual_pair_grants_up_to_the_cap_and_only_avatar_resets_clap() {
+    for manual in [false, true] {
+        let mut extra = vec![
+            112205, 112281, 119139, 118833, 134032, 137004, 137003, 137002,
+        ];
+        if manual {
+            extra.push(112285);
+        }
+        let mut h = thane(&extra);
+        h.set_variable_timing(SlayerTiming::M70).unwrap();
+        let v = frame(&h, 120_000_000);
+        let mut x = Point::default();
+        x.s.storm.0 = 3000 * MS as u32;
+        x.s.enrage = 3_000_000;
+        x.thunder.clap = 1900 * MS;
+        let mut r = Reward::default();
+        let (action, _) = v.decide(&mut x, &mut r).unwrap();
+        assert_eq!(action, Some(Action::Bloodbath));
+        assert_eq!(x.s.blast.count, if manual { 2 } else { 1 });
+        assert_eq!(x.thunder.blast_left, 15000 * MS as u32);
+        assert_eq!(x.thunder.clap, if manual { 0 } else { 1900 * MS });
+        assert_eq!(x.s.storm.0, if manual { 23000 } else { 3000 } * MS as u32);
+        assert_eq!(r.casts, 1.);
+        assert_eq!(r.avatars, f64::from(manual));
+        assert_eq!(x.s.rage.points(), 50.);
+        assert_eq!(x.auras.berserk(), 0);
+        assert_eq!(x.reck, 18000 * MS);
+        assert_eq!(v.model(&x).blast.as_ref().unwrap()[0].chance, 0.);
+    }
+}
+
+#[test]
+fn double_bolts_share_the_old_avatar_and_only_one_power_refresh() {
+    let h = thane(&[112205, 117382, 117394, 136068, 136070, 118834]);
+    let v = frame(&h, 100_000);
+    for active in [false, true] {
+        let mut x = input(Action::ThunderBlast);
+        if active {
+            x.s.storm.0 = 500 * MS as u32;
+        }
+        v.law.thunder.grant(&mut x, 2);
+        let m = v.model(&x);
+        let spell = m.blast.as_ref().unwrap()[0];
+        let b = spell.lightning;
+        assert!(spell.forced_lightning && b.rage.points() > 0.);
+        let mut mass = [[[0.; 2]; 3]; 2];
+        v.row(x, &mut None, |y, p, r| {
+            let bolts =
+                ((y.s.rage.points() - spell.rage.points()) / b.rage.points()).round() as usize;
+            assert!((1..=2).contains(&bolts));
+            let avatar = if active {
+                // Both bolts see the old buff. Only one +2s extension.
+                assert_eq!(y.s.storm.0, 2400 * MS as u32);
+                0
+            } else {
+                let n = if y.s.storm.0 == 0 {
+                    0
+                } else {
+                    (y.s.storm.0 + 100 * MS as u32) / (4000 * MS as u32)
+                };
+                assert_eq!(
+                    y.s.storm.0,
+                    (n * 4000 * MS as u32).saturating_sub(100 * MS as u32)
+                );
+                n as usize
+            };
+            let power = usize::from(y.s.power.count > 0);
+            assert_eq!(y.s.power.count, 2 * power as u8);
+            assert_eq!(y.s.blast.count, 1);
+            let mut cd = v
+                .law
+                .timing
+                .cooldown(spell.base_cooldown_ms, v.law.speed(&x));
+            if avatar > 0 {
+                cd = cd.div_ceil(2);
+            }
+            assert_eq!(y.thunder.clap, cd - 100 * MS);
+            close(r.blast, spell.damage);
+            close(r.lightning, (1. + b.chance) * b.damage);
+            close(r.damage, r.blast + r.lightning);
+            assert_eq!(r.blasts, 1.);
+            mass[bolts - 1][avatar][power] += p;
+            Ok(())
+        })
+        .unwrap();
+        let (p, a, c) = (b.chance, b.avatar_chance, b.burst_chance);
+        for (i, rows) in mass.into_iter().enumerate() {
+            let (bolt, grants, miss) = if i == 0 {
+                (1. - p, [1. - a, a, 0.], 1. - c)
+            } else {
+                (
+                    p,
+                    [(1. - a).powi(2), 2. * a * (1. - a), a * a],
+                    (1. - c).powi(2),
+                )
+            };
+            for ([q0, q1], g) in rows.into_iter().zip(grants) {
+                close(q0, bolt * g * miss);
+                close(q1, bolt * g * (1. - miss));
+            }
+        }
+    }
+}
+
+#[test]
+fn clap_cost_reduces_both_manual_cooldowns_before_the_bolt_grant() {
+    for crashing in [false, true] {
+        let mut extra = vec![112205, 112281, 112285, 134032, 137472];
+        if crashing {
+            extra.push(117413);
+        }
+        let h = thane(&extra);
+        let v = frame(&h, 100_000);
+        let mut x = input(Action::ThunderClap);
+        x.s.rage = Rage::from_points(20.).unwrap();
+        x.thunder.avatar_cd = x.cooldown;
+        let m = v.model(&x);
+        let c = m.clap.unwrap()[0];
+        let save = v
+            .phases(&x)
+            .cast()
+            .unwrap()
+            .anger
+            .unwrap()
+            .reduction_us(c.cost)
+            .unwrap()
+            * 3;
+        assert_eq!(c.cost.points(), if crashing { 0. } else { 20. });
+        assert_eq!(save == 0, crashing);
+        let mut mass = 0.;
+        v.row(x, &mut None, |y, p, r| {
+            assert_eq!(y.cooldown, x.cooldown - save - 100 * MS);
+            assert_eq!(y.thunder.avatar_cd, y.cooldown);
+            close(r.clap, c.damage * m.physical);
+            close(r.damage, r.clap + r.lightning);
+            close(r.rend_applications, f64::from(crashing));
+            mass += p;
+            Ok(())
+        })
+        .unwrap();
+        close(mass, 1.);
+    }
+}
+
+#[test]
+fn blood_crit_and_blast_grant_are_distinct_even_with_power() {
+    let h = thane(&[112205, 117382, 112271, 112281, 119139]);
+    let v = frame(&h, 100_000);
+    for a in [Action::Bloodthirst, Action::Bloodbath] {
+        let mut x = input(a);
+        if a == Action::Bloodbath {
+            x.reck = 5000 * MS;
+        }
+        x.s.power.count = 2;
+        x.power_left = 3000 * MS as u32;
+        let mut both = 0.;
+        let mut grant = 0.;
+        v.row(x, &mut None, |y, p, r| {
+            assert_eq!(y.s.bt, 0);
+            assert_eq!(y.s.power.count, 1);
+            if y.s.blast.count == 1 {
+                grant += p;
+                both += p * r.gushing_applications;
+                assert_eq!(y.thunder.blast_left, 14900 * MS as u32);
+            }
+            Ok(())
+        })
+        .unwrap();
+        close(grant, 0.35);
+        close(both, 0.35 * v.model(&x).strikes.bt_crit);
+    }
+}
+
+#[test]
+fn queue_cancels_an_expired_replacement_instead_of_casting_clap() {
+    let mut h = thane(&[112205, 117382, 117413]);
+    h.set_variable_timing(SlayerTiming::M70_FIXED).unwrap();
+    let v = frame(&h, 2_000_000);
+    let mut x = Point {
+        hands: [1000 * MS; 2],
+        ..Default::default()
+    };
+    x.s.blast.count = 1;
+    x.thunder.blast_left = 100 * MS as u32;
+    x.thunder.clap = 120 * MS;
+    let mut mass = 0.;
+    v.row(x, &mut None, |mut y, p, r| {
+        assert_eq!(r.damage, 0.);
+        assert_eq!(y.queued, Some(Action::ThunderBlast));
+        assert_eq!(y.s.blast.count, 0);
+        assert_eq!(y.elapsed, 120 * MS);
+        assert_eq!(v.decide(&mut y, &mut Reward::default())?, (None, 100 * MS));
+        assert_eq!(y.queued, None);
+        mass += p;
+        Ok(())
+    })
+    .unwrap();
+    close(mass, 1.);
+}
+
+#[test]
+fn activation_sources_and_flashing_keep_distinct_tables() {
+    use super::super::super::tests::candidate;
+    use crate::fury::Fury;
+    let builds = [
+        vec![],
+        vec![112285],
+        vec![117402],
+        vec![117402, 112285],
+        vec![117402, 112285, 117394],
+    ]
+    .map(|extra| {
+        let entries = [
+            112261, 112265, 112277, 117400, 112205, 112281, 117382, 137472, 117413, 112271, 136070,
+            136068, 112301,
+        ]
+        .into_iter()
+        .chain(extra)
+        .map(|id| (id, 1))
+        .collect::<Vec<_>>();
+        Fury::new(&entries).unwrap()
+    });
+    let inputs = builds.each_ref().map(candidate);
+    let mut models = Horizon::prepare_thane_variable_charge(&inputs, 3).unwrap();
+    for h in &mut models {
+        h.set_variable_timing(SlayerTiming::M70).unwrap();
+    }
+    let (a, _) = Horizon::compare(&models, 40_000_000, 531, 128, 4).unwrap();
+    for (i, f) in a.iter().enumerate() {
+        let own = Horizon::compare(&models[i..=i], 40_000_000, 531, 128, 1)
+            .unwrap()
+            .0;
+        assert_eq!(*f, own[0]);
+        assert_eq!(f.avatar_casts, f64::from(matches!(i, 1 | 3 | 4)));
+        assert_eq!(f.avatar_seconds > 0., i != 0);
+        assert!(f.clap_dps > 0. && f.blast_dps > 0. && f.rend_dps > 0. && f.gushing_dps > 0.);
+        close(f.rend_applications, f.clap_casts + f.blast_casts);
+    }
+    assert!(a[4].lightning_dps > a[3].lightning_dps);
+}

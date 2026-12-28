@@ -110,7 +110,7 @@ impl Key {
 }
 
 /// Canonicalize inputs *before* preparing the large strength tables.
-/// These removals require the stationary, background-only Thane list.
+/// These removals require the stationary single-target Thane list.
 /// Check every build first, even if an earlier key might match it.
 pub(super) fn variable_thane(
     plan: &[super::Candidate<'_>],
@@ -133,11 +133,13 @@ pub(super) fn variable_thane(
         )?;
         let stance = c.build.entry(112182).is_some();
         key.talents.retain(|&(id, _)| {
-            // No Bladestorm, Whirlwind, Thunder Blast, second target or incoming damage.
+            // Flashing Skies requires a usable Blast. Cooldowns can grant
+            // one without the BT driver. Keep it whenever Clap is learned.
             !matches!(
                 id,
-                112284 | 117394 | 112260 | 136452 | 137487 | 117395 | 118836 | 117414 | 118835
-            ) && !utility::neutral_in_control(id)
+                112284 | 112260 | 136452 | 137487 | 117395 | 118836 | 117414 | 118835
+            ) && (id != 117394 || c.build.entry(112205).is_some())
+                && !utility::neutral_in_control(id)
                 && !utility::fury_defensive(id)
                 && !utility::inactive_on_list(id, stance, false)
         });

@@ -27,14 +27,18 @@ fn thirds(ms: u64) -> Result<u32, Error> {
 
 impl Rules {
     pub fn new(build: &Fury, phases: &Phases) -> Result<Self, Failure> {
-        if !phases.up.avatar {
+        if !phases.up.avatar && phases.up.clap.is_none() {
             return Ok(Self::default());
         }
         let manual = build
             .entry(112285)
             .map(|_| build.variable_avatar())
             .transpose()?;
-        let extension = thirds(build.capacitance_ms()?)?;
+        let extension = if phases.up.avatar {
+            thirds(build.capacitance_ms()?)?
+        } else {
+            0
+        };
         let down = phases.snapshot(false, false);
         let mut rules = Self {
             manual,
@@ -195,3 +199,6 @@ mod tests {
         assert_eq!((x.s.blast.count, x.thunder.blast_left), (0, 0));
     }
 }
+
+#[cfg(test)]
+mod joint;

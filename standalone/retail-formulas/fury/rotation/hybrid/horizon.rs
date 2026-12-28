@@ -244,7 +244,7 @@ impl Horizon {
         Self::charge(candidates, Branch::Slayer, workers, true)
     }
 
-    /// Mountain Thane, background Avatar only. Preserve both swing
+    /// Mountain Thane with manual and triggered Avatar. Preserve both swing
     /// deadlines through every change of haste and every idle interval.
     pub fn prepare_thane_variable_pull(
         candidates: &[Candidate<'_>],
@@ -357,7 +357,7 @@ impl Horizon {
                 let unit = plain.strikes.gcd_us;
                 if phases.iter().any(|p| {
                     p.manual != 0
-                        || p.phases.up.clap.is_some()
+                        || (!variable && p.phases.up.clap.is_some())
                         || p.phases.up.strikes.gcd_us != unit
                         || p.phases.up.strikes.gcd_ms != 1500
                         || p.phases.cast() != m.phases.cast()

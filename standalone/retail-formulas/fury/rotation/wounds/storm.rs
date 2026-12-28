@@ -154,7 +154,7 @@ impl Terms {
         let execute = models[0].execute.is_some();
         if models
             .iter()
-            .any(|m| m.clap.is_some() || m.execute.is_some() != execute)
+            .any(|m| (!m.variable && m.clap.is_some()) || m.execute.is_some() != execute)
         {
             return Err(Error::Entry.into());
         }

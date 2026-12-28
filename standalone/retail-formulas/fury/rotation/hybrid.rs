@@ -814,19 +814,31 @@ impl Fury {
 
     fn thane_talents(&self, variable: bool) -> Result<super::RotationModes, Failure> {
         let modes = self.rotation_modes(Branch::Thane);
-        let background = modes.background_storm;
+        if variable && self.entry(117400).is_none() {
+            return Err(Error::Entry.into());
+        }
+        let background = modes.background_storm || variable;
         let supported = |id| {
             background
                 && match id {
                     // The joint law carries both timers across every cooldown.
                     136451 | 112274 => true,
                     112224 | 112267 | 112275 | 136449 | 112271 => variable,
+                    // The fixed law couples manual buffs to a full pair.
+                    // Variable readiness distinguishes each source of stacks.
+                    117402 | 136068 | 136070 | 112281 | 112285 | 117382 | 137472 | 136735
+                    | 118833 => variable,
+                    134032 => {
+                        variable && (self.entry(112281).is_some() || self.entry(112285).is_some())
+                    }
+                    137002..=137004 => {
+                        variable && self.entry(112281).is_some() && self.berserker_rank().is_ok()
+                    }
                     // M70 apl_warrior.cpp:96–115. Thane never casts Bladestorm
                     // or Storm Bolt here, even with both spells selected.
                     112284 | 112198 | 118850 => true,
                     // Flashing Skies only adds a bolt inside Thunder Blast
-                    // (sc_warrior.cpp:4037). Background Avatar grants no stacks.
-                    // This branch excludes Clap, Blast and manual Avatar.
+                    // (sc_warrior.cpp:4037). Without Blast this has no effect.
                     117394 => self.entry(118833).is_none(),
                     _ => false,
                 }
@@ -834,12 +846,9 @@ impl Fury {
         if let Some(id) = self.rotation_blockers(modes).find(|&id| !supported(id)) {
             return Err(Failure::UnsupportedTalent(id));
         }
-        if variable && !background {
-            return Err(Error::Entry.into());
-        }
         for id in [112271, 118833, 117385]
             .into_iter()
-            .filter(|&id| !variable || id != 112271)
+            .filter(|&id| !variable || id == 117385)
             .chain(
                 [112281, 119139, 136451, 137472, 112301]
                     .into_iter()
@@ -877,7 +886,10 @@ impl Fury {
             variable,
         )?;
         let down = prepare(false, false, 0)?;
-        let up = prepare(false, true, 0)?;
+        let has_avatar = self.entry(117402).is_some() || self.entry(112285).is_some();
+        let up = (!variable || has_avatar)
+            .then(|| prepare(false, true, 0))
+            .transpose()?;
         let key = reuse::Key::new(
             self,
             race,
@@ -886,20 +898,33 @@ impl Fury {
             weapons,
             target,
             resolution,
-            background && down.execute.is_none() && up.execute.is_none(),
+            (background || variable)
+                && down.execute.is_none()
+                && up.as_ref().is_none_or(|m| m.execute.is_none()),
         )?;
-        if background {
-            let phases = if modes.timed {
-                storm::Phases::timed(
-                    down,
-                    up,
-                    prepare(true, false, 0)?,
-                    prepare(true, true, 0)?,
-                    self.storm_duration_ms()?,
-                    self.recklessness_cooldown()?,
-                )?
+        if background || variable {
+            let proc_ms = if self.entry(117402).is_some() {
+                self.storm_duration_ms()?
             } else {
-                storm::Phases::new(down, up, self.storm_duration_ms()?, 0)?
+                0
+            };
+            let timed = self
+                .entry(112281)
+                .map(|_| {
+                    let cast = if variable {
+                        self.variable_recklessness()?
+                    } else {
+                        self.recklessness_cooldown()?
+                    };
+                    Ok::<_, Failure>((prepare(true, false, 0)?, cast))
+                })
+                .transpose()?;
+            let phases = match (up, timed) {
+                (Some(up), Some((reck, cast))) => {
+                    storm::Phases::timed(down, up, reck, prepare(true, true, 0)?, proc_ms, cast)?
+                }
+                (Some(up), None) => storm::Phases::new(down, up, proc_ms, 0)?,
+                (None, timed) => storm::Phases::without_avatar(down, timed)?,
             };
             let stacks = (self.berserker_rank()? > 0)
                 .then(|| {
@@ -919,6 +944,7 @@ impl Fury {
                 charges: 0,
             });
         }
+        let up = up.ok_or(Error::Entry)?;
         let cast = self.avatar_cooldown()?;
         if cast.storm_charges == 0
             || cast.rage != super::Rage::default()
