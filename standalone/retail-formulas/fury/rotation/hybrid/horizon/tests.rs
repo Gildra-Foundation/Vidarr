@@ -410,3 +410,35 @@ fn a_noisy_pair_gets_two_new_means_and_cannot_exceed_its_ceiling() {
     assert!(Horizon::compare_checked(&m, us, seed, pilot, plan, f64::NAN, 1).is_err());
     assert!(Horizon::compare_checked(&m, us, seed, pilot, plan, 0., 1).is_err());
 }
+
+#[test]
+fn verify_uses_disjoint_groups_and_keeps_reference_and_tied_outsiders() {
+    let ms = models(&[&[], &[], &[136069], &[136069]]);
+    let us = 25_000_000;
+    let screen = || Horizon::screen(&ms, us, 777, 64, 3, 1, 0.).unwrap();
+    let initial = screen();
+    assert_eq!(
+        initial
+            .ranking()
+            .iter()
+            .filter(|r| r.standing.contender)
+            .map(|r| r.standing.index)
+            .collect::<Vec<_>>(),
+        [2, 3]
+    );
+    assert!(screen().verify(64, 2).is_err());
+    let rows = initial.verify(128, 1).unwrap();
+    assert_eq!(rows, screen().verify(128, 4).unwrap());
+    assert_eq!(
+        rows.iter().map(|r| r.standing.index).collect::<Vec<_>>(),
+        [0, 2, 3]
+    );
+    let seed = super::super::Stream::following_seed(777, 64, 128).unwrap();
+    let exact = Horizon::compare(&ms, us, seed, 128, 2).unwrap().0;
+    for r in rows {
+        assert_eq!((r.seed, r.groups), (seed, 128));
+        assert_eq!(r.forecast, exact[r.standing.index]);
+        assert_eq!(r.standing.contender, r.standing.index > 0);
+    }
+    assert!(Horizon::screen(&[], us, 1, 2, 1, 5, 2.).is_err());
+}

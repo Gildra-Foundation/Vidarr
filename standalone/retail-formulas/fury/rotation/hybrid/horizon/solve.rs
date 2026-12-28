@@ -1,7 +1,9 @@
+mod shortlist;
 use super::{
     super::{paired, reuse, Gain, Stream},
     markov, Clock, Error, Failure, Health, Horizon, Reward,
 };
+pub use shortlist::{Ranked, Screen};
 use std::{collections::BTreeMap, num::NonZeroUsize};
 
 /// Expected counts over the window and total damage divided by time.

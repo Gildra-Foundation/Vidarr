@@ -11,7 +11,7 @@ mod reuse;
 mod rolling;
 mod wounds;
 pub use adaptive::{Precision, Refinement};
-pub use horizon::{Assessment, Forecast, Horizon, Pull, Standing};
+pub use horizon::{Assessment, Forecast, Horizon, Pull, Ranked, Screen, Standing};
 pub use paired::Gain;
 
 use super::{
