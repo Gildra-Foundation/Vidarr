@@ -119,6 +119,50 @@ impl WeaponWindow {
         })
     }
 
+    /// Expected damage of both hands on [from, to), in microseconds from
+    /// the row origin. Every piece uses the original phase and unchanged
+    /// periods, even if its damage rates come from a different stack count.
+    pub(super) fn damage_between(
+        &self,
+        from: u64,
+        to: u64,
+        enraged: bool,
+        phase: u8,
+        bins: u8,
+    ) -> Result<f64, Error> {
+        if from > to || phase >= bins {
+            return Err(Error::Stats);
+        }
+        let seconds = if bins == 1 {
+            // Uniform phase for each hand, including independent periods.
+            (to - from) as f64 / 1e6
+        } else {
+            let period = self.hands[0].period;
+            let ticks = (period * 1e6).round() as u64;
+            let bins = u64::from(bins);
+            if self.hands[1].period != period || ticks == 0 || ticks > u64::MAX / bins {
+                return Err(Error::Stats);
+            }
+            to.checked_mul(bins).ok_or(Error::Overflow)?;
+            // Each complete period contributes one pair. In the remainder
+            // the next pair is uniform over the bin counted from the right:
+            // in units of 1/bins microseconds its support has width ticks.
+            // Keep both integrals in integers until subtraction. Their sum
+            // of whole and partial terms fits since to,ticks <= MAX / bins.
+            let start = (bins - 1 - u64::from(phase)) * ticks;
+            let integral = |t: u64| {
+                let rem = t % ticks;
+                t - rem + (rem * bins).saturating_sub(start).min(ticks)
+            };
+            (integral(to) - integral(from)) as f64 / ticks as f64 * period
+        };
+        let damage = seconds * self.damage_rate[usize::from(enraged)];
+        if !damage.is_finite() {
+            return Err(Error::Overflow);
+        }
+        Ok(damage)
+    }
+
     /// Use the allocation-free four-outcome law whenever neither hand
     /// can swing twice. Longer gaps use a mixture over the phase ranges.
     pub(super) fn terms(
@@ -435,6 +479,10 @@ mod tests {
         };
         let w = WeaponWindow::new(hands(false), hands(true)).unwrap();
         let (damage, law) = w.terms(1.5, 0.5).unwrap();
+        let pieces = w.damage_between(0, 500_000, true, 0, 1).unwrap()
+            + w.damage_between(500_000, 1_500_000, false, 0, 1).unwrap();
+        assert!((pieces - damage).abs() < 1e-10);
+        assert_eq!(w.damage_between(0, 1, true, 0, 2), Err(Error::Stats));
         let law: Vec<_> = law.collect();
         let expected = hands(false).rage_per_second() + 0.5 * hands(true).rage_per_second();
         let gain = law.iter().map(|(r, p)| r.points() * p).sum::<f64>();
@@ -540,6 +588,16 @@ mod tests {
 #[cfg(test)]
 mod phase_tests {
     use super::*;
+
+    const WINDOWS: [(u64, u64, u64); 6] = [
+        (1_500_000, 0, 0),
+        (1_500_000, 1_500_000, 1_500_000),
+        (1_234_567, 654_321, 987_654),
+        (3_600_000, 1_200_000, 1_200_000),
+        (9_200_000, 4_000_000, 2_500_000),
+        (9_200_000, 4_000_000, 6_000_000),
+    ];
+
     fn synced() -> WeaponWindow {
         let w = Weapon {
             period: 3.6,
@@ -554,20 +612,74 @@ mod phase_tests {
     }
 
     #[test]
+    fn damage_pieces_keep_the_original_phase_across_enrage_and_stack_changes() {
+        let mut before = synced();
+        let mut after = synced();
+        after.damage_rate = [12.5, 19.];
+        for period in [3.6, 2.71828182] {
+            for h in before.hands.iter_mut().chain(&mut after.hands) {
+                h.period = period;
+            }
+            for (end, active, change) in WINDOWS {
+                for bins in [1, 2, 7, 12, 24] {
+                    for phase in 0..bins {
+                        let pieces = |later: &WeaponWindow| {
+                            let mut cuts = [0, active, change, end];
+                            cuts.sort_unstable();
+                            cuts.windows(2)
+                                .map(|p| {
+                                    let w = if p[0] < change { &before } else { later };
+                                    w.damage_between(p[0], p[1], p[0] < active, phase, bins)
+                                        .unwrap()
+                                })
+                                .sum::<f64>()
+                        };
+                        let joint = before.joint(end, active, phase, bins).unwrap().0;
+                        let split = before
+                            .split(&after, end, active, change, phase, bins)
+                            .unwrap()
+                            .0;
+                        assert!((pieces(&before) - joint).abs() < 1e-10);
+                        assert!((pieces(&after) - split).abs() < 1e-10);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn damage_between_integrates_exact_bin_edges_and_checks_bounds() {
+        let w = synced();
+        // Phase 1/4 puts the first pair uniformly in [1.8, 2.7) seconds.
+        let at = |from, to| w.damage_between(from, to, false, 1, 4).unwrap();
+        assert_eq!(at(0, 1_800_000), 0.);
+        assert_eq!(at(1_800_000, 2_250_000), 18.);
+        assert_eq!(at(2_700_000, 5_400_000), 0.);
+        assert_eq!(at(2_250_000, 6_300_000), 54.);
+        assert_eq!(at(123, 123), 0.);
+        // Even when the endpoints are indistinguishable as doubles.
+        let start = 3_600_000 * (1_u64 << 36) + 1_800_000;
+        assert_eq!(at(start, start + 1), at(1_800_000, 1_800_001));
+        for (from, to, phase, bins) in [(1, 0, 0, 1), (0, 1, 0, 0), (0, 1, 2, 2)] {
+            assert_eq!(
+                w.damage_between(from, to, true, phase, bins),
+                Err(Error::Stats)
+            );
+        }
+        assert_eq!(
+            w.damage_between(0, u64::MAX, false, 0, 2),
+            Err(Error::Overflow)
+        );
+    }
+
+    #[test]
     fn split_preserves_joint_law_when_both_sides_are_identical() {
         let mut w = synced();
         for period in [3.6, 2.71828182] {
             for hand in &mut w.hands {
                 hand.period = period;
             }
-            for (micros, active, change) in [
-                (1_500_000, 0, 0),
-                (1_500_000, 1_500_000, 1_500_000),
-                (1_234_567, 654_321, 987_654),
-                (3_600_000, 1_200_000, 1_200_000),
-                (9_200_000, 4_000_000, 2_500_000),
-                (9_200_000, 4_000_000, 6_000_000),
-            ] {
+            for (micros, active, change) in WINDOWS {
                 for bins in [1, 2, 7, 12, 24] {
                     for phase in 0..bins {
                         let (mean, expected) = w.joint(micros, active, phase, bins).unwrap();
