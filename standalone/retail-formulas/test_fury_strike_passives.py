@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from check_rotation_report import DEFAULT
+import check_fury_strike_reuse as reuse
 import measure_fury_strike_passives as study
 import verify_fury_rotation as base
 import verify_fury_strike_passives as verify
@@ -14,6 +15,23 @@ FOLDER = DEFAULT / "strike-passives"
 
 
 class StrikePassives(unittest.TestCase):
+    def test_reuse_requires_all_alternating_trials_and_exact_outputs(self):
+        path = FOLDER / "reuse/measurements.csv"
+        for times, peak in reuse.audit(FOLDER, path).values():
+            self.assertEqual(len(times), 4)
+            self.assertGreater(peak, 0)
+        lines = path.read_text().splitlines()
+        with TemporaryDirectory() as work:
+            copy = Path(work) / "measurements.csv"
+            for modified in (
+                lines[:-1],
+                [lines[0], lines[2], lines[1], *lines[3:]],
+                [*lines[:-1], lines[-1][:-1]],
+            ):
+                copy.write_text("\n".join(modified) + "\n")
+                with self.assertRaises(ValueError):
+                    reuse.audit(FOLDER, copy)
+
     def test_paired_coverage_and_actor_isolation(self):
         _, data = study.audit(FOLDER)
         expected = {
