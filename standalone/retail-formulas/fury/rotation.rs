@@ -1204,6 +1204,14 @@ impl Fury {
                 {
                     ()
                 }
+                id if super::utility::inactive_on_list(
+                    id,
+                    self.entry(112182).is_some(),
+                    self.entry(112284).is_some(),
+                ) =>
+                {
+                    ()
+                }
                 id => return Err(Failure::UnsupportedTalent(id)),
             }
         }

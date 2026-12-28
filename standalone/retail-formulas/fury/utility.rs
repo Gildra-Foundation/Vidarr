@@ -20,6 +20,23 @@ pub(super) fn neutral_in_control(entry: u32) -> bool {
     }
 }
 
+// These are potentially damaging actions or modifiers. Their use is
+// unreachable on this APL in stationary melee, *not* a zero coefficient.
+pub(super) fn inactive_on_list(entry: u32, berserker_stance: bool, bladestorm: bool) -> bool {
+    match entry {
+        // Impending Victory, Heroic Leap, Shattering/Wrecking Throw,
+        // Shockwave, Champion’s Spear and Javelineer (range at melee).
+        112183 | 112208 | 112214 | 112215 | 112242 | 112247 | 136625 => true,
+        // The precombat list activates Berserker Stance. No switch to
+        // Defensive Stance can occur in either stationary priority list.
+        114644 => berserker_stance,
+        // Storm Bolt only appears during Bladestorm. Honed Reflexes
+        // also affects interrupts, but the control has no enemy cast.
+        112198 | 118850 => !bladestorm,
+        _ => false,
+    }
+}
+
 // Incoming-damage reduction, self-healing and the lethal-hit trigger.
 // Warpaint affects only Enrage effect 3, not its offensive effects.
 pub(super) fn fury_defensive(entry: u32) -> bool {
@@ -75,6 +92,12 @@ mod tests {
                 _ => panic!("unexpected status {status}"),
             }] += 1;
             assert_eq!(neutral_in_control(entry), status == "neutral", "{}", t.name);
+            assert_eq!(
+                inactive_on_list(entry, true, true),
+                status == "inactive_apl",
+                "{}",
+                t.name
+            );
         }
         assert_eq!(counts, [18, 8, 6]);
         for t in crate::TALENTS {
@@ -199,6 +222,41 @@ mod tests {
                 assert_same_law(&reference, &result);
             }
         }
+    }
+
+    #[test]
+    fn unavailable_buttons_have_no_damage_or_resource_feedback() {
+        for branch in [Branch::Slayer, Branch::Thane] {
+            let base = [(112182, 1), (112261, 1), (112265, 1), (112277, 1)];
+            let reference = solve(branch, &base).unwrap();
+            for throw in [112214, 112215] {
+                let mut selected = base.to_vec();
+                selected.extend(
+                    [
+                        112183, 112208, throw, 112242, 112247, 136625, 114644, 112198, 118850,
+                    ]
+                    .map(|id| (id, 1)),
+                );
+                let result = solve(branch, &selected).unwrap();
+                assert_same_law(&reference, &result);
+            }
+            assert!(matches!(
+                solve(branch, &[(114644, 1)]),
+                Err(Failure::UnsupportedTalent(114644))
+            ));
+        }
+        // Neither the Storm Bolt cooldown nor its damage may be silently
+        // omitted once a future policy implements Bladestorm.
+        for id in [112198, 118850] {
+            assert!(inactive_on_list(id, true, false));
+            assert!(!inactive_on_list(id, true, true));
+        }
+        assert!(!inactive_on_list(114644, false, false));
+        assert!(!inactive_on_list(137472, true, false));
+        assert!(matches!(
+            Fury::new(&[(112214, 1), (112215, 1)]),
+            Err(Error::Choice)
+        ));
     }
 
     #[test]
