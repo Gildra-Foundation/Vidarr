@@ -8,6 +8,9 @@
 //! Solve x = x B for the product B. Only a few coefficient vectors are
 //! needed, even for long powers. No trajectory, encounter length, or
 //! independence assumption at changes of band enters these equations.
+mod aura;
+#[cfg(test)]
+mod aura_tests;
 mod compile;
 #[cfg(test)]
 mod conditional_tests;
