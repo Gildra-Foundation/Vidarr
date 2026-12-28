@@ -165,6 +165,7 @@ impl StrikePlan {
 }
 
 pub mod equipped;
+mod static_priority;
 pub mod analytical;
 pub mod rage;
 pub mod auto_attacks;
