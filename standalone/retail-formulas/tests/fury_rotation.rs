@@ -293,3 +293,17 @@ fn mercy_and_focus_require_dominance_and_change_execute_rewards() {
     close(focus.execute_per_second, base.execute_per_second);
     close(focus.slayer_per_second, base.slayer_per_second);
 }
+
+#[test]
+fn sudden_death_above_the_execute_threshold_consumes_stacks_and_rage() {
+    let r = calc(Branch::Slayer, Grid::Five, &[(112301, 1)], phase(100.)).unwrap();
+    assert!(r.sudden_death_attempts_per_second > r.sudden_death_per_second);
+    assert!(r.sudden_death_per_second >= r.sudden_death_consumed_per_second);
+    assert!(r.sudden_death_uptime > 0. && r.sudden_death_uptime < 1.);
+    close(r.sudden_death_consumed_per_second, r.execute_per_second);
+    assert!(r.execute_dps > 0.);
+    assert!((20. ..=40.).contains(&(r.execute_spend / r.execute_per_second)));
+    close(r.spent, 80. * r.rampage_per_second + r.execute_spend);
+    close(r.generated + r.refunded, r.spent + r.wasted);
+    assert!(r.residual < 1e-10);
+}

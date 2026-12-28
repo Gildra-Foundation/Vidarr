@@ -12,6 +12,7 @@ use super::{
     priority::{Action, Branch, Conditions, Priority},
     rage::{Rage, RageRules},
     rampage::Rampage,
+    sudden_death::{Age, Branch as DeathBranch, Renewal},
     thunder::{LightningStrike, ThunderClap, ThunderState},
     weapon_window::WeaponWindow,
     whirlwind::{Whirlwind, WhirlwindState},
@@ -27,7 +28,7 @@ use crate::{
 };
 
 /// A single, stationary target phase. The shorthand Armor input
-/// selects the full-health phase, with no Execute opportunities.
+/// selects full health, where Execute requires a proc.
 #[derive(Clone, Copy, Debug)]
 pub struct Target {
     pub armor: Armor,
@@ -49,6 +50,10 @@ pub struct RotationRates {
     pub transitions: usize,
     pub residual: f64,
     pub dps: f64,
+    pub sudden_death_per_second: f64,
+    pub sudden_death_consumed_per_second: f64,
+    pub sudden_death_uptime: f64,
+    pub sudden_death_attempts_per_second: f64,
     pub executioner: Option<ExecutionerRates>,
     pub execute_dps: f64,
     pub execute_per_second: f64,
@@ -126,6 +131,7 @@ impl Grid {
 
 #[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 struct State {
+    sd: Age,
     weapon_phase: u8,
     rage: Rage,
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
@@ -138,6 +144,8 @@ struct State {
 }
 
 struct Model {
+    sd: Option<Renewal>,
+    execute_health: bool,
     policy: Priority,
     grid: Grid,
     weapon_bins: u8,
@@ -196,6 +204,10 @@ enum Reward {
     ExecuteDps,
     ExecutePerSecond,
     ExecuteSpend,
+    SuddenDeath,
+    SuddenDeathConsumed,
+    SuddenDeathAttempts,
+    SuddenDeathUptime,
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
@@ -209,6 +221,7 @@ impl Model {
                     rage: s.rage.points(),
                     enrage_remains: s.enrage as f64 / 1e6,
                     hack_and_slash: s.hack > 0,
+                    sudden_death: s.sd.stacks > 0,
                     wrath_and_fury: self.wrath,
                     ..Default::default()
                 },
@@ -218,7 +231,9 @@ impl Model {
                     Action::Rampage => s.rage >= self.cost,
                     Action::Whirlwind => true,
                     Action::Execute => {
-                        s.execute == 0 && self.execute.is_some_and(|e| s.rage >= e[0].minimum_cost)
+                        (self.execute_health || s.sd.stacks > 0)
+                            && s.execute == 0
+                            && self.execute.is_some_and(|e| s.rage >= e[0].minimum_cost)
                     }
                     Action::ThunderClap => self
                         .clap
@@ -352,7 +367,7 @@ impl Model {
         Ok(effects)
     }
 
-    /// Without Sudden Death or Imminent Demise neither Executioner
+    /// Without Imminent Demise neither Executioner
     /// nor Dominance affects the next decision. Keep the exact joint
     /// PRD law and add the conditional Execute damage exactly once.
     fn slayer(
@@ -456,7 +471,10 @@ impl Model {
         };
         let delta = if index.is_none() {
             let mut strikes = s.bt.min(s.debt.saturating_sub(t.ready_debt));
-            if s.execute > 0 && self.execute.is_some_and(|e| s.rage >= e[0].minimum_cost) {
+            if (self.execute_health || s.sd.stacks > 0)
+                && s.execute > 0
+                && self.execute.is_some_and(|e| s.rage >= e[0].minimum_cost)
+            {
                 strikes = strikes.min(s.execute);
             }
             if s.clap > 0 && self.clap.is_some_and(|c| s.rage >= c[0].cost) {
@@ -473,6 +491,16 @@ impl Model {
             3 * t.gcd_ms
         } else {
             s.bt
+        };
+        let death = match self.sd {
+            Some(sd) => sd.row(s.sd, action, delta)?,
+            None => [
+                DeathBranch {
+                    probability: 1.,
+                    ..Default::default()
+                },
+                DeathBranch::default(),
+            ],
         };
         let mut row = Vec::with_capacity(16);
         for effect in self.effects(s, action)? {
@@ -524,21 +552,40 @@ impl Model {
                     if w == 0. {
                         continue;
                     }
-                    row.push(Outcome {
-                        next: State {
-                            weapon_phase,
-                            rage,
-                            bt: bt.saturating_sub(delta),
-                            clap: clap.saturating_sub(delta),
-                            execute: execute.saturating_sub(delta),
-                            debt: effect.debt.saturating_sub(delta),
-                            enrage: effect.enrage.saturating_sub(micros),
-                            hack: effect.hack.saturating_sub(micros),
-                        },
-                        probability: effect.probability * p * w,
-                        seconds,
-                        rewards,
-                    });
+                    for outcome in &death {
+                        if outcome.probability == 0. {
+                            continue;
+                        }
+                        rewards[Reward::SuddenDeath as usize] = f64::from(outcome.proc);
+                        rewards[Reward::SuddenDeathAttempts as usize] = f64::from(outcome.attempt);
+                        rewards[Reward::SuddenDeathConsumed as usize] = f64::from(outcome.consumed);
+                        rewards[Reward::SuddenDeathUptime as usize] = outcome.active_seconds;
+                        row.push(Outcome {
+                            next: State {
+                                sd: outcome.next,
+                                weapon_phase,
+                                rage,
+                                bt: bt.saturating_sub(delta),
+                                clap: clap.saturating_sub(delta),
+                                // Above the health threshold, once the last
+                                // stack is gone the cooldown is unobservable:
+                                // any new stack resets it before use.
+                                execute: if outcome.proc
+                                    || (!self.execute_health && outcome.next.stacks == 0)
+                                {
+                                    0
+                                } else {
+                                    execute.saturating_sub(delta)
+                                },
+                                debt: effect.debt.saturating_sub(delta),
+                                enrage: effect.enrage.saturating_sub(micros),
+                                hack: effect.hack.saturating_sub(micros),
+                            },
+                            probability: effect.probability * p * w * outcome.probability,
+                            seconds,
+                            rewards,
+                        });
+                    }
                 }
             }
         }
@@ -571,8 +618,8 @@ impl Fury {
             match entry.talent().entry {
                 112182 | 112185 | 112216 | 112233 | 112235 | 112240 | 112245 | 112248 | 112255
                 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276 | 112277
-                | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 119112 | 134031
-                | 134033 => (),
+                | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 112301 | 119112
+                | 134031 | 134033 => (),
                 117411 if branch == Branch::Slayer => (),
                 117381 | 136075 if branch == Branch::Slayer && self.entry(117411).is_some() => (),
                 112205 if branch == Branch::Thane => (),
@@ -672,12 +719,23 @@ impl Fury {
             )
         };
         let normal = attack(false)?;
-        let execute = if normal.target_ready(target.health_pct) {
+        let sd = if self.entry(112301).is_some() {
+            Some(
+                self.sudden_death(&stats)?
+                    .renewal(strikes.gcd_ms, strikes.gcd_us)?,
+            )
+        } else {
+            None
+        };
+        let execute_health = normal.target_ready(target.health_pct);
+        let execute = if execute_health || sd.is_some() {
             Some([normal, attack(true)?])
         } else {
             None
         };
         let model = Model {
+            sd,
+            execute_health,
             execute,
             lightning: [bolt(false)?, bolt(true)?],
             clap,
@@ -737,6 +795,10 @@ impl Fury {
             return Err(Failure::Chain(markov::Error::NonUniqueOrIllConditioned));
         }
         Ok(RotationRates {
+            sudden_death_per_second: r.per_second[Reward::SuddenDeath as usize],
+            sudden_death_consumed_per_second: r.per_second[Reward::SuddenDeathConsumed as usize],
+            sudden_death_attempts_per_second: r.per_second[Reward::SuddenDeathAttempts as usize],
+            sudden_death_uptime: r.per_second[Reward::SuddenDeathUptime as usize],
             executioner,
             clap_dps,
             clap_per_second,
