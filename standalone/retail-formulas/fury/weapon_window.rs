@@ -229,6 +229,130 @@ impl WeaponWindow {
         ))
     }
 
+    /// Integrate one synchronized pair of hands across a change in damage
+    /// and rage at `change` microseconds. The Enrage prefix can end on
+    /// either side. Both cuts use the *same* initial phase: multiplying
+    /// two independent marginal laws could create an extra pair of swings.
+    pub(super) fn split(
+        &self,
+        after: &Self,
+        micros: u64,
+        enraged: u64,
+        change: u64,
+        phase: u8,
+        bins: u8,
+    ) -> Result<(f64, Vec<(Rage, f64, u8)>), Error> {
+        let period = self.hands[0].period;
+        if phase >= bins
+            || micros == 0
+            || enraged > micros
+            || change > micros
+            || !period.is_finite()
+            || period <= 0.
+            || self
+                .hands
+                .iter()
+                .chain(&after.hands)
+                .any(|h| h.period != period)
+        {
+            return Err(Error::Stats);
+        }
+        let bins = u64::from(bins);
+        let phase = u64::from(phase);
+        let ticks = (period * 1e6).round() as u64;
+        if ticks == 0 || ticks > u64::MAX / bins {
+            return Err(Error::Stats);
+        }
+        micros.checked_mul(bins).ok_or(Error::Overflow)?;
+        // As in joint(), bins > 1 use integer microsecond translations.
+        // The one-bin marginal uses the unrounded period from terms().
+        let width = if bins == 1 { 1. } else { ticks as f64 };
+        let boundary = |us: u64| {
+            if bins == 1 {
+                let turns = (us as f64 / 1e6) / period;
+                (turns as u64, 1. - turns.fract())
+            } else {
+                let shift = us * bins;
+                (shift / ticks, (ticks - shift % ticks) as f64)
+            }
+        };
+        let [end, active, before] = [micros, enraged, change].map(boundary);
+        end.0.checked_add(phase + 1).ok_or(Error::Overflow)?;
+        let mut cuts = [0., end.1, active.1, before.1, width];
+        cuts.sort_unstable_by(f64::total_cmp);
+        let mut damage = 0.;
+        let mut law = Vec::new();
+        for pair in cuts.windows(2) {
+            let (l, r) = (pair[0], pair[1]);
+            if l == r {
+                continue;
+            }
+            let position = |(shift, cut)| phase + shift + u64::from(l >= cut);
+            let next = position(end);
+            let destination = (next % bins) as u8;
+            let weight = (r - l) / width;
+            let total = next / bins;
+            let prefix = position(before) / bins;
+            let active = position(active) / bins;
+            let counts = [
+                (self, prefix.saturating_sub(active), prefix.min(active)),
+                (
+                    after,
+                    total - active.max(prefix),
+                    active.saturating_sub(prefix),
+                ),
+            ];
+            for (window, plain, up) in counts {
+                damage += weight
+                    * period
+                    * (plain as f64 * window.damage_rate[0] + up as f64 * window.damage_rate[1]);
+            }
+            match total {
+                0 => law.push((Rage::default(), weight, destination)),
+                1 => {
+                    let window = if prefix == 1 { self } else { after };
+                    for (gain, p) in window.single(period, active as f64 * period) {
+                        if p > 0. {
+                            law.push((gain, weight * p, destination));
+                        }
+                    }
+                }
+                _ => {
+                    // Coefficients of the product of four hit polynomials
+                    // (two hands × two gain rules), conditional on counts.
+                    Rage::from_points(
+                        prefix as f64 * self.gains[3].points()
+                            + (total - prefix) as f64 * after.gains[3].points(),
+                    )?;
+                    let mut gains = BTreeMap::from([(Rage::default(), 1.)]);
+                    for (window, plain, up) in counts {
+                        if plain + up == 0 {
+                            continue;
+                        }
+                        for hand in &window.hands {
+                            let hits = hand.hits(plain as usize, up as usize);
+                            let mut product = BTreeMap::new();
+                            for (i, p) in hits.into_iter().enumerate().filter(|(_, p)| *p > 0.) {
+                                for (&gain, q) in &gains {
+                                    let sum =
+                                        Rage::from_points(gain.points() + i as f64 * hand.gain)?;
+                                    *product.entry(sum).or_insert(0.) += p * q;
+                                }
+                            }
+                            gains = product;
+                        }
+                    }
+                    law.extend(
+                        gains
+                            .into_iter()
+                            .map(|(gain, p)| (gain, p * weight, destination)),
+                    );
+                }
+            }
+        }
+        Ok((damage, law))
+    }
+
     fn single(&self, seconds: f64, enraged: f64) -> [(Rage, f64); 4] {
         let plain = seconds - enraged;
         let [m, o] = self.hands.map(|h| h.chance(plain, enraged));
@@ -427,6 +551,136 @@ mod phase_tests {
             damage_rate: [10., 15.],
             gains: [0., 4., 2., 6.].map(|r| Rage::from_points(r).unwrap()),
         }
+    }
+
+    #[test]
+    fn split_preserves_joint_law_when_both_sides_are_identical() {
+        let mut w = synced();
+        for period in [3.6, 2.71828182] {
+            for hand in &mut w.hands {
+                hand.period = period;
+            }
+            for (micros, active, change) in [
+                (1_500_000, 0, 0),
+                (1_500_000, 1_500_000, 1_500_000),
+                (1_234_567, 654_321, 987_654),
+                (3_600_000, 1_200_000, 1_200_000),
+                (9_200_000, 4_000_000, 2_500_000),
+                (9_200_000, 4_000_000, 6_000_000),
+            ] {
+                for bins in [1, 2, 7, 12, 24] {
+                    for phase in 0..bins {
+                        let (mean, expected) = w.joint(micros, active, phase, bins).unwrap();
+                        let (damage, law) =
+                            w.split(&w, micros, active, change, phase, bins).unwrap();
+                        assert!((damage - mean).abs() < 1e-10);
+                        let mut diff = BTreeMap::<_, f64>::new();
+                        for (gain, p, dest) in expected {
+                            *diff.entry((gain, dest)).or_default() += p;
+                        }
+                        for (gain, p, dest) in law {
+                            assert!(p >= 0.);
+                            *diff.entry((gain, dest)).or_default() -= p;
+                        }
+                        assert!(diff.values().all(|p| p.abs() < 1e-12));
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn split_crosses_both_boundaries_in_short_and_long_windows() {
+        let window = |gain, damage_rate| WeaponWindow {
+            hands: [
+                Weapon {
+                    period: 2.,
+                    hit: [1., 1.],
+                    gain: 2. * gain,
+                },
+                Weapon {
+                    period: 2.,
+                    hit: [0., 1.],
+                    gain,
+                },
+            ],
+            gains: [0., 2. * gain, gain, 3. * gain].map(|r| Rage::from_points(r).unwrap()),
+            damage_rate,
+        };
+        let before = window(1., [10., 20.]);
+        let after = window(5., [1., 3.]);
+        // Phase 1/2 is certain to contain one pair that wraps to bin
+        // zero. It can land before, between, or after the two boundaries.
+        let (damage, law) = before
+            .split(&after, 1_000_000, 750_000, 250_000, 1, 2)
+            .unwrap();
+        assert_eq!(damage, 2. * (0.25 * 20. + 0.5 * 3. + 0.25));
+        let mut outcomes = BTreeMap::new();
+        for (r, p, dest) in law {
+            assert_eq!(dest, 0);
+            *outcomes.entry(r.points() as u16).or_insert(0.) += p;
+        }
+        assert_eq!(outcomes, BTreeMap::from([(3, 0.25), (15, 0.5), (10, 0.25)]));
+        // Uniform time to next swing in [0,2). There are three pairs
+        // in [0,1) and two otherwise. The 1.5 and 3.25 s cuts divide
+        // the second case at 1.25 and 1.5. Before: gain 2 or 3. After: 10 or 15.
+        for (enraged, change, expected, gains) in [
+            (
+                3_250_000,
+                1_500_000,
+                1.5 * 20. + 1.75 * 3. + 1.75,
+                [28, 18, 13, 25],
+            ),
+            (
+                1_500_000,
+                3_250_000,
+                1.5 * 20. + 1.75 * 10. + 1.75,
+                [15, 5, 13, 12],
+            ),
+        ] {
+            let (damage, law) = before
+                .split(&after, 5_000_000, enraged, change, 0, 1)
+                .unwrap();
+            assert_eq!(damage, expected);
+            let mut probabilities = BTreeMap::<_, f64>::new();
+            for (gain, p, dest) in law {
+                assert_eq!(dest, 0);
+                *probabilities.entry(gain).or_default() += p;
+            }
+            assert_eq!(probabilities.len(), 4);
+            for (gain, p) in gains.into_iter().zip([0.5, 0.125, 0.125, 0.25]) {
+                assert_eq!(
+                    probabilities[&Rage::from_points(f64::from(gain)).unwrap()],
+                    p
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn split_rejects_mismatched_speed_and_invalid_intervals() {
+        let before = synced();
+        let mut after = synced();
+        for (micros, enraged, change, phase, bins) in [
+            (0, 0, 0, 0, 1),
+            (1, 2, 1, 0, 1),
+            (1, 1, 2, 0, 1),
+            (1, 0, 0, 0, 0),
+            (1, 0, 0, 2, 2),
+        ] {
+            assert_eq!(
+                before.split(&after, micros, enraged, change, phase, bins),
+                Err(Error::Stats)
+            );
+        }
+        assert_eq!(
+            before.split(&after, u64::MAX, 0, 1, 0, 2),
+            Err(Error::Overflow)
+        );
+        after.hands[0].period = 2.;
+        assert_eq!(before.split(&after, 2, 1, 1, 0, 1), Err(Error::Stats));
+        after.hands[1].period = 2.;
+        assert_eq!(before.split(&after, 2, 1, 1, 0, 1), Err(Error::Stats));
     }
 
     #[test]
