@@ -7,10 +7,24 @@ import extract_fury_static as market
 
 class StaticIntake(unittest.TestCase):
     def test_equipped_and_every_offer_match_the_realm(self):
-        actual = market.auctions()
+        self.verify_realm(
+            market.REALM,
+            market.FIXTURE,
+            [148, 126],
+            [(10_000_000, 10537, 3579), (25_000_000, 18648, 5476)],
+        )
+        self.verify_realm(
+            market.US,
+            market.FIXTURE.parent / "us-3676/market.tsv",
+            [59, 75],
+            [(10_000_000, 1555, 465), (25_000_000, 4425, 1790)],
+        )
+
+    def verify_realm(self, realm, path, sizes, limits):
+        actual = market.auctions(realm)
         options = {s: [] for s in market.SLOTS}
         lots = set()
-        with market.FIXTURE.open() as src:
+        with path.open() as src:
             data = csv.reader(src, delimiter="\t")
             self.assertEqual(next(data), market.HEADER)
             for slot, *fields in data:
@@ -32,11 +46,11 @@ class StaticIntake(unittest.TestCase):
                         (source["item"]["id"], source["buyout"], source["quantity"]),
                     )
                 options[slot].append((price, stats))
-        self.assertEqual(len(lots), 272)
-        self.assertEqual([len(options[k]) for k in ("head", "chest")], [148, 126])
+        self.assertEqual(len(lots), sum(sizes) - 2)
+        self.assertEqual([len(options[k]) for k in ("head", "chest")], sizes)
         # Counts include keeping the equipped item. Restrict prices before
         # collapsing duplicate stat vectors.
-        for limit, n, total in [(10_000_000, 10537, 3579), (25_000_000, 18648, 5476)]:
+        for limit, n, total in limits:
             feasible = [
                 tuple(x + y for x, y in zip(a, b, strict=True))
                 for (p, a), (q, b) in product(options["head"], options["chest"])

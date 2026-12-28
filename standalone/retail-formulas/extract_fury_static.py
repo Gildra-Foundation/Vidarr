@@ -1,4 +1,4 @@
-"""Rebuild the two-slot EU 1403 benchmark from the pinned M87 static intake.
+"""Rebuild the two-slot EU and US benchmarks from the pinned M87 static intake.
 
 Pass the path to work/m87/allocations. raw.jsonl contains already admitted
 auction variants (including the original intake price ceiling), not all items.
@@ -22,13 +22,23 @@ DOCS = REPO / "docs/gildra-engine"
 FIXTURE = DOCS / "fury-rotation/hybrid/static-screen/market.tsv"
 SNAPSHOT = "eu-20261225-0622"
 REALM = 1403
+US = 3676
+REALMS = {
+    REALM: (
+        SNAPSHOT,
+        "f3ea14788bcc7d27b522a98043199a2593cbb4ddedcd80ac0736d0f7da945f44",
+    ),
+    US: (
+        "us-20261225-0018",
+        "c055bf0573bbf095ee40b5e956dc81ab2c84f982867babc327eda1844ce53274",
+    ),
+}
 SLOTS = {"head": 1, "chest": 5}
 HEADER = "slot lot item price_copper quantity strength armor crit haste mastery versatility".split()
 STATS = (0, 36, 27, 28, 29, 30)
 RAW = "449777a446401fd68af4f5cacd17c74deb482c0c5827052fa4be3b73f431ed3e"
 ALLOCATIONS = "d1cf3b6748bb66e56d8d4926852f355bd75266a8c21191b4a13acd5ed78968fe"
 DISPUTES = "15f6dd67ffa57aa99fa265b67edbc6738c708b4df3d936ddff59f55c25b8d7e7"
-REALM_DATA = "f3ea14788bcc7d27b522a98043199a2593cbb4ddedcd80ac0736d0f7da945f44"
 
 
 def checked(path, expected, unpack=False):
@@ -55,14 +65,15 @@ def equipped(slot):
     return (slot, 0, int(item), 0, 1, *values)
 
 
-def auctions():
+def auctions(realm=REALM):
+    snapshot, digest = REALMS[realm]
     path = (
         REPO
         / "apps/web/tests/auction/completion/fixtures"
-        / SNAPSHOT
-        / f"{REALM}.json.gz"
+        / snapshot
+        / f"{realm}.json.gz"
     )
-    data = json.loads(checked(path, REALM_DATA, unpack=True))
+    data = json.loads(checked(path, digest, unpack=True))
     return {row["id"]: row for row in data["auctions"]}
 
 
@@ -113,9 +124,10 @@ def key(offer):
     return json.dumps(offer["change"], separators=(",", ":"))
 
 
-def extract(folder):
+def extract(folder, realm=REALM):
+    snapshot, _ = REALMS[realm]
     markets = list(map(json.loads, checked(folder / "raw.jsonl", RAW).splitlines()))
-    [market] = [m for m in markets if (m["snapshot"], m["realm"]) == (SNAPSHOT, REALM)]
+    [market] = [m for m in markets if (m["snapshot"], m["realm"]) == (snapshot, realm)]
     variants = dict.fromkeys(key(r) for m in markets for r in m["admitted"])
     rows = checked(folder / "allocations.txt", ALLOCATIONS).decode().splitlines()
     indexed = {}
@@ -128,9 +140,9 @@ def extract(folder):
     disputed = {
         int(r["auction"])
         for r in csv.DictReader(gzip.decompress(raw).decode().splitlines())
-        if (r["snapshot"], int(r["realm"])) == (SNAPSHOT, REALM)
+        if (r["snapshot"], int(r["realm"])) == (snapshot, realm)
     }
-    original = auctions()
+    original = auctions(realm)
     counts = {slot: Counter() for slot in SLOTS}
     offers = {slot: [equipped(slot)] for slot in SLOTS}
     seen = set()
@@ -159,8 +171,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--realm", type=int, choices=REALMS, default=REALM)
     args = parser.parse_args()
-    rows, counts = extract(args.folder)
+    rows, counts = extract(args.folder, args.realm)
     with args.output.open("x", newline="") as out:
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
         writer.writerow(HEADER)
