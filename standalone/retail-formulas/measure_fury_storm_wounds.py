@@ -5,8 +5,17 @@ import csv
 from hashlib import sha256
 from math import ceil, isclose, isfinite
 from pathlib import Path
+from statistics import median, mean
 
 from measure_hybrid_scaling import measure, PARAMS
+
+EXPLORATORY = range(1, 13)
+HELD_OUT = range(13, 21)
+
+
+def following_seed(seed, n):
+    return (seed + n * (0x9E3779B97F4A7C15 << 32)) % (1 << 64)
+
 
 # workers, initial seed, batches, warmup, weapon bins (zero uses Five/1)
 CONFIG = {
@@ -18,10 +27,33 @@ CONFIG = {
     "adaptive": (4, 90371, 32, 4, 24),
     "precise": (4, 312907, 128, 8, 24),
     "independent": (4, 194226, 512, 8, 48),
-    "fixed": (4, 16811799557703819523, 217, 4, 24),
+    "fixed": (4, following_seed(90371, 32), 217, 4, 24),
     "same_grid": (4, 194226, 512, 8, 24),
 }
+
+
+def repeats(ids, modes):
+    # Alternate the execution order. Fixed uses the same streams as the
+    # confirmation, while fast reproduces the pilot exactly.
+    for i in ids:
+        seed = 410700 + i
+        for mode in (modes if i % 2 else modes[::-1]):
+            base = "adaptive" if mode == "reserve" else mode
+            workers, _, n, warmup, bins = CONFIG[base]
+            initial = (
+                following_seed(seed, CONFIG["adaptive"][2]) if mode == "fixed" else seed
+            )
+            yield f"{mode}-{i:02}", (workers, initial, n, warmup, bins)
+
+
+# First evaluate the original policy, then a reserve on the same seeds.
+# Test all four together on new seeds after fixing both targets.
+CONFIG.update(repeats(EXPLORATORY, ("fast", "adaptive", "fixed")))
+CONFIG.update(repeats(EXPLORATORY, ("reserve",)))
+CONFIG.update(repeats(HELD_OUT, ("fast", "adaptive", "reserve", "fixed")))
+
 TARGET, MINIMUM, MAXIMUM = 0.1, 32, 512
+GOALS = {"adaptive": TARGET, "reserve": 0.08}
 COMMON = "profile,health,wounds,dps,gain_pct,wounds_dps,ticks_per_s,weight_per_s,uptime,execute_per_s,rb_per_s,rampage_per_s,lightning_dps,avatar_uptime,power_per_s"
 PILOT = "pilot_seed,pilot_groups,pilot_gain_pct,pilot_se_pp,target_se_pp,minimum,maximum,met"
 HEADERS = {
@@ -38,6 +70,8 @@ PERF = [*KEY, "workers", *PARAMS, "sha256"]
 def cases():
     for series, (_, _, _, _, bins) in CONFIG.items():
         for profile in ("lattice", "compact", "extended"):
+            if "-" in series and profile != "extended":
+                continue
             if bins and profile == "lattice":
                 continue
             for health in ("100", "15"):
@@ -50,11 +84,11 @@ def command(case, binary):
     if series == "matrix":
         return args + ["matrix"]
     workers, seed, n, warmup, bins = CONFIG[series]
-    adaptive = series == "adaptive"
-    args.append("adaptive" if adaptive else "sample")
+    goal = GOALS.get(series.partition("-")[0])
+    args.append("adaptive" if goal else "sample")
     args.extend(map(str, (workers, seed, n, warmup, 64, bins)))
-    if adaptive:
-        args.extend(map(str, (TARGET, MINIMUM, MAXIMUM)))
+    if goal:
+        args.extend(map(str, (goal, MINIMUM, MAXIMUM)))
     return args
 
 
@@ -103,10 +137,11 @@ def records(folder, name, header):
 
 
 def check_pilot(case, row, fast):
-    _, seed, n, _, _ = CONFIG["adaptive"]
+    _, seed, n, _, _ = CONFIG[case[0]]
     se = float(fast["gain_se_pp"])
-    count = min(MAXIMUM, max(MINIMUM, ceil(n * (se / TARGET) ** 2)))
-    expected_seed = (seed + n * (0x9E3779B97F4A7C15 << 32)) % (1 << 64)
+    goal = GOALS[case[0].partition("-")[0]]
+    count = min(MAXIMUM, max(MINIMUM, ceil(n * (se / goal) ** 2)))
+    expected_seed = following_seed(seed, n)
     require((int(row["seed"]), int(row["groups"])) == (expected_seed, count), case)
     require((int(row["pilot_seed"]), int(row["pilot_groups"])) == (seed, n), case)
     require(
@@ -116,7 +151,7 @@ def check_pilot(case, row, fast):
     )
     require(
         (float(row["target_se_pp"]), int(row["minimum"]), int(row["maximum"]))
-        == (TARGET, MINIMUM, MAXIMUM),
+        == (goal, MINIMUM, MAXIMUM),
         case,
     )
 
@@ -200,9 +235,11 @@ def check(folder):
                 and (x["warmup"], x["blocks"], x["bins"]) == (warmup, 64, bins),
                 case,
             )
-            if series == "adaptive":
-                check_pilot(case, row, grouped["fast", profile, health][1])
-                met = float(rows[1]["gain_se_pp"]) <= TARGET
+            mode = series.partition("-")[0]
+            if mode in GOALS:
+                fast = series.replace(mode, "fast")
+                check_pilot(case, row, grouped[fast, profile, health][1])
+                met = float(rows[1]["gain_se_pp"]) <= GOALS[mode]
                 require(row["met"] == str(met).lower(), case)
             else:
                 require((int(row["seed"]), x["groups"]) == (seed, n), case)
@@ -210,11 +247,42 @@ def check(folder):
     return grouped, perf
 
 
+def repeat_metrics(grouped, perf, mode, repeats, ref="independent"):
+    runs = [
+        [(f"{mode}-{i:02}", "extended", hp) for hp in ("100", "15")] for i in repeats
+    ]
+    cases = [case for run in runs for case in run]
+
+    def passes(case):
+        return float(grouped[case][1]["gain_se_pp"]) <= TARGET
+
+    gaps = [
+        abs(
+            float(grouped[case][1]["gain_pct"])
+            - float(grouped[ref, "extended", case[2]][1]["gain_pct"])
+        )
+        for case in cases
+    ]
+
+    def seconds(run, *fields):
+        return sum(float(perf[case][k]) for case in run for k in fields)
+
+    return dict(
+        passed=sum(map(passes, cases)),
+        both=sum(all(map(passes, run)) for run in runs),
+        mae_pp=mean(gaps),
+        maximum_pp=max(gaps),
+        median_s=median(seconds(run, "wall_s") for run in runs),
+        median_cpu_s=median(seconds(run, "user_s", "sys_s") for run in runs),
+        peak_kib=max(int(perf[c]["max_rss_kib"]) for c in cases),
+    )
+
+
 def summary(folder):
     grouped, perf = check(folder)
     for case, rows in grouped.items():
         series, profile, hp = case
-        if table(case) == "limits":
+        if "-" in series or table(case) == "limits":
             continue
         r = rows[1]
         indirect = float(r["dps"]) - float(rows[0]["dps"]) - float(r["wounds_dps"])
@@ -239,6 +307,10 @@ def summary(folder):
             "wall",
             round(float(perf[case]["wall_s"]), 4),
         )
+
+    for cohort in (EXPLORATORY, HELD_OUT):
+        for mode in ("fast", "adaptive", "fixed", "reserve"):
+            print(cohort, mode, repeat_metrics(grouped, perf, mode, cohort))
 
 
 if __name__ == "__main__":
