@@ -11,7 +11,7 @@ pub use adaptive::{Precision, Refinement};
 pub use paired::Gain;
 
 use super::{
-    storm, Branch, Failure, Fury, ItemStats, Resolution, Reward, State, Target, Weapon, TERMS,
+    storm, Branch, Failure, Fury, ItemStats, Rage, Resolution, Reward, State, Target, Weapon, TERMS,
 };
 use crate::{
     markov::{self, sample::Stream},
@@ -62,6 +62,10 @@ pub struct Estimate {
     pub wounds_carry_per_second: f64,
     pub recklessness_per_second: f64,
     pub recklessness_uptime: f64,
+    /// Gross time saved by Anger Management before clipping, seconds per second.
+    pub anger_reduction_per_second: f64,
+    /// Unusable reduction plus the wait for the next eligible decision.
+    pub anger_excess_per_second: f64,
     pub overlap: f64,
     pub activation_rage_per_second: f64,
     pub activation_waste_per_second: f64,
@@ -80,7 +84,8 @@ pub struct Estimate {
 
 const IMMEDIATE: usize = 19;
 const ACTIVATION: usize = IMMEDIATE + wounds::N;
-const OUTPUTS: usize = ACTIVATION + 4;
+const CREDIT: usize = ACTIVATION + 4;
+const OUTPUTS: usize = CREDIT + 2;
 type Immediate = [f64; IMMEDIATE];
 type Values = [f64; OUTPUTS];
 
@@ -268,6 +273,14 @@ pub struct Storm {
     charges: u8,
 }
 
+struct Step {
+    next: State,
+    expected: Immediate,
+    ticks: u64,
+    seconds: f64,
+    spent: Rage,
+}
+
 impl Storm {
     fn activate(&self, mut s: State) -> Result<State, Failure> {
         if self.manual == 0 {
@@ -288,10 +301,10 @@ impl Storm {
         u: f64,
         path: &mut wounds::Path,
         degree: u64,
-    ) -> Result<(State, Immediate, u64, f64), Failure> {
+    ) -> Result<Step, Failure> {
         let (model, expiry, storm) = self.phases.during(s, self.phases.remaining(degree));
         let mut draw = Draw::default();
-        let (delta, _) = model.visit_expiring(
+        let (delta, spent) = model.visit_expiring(
             s,
             None,
             expiry,
@@ -314,7 +327,13 @@ impl Storm {
             return Err(markov::Error::InvalidLaw.into());
         }
         let (next, expected) = draw.finish()?;
-        Ok((next, expected, ticks, model.elapsed(delta) as f64 / 1e6))
+        Ok(Step {
+            next,
+            expected,
+            ticks,
+            seconds: model.elapsed(delta) as f64 / 1e6,
+            spent,
+        })
     }
 
     fn validate(&self, budget: Budget) -> Result<(), Failure> {
@@ -353,12 +372,15 @@ impl Storm {
         let mut total = [0.; OUTPUTS];
         let mut time = 0.;
         let mut path = wounds::Path::default();
+        let cast = self.phases.cast();
+        let accelerated = cast.and_then(|c| c.anger.map(|a| (a, c)));
+        let unit = self.phases.up.strikes.gcd_us;
         for period in 0..rounds {
             if period == warmup {
                 path.start();
             }
             state = self.activate(state)?;
-            if let Some(cast) = self.phases.cast() {
+            if let Some(cast) = cast {
                 let [grant, waste] = self.phases.activate(&mut state)?;
                 if period >= warmup {
                     total[ACTIVATION] += 1.;
@@ -368,18 +390,39 @@ impl Storm {
                 }
             }
             let mut degree = 0;
+            let mut saved_us = 0;
             while degree < self.period {
-                let (next, expected, ticks, seconds) =
-                    self.draw(state, rng.uniform(), &mut path, degree)?;
+                let step = self.draw(state, rng.uniform(), &mut path, degree)?;
                 if period >= warmup {
-                    for (s, x) in total.iter_mut().zip(expected) {
+                    for (s, x) in total.iter_mut().zip(step.expected) {
                         *s += x;
                     }
-                    time += seconds;
+                    if accelerated.is_none() {
+                        time += step.seconds;
+                    }
                 }
-                state = next;
-                degree += ticks;
+                state = step.next;
+                degree += step.ticks;
                 steps += 1;
+                // Credit advances only the manual deadline. Neither the aura
+                // clock nor a bleed nor the next swing uses accelerated time.
+                if let Some((anger, c)) = accelerated {
+                    saved_us += anger.reduction_us(step.spent)?;
+                    let elapsed = degree * unit;
+                    let progress = elapsed + 3 * saved_us;
+                    let deadline = 3000 * c.cooldown_ms;
+                    if progress >= deadline {
+                        if elapsed < 3000 * c.duration_ms {
+                            return Err(markov::Error::InvalidLaw.into());
+                        }
+                        if period >= warmup {
+                            time += elapsed as f64 / 3e6;
+                            total[CREDIT] += saved_us as f64 / 1e6;
+                            total[CREDIT + 1] += (progress - deadline) as f64 / 3e6;
+                        }
+                        break;
+                    }
+                }
             }
         }
         let extra = path.totals(self.phases.wounds.as_ref())?;
@@ -481,6 +524,7 @@ impl Storm {
             wounds_carry_per_second, elapsed, bloodbath_dot_dps, bloodbath_ticks_per_second,
             bloodbath_carry_per_second, recklessness_per_second, recklessness_uptime,
             activation_rage_per_second, activation_waste_per_second,
+            anger_reduction_per_second, anger_excess_per_second,
         ] = mean;
         // Use the same thirds-of-a-microsecond clock in both parts of
         // uptime. The ordinary rate denominator cancels in this ratio.
@@ -505,6 +549,8 @@ impl Storm {
             wasted: wasted + activation_waste_per_second,
             recklessness_per_second,
             recklessness_uptime,
+            anger_reduction_per_second,
+            anger_excess_per_second,
             activation_rage_per_second,
             activation_waste_per_second,
             overlap,
@@ -584,7 +630,7 @@ impl Fury {
             resolution,
             None,
         )?;
-        for id in [112271, 118833, 117385, 134032, 137002, 137003, 137004]
+        for id in [112271, 118833, 117385, 137002, 137003, 137004]
             .into_iter()
             .chain(
                 [112281, 119139, 136451, 137472, 112301]
@@ -720,16 +766,25 @@ mod tests {
                         for edge in &row {
                             let mid = lo + edge.probability / 2.;
                             if edge.probability > 1e-12 {
-                                let (next, _, _, _) = model
+                                let Step { next, .. } = model
                                     .draw(state, mid, &mut wounds::Path::default(), degree)
                                     .unwrap();
                                 assert!(next == edge.next);
                             }
                             lo += edge.probability;
                         }
-                        let (next, actual, ticks, _) = model
+                        let Step {
+                            next,
+                            expected: actual,
+                            ticks,
+                            spent,
+                            ..
+                        } = model
                             .draw(state, stream.uniform(), &mut path, degree)
                             .unwrap();
+                        assert!(row
+                            .iter()
+                            .all(|e| e.rewards[Reward::Spent as usize] == spent.points()));
                         for (a, e) in actual.into_iter().zip(expected) {
                             assert!((a - e).abs() <= 1e-11 * e.abs().max(1.), "{a} {e}");
                         }

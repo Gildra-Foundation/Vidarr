@@ -276,7 +276,13 @@ fn both_bleeds_and_sudden_death_survive_recklessness_renewals() {
     let ids = [
         117400, 117402, 117404, 112281, 119139, 112301, 136451, 112270,
     ];
-    let models = [100., 15.].map(|hp| sampled(&ids, hp).unwrap());
+    let mut accelerated = ids.to_vec();
+    accelerated.push(134032);
+    let models = [100., 15.]
+        .map(|hp| sampled(&ids, hp).unwrap())
+        .into_iter()
+        .chain([100., 15.].map(|hp| sampled(&accelerated, hp).unwrap()))
+        .collect::<Vec<_>>();
     let budget = Budget {
         seed: 44013,
         batches: 6,
@@ -285,8 +291,20 @@ fn both_bleeds_and_sudden_death_survive_recklessness_renewals() {
     };
     let rows = Storm::estimate_many(&models, budget, 1).unwrap();
     assert_eq!(rows, Storm::estimate_many(&models, budget, 3).unwrap());
-    for r in rows {
-        assert!((90. ..93.).contains(&r.recklessness_per_second.recip()));
+    for (index, r) in rows.into_iter().enumerate() {
+        if index < 2 {
+            assert!((90. ..93.).contains(&r.recklessness_per_second.recip()));
+            assert_eq!(r.anger_reduction_per_second, 0.);
+            assert_eq!(r.anger_excess_per_second, 0.);
+        } else {
+            assert!(r.recklessness_per_second > 1. / 90.);
+            close(
+                90. * r.recklessness_per_second,
+                1. + r.anger_reduction_per_second - r.anger_excess_per_second,
+            );
+            close(r.anger_reduction_per_second, r.spent / 20.);
+            assert!(r.anger_excess_per_second > 0.);
+        }
         close(r.recklessness_uptime, 12. * r.recklessness_per_second);
         close(
             r.activation_rage_per_second,
