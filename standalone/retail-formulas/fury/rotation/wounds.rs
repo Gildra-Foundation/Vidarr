@@ -19,6 +19,7 @@ impl Model {
         };
         let mut intervals = Vec::new();
         let mut enrage = Vec::new();
+        let mut actions = Vec::new();
         let base = markov::rates::balance_hashed(State::default(), |s| {
             let row = self.row(s, None)?;
             let seconds = row.first().ok_or(markov::Error::InvalidLaw)?.seconds;
@@ -29,6 +30,7 @@ impl Model {
                 return Err(Failure::from(markov::Error::InvalidLaw));
             }
             let action = self.choose(s)?;
+            actions.push(action);
             intervals.push(Interval {
                 length,
                 applies: action == Some(Action::Execute),
@@ -52,7 +54,8 @@ impl Model {
                 enrage[i]
                     .iter()
                     .map(|&(p, end)| p * bleed.damage[usize::from(end > offset)])
-                    .sum()
+                    .sum::<f64>()
+                    * self.periodic_factor(base.states[i], actions[i], offset)
             },
         )?;
         Ok((base, rates))

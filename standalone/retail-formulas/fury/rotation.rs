@@ -1135,7 +1135,7 @@ impl Fury {
                 112260 | 136452 | 137487 => (),
                 // Vicious Contempt is a strict target-health modifier on
                 // the direct strike only (sc_warrior.cpp:2661,2897).
-                136448 | 136447 | 136454 | 136453 => (),
+                136448 | 136447 | 136454 | 136453 | 112270 => (),
                 136451 if !timed && self.entry(117385).is_none() => (),
                 // Berserk changes only AP. Its finite conditional reward
                 // currently requires the regular Slayer cooldown product.

@@ -1307,3 +1307,30 @@ fn executioners_wrath_grants_rage_and_bonuses_only_after_execute() {
         assert!(ratio > 1. && ratio <= 1.1 + 1e-10, "{branch:?} {ratio}");
     }
 }
+
+#[test]
+#[cfg_attr(debug_assertions, ignore = "periodic products for release builds")]
+fn bloodborne_boosts_only_ticks_and_preserves_extension_weight() {
+    for (effects, h) in [
+        (&[(136451, 1)][..], 15.),
+        (&[(112281, 1), (119139, 1)][..], 100.),
+    ] {
+        let run = |extra: &[(u32, u8)]| calc(Branch::Slayer, Grid::Five, extra, phase(h)).unwrap();
+        let base = run(effects);
+        let mut extra = effects.to_vec();
+        extra.push((112270, 1));
+        let active = run(&extra);
+        let periodic = |r: &RotationRates| r.wounds_dps + r.bloodbath_dot_dps;
+        assert!(periodic(&active) > periodic(&base));
+        assert!(periodic(&active) <= 1.2 * periodic(&base) + 1e-8);
+        close(active.dps - periodic(&active), base.dps - periodic(&base));
+        close(
+            active.bloodbath_ticks_per_second,
+            base.bloodbath_ticks_per_second,
+        );
+        close(
+            active.wounds_effective_ticks_per_second,
+            base.wounds_effective_ticks_per_second,
+        );
+    }
+}

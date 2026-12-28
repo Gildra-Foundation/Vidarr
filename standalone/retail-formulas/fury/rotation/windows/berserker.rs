@@ -212,7 +212,7 @@ pub(super) fn measure(
     // charges consumed by Bloodbath and the preceding Bloodthirst crit. Each
     // state still contributes to its own outgoing distribution.
     let mut group = None;
-    let mut memo: [Vec<((u64, bool, u8, u8, u16), Mark, [f64; 14])>; HITS.len()] =
+    let mut memo: [Vec<((u64, bool, u8, u8, u16, u16), Mark, [f64; 14])>; HITS.len()] =
         std::array::from_fn(|_| Vec::new());
     // The bleed has already been proved absent at every accelerated
     // cut. Only packet ages affect the exit distribution, and computing
@@ -241,6 +241,7 @@ pub(super) fn measure(
                 s.hack > 0,
                 s.weapon_phase,
                 s.blood.damage_stacks(HITS[slot].0),
+                s.blood.periodic_age(),
                 if HITS[slot].0 == Action::Rampage {
                     s.wrath_age
                 } else {

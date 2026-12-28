@@ -71,8 +71,22 @@ impl Model {
             Some((other, us)) => (us * divisor, other.bleed.ok_or(Error::Entry)?.damage),
             None => (u64::MAX, current.damage),
         };
-        let damage = |enrage| span.damage(enrage * divisor, change, current.damage, after);
-        let amount = if applied || r[Reward::BloodthirstPerSecond as usize] > 0. {
+        let strike = applied || r[Reward::BloodthirstPerSecond as usize] > 0.;
+        let (end, bonus) = self.blood.periodic(s.blood, strike, |ms| self.elapsed(ms));
+        let active = Span {
+            length: length.min((end * divisor).saturating_sub(1)),
+            ..span
+        };
+        let damage = |enrage| {
+            let at = |part: Span| part.damage(enrage * divisor, change, current.damage, after);
+            at(span)
+                + if active.length > 0 {
+                    bonus * at(active)
+                } else {
+                    0.
+                }
+        };
+        let amount = if strike {
             let action = if applied {
                 Action::Bloodbath
             } else {
