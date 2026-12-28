@@ -57,7 +57,7 @@ fn blockers_are_local_to_the_solver_and_unmodeled_mechanics_fail_closed() {
     let _ = model(&b);
     let no_list = Fury::new(&[(112261, 1), (112265, 1), (112277, 1)]).unwrap();
     assert!(Horizon::prepare_slayer_pull(&[candidate(&no_list)], Pull::default(), 1).is_err());
-    for id in [117385, 136074, 136076, 112224] {
+    for id in [117385, 136076, 112224] {
         let b = build(&[id]);
         assert!(
             matches!(Horizon::prepare_slayer_pull(&[candidate(&b)],Pull::default(),1),

@@ -16,6 +16,12 @@ pub struct Forecast {
     /// Already included in DPS. Executioner is the increase on Execute.
     pub slayer_dps: f64,
     pub reap_dps: f64,
+    /// Immediate damage only. Bleeds and extra Slayer strikes keep their own totals.
+    pub unhinged_dps: f64,
+    pub unhinged_bt: f64,
+    pub unhinged_bb: f64,
+    pub unhinged_crits: f64,
+    pub unhinged_rage: f64,
     pub bladestorm_dps: f64,
     pub bladestorm_casts: f64,
     pub bladestorm_ticks: f64,
@@ -49,10 +55,15 @@ pub struct Forecast {
 }
 
 impl Reward {
-    fn add(&mut self, r: Self, p: f64) {
+    pub(super) fn add(&mut self, r: Self, p: f64) {
         self.damage += p * r.damage;
         self.slayer += p * r.slayer;
         self.reap += p * r.reap;
+        self.unhinged += p * r.unhinged;
+        self.unhinged_bt += p * r.unhinged_bt;
+        self.unhinged_bb += p * r.unhinged_bb;
+        self.unhinged_crits += p * r.unhinged_crits;
+        self.unhinged_rage += p * r.unhinged_rage;
         self.bladestorm += p * r.bladestorm;
         self.bladestorm_casts += p * r.bladestorm_casts;
         self.bladestorm_ticks += p * r.bladestorm_ticks;
@@ -109,6 +120,11 @@ impl Reward {
             self.lightning,
             self.slayer,
             self.reap,
+            self.unhinged,
+            self.unhinged_bt,
+            self.unhinged_bb,
+            self.unhinged_crits,
+            self.unhinged_rage,
             self.bladestorm,
             self.bladestorm_casts,
             self.bladestorm_ticks,
@@ -140,6 +156,7 @@ impl Reward {
                 + self.gushing
                 + self.slayer
                 + self.reap
+                + self.unhinged
                 + self.bladestorm
                 + self.bolt
                 + self.executioner
@@ -159,6 +176,11 @@ impl Reward {
             lightning_dps: self.lightning / time,
             slayer_dps: self.slayer / time,
             reap_dps: self.reap / time,
+            unhinged_dps: self.unhinged / time,
+            unhinged_bt: self.unhinged_bt / n,
+            unhinged_bb: self.unhinged_bb / n,
+            unhinged_crits: self.unhinged_crits / n,
+            unhinged_rage: self.unhinged_rage / n,
             bladestorm_dps: self.bladestorm / time,
             bladestorm_casts: self.bladestorm_casts / n,
             bladestorm_ticks: self.bladestorm_ticks / n,
@@ -374,6 +396,20 @@ impl Horizon {
                     return Err(markov::Error::TooManyStates.into());
                 }
                 work += 1;
+                if self.has_contacts(&cursor, split) {
+                    let (reward, terminal) =
+                        self.contacts(cursor, clock, first, split, None, |next, q| {
+                            *frontier.entry(next).or_insert(0.) += p * q
+                        })?;
+                    totals.add(reward, p);
+                    if terminal {
+                        mass += p;
+                    }
+                    if frontier.len() > limit - work {
+                        return Err(markov::Error::TooManyStates.into());
+                    }
+                    continue;
+                }
                 let (reward, terminal, (refreshed, consumed)) =
                     self.resolve(&mut cursor, clock, None, &mut edges, first, split)?;
                 totals.add(reward, p);

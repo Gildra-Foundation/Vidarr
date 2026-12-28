@@ -309,6 +309,7 @@ struct Effect {
 struct Finite {
     // When a PRD split needs the chosen action before visiting the row.
     selected: Option<Action>,
+    cold_locked: bool,
     // Foreground lock (base milliseconds) and joint rage of guaranteed ticks.
     hold: Option<(Ms, Rage)>,
     wake_in: Ms,
@@ -1161,7 +1162,10 @@ impl Model {
             // Ragedrinker and marks the bleed. Burst of Power can grant
             // additional rage on this same Bloodthirst (M70:2678-2701).
             let gushing = effect.blood_crit && self.cold.is_some();
-            if let Some(cold) = self.cold.filter(|_| effect.blood_crit) {
+            if let Some(cold) = self
+                .cold
+                .filter(|_| effect.blood_crit && !finite.is_some_and(|f| f.cold_locked))
+            {
                 effect.bonus_gain =
                     Rage::from_points(effect.bonus_gain.points() + cold.rage.points())?;
             }

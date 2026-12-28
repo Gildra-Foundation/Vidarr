@@ -74,6 +74,17 @@ impl Table {
         Ok(Self { clock, levels })
     }
 
+    pub(in crate::fury::rotation) fn level<'a>(
+        &'a self,
+        base: &'a Phases,
+        count: u8,
+    ) -> &'a Phases {
+        match count {
+            0 => base,
+            n => &self.levels[usize::from(n) - 1],
+        }
+    }
+
     pub fn frame<'a>(
         &'a self,
         base: &'a Phases,
@@ -111,10 +122,7 @@ impl<'a> Frame<'a> {
     }
 
     pub(in crate::fury::rotation) fn level(self, offset: u64) -> &'a Phases {
-        match self.window.count(offset) {
-            0 => self.base,
-            n => &self.table.levels[usize::from(n) - 1],
-        }
+        self.table.level(self.base, self.window.count(offset))
     }
 
     pub fn active(self) -> bool {

@@ -252,6 +252,7 @@ pub(in crate::fury::rotation) mod tests {
                     execute_in.map(|wake_in| super::super::super::Finite {
                         wake_in,
                         selected: None,
+                        cold_locked: false,
                         hold: None,
                         hands: None,
                     }),

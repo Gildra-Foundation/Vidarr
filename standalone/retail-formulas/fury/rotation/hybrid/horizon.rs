@@ -84,6 +84,8 @@ struct Cursor {
     tracker: Tracker,
     bleeds: [BleedClock; 2],
     spin: Spin,
+    // Only the last Unhinged crit may still gate the next foreground hit.
+    cold: u32,
     s: State,
 }
 
@@ -95,6 +97,11 @@ struct Reward {
     final_blade: f64,
     slayer: f64,
     reap: f64,
+    unhinged: f64,
+    unhinged_bt: f64,
+    unhinged_bb: f64,
+    unhinged_crits: f64,
+    unhinged_rage: f64,
     bladestorm: f64,
     bladestorm_casts: f64,
     bladestorm_ticks: f64,
@@ -337,6 +344,23 @@ impl Horizon {
         edges: &mut Vec<Edge>,
     ) -> Result<(Reward, bool), Failure> {
         let (first, splits) = self.begin(cursor, clock)?;
+        if self.has_contacts(cursor, splits[0]) {
+            let mut next = None;
+            let (reward, terminal) = self.contacts(
+                *cursor,
+                clock,
+                first,
+                splits[0],
+                Some(draw.ok_or(Error::Entry)?),
+                |c, _| next = Some(c),
+            )?;
+            if !terminal {
+                *cursor = next.ok_or(Error::Entry)?;
+            } else {
+                cursor.elapsed = clock.health.length();
+            }
+            return Ok((reward, terminal));
+        }
         let (choice, draw) = match draw {
             Some(u) if self.slayer.is_some() => {
                 let mut ticket = Ticket(u);
@@ -448,6 +472,7 @@ impl Horizon {
             Some(storm),
             Some(Finite {
                 selected: split.action,
+                cold_locked: before.cold > 0,
                 hold: window.hold,
                 wake_in,
                 hands,
@@ -609,6 +634,7 @@ impl Horizon {
             cursor.elapsed = health.length();
             return Ok((result, true, (refreshed, window.consumed)));
         }
+        cursor.cold = u64::from(cursor.cold).saturating_sub(duration) as u32;
         cursor.spin = window.next;
         let mean = if draw.is_some() {
             if sampled.consumed {

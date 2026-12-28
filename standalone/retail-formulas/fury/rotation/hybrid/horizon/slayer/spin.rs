@@ -1,6 +1,7 @@
 //! A Bladestorm is a bounded set of rewards on the ordinary decision clock.
-//! No separate rotation, PRD rolls or worker pool. All times below are
+//! Only Unhinged adds PRD contacts to this row. All times below are
 //! thirds of a microsecond unless the name specifies a different unit.
+mod unhinged;
 use super::{super::Cursor, Action, Candidate, Error, Failure, Reward, Slayer, Split};
 use crate::{
     critical::CriticalDamage,
@@ -145,6 +146,7 @@ pub struct Spin {
     target: Aura,
     // At most two interior decisions in the usual 3+3+2 lock.
     degree: u8,
+    odd: bool,
     next_tick: u64,
     end: u64,
 }
@@ -164,6 +166,7 @@ impl Spin {
 
 #[derive(Clone, Copy, Default)]
 struct Tick {
+    odd: bool,
     at: u64,
     before: u8,
     after: u8,
@@ -251,7 +254,13 @@ impl Slayer {
         Ok([Split {
             action,
             degrees,
-            next: c.tracker.idle(degrees, self.unit)?,
+            // The Unhinged contraction advances these same clocks across
+            // contacts. Do not compute a second, unused idle destination.
+            next: if self.unhinged {
+                c.tracker
+            } else {
+                c.tracker.idle(degrees, self.unit)?
+            },
             ..Split::default()
         }; 2])
     }
@@ -306,10 +315,12 @@ impl Slayer {
                 target.add(hit.overwhelmed_after, rules.cap, rules.lifetime);
                 spin.target = target;
                 *w.ticks.get_mut(w.n).ok_or(Error::Entry)? = Tick {
+                    odd: spin.odd,
                     at,
                     before,
                     after: target.stacks,
                 };
+                spin.odd = self.unhinged && !spin.odd;
                 w.n += 1;
                 last = at;
                 let term = self.levels[usize::from(c.reck > at)]
@@ -320,6 +331,7 @@ impl Slayer {
                 if at == spin.end {
                     spin.demise = Aura::default();
                     spin.degree = 0;
+                    spin.odd = false;
                     spin.next_tick = 0;
                     spin.end = 0;
                     break;
@@ -397,15 +409,22 @@ impl Slayer {
         r.bladestorm_ticks = w.n as f64;
         r.bladestorm_rage = rage.points();
         r.locked_seconds = w.locked as f64 / 3e6;
-        for tick in &w.ticks[..w.n] {
-            let hit = at(tick.at)?.hit[usize::from(c.s.enrage_thirds() > tick.at)];
-            // The compiled pair starts at zero stacks. Remove its baked-in
-            // first OH multiplier before applying the actual capped count.
-            r.bladestorm += physical
-                * (hit.damage[0] * w.factor(tick.before)
-                    + hit.damage[1] * w.factor(tick.after) / w.factor(hit.overwhelmed_after));
+        if !self.unhinged {
+            for tick in &w.ticks[..w.n] {
+                r.bladestorm +=
+                    physical * w.pair(tick, at(tick.at)?, c.s.enrage_thirds() > tick.at);
+            }
         }
         Ok(())
+    }
+}
+
+impl Window {
+    fn pair(&self, tick: &Tick, cast: &Cast, up: bool) -> f64 {
+        let hit = cast.hit[usize::from(up)];
+        // Remove the baked-in OH multiplier before applying actual stacks.
+        hit.damage[0] * self.factor(tick.before)
+            + hit.damage[1] * self.factor(tick.after) / self.factor(hit.overwhelmed_after)
     }
 }
 

@@ -27,7 +27,7 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
     // pandemic, rolling bleed and executioner clocks.
     let supported = |id| match id {
         112281 | 136451 | 136735 | 112271 | 137472 | 112284 | 117383 | 117407 | 117417 | 112198
-        | 118850 | 117406 | 123770 => true,
+        | 118850 | 117406 | 123770 | 136074 => true,
         134032 => reck,
         137002..=137004 => reck && b.berserker_rank().is_ok(),
         _ => false,
@@ -91,6 +91,7 @@ pub(super) struct Slayer {
     unit: u64,
     demise: bool,
     rules: spin::Rules,
+    pub unhinged: bool,
     pub cyclone: f64,
 }
 
@@ -197,7 +198,12 @@ impl Slayer {
         {
             return Err(Error::Entry.into());
         }
+        let unhinged = b.entry(136074).is_some() && levels[0].blade.is_some();
+        if unhinged && b.raw(136074, 2) != 100. {
+            return Err(Error::Entry.into());
+        }
         Ok(Self {
+            unhinged,
             cyclone: b.cyclone(),
             rules: spin::Rules::prepare(c, levels[0].blade.as_ref(), unit)?,
             levels,
@@ -209,9 +215,9 @@ impl Slayer {
     }
 
     pub fn split(&self, tracker: Tracker, action: Action) -> Result<[Split; 2], Failure> {
-        // The only surviving lockout can be from Rampage #4. Both ICD
-        // and delay are integral milliseconds. Flooring GCD preserves
-        // the ready-at-equality comparison even at 1399999 us.
+        // A late Rampage or Unhinged hit can still block this group.
+        // Compare the ceiling in ms to its integral impact delay. Any
+        // incoming lockout has expired by the end of a full GCD.
         let [miss, hit] = self.levels[0].strike[0].outcomes(
             tracker.failures,
             tracker.icd_ms.into(),
