@@ -123,30 +123,68 @@ fn rewards(r: &[f64; TERMS]) -> Immediate {
 // The same joint outcome carries the proc, charges, timers and rage.
 // Continue integrating the reward even after selecting a successor.
 #[derive(Default)]
-struct Draw {
+pub(super) struct Draw {
     mass: f64,
-    next: Option<State>,
+    pub(super) next: Option<State>,
     expected: Immediate,
 }
 
+/// A position inside the selected conditional law. Refine the same
+/// uniform number in the exact lexicographic order of the matrix edges.
+pub(super) struct Ticket(f64);
+
+impl Ticket {
+    pub fn pick(&mut self, first: f64) -> usize {
+        if first == 1. {
+            return 0;
+        }
+        if first == 0. {
+            return 1;
+        }
+        if self.0 < first {
+            self.0 /= first;
+            0
+        } else {
+            self.0 = (self.0 - first) / (1. - first);
+            1
+        }
+    }
+}
+
 impl Draw {
-    fn add(&mut self, u: f64, next: impl FnOnce() -> State, p: f64, r: &[f64; TERMS]) {
-        if !(0. ..=1.).contains(&p) {
-            self.mass = f64::NAN;
-            return;
-        }
-        if p == 0. {
-            return;
-        }
-        // Keep the last positive outcome in case the CDF ends a few
-        // ulps below one. Check its total before accepting the draw.
-        let lower = self.mass;
-        self.mass += p;
-        if lower <= u && (u < self.mass || self.mass >= 1. - 1e-10) {
-            self.next = Some(next());
-        }
+    /// Only rage generation and overflow vary with the weapon outcome.
+    /// Power and Sudden Death were averaged conditional on this parent.
+    pub(super) fn pay(&mut self, p: f64, r: &[f64; TERMS]) {
         for (sum, x) in self.expected.iter_mut().zip(rewards(r)) {
             *sum += p * x;
+        }
+    }
+    pub(super) fn group(&mut self, u: f64, p: f64, generated: f64, waste: f64) -> Option<Ticket> {
+        if !(0. ..=1.).contains(&p) {
+            self.mass = f64::NAN;
+            return None;
+        }
+        if p == 0. {
+            return None;
+        }
+        let lower = self.mass;
+        self.mass += p;
+        self.expected[5] += p * generated;
+        self.expected[8] += p * waste;
+        // Keep the last positive outcome in case the CDF ends a few
+        // ulps below one. Check its total before accepting the draw.
+        if lower <= u && (u < self.mass || self.mass >= 1. - 1e-10) {
+            Some(Ticket(((u - lower) / p).min(1. - f64::EPSILON / 2.)))
+        } else {
+            None
+        }
+    }
+
+    #[cfg(test)]
+    fn add(&mut self, u: f64, next: impl FnOnce() -> State, p: f64, r: &[f64; TERMS]) {
+        self.pay(p, r);
+        if self.group(u, p, 0., 0.).is_some() {
+            self.next = Some(next());
         }
     }
 
@@ -269,7 +307,7 @@ impl Storm {
                     storm.reck.map_or(0, |r| r.left),
                 )
             },
-            |next, p, _, r| draw.add(u, next, p, r),
+            super::Destinations::Sample(u, &mut draw),
         )?;
         let ticks = 3 * delta / model.strikes.gcd_ms;
         if !(1..=6).contains(&ticks) || ticks * model.strikes.gcd_ms != 3 * delta {
@@ -618,6 +656,90 @@ impl Fury {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn grouped_successors_match_every_interval_of_the_expanded_matrix() {
+        use super::super::Grid;
+        use crate::armor::Armor;
+        let weapon = Weapon {
+            min: 300.,
+            max: 420.,
+            speed: 3.6,
+            dps: 100.,
+        };
+        // Exercise both the two-way charge split and the joint timed
+        // proc law, with conditional weapon bins and both rage projections.
+        for extra in [
+            vec![112205, 117382, 112285],
+            vec![112281, 119139, 136451, 112301],
+        ] {
+            let ids: Vec<_> = [112261, 112265, 112277, 117400, 117402, 117404]
+                .into_iter()
+                .chain(extra)
+                .map(|id| (id, 1))
+                .collect();
+            let build = Fury::new(&ids).unwrap();
+            for resolution in [
+                Grid::Five.into(),
+                Resolution {
+                    rage: Grid::Exact,
+                    weapon_bins: 24,
+                },
+            ] {
+                let model = build
+                    .prepare_hybrid_storm(
+                        "pandaren",
+                        &[],
+                        false,
+                        [&weapon; 2],
+                        Target {
+                            health_pct: 15.,
+                            armor: Armor::RAID_90,
+                        },
+                        resolution,
+                    )
+                    .unwrap();
+                let mut state = State::default();
+                let mut stream = Stream::new(28391, 0);
+                let mut path = wounds::Path::default();
+                for _ in 0..2 {
+                    state = model.activate(state).unwrap();
+                    model.phases.activate(&mut state).unwrap();
+                    let mut degree = 0;
+                    while degree < model.period {
+                        let (m, expiry, window) =
+                            model.phases.during(state, model.phases.remaining(degree));
+                        let row = m.row_expiring(state, None, expiry, Some(window)).unwrap();
+                        let mut expected = [0.; IMMEDIATE];
+                        for edge in &row {
+                            for (v, x) in expected.iter_mut().zip(rewards(&edge.rewards)) {
+                                *v += edge.probability * x;
+                            }
+                        }
+                        let mut lo = 0.;
+                        for edge in &row {
+                            let mid = lo + edge.probability / 2.;
+                            if edge.probability > 1e-12 {
+                                let (next, _, _, _) = model
+                                    .draw(state, mid, &mut wounds::Path::default(), degree)
+                                    .unwrap();
+                                assert!(next == edge.next);
+                            }
+                            lo += edge.probability;
+                        }
+                        let (next, actual, ticks, _) = model
+                            .draw(state, stream.uniform(), &mut path, degree)
+                            .unwrap();
+                        for (a, e) in actual.into_iter().zip(expected) {
+                            assert!((a - e).abs() <= 1e-11 * e.abs().max(1.), "{a} {e}");
+                        }
+                        state = next;
+                        degree += ticks;
+                    }
+                }
+            }
+        }
+    }
 
     #[test]
     fn sample_keeps_the_joint_destination_but_always_pays_the_mean() {

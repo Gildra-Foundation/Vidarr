@@ -48,7 +48,7 @@ impl PowerRates {
 pub(super) struct Branch {
     pub next: Stacks,
     pub probability: f64,
-    granted: bool,
+    pub(super) granted: bool,
     wasted: u8,
     expired: u8,
     seconds: f64,

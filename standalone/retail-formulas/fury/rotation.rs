@@ -343,6 +343,12 @@ enum Reward {
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
+
+enum Destinations<'a> {
+    All(&'a mut Vec<Outcome<State, TERMS>>),
+    Sample(f64, &'a mut hybrid::Draw),
+}
+
 impl Model {
     fn elapsed(&self, ms: Ms) -> u64 {
         let t = &self.strikes;
@@ -734,14 +740,7 @@ impl Model {
             expiry,
             storm,
             observe,
-            |next, probability, seconds, rewards| {
-                row.push(Outcome {
-                    next: next(),
-                    probability,
-                    seconds,
-                    rewards: *rewards,
-                });
-            },
+            Destinations::All(&mut row),
         )?;
         Ok(row)
     }
@@ -755,7 +754,7 @@ impl Model {
         expiry: Option<(&Self, u64)>,
         storm: Option<storm::Window<'_>>,
         observe: impl FnOnce(Option<Action>, Ms, &[Effect; 4]) -> Result<(), Failure>,
-        mut visit: impl FnMut(&dyn Fn() -> State, f64, f64, &[f64; TERMS]),
+        mut destinations: Destinations<'_>,
     ) -> Result<Ms, Failure> {
         let action = self.choose_in_window(s, expiry)?;
         // Certify the action and delay assumptions of blast::both_spent_before_expiry
@@ -1096,6 +1095,28 @@ impl Model {
             rewards[Reward::Refunded as usize] = effect.returned.points();
             rewards[Reward::PowerConsumed as usize] = f64::from(consume.is_some());
             rewards[Reward::PowerRage as usize] = consume.map_or(0., |b| b.bonus_rage.points());
+            if let Destinations::Sample(_, draw) = &mut destinations {
+                for [a, b] in [
+                    death.map(|d| d.probability),
+                    charges.map(|c| c.probability),
+                    power.map(|x| x.probability),
+                ] {
+                    if !(0. ..=1.).contains(&a)
+                        || !(0. ..=1.).contains(&b)
+                        || (a + b - 1.).abs() > 1e-12
+                    {
+                        return Err(markov::Error::InvalidLaw.into());
+                    }
+                }
+                rewards[Reward::SuddenDeath as usize] =
+                    death.iter().filter(|d| d.proc).map(|d| d.probability).sum();
+                rewards[Reward::PowerGrants as usize] = power
+                    .iter()
+                    .filter(|x| x.granted)
+                    .map(|x| x.probability)
+                    .sum();
+                draw.pay(effect.probability, &rewards);
+            }
             for (incoming, p, weapon_phase) in law {
                 if p == 0. {
                     continue;
@@ -1107,16 +1128,78 @@ impl Model {
                 rewards[Reward::Generated as usize] =
                     incoming.points() + grant.points() + effect.bonus_gain.points();
                 rewards[Reward::Wasted as usize] = balance.wasted.points() + total.wasted.points();
-                for (rage, w) in self.grid.project(total.remaining) {
-                    if w == 0. {
+                let projected = self.grid.project(total.remaining);
+                if ((self.fold_blast_age && s.blast.count > 0)
+                    || (self.fold_power_age && s.power.count > 0))
+                    && action == Some(Action::Rampage)
+                    && projected
+                        .iter()
+                        .any(|&(rage, w)| w > 0. && rage >= self.cost)
+                {
+                    return Err(markov::Error::InvalidLaw.into());
+                }
+                let destination = |rage: Rage,
+                                   outcome: &DeathBranch,
+                                   b: &blast::Branch,
+                                   power: &power::Branch| {
+                    let mut next = State {
+                        power: power.next,
+                        wrath_age,
+                        blood,
+                        sd: outcome.next,
+                        blast: b.next,
+                        extensions,
+                        storm: reserve,
+                        weapon_phase,
+                        rage,
+                        bt: bt.saturating_sub(delta),
+                        clap,
+                        // Above the health threshold, once the last
+                        // stack is gone the cooldown is unobservable:
+                        // any new stack resets it before use.
+                        execute: if outcome.proc
+                            || demise_delay.is_some()
+                            || (!self.execute_health && outcome.next.stacks == 0)
+                        {
+                            0
+                        } else {
+                            execute.saturating_sub(delta)
+                        },
+                        debt: effect.debt.saturating_sub(delta),
+                        enrage: effect.enrage.saturating_sub(micros),
+                        hack: effect.hack.saturating_sub(micros),
+                    };
+                    if self.stable_thunder_clock && self.fold_blast_age {
+                        self.fold_priority(&mut next);
+                    }
+                    next
+                };
+
+                let row = match &mut destinations {
+                    Destinations::All(row) => row,
+                    Destinations::Sample(u, draw) => {
+                        // For a fixed parent and swing, four two-way splits
+                        // change the successor. None changes damage or rage
+                        // earned in this row. Only the two proc counts need
+                        // their conditional means in the hybrid output.
+                        if let Some(mut t) = draw.group(
+                            *u,
+                            effect.probability * p,
+                            rewards[Reward::Generated as usize],
+                            rewards[Reward::Wasted as usize],
+                        ) {
+                            let rage = projected[t.pick(projected[0].1)].0;
+                            let sd = &death[t.pick(death[0].probability)];
+                            let blast = &charges[t.pick(charges[0].probability)];
+                            let burst = &power[t.pick(power[0].probability)];
+                            draw.next = Some(destination(rage, sd, blast, burst));
+                        }
                         continue;
                     }
-                    if ((self.fold_blast_age && s.blast.count > 0)
-                        || (self.fold_power_age && s.power.count > 0))
-                        && action == Some(Action::Rampage)
-                        && rage >= self.cost
-                    {
-                        return Err(markov::Error::InvalidLaw.into());
+                };
+                for (rage, w) in projected {
+                    if w == 0. {
+                        continue;
                     }
                     for outcome in &death {
                         if outcome.probability == 0. {
@@ -1136,48 +1219,18 @@ impl Model {
                             rewards[Reward::BlastUptime as usize] = b.seconds;
                             for power in power.iter().filter(|x| x.probability > 0.) {
                                 power.write(&mut rewards);
-                                // The matrix needs every destination. A sample
-                                // only needs to build and fold the chosen one.
-                                let destination = || {
-                                    let mut next = State {
-                                        power: power.next,
-                                        wrath_age,
-                                        blood,
-                                        sd: outcome.next,
-                                        blast: b.next,
-                                        extensions,
-                                        storm: reserve,
-                                        weapon_phase,
-                                        rage,
-                                        bt: bt.saturating_sub(delta),
-                                        clap,
-                                        // Above the health threshold, once the last
-                                        // stack is gone the cooldown is unobservable:
-                                        // any new stack resets it before use.
-                                        execute: if outcome.proc
-                                            || demise_delay.is_some()
-                                            || (!self.execute_health && outcome.next.stacks == 0)
-                                        {
-                                            0
-                                        } else {
-                                            execute.saturating_sub(delta)
-                                        },
-                                        debt: effect.debt.saturating_sub(delta),
-                                        enrage: effect.enrage.saturating_sub(micros),
-                                        hack: effect.hack.saturating_sub(micros),
-                                    };
-                                    if self.stable_thunder_clock && self.fold_blast_age {
-                                        self.fold_priority(&mut next);
-                                    }
-                                    next
-                                };
                                 let probability = effect.probability
                                     * p
                                     * w
                                     * outcome.probability
                                     * b.probability
                                     * power.probability;
-                                visit(&destination, probability, seconds, &rewards);
+                                row.push(Outcome {
+                                    next: destination(rage, outcome, b, power),
+                                    probability,
+                                    seconds,
+                                    rewards,
+                                });
                             }
                         }
                     }
