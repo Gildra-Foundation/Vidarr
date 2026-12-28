@@ -154,18 +154,17 @@ impl WeaponWindow {
     /// Resolve them once per stat window using exactly the ordinary law.
     pub(super) fn with_gcd(mut self, micros: u64) -> Self {
         let seconds = micros as f64 / 1e6;
-        self.gcd = if self.hands[0].period == self.hands[1].period
-            && seconds <= self.hands[0].period
-        {
-            let active = [0., seconds];
-            ShortGcd {
-                micros,
-                probabilities: active.map(|up| self.single_probabilities(seconds, up)),
-                damage: active.map(|up| self.mean_damage(seconds, up)),
-            }
-        } else {
-            ShortGcd::default()
-        };
+        self.gcd =
+            if self.hands[0].period == self.hands[1].period && seconds <= self.hands[0].period {
+                let active = [0., seconds];
+                ShortGcd {
+                    micros,
+                    probabilities: active.map(|up| self.single_probabilities(seconds, up)),
+                    damage: active.map(|up| self.mean_damage(seconds, up)),
+                }
+            } else {
+                ShortGcd::default()
+            };
         self
     }
 
@@ -714,6 +713,30 @@ mod phase_tests {
         let long = synced().with_gcd(3_600_001);
         assert_eq!(long.gcd.micros, 0);
         same(&long, 3_600_001, 0);
+    }
+
+    #[test]
+    fn precomputed_hands_never_mask_a_change_inside_the_gcd() {
+        let gcd = 1_234_567;
+        let before = synced();
+        let mut after = synced();
+        after.damage_rate = [8., 12.];
+        after.hands[0].hit = [0.7, 0.9];
+        let cases = [
+            (0, 1),
+            (gcd, gcd - 1),
+            (gcd / 2, gcd / 3),
+            (gcd / 3, gcd / 2),
+        ];
+        let reference =
+            cases.map(|(active, cut)| before.split(&after, gcd, active, cut, 0, 1).unwrap());
+        let (before, after) = (before.with_gcd(gcd), after.with_gcd(gcd));
+        for ((active, cut), expected) in cases.into_iter().zip(reference) {
+            assert_eq!(
+                before.split(&after, gcd, active, cut, 0, 1).unwrap(),
+                expected
+            );
+        }
     }
 
     #[test]
