@@ -33,7 +33,9 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                         let p = source[pos];
                         let r = &k.rows[slot];
                         if p > 0. {
-                            let mode = self.modes[if self.product.schedule.is_empty() {
+                            let mode = self.modes[if self.product.schedule.is_empty()
+                                && self.product.tail_rows.is_empty()
+                            {
                                 index
                             } else {
                                 slot

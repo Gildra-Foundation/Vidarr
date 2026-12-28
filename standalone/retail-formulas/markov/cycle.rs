@@ -49,6 +49,9 @@ struct Product<const N: usize> {
     support: Vec<Support>,
     // Empty for the ordinary fixed-band product, which indexes rows by state.
     schedule: Vec<Vec<u32>>,
+    // The final homogeneous powers share a single state-to-row table,
+    // even if their sets of reachable states are all different.
+    tail_rows: Vec<u32>,
     rewards: Vec<(f64, [f64; N])>,
     delays: usize,
     links: usize,
@@ -66,7 +69,14 @@ impl<const N: usize> Product<N> {
         self.support[degree]
             .indices()
             .enumerate()
-            .map(move |(j, i)| (i, map.map_or(i, |v| v[j] as usize)))
+            .map(move |(j, i)| {
+                let slot = match map {
+                    Some(v) => v[j] as usize,
+                    None if !self.tail_rows.is_empty() => self.tail_rows[i] as usize,
+                    None => i,
+                };
+                (i, slot)
+            })
     }
 
     // Contract the product with an entire probability vector. For reward
@@ -322,6 +332,38 @@ pub(crate) fn conditional<S: Eq + Hash + Copy, M: Eq + Copy, E: From<Error>, con
     mode: impl Fn(S, usize) -> M,
     law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
 ) -> Result<Balance<S, M, N>, E> {
+    conditional_tail(
+        origins,
+        count..count,
+        unit_us,
+        divisor,
+        max_delay,
+        mode,
+        law,
+    )
+}
+
+/// As for conditional(), but require the same mode for each reachable
+/// state in the final powers tail.start..tail.end. The compiler checks
+/// equality at every reachable pair. The support remains degree-specific.
+pub(crate) fn conditional_tail<
+    S: Eq + Hash + Copy,
+    M: Eq + Copy,
+    E: From<Error>,
+    const N: usize,
+>(
+    origins: &[S],
+    tail: std::ops::Range<usize>,
+    unit_us: u64,
+    divisor: u64,
+    max_delay: usize,
+    mode: impl Fn(S, usize) -> M,
+    law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
+) -> Result<Balance<S, M, N>, E> {
+    let count = tail.end;
+    if tail.start > count {
+        return Err(Error::InvalidLaw.into());
+    }
     if origins.is_empty()
         || count == 0
         || count > MAX_STATES
@@ -333,7 +375,7 @@ pub(crate) fn conditional<S: Eq + Hash + Copy, M: Eq + Copy, E: From<Error>, con
         return Err(Error::InvalidLaw.into());
     }
     let (states, product, modes) =
-        compile::conditional(origins, count, unit_us, divisor, max_delay, mode, law)?;
+        compile::conditional(origins, tail, unit_us, divisor, max_delay, mode, law)?;
     let (rates, seconds, mass) = product.balance(states.len())?;
     Ok(Balance {
         rates,

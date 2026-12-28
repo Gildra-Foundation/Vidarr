@@ -180,6 +180,7 @@ fn closure<S: Eq + Hash + Copy, E: From<Error>, const N: usize>(
             factors: graph.factors,
             support,
             schedule: Vec::new(),
+            tail_rows: Vec::new(),
             rewards: graph.store.values,
             delays: max_delay,
             links: graph.links,
@@ -219,13 +220,14 @@ pub(super) fn product<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usi
 // share the entire distribution and its conditional reward.
 pub(super) fn conditional<S: Eq + Hash + Copy, M: Eq + Copy, E: From<Error>, const N: usize>(
     origins: &[S],
-    count: usize,
+    tail: std::ops::Range<usize>,
     unit_us: u64,
     divisor: u64,
     max_delay: usize,
     mode: impl Fn(S, usize) -> M,
     mut law: impl FnMut(S, M) -> Result<Vec<Outcome<S, N>>, E>,
 ) -> Result<(Vec<S>, Product<N>, Vec<M>), E> {
+    let count = tail.end;
     let mut graph = builder(origins, unit_us, divisor, max_delay)?;
     graph.factors.push(Kernel {
         degrees: 0..count,
@@ -238,15 +240,29 @@ pub(super) fn conditional<S: Eq + Hash + Copy, M: Eq + Copy, E: From<Error>, con
     const NONE: u32 = u32::MAX;
     let mut heads = Vec::new();
     let mut prev = Vec::new();
-    let mut order = vec![Vec::<(u32, u32)>::new(); count];
+    let mut order = vec![Vec::<(u32, u32)>::new(); tail.start];
+    let mut tail_rows = Vec::new();
     let (states, mut product) = closure(graph, count, |g, i, _, d| {
-        g.slots += 1;
+        let source = i as usize;
+        let s = g.states[source];
+        let m = mode(s, d);
+        if d >= tail.start {
+            if source >= tail_rows.len() {
+                g.slots += source + 1 - tail_rows.len();
+                tail_rows.resize(source + 1, NONE);
+            } else if tail_rows[source] != NONE {
+                let id = tail_rows[source] as usize;
+                if modes[id] != m {
+                    return Err(E::from(Error::InvalidLaw));
+                }
+                return Ok(g.factors[0].rows[id]);
+            }
+        } else {
+            g.slots += 1;
+        }
         if g.slots > MAX_LINKS {
             return Err(E::from(Error::TooManyStates));
         }
-        let s = g.states[i as usize];
-        let m = mode(s, d);
-        let source = i as usize;
         if heads.len() <= source {
             heads.resize(source + 1, NONE);
         }
@@ -263,10 +279,15 @@ pub(super) fn conditional<S: Eq + Hash + Copy, M: Eq + Copy, E: From<Error>, con
             modes.push(m);
             g.factors[0].rows.push(row);
         }
-        order[d].push((i, id));
+        if d >= tail.start {
+            tail_rows[source] = id;
+        } else {
+            order[d].push((i, id));
+        }
         Ok(g.factors[0].rows[id as usize])
     })?;
     drop((heads, prev));
+    product.tail_rows = tail_rows;
     product.schedule = order
         .into_iter()
         .map(|mut v| {

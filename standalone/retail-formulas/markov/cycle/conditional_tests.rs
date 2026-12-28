@@ -1,4 +1,4 @@
-use super::{balance, conditional, Band, Error, Outcome};
+use super::{balance, conditional, conditional_tail, Band, Error, Outcome};
 use std::collections::BTreeSet;
 
 const COUNT: usize = 13;
@@ -34,7 +34,7 @@ fn observe(
     mark: usize,
 ) -> Result<(usize, [f64; 2]), Error> {
     // The last three degrees are long enough for every path to reset.
-    let next = if m == TAIL { 0 } else { (mark + m + s + 1) % 4 };
+    let next = if m >= TAIL { 0 } else { (mark + m + s + 1) % 4 };
     Ok((
         next,
         [
@@ -87,6 +87,37 @@ fn conditional_product_matches_explicit_degrees_and_compiles_each_pair_once() {
         assert!((full.rates.per_second[i] - shared.rates.per_second[i]).abs() < 1e-12);
         assert!(expected[i] > 0. && (expected[i] - actual[i]).abs() < 1e-12);
     }
+}
+
+#[test]
+fn constant_tail_preserves_rates_marks_and_overshoot() {
+    for start in [0, 7] {
+        // The mode can differ between states in the same tail.
+        let select = |s, d| if d < start { mode(s, d) } else { TAIL + s };
+        let law = |s, m| Ok::<_, Error>(row(s, m));
+        let full = conditional(&[0], COUNT, 750_000, 3, 3, select, law).unwrap();
+        let tail = conditional_tail(&[0], start..COUNT, 750_000, 3, 3, select, law).unwrap();
+        assert!(full.seconds > COUNT as f64 / 4.);
+        assert!((full.seconds - tail.seconds).abs() < 1e-12);
+        let expected = full.observe(0, observe).unwrap();
+        let actual = tail.observe(0, observe).unwrap();
+        for i in 0..2 {
+            assert!((full.rates.per_second[i] - tail.rates.per_second[i]).abs() < 1e-12);
+            assert!((expected[i] - actual[i]).abs() < 1e-12);
+        }
+    }
+}
+
+#[test]
+fn reject_reversed_tail_and_mode_change_in_one_reachable_state() {
+    let run = |start, change| {
+        let select = |s, d| if s == 2 && d == change { 0 } else { TAIL };
+        conditional_tail(&[0], start..COUNT, 750_000, 3, 3, select, |s, m| {
+            Ok::<_, Error>(row(s, m))
+        })
+    };
+    assert!(matches!(run(COUNT + 1, COUNT), Err(Error::InvalidLaw)));
+    assert!(matches!(run(7, COUNT - 1), Err(Error::InvalidLaw)));
 }
 
 #[test]
