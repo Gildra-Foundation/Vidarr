@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import check_fury_anger_performance as performance
 import measure_fury_anger as measure
 import measure_fury_cooldowns as study
 import verify_fury_abandon as abandon
@@ -237,6 +238,30 @@ class Anger(unittest.TestCase):
         for _, _, rank, model, simc in changes:
             self.assertAlmostEqual(model, 100 * rank)
             self.assertAlmostEqual(simc, 100 if rank else 0)
+
+        # A remeasurement may change the residual within tolerance. Even a
+        # rehashed, internally valid graph of a different size must fail.
+        repeat = self.folder / "speed"
+        with patch.object(performance, "measure", side_effect=fake):
+            performance.run("model", repeat)
+        path = repeat / "anger-15.csv"
+        data = read(path)
+        timing = repeat / "measurements.csv"
+        records = read(timing)
+        for field, value in [
+            ("residual", 1e-12),
+            ("residual", 0.001),
+            ("links", int(data[0]["links"]) + 1),
+        ]:
+            write(path, [dict(data[0], **{field: value}), *data[1:]])
+            records[-1]["sha256"] = sha256(path.read_bytes()).hexdigest()
+            write(timing, records)
+            if value == 1e-12:
+                with patch("builtins.print"):
+                    self.assertEqual(len(performance.audit(self.folder, repeat)), 2)
+            else:
+                with self.assertRaises(ValueError):
+                    performance.audit(self.folder, repeat)
 
         path = self.folder / "anger-reference.csv"
         data = read(path)
