@@ -177,6 +177,7 @@ mod charge;
 pub mod thunder;
 pub mod storm_bolt;
 pub mod bladestorm;
+pub mod reap;
 pub mod burst;
 pub mod rotation;
 pub mod dominance;
