@@ -1,7 +1,7 @@
 //! Shared manual cooldowns. Collapse the zero-time APL prefix into
 //! the law of the following decision. All nonzero holding rewards,
 //! including any idle overshoot, belong to the previous decision.
-use super::{Branch, Failure, Fury, Model, Rage, Reward, State, TERMS};
+use super::{storm, Branch, Failure, Fury, Model, Rage, Reward, State, TERMS};
 use crate::{
     markov::{
         cycle::{self, Band},
@@ -14,6 +14,7 @@ use crate::{
 pub(super) struct Usage {
     pub reck: f64,
     pub avatar: f64,
+    pub storm_charges: f64,
     pub reck_up: f64,
     pub avatar_up: f64,
     pub overlap: f64,
@@ -26,6 +27,8 @@ struct Mode {
     current: usize,
     activation: Rage,
     snap: bool,
+    storm_charges: u8,
+    prefix: u64,
     // At most one aura boundary can fall inside any legal holding time.
     expiry: Option<(usize, u64)>,
 }
@@ -37,6 +40,8 @@ pub(super) fn balance(
     prepare: impl Fn(bool, bool) -> Result<Model, Failure>,
 ) -> Result<(Rates<TERMS>, Usage), Failure> {
     let mut snap = false;
+    let mut storm_charges = 0;
+    let mut proc_us = 0;
     let mut timer = 0;
     let mut extra = 0;
     let mut grant = Rage::default();
@@ -55,6 +60,8 @@ pub(super) fn balance(
             return Err(Error::Entry.into());
         }
         snap |= cast.snap_induction;
+        storm_charges += cast.storm_charges;
+        proc_us += cast.storm_duration_ms * 1000;
         extra += cast.blast_extension_ms * 1000;
         grant = Rage::from_points(grant.points() + cast.rage.points())?;
         timer = cast.cooldown_ms * 1000;
@@ -121,6 +128,8 @@ pub(super) fn balance(
                     current,
                     activation: Rage::default(),
                     snap: false,
+                    storm_charges: 0,
+                    prefix: 0,
                     expiry: None,
                 },
                 power: (split - base) as usize,
@@ -135,6 +144,8 @@ pub(super) fn balance(
                     current,
                     activation: Rage::default(),
                     snap: false,
+                    storm_charges: 0,
+                    prefix: 0,
                     expiry: Some((after, remains)),
                 },
                 power: 1,
@@ -142,7 +153,7 @@ pub(super) fn balance(
         }
         start = end;
     }
-    if grant != Rage::default() || snap {
+    if grant != Rage::default() || snap || storm_charges > 0 {
         // Only the leading coefficient receives the activation grant. It
         // changes affordability before evaluating the first attack.
         let first = bands[0];
@@ -152,13 +163,14 @@ pub(super) fn balance(
         }
         bands[0].mode.activation = grant;
         bands[0].mode.snap = snap;
+        bands[0].mode.storm_charges = storm_charges;
     }
     // A row ending before the first expiry has the full mode's law.
     // The leading activation has its own cap and priority, so it cannot
     // be used as a representative for any of the later coefficients.
     let mut full = None;
     for (i, b) in bands.iter_mut().enumerate() {
-        if b.mode.activation != Rage::default() || b.mode.snap {
+        if b.mode.activation != Rage::default() || b.mode.snap || b.mode.storm_charges > 0 {
             continue;
         }
         if let Some((after, cut)) = b.mode.expiry {
@@ -176,11 +188,36 @@ pub(super) fn balance(
             full = Some((i, b.mode.current));
         }
     }
+    let storm_active = if storm_charges > 0 {
+        if divisor != 3
+            || proc_us <= unit
+            || durations[1] <= durations[0]
+            || (extra != 0 && extra < unit)
+            || durations[1] - durations[0] <= max_delay * unit / divisor
+        {
+            return Err(Error::Entry.into());
+        }
+        Some(
+            models
+                .iter()
+                .position(|m| m.avatar && !m.recklessness)
+                .ok_or(Error::Entry)?,
+        )
+    } else {
+        None
+    };
     let law = |mut s: State, m: Mode| -> Result<_, Failure> {
         let model = &models[m.current];
         let expiry = m.expiry.map(|(i, us)| (&models[i], us));
-        if m.activation == Rage::default() && !m.snap {
-            return model.row_expiring(s, None, expiry);
+        let storm = storm_active.map(|i| storm::Window {
+            active: &models[i],
+            prefix: m.prefix,
+            proc_us,
+            extension_us: extra,
+        });
+        let charges = u8::from(m.snap) + m.storm_charges;
+        if m.activation == Rage::default() && charges == 0 {
+            return model.row_expiring(s, None, expiry, storm);
         }
         // The DBC grant occurs before Recklessness, so no generator
         // multiplier applies. Cap it before any spending or refund.
@@ -189,12 +226,21 @@ pub(super) fn balance(
             .balance(s.rage, Rage::default(), m.activation)?
             .ok_or(Error::Stats)?;
         s.rage = gain.remaining;
-        let overflow = m.snap
-            && s.blast
-                .grant(model.blast.as_ref().ok_or(Error::Entry)?[0].max_stacks);
-        let mut outcomes = model.row_expiring(s, None, expiry)?;
+        // APL 85–86. Snap precedes the hard cast. All grants
+        // refresh the same timer, including any wasted at the cap.
+        let mut overflow = 0u8;
+        for _ in 0..charges {
+            overflow += u8::from(
+                s.blast
+                    .grant(model.blast.as_ref().ok_or(Error::Entry)?[0].max_stacks),
+            );
+        }
+        if m.storm_charges > 0 {
+            s.clap = Default::default();
+        }
+        let mut outcomes = model.row_expiring(s, None, expiry, storm)?;
         for e in &mut outcomes {
-            e.rewards[Reward::BlastGranted as usize] += f64::from(m.snap);
+            e.rewards[Reward::BlastGranted as usize] += f64::from(charges);
             e.rewards[Reward::BlastWasted as usize] += f64::from(overflow);
             e.rewards[Reward::Generated as usize] += m.activation.points();
             e.rewards[Reward::Wasted as usize] += gain.wasted.points();
@@ -203,7 +249,44 @@ pub(super) fn balance(
         }
         Ok(outcomes)
     };
-    let balance = if extra != 0 {
+    let balance = if let Some(active) = storm_active {
+        let [reck, avatar] = durations;
+        let base: Vec<_> = bands
+            .iter()
+            .flat_map(|b| std::iter::repeat_n(b.mode, b.power))
+            .collect();
+        let select = |s: State, j: usize| {
+            let time = j as u64 * unit;
+            let prefix = (avatar * divisor).saturating_sub(time);
+            let held = prefix.min(max_delay * unit);
+            if j == 0 || time < reck * divisor {
+                return Mode {
+                    prefix: held,
+                    ..base[j]
+                };
+            }
+            let left = prefix + u64::from(s.storm.0);
+            let near = left < 2_000_000 * divisor || left <= max_delay * unit + divisor;
+            Mode {
+                current: if left > 0 { active } else { 0 },
+                activation: Rage::default(),
+                snap: false,
+                storm_charges: 0,
+                prefix: held,
+                expiry: (left > 0 && near).then_some((0, (left + divisor / 2) / divisor)),
+            }
+        };
+        let tail = (avatar * divisor).div_ceil(unit) as usize;
+        cycle::conditional_tail(
+            &[State::default()],
+            tail..base.len(),
+            unit,
+            divisor,
+            max_delay as usize,
+            select,
+            law,
+        )?
+    } else if extra != 0 {
         // Count only extensions during this Avatar. The phase index is
         // common to the entire probability vector. For an extension
         // count k its deadline is duration + k * extra. All positions
@@ -230,6 +313,8 @@ pub(super) fn balance(
                 current: if left > 0 { active } else { 0 },
                 activation: Rage::default(),
                 snap: false,
+                storm_charges: 0,
+                prefix: 0,
                 expiry: (left > 0
                     && (left < 2_000_000 || left * divisor <= max_delay * unit + divisor))
                     .then_some((0, left)),
@@ -272,7 +357,18 @@ pub(super) fn balance(
                 .expiry
                 .map(|(i, us)| (&models[i], us))
                 .filter(|(after, _)| after.avatar || r[Reward::AvatarExtensions as usize] == 0.);
-            models[m.current].bleed_reward(s, r, left, d * unit, divisor, expiry)
+            let started = r[Reward::StormStarted as usize];
+            let (next, mut reward) =
+                models[m.current].bleed_reward(s, r, left, d * unit, divisor, expiry)?;
+            if started > 0. && reward[1] > 0. {
+                // A Lightning parent never changes Enrage or applies
+                // Bloodbath. Only damage, not the tick count or mark,
+                // changes when the new aura covers this whole interval.
+                let on = &models[storm_active.ok_or(Error::Entry)?];
+                let (_, active) = on.bleed_reward(s, r, left, d * unit, divisor, None)?;
+                reward[0] += started * (active[0] - reward[0]);
+            }
+            Ok::<_, Failure>((next, reward))
         })?;
         let expected = balance.rates.per_second[Reward::BloodbathPerSecond as usize]
             * (periodic.duration_us / periodic.period_us) as f64;
@@ -290,10 +386,12 @@ pub(super) fn balance(
     }
     let [reck, avatar] = durations;
     let avatar_up = avatar as f64 / 1e6 / seconds
+        + proc_us as f64 / 1e6 * rates.per_second[Reward::StormProcs as usize]
         + extra as f64 / 1e6 * rates.per_second[Reward::AvatarExtensions as usize];
     // Integrating each rounded holding time independently has at most
     // half a microsecond of error per decision.
-    if extra > 0 && (avatar_up - rates.per_second[Reward::ExtendedAvatarTime as usize]).abs() > 2e-6
+    if (extra > 0 || proc_us > 0)
+        && (avatar_up - rates.per_second[Reward::ExtendedAvatarTime as usize]).abs() > 2e-6
     {
         return Err(crate::markov::Error::InvalidLaw.into());
     }
@@ -302,6 +400,7 @@ pub(super) fn balance(
         ticks,
         reck: f64::from(reck > 0) / seconds,
         avatar: f64::from(avatar > 0) / seconds,
+        storm_charges: f64::from(storm_charges) / seconds,
         reck_up: reck as f64 / 1e6 / seconds,
         avatar_up,
         overlap: reck.min(avatar) as f64 / 1e6 / seconds,

@@ -123,6 +123,7 @@ fn compare_all(actual: &RotationRates, full: RotationRates, additions: &[u32]) {
         dps,
         recklessness_per_second,
         avatar_per_second,
+        avatar_procs_per_second,
         avatar_extensions_per_second,
         recklessness_uptime,
         avatar_uptime,
@@ -284,4 +285,21 @@ fn damage_only_variants_keep_the_extended_avatar_distribution() {
     );
     assert!(all.lightning_dps > base.lightning_dps);
     assert!(all.bloodthirst_dps > base.bloodthirst_dps);
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "joint Storm and Thunder balances for release builds"
+)]
+fn storm_preserves_damage_reuse_but_flashing_changes_the_law() {
+    let mut case = Case::new(&[112285, 117402, 136070]);
+    case.items[0].ratings = [0.; 4];
+    let solution = case.prepare().unwrap();
+    let r = case.compare(&solution, &[136069, 117405]);
+    assert!(r.avatar_procs_per_second > 0.);
+    assert!(matches!(
+        solution.rates(bonuses(&[117394])),
+        Err(Failure::UnsupportedTalent(117394))
+    ));
 }

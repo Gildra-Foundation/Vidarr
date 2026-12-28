@@ -149,12 +149,19 @@ THANE = {
         entry: "Требует Lightning Strikes (117400). " + text
         for entry, text in (THANE_DAMAGE | THANE_NEUTRAL).items()
     },
+    117402: (
+        "В этой модели нужны ручной Avatar (112285), Thunder Clap (112205), "
+        "Lightning Strikes (117400) и Thunder Blast (117382). Ручная активация "
+        "выдаёт 2 заряда, обновляет их срок и сбрасывает общий кулдаун. Вне Avatar "
+        "каждая молния с вероятностью 10% даёт 4 с без зарядов и сброса. Обе молнии "
+        "Flashing Skies проверяются до включения бафа. Срабатывания в avatar_procs_per_s"
+    ),
     136068: (
         "Требует Lightning Strikes (117400), Thunder Clap (112205), Thunder Blast (117382) "
         "и ручной Avatar (112285). Каждый Thunder Blast при действующем Avatar продлевает "
         "его на 2 с независимо от числа молний. Учитывается последующее изменение приоритета "
         "и восстановления со Storm Surge (136070). Число продлений в avatar_extensions_per_s. "
-        "Перенос за 90 с не поддерживается"
+        "Без Avatar of the Storm перенос за 90 с не поддерживается"
     ),
     136070: (
         "Требует Lightning Strikes (117400), Thunder Clap (112205) и Avatar (112285). "

@@ -5,6 +5,7 @@
 mod blast;
 mod bleed;
 mod projection;
+mod storm;
 mod thunder_clock;
 mod variants;
 mod windows;
@@ -58,7 +59,10 @@ pub struct RotationRates {
     pub residual: f64,
     pub dps: f64,
     pub recklessness_per_second: f64,
+    /// Manual casts, including casts that extend a live background aura.
     pub avatar_per_second: f64,
+    /// Successful background checks. Two bolts can supply two grants.
+    pub avatar_procs_per_second: f64,
     pub avatar_extensions_per_second: f64,
     pub recklessness_uptime: f64,
     pub avatar_uptime: f64,
@@ -175,6 +179,7 @@ struct State {
     blast: blast::Stacks,
     // Number of credited extensions in the active manual window.
     extensions: u8,
+    storm: storm::Reserve,
     weapon_phase: u8,
     rage: Rage,
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
@@ -247,6 +252,8 @@ enum Reward {
     IdleFraction,
     ThunderWaitRounding,
     AvatarExtensions,
+    StormProcs,
+    StormStarted,
     ExtendedAvatarTime,
     Generated,
     Spent,
@@ -629,13 +636,14 @@ impl Model {
         s: State,
         demise_delay: Option<u64>,
     ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
-        self.row_expiring(s, demise_delay, None)
+        self.row_expiring(s, demise_delay, None, None)
     }
     fn row_expiring(
         &self,
         s: State,
         demise_delay: Option<u64>,
         expiry: Option<(&Self, u64)>,
+        storm: Option<storm::Window<'_>>,
     ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
         let action = self.choose_in_window(s, expiry)?;
         // APL 89 sees the old deadline. sc_warrior.cpp:4036–4045
@@ -734,18 +742,19 @@ impl Model {
         } else {
             (t.gcd_ms, 0.)
         };
-        let clap = clock.advance(clap, delta);
+        let regular_clap = clock.advance(clap, delta);
         let micros = self.elapsed(delta);
         let avatar_left = expiry
             .filter(|(other, _)| !other.avatar)
             .map_or(u64::MAX, |(_, us)| us);
-        let extensions = if self.capacitance && self.avatar && avatar_left >= micros {
-            s.extensions
-                .checked_add(u8::from(extends))
-                .ok_or(Error::Overflow)?
-        } else {
-            0
-        };
+        let extensions =
+            if storm.is_none() && self.capacitance && self.avatar && avatar_left >= micros {
+                s.extensions
+                    .checked_add(u8::from(extends))
+                    .ok_or(Error::Overflow)?
+            } else {
+                0
+            };
         let charges = self.charges(s, action, delta)?;
         let seconds = micros as f64 / 1e6;
         let bt = if matches!(action, Some(Action::Bloodthirst | Action::Bloodbath)) {
@@ -773,10 +782,28 @@ impl Model {
             ],
         };
         let mut row = Vec::with_capacity(16);
-        for effect in self.effects(s, action, expiry)? {
-            if effect.probability == 0. {
-                continue;
-            }
+        let q = self.lightning[usize::from(s.enrage > 0)].avatar_chance;
+        let effects = self.effects(s, action, expiry)?;
+        for (effect, procs) in effects
+            .into_iter()
+            .filter(|e| e.probability != 0.)
+            .flat_map(|effect| storm::split(effect, q))
+        {
+            // Lightning schedules a zero-time background activation. All
+            // parent and bolt rewards above use the original Avatar state.
+            let (during, clap) = if procs > 0 {
+                let active = storm.ok_or(Error::Entry)?.active;
+                (
+                    active,
+                    active.thunder_clock.interval(None).advance(clap, delta),
+                )
+            } else {
+                (self, regular_clap)
+            };
+            let reserve = match storm {
+                Some(w) => w.remaining(s.storm, delta, procs, extends)?,
+                None => storm::Reserve::default(),
+            };
             let enraged = effect.enrage.min(micros) as f64 / 1e6;
             let (autos, whole, parts) =
                 if let Some((after, us)) = expiry.filter(|(_, us)| *us < micros) {
@@ -790,7 +817,7 @@ impl Model {
                     )?;
                     (damage, None, law)
                 } else {
-                    let (damage, law) = self.autos.joint(
+                    let (damage, law) = during.autos.joint(
                         micros,
                         effect.enrage.min(micros),
                         s.weapon_phase,
@@ -808,7 +835,9 @@ impl Model {
                 .ok_or(Error::Stats)?;
             let mut rewards = [0.; TERMS];
             rewards[Reward::WeaponDps as usize] = autos * self.physical;
-            if self.capacitance && self.avatar {
+            if (self.capacitance || storm.is_some()) && during.avatar {
+                rewards[Reward::StormProcs as usize] = f64::from(procs);
+                rewards[Reward::StormStarted as usize] = f64::from(procs > 0);
                 rewards[Reward::AvatarExtensions as usize] = f64::from(extends);
                 rewards[Reward::ExtendedAvatarTime as usize] = avatar_left.min(micros) as f64 / 1e6;
             }
@@ -879,6 +908,7 @@ impl Model {
                                     sd: outcome.next,
                                     blast: b.next,
                                     extensions,
+                                    storm: reserve,
                                     weapon_phase,
                                     rage,
                                     bt: bt.saturating_sub(delta),
@@ -964,6 +994,10 @@ impl Fury {
             && [112205, 117400, 117382]
                 .iter()
                 .all(|id| self.entry(*id).is_some());
+        let has_storm = self.entry(117402).is_some();
+        if has_storm && (!blast_selected || self.entry(112285).is_none()) {
+            return Err(Failure::UnsupportedTalent(117402));
+        }
         let capacitance = self.entry(136068).is_some();
         if capacitance && (!blast_selected || self.entry(112285).is_none()) {
             return Err(Failure::UnsupportedTalent(136068));
@@ -1002,6 +1036,7 @@ impl Fury {
                     ()
                 }
                 136068 if capacitance => (),
+                117402 if has_storm => (),
                 117382 if blast_selected => (),
                 117394 if blast_selected && self.entry(118833).is_none() => (),
                 118833
@@ -1292,7 +1327,8 @@ impl Fury {
         let blast_wasted_per_second = r.per_second[Reward::BlastWasted as usize];
         let expected = blast_chance
             * (bloodthirst_per_second + r.per_second[Reward::BloodbathPerSecond as usize])
-            + f64::from(self.entry(118833).is_some()) * usage.reck;
+            + f64::from(self.entry(118833).is_some()) * usage.reck
+            + usage.storm_charges;
         if (expected - blast_granted_per_second).abs() > 1e-8
             || (blast_granted_per_second
                 - blast_per_second
@@ -1319,6 +1355,7 @@ impl Fury {
             bloodbath_ticks_per_second: usage.ticks,
             recklessness_per_second: usage.reck,
             avatar_per_second: usage.avatar,
+            avatar_procs_per_second: r.per_second[Reward::StormProcs as usize],
             avatar_extensions_per_second: r.per_second[Reward::AvatarExtensions as usize],
             recklessness_uptime: usage.reck_up,
             avatar_uptime: usage.avatar_up,
