@@ -1182,6 +1182,7 @@ impl Fury {
                 {
                     ()
                 }
+                id if super::utility::neutral_in_control(id) => (),
                 id => return Err(Failure::UnsupportedTalent(id)),
             }
         }
