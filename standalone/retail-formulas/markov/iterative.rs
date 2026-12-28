@@ -26,17 +26,12 @@ impl Graph {
         if n > u32::MAX as usize {
             return Err(Error::TooManyStates);
         }
-        let mut totals = vec![0.; n];
         let mut entries: Vec<(u32, u32, f64)> = Vec::new();
         let mut last = vec![usize::MAX; n];
         let mut ordered = true;
         for (i, j, p) in edges {
             if i >= n || j >= n || !(p > 0. && p <= 1.) {
                 return Err(InvalidLaw);
-            }
-            totals[i] += p;
-            if i == j {
-                continue;
             }
             // Coalesce duplicate targets in contiguous rows. Interleaved
             // duplicates also work: their terms add in the CSR products.
@@ -52,26 +47,59 @@ impl Graph {
             entries.push((source, j as u32, p));
         }
         drop(last);
-        if totals.iter().any(|&p| (p - 1.).abs() > super::TOL) {
-            return Err(InvalidLaw);
-        }
         if !ordered {
             entries.sort_unstable_by_key(|e| e.0);
         }
-        let mut start = vec![0; n + 1];
-        let mut escape = totals;
-        escape.fill(0.);
-        for &(i, _, p) in &entries {
-            start[i as usize + 1] += 1;
-            escape[i as usize] += p;
+        Self::from_rows(n, &entries)
+    }
+
+    /// The reward compiler already holds rows in source order. Borrow its
+    /// entries and build the jump chain without a second full edge list.
+    fn from_rows(n: usize, edges: &[(u32, u32, f64)]) -> Result<Self, Error> {
+        if n == 0 {
+            return Err(InvalidLaw);
         }
+        if n > u32::MAX as usize {
+            return Err(Error::TooManyStates);
+        }
+        let mut start = Vec::with_capacity(n + 1);
+        let mut dest = Vec::with_capacity(edges.len());
+        let mut weight = Vec::with_capacity(edges.len());
+        let mut escape = Vec::with_capacity(n);
+        let mut cursor = 0;
         for i in 0..n {
-            start[i + 1] += start[i];
+            let first = weight.len();
+            start.push(first);
+            let mut total = 0.;
+            let mut leaving = 0.;
+            while let Some(&(source, j, p)) = edges.get(cursor) {
+                if source as usize != i {
+                    break;
+                }
+                // A coalesced probability can round slightly above one.
+                if j as usize >= n || !(p > 0. && p <= 1. + super::TOL) {
+                    return Err(InvalidLaw);
+                }
+                cursor += 1;
+                total += p;
+                if source != j {
+                    leaving += p;
+                    dest.push(j);
+                    weight.push(p);
+                }
+            }
+            if (total - 1.).abs() > super::TOL {
+                return Err(InvalidLaw);
+            }
+            escape.push(leaving);
+            for p in &mut weight[first..] {
+                *p /= leaving;
+            }
         }
-        let (dest, weight) = entries
-            .into_iter()
-            .map(|(i, j, p)| (j, p / escape[i as usize]))
-            .unzip();
+        if cursor != edges.len() {
+            return Err(InvalidLaw);
+        }
+        start.push(weight.len());
         Ok(Self {
             start,
             dest,
@@ -281,7 +309,15 @@ pub fn solve(
     n: usize,
     edges: impl Iterator<Item = (usize, usize, f64)>,
 ) -> Result<Vec<f64>, Error> {
-    let graph = Graph::build(n, edges)?;
+    solve_graph(Graph::build(n, edges)?)
+}
+
+pub(super) fn solve_rows(n: usize, edges: &[(u32, u32, f64)]) -> Result<Vec<f64>, Error> {
+    solve_graph(Graph::from_rows(n, edges)?)
+}
+
+fn solve_graph(graph: Graph) -> Result<Vec<f64>, Error> {
+    let n = graph.escape.len();
     let rows = graph.recurrent()?;
     if rows.len() == 1 {
         let mut pi = vec![0.; n];
@@ -324,6 +360,36 @@ mod tests {
             .map(|(a, b)| (a - b).abs())
             .sum::<f64>();
         assert!(error < 1e-11, "L1 error {error}");
+    }
+
+    #[test]
+    fn compiled_rows_preserve_self_loops_and_periodic_classes() {
+        for edges in [
+            vec![(0, 0, 1.)],
+            vec![(0, 1, 1.), (1, 0, 1.)],
+            vec![(0, 0, 1.), (0, 1, 1e-20), (1, 0, 2e-20), (1, 1, 1.)],
+            vec![(0, 0, 0.5), (0, 1, 0.5), (1, 0, 0.75), (1, 1, 0.25)],
+        ] {
+            let n = edges.last().unwrap().0 as usize + 1;
+            let general = solve(
+                n,
+                edges
+                    .iter()
+                    .rev()
+                    .map(|&(i, j, p)| (i as usize, j as usize, p)),
+            )
+            .unwrap();
+            check(&solve_rows(n, &edges).unwrap(), &general);
+        }
+        for invalid in [
+            vec![(1, 0, 1.), (0, 1, 1.)],
+            vec![(0, 0, 1.), (1, 1, 1.), (0, 0, 1.)],
+            vec![(0, 0, 1.)],
+            vec![(0, 2, 1.), (1, 0, 1.)],
+            vec![(0, 0, 1.), (1, 1, f64::NAN)],
+        ] {
+            assert_eq!(solve_rows(2, &invalid), Err(InvalidLaw));
+        }
     }
 
     #[test]

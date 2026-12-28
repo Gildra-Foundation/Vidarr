@@ -14,8 +14,8 @@ pub struct Rates<const N: usize> {
 }
 
 // Storage limits are hard failures, never probability cutoffs.
-const MAX_STATES: usize = 500_000;
-const MAX_LINKS: usize = 6_000_000;
+const MAX_STATES: usize = 1_048_576;
+const MAX_LINKS: usize = 16_777_216;
 
 #[derive(Clone, Copy, Default)]
 struct Sum {
@@ -100,8 +100,7 @@ pub fn balance<S: Ord + Copy, E: From<Error>, const N: usize>(
     }
     let n = states.len();
     drop(ids);
-    let links = edges.iter().map(|&(i, j, p)| (i as usize, j as usize, p));
-    let pi = iterative::solve(n, links)?;
+    let pi = iterative::solve_rows(n, &edges)?;
     let mut incoming = vec![Sum::default(); n];
     let transitions = edges.len();
     for &(i, j, p) in &edges {
