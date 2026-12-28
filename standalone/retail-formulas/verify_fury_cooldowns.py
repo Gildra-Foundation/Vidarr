@@ -32,6 +32,8 @@ class Control:
     recklessness: int
     avatar: int
     slayer_entries = ()
+    attacks = ()
+    damage_sources = ()
 
     def validate(self, branch, heroes, execute):
         require(

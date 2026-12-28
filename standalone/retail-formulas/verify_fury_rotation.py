@@ -96,6 +96,8 @@ class ExecuteControl:
     extra_auras: tuple[str, ...] = ()
 
     actions = ()
+    attacks = ()
+    damage_sources = ()
 
     @property
     def spec_entries(self):
@@ -127,7 +129,10 @@ def actor(profile, branch, heroes=False, execute=False, *, control=None):
         control.validate(branch, heroes, execute)
     spec = SPEC | dict.fromkeys(control.spec_entries, 1) if control else SPEC
     extra = control.actions if control else ()
-    priority = tuple(actions(branch, heroes, execute, extra=extra))
+    attacks = control.attacks if control else ()
+    priority = tuple(actions(branch, heroes, execute, extra=extra + attacks))
+    if not set(attacks).issubset(a.split(",")[0] for a in priority):
+        raise ValueError("missing replacement attacks in APL")
     if priority[: len(extra)] != extra or any(
         a.split(",")[0] in extra for a in priority[len(extra) :]
     ):
@@ -347,7 +352,8 @@ def reference(
     # Inspect only aggregate statistics. SimC's compound damage already
     # includes child attacks, e.g. Raging Blow's two hands.
     by_name = {r["name"]: r for r in p["stats"]}
-    available = set(HANDS + ATTACKS)
+    additional = control.damage_sources if control else ()
+    available = set(HANDS + ATTACKS + additional)
     if branch == "thane":
         available.remove("whirlwind")
     if heroes:
@@ -362,7 +368,9 @@ def reference(
     if control:
         expected.update(control.actions)
     if set(by_name) != expected or len(by_name) != len(p["stats"]):
-        raise ValueError("unexpected action set")
+        raise ValueError(
+            f"unexpected action set, missing {expected - by_name.keys()}, extra {by_name.keys() - expected}"
+        )
     if execute:
         verify_execute(by_name["execute"], heroes and branch == "thane")
     if not isclose(
@@ -371,7 +379,6 @@ def reference(
         raise ValueError("damage accounting mismatch")
     values = dict(simc_dps=mean, simc_se=se, simc_enrage_fraction=uptime["enrage"])
     damage = {name: by_name[name]["compound_amount"] for name in available}
-    additional = ()
     if heroes:
         values["simc_executioner_fraction"] = uptime.get("executioner", 0.0)
         lightning = LIGHTNING
@@ -380,7 +387,7 @@ def reference(
             values["simc_executioner_mean_stacks"] = (
                 executioner_stacks(p, seconds) if branch == "slayer" else 0.0
             )
-        additional = ("slayers_strike", "thunder_clap", *lightning)
+        additional += ("slayers_strike", "thunder_clap", *lightning)
         if branch == "thane":
             # Never include these procs both in the parent and as a separate hit.
             for child in lightning:
