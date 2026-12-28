@@ -317,6 +317,90 @@ fn charge_reck_and_thunder_conserve_rage_in_both_solvers() {
 }
 
 #[test]
+fn natural_pulls_keep_both_clocks_equal_and_snap_saturates_before_the_next_choice() {
+    use super::super::super::tests::candidate;
+    use crate::fury::{rotation::hybrid::Pull, Fury};
+
+    // Both clocks start ready. Recklessness has priority in the queue, both
+    // activations are instant, and time and Anger Management subtract the
+    // same amount. A background Avatar only extends the aura. Thus the two
+    // charges from manual Avatar fill the cap before Snap can change a choice.
+    fn edges(v: &View<'_>, x: Point, draw: Option<f64>) -> Vec<(Point, f64, f64, f64, f64)> {
+        let mut out = Vec::new();
+        v.row(x, &mut draw.map(Ticket), |y, p, r| {
+            assert!(y.elapsed > x.elapsed);
+            assert_eq!(y.cooldown, y.thunder.avatar_cd);
+            assert_ne!(y.queued, Some(Action::Avatar));
+            assert_eq!(r.casts, r.avatars);
+            out.push((y, p, r.casts, r.blasts, r.damage));
+            Ok(())
+        })
+        .unwrap();
+        close(out.iter().map(|e| e.1).sum(), 1.);
+        out
+    }
+
+    let pull = Pull {
+        charge: true,
+        off_hand_us: 50_000,
+    };
+    for (abandon, anger) in [(false, false), (true, false), (false, true), (true, true)] {
+        // Compile independently so a shared representative cannot mask a difference.
+        let [plain, snap] = [false, true].map(|with_snap| {
+            let entries = [
+                112261, 112265, 112277, 117400, 117402, 117404, 112205, 112281, 112285, 117382,
+                136068, 136070, 112224,
+            ]
+            .into_iter()
+            .chain(abandon.then_some(119139))
+            .chain(anger.then_some(134032))
+            .chain(with_snap.then_some(118833))
+            .map(|id| (id, 1))
+            .collect::<Vec<_>>();
+            let build = Fury::new(&entries).unwrap();
+            let mut h = Horizon::prepare_thane_variable_pull(&[candidate(&build)], pull, 1)
+                .unwrap()
+                .pop()
+                .unwrap();
+            h.set_variable_timing(SlayerTiming::M70).unwrap();
+            h
+        });
+        assert_eq!(
+            plain.exact(3_000_000, 50_000).unwrap(),
+            snap.exact(3_000_000, 50_000).unwrap()
+        );
+        let [a, b] = [&plain, &snap].map(|h| frame(h, 210_000_000));
+        let mut x = Point::default();
+        let mut rng = Stream::new(55031, 0);
+        a.open(
+            pull.off_hand_us,
+            &mut Some(Ticket(rng.uniform())),
+            &mut Reward::default(),
+            |y, _| x = y,
+        )
+        .unwrap();
+        assert_eq!((x.cooldown, x.thunder.avatar_cd), (0, 0));
+        let mut casts = Vec::new();
+        while x.elapsed < a.hp.length() {
+            // Check every conditional successor of each visited state, then
+            // follow one common sample to reach the next natural recast.
+            assert!(edges(&a, x, None) == edges(&b, x, None));
+            let draw = Some(rng.uniform());
+            let row = edges(&a, x, draw);
+            assert!(row == edges(&b, x, draw));
+            assert_eq!(row.len(), 1);
+            if row[0].2 == 1. {
+                casts.push(x.elapsed);
+            }
+            x = row[0].0;
+        }
+        assert!(casts.len() >= 3);
+        assert_eq!(casts[0], 0);
+        assert_eq!(casts[1] < 90_000 * MS, anger);
+    }
+}
+
+#[test]
 fn snap_can_be_spent_before_avatar_only_outside_the_queue_window() {
     let mut h = thane(&[112205, 112281, 119139, 112285, 118833]);
     h.set_variable_timing(SlayerTiming::M70).unwrap();
