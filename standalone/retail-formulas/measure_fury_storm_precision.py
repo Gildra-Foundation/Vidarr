@@ -1,0 +1,150 @@
+"""Audit cold 120-second, six-candidate trials on local Rust only."""
+
+import argparse
+import csv
+from hashlib import sha256
+from math import ceil, isclose, isfinite
+from pathlib import Path
+from statistics import median, mean
+
+from measure_hybrid_scaling import measure, PARAMS
+from measure_fury_storm_horizon import read, require
+from measure_fury_storm_wounds import following_seed
+
+FIELDS = "omit,bins,mode,seed,groups,confirmation_seed,count,dps,se,reference_dps,gain_pct,gain_se_pp,pilot_se_pp,work"
+META = ["series", "repeat", "workers", *PARAMS, "sha256"]
+OMIT = (0, 136735, 112279, 112268, 136069, 117404)
+TARGET = {"adaptive": 0.08, "buffered": 0.065}
+
+
+def schedule():
+    # A rotation of the execution order, with a different seed per repeat.
+    for i, seed in enumerate((511307, 616393, 717427, 818471, 919511)):
+        modes = ["fast", "adaptive", "buffered", "fixed"]
+        for name in modes[i % 4 :] + modes[: i % 4]:
+            n = {"fast": 512, "fixed": 4096}.get(name, 128)
+            yield name, i, 4, 24, seed, n, name if name in TARGET else "fixed"
+    yield "serial", 0, 1, 24, 511307, 128, "buffered"
+    yield "independent", 0, 4, 48, 350017, 16384, "fixed"
+
+
+def run(binary, folder):
+    with (folder / "precision.csv").open("x") as rows, (
+        folder / "precision-times.csv"
+    ).open("x") as times:
+        writer = csv.writer(times, lineterminator="\n")
+        writer.writerow(META)
+        print("series,repeat," + FIELDS, file=rows)
+        for name, i, w, bins, seed, n, mode in schedule():
+            data, perf = measure(
+                [binary.resolve(), *map(str, (bins, w, seed, n, mode))]
+            )
+            header, *lines = data.decode().splitlines()
+            require(header == FIELDS and len(lines) == 6, name)
+            for line in lines:
+                print(name, i, line, file=rows, sep=",")
+            writer.writerow(
+                [name, i, w, *(perf[k] for k in PARAMS), sha256(data).hexdigest()]
+            )
+            times.flush()
+            rows.flush()
+            print(name, i, perf["wall_s"], flush=True)
+
+
+def check(folder):
+    columns = FIELDS.split(",")
+    predictions = read(folder / "precision.csv", ["series", "repeat", *columns])
+    costs = read(folder / "precision-times.csv", META)
+    require(len(predictions) == 6 * len(costs), "size")
+    cases = {}
+    for j, (timing, params) in enumerate(zip(costs, schedule(), strict=True)):
+        name, i, w, bins, seed, n, mode = params
+        rows = predictions[6 * j : 6 * j + 6]
+        key = (name, i)
+        require(tuple(timing.values())[:3] == (name, str(i), str(w)), key)
+        wall, user, system, rss = (float(timing[k]) for k in PARAMS)
+        require(
+            all(isfinite(v) and v >= 0 for v in (wall, user, system, rss))
+            and min(wall, user + system, rss) > 0,
+            key,
+        )
+        raw = (
+            "\n".join([FIELDS, *(",".join(row[k] for k in columns) for row in rows)])
+            + "\n"
+        )
+        require(sha256(raw.encode()).hexdigest() == timing["sha256"], key)
+        confirm = seed if mode == "fixed" else following_seed(seed, n)
+        count = int(rows[0]["count"])
+        require(count == max(int(r["count"]) for r in rows[1:]), key)
+        for r, omit in zip(rows, OMIT, strict=True):
+            require(
+                tuple(r.values())[:8]
+                == tuple(map(str, (name, i, omit, bins, mode, seed, n, confirm))),
+                key,
+            )
+            p = r["pilot_se_pp"]
+            require((not p) == (mode == "fixed"), key)
+            size = int(r["count"])
+            if mode == "fixed":
+                require(size == n, key)
+            elif omit:
+                f = float(p) / TARGET[mode]
+                require(
+                    isfinite(f)
+                    and f >= 0
+                    and size == max(128, min(4096, ceil(n * f * f))),
+                    key,
+                )
+            else:
+                require(float(p) == 0, key)
+            dps, se, base, gain, err = (float(r[k]) for k in columns[7:12])
+            require(all(isfinite(v) for v in (dps, se, base, gain, err)), key)
+            require(min(dps, base, se) > 0 and err >= 0 and int(r["work"]) >= size, key)
+            require(isclose(gain, 100 * (dps / base - 1), abs_tol=1e-8), key)
+            if size == count:
+                require(base == float(rows[0]["dps"]), key)
+            if not omit:
+                require(gain == err == 0, key)
+        cases[key] = rows, (wall, user + system, rss / 1024), timing["sha256"]
+    require(cases["serial", 0][2] == cases["buffered", 0][2], "worker invariance")
+    ref = cases["independent", 0][0]
+    for s in dict.fromkeys(k[0] for k in cases):
+        trials = [v for (k, i), v in cases.items() if k == s]
+        time, cpu, rss = zip(*(v[1] for v in trials))
+        dps, gains, errors = [], [], []
+        for rows, _, _ in trials:
+            for j, (r, q) in enumerate(zip(rows, ref, strict=True)):
+                dps.append(abs(100 * (float(r["dps"]) / float(q["dps"]) - 1)))
+                if j:
+                    gains.append(abs(float(r["gain_pct"]) - float(q["gain_pct"])))
+                    errors.append(float(r["gain_se_pp"]))
+        print(
+            s,
+            "median wall, CPU, peak RSS MiB",
+            median(time),
+            median(cpu),
+            max(rss),
+            "DPS % mean/max",
+            mean(dps),
+            max(dps),
+            "gain pp mean/max",
+            mean(gains),
+            max(gains),
+            "SE <=0.08 pp",
+            sum(e <= 0.08 for e in errors),
+            "/",
+            len(errors),
+            "worst",
+            max(errors),
+        )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--run", type=Path, nargs=2, metavar=("BINARY", "FOLDER"))
+    mode.add_argument("--check", type=Path)
+    args = parser.parse_args()
+    if args.run:
+        run(*args.run)
+    check(args.run[1] if args.run else args.check)
