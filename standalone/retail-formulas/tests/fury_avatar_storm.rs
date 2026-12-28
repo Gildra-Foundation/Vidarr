@@ -7,7 +7,7 @@ use retail_formulas::{
         equipped::ItemStats,
         priority::Branch,
         rotation::{
-            hybrid::{Budget, Storm},
+            hybrid::{Budget, Precision, Storm},
             Grid, RotationRates, Target,
         },
         Fury,
@@ -61,6 +61,68 @@ fn solve_phase(talents: &[u32], health_pct: f64) -> Result<RotationRates, Failur
 fn sampled(talents: &[u32], health_pct: f64) -> Result<Storm, Failure> {
     let (build, item, weapon, target) = setup(talents, health_pct)?;
     build.prepare_hybrid_storm("pandaren", &[item], false, [&weapon; 2], target, Grid::Five)
+}
+
+#[test]
+fn noisy_phase_uses_fresh_batches_and_exposes_a_missed_target() {
+    let a = [117400, 117402, 117404];
+    let b = [117400, 117402, 117404, 136451];
+    let models = [
+        sampled(&a, 15.).unwrap(),
+        sampled(&a, 15.).unwrap(),
+        sampled(&b, 15.).unwrap(),
+    ];
+    let pilot = Budget {
+        seed: 8771,
+        batches: 4,
+        warmup: 1,
+        cycles: 1,
+    };
+    let goal = Precision {
+        target_se_pp: 1e-10,
+        min_batches: 2,
+        max_batches: 6,
+    };
+    let r = Storm::compare_adaptive(&models, pilot, goal, 3).unwrap();
+    assert_eq!(r.pilot_gains, Storm::compare(&models, pilot, 1).unwrap().1);
+    assert_eq!(r.pilot_gains[0].percent, 0.);
+    assert_eq!(r.confirmation.batches, goal.max_batches);
+    assert_ne!(r.confirmation.seed, pilot.seed);
+    assert!(!r.met);
+    let single = Storm::compare_adaptive(&models, pilot, goal, 1).unwrap();
+    assert_eq!(single.gains, r.gains);
+    assert_eq!(single.estimates, r.estimates);
+    assert_eq!(
+        Storm::compare(&models, r.confirmation, 1).unwrap(),
+        (r.estimates, r.gains)
+    );
+    let idle = Storm::compare_adaptive(&models[..2], pilot, goal, 2).unwrap();
+    assert!(idle.met);
+    assert_eq!(idle.confirmation.batches, goal.min_batches);
+    for invalid in [
+        Precision {
+            target_se_pp: f64::NAN,
+            ..goal
+        },
+        Precision {
+            target_se_pp: 0.,
+            ..goal
+        },
+        Precision {
+            min_batches: 1,
+            ..goal
+        },
+        Precision {
+            max_batches: 1,
+            ..goal
+        },
+        Precision {
+            max_batches: u32::MAX as usize,
+            ..goal
+        },
+    ] {
+        assert!(Storm::compare_adaptive(&models, pilot, invalid, 1).is_err());
+    }
 }
 
 #[test]

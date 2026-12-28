@@ -22,6 +22,16 @@ impl Stream {
         }
     }
 
+    /// Start another calculation immediately after the reserved batches.
+    /// Both ranges must fit in one cycle of the stream.
+    pub(crate) fn following_seed(seed: u64, reserved: usize, count: usize) -> Option<u64> {
+        let start = u32::try_from(reserved).ok()?;
+        if reserved as u64 + u32::try_from(count).ok()? as u64 > 1u64 << 32 {
+            return None;
+        }
+        Some(seed.wrapping_add(BLOCK_STEP.wrapping_mul(u64::from(start))))
+    }
+
     /// Uniform on the 2^53 equally spaced points in [0, 1).
     #[inline]
     pub(crate) fn uniform(&mut self) -> f64 {
@@ -39,6 +49,19 @@ impl Stream {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn confirmation_uses_the_next_disjoint_range_of_batches() {
+        let seed = Stream::following_seed(u64::MAX, 17, 4).unwrap();
+        for i in 0..4 {
+            assert_eq!(
+                Stream::new(seed, i).uniform(),
+                Stream::new(u64::MAX, 17 + i).uniform()
+            );
+        }
+        assert!(Stream::following_seed(0, 1, u32::MAX as usize).is_some());
+        assert!(Stream::following_seed(0, 2, u32::MAX as usize).is_none());
+    }
 
     #[test]
     fn splitmix64_vectors_include_the_jump_to_batch_one() {

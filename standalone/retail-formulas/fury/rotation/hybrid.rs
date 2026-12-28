@@ -2,10 +2,12 @@
 //! Only the state carrying feedback into the next decision is sampled.
 //! Every immediate reward (including the damage of all Lightning branches)
 //! is integrated before the draw. No external simulator or saved rates.
+mod adaptive;
 mod paired;
 mod reuse;
 mod rolling;
 mod wounds;
+pub use adaptive::{Precision, Refinement};
 pub use paired::Gain;
 
 use super::{
