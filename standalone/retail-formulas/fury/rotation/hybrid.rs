@@ -60,6 +60,17 @@ pub struct Estimate {
     pub wounds_uptime: f64,
     /// Closing minus opening pending tick weight, per measured second.
     pub wounds_carry_per_second: f64,
+    pub recklessness_per_second: f64,
+    pub recklessness_uptime: f64,
+    pub overlap: f64,
+    pub activation_rage_per_second: f64,
+    pub activation_waste_per_second: f64,
+    pub bloodbath_dps: f64,
+    pub bloodbath_per_second: f64,
+    pub crushing_blow_dps: f64,
+    pub crushing_blow_per_second: f64,
+    pub sudden_death_per_second: f64,
+    pub bloodbath_dot_standard_error: f64,
     pub bloodbath_dot_dps: f64,
     pub bloodbath_ticks_per_second: f64,
     pub bloodbath_carry_per_second: f64,
@@ -67,8 +78,9 @@ pub struct Estimate {
     pub steps: u64,
 }
 
-const IMMEDIATE: usize = 13;
-const OUTPUTS: usize = IMMEDIATE + wounds::N;
+const IMMEDIATE: usize = 19;
+const ACTIVATION: usize = IMMEDIATE + wounds::N;
+const OUTPUTS: usize = ACTIVATION + 4;
 type Immediate = [f64; IMMEDIATE];
 type Values = [f64; OUTPUTS];
 
@@ -82,7 +94,9 @@ fn rewards(r: &[f64; TERMS]) -> Immediate {
         + v(Reward::ExecuteDps)
         + v(Reward::ClapDps)
         + v(Reward::BlastDps)
-        + v(Reward::LightningDps);
+        + v(Reward::LightningDps)
+        + v(Reward::BloodbathDps)
+        + v(Reward::CrushingBlowDps);
     [
         damage,
         v(Reward::LightningDps),
@@ -97,6 +111,12 @@ fn rewards(r: &[f64; TERMS]) -> Immediate {
         v(Reward::BlastPerSecond),
         v(Reward::ClapPerSecond),
         v(Reward::LightningPerSecond),
+        v(Reward::BloodbathDps),
+        v(Reward::BloodbathPerSecond),
+        v(Reward::CrushingBlowDps),
+        v(Reward::CrushingBlowPerSecond),
+        v(Reward::SuddenDeath),
+        v(Reward::ReckAvatarOverlap),
     ]
 }
 
@@ -143,7 +163,6 @@ impl Draw {
 
 // Renewal cycles can end a fraction of a GCD beyond the nominal
 // cooldown. Estimate E[damage] / E[time], retaining their covariance.
-#[derive(Default)]
 struct Groups {
     n: f64,
     total: Values,
@@ -153,6 +172,18 @@ struct Groups {
     tt: f64,
 }
 
+impl Default for Groups {
+    fn default() -> Self {
+        Self {
+            n: 0.,
+            total: [0.; OUTPUTS],
+            time: 0.,
+            dd: [0.; OUTPUTS],
+            dt: [0.; OUTPUTS],
+            tt: 0.,
+        }
+    }
+}
 impl Groups {
     fn add(&mut self, total: Values, time: f64) {
         if self.n > 0. {
@@ -218,8 +249,9 @@ impl Storm {
         s: State,
         u: f64,
         path: &mut wounds::Path,
+        degree: u64,
     ) -> Result<(State, Immediate, u64, f64), Failure> {
-        let (model, expiry, storm) = self.phases.at(s);
+        let (model, expiry, storm) = self.phases.during(s, self.phases.remaining(degree));
         let mut draw = Draw::default();
         let delta = model.visit_expiring(
             s,
@@ -288,10 +320,19 @@ impl Storm {
                 path.start();
             }
             state = self.activate(state)?;
+            if let Some(cast) = self.phases.cast() {
+                let [grant, waste] = self.phases.activate(&mut state)?;
+                if period >= warmup {
+                    total[ACTIVATION] += 1.;
+                    total[ACTIVATION + 1] += cast.duration_ms as f64 / 1000.;
+                    total[ACTIVATION + 2] += grant;
+                    total[ACTIVATION + 3] += waste;
+                }
+            }
             let mut degree = 0;
             while degree < self.period {
                 let (next, expected, ticks, seconds) =
-                    self.draw(state, rng.uniform(), &mut path)?;
+                    self.draw(state, rng.uniform(), &mut path, degree)?;
                 if period >= warmup {
                     for (s, x) in total.iter_mut().zip(expected) {
                         *s += x;
@@ -305,7 +346,7 @@ impl Storm {
         }
         let extra = path.totals(self.phases.wounds.as_ref())?;
         total[0] += extra[3] + extra[9];
-        total[IMMEDIATE..].copy_from_slice(&extra);
+        total[IMMEDIATE..ACTIVATION].copy_from_slice(&extra);
         Ok((total, time, steps))
     }
 
@@ -391,8 +432,18 @@ impl Storm {
 
     fn finish(groups: Groups, steps: u64) -> Result<Estimate, Failure> {
         let (mean, se) = groups.rates()?;
-        let [dps, lightning_dps, avatar_uptime, power_procs_per_second, storm_procs_per_second, generated, refunded, spent, wasted, extensions_per_second, blast_per_second, clap_per_second, lightning_per_second, execute_per_second, raging_blow_per_second, rampage_per_second, wounds_dps, wounds_ticks_per_second, wounds_effective_ticks_per_second, active, wounds_carry_per_second, elapsed, bloodbath_dot_dps, bloodbath_ticks_per_second, bloodbath_carry_per_second] =
-            mean;
+        #[rustfmt::skip]
+        let [
+            dps, lightning_dps, avatar_uptime, power_procs_per_second, storm_procs_per_second,
+            generated, refunded, spent, wasted, extensions_per_second, blast_per_second,
+            clap_per_second, lightning_per_second, bloodbath_dps, bloodbath_per_second,
+            crushing_blow_dps, crushing_blow_per_second, sudden_death_per_second, overlap,
+            execute_per_second, raging_blow_per_second, rampage_per_second, wounds_dps,
+            wounds_ticks_per_second, wounds_effective_ticks_per_second, active,
+            wounds_carry_per_second, elapsed, bloodbath_dot_dps, bloodbath_ticks_per_second,
+            bloodbath_carry_per_second, recklessness_per_second, recklessness_uptime,
+            activation_rage_per_second, activation_waste_per_second,
+        ] = mean;
         // Use the same thirds-of-a-microsecond clock in both parts of
         // uptime. The ordinary rate denominator cancels in this ratio.
         let wounds_uptime = if elapsed > 0. { active / elapsed } else { 0. };
@@ -410,10 +461,21 @@ impl Storm {
             avatar_uptime,
             power_procs_per_second,
             storm_procs_per_second,
-            generated,
+            generated: generated + activation_rage_per_second,
             refunded,
             spent,
-            wasted,
+            wasted: wasted + activation_waste_per_second,
+            recklessness_per_second,
+            recklessness_uptime,
+            activation_rage_per_second,
+            activation_waste_per_second,
+            overlap,
+            bloodbath_dps,
+            bloodbath_per_second,
+            crushing_blow_dps,
+            crushing_blow_per_second,
+            sudden_death_per_second,
+            bloodbath_dot_standard_error: se[IMMEDIATE + 9],
             extensions_per_second,
             blast_per_second,
             clap_per_second,
@@ -436,7 +498,8 @@ impl Storm {
 
 impl Fury {
     /// Opt-in hybrid estimate for one stationary Mountain Thane phase.
-    /// Supports Deep Wounds in the triggered-only branch. Manual Avatar
+    /// Background Avatar supports manual Recklessness, both replacement
+    /// attacks, their periodic damage and Deep Wounds. Manual Avatar
     /// still excludes periodic effects.
     pub fn hybrid_storm(
         &self,
@@ -463,6 +526,16 @@ impl Fury {
         resolution: impl Into<Resolution>,
     ) -> Result<Storm, Failure> {
         let resolution = resolution.into();
+        let modes = self.rotation_modes(Branch::Thane);
+        let background = modes.background_storm;
+        // The sampled clock can carry the residual Deep Wounds weight
+        // through a cooldown boundary, unlike the periodic matrix.
+        if let Some(id) = self
+            .rotation_blockers(modes)
+            .find(|&id| !(background && id == 136451))
+        {
+            return Err(Failure::UnsupportedTalent(id));
+        }
         let prepare = self.model_factory(
             Branch::Thane,
             race,
@@ -473,12 +546,13 @@ impl Fury {
             resolution,
             None,
         )?;
-        let background = self.rotation_modes(Branch::Thane).background_storm;
-        for id in [
-            112281, 119139, 112271, 118833, 117385, 134032, 137002, 137003, 137004,
-        ]
-        .into_iter()
-        .chain([136451, 137472, 112301].into_iter().filter(|_| !background))
+        for id in [112271, 118833, 117385, 134032, 137002, 137003, 137004]
+            .into_iter()
+            .chain(
+                [112281, 119139, 136451, 137472, 112301]
+                    .into_iter()
+                    .filter(|_| !background),
+            )
         {
             if self.entry(id).is_some() {
                 return Err(Failure::UnsupportedTalent(id));
@@ -497,10 +571,22 @@ impl Fury {
             background && down.execute.is_none() && up.execute.is_none(),
         )?;
         if background {
+            let phases = if modes.timed {
+                storm::Phases::timed(
+                    down,
+                    up,
+                    prepare(true, false, 0)?,
+                    prepare(true, true, 0)?,
+                    self.storm_duration_ms()?,
+                    self.recklessness_cooldown()?,
+                )?
+            } else {
+                storm::Phases::new(down, up, self.storm_duration_ms()?, 0)?
+            };
             return Ok(Storm {
                 key,
-                phases: storm::Phases::new(down, up, self.storm_duration_ms()?, 0)?,
-                period: 64 * 3,
+                period: phases.period().unwrap_or(64 * 3),
+                phases,
                 manual: 0,
                 charges: 0,
             });

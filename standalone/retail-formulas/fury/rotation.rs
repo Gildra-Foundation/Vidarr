@@ -1399,9 +1399,6 @@ impl Fury {
             return Err(Error::Stats.into());
         }
         let modes = self.rotation_modes(branch);
-        if let Some(id) = self.rotation_blockers(modes).next() {
-            return Err(Failure::UnsupportedTalent(id));
-        }
         let RotationModes {
             blast_selected,
             capacitance,
@@ -1676,6 +1673,10 @@ impl Fury {
         resolution: Resolution,
         with_conductivity: Option<&Fury>,
     ) -> Result<(RotationRates, variants::Bolts), Failure> {
+        let modes = self.rotation_modes(branch);
+        if let Some(id) = self.rotation_blockers(modes).next() {
+            return Err(Failure::UnsupportedTalent(id));
+        }
         let prepare = self.model_factory(
             branch,
             race,
@@ -1686,7 +1687,6 @@ impl Fury {
             resolution,
             with_conductivity,
         )?;
-        let modes = self.rotation_modes(branch);
         let stats = self.precombat(race, items, full_plate)?;
         let dps = weapons.map(|w| w.dps);
 

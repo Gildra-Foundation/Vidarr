@@ -257,6 +257,50 @@ fn background_storm_shares_parent_bolts_with_power_and_has_no_manual_grants() {
 }
 
 #[test]
+fn both_bleeds_and_sudden_death_survive_recklessness_renewals() {
+    let ids = [
+        117400, 117402, 117404, 112281, 119139, 112301, 136451, 112270,
+    ];
+    let models = [100., 15.].map(|hp| sampled(&ids, hp).unwrap());
+    let budget = Budget {
+        seed: 44013,
+        batches: 6,
+        warmup: 2,
+        cycles: 8,
+    };
+    let rows = Storm::estimate_many(&models, budget, 1).unwrap();
+    assert_eq!(rows, Storm::estimate_many(&models, budget, 3).unwrap());
+    for r in rows {
+        assert!((90. ..93.).contains(&r.recklessness_per_second.recip()));
+        close(r.recklessness_uptime, 12. * r.recklessness_per_second);
+        close(
+            r.activation_rage_per_second,
+            50. * r.recklessness_per_second,
+        );
+        assert!(
+            r.activation_waste_per_second > 0.
+                && r.activation_waste_per_second < r.activation_rage_per_second
+        );
+        assert!(r.overlap > 0. && r.overlap < r.avatar_uptime.min(r.recklessness_uptime));
+        assert!(r.bloodbath_dps > 0. && r.crushing_blow_dps > 0.);
+        assert!(r.bloodbath_dot_dps > 0. && r.wounds_dps > 0. && r.sudden_death_per_second > 0.);
+        close(
+            r.bloodbath_ticks_per_second + r.bloodbath_carry_per_second,
+            2. * r.bloodbath_per_second,
+        );
+        close(
+            r.wounds_effective_ticks_per_second + r.wounds_carry_per_second,
+            6. * r.execute_per_second,
+        );
+    }
+    for blocked in [134032, 137004, 112271, 136735] {
+        let mut more = ids.to_vec();
+        more.push(blocked);
+        assert!(matches!(sampled(&more,15.),Err(Failure::UnsupportedTalent(id)) if id==blocked));
+    }
+}
+
+#[test]
 #[cfg_attr(
     debug_assertions,
     ignore = "Recklessness and background Avatar periodic product"
