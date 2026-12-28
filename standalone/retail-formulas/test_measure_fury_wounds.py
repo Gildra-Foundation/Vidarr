@@ -28,8 +28,8 @@ def write(path, rows):
 def forecasts(bins=1, bleed=True):
     rows = read(study.EXECUTE / study.BASE)
     for r in rows:
-        if bins == 2:
-            r.update(weapon_bins=2)
+        if bins != 1:
+            r.update(weapon_bins=bins)
         if bleed:
             r.update(
                 wounds_dps=120,
@@ -147,7 +147,17 @@ class Wounds(unittest.TestCase):
                 self.assertEqual(command[:3], ["model", "5", "--execute"])
                 write(
                     path,
-                    forecasts(2 if "--bins=2" in command else 1, "--wounds" in command),
+                    forecasts(
+                        next(
+                            (
+                                int(flag.split("=")[1])
+                                for flag in command
+                                if flag.startswith("--bins=")
+                            ),
+                            1,
+                        ),
+                        "--wounds" in command,
+                    ),
                 )
             return dict(
                 file=path.name,
@@ -169,6 +179,12 @@ class Wounds(unittest.TestCase):
             )
             self.assertFalse((precision / study.REFERENCE).exists())
             self.assertEqual(cases, study.audit(precision, 2, primary)[1])
+            finer = Path(work) / "finer"
+            study.run("model", finer, bins=4)
+            self.assertFalse((finer / study.REFERENCE).exists())
+            self.assertEqual(cases, study.audit(finer, 4, primary)[1])
+            with self.assertRaises(ValueError):
+                study.audit(finer, 2, primary)
             for baseline in read(study.EXECUTE / study.BASE):
                 case = cases[baseline["profile"], baseline["branch"]]
                 self.assertAlmostEqual(case["gain_pct"], 12000 / float(baseline["dps"]))

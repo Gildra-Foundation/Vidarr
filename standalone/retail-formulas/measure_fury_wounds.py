@@ -1,7 +1,7 @@
 """Measure four Deep Wounds forecasts, then run isolated M70 controls.
 
 BINARY NEW_FOLDER [--simc PATH] runs the one-bin study. --check FOLDER
-audits it offline. Add --bins=2 --reference ONE_BIN_FOLDER to either
+audits it offline. Use --bins=2 or --bins=4 with --reference ONE_BIN_FOLDER to either
 command for a separate phase sensitivity study. It pairs fresh predictions
 with and without Deep Wounds against both unchanged external references.
 """
@@ -33,7 +33,7 @@ def run(binary, folder, simc=base.SIMC, bins=1):
     results = []
     cmd = [binary, "5", "--execute"]
     flags = [] if bins == 1 else [f"--bins={bins}"]
-    if bins == 2:
+    if bins != 1:
         results.append(measure([*cmd, *flags], folder / BASE))
         report.cases(BASE, (folder / BASE).read_bytes(), bins)
     forecast = folder / PREDICTION
@@ -155,11 +155,11 @@ def main():
     parser.add_argument("folder", nargs="?", type=Path)
     parser.add_argument("--simc", type=Path)
     parser.add_argument("--check", type=Path, metavar="FOLDER")
-    parser.add_argument("--bins", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--bins", type=int, choices=(1, 2, 4), default=1)
     parser.add_argument("--reference", type=Path, metavar="ONE_BIN_FOLDER")
     args = parser.parse_args()
-    if (args.bins == 2) != bool(args.reference) or (args.bins == 2 and args.simc):
-        parser.error("--bins=2 requires --reference and never runs SimC")
+    if (args.bins != 1) != bool(args.reference) or (args.bins != 1 and args.simc):
+        parser.error("--bins=2 or --bins=4 requires --reference and never runs SimC")
     if args.check:
         if args.binary or args.folder or args.simc:
             parser.error("--check cannot run executables")
