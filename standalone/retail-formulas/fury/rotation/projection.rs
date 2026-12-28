@@ -1,4 +1,4 @@
-//! Precompute a probability projection for every representable balance.
+//! Precompute probability projections only for coarsened rage grids.
 //! The optional nonuniform mesh preserves current affordability and the
 //! linear pieces of Execute cost. It need not preserve future decisions
 //! after further grants, or the full distribution within each piece.
@@ -6,7 +6,10 @@ use super::{Grid, Rage};
 use crate::Error;
 type Pair = [(Rage, f64); 2];
 
-pub(super) struct Projection(Vec<Pair>);
+pub(super) enum Projection {
+    Exact,
+    Table(Vec<Pair>),
+}
 
 impl Projection {
     pub fn new(
@@ -16,9 +19,14 @@ impl Projection {
         execute: Option<[Rage; 2]>,
         clap: Option<Rage>,
     ) -> Result<Self, Error> {
+        // The variable horizon uses exact rage for every combination
+        // of health, buffs and strength stacks. Identity needs no storage.
+        if grid == Grid::Exact {
+            return Ok(Self::Exact);
+        }
         let max = cap.units();
         if !matches!(grid, Grid::Thresholds) {
-            return Ok(Self(
+            return Ok(Self::Table(
                 (0..=max)
                     .map(|t| grid.uniform(Rage::from_units(t)))
                     .collect::<Result<_, _>>()?,
@@ -49,12 +57,15 @@ impl Projection {
             }
         }
         table.push([(cap, 1.), (cap, 0.)]);
-        Ok(Self(table))
+        Ok(Self::Table(table))
     }
 
     pub fn project(&self, remaining: Rage) -> Pair {
         // RageRules::balance has already applied the resource cap.
-        self.0[remaining.units() as usize]
+        match self {
+            Self::Exact => [(remaining, 1.), (remaining, 0.)],
+            Self::Table(table) => table[remaining.units() as usize],
+        }
     }
 }
 
@@ -63,6 +74,18 @@ mod tests {
     use super::*;
     fn rage(points: f64) -> Rage {
         Rage::from_points(points).unwrap()
+    }
+
+    #[test]
+    fn exact_rage_needs_no_table_at_either_cap() {
+        for cap in [rage(100.), rage(130.)] {
+            let grid = Projection::new(Grid::Exact, cap, rage(80.), None, None).unwrap();
+            assert!(matches!(grid, Projection::Exact));
+            for t in 0..=cap.units() {
+                let r = Rage::from_units(t);
+                assert_eq!(grid.project(r), Grid::Exact.uniform(r).unwrap());
+            }
+        }
     }
 
     #[test]
