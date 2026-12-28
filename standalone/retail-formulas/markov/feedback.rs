@@ -145,47 +145,6 @@ struct Candidate {
     z: Vec<f64>,
 }
 
-fn weights(history: &[Candidate]) -> Option<[f64; DEPTH]> {
-    // Solve min ||sum a_i r_i||^2 with sum a_i=1. A relative diagonal
-    // regularizer keeps nearly parallel residuals from dominating.
-    let n = history.len();
-    let mut gram = [[0.; DEPTH]; DEPTH];
-    let mut trace = 0.;
-    for i in 0..n {
-        for j in 0..=i {
-            gram[i][j] = history[i]
-                .diff
-                .iter()
-                .zip(&history[j].diff)
-                .map(|(x, y)| x * y)
-                .sum();
-        }
-        trace += gram[i][i];
-    }
-    let mut a = [0.; DEPTH];
-    for i in 0..n {
-        for j in 0..=i {
-            let v = gram[i][j] - (0..j).map(|k| gram[i][k] * gram[j][k]).sum::<f64>();
-            gram[i][j] = if i == j {
-                (v + trace * 1e-12).sqrt()
-            } else {
-                v / gram[j][j]
-            };
-        }
-        a[i] = (1. - (0..i).map(|j| gram[i][j] * a[j]).sum::<f64>()) / gram[i][i];
-    }
-    for i in (0..n).rev() {
-        a[i] = (a[i] - (i + 1..n).map(|j| gram[j][i] * a[j]).sum::<f64>()) / gram[i][i];
-    }
-    let total = a.iter().sum::<f64>();
-    for v in &mut a {
-        *v /= total;
-        if !v.is_finite() || v.abs() > 32. {
-            return None;
-        }
-    }
-    Some(a)
-}
 fn accelerate(
     history: &mut Vec<Candidate>,
     x: &mut [f64],
@@ -210,7 +169,7 @@ fn accelerate(
         x: smooth(x, y),
         z: smooth(z, next),
     });
-    let Some(a) = weights(history) else {
+    let Some(a) = super::mixing::weights::<_, DEPTH>(history, |entry| &entry.diff) else {
         x.copy_from_slice(&history.last().unwrap().x);
         z.copy_from_slice(&history.last().unwrap().z);
         history.clear();

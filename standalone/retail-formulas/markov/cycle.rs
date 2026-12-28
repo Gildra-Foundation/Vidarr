@@ -96,6 +96,8 @@ impl<const N: usize> Product<N> {
         let mut x = vec![1. / n as f64; n];
         let mut sums = vec![0.; N + 1];
         let mut measure = false;
+        const DEPTH: usize = 16;
+        let mut history: Vec<(Vec<f64>, Vec<f64>)> = Vec::new();
         for _ in 0..256 {
             let mut y = self.apply(&x, measure.then_some(sums.as_mut_slice()));
             let total: f64 = y.iter().sum();
@@ -126,7 +128,36 @@ impl<const N: usize> Product<N> {
             for v in &mut y {
                 *v /= total;
             }
-            x = y;
+            if measure {
+                x = y;
+                continue;
+            }
+            if history.len() == DEPTH {
+                history.remove(0);
+            }
+            let diff = x.iter().zip(&y).map(|(a, b)| b - a).collect();
+            history.push((diff, y));
+            if let Some(weights) = super::mixing::weights::<_, DEPTH>(&history, |entry| &entry.0) {
+                x.fill(0.);
+                for ((_, image), weight) in history.iter().zip(weights) {
+                    for (a, b) in x.iter_mut().zip(image) {
+                        *a += weight * b;
+                    }
+                }
+                // Restore a feasible guess. Acceptance always uses the
+                // original stochastic product, never a mixed residual.
+                let mut sum = 0.;
+                for v in &mut x {
+                    *v = v.max(0.);
+                    sum += *v;
+                }
+                for v in &mut x {
+                    *v /= sum;
+                }
+            } else {
+                x = history.pop().unwrap().1;
+                history.clear();
+            }
         }
         Err(Error::NonUniqueOrIllConditioned)
     }

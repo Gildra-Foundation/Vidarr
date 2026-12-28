@@ -10,6 +10,7 @@ pub mod window;
 pub(crate) mod marked;
 pub(crate) mod feedback;
 pub(crate) mod cycle;
+mod mixing;
 
 pub struct Outcome<S, const N: usize> {
     pub next: S,
