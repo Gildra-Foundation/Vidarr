@@ -472,3 +472,26 @@ fn further_confirmation_preserves_the_base_and_reserves_all_earlier_groups() {
         assert_eq!(row.forecast, control[row.standing.index]);
     }
 }
+
+#[test]
+fn bloodcraze_increases_only_direct_blood_damage_across_thane_cooldowns() {
+    let v = variants(
+        &[
+            &[112281, 119139, 112301, 117404, 136454, 136447],
+            &[112281, 119139, 112301, 117404, 136454, 136447, 112274],
+        ],
+        Some(Pull {
+            charge: true,
+            off_hand_us: 50_000,
+        }),
+    );
+    assert!(v[0].share(&v[1]).is_none());
+    let (forecasts, g) = Horizon::compare(&v, 62_000_000, 510071, 128, 2).unwrap();
+    let (plain, buffed) = (forecasts[0], forecasts[1]);
+    assert!(g[0].percent > 0.);
+    assert_eq!(plain.bloodbath_dot_dps, buffed.bloodbath_dot_dps);
+    assert_eq!(plain.lightning_dps, buffed.lightning_dps);
+    assert_eq!(plain.rampage_casts, buffed.rampage_casts);
+    assert_eq!(plain.decisions, buffed.decisions);
+    assert!(plain.bloodbath_dot_dps > 0. && plain.lightning_dps > 0.);
+}

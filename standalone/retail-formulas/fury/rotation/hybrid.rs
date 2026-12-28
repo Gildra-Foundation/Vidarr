@@ -793,7 +793,7 @@ impl Fury {
         // through a cooldown boundary, unlike the periodic matrix.
         if let Some(id) = self
             .rotation_blockers(modes)
-            .find(|&id| !(background && id == 136451))
+            .find(|&id| !(background && matches!(id, 136451 | 112274)))
         {
             return Err(Failure::UnsupportedTalent(id));
         }

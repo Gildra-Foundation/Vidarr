@@ -73,6 +73,19 @@ fn brutal_checks_each_landing_and_the_previous_pair_can_consume_it() {
     }
 }
 
+fn grant_craze(v: &View<'_>, mut x: Point, count: u8, left: u64) -> Point {
+    let t = v.model(&x).blood;
+    for _ in 0..count {
+        x.s.blood = t
+            .advance_fixed(x.s.blood, Some(Action::RagingBlow), false, 0, v.h.unit)
+            .unwrap();
+    }
+    x.s.blood = t
+        .advance_fixed(x.s.blood, None, false, 60_000_000 - left, v.h.unit)
+        .unwrap();
+    x
+}
+
 #[test]
 fn fierce_spends_on_both_lists_and_rearms_only_on_the_same_critical() {
     let h = model(&[117384, 112284, 136074, 112271, 112281, 119139, 112274]);
@@ -105,15 +118,10 @@ fn fierce_spends_on_both_lists_and_rearms_only_on_the_same_critical() {
                 let mut mass = [0.; 2];
                 let mut damage = 0.;
                 v.row(
-                    Point {
-                        fierce,
-                        craze_left,
-                        craze: if craze_left > 0 { 5 } else { 0 },
-                        ..x
-                    },
+                    grant_craze(&v, Point { fierce, ..x }, 5, craze_left),
                     &mut None,
                     |y, p, r| {
-                        assert_eq!((y.craze, y.craze_left), (0, 0));
+                        assert_eq!(y.s.blood.craze_count_and_age(), (0, 0));
                         let crit = r.gushing_applications > 0.;
                         if background {
                             assert_eq!(r.unhinged_crits, f64::from(crit));
@@ -206,14 +214,11 @@ fn bloodcraze_refreshes_one_stack_per_blow_including_at_cap() {
                 } else {
                     Action::RagingBlow
                 }),
-                craze: start,
-                craze_left: if start == 0 { 0 } else { 1 },
                 ..Point::default()
             };
             let mut mass = 0.;
-            v.row(x, &mut None, |y, p, _| {
-                assert_eq!(y.craze, (start + 1).min(5));
-                assert_eq!(y.craze_left, 60_000_000 - 3_000);
+            v.row(grant_craze(&v, x, start, 1), &mut None, |y, p, _| {
+                assert_eq!(y.s.blood.craze_count_and_age(), ((start + 1).min(5), 3_000));
                 mass += p;
                 Ok(())
             })

@@ -11,15 +11,15 @@ use crate::markov::{
 use crate::{shared_modifier, spell, Error, Lifetime, Ms, Op};
 
 // A background strike can refresh either aura between decision boundaries.
-// Keep the same four bytes per aura as Stacks. The two high bits count
+// Keep the same four bytes per aura as Stacks. The three high bits count
 // charges, the next marks ages in thirds of a microsecond. Other solvers
 // still use their original cumulative base milliseconds.
 #[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 struct Clock(u32);
 
 impl Clock {
-    const STACK: u32 = 1 << 30;
-    const FIXED: u32 = 1 << 29;
+    const STACK: u32 = 1 << 29;
+    const FIXED: u32 = 1 << 28;
 
     fn count(self) -> u8 {
         (self.0 / Self::STACK) as u8
@@ -78,6 +78,7 @@ impl Clock {
 
 #[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub(super) struct Auras {
+    craze: Clock,
     scent: Clock,
     drink: Clock,
     borne: Clock,
@@ -92,6 +93,7 @@ struct Modifier {
 
 #[derive(Clone, Copy)]
 pub(super) struct Terms {
+    craze: Option<Modifier>,
     scent: Option<Modifier>,
     drink: Option<Modifier>,
     borne: Option<Modifier>,
@@ -204,6 +206,10 @@ impl Model {
 }
 
 impl Auras {
+    #[cfg(test)]
+    pub(super) fn craze_count_and_age(self) -> (u8, u32) {
+        (self.craze.count(), self.craze.age())
+    }
     pub(super) fn periodic_age(self) -> u16 {
         debug_assert_eq!(self.borne.0 & Clock::FIXED, 0);
         self.borne.age() as u16
@@ -239,7 +245,21 @@ impl Terms {
         if borne.is_some_and(|m| m.cap != 1) {
             return Err(Error::Entry);
         }
+        let craze = match fury.bloodcraze_rules()? {
+            Some((ms, cap, per_stack)) => {
+                if cap > 7 || ms > u64::from(Clock::FIXED) / 3000 {
+                    return Err(Error::Entry);
+                }
+                Some(Modifier {
+                    duration_us: ms * 1000,
+                    cap,
+                    per_stack,
+                })
+            }
+            None => None,
+        };
         Ok(Self {
+            craze,
             borne,
             scent: modifier(fury, 136454, 1265399, &[23881, 335096], false, gcd_us)?,
             drink: modifier(
@@ -254,9 +274,13 @@ impl Terms {
     }
 
     pub(super) fn bloodthirst(&self, a: Auras) -> f64 {
-        1. + self
+        let scent = self
             .scent
-            .map_or(0., |m| m.per_stack * f64::from(a.scent.count()))
+            .map_or(0., |m| m.per_stack * f64::from(a.scent.count()));
+        let craze = self
+            .craze
+            .map_or(0., |m| m.per_stack * f64::from(a.craze.count()));
+        (1. + scent) * (1. + craze)
     }
     pub(super) fn raging_blow(&self, a: Auras) -> f64 {
         1. + self
@@ -354,6 +378,16 @@ impl Terms {
         hold: impl Fn(Clock, u64) -> Result<Clock, Error>,
     ) -> Result<Auras, Error> {
         let strike = matches!(action, Some(Action::Bloodthirst | Action::Bloodbath));
+        if let Some(m) = self.craze {
+            // One grant per cast, including a reset. All stacks expire
+            // together and every consuming contact spends the entire buff.
+            if matches!(action, Some(Action::RagingBlow | Action::CrushingBlow)) {
+                a.craze.grant(m.cap);
+            } else if strike {
+                a.craze = Clock::default();
+            }
+            a.craze = hold(a.craze, m.duration_us)?;
+        }
         if let Some(m) = self.scent {
             if action == Some(Action::Rampage) {
                 a.scent.grant(m.cap);

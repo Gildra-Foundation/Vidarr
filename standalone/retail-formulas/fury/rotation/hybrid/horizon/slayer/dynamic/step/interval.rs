@@ -323,10 +323,6 @@ impl View<'_> {
         }
         x.brutal = x.brutal.saturating_sub(dt as u32);
         x.fierce = x.fierce.saturating_sub(dt as u32);
-        x.craze_left = x.craze_left.saturating_sub(dt as u32);
-        if x.craze_left == 0 {
-            x.craze = 0;
-        }
         x.s.opportunist = x.s.opportunist.saturating_sub(dt as u32);
         x.s.odyn = x.s.odyn.saturating_sub(dt as u32);
         let enrage = x.s.enrage_thirds().saturating_sub(dt);

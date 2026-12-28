@@ -262,28 +262,13 @@ impl View<'_> {
                     other *= 1. + self.fierce.extra;
                 }
             }
-            if lane.x.craze > 0 {
-                let multiplier = 1. + f64::from(lane.x.craze) * self.slayer.craze.extra;
-                damage *= multiplier;
-                other *= multiplier;
-                lane.x.craze = 0;
-                lane.x.craze_left = 0;
-            }
-        } else {
-            if let Some(h) = self.alternative {
-                let alt = self.phases_for(h, &lane.x).slayer_model(lane.x.reck > 0);
-                opportunist = opportunist.max(alt.strikes.opportunist_thirds);
-                if lane.x.s.opportunist > 0 {
-                    // This is the only contact where the two direct formulas
-                    // differ on a Blow. The reset probabilities stay identical.
-                    other = direct(&alt.effects(lane.x.s, Some(a), None)?);
-                }
-            }
-            if self.slayer.craze_cap > 0 {
-                // A blow refreshes the entire stack, including at the cap.
-                // Neither the hand count nor a reset changes the one grant.
-                lane.x.craze = lane.x.craze.saturating_add(1).min(self.slayer.craze_cap);
-                lane.x.craze_left = self.slayer.craze.thirds;
+        } else if let Some(h) = self.alternative {
+            let alt = self.phases_for(h, &lane.x).slayer_model(lane.x.reck > 0);
+            opportunist = opportunist.max(alt.strikes.opportunist_thirds);
+            if lane.x.s.opportunist > 0 {
+                // This is the only contact where the two direct formulas
+                // differ on a Blow. The reset probabilities stay identical.
+                other = direct(&alt.effects(lane.x.s, Some(a), None)?);
             }
         }
         if background {

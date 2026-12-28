@@ -144,8 +144,6 @@ pub(super) struct Slayer {
     pub cyclone: f64,
     pub brutal: DirectBuff,
     pub fierce: DirectBuff,
-    pub craze: DirectBuff,
-    pub craze_cap: u8,
 }
 
 #[derive(Clone, Copy, Default)]
@@ -260,12 +258,7 @@ impl Slayer {
         if unhinged && b.raw(136074, 2) != 100. {
             return Err(Error::Entry.into());
         }
-        let (ms, craze_cap, extra) = b.bloodcraze_rules()?.unwrap_or_default();
-        let thirds = u32::try_from(ms.checked_mul(3000).ok_or(Error::Overflow)?)
-            .map_err(|_| Error::Overflow)?;
         Ok(Self {
-            craze: DirectBuff { thirds, extra },
-            craze_cap,
             unhinged,
             cyclone: b.cyclone(),
             fierce: DirectBuff::load(b.entry(117384).is_some(), 458689, &[23881, 335096])?,
