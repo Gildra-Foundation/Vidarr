@@ -367,3 +367,44 @@ fn snap_can_be_spent_before_avatar_only_outside_the_queue_window() {
         close(mass, 1.);
     }
 }
+
+#[test]
+fn unused_blast_drivers_share_preparation_only_when_clap_is_absent() {
+    use super::super::super::tests::candidate;
+    use crate::fury::Fury;
+    use std::sync::Arc;
+    for clap in [false, true] {
+        let builds = [0, 117382, 118833].map(|extra| {
+            let entries = [
+                112261, 112265, 112277, 117400, 117402, 112281, 119139, extra,
+            ]
+            .into_iter()
+            .chain(clap.then_some(112205))
+            .filter(|&id| id != 0)
+            .map(|id| (id, 1))
+            .collect::<Vec<_>>();
+            Fury::new(&entries).unwrap()
+        });
+        let inputs = builds.each_ref().map(candidate);
+        // Every variant must also work as the table representative.
+        for start in 0..3 {
+            let mut list = inputs;
+            list.rotate_left(start);
+            let models = Horizon::prepare_thane_variable_charge(&list, 2).unwrap();
+            for m in &models[1..] {
+                assert_eq!(Arc::ptr_eq(&models[0].phases[0], &m.phases[0]), !clap);
+            }
+            let (rows, _) = Horizon::compare(&models, 30_000_000, 5441, 32, 2).unwrap();
+            for (row, input) in rows.iter().zip(list) {
+                let single = Horizon::prepare_thane_variable_charge(&[input], 1).unwrap();
+                let (own, _) = Horizon::compare(&single, 30_000_000, 5441, 32, 1).unwrap();
+                assert_eq!(*row, own[0]);
+                assert_eq!(
+                    row.blast_casts > 0.,
+                    clap && (input.build.entry(117382).is_some()
+                        || input.build.entry(118833).is_some())
+                );
+            }
+        }
+    }
+}

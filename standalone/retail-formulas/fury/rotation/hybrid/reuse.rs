@@ -132,13 +132,19 @@ pub(super) fn variable_thane(
             false,
         )?;
         let stance = c.build.entry(112182).is_some();
+        let clap = c.build.entry(112205).is_some();
+        // Validate the activation before sharing with a build without Snap.
+        // Validation inside the representative's table may never see it.
+        if !clap && c.build.entry(118833).is_some() && c.build.entry(112281).is_some() {
+            c.build.variable_recklessness()?;
+        }
         key.talents.retain(|&(id, _)| {
-            // Flashing Skies requires a usable Blast. Cooldowns can grant
-            // one without the BT driver. Keep it whenever Clap is learned.
+            // Without Clap no charge can be consumed. With Clap, both
+            // cooldowns and Bloodthirst can give usable Blast charges.
             !matches!(
                 id,
                 112284 | 112260 | 136452 | 137487 | 117395 | 118836 | 117414 | 118835
-            ) && (id != 117394 || c.build.entry(112205).is_some())
+            ) && (clap || !matches!(id, 117394 | 117382 | 118833))
                 && !utility::neutral_in_control(id)
                 && !utility::fury_defensive(id)
                 && !utility::inactive_on_list(id, stance, false)
