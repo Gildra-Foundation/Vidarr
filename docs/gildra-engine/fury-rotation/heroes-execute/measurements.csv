@@ -1,0 +1,4 @@
+file,seconds,max_rss_kib,sha256
+heroes-execute-5.csv,1.007711,17128,b6d396b28350a3d6912bc1c461322d64f4c6a28daef8a03cae420898710f6f78
+heroes-execute-1.csv,5.075965,48384,a367f3db4fc6dfa26abc61f38961bd7142f406a2fce4992b5f121a29e1e33018
+heroes-execute-reference.csv,11.599209,134896,e3d5fbdf07dc4cc1b01f64b21ea36fb6503ef186c0b0e3ab10a9f5f7809e446a
