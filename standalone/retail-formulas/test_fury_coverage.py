@@ -129,10 +129,11 @@ class Inventory(unittest.TestCase):
                 "rampage": "slayer thane",
                 "whirlwind": "slayer",
                 "thunder_clap": "thane",
+                "thunder_blast": "thane",
             },
         )
         self.assertEqual(
-            sum(len(r["rotation_action_lines"].split()) for r in priority), 33
+            sum(len(r["rotation_action_lines"].split()) for r in priority), 36
         )
         # 52 requires both Recklessness and Sudden Death. The individual
         # buffs are supported but their joint state is not.
@@ -147,7 +148,7 @@ class Inventory(unittest.TestCase):
         self.assertEqual(
             actions["execute"]["rotation_action_lines"], "52 56 60 61 63 99 103"
         )
-        for key in ("thunder_blast", "recklessness", "avatar"):
+        for key in ("recklessness", "avatar"):
             self.assertEqual(actions[key]["apl_priority_evaluated"], "yes")
             self.assertFalse(actions[key]["rotation_reward"])
         self.assertEqual(actions["auto_attack"]["apl_priority_evaluated"], "no")
@@ -196,10 +197,53 @@ class Inventory(unittest.TestCase):
         for token in ("113344", "bloodbath_ticks_per_s"):
             self.assertIn(token, self.commands["bloodbath"]["rotation_note"])
 
+    def test_thunder_blast_charges_replacements_and_lightning(self):
+        by_entry = {r["entry"]: r for r in self.talents}
+        talent = by_entry[117382]
+        attack = self.commands["thunder_blast"]
+        self.assertEqual(talent["rotation_admission"], "thane")
+        self.assertEqual(talent["rotation_reward"], "blast_dps")
+        self.assertEqual(attack["rotation_reward"], "blast_dps")
+        self.assertEqual(attack["rotation_action_lines"], "89 93 96")
+        self.assertEqual(
+            self.commands["thunder_clap"]["rotation_action_lines"], "102 104"
+        )
+        for token in (
+            "112205",
+            "117400",
+            "112301",
+            "435615",
+            "blast_uptime",
+            "blast_granted_per_s",
+            "blast_wasted_per_s",
+            "blast_expired_per_s",
+        ):
+            self.assertIn(token, talent["rotation_scope"])
+        for token in (
+            "435615",
+            "blast_per_s",
+            "blast_lightning_per_s",
+            "lightning_dps",
+        ):
+            self.assertIn(token, attack["rotation_note"])
+        for entry, spell, other in ((117394, 437079, 118833), (118833, 456270, 117394)):
+            row = by_entry[entry]
+            self.assertEqual(
+                (row["node"], row["kind"], row["spell"]), (94797, "choice", spell)
+            )
+            self.assertEqual(row["rotation_admission"], "thane")
+            self.assertFalse(row["rotation_reward"])
+            self.assertIn("117382", row["rotation_scope"])
+            self.assertIn(str(other), row["rotation_scope"])
+        self.assertIn("112281", by_entry[118833]["rotation_scope"])
+        self.assertIn("lightning_dps", by_entry[117394]["rotation_scope"])
+        for entry in (117402, 136068, 136070):
+            self.assertFalse(by_entry[entry]["rotation_admission"])
+
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 47)
-        self.assertEqual(len({r["entry"] for r in admitted}), 39)
+        self.assertEqual(len(admitted), 50)
+        self.assertEqual(len({r["entry"] for r in admitted}), 42)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -244,6 +288,7 @@ class Inventory(unittest.TestCase):
                 "rampage_dps",
                 "whirlwind_dps",
                 "clap_dps",
+                "blast_dps",
                 "lightning_dps",
                 "slayer_dps",
             },
@@ -299,9 +344,17 @@ class Inventory(unittest.TestCase):
 PROBE = """
 use retail_formulas::{armor::Armor, stock::Weapon, Error};
 use retail_formulas::fury::{Fury, analytical::Failure, equipped::ItemStats,
-                           priority::{Branch, Priority}, rotation::Grid};
+                           priority::{Branch, Priority}, rotation::{Grid, RotationRates}};
 use std::io::{self, BufRead};
 fn main() {
+    let _blast_columns = |r: &RotationRates| [
+        r.blast_per_second, r.blast_dps, r.blast_uptime,
+        r.blast_granted_per_second, r.blast_wasted_per_second,
+        r.blast_expired_per_second, r.blast_lightning_per_second,
+    ];
+    for pair in [[117394, 118833], [118833, 117394]] {
+        assert!(matches!(Fury::new(&pair.map(|id| (id, 1))), Err(Error::Choice)));
+    }
     for branch in [Branch::Slayer, Branch::Thane] {
         Priority::prepare(branch).unwrap(); // compiles both single and multi-target lists
     }
@@ -322,6 +375,9 @@ fn main() {
                 (Branch::Slayer, 117381 | 136075) => &[117411],
                 (Branch::Slayer, 117385) => &[117411, 112301],
                 (Branch::Thane, 117389 | 117413 | 118834) => &[117400],
+                (Branch::Thane, 117382) => &[117400, 112205],
+                (Branch::Thane, 117394) => &[117382, 117400, 112205],
+                (Branch::Thane, 118833) => &[117382, 117400, 112205, 112281],
                 _ => &[],
             };
             let mut selected = vec![(id, rank)];
@@ -336,6 +392,12 @@ fn main() {
             let expected = if v[3+i] == 1 { Failure::Formula(Error::Entry) }
                            else { Failure::UnsupportedTalent(id) };
             assert_eq!(check(&selected), expected, "{branch:?} {id}/{rank}");
+            if branch == Branch::Thane && matches!(id, 117382 | 117394 | 118833) {
+                selected.push((112301, 1));
+                let with_sd = if id == 118833 { Failure::UnsupportedTalent(112281) }
+                              else { Failure::Formula(Error::Entry) };
+                assert_eq!(check(&selected), with_sd, "{id} with Sudden Death");
+            }
             if id == 119139 {
                 for other in [112301, 117411] {
                     assert_eq!(check(&[(112281, 1), (119139, 1), (other, 1)]),

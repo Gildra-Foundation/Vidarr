@@ -112,13 +112,35 @@ SLAYER = {
     136075: "Требует Slayer’s Dominance (117411). Срок каждого стака Executioner растёт с 12 до 18 с",
 }
 THANE = {
-    112205: "Thunder Clap по одной цели при наличии ярости и готовности",
+    112205: "Thunder Clap по одной цели при наличии ярости и готовности. При активной ауре Thunder Blast недоступен",
     112285: (
         "На 20 с усиливает урон атак и автоатак на 20%. "
         "При наличии Lightning Strikes умножает шанс молнии на 1,3. " + COOLDOWN_SCOPE
     ),
-    117400: "Lightning Strike от Raging Blow, Crushing Blow, Execute и доступного Thunder Clap",
-    117413: "С Lightning Strikes меняет затраты, приток ярости и урон Thunder Clap",
+    117382: (
+        "Требует Lightning Strikes (117400) и Thunder Clap (112205). "
+        "Bloodthirst и Bloodbath с вероятностью 35% дают стак 435615. "
+        "До двух стаков с общим сроком 15 с. Даже при переполнении срок обновляется. "
+        "У Fury отключены пассивные эффекты 2 и 3 таланта 435607. "
+        "В режиме --blast доля времени со стаками указана в blast_uptime, приток, переполнение "
+        "и истечение в blast_granted_per_s, blast_wasted_per_s и blast_expired_per_s. "
+        "Sudden Death (112301) доступен без ручных Recklessness и Avatar в пределах лимита состояний"
+    ),
+    117394: (
+        "Требует Thunder Blast (117382). Исключает Snap Induction (118833). "
+        "Каждый Thunder Blast добавляет гарантированную молнию к обычному шансу. "
+        "Возможны одна или две молнии, их урон входит в lightning_dps"
+    ),
+    118833: (
+        "Требует Thunder Blast (117382) и Recklessness (112281). "
+        "Исключает Flashing Skies (117394). Нажатие Recklessness даёт один стак "
+        "до выбора следующей атаки и сохраняет кулдаун Thunder Clap"
+    ),
+    117400: "Lightning Strike от Raging Blow, Crushing Blow, Execute, Thunder Clap и Thunder Blast",
+    117413: (
+        "С Lightning Strikes снимает стоимость Thunder Clap в 20 ярости. "
+        "Увеличивает урон и приток ярости у Thunder Clap и Thunder Blast"
+    ),
     117389: "С Lightning Strikes меняет шанс молнии",
     118834: "С Lightning Strikes меняет ярость от молнии и урон обеих рук Raging Blow, Crushing Blow и Execute",
 }
@@ -137,6 +159,7 @@ CASTS = {
     "rampage": "rampage_dps",
     "whirlwind": "whirlwind_dps",
     "thunder_clap": "clap_dps",
+    "thunder_blast": "blast_dps",
 }
 PROCS = {117411: "slayer_dps", 117400: "lightning_dps"}
 
@@ -275,7 +298,14 @@ def action_rows(groups, spells, talents):
                     "Общие заряды с Raging Blow. Обе руки за одно применение в crushing_blow_per_s"
                 ),
                 "berserker_stance": "Фиксируется талантом. Переключение стойки не моделируется",
-                "thunder_clap": "Требует таланта Thunder Clap",
+                "thunder_clap": "Требует таланта Thunder Clap и отсутствия стаков Thunder Blast. Общий кулдаун с Thunder Blast",
+                "thunder_blast": (
+                    "Требует Thunder Clap и тратит один стак 435615. Общий кулдаун 6 с до ускорения. "
+                    "При двух стаках или остатке Avatar либо Thunder Blast меньше 2 с действует строка 89. "
+                    "Без Avatar его остаток равен нулю. Строка 93 требует Avatar, строка 96 безусловна. "
+                    "Броня не уменьшает урон. Частота применений в blast_per_s, "
+                    "молний от этого удара в blast_lightning_per_s. Урон молний входит в lightning_dps"
+                ),
                 "execute": (
                     "Фиксированное здоровье до 20% включительно, с Massacre до 35%, "
                     "с Sudden Death при любом здоровье. В модели Fury Sudden Death сохраняет "
