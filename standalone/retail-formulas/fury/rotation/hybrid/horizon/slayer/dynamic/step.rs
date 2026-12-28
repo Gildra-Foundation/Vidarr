@@ -71,6 +71,18 @@ impl View<'_> {
         emit: &mut Emit<'_>,
     ) -> Result<(), Failure> {
         let m = self.model(&x);
+        let mut r = r;
+        // The entire bolt reward is conditional only on the parent and
+        // its old snapshot. Only its joint *consequences* need a draw.
+        if self.slayer.is_none()
+            && matches!(
+                action,
+                Some(Action::Execute | Action::RagingBlow | Action::CrushingBlow)
+            )
+        {
+            let bolt = m.lightning[usize::from(x.s.enrage > 0)];
+            r.lightning = bolt.chance * bolt.damage;
+        }
         let speed = self.law.speed(&x);
         let incoming = x.tail;
         let (cuts, tail) = self.law.layout.split(incoming, action, duration)?;
@@ -163,6 +175,20 @@ impl View<'_> {
                     _ => {
                         if let Some(a) = action {
                             self.other(&mut l, a, speed, reset || forced, band.end - band.start)?;
+                            if a == Action::Execute && self.slayer.is_none() {
+                                let effects = m.effects(x.s, Some(a), None)?;
+                                let w = weights(effects.map(|e| e.probability), draw);
+                                for (e, p) in effects.into_iter().zip(w) {
+                                    if p > 0. {
+                                        let mut child = l;
+                                        child.p *= p;
+                                        self.lightning(child, m, e, draw, |l, d| {
+                                            self.sweep(&band, l, d, emit)
+                                        })?;
+                                    }
+                                }
+                                return Ok(());
+                            }
                         }
                         self.sweep(&band, l, draw, emit)
                     }
@@ -251,7 +277,8 @@ impl View<'_> {
         let direct = |terms: &[crate::fury::rotation::Effect]| {
             scale * terms.iter().map(|e| e.probability * e.damage).sum::<f64>()
         };
-        let mut damage = direct(&effects);
+        let power = m.power.filter(|_| blood && lane.x.s.power.count > 0);
+        let mut damage = direct(&effects) * power.map_or(1., |p| p.direct_multiplier);
         let mut other = damage;
         let mut opportunist = t.opportunist_thirds;
         if blood {
@@ -297,6 +324,13 @@ impl View<'_> {
                 // outcome that feeds Cold Steel and the bleed.
                 x.fierce = if e.blood_crit { self.fierce.thirds } else { 0 };
                 let mut gain = m.bt_gain;
+                if let Some(p) = power {
+                    gain = Rage::from_points(gain.points() + p.bonus_rage.points())?;
+                    x.s.power.spend()?;
+                    if x.s.power.count == 0 {
+                        x.power_left = 0;
+                    }
+                }
                 if let Some(c) = m.cold.filter(|_| e.blood_crit && x.cold == 0) {
                     x.cold = 3000 * c.icd_ms;
                     gain = Rage::from_points(gain.points() + c.rage.points())?;
@@ -307,7 +341,11 @@ impl View<'_> {
                     r.unhinged_crits += f64::from(e.blood_crit);
                     r.unhinged_rage += gain.points();
                 } else {
-                    x.s.bt = self.law.timing.cooldown(3 * t.gcd_ms, speed);
+                    x.s.bt = if power.is_some() {
+                        0
+                    } else {
+                        self.law.timing.cooldown(3 * t.gcd_ms, speed)
+                    };
                 }
                 x.s.fresh_meat = false;
                 x.gain(m, Rage::default(), gain)?;
@@ -331,7 +369,11 @@ impl View<'_> {
                 x.gain(m, Rage::default(), m.rb_gain)?;
             }
             self.apply(&mut l, a, e.blood_crit, speed)?;
-            visit(l, draw)?;
+            if e.bolts == 0 {
+                visit(l, draw)?;
+            } else {
+                self.lightning(l, m, e, draw, &mut visit)?;
+            }
         }
         Ok(())
     }
@@ -451,3 +493,4 @@ impl View<'_> {
 }
 
 mod interval;
+mod storm;

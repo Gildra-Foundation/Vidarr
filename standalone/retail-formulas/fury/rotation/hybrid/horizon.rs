@@ -66,7 +66,7 @@ pub struct Pull {
 }
 
 /// One target, initially at full health, falling linearly to zero.
-/// Empty initial rage. Temporary haste requires the variable Slayer law.
+/// Empty initial rage. Temporary haste requires a variable horizon.
 /// Compile once, then reuse at multiple durations and precision budgets.
 pub struct Horizon {
     phases: Vec<Storm>,
@@ -238,9 +238,31 @@ impl Horizon {
         Self::charge(candidates, Branch::Slayer, workers, true)
     }
 
-    /// Change the time assumptions of a prepared variable-speed Slayer.
-    /// No precomputed stat or damage terms depend on these clock choices.
+    /// Mountain Thane, background Avatar only. Preserve both swing
+    /// deadlines through every change of haste and every idle interval.
+    pub fn prepare_thane_variable_pull(
+        candidates: &[Candidate<'_>],
+        pull: Pull,
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
+        Self::compile(candidates, Some(pull), Branch::Thane, workers, true)
+    }
+
+    /// The same law with Charge and a distributed off-hand delay.
+    pub fn prepare_thane_variable_charge(
+        candidates: &[Candidate<'_>],
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
+        Self::charge(candidates, Branch::Thane, workers, true)
+    }
+
     pub fn set_slayer_timing(&mut self, timing: SlayerTiming) -> Result<(), Failure> {
+        self.set_variable_timing(timing)
+    }
+
+    /// The same queue, reaction and asynchronous aura assumptions apply
+    /// to both hero trees. No precomputed terms depend on these choices.
+    pub fn set_variable_timing(&mut self, timing: SlayerTiming) -> Result<(), Failure> {
         self.variable
             .as_mut()
             .ok_or(Error::Entry)?
@@ -410,13 +432,13 @@ impl Horizon {
     fn clock(&self, us: u64) -> Result<Clock, Failure> {
         let health = Health::new(us)?;
         // A draw uses one stream position per decision plus an opening
-        // position. Variable Slayer may include short waits for the end of
+        // position. Variable horizons can include short idle waits, the end of
         // a lock, Bolt and queued actions. Budget for repeated waits
         // after an invalidated queue (at least a millisecond each).
         let stride = if self
             .variable
             .as_ref()
-            .is_some_and(|v| v.timing.queue_ms != 0)
+            .is_some_and(|v| self.slayer.is_none() || v.timing.queue_ms != 0)
         {
             1000
         } else if self.variable.is_some() {

@@ -1,4 +1,4 @@
-//! Duration rules for the variable Slayer law. A single time unit is
+//! Duration rules for the variable Fury law. A single time unit is
 //! one third of a microsecond in both modes. Integer arithmetic here is
 //! for duration conversion, not a bucket for decisions or buff lifetimes.
 use super::{Error, Point, SlayerPoll, Speed};
@@ -14,7 +14,7 @@ pub struct SlayerTiming {
     pub queue_ms: u8,
     /// Deterministic response time following a nonzero GCD.
     pub lag_ms: u8,
-    /// How to resume foreground choices after a Bladestorm lock.
+    /// How to resume foreground choices after a lock or idle interval.
     pub poll: SlayerPoll,
     /// Asynchronous stacking auras. Zero applies at the original trigger.
     pub berserk_ms: u8,

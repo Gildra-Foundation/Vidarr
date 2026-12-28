@@ -34,6 +34,9 @@ pub(in crate::fury::rotation::hybrid::horizon) struct Law {
     pub timing: SlayerTiming,
     recharge: u64,
     charge: Rage,
+    avatar_white: f64,
+    avatar_duration: u32,
+    power_duration: u32,
     auras: auras::Rules,
     speed: haste::Rules,
     layout: impact::Layout,
@@ -51,6 +54,8 @@ struct Point {
     reck: u64,
     cooldown: u64,
     cold: u64,
+    // Both Burst charges share a fixed expiry, independent of haste.
+    power_left: u32,
     tail: u64,
     brutal: u32,
     fierce: u32,
@@ -212,6 +217,23 @@ impl Law {
         Ok(Self {
             timing: SlayerTiming::default(),
             recharge: m.strikes.recharge,
+            avatar_white: if m.avatar {
+                b.white_avatar_factor()?
+            } else {
+                1.
+            },
+            avatar_duration: if m.avatar {
+                (3000 * b.storm_duration_ms()?) as u32
+            } else {
+                0
+            },
+            power_duration: u32::try_from(
+                m.power
+                    .map_or(0, |p| p.duration_ms)
+                    .checked_mul(3000)
+                    .ok_or(Error::Overflow)?,
+            )
+            .map_err(|_| Error::Overflow)?,
             rates,
             auras,
             white,
@@ -477,23 +499,17 @@ mod tests {
     use super::*;
     use crate::fury::rotation::hybrid::Pull;
     pub(super) fn thane(extra: &[u32]) -> Horizon {
-        use crate::fury::{rotation::Branch, Fury};
+        use crate::fury::Fury;
         let ids = [112261, 112265, 112277, 117400, 117402, 117404]
             .into_iter()
             .chain(extra.iter().copied())
             .map(|id| (id, 1))
             .collect::<Vec<_>>();
         let build = Fury::new(&ids).unwrap();
-        Horizon::compile(
-            &[candidate(&build)],
-            Some(Pull::default()),
-            Branch::Thane,
-            1,
-            true,
-        )
-        .unwrap()
-        .pop()
-        .unwrap()
+        Horizon::prepare_thane_variable_pull(&[candidate(&build)], Pull::default(), 1)
+            .unwrap()
+            .pop()
+            .unwrap()
     }
 
     pub(super) fn model(ids: &[u32]) -> Horizon {

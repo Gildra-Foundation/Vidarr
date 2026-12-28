@@ -11,7 +11,7 @@ use std::{collections::BTreeMap, num::NonZeroUsize};
 /// Exact mode has no sampling error. Discretization and model bias remain.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Forecast {
-    /// Mean totals per window, populated only for variable-speed Slayer.
+    /// Mean totals per window, populated only for variable-speed horizons.
     #[cfg(feature = "slayer-audit")]
     pub slayer_audit: super::audit::Audit,
     pub dps: f64,

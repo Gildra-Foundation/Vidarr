@@ -28,7 +28,10 @@ impl View<'_> {
                 let white = self.law.white(x, idx);
                 r.hit(
                     Direct::White,
-                    white.damage * speed.swing_damage * m.physical,
+                    white.damage
+                        * speed.swing_damage
+                        * m.physical
+                        * if m.avatar { self.law.avatar_white } else { 1. },
                 );
                 let p = weights::<7>(
                     std::array::from_fn(|i| white.edges().get(i).map_or(0., |e| e.probability)),
@@ -136,6 +139,7 @@ impl View<'_> {
                 // builds. Reward::passives adds those exactly once later.
                 let rest = |unhinged| {
                     r.slayer
+                        + r.lightning
                         + r.executioner
                         + unhinged
                         + r.bladestorm
@@ -157,6 +161,7 @@ impl View<'_> {
                         r.audit.rage += x.s.rage.points();
                     }
                     r.final_damage = r.damage;
+                    r.final_lightning = r.lightning;
                     r.alternative.final_damage = r.alternative.damage;
                     r.final_blade = r.bladestorm;
                     r.final_brutal = r.brutal;
@@ -181,6 +186,7 @@ impl View<'_> {
                 x.frenzy_pending,
                 x.s.enrage_thirds(),
                 x.reck,
+                u64::from(x.s.storm.0),
                 x.spin.target_left,
                 left,
             ]
@@ -319,6 +325,13 @@ impl View<'_> {
             &mut x.spin.demise_left,
         ] {
             *t = t.saturating_sub(dt);
+        }
+        x.s.storm.0 = x.s.storm.0.saturating_sub(dt as u32);
+        if x.power_left > 0 {
+            x.power_left = x.power_left.saturating_sub(dt as u32);
+            if x.power_left == 0 {
+                x.s.power = Default::default();
+            }
         }
         x.s.hack = x.s.hack.saturating_sub(dt as u32);
         x.brutal = x.brutal.saturating_sub(dt as u32);

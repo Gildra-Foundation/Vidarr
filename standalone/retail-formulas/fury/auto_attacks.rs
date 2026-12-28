@@ -114,6 +114,17 @@ impl AutoAttacks {
 }
 
 impl Fury {
+    /// Avatar scales only the damage of a white contact. Neither its
+    /// hit table nor its rage or Wild Strikes outcomes depend on it.
+    pub(super) fn white_avatar_factor(&self) -> Result<f64, Error> {
+        let bonus = self
+            .avatar_buff()?
+            .effects()
+            .find(|e| e.effect.index == 3)
+            .ok_or(Error::Entry)?;
+        Ok(1. + bonus.raw() / 100.)
+    }
+
     /// Local contribution, not a coverage check for the rest of the build.
     /// Pass this build's unbuffed level-90 precombat stats and [main, off].
     /// Active buffs other than Enrage require the corresponding selected talent.
@@ -197,12 +208,7 @@ impl Fury {
             damage *= 1. + self.raw(112182, 1) / 100.;
         }
         if active.avatar {
-            let bonus = self
-                .avatar_buff()?
-                .effects()
-                .find(|e| e.effect.index == 3)
-                .ok_or(Error::Entry)?;
-            damage *= 1. + bonus.raw() / 100.;
+            damage *= self.white_avatar_factor()?;
         }
         damage *= speed.swing_damage;
 

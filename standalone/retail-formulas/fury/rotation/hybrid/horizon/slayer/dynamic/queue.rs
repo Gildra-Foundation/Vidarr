@@ -253,7 +253,7 @@ mod tests {
     fn execute_waits_for_health_even_if_its_cooldown_would_queue_earlier() {
         for extra in [&[][..], &[112279][..]] {
             let mut h = thane(extra);
-            h.set_slayer_timing(SlayerTiming {
+            h.set_variable_timing(SlayerTiming {
                 queue_ms: 250,
                 ..Default::default()
             })
@@ -282,7 +282,7 @@ mod tests {
     fn idle_retries_cross_the_queue_window_without_advancing_the_hit() {
         let mut h = thane(&[]);
         for timing in [SlayerTiming::M70_FIXED, SlayerTiming::M70] {
-            h.set_slayer_timing(timing).unwrap();
+            h.set_variable_timing(timing).unwrap();
             let v = h
                 .variable
                 .as_ref()
