@@ -80,6 +80,10 @@ impl Phases {
         })
     }
 
+    pub fn bolts(&self) -> impl Iterator<Item = super::LightningStrike> {
+        self.down.lightning.into_iter().chain(self.up.lightning)
+    }
+
     pub fn at(&self, s: State) -> (&Model, Option<(&Model, u64)>, Window<'_>) {
         let left = u64::from(s.storm.0);
         let model = if left > 0 { &self.up } else { &self.down };

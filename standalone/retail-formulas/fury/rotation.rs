@@ -162,7 +162,7 @@ impl From<markov::Error> for Failure {
 
 /// Linear probability projection onto a rage grid. All points here divide
 /// the base cost and both caps. No random rounding or lost expected rage.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Grid {
     Exact,
     One,

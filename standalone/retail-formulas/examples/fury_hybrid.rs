@@ -199,6 +199,46 @@ mod tests {
     }
 
     #[test]
+    fn revaluing_bolts_preserves_both_aura_states_and_the_paired_contrast() {
+        for health in [15, 100] {
+            for extra in [vec![], vec![(136068, 1), (136070, 1)]] {
+                let mut conductive = extra.clone();
+                conductive.push((136069, 1));
+                let mut models = [
+                    prepare(false, health, true, &extra).unwrap(),
+                    prepare(true, health, true, &extra).unwrap(),
+                    prepare(false, health, true, &conductive).unwrap(),
+                    prepare(false, health, false, &conductive).unwrap(),
+                ];
+                for _ in 0..2 {
+                    let (rows, gains) = Storm::compare(&models, TINY, 2).unwrap();
+                    for (i, model) in models.iter().enumerate() {
+                        let alone = model.estimate(TINY, 1).unwrap();
+                        let r = rows[i];
+                        assert!((r.dps - alone.dps).abs() < 1e-10 * alone.dps);
+                        assert!(
+                            (r.lightning_dps - alone.lightning_dps).abs()
+                                < 1e-10 * alone.lightning_dps
+                        );
+                        assert!((r.standard_error - alone.standard_error).abs() < 1e-8);
+                        assert_eq!(r.steps, alone.steps);
+                        assert_eq!(r.power_procs_per_second, alone.power_procs_per_second);
+                        assert_eq!(r.avatar_uptime, alone.avatar_uptime);
+                        if i > 0 {
+                            assert!(
+                                (gains[i - 1].percent - 100. * (alone.dps / rows[0].dps - 1.))
+                                    .abs()
+                                    < 1e-10
+                            );
+                        }
+                    }
+                    models.swap(0, 2);
+                }
+            }
+        }
+    }
+
+    #[test]
     fn unsupported_combinations_and_unusable_budgets_are_errors() {
         assert_eq!(
             estimate(false, 100, true, TINY, &[(112281, 1)]).unwrap_err(),

@@ -3,6 +3,7 @@
 //! Every immediate reward (including the damage of all Lightning branches)
 //! is integrated before the draw. No external simulator or saved rates.
 mod paired;
+mod reuse;
 pub use paired::Gain;
 
 use super::{
@@ -41,7 +42,7 @@ pub struct Estimate {
     pub refunded: f64,
     pub spent: f64,
     pub wasted: f64,
-    /// Joint draws including the discarded warmup.
+    /// Joint draws used, including warmup. Shared draws count for each recipient.
     pub steps: u64,
 }
 
@@ -166,6 +167,7 @@ impl Groups {
 /// A validated, immutable Mountain Thane phase. Reuse it across
 /// independent batches and repeated estimates at different budgets.
 pub struct Storm {
+    key: reuse::Key,
     phases: storm::Phases,
     period: u64,
     manual: u32,
@@ -303,7 +305,8 @@ impl Storm {
         for model in models {
             model.validate(budget)?;
         }
-        let count = models
+        let laws = reuse::group(models);
+        let count = laws
             .len()
             .checked_mul(budget.batches)
             .ok_or(Error::Overflow)?;
@@ -311,13 +314,15 @@ impl Storm {
         markov::parallel::ordered(
             count,
             workers,
-            |i| models[i % models.len()].batch(budget, i / models.len()),
+            |i| laws[i % laws.len()].model.batch(budget, i / laws.len()),
             |i, (total, time, steps)| {
-                let index = i % models.len();
-                pair(index, (total[0], time));
-                let (groups, sum) = &mut totals[index];
-                groups.add(total, time);
-                *sum += steps;
+                for &(index, scale) in &laws[i % laws.len()].outputs {
+                    let projected = reuse::project(total, scale);
+                    pair(index, (projected[0], time));
+                    let (groups, sum) = &mut totals[index];
+                    groups.add(projected, time);
+                    *sum += steps;
+                }
             },
         )?;
         totals
@@ -386,6 +391,7 @@ impl Fury {
         target: Target,
         resolution: impl Into<Resolution>,
     ) -> Result<Storm, Failure> {
+        let resolution = resolution.into();
         let prepare = self.model_factory(
             Branch::Thane,
             race,
@@ -393,7 +399,7 @@ impl Fury {
             full_plate,
             weapons,
             target,
-            resolution.into(),
+            resolution,
             None,
         )?;
         let background = self.rotation_modes(Branch::Thane).background_storm;
@@ -409,8 +415,10 @@ impl Fury {
         }
         let down = prepare(false, false, 0)?;
         let up = prepare(false, true, 0)?;
+        let key = reuse::Key::new(self, race, items, full_plate, weapons, target, resolution)?;
         if background {
             return Ok(Storm {
+                key,
                 phases: storm::Phases::new(down, up, self.storm_duration_ms()?, 0)?,
                 period: 64 * 3,
                 manual: 0,
@@ -430,6 +438,7 @@ impl Fury {
         }
         let unit = up.strikes.gcd_us;
         Ok(Storm {
+            key,
             phases: storm::Phases::new(down, up, cast.storm_duration_ms, cast.blast_extension_ms)?,
             period: (3000 * cast.cooldown_ms).div_ceil(unit),
             manual: (3000 * cast.duration_ms)
