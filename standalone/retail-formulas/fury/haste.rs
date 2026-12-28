@@ -1,8 +1,10 @@
 //! M70 haste terms with no sampling. Attack haste is the duration ratio
 //! already used by Precombat. Only the two white attacks use swing_time.
 //! A snapshot has no assumed uptime. The containing law owns the clocks.
+mod clock;
 use super::{auto_attacks::Active, equipped::Precombat, raw, Fury};
 use crate::{spell, Error, Lifetime, Ms};
+pub use clock::{Timers, Trigger};
 
 #[derive(Clone, Copy, Default, PartialEq, Eq, Debug)]
 pub struct Buffs {
