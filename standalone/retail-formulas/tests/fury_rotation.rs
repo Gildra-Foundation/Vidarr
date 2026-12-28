@@ -277,3 +277,19 @@ fn executioner_and_dominance_share_a_single_proc_law() {
     close(active.generated, base.generated);
     assert!(base.executioner.is_none());
 }
+
+#[test]
+fn mercy_and_focus_require_dominance_and_change_execute_rewards() {
+    let run = |extra: &[(u32, u8)]| calc(Branch::Slayer, Grid::Five, extra, phase(15.));
+    for id in [117381, 136075] {
+        assert_eq!(run(&[(id, 1)]).unwrap_err(), Failure::UnsupportedTalent(id));
+    }
+    let base = run(&[(117411, 1)]).unwrap();
+    let mercy = run(&[(117411, 1), (117381, 1)]).unwrap();
+    let focus = run(&[(117411, 1), (117381, 1), (136075, 1)]).unwrap();
+    assert!(mercy.execute_dps > base.execute_dps);
+    assert!(focus.execute_dps > mercy.execute_dps);
+    assert!(focus.executioner.unwrap().at_execute > mercy.executioner.unwrap().at_execute);
+    close(focus.execute_per_second, base.execute_per_second);
+    close(focus.slayer_per_second, base.slayer_per_second);
+}
