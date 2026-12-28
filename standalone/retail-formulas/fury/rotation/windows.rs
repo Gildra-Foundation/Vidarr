@@ -227,6 +227,7 @@ pub(super) fn balance(
         let expiry = m.expiry.map(|(i, us)| (&models[i], us));
         let storm = storm_active.map(|i| storm::Window {
             active: &models[i],
+            reck: None,
             prefix: m.prefix,
             proc_us,
             extension_us: extra,

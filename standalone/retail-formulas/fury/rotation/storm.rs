@@ -32,9 +32,21 @@ pub(super) fn split(effect: Effect, q: f64) -> impl Iterator<Item = (Effect, u8)
 #[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub(super) struct Reserve(pub u32);
 
+/// The two independent deadlines share a single decision and swing phase.
+/// Remaining time is measured in thirds of a microsecond.
+#[derive(Clone, Copy)]
+pub(super) struct Reck<'a> {
+    pub left: u64,
+    pub down: &'a Model,
+    pub up: &'a Model,
+    pub both: &'a Model,
+    pub plain: &'a Model,
+}
+
 #[derive(Clone, Copy)]
 pub(super) struct Window<'a> {
     pub active: &'a Model,
+    pub reck: Option<Reck<'a>>,
     pub prefix: u64,
     pub proc_us: u64,
     pub extension_us: u64,
@@ -95,6 +107,7 @@ impl Phases {
             expiry,
             Window {
                 active: &self.up,
+                reck: None,
                 prefix: 0,
                 proc_us: self.proc_us,
                 extension_us: self.extension_us,
