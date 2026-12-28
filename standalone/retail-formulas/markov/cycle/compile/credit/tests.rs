@@ -56,19 +56,20 @@ fn variable_prices_match_the_explicit_joint_chain_on_both_sides_of_a_tie() {
         assert!(b.seconds >= 3. * SECONDS && b.seconds < deadline as f64 / 1e6);
         for memory in 1..=3 {
             let mask = (1u8 << memory) - 1;
-            let observed = b
-                .observe_periodic(0u8, memory, |s, mode, r, delay, mark| {
-                    // Packed strides must never leak into real holding times.
-                    assert_eq!(delay, 1);
-                    Ok::<_, Error>((
-                        ((mark << 1) | u8::from(s)) & mask,
-                        [
-                            r[1] * f64::from(mark.count_ones().pow(2)),
-                            f64::from(mark) * f64::from(s && mode == 0),
-                        ],
-                    ))
-                })
-                .unwrap();
+            let mark_law = |s: bool, mode, r: &[f64; 2], delay, mark: u8| {
+                assert_eq!(delay, 1);
+                Ok::<_, Error>((
+                    ((mark << 1) | u8::from(s)) & mask,
+                    [
+                        r[1] * f64::from(mark.count_ones().pow(2)),
+                        f64::from(mark) * f64::from(s && mode == 0),
+                    ],
+                ))
+            };
+            let observed = b.observe_periodic(0u8, memory, mark_law).unwrap();
+            let fast = b.observe_regular(0u8, memory, mark_law).unwrap();
+            close(observed[0], fast[0]);
+            close(observed[1], fast[1]);
 
             // Independent clock: elapsed time and total spend are separate
             // state coordinates. No packed classes or renewal kernel.
@@ -215,4 +216,60 @@ fn rejects_malformed_clock_and_invalid_rows_discovered_after_renewal() {
     ] {
         assert!(matches!(bad, Err(Error::InvalidLaw)));
     }
+}
+
+#[test]
+fn a_possible_early_cut_must_not_discard_a_live_rolling_reward() {
+    let b = accelerated(
+        &[false],
+        &[band(0, 1), band(1, 4)],
+        UNIT,
+        5 * UNIT,
+        |s, m| {
+            let mut edges = law(s, m);
+            for edge in &mut edges {
+                edge.rewards[0] = f64::from(m == 0);
+            }
+            Ok::<_, Error>((edges, credit(s, m)))
+        },
+    )
+    .unwrap();
+    // Every return takes at least three decisions. Some take exactly three.
+    assert_eq!(
+        b.require_expired(UNIT, |r| if r[0] > 0. { 3 * UNIT } else { 0 }),
+        Ok(())
+    );
+    assert_eq!(
+        b.require_expired(UNIT, |r| if r[0] > 0. { 3 * UNIT + 1 } else { 0 }),
+        Err(Error::InvalidLaw)
+    );
+}
+
+#[test]
+fn a_long_branch_after_an_early_exit_cannot_freeze_a_rolling_reward() {
+    // At the cut a short cycle and a five-unit cycle alternate. Only
+    // the long branch starts a four-unit effect. Its second node again
+    // lies outside the last decision needed for the boundary law.
+    let b = accelerated(
+        &[false],
+        &[band(0, 1), band(1, 4)],
+        UNIT,
+        5 * UNIT,
+        |s, m| {
+            let short = m == 0 && s;
+            Ok::<_, Error>((
+                deterministic(m == 0 && !s, !short),
+                if short { 4 * UNIT } else { 0 },
+            ))
+        },
+    )
+    .unwrap();
+    b.require_expired(UNIT, |r| r[0] as u64 * 4 * UNIT).unwrap();
+    let [uptime] = b
+        .observe_regular(0u8, 1, |_, _, r, _, mark| {
+            let active = mark + 4 * r[0] as u8;
+            Ok::<_, Error>((active.saturating_sub(1), [f64::from(active > 0) * SECONDS]))
+        })
+        .unwrap();
+    close(uptime, 4. / 6.);
 }

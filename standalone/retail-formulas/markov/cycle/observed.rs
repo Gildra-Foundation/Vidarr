@@ -5,6 +5,7 @@
 use super::{support::Ranks, Balance, Error, MAX_LINKS};
 use std::collections::{btree_map::Entry, BTreeMap};
 
+mod exits;
 type Columns<L> = BTreeMap<L, Vec<f64>>;
 
 impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
@@ -49,11 +50,11 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         let mut boundary = BTreeMap::from([(reset, initial)]);
         if let Some(depth) = memory {
             let start = support.len().saturating_sub(depth);
-            boundary = self.advance_marks(&ranks, boundary, start, None, &mut row)?;
+            boundary = self.advance_marks(&ranks, boundary, start, None, None, &mut row)?;
         }
         let mut sums = [0.; K];
         let mut flow =
-            self.advance_marks(&ranks, boundary.clone(), 0, Some(&mut sums), &mut row)?;
+            self.advance_marks(&ranks, boundary.clone(), 0, Some(&mut sums), None, &mut row)?;
         if memory.is_none() && flow.keys().any(|&mark| mark != reset) {
             return Err(Error::InvalidLaw.into());
         }
@@ -85,8 +86,20 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         initial: Columns<L>,
         start: usize,
         mut sums: Option<&mut [f64; K]>,
+        mut exits: Option<&mut [Columns<L>]>,
         row: &mut impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
     ) -> Result<Columns<L>, E> {
+        // A low-credit branch can leave the last-memory region again.
+        // Forget that prefix entirely so a skipped row cannot freeze an
+        // additive duration. Only a single reset mark seeds the first pass.
+        let reset = if sums.is_none() {
+            if initial.len() != 1 {
+                return Err(Error::InvalidLaw.into());
+            }
+            initial.keys().next().copied()
+        } else {
+            None
+        };
         let mut cells: usize = initial.values().map(Vec::len).sum();
         let mut flow = Columns::new();
         let mut blocks = vec![BTreeMap::new(); self.product.delays + 1];
@@ -113,7 +126,7 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                                 None => degree < start,
                             };
                             let (next, reward) = if skip {
-                                (mark, [0.; K])
+                                (reset.ok_or(Error::InvalidLaw)?, [0.; K])
                             } else {
                                 row(
                                     self.states[i],
@@ -132,7 +145,13 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                             // if the row would skip several coefficients.
                             let stride = self.product.stride(degree, index, slot, r);
                             let (target, block) = if stride == 0 {
-                                (&ranks[0], &mut flow)
+                                let dest = if let Some(blocks) = exits.as_deref_mut() {
+                                    &mut blocks
+                                        [self.product.credit.as_ref().unwrap().nodes[degree].age]
+                                } else {
+                                    &mut flow
+                                };
+                                (&ranks[0], dest)
                             } else {
                                 (
                                     ranks.get(degree + stride).unwrap_or(&ranks[0]),

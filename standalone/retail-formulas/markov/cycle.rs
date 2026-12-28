@@ -57,6 +57,7 @@ struct Credit {
     nodes: Vec<Residual>,
 }
 struct Residual {
+    age: usize,
     stride: Vec<usize>,
     shortest: usize,
     left_us: u64,

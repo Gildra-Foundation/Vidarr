@@ -178,6 +178,7 @@ pub(crate) fn accelerated<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N:
             delays = delays.max(*v);
         }
         nodes.push(Residual {
+            age: cell.elapsed,
             stride,
             shortest: 0,
             left_us: cell.left,
