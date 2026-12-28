@@ -138,7 +138,7 @@ fn main() {
 }
 
 #[test]
-fn full_profile_stays_blocked_while_the_explicit_subsets_are_supported() {
+fn hybrid_admits_the_full_profile_and_both_subsets_while_the_matrix_rejects_wounds() {
     let build = from_profile(72, include_str!("../../fury-poc/hero.simc")).unwrap();
     let raw: Vec<_> = build
         .active
@@ -150,7 +150,22 @@ fn full_profile_stays_blocked_while_the_explicit_subsets_are_supported() {
     let prepare = |build: retail_formulas::fury::Fury| {
         build.prepare_hybrid_storm("blood_elf", &GEAR, true, [&MAIN, &OFF], target, Grid::Five)
     };
-    assert!(prepare(control(&raw, 0)).is_err());
+    assert_eq!(raw.len(), 70);
+    prepare(control(&raw, 0)).unwrap();
+    // The hybrid carries the remaining bleed through a Recklessness
+    // boundary. The periodic matrix must still reject this combination.
+    assert!(matches!(
+        control(&raw, 0).rotation(
+            Branch::Thane,
+            "blood_elf",
+            &GEAR,
+            true,
+            [&MAIN, &OFF],
+            target,
+            Grid::Five,
+        ),
+        Err(Failure::UnsupportedTalent(136451))
+    ));
     for extended in [false, true] {
         let ranks = entries(extended, &[]);
         assert_eq!(ranks.len(), if extended { 62 } else { 59 });
