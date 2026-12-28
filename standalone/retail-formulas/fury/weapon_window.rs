@@ -829,6 +829,32 @@ mod phase_tests {
     }
 
     #[test]
+    fn two_phase_bins_exclude_adjacent_swings_without_changing_the_mean() {
+        let w = synced();
+        let adjacent = |bins| {
+            let hits = |i| {
+                w.joint(1_500_000, 1_500_000, i, bins)
+                    .unwrap()
+                    .1
+                    .filter(|(r, _, _)| *r != Rage::default())
+            };
+            let mut first = 0.;
+            let mut pair = 0.;
+            for i in 0..bins {
+                for (_, p, j) in hits(i) {
+                    let mass = p / f64::from(bins);
+                    first += mass;
+                    pair += mass * hits(j).map(|(_, q, _)| q).sum::<f64>();
+                }
+            }
+            assert!((first - 1.5 / 3.6).abs() < 1e-12);
+            pair
+        };
+        assert!((adjacent(1) - (1.5_f64 / 3.6).powi(2)).abs() < 1e-12);
+        assert_eq!(adjacent(2), 0.);
+    }
+
+    #[test]
     fn synchronized_swings_move_mass_to_the_correct_bin() {
         let w = synced();
         let law = |i| {
