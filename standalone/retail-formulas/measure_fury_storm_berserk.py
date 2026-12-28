@@ -5,7 +5,7 @@ import csv
 from hashlib import sha256
 from math import ceil, isclose, isfinite
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 from measure_hybrid_scaling import PARAMS, measure
 from measure_fury_storm_anger import META
@@ -254,7 +254,66 @@ def records(folder, name, header):
             yield (row["series"], row["profile"], row["health"]), row
 
 
-def check(folder):
+REPEAT_HEADER = ["binary", "repeat", "workers", "health", *PARAMS, "sha256"]
+
+
+def schedule():
+    for workers in (1, 4):
+        for repeat in range(5):
+            for j, hp in enumerate(HP):
+                order = ("before", "after")
+                if (repeat + j) % 2:
+                    order = order[::-1]
+                for label in order:
+                    yield label, repeat + 1, workers, hp
+
+
+def compare(before, after, output):
+    binaries = {"before": before.resolve(), "after": after.resolve()}
+    with output.open("x", newline="") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(REPEAT_HEADER)
+        expected = {}
+        for label, i, workers, hp in schedule():
+            mode = "serial" if workers == 1 else "fast"
+            data, perf = measure(command(binaries[label], mode, "extended", hp))
+            require(expected.setdefault(hp, data) == data, (label, i, workers, hp))
+            writer.writerow(
+                [
+                    label,
+                    i,
+                    workers,
+                    hp,
+                    *(perf[k] for k in PARAMS),
+                    sha256(data).hexdigest(),
+                ]
+            )
+            out.flush()
+
+
+def check_repeats(path, costs):
+    groups = {}
+    with path.open() as f:
+        reader = csv.DictReader(f)
+        require(reader.fieldnames == REPEAT_HEADER, path)
+        for key, row in zip(schedule(), reader, strict=True):
+            label, repeat, workers, hp = key
+            require(None not in row and None not in row.values(), key)
+            require([row[k] for k in REPEAT_HEADER[:4]] == list(map(str, key)), key)
+            require(row["sha256"] == costs["fast", "extended", hp]["sha256"], key)
+            wall, user, system, rss = (float(row[k]) for k in PARAMS)
+            require(
+                all(isfinite(v) and v >= 0 for v in (wall, user, system, rss))
+                and min(wall, user + system, rss) > 0,
+                key,
+            )
+            groups.setdefault((workers, label), []).append((wall, user + system, rss))
+    for key, records in groups.items():
+        wall, cpu, rss = zip(*records)
+        print(*key, "median wall/CPU", median(wall), median(cpu), "peak KiB", max(rss))
+
+
+def check(folder, repeats=None):
     results = {key: [] for key in cases()}
     costs = {}
     for name, h in COLUMNS.items():
@@ -280,6 +339,8 @@ def check(folder):
         check_rows(key, results[key], results)
     require(costs.keys() == results.keys(), "missing controls")
     print(len(costs), "processes verified")
+    if repeats:
+        check_repeats(repeats, costs)
     for series, ref, profiles in [
         ("coarse", "matrix", PROFILES[:1]),
         ("control", "matrix", PROFILES[:1]),
@@ -329,7 +390,20 @@ if __name__ == "__main__":
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--run", nargs=2, type=Path, metavar=("BINARY", "FOLDER"))
     action.add_argument("--check", type=Path, metavar="FOLDER")
+    action.add_argument(
+        "--compare", nargs=3, type=Path, metavar=("BEFORE", "AFTER", "CSV")
+    )
+    parser.add_argument(
+        "--repeats",
+        type=Path,
+        help="verify interleaved comparison against frozen samples",
+    )
     args = parser.parse_args()
-    if args.run:
-        run(*args.run)
-    check(args.check or args.run[1])
+    if args.compare:
+        if args.repeats:
+            parser.error("--repeats needs --check or --run")
+        compare(*args.compare)
+    else:
+        if args.run:
+            run(*args.run)
+        check(args.check or args.run[1], args.repeats)
