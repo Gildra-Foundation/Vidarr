@@ -1288,17 +1288,19 @@ impl Fury {
         .map(|(rates, _)| rates)
     }
 
-    fn solve(
-        &self,
+    // Both solvers must start from the same validated talents, attack
+    // terms, priorities and holding times. No predictions enter this factory.
+    fn model_factory<'a>(
+        &'a self,
         branch: Branch,
-        race: &str,
-        items: &[ItemStats],
+        race: &'a str,
+        items: &'a [ItemStats],
         full_plate: bool,
-        weapons: [&Weapon; 2],
+        weapons: [&'a Weapon; 2],
         target: Target,
         resolution: Resolution,
-        with_conductivity: Option<&Fury>,
-    ) -> Result<(RotationRates, variants::Bolts), Failure> {
+        with_conductivity: Option<&'a Fury>,
+    ) -> Result<impl Fn(bool, bool, u8) -> Result<Model, Failure> + 'a, Failure> {
         let Resolution {
             rage: grid,
             weapon_bins,
@@ -1311,7 +1313,6 @@ impl Fury {
             return Err(Failure::UnsupportedTalent(id));
         }
         let RotationModes {
-            timed,
             blast_selected,
             capacitance,
             ..
@@ -1322,7 +1323,6 @@ impl Fury {
         {
             return Err(Error::Entry.into());
         }
-        let stats = self.precombat(race, items, full_plate)?;
         let dps = weapons.map(|w| w.dps);
 
         let critical = if race == "dwarf" {
@@ -1330,23 +1330,7 @@ impl Fury {
         } else {
             CriticalDamage::default()
         };
-        let dominance = if self.entry(117411).is_some() {
-            let terms = |enraged| {
-                self.dominance(
-                    &stats,
-                    dps,
-                    critical,
-                    super::dominance::DominanceState {
-                        enraged,
-                        ..Default::default()
-                    },
-                )
-            };
-            Some([terms(false)?, terms(true)?])
-        } else {
-            None
-        };
-        let prepare = |recklessness, avatar, stacks| -> Result<Model, Failure> {
+        Ok(move |recklessness, avatar, stacks| {
             let (stats, _) = self.precombat_with_berserk(race, items, full_plate, stacks)?;
             let bleed = if self.entry(119139).is_some() {
                 Some(self.bloodbath_bleed(race, &stats, dps, recklessness, avatar)?)
@@ -1588,6 +1572,54 @@ impl Fury {
                 model.fold_power_age = power_age::can_fold(&model, manual.map(|m| m.cooldown_ms));
             }
             Ok(model)
+        })
+    }
+
+    fn solve(
+        &self,
+        branch: Branch,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        weapons: [&Weapon; 2],
+        target: Target,
+        resolution: Resolution,
+        with_conductivity: Option<&Fury>,
+    ) -> Result<(RotationRates, variants::Bolts), Failure> {
+        let prepare = self.model_factory(
+            branch,
+            race,
+            items,
+            full_plate,
+            weapons,
+            target,
+            resolution,
+            with_conductivity,
+        )?;
+        let timed = self.rotation_modes(branch).timed;
+        let stats = self.precombat(race, items, full_plate)?;
+        let dps = weapons.map(|w| w.dps);
+
+        let critical = if race == "dwarf" {
+            CriticalDamage::mountain()
+        } else {
+            CriticalDamage::default()
+        };
+        let dominance = if self.entry(117411).is_some() {
+            let terms = |enraged| {
+                self.dominance(
+                    &stats,
+                    dps,
+                    critical,
+                    super::dominance::DominanceState {
+                        enraged,
+                        ..Default::default()
+                    },
+                )
+            };
+            Some([terms(false)?, terms(true)?])
+        } else {
+            None
         };
         let model = prepare(false, false, 0)?;
         let power = model.power;
