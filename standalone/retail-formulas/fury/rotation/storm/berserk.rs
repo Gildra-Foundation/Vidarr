@@ -54,6 +54,7 @@ impl Table {
             )?;
             if terms.up.strikes.gcd_us != base.up.strikes.gcd_us
                 || terms.wounds.is_some() != base.wounds.is_some()
+                || terms.odyn.is_some() != base.odyn.is_some()
                 || terms
                     .bolts()
                     .zip(base.bolts())
@@ -89,7 +90,7 @@ impl Table {
 }
 
 impl<'a> Frame<'a> {
-    fn level(self, offset: u64) -> &'a Phases {
+    pub(super) fn level(self, offset: u64) -> &'a Phases {
         match self.window.count(offset) {
             0 => self.base,
             n => &self.table.levels[usize::from(n) - 1],

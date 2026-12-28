@@ -40,14 +40,21 @@ impl Phases {
                 let slot = HITS
                     .iter()
                     .position(|&(_, count, _)| row[count as usize] > 0.);
-                let action = slot.map(|i| HITS[i].0);
+                let odyn = row[Reward::OdynCasts as usize] > 0.;
+                let action = if odyn {
+                    Some(Action::OdynsFury)
+                } else {
+                    slot.map(|i| HITS[i].0)
+                };
                 if action.is_none() && row[Reward::IdleFraction as usize] == 0. {
                     return Err(InvalidLaw.into());
                 }
                 let length = d * unit;
                 let frame = table.frame(self, mark, m.first, action)?;
                 let w = frame.window;
-                let mut out = [0.; 14];
+                let mut out = [0.; 16];
+                out[14] = row[Reward::OdynDps as usize];
+                out[15] = row[Reward::OdynDot as usize];
                 let applied = action == Some(Action::Bloodbath);
                 let active = frame.active();
                 let mut next = 0;
@@ -76,6 +83,25 @@ impl Phases {
                         if let Some(i) = slot {
                             out[i] = hit.direct;
                         }
+                        if odyn {
+                            out[14] = hit.direct;
+                        }
+                        if row[Reward::OdynTicks as usize] > 0. {
+                            let cast = model.odyn.ok_or(Error::Entry)?;
+                            let source = self.odyn.as_ref().ok_or(Error::Entry)?;
+                            out[15] = cast
+                                .reward(
+                                    model,
+                                    s,
+                                    action,
+                                    &effects,
+                                    source,
+                                    Some(frame),
+                                    m.left,
+                                    length,
+                                )?
+                                .1[0];
+                        }
                         out[7] = hit.lightning;
                         out[8] = hit.autos;
                         let [stacks, up] = w.integrals(length);
@@ -100,6 +126,8 @@ impl Phases {
         }
         r[Reward::LightningDps as usize] = result[7];
         r[Reward::WeaponDps as usize] = result[8];
+        r[Reward::OdynDps as usize] = result[14];
+        r[Reward::OdynDot as usize] = result[15];
         let stacks = BerserkerRates {
             mean_stacks: result[9],
             uptime: result[10],

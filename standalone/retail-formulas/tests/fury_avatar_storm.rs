@@ -417,7 +417,7 @@ fn both_bleeds_and_sudden_death_survive_recklessness_renewals() {
             6. * r.execute_per_second,
         );
     }
-    for blocked in [137002, 137003, 112271, 136735] {
+    for blocked in [137002, 137003, 112271] {
         let mut more = ids.to_vec();
         more.push(blocked);
         assert!(matches!(sampled(&more,15.),Err(Failure::UnsupportedTalent(id)) if id==blocked));

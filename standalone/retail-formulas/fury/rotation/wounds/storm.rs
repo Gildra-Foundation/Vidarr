@@ -91,7 +91,9 @@ impl TickLaw {
 }
 
 impl Source {
-    fn new(rows: [Option<Bleed>; 4]) -> Result<Option<Self>, Failure> {
+    pub(in crate::fury::rotation) fn new(
+        rows: [Option<Bleed>; 4],
+    ) -> Result<Option<Self>, Failure> {
         let [Some(a), Some(b), Some(c), Some(d)] = rows else {
             return if rows.iter().all(Option::is_none) {
                 Ok(None)

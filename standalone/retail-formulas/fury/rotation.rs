@@ -127,6 +127,11 @@ pub struct RotationRates {
     pub raging_blow_dps: f64,
     pub rampage_dps: f64,
     pub whirlwind_dps: f64,
+    pub odyn_dps: f64,
+    pub odyn_dot_dps: f64,
+    pub odyn_per_second: f64,
+    pub odyn_ticks_per_second: f64,
+    pub odyn_rage_per_second: f64,
     pub blast_dps: f64,
     pub blast_per_second: f64,
     pub blast_uptime: f64,
@@ -216,6 +221,9 @@ struct State {
     // Number of credited extensions in the active manual window.
     extensions: u8,
     storm: storm::Reserve,
+    // Remaining fixed cooldown in thirds of a microsecond. The same
+    // value determines the four ticks without a separate state axis.
+    odyn: u32,
     weapon_phase: u8,
     rage: Rage,
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
@@ -231,6 +239,7 @@ struct State {
 }
 
 struct Model {
+    odyn: Option<storm::odyn::Cast>,
     power: Option<BurstOfPower>,
     cold: Option<super::cold_steel::ColdSteel>,
     blood: blood::Terms,
@@ -360,6 +369,11 @@ enum Reward {
     PowerRage,
     RampageReck,
     Gushing,
+    OdynDps,
+    OdynDot,
+    OdynCasts,
+    OdynTicks,
+    OdynRage,
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
@@ -428,6 +442,7 @@ impl Model {
                     Action::CrushingBlow => self.replaced && s.debt <= t.ready_debt,
                     Action::Rampage => s.rage >= self.cost,
                     Action::Whirlwind => true,
+                    Action::OdynsFury => self.odyn.is_some() && s.odyn == 0,
                     Action::Execute => {
                         (self.execute_health || s.sd.stacks > 0)
                             && s.execute == 0
@@ -555,6 +570,19 @@ impl Model {
                         },
                     };
                 }
+            }
+            Some(Action::OdynsFury) => {
+                let cast = self.odyn.ok_or(Error::Entry)?;
+                let mut damage = 0.;
+                for (i, delay) in cast.offsets.into_iter().enumerate() {
+                    damage += terms_at(delay).odyn.ok_or(Error::Entry)?.spell.hits[i];
+                }
+                effects[0] = Effect {
+                    damage,
+                    enrage: t.duration_us,
+                    enrage_pad: 0,
+                    ..same
+                };
             }
             Some(Action::Whirlwind) => {
                 // Later hand pairs can land outside the remaining Enrage window.
@@ -840,6 +868,11 @@ impl Model {
                 zero,
                 self.cost,
             ),
+            Some(Action::OdynsFury) => (
+                Some((Reward::OdynDps, Reward::OdynCasts)),
+                self.odyn.ok_or(Error::Entry)?.spell.rage,
+                zero,
+            ),
             Some(Action::Whirlwind) => (
                 Some((Reward::WhirlwindDps, Reward::WhirlwindPerSecond)),
                 self.whirlwind[0].rage,
@@ -893,6 +926,9 @@ impl Model {
                 && self.execute.is_some_and(|e| s.rage >= e[0].minimum_cost)
             {
                 strikes = strikes.min(s.execute);
+            }
+            if s.odyn != 0 {
+                strikes = strikes.min(storm::odyn::Cast::wait(s.odyn, t.gcd_us, t.gcd_ms));
             }
             if !s.clap.ready() && self.thunder_ready(s) {
                 clock.idle(s.clap, strikes)
@@ -984,6 +1020,23 @@ impl Model {
         // A periodic reward observes the parent once, before the fan-out
         // over bolts, rage, weapon phases, Power and Sudden Death.
         observe(action, delta, &effects, frame)?;
+        // TickLaw integrates the same conditional outcomes once. No
+        // independent proc draw and no armor reduction on periodic damage.
+        let (odyn, [dot, ticks]) = if let Some(cast) = self.odyn {
+            let source = storm.and_then(|w| w.odyn).ok_or(Error::Entry)?;
+            cast.reward(
+                self,
+                s,
+                action,
+                &effects,
+                source,
+                frame,
+                reck.map_or(0, |r| r.left),
+                duration,
+            )?
+        } else {
+            (0, [0.; 2])
+        };
         for (mut effect, procs) in effects
             .into_iter()
             .filter(|e| e.probability != 0.)
@@ -1083,6 +1136,11 @@ impl Model {
                 .ok_or(Error::Stats)?;
             let mut rewards = [0.; TERMS];
             rewards[Reward::Gushing as usize] = f64::from(gushing);
+            rewards[Reward::OdynDot as usize] = dot;
+            rewards[Reward::OdynTicks as usize] = ticks;
+            if action == Some(Action::OdynsFury) {
+                rewards[Reward::OdynRage as usize] = grant.points();
+            }
             rewards[Reward::WeaponDps as usize] = autos * self.physical;
             if (self.capacitance || storm.is_some()) && during.avatar {
                 rewards[Reward::StormProcs as usize] = f64::from(procs);
@@ -1191,6 +1249,7 @@ impl Model {
                         blast: b.next,
                         extensions,
                         storm: reserve,
+                        odyn,
                         weapon_phase,
                         rage,
                         bt: bt.saturating_sub(delta),
@@ -1369,6 +1428,7 @@ impl Fury {
                 {
                     ()
                 }
+                136735 if background_storm => (),
                 134032 if background_storm && self.entry(112281).is_some() => (),
                 134032
                     if branch == Branch::Slayer
@@ -1705,7 +1765,15 @@ impl Fury {
             if cold.is_some_and(|c| c.icd_ms * 1000 > strikes.gcd_us) {
                 return Err(Failure::UnsupportedHaste);
             }
+            let odyn = self
+                .entry(136735)
+                .map(|_| {
+                    let spell = self.odyn(race, &stats, dps, recklessness, avatar)?;
+                    storm::odyn::Cast::new(spell, strikes.gcd_us)
+                })
+                .transpose()?;
             let mut model = Model {
+                odyn,
                 cold,
                 blood: blood::Terms::new(self, strikes.gcd_us)?,
                 executioners_wrath,
@@ -1938,7 +2006,17 @@ impl Fury {
         {
             return Err(Failure::Chain(markov::Error::InvalidLaw));
         }
+        let odyn_per_second = r.per_second[Reward::OdynCasts as usize];
+        let odyn_ticks_per_second = r.per_second[Reward::OdynTicks as usize];
+        if (odyn_ticks_per_second - 4. * odyn_per_second).abs() > 1e-8 {
+            return Err(markov::Error::InvalidLaw.into());
+        }
         let mut rates = RotationRates {
+            odyn_dps: r.per_second[Reward::OdynDps as usize],
+            odyn_dot_dps: r.per_second[Reward::OdynDot as usize],
+            odyn_per_second,
+            odyn_ticks_per_second,
+            odyn_rage_per_second: r.per_second[Reward::OdynRage as usize],
             berserker: usage.berserker,
             anger_reduction_per_second: usage.anger.reduction,
             anger_excess_per_second: usage.anger.excess,
@@ -2036,6 +2114,8 @@ impl RotationRates {
             + self.raging_blow_dps
             + self.rampage_dps
             + self.whirlwind_dps
+            + self.odyn_dps
+            + self.odyn_dot_dps
             + self.bloodbath_dps
             + self.crushing_blow_dps
             + self.bloodbath_dot_dps

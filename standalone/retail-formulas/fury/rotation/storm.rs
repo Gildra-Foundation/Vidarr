@@ -1,6 +1,7 @@
 //! Avatar of the Storm: a deterministic reserve of aura time in the
 //! joint law, including a possible carry across the manual renewal cut.
 pub(super) mod berserk;
+pub(super) mod odyn;
 mod periodic;
 use super::super::cooldowns::Cooldown;
 use super::{wounds, Effect, Failure, Model, Outcome, Rage, Reward, State, WeaponWindow, TERMS};
@@ -49,6 +50,7 @@ pub(super) struct Reck<'a> {
 #[derive(Clone, Copy)]
 pub(super) struct Window<'a> {
     pub active: &'a Model,
+    pub odyn: Option<&'a wounds::storm::Source>,
     pub reck: Option<Reck<'a>>,
     pub prefix: u64,
     pub proc_us: u64,
@@ -68,6 +70,7 @@ pub(super) struct Phases {
     down: Model,
     pub up: Model,
     pub wounds: Option<wounds::storm::Terms>,
+    pub odyn: Option<wounds::storm::Source>,
     proc_us: u64,
     extension_us: u64,
 }
@@ -145,8 +148,14 @@ impl Phases {
             None => wounds::storm::Terms::new(&down, &up)?,
             Some(t) => wounds::storm::Terms::timed(&down, &up, &t.down, &t.up)?,
         };
+        let tables = match &timed {
+            None => [&down, &up, &down, &up],
+            Some(t) => [&down, &up, &t.down, &t.up],
+        };
+        let odyn = wounds::storm::Source::new(tables.map(|m| m.odyn.map(|c| c.spell.bleed)))?;
         Ok(Self {
             timed,
+            odyn,
             wounds,
             down,
             up,
@@ -218,6 +227,7 @@ impl Phases {
             expiry,
             Window {
                 active: up,
+                odyn: self.odyn.as_ref(),
                 reck,
                 prefix: 0,
                 proc_us: self.proc_us,

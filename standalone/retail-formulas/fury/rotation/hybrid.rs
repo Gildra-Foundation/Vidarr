@@ -35,6 +35,15 @@ pub struct Budget {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Estimate {
     pub dps: f64,
+    pub odyn_dps: f64,
+    pub odyn_dot_dps: f64,
+    pub odyn_per_second: f64,
+    pub odyn_ticks_per_second: f64,
+    pub odyn_rage_per_second: f64,
+    /// Closing minus opening uncredited Odyn ticks per measured second.
+    pub odyn_carry_per_second: f64,
+    /// Closing minus opening cooldown seconds per measured second.
+    pub odyn_cooldown_carry_per_second: f64,
     /// Sampling error across independent batches, excluding model bias.
     pub standard_error: f64,
     pub wounds_standard_error: f64,
@@ -87,11 +96,14 @@ pub struct Estimate {
     pub steps: u64,
 }
 
-const IMMEDIATE: usize = 19;
+const ODYN: usize = 19;
+const IMMEDIATE: usize = ODYN + 5;
 const ACTIVATION: usize = IMMEDIATE + wounds::N;
 const CREDIT: usize = ACTIVATION + 4;
 const STACKS: usize = CREDIT + 2;
-const OUTPUTS: usize = STACKS + berserk::N;
+const ODYN_CARRY: usize = STACKS + berserk::N;
+const COOLDOWN_CARRY: usize = ODYN_CARRY + 1;
+const OUTPUTS: usize = COOLDOWN_CARRY + 1;
 type Immediate = [f64; IMMEDIATE];
 type Values = [f64; OUTPUTS];
 
@@ -102,6 +114,8 @@ fn rewards(r: &[f64; TERMS]) -> Immediate {
         + v(Reward::RagingBlowDps)
         + v(Reward::RampageDps)
         + v(Reward::WhirlwindDps)
+        + v(Reward::OdynDps)
+        + v(Reward::OdynDot)
         + v(Reward::ExecuteDps)
         + v(Reward::ClapDps)
         + v(Reward::BlastDps)
@@ -128,6 +142,11 @@ fn rewards(r: &[f64; TERMS]) -> Immediate {
         v(Reward::CrushingBlowPerSecond),
         v(Reward::SuddenDeath),
         v(Reward::ReckAvatarOverlap),
+        v(Reward::OdynDps),
+        v(Reward::OdynDot),
+        v(Reward::OdynCasts),
+        v(Reward::OdynTicks),
+        v(Reward::OdynRage),
     ]
 }
 
@@ -363,9 +382,12 @@ impl Storm {
         if let Some((action, hit)) = adjusted {
             // Replace the entire immediate reward exactly once. Keep the
             // original proc counts, resources and successor probabilities.
-            expected[0] = hit.direct + hit.lightning + hit.autos;
+            // The interval's periodic reward already uses the stack
+            // level at each tick. Preserve it when replacing the rest.
+            expected[0] = hit.direct + hit.lightning + hit.autos + expected[ODYN + 1];
             expected[1] = hit.lightning;
             match action {
+                Some(Action::OdynsFury) => expected[ODYN] = hit.direct,
                 Some(Action::Bloodbath) => expected[13] = hit.direct,
                 Some(Action::CrushingBlow) => expected[15] = hit.direct,
                 _ => (),
@@ -419,8 +441,15 @@ impl Storm {
         let cast = self.phases.cast();
         let accelerated = cast.and_then(|c| c.anger.map(|a| (a, c)));
         let unit = self.phases.up.strikes.gcd_us;
+        let odyn = self.phases.up.odyn;
+        let pending = |s: State| odyn.map_or(0, |c| c.pending(s.odyn)) as f64;
+        let mut opening = 0;
+        let mut ready = 0;
+        let mut elapsed = 0;
         for period in 0..rounds {
             if period == warmup {
+                opening = state.odyn;
+                total[ODYN_CARRY] = -pending(state);
                 path.wounds.start();
                 path.stacks.start();
             }
@@ -442,7 +471,14 @@ impl Storm {
                     for (s, x) in total.iter_mut().zip(step.expected) {
                         *s += x;
                     }
-                    if cast.is_none() {
+                    if odyn.is_some() {
+                        let length = step.ticks * unit;
+                        elapsed += length;
+                        if step.expected[ODYN + 2] == 0. {
+                            ready += length.saturating_sub(u64::from(state.odyn));
+                        }
+                    }
+                    if cast.is_none() && odyn.is_none() {
                         time += step.seconds;
                     }
                 }
@@ -475,7 +511,25 @@ impl Storm {
                 time += (degree * unit) as f64 / 3e6;
             }
         }
-        total[STACKS..].copy_from_slice(&path.stacks.totals(self)?);
+        if let Some(c) = odyn {
+            // A finite window may contain more than time/cooldown casts.
+            // Verify every group in integer thirds, including the ready
+            // time lost to higher-priority actions and the final GCD.
+            let casts = total[ODYN + 2] as u64;
+            let issued = casts * c.spell.cooldown_ms * 3000;
+            if u64::from(opening) + issued + ready != elapsed + u64::from(state.odyn) {
+                return Err(markov::Error::InvalidLaw.into());
+            }
+            total[COOLDOWN_CARRY] = (f64::from(state.odyn) - f64::from(opening)) / 3e6;
+            if cast.is_none() {
+                time = elapsed as f64 / 3e6;
+            }
+        }
+        total[ODYN_CARRY] += pending(state);
+        if (total[ODYN + 3] + total[ODYN_CARRY] - 4. * total[ODYN + 2]).abs() > 1e-8 {
+            return Err(markov::Error::InvalidLaw.into());
+        }
+        total[STACKS..ODYN_CARRY].copy_from_slice(&path.stacks.totals(self)?);
         let extra = path.wounds.totals(self.phases.wounds.as_ref())?;
         total[0] += extra[3] + extra[9];
         total[IMMEDIATE..ACTIVATION].copy_from_slice(&extra);
@@ -597,6 +651,7 @@ impl Storm {
             generated, refunded, spent, wasted, extensions_per_second, blast_per_second,
             clap_per_second, lightning_per_second, bloodbath_dps, bloodbath_per_second,
             crushing_blow_dps, crushing_blow_per_second, sudden_death_per_second, overlap,
+            odyn_dps, odyn_dot_dps, odyn_per_second, odyn_ticks_per_second, odyn_rage_per_second,
             execute_per_second, raging_blow_per_second, rampage_per_second, wounds_dps,
             wounds_ticks_per_second, wounds_effective_ticks_per_second, active,
             wounds_carry_per_second, elapsed, bloodbath_dot_dps, bloodbath_ticks_per_second,
@@ -604,6 +659,7 @@ impl Storm {
             activation_rage_per_second, activation_waste_per_second,
             anger_reduction_per_second, anger_excess_per_second,
             mean_stacks, uptime, granted_per_second, rampage_reck_per_second, berserk_carry_per_second,
+            odyn_carry_per_second, odyn_cooldown_carry_per_second,
         ] = mean;
         // Use the same thirds-of-a-microsecond clock in both parts of
         // uptime. The ordinary rate denominator cancels in this ratio.
@@ -613,6 +669,13 @@ impl Storm {
         }
         Ok(Estimate {
             dps,
+            odyn_dps,
+            odyn_dot_dps,
+            odyn_per_second,
+            odyn_ticks_per_second,
+            odyn_rage_per_second,
+            odyn_carry_per_second,
+            odyn_cooldown_carry_per_second,
             standard_error: se[0],
             execute_standard_error: se[IMMEDIATE],
             raging_blow_standard_error: se[IMMEDIATE + 1],
