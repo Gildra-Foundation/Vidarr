@@ -713,6 +713,34 @@ impl Model {
         expiry: Option<(&Self, u64)>,
         storm: Option<storm::Window<'_>>,
     ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
+        let mut row = Vec::with_capacity(16);
+        self.visit_expiring(
+            s,
+            demise_delay,
+            expiry,
+            storm,
+            |next, probability, seconds, rewards| {
+                row.push(Outcome {
+                    next,
+                    probability,
+                    seconds,
+                    rewards: *rewards,
+                });
+            },
+        )?;
+        Ok(row)
+    }
+
+    /// All outcomes of a decision share one holding interval. Consumers
+    /// that need only its expectation can avoid storing the full row.
+    fn visit_expiring(
+        &self,
+        s: State,
+        demise_delay: Option<u64>,
+        expiry: Option<(&Self, u64)>,
+        storm: Option<storm::Window<'_>>,
+        mut visit: impl FnMut(State, f64, f64, &[f64; TERMS]),
+    ) -> Result<Ms, Failure> {
         let action = self.choose_in_window(s, expiry)?;
         // Certify the action and delay assumptions of blast::both_spent_before_expiry
         // over all reachable states, including the first after a manual reset.
@@ -880,7 +908,6 @@ impl Model {
                 DeathBranch::default(),
             ],
         };
-        let mut row = Vec::with_capacity(16);
         let q = self.lightning[usize::from(s.enrage > 0)].avatar_chance;
         let effects = self.effects(s, action, expiry)?;
         for (mut effect, procs) in effects
@@ -1048,55 +1075,50 @@ impl Model {
                             rewards[Reward::BlastUptime as usize] = b.seconds;
                             for power in power.iter().filter(|x| x.probability > 0.) {
                                 power.write(&mut rewards);
-                                row.push(Outcome {
-                                    next: State {
-                                        power: power.next,
-                                        wrath_age,
-                                        blood,
-                                        sd: outcome.next,
-                                        blast: b.next,
-                                        extensions,
-                                        storm: reserve,
-                                        weapon_phase,
-                                        rage,
-                                        bt: bt.saturating_sub(delta),
-                                        clap,
-                                        // Above the health threshold, once the last
-                                        // stack is gone the cooldown is unobservable:
-                                        // any new stack resets it before use.
-                                        execute: if outcome.proc
-                                            || demise_delay.is_some()
-                                            || (!self.execute_health && outcome.next.stacks == 0)
-                                        {
-                                            0
-                                        } else {
-                                            execute.saturating_sub(delta)
-                                        },
-                                        debt: effect.debt.saturating_sub(delta),
-                                        enrage: effect.enrage.saturating_sub(micros),
-                                        hack: effect.hack.saturating_sub(micros),
+                                let mut next = State {
+                                    power: power.next,
+                                    wrath_age,
+                                    blood,
+                                    sd: outcome.next,
+                                    blast: b.next,
+                                    extensions,
+                                    storm: reserve,
+                                    weapon_phase,
+                                    rage,
+                                    bt: bt.saturating_sub(delta),
+                                    clap,
+                                    // Above the health threshold, once the last
+                                    // stack is gone the cooldown is unobservable:
+                                    // any new stack resets it before use.
+                                    execute: if outcome.proc
+                                        || demise_delay.is_some()
+                                        || (!self.execute_health && outcome.next.stacks == 0)
+                                    {
+                                        0
+                                    } else {
+                                        execute.saturating_sub(delta)
                                     },
-                                    probability: effect.probability
-                                        * p
-                                        * w
-                                        * outcome.probability
-                                        * b.probability
-                                        * power.probability,
-                                    seconds,
-                                    rewards,
-                                });
+                                    debt: effect.debt.saturating_sub(delta),
+                                    enrage: effect.enrage.saturating_sub(micros),
+                                    hack: effect.hack.saturating_sub(micros),
+                                };
+                                if self.stable_thunder_clock && self.fold_blast_age {
+                                    self.fold_priority(&mut next);
+                                }
+                                let probability = effect.probability
+                                    * p
+                                    * w
+                                    * outcome.probability
+                                    * b.probability
+                                    * power.probability;
+                                visit(next, probability, seconds, &rewards);
                             }
                         }
                     }
                 }
             }
         }
-        if self.stable_thunder_clock && self.fold_blast_age {
-            for e in &mut row {
-                self.fold_priority(&mut e.next);
-            }
-        }
-        Ok(row)
+        Ok(delta)
     }
 }
 
