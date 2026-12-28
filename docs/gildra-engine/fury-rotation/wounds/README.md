@@ -38,6 +38,22 @@
 
 Стандартная ошибка каждого прироста в первом приближении при нулевой ковариации составляет 0,068–0,091 п.п. Ковариация неизвестна. При произвольной корреляции верхние оценки составляют 0,096–0,128 п.п., верхняя оценка среднеквадратического влияния шума на средний модуль ошибки — 0,112 п.п. Это оценка масштаба шума. Четыре пары с одним талантом не подтверждают целевую точность при смене предметов.
 
+## Вклад частоты ударов и длительности
+
+[Разложение ошибки](../../../../standalone/retail-formulas/check_fury_wounds_sources.py) использует точное тождество для произведения частоты атаки и среднего урона за применение. Разность двух произведений равна разности частот, умноженной на среднее двух значений урона за применение, плюс разность этих значений, умноженная на среднюю частоту. Вклад различия в знаменателях прироста выделяется отдельно тем же способом. Для автоатак и кровотечения сохраняется общий вклад.
+
+При двух интервалах на 1200 с у Thane вклад ошибки частоты прямых ударов составил +0,186 и +0,151 п.п. для low/high. Вклад урона за применение +0,139 и +0,100 п.п. Уточнение до четырёх интервалов дало +0,187 и +0,152 п.п. от частоты. Эти четыре интервала проверены ретроспективно.
+
+При [увеличении длительности](duration/execute.csv) до 12 000 с на 150 итераций сохранили объём 1 800 000 с на вариант. Восемь отдельных запусков с seed 301903 заняли 101,463 с. Внешние измерения обеих длительностей сравниваются с одними и теми же стационарными решениями. На двух интервалах по четырём парам средний модуль ошибки DPS составил 0,196%, максимум 0,281%. Средний модуль ошибки прироста составил 0,087 п.п., максимум 0,165 п.п.
+
+У Thane при 12 000 с итоговая ошибка прироста +0,114 и +0,165 п.п. частично скрывает ошибку частот +0,243 и +0,207 п.п. Изменения прироста самого SimC между длительностями равны +0,197 и +0,075 п.п. при стандартных ошибках около 0,128 п.п. в предположении нулевой ковариации. Другая начальная последовательность SimC и шум измерений не позволяют приписать всю разницу старту или окончанию боя.
+
+### Дополнительная проверка округления ярости
+
+При двух интервалах оружия пересчитаны обе стороны пары с [шагом 1 и дополнительными точками у порогов](rage/). В сравнении с повтором по 1200 с у Thane при переходе от шага 5 к 1 ошибка изменения частоты Rampage сократилась с +0,0335/+0,0254 до +0,0032/−0,0059 в минуту. Для Execute ошибка выросла с +0,0214/+0,0364 до +0,0447/+0,0602. Ошибка прироста при шаге 1 осталась +0,3045/+0,2092 п.п., с дополнительными точками у порогов достигла +0,4446/+0,3549 п.п. Сетка сама по себе расхождение не устраняет.
+
+В `fury/rotation.rs` при отсутствии доступных действий решение ждёт ближайший кулдаун. Автоатака до этой границы может сделать расход ярости доступным раньше. В M70 `player/player.cpp` 344–350, 986 и 7146–7149 описывают проверку готовности с интервалом 100 ± 10 мс. В `player/player.cpp` 14340–14343 и `sim/cooldown.cpp` 684–703 есть окно постановки в очередь до 250 мс. Остаётся проверить распределение момента доступности действия с учётом этого окна и совместной фазы рук. Доля ошибки, объясняемая этой причиной, пока не установлена.
+
 ## Воспроизведение
 
 Из каталога `standalone/retail-formulas` для проверки сохранённых результатов без запуска SimC выполните
@@ -48,6 +64,35 @@ python3 -B measure_fury_wounds.py --check "$out"
 python3 -B measure_fury_wounds.py --check "$out/phase" --bins=2 --reference "$out"
 python3 -B measure_fury_wounds.py --check "$out/four" --bins=4 --reference "$out"
 python3 -B check_fury_wounds_repeat.py --folder "$out"
+python3 -B check_fury_wounds_sources.py --folder "$out"
+python3 -B check_fury_wounds_duration.py --folder "$out"
+python3 -B - "$out" <<'PY'
+import csv, sys
+from pathlib import Path
+out = Path(sys.argv[1])
+def read(path):
+    with path.open() as stream:
+        return list(csv.DictReader(stream))
+external = {(r["profile"],r["branch"],int(r["deep_wounds"])):r
+            for r in read(out/"repeat/execute.csv")}
+for grid, text in [("5","Five"),("1","One"),("thresholds","Thresholds")]:
+    files = ([out/"phase"/f"{name}-5.csv" for name in ("execute","wounds")]
+             if grid=="5" else [out/"rage"/f"{name}-{grid}.csv" for name in ("base","wounds")])
+    seen=set()
+    for a,b in zip(*map(read,files),strict=True):
+        k=a["profile"],a["branch"]
+        assert k==(b["profile"],b["branch"]) and k not in seen
+        seen.add(k)
+        assert all(r["grid"]==text and r["weapon_bins"]=="2" and r["execute_phase"]=="1"
+                   and float(r["residual"])<1e-10 for r in (a,b))
+        old,new=(external[(*k,i)] for i in (0,1))
+        gain=100*(float(b["dps"])/float(a["dps"])-float(new["simc_dps"])/float(old["simc_dps"]))
+        def difference(name):
+            field=name+"_per_s"
+            return 60*(float(b[field])-float(a[field])-float(new["simc_"+field])+float(old["simc_"+field]))
+        print(grid,*k,round(gain,4),round(difference("rampage"),4),round(difference("execute"),4))
+    assert len(seen)==4
+PY
 ```
 
 Для новых измерений на Linux с локальной сборкой SimC M70 используйте
@@ -61,4 +106,10 @@ python3 -B measure_fury_wounds.py "$bin" "$work/study" --simc "$simc"
 python3 -B measure_fury_wounds.py "$bin" "$work/phase" --bins=2 --reference "$work/study"
 python3 -B check_fury_wounds_repeat.py --folder "$work/study" --phase "$work/phase" --run "$work/repeat.csv" --simc "$simc"
 python3 -B measure_fury_wounds.py "$bin" "$work/four" --bins=4 --reference "$work/study"
+python3 -B check_fury_wounds_duration.py --folder ../../docs/gildra-engine/fury-rotation/wounds --run "$work/duration.csv" --simc "$simc"
+for grid in 1 thresholds
+do
+  "$bin" "$grid" --execute --bins=2 > "$work/base-$grid.csv"
+  "$bin" "$grid" --execute --bins=2 --wounds > "$work/wounds-$grid.csv"
+done
 ```
