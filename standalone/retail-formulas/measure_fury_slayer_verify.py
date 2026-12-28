@@ -1,7 +1,9 @@
-"""Cold screening and confirmation of eight MID Slayer talent builds.
+"""Cold screening and confirmation of MID Slayer talent builds.
 
 Run all predictions before the independent all-build reference. --match adds
 all-build trials on the same confirmation streams. --check reads files only.
+Use --unhinged for the ten-build Unhinged and Opportunist study, including
+when matching or reading that study's archive.
 """
 
 import argparse
@@ -19,6 +21,7 @@ from measure_fury_storm_wounds import following_seed
 from measure_hybrid_scaling import PARAMS, measure
 
 CONTROLS = tuple(map(str, (*BLADE_OMIT, 117406)))
+UNHINGED_CONTROLS = (*CONTROLS, "136074", "123770")
 SEEDS = (511307, 616393, 717427, 818471, 919511)
 REFERENCE_SEED = 1309331
 SCREEN, VERIFY, REFERENCE = 512, 4096, 32768
@@ -26,6 +29,8 @@ FIELDS = (
     "omit entries seed count dps se gain_pct gain_se_pp paired_dps rank contender reap_dps"
 ).split()
 HEADER = ("\t".join(FIELDS) + "\n").encode()
+EXTRA = "unhinged_dps unhinged_bt unhinged_bb unhinged_crits unhinged_rage".split()
+UNHINGED_HEADER = ("\t".join(FIELDS + EXTRA) + "\n").encode()
 PREFIX = b"profile\ttrial\tstage\t"
 META = ["profile", "trial", "seed", "workers", *PARAMS, "sha256"]
 
@@ -61,22 +66,37 @@ def schedule(matched=False):
         yield Trial(profile, "reference", REFERENCE_SEED, 4)
 
 
-def standings(data, labels, seed, count, top, key):
+def check_unhinged(x, label, tag):
+    # Counts and rage are means over 120 s. Either Bladestorm or Unhinged
+    # being absent must silence just the extra strikes and their rewards.
+    dps, bt, bb, crits, rage = (x[k] for k in EXTRA)
+    if label in ("112284,117383", "136074"):
+        require(dps == bt == bb == crits == rage == 0, tag)
+    else:
+        require(0 < dps <= x["dps"] - x["reap_dps"], tag)
+        require(min(bt, bb, crits, rage) >= 0 and bt + bb > 0, tag)
+        require(crits <= bt + bb + 1e-8, tag)
+
+
+def standings(data, labels, seed, count, top, key, unhinged=False):
     reader = csv.DictReader(data.decode().splitlines(), delimiter="\t")
-    require(reader.fieldnames == FIELDS, key)
+    fields = FIELDS + EXTRA if unhinged else FIELDS
+    require(reader.fieldnames == fields, key)
     rows = {}
     for row, label in zip(reader, labels, strict=True):
         tag = key, label
-        entries = 68 - (len(ids(label)) if label != "0" else 0)
+        entries = (70 if unhinged else 68) - (len(ids(label)) if label != "0" else 0)
         require(None not in row and None not in row.values(), tag)
         require(
             tuple(row.values())[:4] == (label, str(entries), str(seed), str(count)), tag
         )
-        x = {k: float(row[k]) for k in FIELDS[4:]}
+        x = {k: float(row[k]) for k in fields[4:]}
         require(all(isfinite(v) for v in x.values()), tag)
         require(x["dps"] > 0 and x["se"] >= 0 and x["gain_se_pp"] >= 0, tag)
         require(0 <= x["reap_dps"] <= x["dps"], tag)
         require((x["reap_dps"] == 0) == (label in ("117406", "117385")), tag)
+        if unhinged:
+            check_unhinged(x, label, tag)
         if label == "0":
             require(x["gain_pct"] == x["gain_se_pp"] == 0, tag)
         rows[label] = x
@@ -97,16 +117,23 @@ def standings(data, labels, seed, count, top, key):
     return rows
 
 
-def validate(c, payload, matched=False):
+def validate(c, payload, matched=False, unhinged=False):
+    controls = UNHINGED_CONTROLS if unhinged else CONTROLS
     if matched:
-        return standings(payload[0], CONTROLS, c.seed, VERIFY, 1, c)
+        return standings(payload[0], controls, c.seed, VERIFY, 1, c, unhinged)
     if c.trial == "reference":
-        return standings(payload[0], CONTROLS, c.seed, REFERENCE, 1, c)
-    screen = standings(payload[0], CONTROLS, c.seed, SCREEN, 5, (c, "screen"))
+        return standings(payload[0], controls, c.seed, REFERENCE, 1, c, unhinged)
+    screen = standings(payload[0], controls, c.seed, SCREEN, 5, (c, "screen"), unhinged)
     # Include the equipped base for matched gains even if it missed the cut.
-    selected = [k for k in CONTROLS if k == "0" or screen[k]["contender"]]
+    selected = [k for k in controls if k == "0" or screen[k]["contender"]]
     verify = standings(
-        payload[1], selected, following_seed(c.seed, SCREEN), VERIFY, 1, (c, "verify")
+        payload[1],
+        selected,
+        following_seed(c.seed, SCREEN),
+        VERIFY,
+        1,
+        (c, "verify"),
+        unhinged,
     )
     return screen, verify
 
@@ -116,16 +143,17 @@ def paths(folder, matched):
     return folder / f"{prefix}forecasts.tsv", folder / f"{prefix}measurements.csv"
 
 
-def run(binary, folder, matched=False):
+def run(binary, folder, matched=False, unhinged=False):
     binary = binary.resolve(strict=True)
     folder = folder.resolve()
     if matched:
-        load(folder)
+        load(folder, unhinged=unhinged)
     else:
         folder.mkdir(parents=True, exist_ok=False)
     results, timings = paths(folder, matched)
     with results.open("xb") as forecasts, timings.open("x", newline="") as times:
-        forecasts.write(PREFIX + HEADER)
+        header = UNHINGED_HEADER if unhinged else HEADER
+        forecasts.write(PREFIX + header)
         writer = csv.writer(times, lineterminator="\n")
         writer.writerow(META)
         for c in schedule(matched):
@@ -135,13 +163,15 @@ def run(binary, folder, matched=False):
                 cmd = [binary, c.profile, str(c.seed), str(c.workers), dest]
                 if len(stages) == 1:
                     cmd.append(stages[0])
+                if unhinged:
+                    cmd.append("unhinged")
                 stdout, perf = measure(cmd)
                 files = [dest / f"{stage}.tsv" for stage in stages]
                 require(not stdout and set(dest.iterdir()) == set(files), c)
                 payload = [path.read_bytes() for path in files]
-            validate(c, payload, matched)
+            validate(c, payload, matched, unhinged)
             for stage, data in zip(stages, payload, strict=True):
-                require(data.startswith(HEADER) and data.endswith(b"\n"), c)
+                require(data.startswith(header) and data.endswith(b"\n"), c)
                 prefix = f"{c.profile}\t{c.trial}\t{stage}\t".encode()
                 for line in data.splitlines(keepends=True)[1:]:
                     forecasts.write(prefix + line)
@@ -157,6 +187,8 @@ def summarize(profile, trials, ref, costs):
     possible = {k for k, x in ref.items() if x["contender"]}
     print(profile, "reference order", sorted(ref, key=lambda k: ref[k]["rank"]))
     print(profile, "reference winner", winner, "2 SE contenders", sorted(possible))
+    if "unhinged_dps" in ref["0"]:
+        print(profile, "reference base", {k: ref["0"][k] for k in EXTRA})
     for series, times in costs.items():
         wall, cpu, rss = zip(*times)
         print(
@@ -180,11 +212,11 @@ def summarize(profile, trials, ref, costs):
         "confirmed counts",
         sizes,
         "mean candidate groups",
-        SCREEN * len(CONTROLS) + VERIFY * mean(sizes),
+        SCREEN * len(ref) + VERIFY * mean(sizes),
         "all candidates at confirmation budget",
-        VERIFY * len(CONTROLS),
+        VERIFY * len(ref),
         "reference groups",
-        REFERENCE * len(CONTROLS),
+        REFERENCE * len(ref),
     )
     for index, stage in enumerate(("screen", "verify")):
         dps, gains, errors = [], [], []
@@ -241,15 +273,16 @@ def summarize(profile, trials, ref, costs):
     return counts
 
 
-def load(folder, matched=False):
+def load(folder, matched=False, unhinged=False):
     forecasts, timings = paths(folder, matched)
+    header = UNHINGED_HEADER if unhinged else HEADER
     blocks = {}
     with forecasts.open("rb") as stream:
-        require(stream.readline() == PREFIX + HEADER, "forecast header")
+        require(stream.readline() == PREFIX + header, "forecast header")
         for line in stream:
             profile, trial, stage, row = line.split(b"\t", 3)
             key = (profile.decode(), trial.decode(), stage.decode())
-            blocks.setdefault(key, bytearray(HEADER)).extend(row)
+            blocks.setdefault(key, bytearray(header)).extend(row)
     expected = [
         (c.profile, c.trial, stage)
         for c in schedule(matched)
@@ -275,12 +308,12 @@ def load(folder, matched=False):
         require(
             hashes.setdefault((c.profile, c.seed), digest) == digest, ("workers", c)
         )
-        results[c.profile, c.trial] = validate(c, payload, matched)
+        results[c.profile, c.trial] = validate(c, payload, matched, unhinged)
     return results, costs
 
 
-def compare_full(folder, results, costs):
-    full, times = load(folder, matched=True)
+def compare_full(folder, results, costs, unhinged=False):
+    full, times = load(folder, matched=True, unhinged=unhinged)
     for profile in PROFILES:
         wins = 0
         for i in range(1, len(SEEDS) + 1):
@@ -311,8 +344,8 @@ def compare_full(folder, results, costs):
             )
 
 
-def check(folder):
-    results, costs = load(folder)
+def check(folder, unhinged=False):
+    results, costs = load(folder, unhinged=unhinged)
     total = []
     for profile in PROFILES:
         trials = [results[profile, str(i)] for i in range(1, len(SEEDS) + 1)]
@@ -329,7 +362,7 @@ def check(folder):
         "Trials share one reference per profile. The 2 SE bands describe sampling uncertainty only."
     )
     if any(path.exists() for path in paths(folder, True)):
-        compare_full(folder, results, costs)
+        compare_full(folder, results, costs, unhinged)
 
 
 if __name__ == "__main__":
@@ -338,9 +371,14 @@ if __name__ == "__main__":
     mode.add_argument("--run", type=Path, nargs=2, metavar=("BINARY", "NEW_DIR"))
     mode.add_argument("--match", type=Path, nargs=2, metavar=("BINARY", "EXISTING_DIR"))
     mode.add_argument("--check", type=Path, metavar="DIR")
+    parser.add_argument(
+        "--unhinged",
+        action="store_true",
+        help="use ten builds with Unhinged and Opportunist",
+    )
     args = parser.parse_args()
     if args.run:
-        run(*args.run)
+        run(*args.run, unhinged=args.unhinged)
     if args.match:
-        run(*args.match, matched=True)
-    check(args.check or (args.run or args.match)[1])
+        run(*args.match, matched=True, unhinged=args.unhinged)
+    check(args.check or (args.run or args.match)[1], unhinged=args.unhinged)
