@@ -1,0 +1,142 @@
+//! Level-90 Slayer controls. Preserve the equipped stats and both weapons.
+//! Omit unsupported talents explicitly, Omnium runes and item effects.
+use retail_formulas::{
+    armor::Armor,
+    fury::{
+        equipped::ItemStats,
+        rotation::{hybrid::Candidate, Grid, Resolution},
+        Fury,
+    },
+    loadout::from_profile,
+    stock::{self, Weapon},
+    SLOT_NAMES,
+};
+
+const OMIT: [u32; 14] = [
+    112224, 112267, 112271, 112275, 112284, 117383, 117406, 117407, 117417, 123770, 136074, 136076,
+    136449, 137472,
+];
+
+pub struct Profile {
+    pub included: Vec<u32>,
+    pub omitted: Vec<u32>,
+    pub omnium: Vec<u32>,
+    entries: Vec<(u32, u8)>,
+    build: Fury,
+    race: &'static str,
+    items: [ItemStats; 1],
+    full_plate: bool,
+    weapons: [&'static Weapon; 2],
+}
+
+impl Profile {
+    pub fn candidate(&self) -> Candidate<'_> {
+        Candidate {
+            build: &self.build,
+            race: self.race,
+            items: &self.items,
+            full_plate: self.full_plate,
+            weapons: self.weapons,
+            target: Armor::RAID_90.into(),
+            resolution: Resolution {
+                rage: Grid::Exact,
+                weapon_bins: 1,
+            },
+        }
+    }
+
+    /// Remove one active entry while keeping every other original rank.
+    pub fn without(&self, omit: u32) -> Self {
+        let mut entries = self.entries.clone();
+        let i = entries.iter().position(|&(id, _)| id == omit).unwrap();
+        entries.remove(i);
+        let mut included = self.included.clone();
+        included.retain(|&id| id != omit);
+        let mut omitted = self.omitted.clone();
+        omitted.push(omit);
+        omitted.sort_unstable();
+        Self {
+            included,
+            omitted,
+            omnium: self.omnium.clone(),
+            build: Fury::new(&entries).unwrap(),
+            entries,
+            ..*self
+        }
+    }
+}
+
+pub fn profile(index: usize) -> Profile {
+    let text = match index {
+        1 => include_str!("../../../fury-poc/inputs/MID1.simc"),
+        2 => include_str!("../../../fury-poc/inputs/MID2.simc"),
+        _ => panic!("expected MID profile 1 or 2"),
+    };
+    let field = |key: &str| {
+        text.lines()
+            .filter_map(|line| line.split_once('='))
+            .find(|&(name, _)| name == key)
+            .unwrap()
+            .1
+    };
+    assert_eq!(field("level"), "90");
+    assert_eq!(field("spec"), "fury");
+    let selected = from_profile(72, text).unwrap();
+    let mut entries = Vec::new();
+    let mut omitted = Vec::new();
+    let mut omnium = Vec::new();
+    for selection in selected.active {
+        let talent = selection.talent();
+        let id = talent.entry;
+        match talent.tree {
+            1..=3 if OMIT.contains(&id) => omitted.push(id),
+            1..=3 => entries.push((id, selection.rank())),
+            4 => assert_eq!(talent.hero, 60, "expected Slayer"),
+            6 => omnium.push(id),
+            _ => panic!("unexpected tree for entry {id}"),
+        }
+    }
+    omitted.sort_unstable();
+    omnium.sort_unstable();
+    assert_eq!(omitted, OMIT);
+    assert_eq!(entries.len(), 61);
+    assert_eq!(omnium.len(), if index == 1 { 0 } else { 5 });
+    let mut included: Vec<_> = entries.iter().map(|&(id, _)| id).collect();
+    included.sort_unstable();
+
+    let stock = stock::profile(field("warrior").trim_matches('"')).unwrap();
+    assert_eq!(stock.spec, 72);
+    let gear = stock.gear().unwrap();
+    assert_eq!(stock.items.len(), SLOT_NAMES.len());
+    for item in gear.items() {
+        assert_eq!(item.encoded, field(SLOT_NAMES[item.slot]), "stale gear");
+    }
+    let stats = gear.totals();
+    let ratings = gear.ratings();
+    let items = [ItemStats {
+        strength: stats[0].into(),
+        ratings: [
+            ratings.crit,
+            ratings.haste,
+            ratings.mastery,
+            ratings.versatility,
+        ],
+        armor: stats[36].into(),
+        bonus_armor: stats[37].into(),
+    }];
+    let full_plate = gear
+        .items()
+        .filter(|item| matches!(item.slot, 0 | 2 | 4..=9))
+        .all(|item| (item.class, item.subclass) == (4, 4));
+    Profile {
+        included,
+        omitted,
+        omnium,
+        build: Fury::new(&entries).unwrap(),
+        entries,
+        race: field("race"),
+        items,
+        full_plate,
+        weapons: [14usize, 15].map(|slot| stock.items[slot].weapon.as_ref().unwrap()),
+    }
+}
