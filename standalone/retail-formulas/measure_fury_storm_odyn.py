@@ -242,6 +242,7 @@ def supplemental(binary, folder, results):
 
 def check_supplemental(folder, results):
     cases = dict(diagnostics(results))
+    confirmations = {}
     pairs = {key: [] for key in cases}
     h = COLUMNS["samples"].replace(",odyn,", ",variant,")
     for key, row in records(folder, "controls", ["series", *h.split(",")]):
@@ -318,8 +319,11 @@ def check_supplemental(folder, results):
                 for r in (a, b)
             ]
             check_pair(key, {key: rows}, cases[key])
+            if series == "confirm":
+                confirmations[profile, hp] = rows
         print(*key, "gain / SE", b["gain_pct"], b["gain_se_pp"])
     require(seen == cases.keys(), "missing controls")
+    return confirmations
 
 
 def check(folder, supplement=None):
@@ -352,13 +356,19 @@ def check(folder, supplement=None):
     print(len(results), "processes verified")
     if supplement:
         supplemental(supplement, folder, results)
-    check_supplemental(folder, results)
+    confirmations = check_supplemental(folder, results)
+    # Replace the entire pair, including its baseline. Never mix a pilot
+    # or a lower-budget estimate into the independent retry.
+    for (series, profile, hp), pair in list(results.items()):
+        if series == "adaptive":
+            results["refined", profile, hp] = confirmations.get((profile, hp), pair)
 
     for series, reference in [
         ("coarse", "matrix"),
         ("control", "matrix"),
         ("fast", "independent"),
         ("adaptive", "independent"),
+        ("refined", "independent"),
     ]:
         dps = []
         gains = []
@@ -384,17 +394,36 @@ def check(folder, supplement=None):
             "gain diff pp mean/max",
             (mean(gains), max(gains)) if gains else "unavailable",
         )
-    ses = [
-        float(r[1]["gain_se_pp"]) for (s, _, _), r in results.items() if s == "adaptive"
-    ]
-    print(
-        "adaptive gain SE pp max",
-        max(ses),
-        "met 0.08 pp",
-        sum(se <= 0.08 for se in ses),
-        "of",
-        len(ses),
-    )
+    for mode in ("adaptive", "refined"):
+        ses = [
+            float(r[1]["gain_se_pp"]) for (s, _, _), r in results.items() if s == mode
+        ]
+        print(
+            mode,
+            "gain SE pp max",
+            max(ses),
+            "met 0.08 pp",
+            sum(se <= 0.08 for se in ses),
+            "of",
+            len(ses),
+        )
+    for mode in ("fast", "adaptive", "refined", "independent"):
+        include = ("adaptive", "confirm") if mode == "refined" else (mode,)
+        times = [
+            row
+            for name in ("measurements", "control-times")
+            for (s, _, _), row in records(folder, name, META)
+            if s in include
+        ]
+        print(
+            mode,
+            "wall s",
+            sum(float(r["wall_s"]) for r in times),
+            "cpu s",
+            sum(float(r["user_s"]) + float(r["sys_s"]) for r in times),
+            "peak MiB",
+            max(float(r["max_rss_kib"]) for r in times) / 1024,
+        )
 
 
 if __name__ == "__main__":
