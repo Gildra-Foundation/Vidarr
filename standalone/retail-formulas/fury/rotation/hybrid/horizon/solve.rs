@@ -1,3 +1,5 @@
+mod bounded;
+pub use bounded::{Comparison, Score};
 mod shortlist;
 use super::slayer::DirectBuff;
 use super::{

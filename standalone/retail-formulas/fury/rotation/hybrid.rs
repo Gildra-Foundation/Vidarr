@@ -12,7 +12,8 @@ mod rolling;
 mod wounds;
 pub use adaptive::{Precision, Refinement};
 pub use horizon::{
-    Assessment, Forecast, Horizon, Pull, Ranked, Screen, SlayerPoll, SlayerTiming, Standing,
+    Assessment, Comparison, Forecast, Horizon, Pull, Ranked, Score, Screen, SlayerPoll,
+    SlayerTiming, Standing,
 };
 pub use paired::Gain;
 

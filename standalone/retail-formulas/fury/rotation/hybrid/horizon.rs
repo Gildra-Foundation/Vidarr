@@ -17,7 +17,7 @@ mod solve;
 use delay::Delay;
 mod standings;
 pub use slayer::dynamic::{SlayerPoll, SlayerTiming};
-pub use solve::{Assessment, Forecast, Ranked, Screen};
+pub use solve::{Assessment, Comparison, Forecast, Ranked, Score, Screen};
 pub use standings::Standing;
 
 use super::{
