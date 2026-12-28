@@ -72,7 +72,7 @@ pub(crate) fn balance_hashed<S: Eq + Hash + Copy, E: From<Error>, const N: usize
 #[derive(Default)]
 pub(super) struct Rewards<const N: usize> {
     pub values: Vec<(f64, [f64; N])>,
-    known: HashMap<(u64, [u64; N]), u32, BuildHasherDefault<DefaultHasher>>,
+    pub(super) known: HashMap<(u64, [u64; N]), u32, BuildHasherDefault<DefaultHasher>>,
 }
 
 impl<const N: usize> Rewards<N> {

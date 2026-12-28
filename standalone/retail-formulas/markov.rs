@@ -8,6 +8,7 @@ pub mod rates;
 pub mod conditional;
 pub mod window;
 pub(crate) mod marked;
+pub(crate) mod feedback;
 
 pub struct Outcome<S, const N: usize> {
     pub next: S,
