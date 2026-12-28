@@ -53,10 +53,12 @@ STRIKES = {
 # inputs rejected by its guard from effects active only in a specific state.
 # The separate two-strike control accepts Wild Strikes, this model does not.
 COOLDOWN_LIMITS = (
-    "Без Slayer’s Dominance (117411) и Anger Management (134032). "
+    "Без Slayer’s Dominance (117411). С Anger Management (134032) только в списке Slayer. "
     "С Sudden Death (112301) только в списке Slayer"
 )
-COOLDOWN_SCOPE = "Восстановление 90 с, без глобального кулдауна. " + COOLDOWN_LIMITS
+COOLDOWN_SCOPE = (
+    "Базовое восстановление 90 с, без глобального кулдауна. " + COOLDOWN_LIMITS
+)
 COMMON = {
     **{entry: text for entry, text in CONTROL.items() if entry != 112224},
     112182: "При выборе стойки множитель урона автоатак",
@@ -95,10 +97,15 @@ COMMON = {
     134033: "Множитель силы атаки",
 }
 BERSERKER_SCOPE = (
-    "Только список Slayer с Recklessness (112281) без 117411 и 134032. "
+    "Только список Slayer с Recklessness (112281) без 117411. Совместим с Anger Management (134032). "
     "Нужны все предыдущие ступени узла 110412. Переполнение стаков не поддерживается"
 )
 SLAYER = {
+    134032: (
+        "Только список Slayer с Recklessness (112281) без Slayer’s Dominance (117411). "
+        "Сокращение кулдауна на 1 с за 20 потраченной ярости до возвратов, с учётом скидок. "
+        "Сокращение в anger_reduction_per_s, избыток вместе с задержкой активации в anger_excess_per_s"
+    ),
     137004: (
         "Rampage наносит на 10% больше урона. Через 1 мс после первого удара выдаёт стак "
         "Berserk на 8 с с отдельным сроком. Каждый стак повышает силу на 3%. "
@@ -199,7 +206,7 @@ THANE = {
     112285: (
         "На 20 с усиливает урон атак и автоатак на 20%. "
         "При наличии Lightning Strikes умножает шанс молнии на 1,3. "
-        "Восстановление 90 с, без глобального кулдауна. "
+        "Базовое восстановление 90 с, без глобального кулдауна. "
         "Без Slayer’s Dominance (117411), Sudden Death (112301) и Anger Management (134032)"
     ),
     117382: (
@@ -340,14 +347,8 @@ def action_rows(groups, spells, talents):
             key for key in lists if key in ("slayer", "thane") and action in CASTS
         ]
         selected = [r for r in bound if r["list"] in single]
-        # Neither instant cooldown can currently coexist with Sudden Death.
-        # Mark incompatible positive guards in this snapshot, independently
-        # of whether an earlier APL rule shadows the command.
-        blocked = [
-            r["line"]
-            for r in selected
-            if r["options"] == "if=buff.recklessness.up&buff.sudden_death.up"
-        ]
+        # Slayer now admits Recklessness and Sudden Death together.
+        # Keep the field for consumers of the older coverage audits.
         yield dict(
             action=action,
             name=name,
@@ -363,7 +364,7 @@ def action_rows(groups, spells, talents):
             priority_if_lines=sum(r["options"].startswith("if=") for r in bound),
             rotation_lists=" ".join(single),
             rotation_action_lines=" ".join(r["line"] for r in selected),
-            rotation_inactive_buff_lines=" ".join(blocked),
+            rotation_inactive_buff_lines="",
             rotation_reward=(
                 "weapon_dps" if action == "auto_attack" else CASTS.get(action, "")
             ),
@@ -403,7 +404,7 @@ def action_rows(groups, spells, talents):
                     "Фиксированное здоровье до 20% включительно, с Massacre до 35%, "
                     "с Sudden Death при любом здоровье. В модели Fury Sudden Death сохраняет "
                     "стоимость 20–40 ярости без Improved Execute. У Slayer учтён Executioner. "
-                    "Строка 52 требует несовместимых в модели Recklessness и Sudden Death. "
+                    "Строка 52 доступна при совместном действии Recklessness и Sudden Death в списке Slayer. "
                     "Строки 61 и 63 следуют за безусловной 60. Строка 99 требует недоступный Deep Wounds"
                 ),
             }.get(
@@ -418,7 +419,7 @@ def dps_evidence(entry):
         return "изменение в контроле двух атак"
     if entry in THANE_NEUTRAL:
         return "нейтрален по DPS в одноцелевом контроле Rust при указанных условиях"
-    if entry in {117402, 117404, 137004, 137003, 137002}:
+    if entry in {117402, 117404, 134032, 137004, 137003, 137002}:
         return "изменение DPS в одноцелевом контроле Rust со сверкой в SimC"
     if entry in THANE_DAMAGE:
         return "изменение DPS в одноцелевом контроле Rust"

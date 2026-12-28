@@ -135,16 +135,11 @@ class Inventory(unittest.TestCase):
         self.assertEqual(
             sum(len(r["rotation_action_lines"].split()) for r in priority), 36
         )
-        # 52 requires both Recklessness and Sudden Death. The individual
-        # buffs are supported but their joint state is not.
-        self.assertEqual(
-            {
-                a: r["rotation_inactive_buff_lines"]
-                for a, r in actions.items()
-                if r["rotation_inactive_buff_lines"]
-            },
-            {"execute": "52"},
+        # The Slayer guard on line 52 can now see both buffs.
+        self.assertFalse(
+            any(r["rotation_inactive_buff_lines"] for r in actions.values())
         )
+        self.assertIn("Строка 52 доступна", actions["execute"]["rotation_note"])
         self.assertEqual(
             actions["execute"]["rotation_action_lines"], "52 56 60 61 63 99 103"
         )
@@ -169,7 +164,20 @@ class Inventory(unittest.TestCase):
             self.assertFalse(row["rotation_reward"])
             for restricted in (117411, 112301, 134032):
                 self.assertIn(str(restricted), row["rotation_scope"])
-        self.assertFalse(by_entry[134032]["rotation_admission"])
+
+    def test_anger_management_requires_recklessness_on_slayer(self):
+        passive = next(r for r in self.talents if r["entry"] == 134032)
+        self.assertEqual(passive["spell"], 152278)
+        self.assertEqual(passive["rotation_admission"], "slayer")
+        self.assertFalse(passive["rotation_reward"])
+        for token in (
+            "112281",
+            "117411",
+            "anger_reduction_per_s",
+            "anger_excess_per_s",
+        ):
+            self.assertIn(token, passive["rotation_scope"])
+        self.assertIn("SimC", passive["dps_evidence"])
 
     def test_reckless_abandon_replacements_have_separate_rewards(self):
         passive = next(r for r in self.talents if r["entry"] == 119139)
@@ -318,8 +326,8 @@ class Inventory(unittest.TestCase):
 
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 65)
-        self.assertEqual(len({r["entry"] for r in admitted}), 56)
+        self.assertEqual(len(admitted), 66)
+        self.assertEqual(len({r["entry"] for r in admitted}), 57)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -450,7 +458,7 @@ fn main() {
                 .unwrap_err();
             let prerequisites: &[u32] = match (branch, id) {
                 (_, 119139) => &[112281],
-                (Branch::Slayer, 137004) => &[112281],
+                (Branch::Slayer, 134032 | 137004) => &[112281],
                 (Branch::Slayer, 137003) => &[112281, 137004],
                 (Branch::Slayer, 137002) => &[112281, 137004, 137003],
                 (Branch::Slayer, 117381 | 136075) => &[117411],
