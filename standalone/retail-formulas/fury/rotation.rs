@@ -129,7 +129,7 @@ impl Grid {
     }
 }
 
-#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Hash, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 struct State {
     sd: Age,
     weapon_phase: u8,
@@ -754,7 +754,7 @@ impl Fury {
             ww_delay,
             wrath: self.entry(112255).is_some(),
         };
-        let base = markov::rates::balance(State::default(), |s| model.row(s))?;
+        let base = markov::rates::balance_hashed(State::default(), |s| model.row(s))?;
         let (slayer_per_second, slayer_dps, residual, executioner) = if let Some(proc) = dominance {
             let stacks = execute
                 .map(|_| self.stack_terms(&stats, dps, critical))

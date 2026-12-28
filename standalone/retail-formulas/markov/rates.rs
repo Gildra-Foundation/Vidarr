@@ -3,7 +3,8 @@
 //! This is exact for additive rates, even if damage and duration both depend
 //! on the destination. There is no assumption of independence.
 use super::{iterative, Error, Outcome, TOL};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
+use std::hash::{BuildHasherDefault, DefaultHasher, Hash};
 
 #[derive(Debug)]
 pub struct Rates<const N: usize> {
@@ -50,9 +51,29 @@ pub struct Balance<S, const N: usize> {
 
 pub fn balance<S: Ord + Copy, E: From<Error>, const N: usize>(
     origin: S,
-    mut law: impl FnMut(S) -> Result<Vec<Outcome<S, N>>, E>,
+    law: impl FnMut(S) -> Result<Vec<Outcome<S, N>>, E>,
 ) -> Result<Balance<S, N>, E> {
-    let mut ids = BTreeMap::from([(origin, 0u32)]);
+    let mut ids = BTreeMap::new();
+    compile(origin, law, move |key, id| *ids.entry(key).or_insert(id))
+}
+
+/// Exact key equality and first-seen indices, with deterministic hashing.
+/// The index is never iterated. The order of floating point sums and the
+/// choice of the sparse solver's pivots are identical to the ordered map.
+pub(crate) fn balance_hashed<S: Eq + Hash + Copy, E: From<Error>, const N: usize>(
+    origin: S,
+    law: impl FnMut(S) -> Result<Vec<Outcome<S, N>>, E>,
+) -> Result<Balance<S, N>, E> {
+    let mut ids = HashMap::<S, u32, BuildHasherDefault<DefaultHasher>>::default();
+    compile(origin, law, move |key, id| *ids.entry(key).or_insert(id))
+}
+
+fn compile<S: Copy, E: From<Error>, const N: usize>(
+    origin: S,
+    mut law: impl FnMut(S) -> Result<Vec<Outcome<S, N>>, E>,
+    mut index: impl FnMut(S, u32) -> u32,
+) -> Result<Balance<S, N>, E> {
+    index(origin, 0);
     let mut states = vec![origin];
     let mut edges: Vec<(u32, u32, f64)> = Vec::new();
     let mut means = Vec::new();
@@ -80,10 +101,10 @@ pub fn balance<S: Ord + Copy, E: From<Error>, const N: usize>(
             for (r, value) in rewards.iter_mut().zip(edge.rewards) {
                 *r += p * value;
             }
-            let j = *ids.entry(edge.next).or_insert_with(|| {
+            let j = index(edge.next, states.len() as u32);
+            if j as usize == states.len() {
                 states.push(edge.next);
-                (states.len() - 1) as u32
-            });
+            }
             if let Some((_, _, mass)) = edges[first..].iter_mut().find(|e| e.1 == j) {
                 *mass += p;
             } else {
@@ -99,7 +120,7 @@ pub fn balance<S: Ord + Copy, E: From<Error>, const N: usize>(
         means.push((seconds, rewards));
     }
     let n = states.len();
-    drop(ids);
+    drop(index);
     let pi = iterative::solve_rows(n, &edges)?;
     let mut incoming = vec![Sum::default(); n];
     let transitions = edges.len();
@@ -148,6 +169,26 @@ pub fn balance<S: Ord + Copy, E: From<Error>, const N: usize>(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn index_choice_preserves_discovery_order_and_every_rate() {
+        let law = |i: u32| {
+            let next = |step, probability| Outcome {
+                next: (i + step) % 17,
+                probability,
+                seconds: 1. + f64::from(i),
+                rewards: [f64::from(step), f64::from(i)],
+            };
+            Ok::<_, Error>(vec![next(7, 0.125), next(1, 0.375), next(7, 0.5)])
+        };
+        let ordered = balance(6, law).unwrap();
+        let indexed = balance_hashed(6, law).unwrap();
+        assert_eq!(ordered.states, indexed.states);
+        assert_eq!(ordered.edges, indexed.edges);
+        assert_eq!(ordered.mass, indexed.mass);
+        assert_eq!(ordered.rates.per_second, indexed.rates.per_second);
+        assert_eq!(ordered.mean_seconds, indexed.mean_seconds);
+    }
+
     #[test]
     fn collapsing_equal_destinations_preserves_joint_rewards() {
         let law = |s: usize| {

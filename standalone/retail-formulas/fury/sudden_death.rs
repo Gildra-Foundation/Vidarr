@@ -187,7 +187,7 @@ impl SuddenDeath {
 /// Balance-system coordinates in unhasted milliseconds. Both ages are
 /// capped. The long tail starts after the buff has expired, even if an
 /// Execute has already consumed it. No proc rate is imported.
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
+#[derive(Hash, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
 pub(super) struct Age {
     pub stacks: u8,
     age: u16,

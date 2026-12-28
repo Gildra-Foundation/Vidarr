@@ -5,7 +5,7 @@ use crate::{spell, Error, Op, Stats, Value};
 
 /// One unit is 0.05 rage (a 0.1 auto-attack grant times 1.5 under Recklessness).
 /// Reject unsupported fractions rather than shifting a spend threshold.
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
+#[derive(Hash, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
 pub struct Rage(u16);
 
 impl Rage {
