@@ -183,3 +183,199 @@ impl SuddenDeath {
         Ok([outcome(false, 1. - p), outcome(p > 0., p)])
     }
 }
+
+/// Balance-system coordinates in unhasted milliseconds. Both ages are
+/// capped. The long tail starts after the buff has expired, even if an
+/// Execute has already consumed it. No proc rate is imported.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
+pub(super) struct Age {
+    pub stacks: u8,
+    age: u16,
+    gap: u16,
+}
+
+#[derive(Clone, Copy, Default)]
+pub(super) struct Branch {
+    pub probability: f64,
+    pub next: Age,
+    pub attempt: bool,
+    pub proc: bool,
+    pub consumed: bool,
+    pub active_seconds: f64,
+}
+
+/// Preserve the exact refractory period and short-gap probabilities. Beyond
+/// the aura lifetime replace the survival tail by a geometric distribution
+/// with the same conditional mean for regular GCD opportunities. This
+/// preserves the renewal rate under that schedule, not serial correlation
+/// at arbitrarily long lags. With idle intervals scale the projected hazard
+/// by the actual eligible gap. This is an approximation for irregular APLs.
+#[derive(Clone, Copy)]
+pub(super) struct Renewal {
+    law: SuddenDeath,
+    us_per_unit: f64,
+    age_cap: u16,
+    gap_cap: u16,
+    tail_per_ms: f64,
+}
+
+impl SuddenDeath {
+    pub(super) fn renewal(self, gcd: Ms, micros: u64) -> Result<Renewal, Error> {
+        let dt = micros as f64 / 1000.;
+        let unit = micros as f64 / gcd as f64;
+        let rate = self.rppm / 60_000.;
+        let lifetime = f64::from(self.duration_ms);
+        let gap = f64::from(GAP);
+        let first = (f64::from(self.icd_ms) / dt).ceil();
+        let cutoff = (lifetime / dt).ceil();
+        // In the supported haste range, BLP is inactive throughout
+        // the aura. The first accepted attempt spans the whole lockout.
+        if gcd == 0
+            || micros == 0
+            || dt > gap
+            || first >= cutoff
+            || lifetime * rate > 1.5
+            || !(rate > 0. && rate.is_finite())
+            || lifetime * 1000. / unit > f64::from(u16::MAX)
+        {
+            return Err(Error::Stats);
+        }
+        let start = (first * dt).min(gap) + (cutoff - first) * dt;
+        let mut survival = 1.;
+        let mut mean = 0.;
+        // The capped BLP law has finite support at normal Fury haste.
+        // Sum the constant-hazard remainder analytically if the cap binds.
+        let limit = (f64::from(BLP) / dt).ceil() as u32;
+        for i in 0..=limit {
+            let elapsed = (start + f64::from(i) * dt).min(f64::from(BLP));
+            let p = (dt * rate * (1. + 3. * (elapsed * rate - 1.5).max(0.))).min(1.);
+            if elapsed >= f64::from(BLP) || p == 1. {
+                mean += survival / p;
+                break;
+            }
+            mean += survival;
+            survival *= 1. - p;
+        }
+        Ok(Renewal {
+            law: self,
+            us_per_unit: unit,
+            age_cap: (lifetime * 1000. / unit).ceil() as u16,
+            gap_cap: (gap * 1000. / unit).ceil() as u16,
+            tail_per_ms: 1. / (dt * mean),
+        })
+    }
+}
+
+impl Renewal {
+    pub(super) fn row(
+        self,
+        s: Age,
+        action: Option<Action>,
+        delta: Ms,
+    ) -> Result<[Branch; 2], Error> {
+        let dt = u16::try_from(delta).map_err(|_| Error::Stats)?;
+        let age_ms = f64::from(s.age) * self.us_per_unit / 1000.;
+        let gap_ms = (f64::from(s.gap) * self.us_per_unit / 1000.).min(f64::from(GAP));
+        let attempt =
+            SuddenDeath::eligible(action) && age_ms >= f64::from(self.law.icd_ms) && gap_ms > 0.;
+        let hazard = if s.age >= self.age_cap {
+            self.tail_per_ms
+        } else {
+            self.law.rppm / 60_000.
+        };
+        let chance = if attempt {
+            (gap_ms * hazard).min(1.)
+        } else {
+            0.
+        };
+        let term = |proc: bool, probability: f64| {
+            let mut stacks = (s.stacks + u8::from(proc)).min(self.law.max_stacks);
+            let consumed = action == Some(Action::Execute) && stacks != 0;
+            stacks -= u8::from(consumed);
+            let age = (if proc { 0 } else { s.age })
+                .saturating_add(dt)
+                .min(self.age_cap);
+            let gap = (if attempt { 0 } else { s.gap })
+                .saturating_add(dt)
+                .min(self.gap_cap);
+            let remaining = f64::from(self.law.duration_ms) - if proc { 0. } else { age_ms };
+            let active_seconds = if stacks > 0 {
+                (remaining.max(0.) * 0.001).min(f64::from(dt) * self.us_per_unit / 1e6)
+            } else {
+                0.
+            };
+            Branch {
+                probability,
+                proc,
+                attempt,
+                consumed,
+                active_seconds,
+                next: Age {
+                    stacks: if age >= self.age_cap { 0 } else { stacks },
+                    age,
+                    gap,
+                },
+            }
+        };
+        Ok([term(false, 1. - chance), term(true, chance)])
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::markov::{self, Outcome};
+    #[test]
+    fn condensed_tail_preserves_regular_attempt_rate_and_non_consumed_uptime() {
+        let f = Fury::new(&[(112301, 1)]).unwrap();
+        for dt in [1500, 1250, 1200, 1000, 900] {
+            let haste = dt as f64 / 1500.;
+            let law = f.sudden_death_with_haste(haste, haste).unwrap();
+            let compact = law.renewal(1500, dt * 1000).unwrap();
+            let action = Some(Action::Whirlwind);
+            let seconds = dt as f64 / 1000.;
+            let exact = markov::stationary(SuddenDeathState::default(), |s| {
+                law.outcomes(s, action, dt)
+                    .unwrap()
+                    .into_iter()
+                    .map(|o| {
+                        let active = if o.proc {
+                            seconds
+                        } else {
+                            seconds.min(f64::from(s.remaining_ms) * 0.001)
+                        };
+                        Outcome {
+                            next: o.next,
+                            probability: o.probability,
+                            seconds,
+                            rewards: [o.proc as u8 as f64, o.attempt as u8 as f64, active],
+                        }
+                    })
+                    .collect()
+            })
+            .unwrap();
+            let reduced = markov::stationary(Age::default(), |s| {
+                compact
+                    .row(s, action, 1500)
+                    .unwrap()
+                    .into_iter()
+                    .map(|o| Outcome {
+                        next: o.next,
+                        probability: o.probability,
+                        seconds,
+                        rewards: [
+                            o.proc as u8 as f64,
+                            o.attempt as u8 as f64,
+                            o.active_seconds,
+                        ],
+                    })
+                    .collect()
+            })
+            .unwrap();
+            for (a, b) in exact.rates.into_iter().zip(reduced.rates) {
+                assert!((a - b).abs() < 1e-10, "{a} {b} {dt}");
+            }
+            assert!(reduced.probabilities.len() < exact.probabilities.len());
+        }
+    }
+}
