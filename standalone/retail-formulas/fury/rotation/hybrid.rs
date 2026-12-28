@@ -269,6 +269,19 @@ impl Groups {
     }
 }
 
+/// Borrowed inputs for one phase. Candidates can differ in their build,
+/// equipped items, weapons and phase resolution.
+#[derive(Clone, Copy)]
+pub struct Candidate<'a> {
+    pub build: &'a Fury,
+    pub race: &'a str,
+    pub items: &'a [ItemStats],
+    pub full_plate: bool,
+    pub weapons: [&'a Weapon; 2],
+    pub target: Target,
+    pub resolution: Resolution,
+}
+
 /// A validated, immutable Mountain Thane phase. Reuse it across
 /// independent batches and repeated estimates at different budgets.
 pub struct Storm {
@@ -467,6 +480,33 @@ impl Storm {
         total[0] += extra[3] + extra[9];
         total[IMMEDIATE..ACTIVATION].copy_from_slice(&extra);
         Ok((total, time, steps))
+    }
+
+    /// Compile a shortlist in input order. The preparation pool joins
+    /// before sampling starts, so the two stages share one CPU budget.
+    pub fn prepare_many(
+        candidates: &[Candidate<'_>],
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
+        let limit = std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?;
+        let mut models = Vec::with_capacity(candidates.len());
+        markov::parallel::ordered(
+            candidates.len(),
+            limit,
+            |i| {
+                let c = candidates[i];
+                c.build.prepare_hybrid_storm(
+                    c.race,
+                    c.items,
+                    c.full_plate,
+                    c.weapons,
+                    c.target,
+                    c.resolution,
+                )
+            },
+            |_, model| models.push(model),
+        )?;
+        Ok(models)
     }
 
     /// The caller sets one thread limit for all candidates. Group IDs

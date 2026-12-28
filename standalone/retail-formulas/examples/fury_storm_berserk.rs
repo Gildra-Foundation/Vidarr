@@ -10,7 +10,7 @@ use retail_formulas::{
         analytical::Failure,
         priority::Branch,
         rotation::{
-            hybrid::{Budget, Precision, Storm},
+            hybrid::{Budget, Candidate, Precision, Storm},
             Grid, Resolution, Target,
         },
         Fury,
@@ -194,11 +194,16 @@ fn main() {
                     weapon_bins: bins,
                 }
             };
-            let models = variants.each_ref().map(|build| {
-                build
-                    .prepare_hybrid_storm("blood_elf", &gear, true, weapons, target, resolution)
-                    .unwrap()
+            let candidates = variants.each_ref().map(|build| Candidate {
+                build,
+                race: "blood_elf",
+                items: &gear,
+                full_plate: true,
+                weapons,
+                target,
+                resolution,
             });
+            let models = Storm::prepare_many(&candidates, workers).unwrap();
             let pilot = Budget {
                 seed,
                 batches,
@@ -245,6 +250,36 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn parallel_preparation_preserves_rank_order_and_reports_invalid_inputs() {
+        let variants = builds("extended");
+        let mut candidates = variants.each_ref().map(|build| Candidate {
+            build,
+            race: "blood_elf",
+            items: &GEAR,
+            full_plate: true,
+            weapons: [&MAIN, &OFF],
+            target: Armor::RAID_81.into(),
+            resolution: Grid::Five.into(),
+        });
+        let budget = Budget {
+            seed: 3199,
+            batches: 2,
+            warmup: 1,
+            cycles: 1,
+        };
+        let single = Storm::prepare_many(&candidates, 1).unwrap();
+        let parallel = Storm::prepare_many(&candidates, 4).unwrap();
+        assert_eq!(
+            Storm::compare(&single, budget, 1).unwrap(),
+            Storm::compare(&parallel, budget, 4).unwrap()
+        );
+        assert!(Storm::prepare_many(&candidates, 0).is_err());
+        candidates[2].target.health_pct = 0.;
+        let error = Storm::prepare_many(&candidates, 1).err().unwrap();
+        assert_eq!(Storm::prepare_many(&candidates, 4).err(), Some(error));
+    }
+
     #[test]
     fn only_the_last_point_changes_the_manual_grant_and_duration() {
         for profile in ["lattice", "compact", "proc", "extended"] {
