@@ -148,17 +148,18 @@ class Inventory(unittest.TestCase):
 
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 43)
-        self.assertEqual(len({r["entry"] for r in admitted}), 35)
+        self.assertEqual(len(admitted), 44)
+        self.assertEqual(len({r["entry"] for r in admitted}), 36)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
-        # Live 18428cd trait_data.inc, entries 112301, 117381, 136075.
+        # Live 18428cd trait_data.inc and sc_warrior.cpp:2427–2434.
         # These effects change availability or damage of an existing
         # action and never add another damage source.
         for entry, spell, branch in (
             (112301, 29725, "slayer thane"),
             (117381, 444771, "slayer"),
+            (117385, 444769, "slayer"),
             (136075, 1270718, "slayer"),
         ):
             row = by_entry[entry]
@@ -166,6 +167,9 @@ class Inventory(unittest.TestCase):
             self.assertFalse(row["rotation_reward"])
             if branch == "slayer":
                 self.assertIn("117411", row["rotation_scope"])
+        self.assertIn("112301", by_entry[117385]["rotation_scope"])
+        for missing in (112284, 117406):  # Bladestorm and Reap the Storm
+            self.assertFalse(by_entry[missing]["rotation_admission"])
         self.assertEqual(by_entry[117411]["rotation_reward"], "slayer_dps")
         self.assertEqual(by_entry[117400]["rotation_reward"], "lightning_dps")
         self.assertEqual(by_entry[117389]["rotation_admission"], "thane")
@@ -256,16 +260,20 @@ fn main() {
             let check = |selected: &[(u32, u8)]| Fury::new(selected).unwrap()
                 .rotation(branch, "pandaren", &[gear], true, [&weapon, &weapon], Armor::RAID_90, Grid::Five)
                 .unwrap_err();
-            let prerequisite = match (branch, id) {
-                (Branch::Slayer, 117381 | 136075) => Some(117411),
-                (Branch::Thane, 117389 | 117413 | 118834) => Some(117400),
-                _ => None,
+            let prerequisites: &[u32] = match (branch, id) {
+                (Branch::Slayer, 117381 | 136075) => &[117411],
+                (Branch::Slayer, 117385) => &[117411, 112301],
+                (Branch::Thane, 117389 | 117413 | 118834) => &[117400],
+                _ => &[],
             };
             let mut selected = vec![(id, rank)];
-            if let Some(required) = prerequisite {
+            selected.extend(prerequisites.iter().map(|&entry| (entry, 1)));
+            // Omit each prerequisite separately, keeping all others.
+            for (j, required) in prerequisites.iter().enumerate() {
+                let omitted = selected.remove(j + 1);
                 assert_eq!(check(&selected), Failure::UnsupportedTalent(id),
                            "{branch:?} {id}/{rank} without {required}");
-                selected.push((required, 1));
+                selected.insert(j + 1, omitted);
             }
             let expected = if v[3+i] == 1 { Failure::Formula(Error::Entry) }
                            else { Failure::UnsupportedTalent(id) };
