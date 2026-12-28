@@ -35,6 +35,11 @@ BLADE_FIELDS = (
         "bolt_casts locked_seconds demise_stacks_spent overwhelmed_seconds blade_cdr_seconds work"
     ).split()
 )
+CONTACT_FIELDS = (
+    BLADE_FIELDS[:-1]
+    + "unhinged_dps unhinged_bt unhinged_bb unhinged_crits unhinged_rage work".split()
+)
+CONTACTS = {117406, 123770, 136074}
 META = ["file", "repeat", "workers", *PARAMS, "sha256"]
 
 
@@ -57,7 +62,15 @@ class Case(NamedTuple):
         return self.profile, self.mode, self.duration_us, self.budget, self.seed
 
 
-def cases():
+def cases(unhinged=False):
+    if unhinged:
+        # Long rankings are measured separately with fury_slayer_verify.
+        for p in PROFILES:
+            for i in range(1, REPEATS + 1):
+                yield Case(p, "exact", "exact", SHORT_US, CAP, 0, repeat=i)
+                yield Case(p, "short", "fixed", SHORT_US, SHORT, 48017, repeat=i)
+            yield Case(p, "cap", "exact", LONG_US, CAP, 0)
+        return
     # Reserve distinct blocks of the Rust stream for each sampled series.
     require(SHORT + FAST + REFERENCE <= 1 << 32 and REFERENCE > FAST, "budgets")
     fast = following_seed(SEED, SHORT)
@@ -78,16 +91,18 @@ def archive(data):
     return data.replace(b"\t\n", b'\t""\n')
 
 
-def run(binary, folder, blade=False):
+def run(binary, folder, blade=False, unhinged=False):
     binary = binary.resolve(strict=True)
     folder.mkdir(parents=True, exist_ok=False)
     frozen = {}
     with (folder / "measurements.csv").open("x", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(META)
-        for c in cases():
+        for c in cases(unhinged):
             command = [binary, *map(str, (*c.args, c.workers))]
-            if blade:
+            if unhinged:
+                command.append("unhinged")
+            elif blade:
                 command.append("blade")
             data, perf = measure(command)
             data = archive(data)
@@ -149,9 +164,9 @@ def blade_metrics(c, x, omit):
         require(5 * ticks - tol <= x["bladestorm_rage"] <= 7.5 * ticks + tol, label)
 
 
-def metrics(c, row, omit, base, blade=False):
+def metrics(c, row, omit, base, blade=False, unhinged=False):
     label = c.file, omit
-    fields = BLADE_FIELDS if blade else FIELDS
+    fields = CONTACT_FIELDS if unhinged else BLADE_FIELDS if blade else FIELDS
     x = {k: float(row[k]) for k in fields[12:]}
     for k, v in x.items():
         require(isfinite(v) and (v >= 0 or k == "gain_pct"), (label, k))
@@ -185,6 +200,14 @@ def metrics(c, row, omit, base, blade=False):
             for k in x.keys() - changed:
                 require(isclose(base[k], x[k], abs_tol=tol), (label, k))
         parts += ("bladestorm_dps", "bolt_dps")
+    if unhinged:
+        # Both extra hits on this specific six-second opening land
+        # under Reckless Abandon. No other blood attack occurs.
+        require(isclose(x["unhinged_bb"], 2.0) and x["unhinged_bt"] == 0, label)
+        require(0 < x["unhinged_crits"] <= 2 and x["unhinged_rage"] > 0, label)
+        require(isclose(x["unhinged_crits"], x["gushing_applications"]), label)
+        require(x["unhinged_dps"] > 0 and isclose(x["bladestorm_ticks"], 5.0), label)
+        parts += ("unhinged_dps",)
     require(sum(x[k] for k in parts) <= dps * (1 + tol), label)
     require(x["final_interval_damage"] <= seconds * dps * (1 + tol), label)
     require(
@@ -196,6 +219,8 @@ def metrics(c, row, omit, base, blade=False):
     # Each Gushing Wound comes from Bloodthirst/Bloodbath and each Rend
     # from Whirlwind. Neither overlaps the counted casts above on this list.
     applications = x["gushing_applications"] + x["rend_applications"]
+    if unhinged:
+        applications -= x["unhinged_crits"]
     require(
         x["decisions"] + tol >= max(1, casts + applications, x["slayer_hits"]), label
     )
@@ -229,8 +254,8 @@ def metrics(c, row, omit, base, blade=False):
     return x
 
 
-def validate(c, data, builds, blade=False):
-    fields = BLADE_FIELDS if blade else FIELDS
+def validate(c, data, builds, blade=False, unhinged=False):
+    fields = CONTACT_FIELDS if unhinged else BLADE_FIELDS if blade else FIELDS
     controls = BLADE_OMIT if blade else OMIT
     reader = csv.DictReader(data.decode().splitlines(), delimiter="\t")
     require(reader.fieldnames == fields, c.file)
@@ -240,7 +265,12 @@ def validate(c, data, builds, blade=False):
         label = c.file, omit
         require(None not in row and None not in row.values(), label)
         removed = ids(str(omit)) if omit else set()
-        expected = (*c.args, delay, omit, (67 if blade else 63) - len(removed))
+        expected = (
+            *c.args,
+            delay,
+            omit,
+            (70 if unhinged else 67 if blade else 63) - len(removed),
+        )
         require(tuple(row.values())[:8] == tuple(map(str, expected)), label)
         active, excluded, runes = (ids(row[k]) for k in fields[8:11])
         require(
@@ -252,7 +282,11 @@ def validate(c, data, builds, blade=False):
         active.update(removed)
         excluded.difference_update(removed)
         if blade:
-            require(BLADE_REQUIRED <= active and excluded == BLADE_EXCLUDED, label)
+            extra = CONTACTS if unhinged else set()
+            require(
+                BLADE_REQUIRED | extra <= active and excluded == BLADE_EXCLUDED - extra,
+                label,
+            )
         build = active, excluded, runes
         require(builds.setdefault(c.profile, build) == build, label)
         if c.series == "cap":
@@ -263,7 +297,7 @@ def validate(c, data, builds, blade=False):
             )
         else:
             require(row["status"] == "ok", label)
-            rows[omit] = metrics(c, row, omit, rows.get(0), blade)
+            rows[omit] = metrics(c, row, omit, rows.get(0), blade, unhinged)
     return rows
 
 
@@ -302,6 +336,9 @@ def summarize(results, costs):
             "long exact TooManyStates",
             CAP,
         )
+        if (p, "fast") not in results:
+            require(z <= 4 and isclose(exact["unhinged_dps"], short["unhinged_dps"]), p)
+            continue
         fast, ref = (results[p, s] for s in ("fast", "reference"))
         print(
             p,
@@ -333,8 +370,9 @@ def summarize(results, costs):
     print("Maximum short disagreement in SE units", max(short_errors))
 
 
-def check(folder, blade=False):
-    schedule = list(cases())
+def check(folder, blade=False, unhinged=False):
+    blade = blade or unhinged
+    schedule = list(cases(unhinged))
     require(
         {p.name for p in folder.glob("*.tsv")} == {c.file for c in schedule}, "coverage"
     )
@@ -357,7 +395,7 @@ def check(folder, blade=False):
         require(sha256(data).hexdigest() == timing["sha256"], c)
         key = c.profile, c.series
         if key not in results:
-            results[key] = validate(c, data, builds, blade)
+            results[key] = validate(c, data, builds, blade, unhinged)
     if blade:
         # Both supplied MID inputs encode the same talents, but differ in
         # gear and Omnium runes. Compare the restored base after every omission.
@@ -405,7 +443,13 @@ if __name__ == "__main__":
     action.add_argument("--run", type=Path, metavar="NEW_DIR")
     action.add_argument("--check", type=Path, metavar="DIR")
     action.add_argument("--compare", nargs=2, type=Path, metavar=("SEPARATE", "SHARED"))
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--unhinged",
+        action="store_true",
+        help="compare six-second 70-entry forecasts and test the long exact cap",
+    )
+    mode.add_argument(
         "--blade", action="store_true", help="use the 67-entry MID Bladestorm controls"
     )
     target = Path(
@@ -416,8 +460,10 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     if args.run:
-        run(args.binary, args.run, args.blade)
+        run(args.binary, args.run, args.blade, args.unhinged)
     if args.compare:
+        if args.unhinged:
+            parser.error("--compare expects long charge series")
         compare(*args.compare, blade=args.blade)
     else:
-        check(args.run or args.check, args.blade)
+        check(args.run or args.check, args.blade, args.unhinged)
