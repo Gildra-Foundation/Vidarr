@@ -195,6 +195,21 @@ class Slayer(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA256"):
             slayer.audit(self.folder, True)
 
+    def test_extended_control_keeps_both_frozen_predictions(self):
+        self.bundle(False)
+        source = read(self.folder / slayer.REFERENCE)
+        ref = self.folder.parent / "extended.csv"
+        write(ref, [dict(r, n=1800) for r in source])
+        self.assertEqual(
+            slayer.audit_reference(self.folder, False, ref, 1800),
+            slayer.audit(self.folder)[1],
+        )
+        with self.assertRaises(ValueError):
+            slayer.audit_reference(self.folder, False, ref, 300)
+        write(ref, [dict(r, n=1800, prediction_sha256="wrong") for r in source])
+        with self.assertRaises(ValueError):
+            slayer.audit_reference(self.folder, False, ref, 1800)
+
     def test_rehashed_reference_changes(self):
         self.bundle(False)
         report = slayer.audit(self.folder)

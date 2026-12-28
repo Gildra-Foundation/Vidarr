@@ -130,19 +130,19 @@ def predictions(folder, demise):
     return frozen
 
 
-def compare(folder, binary, demise):
+def compare(folder, binary, demise, *, iterations=300):
     frozen = predictions(folder, demise)
     base.verify_binary(binary)
     for (health, profile), row in frozen.items():
         text = actor(profile, health, demise)
-        report = base.native(binary, text, 300, 1200)
+        report = base.native(binary, text, iterations, 1200)
         obs = sudden.reference(
-            report, profile, "slayer", 300, 1200, control(health, demise)
+            report, profile, "slayer", iterations, 1200, control(health, demise)
         )
         yield dict(
             **row,
             **obs,
-            n=300,
+            n=iterations,
             seconds=1200,
             seed=base.SEED,
             actor_sha256=sha256(text.encode()).hexdigest(),
@@ -203,6 +203,11 @@ def observed(row, health, demise, label):
 def audit(folder, demise=False):
     files = [folder / f"slayer-{h}.csv" for h in HEALTH]
     records = manifest(folder, files, REFERENCE)
+    return records, audit_reference(folder, demise, folder / REFERENCE, 300)
+
+
+def audit_reference(folder, demise, reference, iterations):
+    # A larger external sample must still match the original Rust forecasts.
     frozen = predictions(folder, demise)
     fields = (
         set(next(iter(frozen.values())))
@@ -210,7 +215,7 @@ def audit(folder, demise=False):
         | {"actor_sha256", "n", "seconds", "seed", "error_pct"}
     )
     cases = {}
-    for row in rows((folder / REFERENCE).read_bytes(), REFERENCE, fields):
+    for row in rows(reference.read_bytes(), reference.name, fields):
         health, profile = int(row["health_pct"]), row["profile"]
         key = health, profile
         label = f"{health}% {profile}"
@@ -221,7 +226,7 @@ def audit(folder, demise=False):
         )
         base.check(
             row,
-            n="300",
+            n=str(iterations),
             seconds="1200",
             seed=str(base.SEED),
             actor_sha256=sha256(actor(profile, health, demise).encode()).hexdigest(),
@@ -242,7 +247,7 @@ def audit(folder, demise=False):
             },
         )
     require(cases.keys() == frozen.keys(), "missing references")
-    return records, cases
+    return cases
 
 
 def write(stream, records):
