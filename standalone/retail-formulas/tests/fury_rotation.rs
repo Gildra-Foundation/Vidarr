@@ -261,8 +261,10 @@ fn thane_procs_are_counted_once_and_bypass_physical_armor() {
 }
 
 #[test]
-fn thane_passives_require_lightning_strikes_and_preserve_both_choice_nodes() {
-    for id in [117405, 136069, 117397, 117414, 117395, 118836, 118835] {
+fn thane_talents_require_lightning_strikes_and_preserve_both_choice_nodes() {
+    for id in [
+        117404, 117405, 136069, 117397, 117414, 117395, 118836, 118835,
+    ] {
         for branch in [Branch::Thane, Branch::Slayer] {
             let extra = if branch == Branch::Thane {
                 vec![(id, 1)]
@@ -688,4 +690,84 @@ fn snap_grants_a_charge_with_zero_activation_rage_and_does_not_reset_clap() {
     assert!(r.blast_lightning_per_second < 1.3 * 0.325 * r.blast_per_second);
     // 6s shared cooldown at 25% haste.
     assert!(r.clap_per_second + r.blast_per_second <= 1.25 / 6.);
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "Burst of Power and simultaneous Lightning Strikes"
+)]
+fn power_counts_each_pair_once_and_resets_the_consuming_strike() {
+    let mut entries = vec![
+        (112205, 1),
+        (117400, 1),
+        (117413, 1),
+        (117382, 1),
+        (117394, 1),
+    ];
+    let base = calc(Branch::Thane, Grid::Five, &entries, Armor::RAID_90).unwrap();
+    assert_eq!(base.power.procs_per_second, 0.);
+    entries.push((117404, 1));
+    let r = calc(Branch::Thane, Grid::Five, &entries, Armor::RAID_90).unwrap();
+    let power = r.power;
+    let double = 0.25 * r.blast_per_second;
+    let single = r.lightning_per_second - 2. * double;
+    close(
+        power.procs_per_second,
+        single * 0.15 + double * (1. - 0.85_f64.powi(2)),
+    );
+    close(
+        2. * power.procs_per_second,
+        power.consumed_per_second + power.wasted_per_second + power.expired_per_second,
+    );
+    close(power.rage_per_second, 2. * power.consumed_per_second);
+    close(r.generated + r.refunded, r.spent + r.wasted);
+    assert!(power.wasted_per_second > 0. && power.uptime > 0. && power.uptime < 1.);
+    assert!(r.bloodthirst_per_second > base.bloodthirst_per_second);
+    assert!(
+        r.bloodthirst_dps / r.bloodthirst_per_second
+            > base.bloodthirst_dps / base.bloodthirst_per_second
+    );
+    assert!(r.residual < 1e-10);
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "Recklessness with a shared Bloodbath cooldown"
+)]
+fn power_consumption_crosses_the_reckless_abandon_boundary() {
+    // A small build with ordinary bolts on Raging Blow and Crushing Blow.
+    // The dot must account for every Bloodbath, including cooldown resets.
+    let entries = [112261, 112265, 112277, 117400, 117404, 112281, 119139].map(|id| (id, 1));
+    let weapon = Weapon {
+        min: 300.,
+        max: 420.,
+        speed: 3.6,
+        dps: 100.,
+    };
+    let r = Fury::new(&entries)
+        .unwrap()
+        .rotation(
+            Branch::Thane,
+            "pandaren",
+            &[ItemStats {
+                strength: 1300.,
+                ..Default::default()
+            }],
+            false,
+            [&weapon, &weapon],
+            Armor::RAID_90,
+            Grid::Five,
+        )
+        .unwrap();
+    let p = r.power;
+    assert!(p.consumed_per_second > 0.);
+    assert!(
+        p.rage_per_second > 2. * p.consumed_per_second
+            && p.rage_per_second < 3. * p.consumed_per_second
+    );
+    close(p.procs_per_second, 0.15 * r.lightning_per_second);
+    close(r.generated + r.refunded, r.spent + r.wasted);
+    close(r.bloodbath_ticks_per_second, 2. * r.bloodbath_per_second);
 }

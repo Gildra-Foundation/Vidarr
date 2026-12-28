@@ -4,6 +4,7 @@
 //! waste. No encounter duration, event queue or sampled action sequence.
 mod blast;
 mod bleed;
+mod power;
 mod projection;
 mod stacks;
 mod storm;
@@ -13,6 +14,7 @@ mod windows;
 use super::{
     analytical::{Failure, StrikeTerms},
     auto_attacks::Active,
+    burst::BurstOfPower,
     dominance::Dominance,
     equipped::ItemStats,
     execute::{Execute, ExecuteState},
@@ -34,6 +36,7 @@ use crate::{
     stock::Weapon,
     Error, Ms,
 };
+pub use power::PowerRates;
 pub use variants::{ThaneBonuses, ThaneDamage};
 
 /// A single, stationary target phase. The shorthand Armor input
@@ -54,6 +57,7 @@ impl From<Armor> for Target {
 
 #[derive(Clone, Debug)]
 pub struct RotationRates {
+    pub power: PowerRates,
     /// Stored base rows. A conditional proc may add channels to each row.
     pub states: usize,
     pub transitions: usize,
@@ -178,6 +182,7 @@ impl Grid {
 struct State {
     sd: Age,
     blast: stacks::Stacks,
+    power: stacks::Stacks,
     // Number of credited extensions in the active manual window.
     extensions: u8,
     storm: storm::Reserve,
@@ -193,6 +198,7 @@ struct State {
 }
 
 struct Model {
+    power: Option<BurstOfPower>,
     fold_blast_age: bool,
     bleed: Option<super::bloodbath::Bleed>,
     replaced: bool,
@@ -288,6 +294,12 @@ enum Reward {
     ConductiveDps,
     ExtraBoltDps,
     ConductiveExtraBoltDps,
+    PowerGrants,
+    PowerConsumed,
+    PowerWasted,
+    PowerExpired,
+    PowerUptime,
+    PowerRage,
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
@@ -768,7 +780,13 @@ impl Model {
             };
         let charges = self.charges(s, action, delta)?;
         let seconds = micros as f64 / 1e6;
-        let bt = if matches!(action, Some(Action::Bloodthirst | Action::Bloodbath)) {
+        let strike = matches!(action, Some(Action::Bloodthirst | Action::Bloodbath));
+        // A grant never resets a running cooldown. Consumption resets
+        // the shared cooldown after the empowered hit resolves.
+        let consume = self.power.filter(|_| strike && s.power.count != 0);
+        let bt = if consume.is_some() {
+            0
+        } else if strike {
             3 * t.gcd_ms
         } else {
             s.bt
@@ -795,11 +813,25 @@ impl Model {
         let mut row = Vec::with_capacity(16);
         let q = self.lightning[usize::from(s.enrage > 0)].avatar_chance;
         let effects = self.effects(s, action, expiry)?;
-        for (effect, procs) in effects
+        for (mut effect, procs) in effects
             .into_iter()
             .filter(|e| e.probability != 0.)
             .flat_map(|effect| storm::split(effect, q))
         {
+            if let Some(bonus) = consume {
+                effect.damage *= bonus.direct_multiplier;
+                effect.bonus_gain = bonus.bonus_rage;
+            }
+            // Power and Avatar share the same bolt count. Splitting
+            // their probabilities before resolving the bolts is invalid.
+            let power = power::branches(
+                self.power,
+                s.power,
+                consume.is_some(),
+                effect.bolts,
+                delta,
+                |ms| self.elapsed(ms),
+            )?;
             // Lightning schedules a zero-time background activation. All
             // parent and bolt rewards above use the original Avatar state.
             let (during, clap) = if procs > 0 {
@@ -883,6 +915,8 @@ impl Model {
                 rewards[Reward::ExecuteSpend as usize] = spend.points();
             }
             rewards[Reward::Refunded as usize] = effect.returned.points();
+            rewards[Reward::PowerConsumed as usize] = f64::from(consume.is_some());
+            rewards[Reward::PowerRage as usize] = consume.map_or(0., |b| b.bonus_rage.points());
             for (incoming, p, weapon_phase) in law {
                 if p == 0. {
                     continue;
@@ -921,39 +955,44 @@ impl Model {
                             rewards[Reward::BlastWasted as usize] = f64::from(b.wasted);
                             rewards[Reward::BlastExpired as usize] = f64::from(b.expired);
                             rewards[Reward::BlastUptime as usize] = b.seconds;
-                            row.push(Outcome {
-                                next: State {
-                                    sd: outcome.next,
-                                    blast: b.next,
-                                    extensions,
-                                    storm: reserve,
-                                    weapon_phase,
-                                    rage,
-                                    bt: bt.saturating_sub(delta),
-                                    clap,
-                                    // Above the health threshold, once the last
-                                    // stack is gone the cooldown is unobservable:
-                                    // any new stack resets it before use.
-                                    execute: if outcome.proc
-                                        || demise_delay.is_some()
-                                        || (!self.execute_health && outcome.next.stacks == 0)
-                                    {
-                                        0
-                                    } else {
-                                        execute.saturating_sub(delta)
+                            for power in power.iter().filter(|x| x.probability > 0.) {
+                                power.write(&mut rewards);
+                                row.push(Outcome {
+                                    next: State {
+                                        power: power.next,
+                                        sd: outcome.next,
+                                        blast: b.next,
+                                        extensions,
+                                        storm: reserve,
+                                        weapon_phase,
+                                        rage,
+                                        bt: bt.saturating_sub(delta),
+                                        clap,
+                                        // Above the health threshold, once the last
+                                        // stack is gone the cooldown is unobservable:
+                                        // any new stack resets it before use.
+                                        execute: if outcome.proc
+                                            || demise_delay.is_some()
+                                            || (!self.execute_health && outcome.next.stacks == 0)
+                                        {
+                                            0
+                                        } else {
+                                            execute.saturating_sub(delta)
+                                        },
+                                        debt: effect.debt.saturating_sub(delta),
+                                        enrage: effect.enrage.saturating_sub(micros),
+                                        hack: effect.hack.saturating_sub(micros),
                                     },
-                                    debt: effect.debt.saturating_sub(delta),
-                                    enrage: effect.enrage.saturating_sub(micros),
-                                    hack: effect.hack.saturating_sub(micros),
-                                },
-                                probability: effect.probability
-                                    * p
-                                    * w
-                                    * outcome.probability
-                                    * b.probability,
-                                seconds,
-                                rewards,
-                            });
+                                    probability: effect.probability
+                                        * p
+                                        * w
+                                        * outcome.probability
+                                        * b.probability
+                                        * power.probability,
+                                    seconds,
+                                    rewards,
+                                });
+                            }
                         }
                     }
                 }
@@ -1055,6 +1094,7 @@ impl Fury {
                 }
                 136068 if capacitance => (),
                 117402 if has_storm => (),
+                117404 if branch == Branch::Thane && self.entry(117400).is_some() => (),
                 117382 if blast_selected => (),
                 117394 if blast_selected && self.entry(118833).is_none() => (),
                 118833
@@ -1240,7 +1280,23 @@ impl Fury {
                     Ok::<_, Error>([amount(false)?, amount(true)?])
                 })
                 .transpose()?;
+            let power = self
+                .entry(117404)
+                .map(|_| self.burst_of_power(recklessness))
+                .transpose()?;
+            if let Some(b) = power {
+                // Both the parents of Lightning Strike and the two
+                // consumers take one GCD. Same-cast bolts share the ICD.
+                if 1000 * b.proc_icd_ms.max(b.consume_icd_ms) > strikes.gcd_us
+                    || lightning
+                        .iter()
+                        .any(|bolt| bolt.burst_chance != b.proc_chance)
+                {
+                    return Err(Error::Entry.into());
+                }
+            }
             let mut model = Model {
+                power,
                 fold_blast_age: false,
                 capacitance,
                 thunder_clock: thunder_clock::Clock::new(&strikes, clap.as_ref(), blast.as_ref())?,
@@ -1279,9 +1335,10 @@ impl Fury {
                 ww_delay,
                 wrath: self.entry(112255).is_some(),
             };
-            model.fold_blast_age = [112285, 112255, 112259, 117413]
-                .iter()
-                .all(|id| self.entry(*id).is_some())
+            model.fold_blast_age = (self.entry(112285).is_some() || power.is_some())
+                && [112255, 112259, 117413]
+                    .iter()
+                    .all(|id| self.entry(*id).is_some())
                 && [112276, 112281, 118834, 112301]
                     .iter()
                     .all(|id| self.entry(*id).is_none())
@@ -1289,6 +1346,7 @@ impl Fury {
             Ok(model)
         };
         let model = prepare(false, false)?;
+        let power = model.power;
         let blast_chance = model.blast.as_ref().map_or(0., |b| b[0].chance);
         let mut usage = windows::Usage::default();
         let demise = self.entry(117385).is_some();
@@ -1367,6 +1425,7 @@ impl Fury {
             return Err(Failure::Chain(markov::Error::InvalidLaw));
         }
         let mut rates = RotationRates {
+            power: PowerRates::from_rewards(&r.per_second, power)?,
             blast_dps,
             blast_per_second,
             blast_granted_per_second,

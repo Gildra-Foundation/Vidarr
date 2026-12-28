@@ -149,6 +149,13 @@ THANE = {
         entry: "Требует Lightning Strikes (117400). " + text
         for entry, text in (THANE_DAMAGE | THANE_NEUTRAL).items()
     },
+    117404: (
+        "Требует Lightning Strikes (117400). Каждая молния даёт 15% на два заряда "
+        "на общие 15 с с обновлением. Две одновременные молнии дают 27,75% на один прок. "
+        "Bloodthirst или Bloodbath тратит один заряд, усиливает прямой удар на 35%, "
+        "даёт 2 ярости (3 под Recklessness) и сбрасывает общий кулдаун. "
+        "Кровотечение 113344 не усиливается. Частоты в power_procs_per_s и power_consumed_per_s"
+    ),
     117402: (
         "В этой модели нужны ручной Avatar (112285), Thunder Clap (112205), "
         "Lightning Strikes (117400) и Thunder Blast (117382). Ручная активация "
@@ -343,7 +350,10 @@ def action_rows(groups, spells, talents):
                 "auto_attack": "Обе руки отдельно от выбора действия",
                 "recklessness": "До атаки в обеих ветках. При одновременной готовности применяется до Avatar",
                 "avatar": "У Thane до атаки. В одноцелевом списке Slayer ручного применения нет",
-                "bloodthirst": "У Thane Strength of the Mountain (117405) усиливает прямой удар на 25%",
+                "bloodthirst": (
+                    "У Thane Strength of the Mountain (117405) усиливает прямой удар на 25%. "
+                    "Заряд Burst of Power (117404) усиливает удар и после расхода сбрасывает кулдаун"
+                ),
                 "rampage": "У Thane Strength of the Mountain (117405) усиливает каждый из четырёх ударов на 25%",
                 "storm_bolt": "Только выбор по внешнему состоянию в списках Slayer. В Thane талант Storm Bolts (117414) не добавляет это действие",
                 "bloodbath": (
@@ -351,6 +361,7 @@ def action_rows(groups, spells, talents):
                     "Общий кулдаун с Bloodthirst. Прямой удар 335096 и кровотечение 113344 "
                     "учтены раздельно. Каждый удар продлевает кровотечение на 6 с без сдвига тиков. "
                     "У Thane Strength of the Mountain (117405) усиливает только прямой удар на 25%. "
+                    "Burst of Power (117404) тратит заряд и сбрасывает общий кулдаун после удара. "
                     "Тики каждые 3 с учитывают действующие усиления и продолжаются после Recklessness. "
                     "Частота применений в bloodbath_per_s, тиков в bloodbath_ticks_per_s"
                 ),
@@ -386,6 +397,8 @@ def dps_evidence(entry):
         return "изменение в контроле двух атак"
     if entry in THANE_NEUTRAL:
         return "нейтрален по DPS в одноцелевом контроле Rust при указанных условиях"
+    if entry in {117402, 117404}:
+        return "изменение DPS в одноцелевом контроле Rust со сверкой в SimC"
     if entry in THANE_DAMAGE:
         return "изменение DPS в одноцелевом контроле Rust"
     if entry in ROTATION:

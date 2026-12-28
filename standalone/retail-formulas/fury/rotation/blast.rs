@@ -82,7 +82,7 @@ impl Model {
         Ok(true)
     }
 
-    /// The caller restricts this to the single-target Avatar controls.
+    /// The caller restricts this to selected single-target Thane builds.
     /// In apl.tsv:89–96 the only difference between the
     /// urgent and ordinary Blast priorities is a group of unavailable
     /// actions (Recklessness replacements, Recklessness or Hack and Slash).

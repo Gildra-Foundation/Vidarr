@@ -260,11 +260,22 @@ class Inventory(unittest.TestCase):
         ):
             self.assertIn(token, capacitance["rotation_scope"])
         storm = by_entry[117402]
-        self.assertEqual((storm["spell"], storm["rotation_admission"]), (437134, "thane"))
+        self.assertEqual(
+            (storm["spell"], storm["rotation_admission"]), (437134, "thane")
+        )
         self.assertFalse(storm["rotation_reward"])
         for token in ("112285", "112205", "117382", "117400", "avatar_procs_per_s"):
             self.assertIn(token, storm["rotation_scope"])
-        self.assertFalse(by_entry[117404]["rotation_admission"])
+        power = by_entry[117404]
+        self.assertEqual(
+            (power["spell"], power["rotation_admission"]), (437118, "thane")
+        )
+        self.assertFalse(power["rotation_reward"])
+        for token in ("117400", "113344", "power_procs_per_s", "power_consumed_per_s"):
+            self.assertIn(token, power["rotation_scope"])
+        for name in ("bloodthirst", "bloodbath"):
+            self.assertIn("117404", self.commands[name]["rotation_note"])
+        self.assertIn("SimC", power["dps_evidence"])
 
     def test_thane_damage_and_neutral_passives_have_explicit_limits(self):
         by_entry = {r["entry"]: r for r in self.talents}
@@ -295,8 +306,8 @@ class Inventory(unittest.TestCase):
 
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 60)
-        self.assertEqual(len({r["entry"] for r in admitted}), 52)
+        self.assertEqual(len(admitted), 61)
+        self.assertEqual(len({r["entry"] for r in admitted}), 53)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -429,7 +440,7 @@ fn main() {
                 (_, 119139) => &[112281],
                 (Branch::Slayer, 117381 | 136075) => &[117411],
                 (Branch::Slayer, 117385) => &[117411, 112301],
-                (Branch::Thane, 117389 | 117413 | 118834 | 117405 | 136069
+                (Branch::Thane, 117389 | 117413 | 118834 | 117404 | 117405 | 136069
                     | 117397 | 117414 | 118835 | 117395 | 118836) => &[117400],
                 (Branch::Thane, 136068 | 117402) => &[117400, 112205, 112285, 117382],
                 (Branch::Thane, 136070) => &[117400, 112205, 112285],

@@ -268,6 +268,7 @@ pub(super) fn balance(
                 && !m.recklessness
                 && !m.capacitance
                 && m.bleed.is_none()
+                && m.power.is_none()
                 && m.lightning.iter().all(|l| l.rage == Rage::default())
                 && m.rampage_delay.iter().all(|&d| d < unit)
         });
