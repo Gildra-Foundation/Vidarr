@@ -12,10 +12,45 @@ impl View<'_> {
         draw: &mut Option<Ticket>,
         emit: &mut Emit<'_>,
     ) -> Result<(), Failure> {
-        let mut pair = lane.x.spin.remaining > 0 && lane.x.spin.tick == 0;
         'segment: loop {
             let (x, r) = (&mut lane.x, &mut lane.r);
-            if pair {
+            // A simultaneous white swing closes the preceding interval.
+            // Retain a pending final pair through every exact successor,
+            // even after its remaining duration has reached zero.
+            if x.hands.contains(&0) {
+                let speed = self.law.speed(x);
+                let m = self.model(x);
+                let idx = match x.hands {
+                    [0, 0] => 2,
+                    [0, _] => 0,
+                    _ => 1,
+                };
+                let white = self.law.white(x, idx);
+                r.damage += white.damage * speed.swing_damage * m.physical;
+                let p = weights::<7>(
+                    std::array::from_fn(|i| white.edges().get(i).map_or(0., |e| e.probability)),
+                    draw,
+                );
+                for (e, q) in white.edges().iter().zip(p) {
+                    if q == 0. {
+                        continue;
+                    }
+                    let mut l = lane;
+                    l.p *= q;
+                    l.x.gain(m, Rage::default(), e.rage)?;
+                    self.law.repeat(&mut l.x, speed, e.trigger)?;
+                    // A unit edge is the sole successor. Continue in
+                    // place without retaining the parent on the stack.
+                    if draw.is_some() {
+                        lane = l;
+                        continue 'segment;
+                    }
+                    self.sweep(b, l, draw, emit)?;
+                }
+                return Ok(());
+            }
+            if lane.pair {
+                lane.pair = false;
                 let t = self.terms(x).blade.as_ref().ok_or(Error::Entry)?;
                 let speed = self.law.speed(x);
                 // Schedule the next period before Unhinged changes Enrage.
@@ -42,7 +77,6 @@ impl View<'_> {
                     );
                 }
                 self.pair(&mut lane, gap)?;
-                pair = false;
                 continue;
             }
             let cut = b.cuts.get(lane.index);
@@ -72,46 +106,6 @@ impl View<'_> {
                     }
                 }
                 continue;
-            }
-            if x.hands.contains(&0) {
-                let speed = self.law.speed(x);
-                let m = self.model(x);
-                let idx = match x.hands {
-                    [0, 0] => 2,
-                    [0, _] => 0,
-                    _ => 1,
-                };
-                let white = self.law.white(x, idx);
-                r.damage += white.damage * speed.swing_damage * m.physical;
-                for i in 0..2 {
-                    if x.hands[i] == 0 {
-                        x.hands[i] = self.law.reset_hand(i, speed);
-                    }
-                }
-                let p = weights::<7>(
-                    std::array::from_fn(|i| white.edges().get(i).map_or(0., |e| e.probability)),
-                    draw,
-                );
-                for (e, q) in white.edges().iter().zip(p) {
-                    if q == 0. {
-                        continue;
-                    }
-                    let mut l = lane;
-                    l.p *= q;
-                    l.x.gain(m, Rage::default(), e.rage)?;
-                    if e.trigger {
-                        self.law.speed.grant(&mut l.x.speed, Trigger::WhiteCrit)?;
-                        self.law.rescale(&mut l.x, speed)?;
-                    }
-                    // A unit edge is the sole successor. Continue in
-                    // place without retaining the parent on the stack.
-                    if draw.is_some() {
-                        lane = l;
-                        continue 'segment;
-                    }
-                    self.sweep(b, l, draw, emit)?;
-                }
-                return Ok(());
             }
             if x.elapsed == b.end {
                 // Cyclone and Rend are passive outputs shared by multiple
@@ -161,7 +155,7 @@ impl View<'_> {
             if dt == 0 {
                 return Err(Error::Stats.into());
             }
-            pair = x.spin.remaining > 0 && x.spin.tick == dt;
+            lane.pair = x.spin.remaining > 0 && x.spin.tick == dt;
             let speed = self.law.speed(x);
             self.periodic(
                 x,
@@ -180,7 +174,7 @@ impl View<'_> {
                     self.law.speed(x),
                     if left > 0 { 1. + bonus } else { 1. },
                     1,
-                    pair,
+                    lane.pair,
                 )?;
             }
         }

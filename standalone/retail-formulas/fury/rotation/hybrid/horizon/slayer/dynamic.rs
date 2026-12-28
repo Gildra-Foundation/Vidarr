@@ -263,8 +263,26 @@ impl Law {
         &self.white[i][idx]
     }
 
-    fn reset_hand(&self, hand: usize, speed: Speed) -> u64 {
-        (self.periods[hand] * speed.swing_time).round() as u64 * 3000
+    // A repeating swing is scheduled after its crit trigger. Only an
+    // unfinished swing carries progress from the old clock. Rescaling
+    // an already rounded new period would round it twice.
+    fn repeat(&self, x: &mut Point, old: Speed, trigger: bool) -> Result<(), Failure> {
+        let speed = if trigger {
+            self.speed.grant(&mut x.speed, Trigger::WhiteCrit)?;
+            self.rescale(x, old)?;
+            self.speed(x)
+        } else {
+            old
+        };
+        for (hand, ms) in x.hands.iter_mut().zip(self.periods) {
+            if *hand == 0 {
+                *hand = (ms * speed.swing_time).round() as u64 * 3000;
+                if *hand == 0 {
+                    return Err(Error::Stats.into());
+                }
+            }
+        }
+        Ok(())
     }
 }
 
@@ -325,20 +343,71 @@ impl<'a> View<'a> {
             };
             y.gain(model, Rage::default(), edge.rage)?;
             y.gain(model, Rage::default(), self.law.charge)?;
-            y.hands = [
-                self.law.reset_hand(0, speed),
-                if delay == 0 {
-                    self.law.reset_hand(1, speed)
-                } else {
-                    3 * delay
-                },
-            ];
-            if edge.trigger {
-                self.law.speed.grant(&mut y.speed, Trigger::WhiteCrit)?;
-                self.law.rescale(&mut y, speed)?;
-            }
+            y.hands = [0, 3 * delay];
+            self.law.repeat(&mut y, speed, edge.trigger)?;
             emit(y, q);
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::tests::{build, candidate};
+    use super::*;
+    use crate::fury::rotation::hybrid::Pull;
+    fn model(ids: &[u32]) -> Horizon {
+        Horizon::prepare_slayer_variable_pull(&[candidate(&build(ids))], Pull::default(), 1)
+            .unwrap()
+            .pop()
+            .unwrap()
+    }
+
+    #[test]
+    fn only_a_partial_swing_rescales_on_a_critical() {
+        let mut h = model(&[112224]);
+        let law = h.variable.as_mut().unwrap();
+        // Non-integral period after a crit, with an unfinished off hand.
+        law.periods = [3601., 3601.];
+        let mut x = Point::default();
+        x.hands = [0, 150_000];
+        let old = law.speed(&x);
+        law.repeat(&mut x, old, true).unwrap();
+        // Wild Strikes rank 1 gives 1% passive haste and a 10% proc.
+        // Round 3601 / (1.01 * 1.10) once. A running timer skips the
+        // passive term because its original deadline already included it.
+        assert_eq!(x.hands, [3241 * 3000, 136_364]);
+        let before = x.hands;
+        let old = law.speed(&x);
+        x.hands[1] = 0;
+        law.repeat(&mut x, old, false).unwrap();
+        assert_eq!(x.hands, [before[0]; 2]);
+    }
+
+    #[test]
+    fn simultaneous_white_hit_precedes_unhinged_on_the_last_pair() {
+        let h = model(&[112284, 136074, 112268, 112272, 117407]);
+        let law = h.variable.as_ref().unwrap();
+        let v = law.view(&h, Health::new(1000).unwrap()).unwrap();
+        let mut x = Point::default();
+        x.s.fresh_meat = true;
+        x.spin.remaining = 3000;
+        x.spin.tick = 3000;
+        x.spin.odd = true;
+        x.hands = [3000, 90_000];
+        let before = law.white(&x, 0).damage * v.model(&x).physical;
+        let mut mass = 0.;
+        let mut check = |y: Point, q: f64, r: Reward| {
+            assert_eq!(y.elapsed, 3000);
+            assert!(y.s.enrage > 0);
+            assert_eq!(r.bladestorm_ticks, 1.);
+            assert_eq!(r.unhinged_bt, 1.);
+            assert!((r.damage - r.bladestorm - r.slayer - r.unhinged - before).abs() < 1e-8);
+            mass += q;
+            Ok(())
+        };
+        v.row(x, &mut None, &mut check).unwrap();
+        v.row(x, &mut Some(Ticket(0.7)), &mut check).unwrap();
+        assert!((mass - 2.).abs() < 1e-10);
     }
 }

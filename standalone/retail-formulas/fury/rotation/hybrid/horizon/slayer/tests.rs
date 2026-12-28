@@ -23,7 +23,7 @@ pub(super) fn build(extra: &[u32]) -> Fury {
         .collect::<Vec<_>>();
     Fury::new(&ids).unwrap()
 }
-fn candidate(b: &Fury) -> Candidate<'_> {
+pub(super) fn candidate(b: &Fury) -> Candidate<'_> {
     Candidate {
         build: b,
         race: "pandaren",

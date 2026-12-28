@@ -16,6 +16,7 @@ struct Lane {
     r: Reward,
     p: f64,
     index: usize,
+    pair: bool,
 }
 
 type Emit<'a> = dyn FnMut(Point, f64, Reward) -> Result<(), Failure> + 'a;
@@ -106,7 +107,13 @@ impl View<'_> {
             if p == 0. {
                 continue;
             }
-            let mut l = Lane { x, r, p, index: 0 };
+            let mut l = Lane {
+                x,
+                r,
+                p,
+                index: 0,
+                pair: action == Some(Action::Bladestorm),
+            };
             l.x.sd = sd;
             if reset {
                 l.x.s.execute = 0;
