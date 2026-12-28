@@ -2,6 +2,7 @@
 //! Both weapons stay in range. Damage is before armor and target debuffs,
 //! rage is before the cap. No opening offset, extra attacks or item effects.
 //! The caller owns buff state, including any later Wild Strikes proc on a crit.
+pub mod wild;
 use super::{equipped::Precombat, haste::Buffs, raw, Fury};
 use crate::{critical::CriticalDamage, spell, stock::Weapon, Error, Op, Stats, Value};
 
