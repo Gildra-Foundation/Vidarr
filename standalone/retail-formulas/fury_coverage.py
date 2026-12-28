@@ -52,14 +52,13 @@ STRIKES = {
 # Static review of Fury::rotation and its component formulas. Distinguish
 # inputs rejected by its guard from effects active only in a specific state.
 # The separate two-strike control accepts Wild Strikes, this model does not.
-THANE_RECK_SD = (
-    "У Thane сочетание Recklessness (112281) и Sudden Death (112301) доступно "
+THANE_BACKGROUND = (
     "с Lightning Strikes (117400) и фоновой Avatar of the Storm (117402) "
     "без ручного Avatar (112285), Thunder Clap (112205) и Thunder Blast (117382)"
 )
 COOLDOWN_LIMITS = (
-    "Без Slayer’s Dominance (117411). С Anger Management (134032) только в списке Slayer. "
-    "В Slayer совместим с Sudden Death. " + THANE_RECK_SD
+    "Без Slayer’s Dominance (117411). Совместим с Sudden Death (112301) "
+    "и Anger Management (134032) в Slayer, у Thane только " + THANE_BACKGROUND
 )
 COOLDOWN_SCOPE = (
     "Базовое восстановление 90 с, без глобального кулдауна. " + COOLDOWN_LIMITS
@@ -131,7 +130,8 @@ COMMON = {
         "Прок сбрасывает кулдаун Execute и снимает порог здоровья. "
         "Длинные интервалы между обычными проками учитываются приближённо. "
         "В Slayer совместим с Recklessness и Reckless Abandon (119139) без 117411. "
-        + THANE_RECK_SD
+        "У Thane сочетание Recklessness (112281) и Sudden Death (112301) доступно "
+        + THANE_BACKGROUND
     ),
     119112: "Мастерство под Enrage",
     119139: (
@@ -141,6 +141,12 @@ COMMON = {
         "Кулдаун и заряды сохраняются при смене атак. " + COOLDOWN_LIMITS
     ),
     134031: "Скорость автоатак в Berserker Stance",
+    134032: (
+        "Требует Recklessness (112281) без Slayer’s Dominance (117411). "
+        "Сокращает восстановление Recklessness на 1 с за 20 потраченной ярости до возвратов, "
+        "с учётом скидок. Сокращение в anger_reduction_per_s, избыток вместе с задержкой "
+        "активации в anger_excess_per_s. У Thane доступен только " + THANE_BACKGROUND
+    ),
     134033: "Множитель силы атаки",
     136451: (
         "Execute основной рукой накладывает Deep Wounds (262115) на 6 с. "
@@ -161,11 +167,6 @@ BERSERKER_SCOPE = (
 SLAYER = {
     **SLAYER_NEUTRAL,
     117398: "С 117411. Урон обеих рук Raging Blow и Execute с учётом Executioner. Только второй эффект 444779",
-    134032: (
-        "Только список Slayer с Recklessness (112281) без Slayer’s Dominance (117411). "
-        "Сокращение кулдауна на 1 с за 20 потраченной ярости до возвратов, с учётом скидок. "
-        "Сокращение в anger_reduction_per_s, избыток вместе с задержкой активации в anger_excess_per_s"
-    ),
     137004: (
         "Rampage наносит на 10% больше урона. Через 1 мс после первого удара выдаёт стак "
         "Berserk на 8 с с отдельным сроком. Каждый стак повышает силу на 3%. "
@@ -255,7 +256,7 @@ THANE = {
         "до включения бафа. Гибрид учитывает совместное действие Storm Surge (136070), "
         "Capacitance (136068) и Burst of Power (117404) при ручном Avatar. "
         "С фоновой Avatar матрица и гибрид допускают Recklessness (112281), "
-        "Sudden Death (112301) и Reckless Abandon (119139) вместе. "
+        "Sudden Death (112301), Reckless Abandon (119139) и Anger Management (134032) вместе. "
         "Сочетание Deep Wounds (136451) и Recklessness доступно только в гибриде с фоновой Avatar. "
         "При ручном Avatar гибрид исключает Recklessness. "
         "Частота срабатываний в avatar_procs_per_s для аналитического расчёта "

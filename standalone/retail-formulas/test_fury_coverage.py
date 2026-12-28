@@ -165,15 +165,15 @@ class Inventory(unittest.TestCase):
             self.assertFalse(row["rotation_reward"])
             for restricted in (117411, 112301, 134032):
                 self.assertIn(str(restricted), row["rotation_scope"])
-        for entry in (112281, 112301, 119139):
+        for entry in (112281, 112301, 119139, 134032):
             scope = by_entry[entry]["rotation_scope"]
             for talent in (117400, 117402, 112285, 112205, 117382):
                 self.assertIn(str(talent), scope)
 
-    def test_anger_management_requires_recklessness_on_slayer(self):
+    def test_anger_management_requires_recklessness_on_both_branches(self):
         passive = next(r for r in self.talents if r["entry"] == 134032)
         self.assertEqual(passive["spell"], 152278)
-        self.assertEqual(passive["rotation_admission"], "slayer")
+        self.assertEqual(passive["rotation_admission"], "slayer thane")
         self.assertFalse(passive["rotation_reward"])
         for token in (
             "112281",
@@ -285,6 +285,7 @@ class Inventory(unittest.TestCase):
             "112281",
             "112301",
             "119139",
+            "134032",
             "136451",
             "136070",
             "136068",
@@ -527,8 +528,8 @@ class Inventory(unittest.TestCase):
             self.assertEqual(
                 counts,
                 {
-                    ("Elkardia", "admitted"): 65,
-                    ("Elkardia", "missing"): 5,
+                    ("Elkardia", "admitted"): 66,
+                    ("Elkardia", "missing"): 4,
                     ("MID1", "admitted"): 62,
                     ("MID1", "missing"): 13,
                     ("MID2", "admitted"): 62,
@@ -605,6 +606,8 @@ fn main() {
         &[117400, 117402, 112281, 112301],
         &[117400, 117402, 112281, 119139],
         &[117400, 117402, 112281, 112301, 119139, 117404],
+        &[117400, 117402, 112281, 134032],
+        &[117400, 117402, 112281, 112301, 119139, 117404, 134032],
         &[117400, 117402, 136068, 136070, 117404, 112285, 112205, 117382],
     ] {
         let selected: Vec<_> = entries.iter().map(|&id| (id, 1)).collect();
@@ -616,6 +619,7 @@ fn main() {
     for entries in [
         &[117400, 117402, 117404, 136451, 112301, 112281][..],
         &[117400, 117402, 117404, 136451, 112301, 112281, 119139],
+        &[117400, 117402, 117404, 136451, 112301, 112281, 119139, 134032],
         &[117400, 117402, 117404, 136451, 112285, 112205, 117382],
     ] {
         let selected: Vec<_> = entries.iter().map(|&id| (id, 1)).collect();
@@ -648,6 +652,7 @@ fn main() {
                 (_, 119139) => &[112281],
                 (_, 114644) => &[112182],
                 (Branch::Slayer, 134032 | 137004) => &[112281],
+                (Branch::Thane, 134032) => &[112281, 117400, 117402],
                 (Branch::Slayer, 137003) => &[112281, 137004],
                 (Branch::Slayer, 137002) => &[112281, 137004, 137003],
                 (Branch::Slayer, 117381 | 136075 | 117398 | 117392 | 123408 | 117410) => &[117411],
@@ -671,8 +676,16 @@ fn main() {
             // Omit each prerequisite separately, keeping all others.
             for (j, required) in prerequisites.iter().enumerate() {
                 let omitted = selected.remove(j + 1);
-                assert_eq!(check(&selected), Failure::UnsupportedTalent(id),
-                           "{branch:?} {id}/{rank} without {required}");
+                // Without Lightning Strikes, the guard rejects Avatar of the
+                // Storm before checking the talents that depend on its mode.
+                if branch == Branch::Thane && id == 134032 && *required == 117400 {
+                    let fury = Fury::new(&selected).unwrap();
+                    assert!(fury.unsupported_rotation_talents(branch).any(|x| x == id));
+                    assert_eq!(check(&selected), Failure::UnsupportedTalent(117402));
+                } else {
+                    assert_eq!(check(&selected), Failure::UnsupportedTalent(id),
+                               "{branch:?} {id}/{rank} without {required}");
+                }
                 selected.insert(j + 1, omitted);
             }
             let expected = if v[3+i] == 1 { Failure::Formula(Error::Entry) }
