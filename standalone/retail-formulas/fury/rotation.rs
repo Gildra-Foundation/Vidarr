@@ -1873,7 +1873,8 @@ impl Fury {
                 ..Default::default()
             };
             let bolt = |active| self.lightning_strikes(&stats, dps, critical, thunder(active));
-            let clap = if self.entry(112205).is_some() {
+            // The stationary single-target Slayer list contains no Thunder Clap.
+            let clap = if !variable_slayer && self.entry(112205).is_some() {
                 let cast = |active| self.thunder_clap(&stats, dps, critical, thunder(active));
                 Some([cast(false)?, cast(true)?])
             } else {

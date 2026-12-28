@@ -258,3 +258,21 @@ fn both_strike_choices_share_without_changing_a_single_damage_total() {
         expected.rotate_left(1);
     }
 }
+
+#[test]
+fn the_single_target_list_leaves_clap_avatar_and_driverless_demise_inactive() {
+    let ids = [112281, 119139, 112205, 112285, 117385, 117406];
+    let base = model(&[112281, 119139]);
+    let extra = model(&ids);
+    // Compare separate requests, so identity cannot be inferred by reuse.
+    let one = |m| Horizon::compare(&[m], 30_000_000, 5101, 128, 2).unwrap().0[0];
+    let expected = one(base);
+    assert_eq!(one(extra), expected);
+    let b = super::super::tests::build(&ids);
+    assert!(Horizon::prepare_slayer_pull(
+        &[super::super::tests::candidate(&b)],
+        crate::fury::rotation::hybrid::Pull::default(),
+        1
+    )
+    .is_err());
+}

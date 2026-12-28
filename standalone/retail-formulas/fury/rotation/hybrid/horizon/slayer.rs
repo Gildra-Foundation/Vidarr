@@ -30,6 +30,12 @@ pub(super) fn phase(c: Candidate<'_>, variable: bool) -> Result<Storm, Failure> 
         112281 | 136451 | 136735 | 112271 | 137472 | 112284 | 117383 | 117407 | 117417 | 112198
         | 118850 | 117406 | 123770 | 136074 => true,
         112224 | 112267 | 112275 | 136076 | 136449 | 123409 | 117384 | 112274 => variable,
+        // M70 apl_warrior.cpp:39–79. This list never casts Avatar or
+        // Thunder Clap. No Thane trigger is admitted by the Slayer guard.
+        112205 | 112285 => variable,
+        // Without Sudden Death neither the guaranteed grant nor the
+        // Bladestorm extension is available (sc_warrior.cpp:3281,4350).
+        117385 => variable && b.entry(112301).is_none(),
         134032 => reck,
         137002..=137004 => reck && b.berserker_rank().is_ok(),
         _ => false,
