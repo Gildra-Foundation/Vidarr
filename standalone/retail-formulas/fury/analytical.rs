@@ -235,6 +235,17 @@ impl Fury {
             })?,
             None => 1.,
         };
+        // Strength of the Mountain, 437068 #4 (sc_spell_data.inc:69237).
+        // Its direct targets include Bloodthirst, Bloodbath and the four
+        // Rampage hits handled in rampage.rs. The bleed 113344 is separate.
+        let mountain = match self.entry(117405) {
+            Some(t) => shared_modifier(&[23881, 335096], |s| {
+                t.effects()
+                    .find(|e| e.effect.index == 4)?
+                    .amount_factor(s, false)
+            })?,
+            None => 1.,
+        };
         // StrikePlan includes Spite's direct damage effect. Effect 2 has
         // the same rank override (sc_warrior.cpp:7893–7898) but scales
         // only the bonus part of a critical hit (action.cpp:1397–1409).
@@ -265,7 +276,7 @@ impl Fury {
                 .map(|crit| (self.extension_seconds(true, crit) * 1e6).round() as u64),
             bt_crit: (crit + deft).min(1.),
             bt_critical_factor: 1. + critical_bonus,
-            bt_hit: [false, true].map(|active| hit(bt_id, active)),
+            bt_hit: [false, true].map(|active| hit(bt_id, active) * mountain),
             rb_mean: [false, true].map(|active| {
                 // sc_warrior.cpp:1105,7834. Effect 2 is registered only during Enrage.
                 let conditional = if active { wrath } else { 1. };
@@ -496,6 +507,60 @@ mod tests {
                 assert_eq!(t.refund, [0.25, 0.35]);
                 assert_eq!((t.gcd_ms, t.gcd_us), (1500, 1_200_000));
                 assert_eq!((t.recharge, t.ready_debt), (8000, 8000));
+            }
+        }
+    }
+
+    #[test]
+    fn strength_of_the_mountain_scales_bloodthirst_bloodbath_and_each_rampage_hit_once() {
+        use crate::fury::rampage::RampageState;
+
+        let mut entries = vec![
+            (117400, 1),
+            (112277, 1),
+            (112281, 1),
+            (119139, 1),
+            (112285, 1),
+            (112266, 2),
+            (112299, 2),
+        ];
+        let ordinary = Fury::new(&entries).unwrap();
+        entries.push((117405, 1));
+        let mountain = Fury::new(&entries).unwrap();
+        let stats = ordinary.precombat("dwarf", &[], false).unwrap();
+        let weapons = [100., 90.];
+        for recklessness in [false, true] {
+            let strikes = |f: &Fury| {
+                f.strike_terms_active("dwarf", &stats, weapons, recklessness, true)
+                    .unwrap()
+            };
+            let a = strikes(&ordinary);
+            let b = strikes(&mountain);
+            for i in 0..2 {
+                close(b.bt_hit[i], 1.25 * a.bt_hit[i]);
+            }
+            assert_eq!(b.bt_crit, a.bt_crit);
+            assert_eq!(b.bt_critical_factor, a.bt_critical_factor);
+            assert_eq!(b.enrage, a.enrage);
+            assert_eq!(b.rb_mean, a.rb_mean);
+            let bleed = |f: &Fury| {
+                f.bloodbath_bleed("dwarf", &stats, weapons, recklessness, true)
+                    .unwrap()
+            };
+            assert_eq!(bleed(&mountain), bleed(&ordinary));
+            let state = RampageState {
+                recklessness,
+                avatar: true,
+                ..Default::default()
+            };
+            let rampage = |f: &Fury| {
+                f.rampage(&stats, weapons, CriticalDamage::mountain(), state)
+                    .unwrap()
+            };
+            let baseline = rampage(&ordinary);
+            let enhanced = rampage(&mountain);
+            for i in 0..4 {
+                close(enhanced.damage[i], 1.25 * baseline.damage[i]);
             }
         }
     }
