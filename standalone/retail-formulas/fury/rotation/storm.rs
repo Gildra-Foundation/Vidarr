@@ -40,6 +40,71 @@ pub(super) struct Window<'a> {
     pub extension_us: u64,
 }
 
+/// Two reward tables connected by a single aura reserve. Both the
+/// stationary solver and selective sampling use this same expiry split.
+pub(super) struct Phases {
+    down: Model,
+    pub up: Model,
+    proc_us: u64,
+    extension_us: u64,
+}
+
+impl Phases {
+    pub fn new(down: Model, up: Model, trigger: Ms, extension: Ms) -> Result<Self, Failure> {
+        let unit = up.strikes.gcd_us;
+        let proc_us = 1000 * trigger;
+        let extension_us = 1000 * extension;
+        if unit == 0
+            || unit != down.strikes.gcd_us
+            || !up.avatar
+            || down.avatar
+            || proc_us < 2 * unit
+            || (extension_us > 0 && extension_us <= unit)
+            || [&down, &up].into_iter().any(|m| {
+                m.ww_delay
+                    .iter()
+                    .chain(&m.rampage_delay)
+                    .any(|&us| us > unit)
+                    || m.wounds.is_some()
+                    || m.bleed.is_some()
+                    || m.cold.is_some()
+            })
+        {
+            return Err(Error::Entry.into());
+        }
+        Ok(Self {
+            down,
+            up,
+            proc_us,
+            extension_us,
+        })
+    }
+
+    pub fn at(&self, s: State) -> (&Model, Option<(&Model, u64)>, Window<'_>) {
+        let left = u64::from(s.storm.0);
+        let model = if left > 0 { &self.up } else { &self.down };
+        let expiry = (left > 0).then_some((&self.down, (left + 1) / 3));
+        (
+            model,
+            expiry,
+            Window {
+                active: &self.up,
+                prefix: 0,
+                proc_us: self.proc_us,
+                extension_us: self.extension_us,
+            },
+        )
+    }
+
+    pub fn stationary(&self) -> Result<crate::markov::rates::Rates<TERMS>, Failure> {
+        let law = crate::markov::rates::balance_hashed(State::default(), |s| {
+            let (model, expiry, window) = self.at(s);
+            model.row_expiring(s, None, expiry, Some(window))
+        })?;
+        Ok(law.rates)
+    }
+}
+
 impl Reserve {
     fn after(self, prefix: u64, elapsed: u64, grant_us: u64) -> Result<Self, Error> {
         let left =
@@ -113,6 +178,73 @@ pub(super) fn grants(rewards: &[f64; TERMS]) -> [f64; 2] {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn one_raging_blow_can_grant_power_and_avatar_from_the_same_bolt() {
+        use super::super::{Branch, Fury, Grid, Weapon};
+        let build = Fury::new(&[
+            (112261, 1),
+            (112265, 1),
+            (112277, 1),
+            (117400, 1),
+            (117402, 1),
+            (117404, 1),
+        ])
+        .unwrap();
+        let weapon = Weapon {
+            min: 300.,
+            max: 420.,
+            speed: 3.6,
+            dps: 100.,
+        };
+        let prepare = build
+            .model_factory(
+                Branch::Thane,
+                "pandaren",
+                &[],
+                false,
+                [&weapon; 2],
+                crate::armor::Armor::RAID_90.into(),
+                Grid::Five.into(),
+                None,
+            )
+            .unwrap();
+        let phases = Phases::new(
+            prepare(false, false, 0).unwrap(),
+            prepare(false, true, 0).unwrap(),
+            4000,
+            0,
+        )
+        .unwrap();
+        for left in [0, 12_000_000] {
+            let state = State {
+                bt: phases.down.strikes.gcd_ms,
+                storm: Reserve(left),
+                ..State::default()
+            };
+            let (m, expiry, window) = phases.at(state);
+            let mut p = [0.; 4];
+            for e in m.row_expiring(state, None, expiry, Some(window)).unwrap() {
+                assert_eq!(e.rewards[Reward::RagingBlowPerSecond as usize], 1.);
+                let avatar = e.rewards[Reward::StormProcs as usize] > 0.;
+                let power = e.next.power.count == 2;
+                p[usize::from(avatar) * 2 + usize::from(power)] += e.probability;
+            }
+            let expected = if left == 0 {
+                [
+                    0.75 + 0.25 * 0.9 * 0.85,
+                    0.25 * 0.9 * 0.15,
+                    0.25 * 0.1 * 0.85,
+                    0.25 * 0.1 * 0.15,
+                ]
+            } else {
+                [1. - 0.325 * 0.15, 0.325 * 0.15, 0., 0.]
+            };
+            for (a, b) in p.into_iter().zip(expected) {
+                assert!((a - b).abs() < 1e-12, "{p:?}");
+            }
+        }
+    }
+
     fn outcome(bt: Ms, n: u8, probability: f64) -> Outcome<State, TERMS> {
         let mut rewards = [0.; TERMS];
         rewards[Reward::StormProcs as usize] = f64::from(n);

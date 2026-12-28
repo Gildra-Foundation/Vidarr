@@ -39,7 +39,7 @@ fn solve(talents: &[u32]) -> Result<RotationRates, Failure> {
 }
 
 #[test]
-fn avatar_of_the_storm_requires_avatar_lightning_clap_and_blast() {
+fn manual_storm_rejects_an_incomplete_thunder_package() {
     for missing in REQUIRED {
         let mut ids = REQUIRED.to_vec();
         ids.retain(|&id| id != missing);
@@ -52,6 +52,33 @@ fn avatar_of_the_storm_requires_avatar_lightning_clap_and_blast() {
             );
             ids.reverse();
         }
+    }
+}
+
+#[test]
+fn background_storm_shares_parent_bolts_with_power_and_has_no_manual_grants() {
+    let ids = [117400, 117402, 117404];
+    let r = solve(&ids).unwrap();
+    let parents = r.raging_blow_per_second + r.execute_per_second;
+    // 25% outside, 32.5% inside. Only the former bolts may start Avatar.
+    let active = (r.lightning_per_second - 0.25 * parents) / 0.075;
+    assert!(active > 0. && active < parents);
+    close(r.avatar_procs_per_second, 0.025 * (parents - active));
+    close(r.power.procs_per_second, 0.15 * r.lightning_per_second);
+    close(r.avatar_uptime, 4. * r.avatar_procs_per_second);
+    assert_eq!(r.avatar_per_second, 0.);
+    assert_eq!(r.blast_granted_per_second, 0.);
+    assert_eq!(r.avatar_extensions_per_second, 0.);
+    assert_eq!(r.clap_per_second, 0.);
+    let neutral = solve(&[117400, 117402, 117404, 136068, 136070]).unwrap();
+    assert_eq!(neutral.dps, r.dps);
+    assert_eq!(neutral.avatar_uptime, r.avatar_uptime);
+    assert_eq!(neutral.power, r.power);
+    for id in [112281, 136451, 112271] {
+        assert_eq!(
+            solve(&[117400, 117402, id]).unwrap_err(),
+            Failure::UnsupportedTalent(id)
+        );
     }
 }
 

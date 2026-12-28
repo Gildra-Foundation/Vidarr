@@ -54,7 +54,7 @@ impl Fury {
         target: impl Into<Target>,
         resolution: impl Into<Resolution>,
     ) -> Result<StrikeDamage, Failure> {
-        for entry in [112209, 134226, 112281, 112285] {
+        for entry in [112209, 134226, 112281, 112285, 117402] {
             if self.entry(entry).is_some() {
                 return Err(Failure::UnsupportedTalent(entry));
             }

@@ -1133,6 +1133,7 @@ impl Model {
 struct RotationModes {
     branch: Branch,
     timed: bool,
+    background_storm: bool,
     blast_selected: bool,
     capacitance: bool,
 }
@@ -1143,6 +1144,13 @@ impl Fury {
     fn rotation_modes(&self, branch: Branch) -> RotationModes {
         RotationModes {
             branch,
+            // M70:1778–1791,1831–1836. Background casts do not need
+            // the manual talent, grant charges or reset Thunder Clap.
+            background_storm: branch == Branch::Thane
+                && [117400, 117402].iter().all(|id| self.entry(*id).is_some())
+                && [112285, 112205, 117382]
+                    .iter()
+                    .all(|id| self.entry(*id).is_none()),
             timed: self.entry(112281).is_some() || self.entry(112285).is_some(),
             blast_selected: branch == Branch::Thane
                 && [112205, 117400, 117382]
@@ -1164,10 +1172,11 @@ impl Fury {
         let RotationModes {
             branch,
             timed,
+            background_storm,
             blast_selected,
             capacitance,
         } = modes;
-        let unavailable = !blast_selected || self.entry(112285).is_none();
+        let unavailable = !background_storm && (!blast_selected || self.entry(112285).is_none());
         let first = [
             (unavailable && self.entry(117402).is_some()).then_some(117402),
             (unavailable && capacitance).then_some(136068),
@@ -1185,7 +1194,9 @@ impl Fury {
                 // Vicious Contempt is a strict target-health modifier on
                 // the direct strike only (sc_warrior.cpp:2661,2897).
                 136448 | 136447 | 136454 | 136453 | 112270 => (),
-                136451 | 112271 if !timed && self.entry(117385).is_none() => (),
+                136451 | 112271 if !timed && !background_storm && self.entry(117385).is_none() => {
+                    ()
+                }
                 // Thane never uses Whirlwind. Without Crashing Thunder
                 // and Thunder Clap this talent has no single-target source.
                 137472
@@ -1220,6 +1231,7 @@ impl Fury {
                 112281 if branch == Branch::Slayer && self.entry(117411).is_none() => (),
                 112281 | 112285
                     if branch == Branch::Thane
+                        && !background_storm
                         && self.entry(117411).is_none()
                         && self.entry(112301).is_none() =>
                 {
@@ -1240,6 +1252,8 @@ impl Fury {
                     ()
                 }
                 112205 if branch == Branch::Thane => (),
+                // Without Clap or Blast neither Surge nor Capacitance can fire.
+                136070 if background_storm => (),
                 136070
                     if branch == Branch::Thane
                         && [112205, 112285, 117400]
@@ -1625,7 +1639,7 @@ impl Fury {
             resolution,
             with_conductivity,
         )?;
-        let timed = self.rotation_modes(branch).timed;
+        let modes = self.rotation_modes(branch);
         let stats = self.precombat(race, items, full_plate)?;
         let dps = weapons.map(|w| w.dps);
 
@@ -1658,38 +1672,49 @@ impl Fury {
         let mut rend = rend::Rates::default();
         let mut gushing = rend::Rates::default();
         let demise = self.entry(117385).is_some();
-        let (r, slayer_per_second, slayer_dps, residual, executioner, forced) = if timed {
-            let (r, t) = windows::balance(self, branch, model, prepare)?;
-            usage = t;
-            (r, 0., 0., 0., None, 0.)
-        } else if demise {
-            let stacks = self.stack_terms(&stats, dps, critical)?;
-            let (r, events, damage, stacks) =
-                model.demise(dominance.ok_or(Error::Entry)?, stacks)?;
-            (r, events, damage, 0., Some(stacks), events / 3.)
-        } else {
-            let (model, base, periodic) = model.stationary_with_scent(branch)?;
-            wounds = periodic;
-            rend = rend::measure(self, &model, &base, race, &stats, dps)?;
-            gushing = rend::gushing(&model, &base)?;
-            if let Some(proc) = dominance {
-                let stacks = model
-                    .execute
-                    .map(|_| self.stack_terms(&stats, dps, critical))
-                    .transpose()?;
-                let (extra, executioner) = model.slayer(&base, proc, stacks)?;
-                (
-                    base.rates,
-                    extra.events_per_second,
-                    extra.reward_per_second,
-                    extra.residual,
-                    executioner,
-                    0.,
-                )
+        let (r, slayer_per_second, slayer_dps, residual, executioner, forced) =
+            if modes.background_storm {
+                let phases = storm::Phases::new(
+                    model,
+                    prepare(false, true, 0)?,
+                    self.storm_duration_ms()?,
+                    0,
+                )?;
+                let r = phases.stationary()?;
+                usage.avatar_up = r.per_second[Reward::ExtendedAvatarTime as usize];
+                (r, 0., 0., 0., None, 0.)
+            } else if modes.timed {
+                let (r, t) = windows::balance(self, branch, model, prepare)?;
+                usage = t;
+                (r, 0., 0., 0., None, 0.)
+            } else if demise {
+                let stacks = self.stack_terms(&stats, dps, critical)?;
+                let (r, events, damage, stacks) =
+                    model.demise(dominance.ok_or(Error::Entry)?, stacks)?;
+                (r, events, damage, 0., Some(stacks), events / 3.)
             } else {
-                (base.rates, 0., 0., 0., None, 0.)
-            }
-        };
+                let (model, base, periodic) = model.stationary_with_scent(branch)?;
+                wounds = periodic;
+                rend = rend::measure(self, &model, &base, race, &stats, dps)?;
+                gushing = rend::gushing(&model, &base)?;
+                if let Some(proc) = dominance {
+                    let stacks = model
+                        .execute
+                        .map(|_| self.stack_terms(&stats, dps, critical))
+                        .transpose()?;
+                    let (extra, executioner) = model.slayer(&base, proc, stacks)?;
+                    (
+                        base.rates,
+                        extra.events_per_second,
+                        extra.reward_per_second,
+                        extra.residual,
+                        executioner,
+                        0.,
+                    )
+                } else {
+                    (base.rates, 0., 0., 0., None, 0.)
+                }
+            };
         let execute_dps =
             r.per_second[Reward::ExecuteDps as usize] + executioner.map_or(0., |e| e.bonus_dps);
         let weapon_dps = r.per_second[Reward::WeaponDps as usize];
