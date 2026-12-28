@@ -27,7 +27,7 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
     // pandemic, rolling bleed and executioner clocks.
     let supported = |id| match id {
         112281 | 136451 | 136735 | 112271 | 137472 | 112284 | 117383 | 117407 | 117417 | 112198
-        | 118850 | 117406 => true,
+        | 118850 | 117406 | 123770 => true,
         134032 => reck,
         137002..=137004 => reck && b.berserker_rank().is_ok(),
         _ => false,

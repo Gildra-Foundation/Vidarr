@@ -61,6 +61,8 @@ pub(super) struct StrikeTerms {
     pub(super) bt_hit: [f64; 2],
     pub(super) rb_mean: [f64; 2],
     pub(super) refund: [f64; 2],
+    pub(super) opportunist_thirds: u32,
+    pub(super) opportunist_factor: f64,
 }
 
 impl Fury {
@@ -306,14 +308,31 @@ impl Fury {
             })?,
             None => 1.,
         };
-        let rb_factor = malice
-            * training
-            * (1.
-                + (crit + extra).min(1.)
-                    * critical_bonus
-                    * bonus
-                    * blow_crit_bonus
-                    * training_crit);
+        let rb_crit =
+            (crit + extra).min(1.) * critical_bonus * bonus * blow_crit_bonus * training_crit;
+        let rb_factor = malice * training * (1. + rb_crit);
+        // M70 sc_warrior.cpp:1153,8523 and action.cpp:1397–1409.
+        // Only the critical excess receives the second modifier. The
+        // ratio applies to both hands at any Enrage or strength level.
+        let (opportunist_thirds, opportunist_factor) = if self.entry(123770).is_some() {
+            self.entry(117411).ok_or(Error::Entry)?;
+            let buff = spell(456120).ok_or(Error::Entry)?;
+            let Some(Lifetime::Finite(ms)) = buff.timing.duration else {
+                return Err(Error::Entry.into());
+            };
+            let thirds = u32::try_from(ms.checked_mul(3000).ok_or(Error::Overflow)?)
+                .map_err(|_| Error::Overflow)?;
+            let (amount, critical) = shared_modifier(&rb_ids, |hit| {
+                Some((
+                    buff.effects().find_map(|e| e.amount_factor(hit, false))?,
+                    buff.effects()
+                        .find_map(|e| e.critical_bonus_factor(hit.id))?,
+                ))
+            })?;
+            (thirds, amount * (1. + rb_crit * critical) / (1. + rb_crit))
+        } else {
+            (0, 1.)
+        };
         let hit = |id, active| {
             plan.direct(id, active).unwrap()
                 * (1. + stats.damage_versatility)
@@ -339,6 +358,8 @@ impl Fury {
                 (hit(main_id, active) + hit(off_id, active)) * rb_factor * conditional
             }),
             refund: [false, true].map(|active| self.reset_chance(rb_strike, active).unwrap()),
+            opportunist_thirds,
+            opportunist_factor,
         })
     }
 }
@@ -511,6 +532,33 @@ mod tests {
             .unwrap();
         assert_eq!(capped.bt_crit, 1.);
         close(capped.rb_mean[0], rb * (1. + 1.04 * 1.10));
+    }
+
+    #[test]
+    fn opportunist_uses_the_two_hand_bonus_at_the_consuming_cast() {
+        let f = Fury::new(&[
+            (117411, 1),
+            (123770, 1),
+            (112296, 2),
+            (119139, 1),
+            (112281, 1),
+        ])
+        .unwrap();
+        let mut stats = f.precombat("dwarf", &[], false).unwrap();
+        for crit in [0.2, 0.99] {
+            stats.crit = crit;
+            for reck in [false, true] {
+                let t = f
+                    .strike_terms_active("dwarf", &stats, [100., 90.], reck, false)
+                    .unwrap();
+                let chance = (crit + if reck { 0.30 } else { 0.10 }).min(1.);
+                let bonus = 1.04 * 1.10 * if reck { 1.20 } else { 1. };
+                let normal = 1. + chance * bonus;
+                let proc = 1.10 * (1. + chance * bonus * 1.10);
+                close(t.opportunist_factor * normal, proc);
+                assert_eq!(t.opportunist_thirds, 24_000_000);
+            }
+        }
     }
 
     #[test]

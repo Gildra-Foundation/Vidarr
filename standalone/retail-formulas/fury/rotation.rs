@@ -226,6 +226,9 @@ struct State {
     // Remaining fixed cooldown in thirds of a microsecond. The same
     // value determines the four ticks without a separate state axis.
     odyn: u32,
+    // Both Raging Blow and Crushing Blow consume the same aura. Its
+    // maximum reachable stack count on Fury is one. Time is in thirds of μs.
+    opportunist: u32,
     weapon_phase: u8,
     rage: Rage,
     // Cooldowns in base unhasted ms, fixed aura durations in real microseconds.
@@ -289,6 +292,7 @@ struct Model {
 #[derive(Clone, Copy, Default)]
 struct Effect {
     blood_crit: bool,
+    reset_blow: bool,
     probability: f64,
     damage: f64,
     enrage_pad: u8,
@@ -561,6 +565,11 @@ impl Model {
             }
             Some(Action::RagingBlow | Action::CrushingBlow) => {
                 let damage = t.rb_mean[up]
+                    * if s.opportunist > 0 {
+                        t.opportunist_factor
+                    } else {
+                        1.
+                    }
                     * self.blood.raging_blow(s.blood)
                     * self.lightning[up].raging_blow_multiplier
                     * if s.hack > 0 {
@@ -570,6 +579,7 @@ impl Model {
                     };
                 effects[0] = Effect {
                     probability: t.refund[up],
+                    reset_blow: true,
                     damage,
                     hack: 0,
                     ..same
@@ -599,6 +609,7 @@ impl Model {
                     *e = Effect {
                         probability: outcome.probability,
                         blood_crit: false,
+                        reset_blow: false,
                         damage,
                         enrage_pad: 0,
                         enrage: 1000 * self.rampage.enrage_ms,
@@ -1120,6 +1131,19 @@ impl Model {
             .filter(|e| e.probability != 0.)
             .flat_map(|effect| storm::split(effect, q))
         {
+            // M70 sc_warrior.cpp:4994–5030,5162–5195. Both hands
+            // snapshot the old aura. A reset on a buffed cast spends it
+            // without a refresh. Restoring a charge via Rampage never grants it.
+            let opportunist = if matches!(action, Some(Action::RagingBlow | Action::CrushingBlow)) {
+                if effect.reset_blow && s.opportunist == 0 {
+                    t.opportunist_thirds
+                } else {
+                    0
+                }
+            } else {
+                s.opportunist
+            };
+            let opportunist = u64::from(opportunist).saturating_sub(duration) as u32;
             let blood = self
                 .blood
                 .advance(s.blood, action, effect.blood_crit, delta, |ms| {
@@ -1357,6 +1381,7 @@ impl Model {
                         extensions,
                         storm: reserve,
                         odyn,
+                        opportunist,
                         weapon_phase,
                         rage,
                         bt: bt.saturating_sub(delta),
@@ -2237,6 +2262,89 @@ impl RotationRates {
             Ok(dps)
         } else {
             Err(Error::Overflow)
+        }
+    }
+}
+
+#[test]
+fn opportunist_tracks_only_self_resets_and_never_chains() {
+    let b = Fury::new(&[
+        (112261, 1),
+        (112265, 1),
+        (112277, 1),
+        (112259, 1),
+        (112276, 1),
+        (112281, 1),
+        (119139, 1),
+        (117411, 1),
+        (123770, 1),
+    ])
+    .unwrap();
+    assert!(b
+        .unsupported_rotation_talents(Branch::Slayer)
+        .any(|id| id == 123770));
+    let weapon = Weapon {
+        min: 300.,
+        max: 420.,
+        speed: 3.6,
+        dps: 100.,
+    };
+    let prepare = b
+        .model_factory(
+            Branch::Slayer,
+            "dwarf",
+            &[],
+            false,
+            [&weapon; 2],
+            Armor::RAID_90.into(),
+            Resolution {
+                rage: Grid::Exact,
+                weapon_bins: 24,
+            },
+            None,
+        )
+        .unwrap();
+    for (reck, action) in [(false, Action::RagingBlow), (true, Action::CrushingBlow)] {
+        let model = prepare(reck, false, 0).unwrap();
+        let t = &model.strikes;
+        let unbuffed = State::default();
+        let buffed = State {
+            opportunist: 1,
+            ..unbuffed
+        };
+        assert_eq!(model.choose(unbuffed).unwrap(), Some(action));
+        let damage = |s| model.effects(s, Some(action), None).unwrap()[0].damage;
+        assert!((damage(buffed) / damage(unbuffed) - t.opportunist_factor).abs() < 1e-12);
+        let rows = model.row(unbuffed, None).unwrap();
+        let mut reset = 0.;
+        let elapsed = (3 * t.gcd_us) as u32;
+        for edge in rows {
+            if edge.next.debt == 0 {
+                reset += edge.probability;
+                assert_eq!(edge.next.opportunist, 24_000_000 - elapsed);
+            } else {
+                assert_eq!(edge.next.opportunist, 0);
+            }
+        }
+        assert!(reset > 0. && (reset - t.refund[0]).abs() < 1e-12);
+        assert!(model
+            .row(buffed, None)
+            .unwrap()
+            .iter()
+            .all(|edge| edge.next.opportunist == 0));
+        for time in [0, elapsed, elapsed + 1] {
+            let s = State {
+                rage: Rage::from_points(100.).unwrap(),
+                debt: t.ready_debt,
+                opportunist: time,
+                ..unbuffed
+            };
+            assert_eq!(model.choose(s).unwrap(), Some(Action::Rampage));
+            let rows = model.row(s, None).unwrap();
+            assert!(rows.iter().any(|e| e.next.hack > 0 && e.next.debt == 0));
+            assert!(rows
+                .iter()
+                .all(|e| e.next.opportunist == time.saturating_sub(elapsed)));
         }
     }
 }
