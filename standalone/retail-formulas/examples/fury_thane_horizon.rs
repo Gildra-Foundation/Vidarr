@@ -147,7 +147,7 @@ fn main() {
         };
         print!("{variant}\t{clock}\t{mode}\t{us}\t{budget}\t{seed}\t{off}\t");
         let Some(f) = rows.get(i) else {
-            println!("limit{}", "\t".repeat(14));
+            println!("limit{}-", "\t".repeat(14));
             continue;
         };
         let (gain, se) = if i == 0 {
