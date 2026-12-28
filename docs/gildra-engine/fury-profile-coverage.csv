@@ -20,10 +20,10 @@ Elkardia,thane,Fury,90427,112298,1,Improved Whirlwind,admitted,accepted,отде
 Elkardia,thane,Fury,90428,112299,2,Cruelty,admitted,accepted,изменение в контроле двух атак
 Elkardia,thane,Fury,90429,112300,1,Improved Execute,admitted,accepted,отдельный вклад ранга не проверен
 Elkardia,thane,Fury,90430,112301,1,Sudden Death,admitted,accepted,отдельный вклад ранга не проверен
-Elkardia,thane,Fury,109962,136447,1,Ragedrinker,missing,blocked,не проверено
+Elkardia,thane,Fury,109962,136447,1,Ragedrinker,admitted,accepted,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 Elkardia,thane,Fury,109966,136451,1,Deep Wounds,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 Elkardia,thane,Fury,109967,137487,1,Carving Blades,admitted,accepted,изменение DPS в одноцелевом контроле Rust
-Elkardia,thane,Fury,109969,136454,1,Scent of Blood,missing,blocked,не проверено
+Elkardia,thane,Fury,109969,136454,1,Scent of Blood,admitted,accepted,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 Elkardia,thane,Fury,110203,136735,1,Odyn's Fury,missing,blocked,не проверено
 Elkardia,thane,Fury,110330,136890,1,Invigorating Fury,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 Elkardia,thane,Fury,110412,137002,1,Rampaging Berserker,missing,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
@@ -68,7 +68,7 @@ Elkardia,thane,Warrior,108543,134032,1,Anger Management,missing,blocked,изме
 Elkardia,thane,Warrior,108705,134254,1,Intimidating Shout,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 Elkardia,thane,Warrior,110118,136625,1,Javelineer,admitted,accepted,действие недоступно в условиях контроля Rust. Урон при активации не проверен
 Elkardia,thane,Warrior,110119,136626,1,Field Dressing,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
-Elkardia,thane,Warrior,110654,137472,1,Storm of Blood,missing,blocked,не проверено
+Elkardia,thane,Warrior,110654,137472,1,Storm of Blood,admitted,accepted,изменение DPS в одноцелевом контроле Rust
 MID1,slayer,Fury,90387,112255,1,Wrath and Fury,admitted,accepted,изменение в контроле двух атак
 MID1,slayer,Fury,90388,119139,1,Reckless Abandon,admitted,accepted,отдельный вклад ранга не проверен
 MID1,slayer,Fury,90390,112259,1,Improved Raging Blow,admitted,accepted,изменение в контроле двух атак
@@ -79,7 +79,7 @@ MID1,slayer,Fury,90396,112265,1,Raging Blow,admitted,accepted,отдельный
 MID1,slayer,Fury,90397,112266,2,Spite,admitted,accepted,изменение в контроле двух атак
 MID1,slayer,Fury,90398,112267,1,Frenzied Enrage,missing,blocked,не проверено
 MID1,slayer,Fury,90399,112268,1,Fresh Meat,admitted,accepted,изменение в контроле двух атак
-MID1,slayer,Fury,90401,112270,1,Bloodborne,missing,blocked,не проверено
+MID1,slayer,Fury,90401,112270,1,Bloodborne,admitted,accepted,изменение DPS в одноцелевом контроле Rust
 MID1,slayer,Fury,90402,112271,1,"Cold Steel, Hot Blood",missing,blocked,не проверено
 MID1,slayer,Fury,90403,112272,1,Focus in Chaos,admitted,accepted,отдельный вклад ранга не проверен
 MID1,slayer,Fury,90406,112275,1,Frenzy,missing,blocked,не проверено
@@ -94,7 +94,7 @@ MID1,slayer,Fury,90429,112300,1,Improved Execute,admitted,accepted,отдель�
 MID1,slayer,Fury,90430,112301,1,Sudden Death,admitted,accepted,отдельный вклад ранга не проверен
 MID1,slayer,Fury,109964,136449,1,Surge of Adrenaline,missing,blocked,не проверено
 MID1,slayer,Fury,109966,136451,1,Deep Wounds,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-MID1,slayer,Fury,109968,136453,1,Executioner's Wrath,missing,blocked,не проверено
+MID1,slayer,Fury,109968,136453,1,Executioner's Wrath,admitted,accepted,изменение DPS в одноцелевом контроле Rust
 MID1,slayer,Fury,110203,136735,1,Odyn's Fury,missing,blocked,не проверено
 MID1,slayer,Fury,110412,137002,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID1,slayer,Fury,110412,137003,2,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
@@ -143,7 +143,7 @@ MID1,slayer,Warrior,108544,134033,1,Battlefield Commander,admitted,accepted,от
 MID1,slayer,Warrior,108685,134225,1,Resonant Voice,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID1,slayer,Warrior,108705,136627,1,Piercing Howl,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID1,slayer,Warrior,110119,136626,1,Field Dressing,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
-MID1,slayer,Warrior,110654,137472,1,Storm of Blood,missing,blocked,не проверено
+MID1,slayer,Warrior,110654,137472,1,Storm of Blood,admitted,blocked,изменение DPS в одноцелевом контроле Rust
 MID2,slayer,Fury,90387,112255,1,Wrath and Fury,admitted,accepted,изменение в контроле двух атак
 MID2,slayer,Fury,90388,119139,1,Reckless Abandon,admitted,accepted,отдельный вклад ранга не проверен
 MID2,slayer,Fury,90390,112259,1,Improved Raging Blow,admitted,accepted,изменение в контроле двух атак
@@ -154,7 +154,7 @@ MID2,slayer,Fury,90396,112265,1,Raging Blow,admitted,accepted,отдельный
 MID2,slayer,Fury,90397,112266,2,Spite,admitted,accepted,изменение в контроле двух атак
 MID2,slayer,Fury,90398,112267,1,Frenzied Enrage,missing,blocked,не проверено
 MID2,slayer,Fury,90399,112268,1,Fresh Meat,admitted,accepted,изменение в контроле двух атак
-MID2,slayer,Fury,90401,112270,1,Bloodborne,missing,blocked,не проверено
+MID2,slayer,Fury,90401,112270,1,Bloodborne,admitted,accepted,изменение DPS в одноцелевом контроле Rust
 MID2,slayer,Fury,90402,112271,1,"Cold Steel, Hot Blood",missing,blocked,не проверено
 MID2,slayer,Fury,90403,112272,1,Focus in Chaos,admitted,accepted,отдельный вклад ранга не проверен
 MID2,slayer,Fury,90406,112275,1,Frenzy,missing,blocked,не проверено
@@ -169,7 +169,7 @@ MID2,slayer,Fury,90429,112300,1,Improved Execute,admitted,accepted,отдель�
 MID2,slayer,Fury,90430,112301,1,Sudden Death,admitted,accepted,отдельный вклад ранга не проверен
 MID2,slayer,Fury,109964,136449,1,Surge of Adrenaline,missing,blocked,не проверено
 MID2,slayer,Fury,109966,136451,1,Deep Wounds,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-MID2,slayer,Fury,109968,136453,1,Executioner's Wrath,missing,blocked,не проверено
+MID2,slayer,Fury,109968,136453,1,Executioner's Wrath,admitted,accepted,изменение DPS в одноцелевом контроле Rust
 MID2,slayer,Fury,110203,136735,1,Odyn's Fury,missing,blocked,не проверено
 MID2,slayer,Fury,110412,137002,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID2,slayer,Fury,110412,137003,2,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
@@ -223,4 +223,4 @@ MID2,slayer,Warrior,108544,134033,1,Battlefield Commander,admitted,accepted,от
 MID2,slayer,Warrior,108685,134225,1,Resonant Voice,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID2,slayer,Warrior,108705,136627,1,Piercing Howl,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 MID2,slayer,Warrior,110119,136626,1,Field Dressing,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
-MID2,slayer,Warrior,110654,137472,1,Storm of Blood,missing,blocked,не проверено
+MID2,slayer,Warrior,110654,137472,1,Storm of Blood,admitted,blocked,изменение DPS в одноцелевом контроле Rust

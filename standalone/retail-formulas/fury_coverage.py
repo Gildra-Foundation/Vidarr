@@ -93,6 +93,11 @@ COMMON = {
     **FURY_NEUTRAL,
     112209: "Урон и бонусная часть критов Raging Blow, Crushing Blow и Whirlwind. С Crashing Thunder также Thunder Clap и Thunder Blast",
     134226: "Прямой урон Bloodthirst и Bloodbath. Плоский модификатор бонуса крита не применяется в M70",
+    136447: "После крита Bloodthirst или Bloodbath усиливает обе руки Raging Blow и Crushing Blow на 10% в течение 4 с",
+    136454: "Rampage даёт до двух зарядов с общим таймером 18 с. Bloodthirst или Bloodbath получает 10% за заряд и расходует один",
+    112270: "На 8 с после Bloodthirst или Bloodbath усиливает периодический урон Bloodbath, Deep Wounds и Rend на 20% в момент тика",
+    136453: "Execute даёт 5 дополнительной ярости до Recklessness и на 4 с усиливает каждый попавший в окно удар Rampage на 10%",
+    137472: "Rend от Whirlwind и с Crashing Thunder от Thunder Clap и Thunder Blast. При наличии источника только без ручных кулдаунов и Imminent Demise",
     136448: "Только ниже 35% здоровья цели повышает прямой урон Bloodthirst и Bloodbath на 25%",
     137487: "На одной цели усиливает Whirlwind на 50%. В списке Thane Whirlwind не используется",
     **{entry: text for entry, text in CONTROL.items() if entry != 112224},
@@ -297,7 +302,12 @@ CASTS = {
     "thunder_clap": "clap_dps",
     "thunder_blast": "blast_dps",
 }
-PROCS = {117411: "slayer_dps", 117400: "lightning_dps", 136451: "wounds_dps"}
+PROCS = {
+    117411: "slayer_dps",
+    117400: "lightning_dps",
+    136451: "wounds_dps",
+    137472: "rend_dps",
+}
 
 
 def rotation_lists(entry):
@@ -473,6 +483,8 @@ def dps_evidence(entry):
     if entry in {
         112209,
         134226,
+        136447,
+        136454,
         117402,
         117404,
         134032,
@@ -482,7 +494,14 @@ def dps_evidence(entry):
         137002,
     }:
         return "изменение DPS в одноцелевом контроле Rust со сверкой в SimC"
-    if entry in THANE_DAMAGE or entry in {117398, 136448, 137487}:
+    if entry in THANE_DAMAGE or entry in {
+        117398,
+        136448,
+        137487,
+        136453,
+        112270,
+        137472,
+    }:
         return "изменение DPS в одноцелевом контроле Rust"
     if entry in ROTATION:
         return "отдельный вклад ранга не проверен"
