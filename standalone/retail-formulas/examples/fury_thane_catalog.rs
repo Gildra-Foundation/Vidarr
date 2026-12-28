@@ -1,5 +1,6 @@
-//! WORKERS GROUPS. Probe all positive Warrior, Fury and Thane ranks
+//! WORKERS GROUPS [variable]. Probe all positive Warrior, Fury and Thane ranks
 //! against the original level-81 profile. Never impute unsupported DPS.
+//! The optional variable clock uses M70 timing. Omit it for the fixed baseline.
 #[path = "support/catalog.rs"]
 mod catalog;
 #[path = "support/elkardia.rs"]
@@ -9,7 +10,7 @@ use retail_formulas::{
     fury::{
         analytical::Failure,
         rotation::{
-            hybrid::{Candidate, Horizon},
+            hybrid::{Candidate, Horizon, SlayerTiming},
             Grid, Resolution,
         },
     },
@@ -28,7 +29,7 @@ fn selected() -> Vec<catalog::Entry> {
     )
 }
 
-fn prepare(entries: &[catalog::Entry], workers: usize) -> Result<Horizon, Failure> {
+fn prepare(entries: &[catalog::Entry], workers: usize, variable: bool) -> Result<Horizon, Failure> {
     let build = elkardia::control(entries, 0);
     let input = Candidate {
         build: &build,
@@ -42,20 +43,33 @@ fn prepare(entries: &[catalog::Entry], workers: usize) -> Result<Horizon, Failur
             weapon_bins: 1,
         },
     };
-    Ok(Horizon::prepare_charge(&[input], workers)?.pop().unwrap())
+    if variable {
+        let mut model = Horizon::prepare_thane_variable_charge(&[input], workers)?
+            .pop()
+            .unwrap();
+        model.set_variable_timing(SlayerTiming::M70)?;
+        Ok(model)
+    } else {
+        Ok(Horizon::prepare_charge(&[input], workers)?.pop().unwrap())
+    }
 }
 
 fn main() {
     let mut args = std::env::args().skip(1);
     let workers = args.next().unwrap().parse().unwrap();
     let groups = args.next().unwrap().parse().unwrap();
+    let variable = match args.next().as_deref() {
+        None => false,
+        Some("variable") => true,
+        Some(_) => panic!("expected WORKERS GROUPS [variable]"),
+    };
     assert!(args.next().is_none() && workers > 0 && groups >= 2);
     let original = selected();
     let cases = catalog::variants(&original, THANE);
     let mut models = Vec::new();
     let mut slots = Vec::new();
     for (&(id, _), entries) in &cases {
-        match prepare(entries, workers) {
+        match prepare(entries, workers, variable) {
             Ok(m) => {
                 slots.push(Ok(models.len()));
                 models.push(m);
@@ -96,8 +110,7 @@ mod tests {
     use super::*;
     use std::collections::BTreeSet;
 
-    #[test]
-    fn report_every_missing_rank_including_a_blocker_on_a_different_node() {
+    fn blocked_ranks(variable: bool) -> Vec<(u32, u8, u32)> {
         let all = catalog::catalog(THANE);
         assert_eq!(all.len(), 115);
         assert_eq!(all.iter().map(|e| e.0).collect::<BTreeSet<_>>().len(), 105);
@@ -110,14 +123,19 @@ mod tests {
         );
         let mut blocked = Vec::new();
         for ((id, rank), entries) in cases {
-            match prepare(&entries, 1) {
+            match prepare(&entries, 1, variable) {
                 Ok(_) => (),
                 Err(Failure::UnsupportedTalent(blocker)) => blocked.push((id, rank, blocker)),
                 Err(e) => panic!("unexpected failure on {id}@{rank}: {e:?}"),
             }
         }
+        blocked
+    }
+
+    #[test]
+    fn report_every_missing_rank_including_a_blocker_on_a_different_node() {
         assert_eq!(
-            blocked,
+            blocked_ranks(false),
             [
                 (112205, 1, 117402),
                 (112224, 1, 112224),
@@ -129,6 +147,19 @@ mod tests {
                 (117382, 1, 117402),
                 (118833, 1, 118833),
                 (136449, 1, 136449)
+            ]
+        );
+    }
+
+    #[test]
+    fn variable_clock_accepts_all_haste_ranks_and_cold_steel() {
+        assert_eq!(
+            blocked_ranks(true),
+            [
+                (112205, 1, 117402),
+                (112285, 1, 117402),
+                (117382, 1, 117402),
+                (118833, 1, 118833),
             ]
         );
     }
