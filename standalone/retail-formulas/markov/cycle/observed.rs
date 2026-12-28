@@ -88,6 +88,7 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         row: &mut impl FnMut(S, M, &[f64; N], u64, L) -> Result<(L, [f64; K]), E>,
     ) -> Result<Columns<L>, E> {
         let mut cells: usize = initial.values().map(Vec::len).sum();
+        let mut flow = Columns::new();
         let mut blocks = vec![BTreeMap::new(); self.product.delays + 1];
         blocks[0] = initial;
         for (index, k) in self.product.factors.iter().enumerate() {
@@ -105,7 +106,13 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                             } else {
                                 slot
                             }];
-                            let (next, reward) = if degree < start {
+                            let skip = match &self.product.credit {
+                                Some(c) => {
+                                    sums.is_none() && c.nodes[degree].shortest > ranks.len() - start
+                                }
+                                None => degree < start,
+                            };
+                            let (next, reward) = if skip {
                                 (mark, [0.; K])
                             } else {
                                 row(
@@ -123,8 +130,16 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                             }
                             // An overshoot returns to degree zero, even
                             // if the row would skip several coefficients.
-                            let target = ranks.get(degree + r.delay as usize).unwrap_or(&ranks[0]);
-                            let dest = match rest[r.delay as usize - 1].entry(next) {
+                            let stride = self.product.stride(degree, index, slot, r);
+                            let (target, block) = if stride == 0 {
+                                (&ranks[0], &mut flow)
+                            } else {
+                                (
+                                    ranks.get(degree + stride).unwrap_or(&ranks[0]),
+                                    &mut rest[stride - 1],
+                                )
+                            };
+                            let dest = match block.entry(next) {
                                 Entry::Occupied(e) => e.into_mut(),
                                 Entry::Vacant(e) => {
                                     cells += target.len;
@@ -144,7 +159,6 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                 blocks.rotate_left(1);
             }
         }
-        let mut flow = Columns::new();
         for block in blocks {
             for (mark, column) in block {
                 match flow.entry(mark) {

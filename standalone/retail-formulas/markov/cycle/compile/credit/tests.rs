@@ -1,0 +1,218 @@
+use super::{accelerated, Band, Error, Outcome};
+use crate::markov::stationary;
+
+const UNIT: u64 = 250_000;
+const SECONDS: f64 = 0.25;
+
+fn band(mode: u8, power: usize) -> Band<u8> {
+    Band {
+        mode,
+        power,
+        shared_before: None,
+    }
+}
+
+fn close(a: f64, b: f64) {
+    assert!((a - b).abs() < 1e-10, "{a} vs {b}");
+}
+
+fn credit(s: bool, mode: u8) -> u64 {
+    if s {
+        (u64::from(mode) + 1) * UNIT / 2
+    } else {
+        0
+    }
+}
+
+fn law(s: bool, mode: u8) -> Vec<Outcome<bool, 2>> {
+    let p = if s { 0.25 } else { 0.75 };
+    // Two branches share a destination and give different rewards.
+    [
+        (true, p, 2.),
+        (false, (1. - p) / 2., 3.),
+        (false, (1. - p) / 2., 7.),
+    ]
+    .map(|(next, probability, amount)| Outcome {
+        next,
+        probability,
+        seconds: SECONDS,
+        rewards: [f64::from(mode == 0), amount * f64::from(mode + 1)],
+    })
+    .into()
+}
+
+#[test]
+fn variable_prices_match_the_explicit_joint_chain_on_both_sides_of_a_tie() {
+    // No return before the third decision. Equal elapsed times can have
+    // different remaining cooldowns. A one-microsecond change
+    // at the deadline must move the exact ties to the correct side.
+    for deadline in [5 * UNIT - 1, 5 * UNIT, 5 * UNIT + 1] {
+        let count = deadline.div_ceil(UNIT) as usize;
+        let bands = [band(0, 1), band(1, 2), band(2, count - 3)];
+        let b = accelerated(&[false], &bands, UNIT, deadline, |s, m| {
+            Ok::<_, Error>((law(s, m), credit(s, m)))
+        })
+        .unwrap();
+        assert!(b.seconds >= 3. * SECONDS && b.seconds < deadline as f64 / 1e6);
+        for memory in 1..=3 {
+            let mask = (1u8 << memory) - 1;
+            let observed = b
+                .observe_periodic(0u8, memory, |s, mode, r, delay, mark| {
+                    // Packed strides must never leak into real holding times.
+                    assert_eq!(delay, 1);
+                    Ok::<_, Error>((
+                        ((mark << 1) | u8::from(s)) & mask,
+                        [
+                            r[1] * f64::from(mark.count_ones().pow(2)),
+                            f64::from(mark) * f64::from(s && mode == 0),
+                        ],
+                    ))
+                })
+                .unwrap();
+
+            // Independent clock: elapsed time and total spend are separate
+            // state coordinates. No packed classes or renewal kernel.
+            let exact = stationary((false, 0u64, 0u64, 0u8), |(s, time, spent, history)| {
+                let mode = if time == 0 {
+                    0
+                } else if time < 3 * UNIT {
+                    1
+                } else {
+                    2
+                };
+                let elapsed = time + UNIT;
+                let saved = credit(s, mode);
+                let total = spent + saved;
+                let advance = elapsed + total;
+                let (t, c) = if advance >= deadline {
+                    (0, 0)
+                } else {
+                    (elapsed, total)
+                };
+                let next_history = (2 * history + u8::from(s)) % (mask + 1);
+                law(s, mode)
+                    .into_iter()
+                    .map(|edge| Outcome {
+                        next: (edge.next, t, c, next_history),
+                        probability: edge.probability,
+                        seconds: edge.seconds,
+                        rewards: [
+                            f64::from(time == 0),
+                            edge.rewards[1],
+                            saved as f64 / 1e6,
+                            advance.saturating_sub(deadline) as f64 / 1e6,
+                            edge.rewards[1] * f64::from(history.count_ones()).powi(2),
+                            f64::from(history) * f64::from(s && time == 0),
+                        ],
+                    })
+                    .collect()
+            })
+            .unwrap();
+            let [starts, damage, reduction, excess, bonus, carried] = exact.rates;
+            close(b.seconds, 1. / starts);
+            close(b.rates.per_second[0], starts);
+            close(b.rates.per_second[1], damage);
+            close(b.clock.reduction, reduction);
+            close(b.clock.excess, excess);
+            close(observed[0], bonus);
+            close(observed[1], carried);
+            assert!(excess > 0. && carried > 0.);
+            for (&s, &mass) in b.states.iter().zip(&b.mass) {
+                let at_cut: f64 = exact
+                    .probabilities
+                    .iter()
+                    .filter(|((state, t, _, _), _)| *state == s && *t == 0)
+                    .map(|(_, p)| p)
+                    .sum();
+                close(mass, at_cut / (starts * exact.mean_seconds));
+            }
+        }
+    }
+}
+
+fn deterministic(s: bool, next: bool) -> Vec<Outcome<bool, 1>> {
+    vec![Outcome {
+        next,
+        probability: 1.,
+        seconds: SECONDS,
+        rewards: [f64::from(s)],
+    }]
+}
+
+#[test]
+fn first_row_can_discover_a_new_origin_even_with_unreachable_later_bands() {
+    let b = accelerated(
+        &[false],
+        &[band(0, 1), band(1, 2)],
+        UNIT,
+        3 * UNIT,
+        |s, m| {
+            assert_eq!(m, 0);
+            Ok::<_, Error>((deterministic(s, !s), if s { 4 * UNIT } else { 2 * UNIT }))
+        },
+    )
+    .unwrap();
+    assert_eq!(b.rates.states, 2);
+    close(b.seconds, SECONDS);
+    close(b.rates.per_second[0], 0.5 / SECONDS);
+    close(b.clock.reduction, 3.);
+    close(b.clock.excess, 1.);
+    let rates = b
+        .observe_periodic(false, 1, |s, _, _, _, last| {
+            Ok::<_, Error>((s, [f64::from(s != last)]))
+        })
+        .unwrap();
+    close(rates[0], 1. / SECONDS);
+}
+
+#[test]
+fn immediate_and_late_returns_can_form_distinct_closed_classes() {
+    // False returns immediately to false. True passes through false
+    // and returns to true. The union of the physical rows is connected.
+    let result = accelerated(
+        &[false, true],
+        &[band(0, 1), band(1, 1)],
+        UNIT,
+        2 * UNIT,
+        |s, m| {
+            let immediate = !s && m == 0;
+            Ok::<_, Error>((deterministic(s, m == 1), if immediate { UNIT } else { 0 }))
+        },
+    );
+    assert!(matches!(result, Err(Error::NonUniqueOrIllConditioned)));
+}
+
+#[test]
+fn shared_attack_rows_do_not_imply_equal_reductions() {
+    let mut second = band(1, 2);
+    second.shared_before = Some((0, 2 * UNIT));
+    let b = accelerated(&[false], &[band(0, 1), second], UNIT, 3 * UNIT, |s, m| {
+        // Only the second occurrence of this self-loop grants credit.
+        Ok::<_, Error>((deterministic(s, s), u64::from(m) * UNIT))
+    })
+    .unwrap();
+    close(b.seconds, 2. * SECONDS);
+    close(b.clock.reduction, 0.5);
+    close(b.clock.excess, 0.);
+}
+
+#[test]
+fn rejects_malformed_clock_and_invalid_rows_discovered_after_renewal() {
+    let run = |power, bad_credit, bad_seconds| {
+        accelerated(&[false], &[band(0, power)], UNIT, 2 * UNIT, |s, _| {
+            let mut edges = deterministic(s, !s);
+            if s {
+                edges[0].seconds = bad_seconds;
+            }
+            Ok::<_, Error>((edges, if s { bad_credit } else { UNIT }))
+        })
+    };
+    for bad in [
+        run(1, 0, SECONDS),
+        run(3, 0, SECONDS),
+        run(2, u64::MAX, SECONDS),
+        run(2, 0, 2. * SECONDS),
+    ] {
+        assert!(matches!(bad, Err(Error::InvalidLaw)));
+    }
+}

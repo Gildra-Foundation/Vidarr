@@ -12,6 +12,7 @@ mod aura;
 #[cfg(test)]
 mod aura_tests;
 mod compile;
+pub(crate) use compile::accelerated;
 #[cfg(test)]
 mod conditional_tests;
 mod observed;
@@ -47,7 +48,22 @@ struct Kernel {
     edges: Vec<(u32, f64)>,
 }
 
+// Ordinary products use wall-clock degree directly. With cooldown
+// reductions, one elapsed degree can have several distinct residuals.
+// The packed polynomial then has a separate stride for each cost.
+struct Credit {
+    classes: Vec<Vec<usize>>,
+    costs: Vec<u64>,
+    nodes: Vec<Residual>,
+}
+struct Residual {
+    stride: Vec<usize>,
+    shortest: usize,
+    left_us: u64,
+}
+
 struct Product<const N: usize> {
+    credit: Option<Credit>,
     factors: Vec<Kernel>,
     support: Vec<Support>,
     // Empty for the ordinary fixed-band product, which indexes rows by state.
@@ -61,6 +77,14 @@ struct Product<const N: usize> {
 }
 
 impl<const N: usize> Product<N> {
+    #[inline]
+    fn stride(&self, degree: usize, band: usize, slot: usize, row: &Row) -> usize {
+        match &self.credit {
+            None => row.delay as usize,
+            Some(c) => c.nodes[degree].stride[c.classes[band][slot]],
+        }
+    }
+
     #[inline]
     fn edges(&self, row: &Row) -> &[(u32, f64)] {
         &self.factors[row.owner as usize].edges[row.start as usize..row.end as usize]
@@ -87,9 +111,10 @@ impl<const N: usize> Product<N> {
     fn apply(&self, x: &[f64], mut totals: Option<&mut [f64]>) -> Vec<f64> {
         let n = x.len();
         let mut coeff = vec![vec![0.; n]; self.delays + 1];
+        let mut returns = vec![0.; n];
         coeff[0].copy_from_slice(x);
         let mut visits = Vec::<f64>::new();
-        for k in &self.factors {
+        for (band, k) in self.factors.iter().enumerate() {
             if totals.is_some() {
                 visits.resize(k.rows.len(), 0.);
                 visits.fill(0.);
@@ -103,7 +128,24 @@ impl<const N: usize> Product<N> {
                             visits[slot] += mass;
                         }
                         let row = &k.rows[slot];
-                        let dest = &mut rest[row.delay as usize - 1];
+                        let stride = self.stride(degree, band, slot, row);
+                        let dest = if stride == 0 {
+                            &mut returns
+                        } else {
+                            &mut rest[stride - 1]
+                        };
+                        if let Some(t) = totals.as_deref_mut() {
+                            if let Some(c) = &self.credit {
+                                let saved = c.costs[c.classes[band][slot]];
+                                t[N + 1] += mass * saved as f64;
+                                if stride == 0 {
+                                    let elapsed =
+                                        (self.rewards[row.mean as usize].0 * 1e6).round() as u64;
+                                    t[N + 2] +=
+                                        mass * (elapsed + saved - c.nodes[degree].left_us) as f64;
+                                }
+                            }
+                        }
                         for &(j, p) in self.edges(row) {
                             dest[j as usize] += mass * p;
                         }
@@ -123,6 +165,9 @@ impl<const N: usize> Product<N> {
                     }
                 }
             }
+        }
+        if self.credit.is_some() {
+            return returns;
         }
         let (first, rest) = coeff.split_first_mut().unwrap();
         for other in rest {
@@ -153,13 +198,18 @@ impl<const N: usize> Product<N> {
             for c in &mut coeff {
                 c.copy_from_slice(&reached);
             }
-            for k in self.factors.iter().rev() {
+            for (band, k) in self.factors.iter().enumerate().rev() {
                 for degree in k.degrees.clone().rev() {
                     coeff.rotate_right(1);
                     let (front, rest) = coeff.split_first_mut().unwrap();
                     for (i, slot) in self.indices(degree) {
                         let row = &k.rows[slot];
-                        let dest = &rest[row.delay as usize - 1];
+                        let stride = self.stride(degree, band, slot, row);
+                        let dest = if stride == 0 {
+                            &reached
+                        } else {
+                            &rest[stride - 1]
+                        };
                         front[i] = self.edges(row).iter().any(|&(j, _)| dest[j as usize]);
                     }
                 }
@@ -179,13 +229,13 @@ impl<const N: usize> Product<N> {
         false
     }
 
-    fn balance(&self, n: usize) -> Result<(Rates<N>, f64, Vec<f64>), Error> {
+    fn balance(&self, n: usize) -> Result<(Rates<N>, f64, Vec<f64>, ClockRates), Error> {
         let mass = 1. / self.support[0].indices().count() as f64;
         let mut x = vec![0.; n];
         for i in self.support[0].indices() {
             x[i] = mass;
         }
-        let mut sums = vec![0.; N + 1];
+        let mut sums = vec![0.; N + 3];
         let mut measure = false;
         const DEPTH: usize = 16;
         let mut history: Vec<(Vec<f64>, Vec<f64>)> = Vec::new();
@@ -214,6 +264,10 @@ impl<const N: usize> Product<N> {
                     },
                     duration,
                     x,
+                    ClockRates {
+                        reduction: sums[N + 1] / 1e6 / duration,
+                        excess: sums[N + 2] / 1e6 / duration,
+                    },
                 ));
             }
             measure = residual < 1e-11;
@@ -259,7 +313,14 @@ impl<const N: usize> Product<N> {
     }
 }
 
+#[derive(Clone, Copy, Debug, Default)]
+pub(crate) struct ClockRates {
+    pub reduction: f64,
+    pub excess: f64,
+}
+
 pub(crate) struct Balance<S, M, const N: usize> {
+    pub clock: ClockRates,
     pub rates: Rates<N>,
     pub seconds: f64,
     mass: Vec<f64>,
@@ -311,8 +372,9 @@ pub(crate) fn balance<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usi
         return Err(Error::InvalidLaw.into());
     }
     let (states, product) = compile::product(origins, bands, unit_us, divisor, max_delay, law)?;
-    let (rates, seconds, mass) = product.balance(states.len())?;
+    let (rates, seconds, mass, clock) = product.balance(states.len())?;
     Ok(Balance {
+        clock,
         rates,
         seconds,
         mass,
@@ -379,8 +441,9 @@ pub(crate) fn conditional_tail<
     }
     let (states, product, modes) =
         compile::conditional(origins, tail, unit_us, divisor, max_delay, mode, law)?;
-    let (rates, seconds, mass) = product.balance(states.len())?;
+    let (rates, seconds, mass, clock) = product.balance(states.len())?;
     Ok(Balance {
+        clock,
         rates,
         seconds,
         mass,

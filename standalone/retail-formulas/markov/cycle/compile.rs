@@ -4,6 +4,9 @@ use super::{Band, Error, Kernel, Outcome, Product, Rewards, Row, Support, MAX_LI
 use std::collections::HashMap;
 use std::hash::{BuildHasherDefault, DefaultHasher, Hash};
 
+mod credit;
+pub(crate) use credit::accelerated;
+
 struct Builder<S, const N: usize> {
     ids: HashMap<S, u32, BuildHasherDefault<DefaultHasher>>,
     states: Vec<S>,
@@ -177,6 +180,7 @@ fn closure<S: Eq + Hash + Copy, E: From<Error>, const N: usize>(
     Ok((
         graph.states,
         Product {
+            credit: None,
             factors: graph.factors,
             support,
             schedule: Vec::new(),
