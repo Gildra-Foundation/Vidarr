@@ -1,5 +1,5 @@
 //! Pair each Elkardia control with the same build plus Odyn's Fury.
-//! PROFILE HEALTH matrix or PROFILE HEALTH sample|adaptive WORKERS SEED
+//! PROFILE HEALTH matrix or PROFILE HEALTH sample|adaptive|timing WORKERS SEED
 //! GROUPS WARMUP CYCLES BINS. Zero bins uses the matrix's Five / 1 grid.
 #[path = "support/elkardia.rs"]
 mod elkardia;
@@ -64,8 +64,20 @@ fn main() {
         gear[0].ratings[1] = 0.;
     }
     let selected = selection(&name);
-    let variants = [control(&selected, ODYN), control(&selected, 0)];
-    let prefix = |i: usize| format!("{name},{health},{i},{}", selected.len() - 1 + i);
+    let mode = args.next();
+    let timing = mode.as_deref() == Some("timing");
+    let variants = [
+        control(&selected, if timing { 0 } else { ODYN }),
+        control(&selected, 0),
+    ];
+    let prefix = |i: usize| {
+        let (tag, count) = if timing {
+            (["immediate", "delayed"][i], selected.len())
+        } else {
+            (["0", "1"][i], selected.len() - 1 + i)
+        };
+        format!("{name},{health},{tag},{count}")
+    };
     let weapons = [&MAIN, &OFF];
     macro_rules! fields {
         ($i:ident, $r:ident, $gain:expr, $power:expr) => {{
@@ -109,7 +121,7 @@ fn main() {
             format!("{},ok,{csv}", prefix($i))
         }};
     }
-    match args.next().as_deref() {
+    match mode.as_deref() {
         Some("matrix") => {
             assert!(args.next().is_none());
             let header = format!("{COMMON},states,links,residual");
@@ -142,7 +154,7 @@ fn main() {
                 }
             }
         }
-        Some(mode @ ("sample" | "adaptive")) => {
+        Some(mode @ ("sample" | "adaptive" | "timing")) => {
             let workers = args.next().unwrap().parse().unwrap();
             let seed = args.next().unwrap().parse().unwrap();
             let [batches, warmup, cycles] =
@@ -166,7 +178,11 @@ fn main() {
                 target,
                 resolution,
             });
-            let models = Storm::prepare_many(&candidates, workers).unwrap();
+            let mut models = Storm::prepare_many(&candidates, workers).unwrap();
+            if timing {
+                let delayed = models.pop().unwrap().with_odyn_table_delays().unwrap();
+                models.push(delayed);
+            }
             let pilot = Budget {
                 seed,
                 batches,
@@ -186,7 +202,12 @@ fn main() {
                 (rows, gains, pilot)
             };
             let Budget { seed, batches, .. } = budget;
-            println!("{COMMON},odyn_carry_per_s,odyn_cooldown_carry_per_s,berserk_carry_per_s,bath_carry_per_s,wounds_carry_per_s,se,gain_se_pp,steps,seed,groups,warmup,cycles,bins");
+            let header = if timing {
+                COMMON.replace(",odyn,", ",timing,")
+            } else {
+                COMMON.to_owned()
+            };
+            println!("{header},odyn_carry_per_s,odyn_cooldown_carry_per_s,berserk_carry_per_s,bath_carry_per_s,wounds_carry_per_s,se,gain_se_pp,steps,seed,groups,warmup,cycles,bins");
             for (i, r) in rows.iter().enumerate() {
                 let (gain, se) = if i == 0 {
                     (0., 0.)
@@ -206,13 +227,67 @@ fn main() {
                 );
             }
         }
-        _ => panic!("expected matrix, sample or adaptive"),
+        _ => panic!("expected matrix, sample, adaptive or timing"),
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn delaying_only_impacts_cannot_change_proc_or_action_frequencies() {
+        let ranks = selection("extended");
+        let build = control(&ranks, 0);
+        let prepare = |fury: &retail_formulas::fury::Fury| {
+            fury.prepare_hybrid_storm(
+                "blood_elf",
+                &GEAR,
+                true,
+                [&MAIN, &OFF],
+                Armor::RAID_81.into(),
+                Resolution {
+                    rage: Grid::Exact,
+                    weapon_bins: 24,
+                },
+            )
+            .unwrap()
+        };
+        assert!(prepare(&control(&ranks, ODYN))
+            .with_odyn_table_delays()
+            .is_err());
+        let models = [
+            prepare(&build),
+            prepare(&build).with_odyn_table_delays().unwrap(),
+        ];
+        let budget = Budget {
+            seed: 315821,
+            batches: 4,
+            warmup: 2,
+            cycles: 12,
+        };
+        let (r, gains) = Storm::compare(&models, budget, 2).unwrap();
+        let a = r[0];
+        let b = r[1];
+        assert_eq!(a.steps, b.steps);
+        assert_eq!(a.generated, b.generated);
+        assert_eq!(a.spent, b.spent);
+        assert_eq!(a.odyn_per_second, b.odyn_per_second);
+        assert_eq!(a.berserker, b.berserker);
+        assert_eq!(a.lightning_dps, b.lightning_dps);
+        assert_eq!(a.wounds_dps, b.wounds_dps);
+        assert_eq!(a.bloodbath_dot_dps, b.bloodbath_dot_dps);
+        assert_eq!(a.sudden_death_per_second, b.sudden_death_per_second);
+        assert_ne!(a.odyn_dps, b.odyn_dps);
+        assert!(gains[0].standard_error_pp > 0.);
+        let rest = |v: retail_formulas::fury::rotation::hybrid::Estimate| {
+            v.dps - v.odyn_dps - v.odyn_dot_dps
+        };
+        assert!((rest(a) - rest(b)).abs() < 1e-8);
+        // A reused zero-difference calculation would silently miss the
+        // change to both hand impact time and bleed start.
+        assert_eq!(b, models[1].estimate(budget, 1).unwrap());
+    }
+
     #[test]
     fn only_odyn_differs_within_each_level_81_pair() {
         for profile in ["lattice", "compact", "proc", "extended"] {

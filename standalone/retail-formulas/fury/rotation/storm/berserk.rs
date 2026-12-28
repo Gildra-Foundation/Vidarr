@@ -84,6 +84,12 @@ impl Table {
         })
     }
 
+    pub fn apply_odyn_delays(&mut self) -> Result<(), Failure> {
+        self.levels
+            .iter_mut()
+            .try_for_each(Phases::apply_odyn_delays)
+    }
+
     pub fn bolts(&self) -> impl Iterator<Item = super::super::LightningStrike> + '_ {
         self.levels.iter().flat_map(Phases::bolts)
     }

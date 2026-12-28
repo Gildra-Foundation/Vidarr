@@ -101,6 +101,19 @@ impl Cast {
     }
 }
 
+impl super::Phases {
+    pub(in crate::fury::rotation) fn apply_odyn_delays(&mut self) -> Result<(), Failure> {
+        for model in [&mut self.down, &mut self.up]
+            .into_iter()
+            .chain(self.timed.iter_mut().flat_map(|m| [&mut m.down, &mut m.up]))
+        {
+            let cast = model.odyn.as_mut().ok_or(Error::Entry)?;
+            cast.offsets = cast.spell.delay_us;
+        }
+        Ok(())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -536,6 +536,17 @@ impl Storm {
         Ok((total, time, steps))
     }
 
+    /// Sensitivity control only. Replace M70's immediate hand impacts
+    /// with the four spell-table offsets. The first hand starts the bleed.
+    /// No change to rage, Enrage, the action policy or the random stream.
+    pub fn with_odyn_table_delays(mut self) -> Result<Self, Failure> {
+        self.phases.apply_odyn_delays()?;
+        if let Some(table) = self.stacks.as_mut() {
+            table.apply_odyn_delays()?;
+        }
+        Ok(self)
+    }
+
     /// Compile a shortlist in input order. The preparation pool joins
     /// before sampling starts, so the two stages share one CPU budget.
     pub fn prepare_many(

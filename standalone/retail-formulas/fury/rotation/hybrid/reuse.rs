@@ -80,6 +80,10 @@ impl Key {
 }
 
 fn multiplier(base: &Storm, variant: &Storm) -> Option<f64> {
+    // Equal build inputs can still request different impact schedules.
+    if base.phases.up.odyn.map(|c| c.offsets) != variant.phases.up.odyn.map(|c| c.offsets) {
+        return None;
+    }
     let mut ratio: Option<f64> = None;
     fn bolts(model: &Storm) -> impl Iterator<Item = super::super::LightningStrike> + '_ {
         model
