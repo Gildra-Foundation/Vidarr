@@ -62,6 +62,12 @@ def cases():
         yield Case(p, "reference", "charge", LONG_US, REFERENCE, reference)
 
 
+def archive(data):
+    # Quote a final empty TSV field so whitespace trimming in editors
+    # cannot remove the delimiters for unavailable metrics at the cap.
+    return data.replace(b"\t\n", b'\t""\n')
+
+
 def run(binary, folder):
     binary = binary.resolve(strict=True)
     folder.mkdir(parents=True, exist_ok=False)
@@ -71,6 +77,7 @@ def run(binary, folder):
         writer.writerow(META)
         for c in cases():
             data, perf = measure([binary, *map(str, (*c.args, c.workers))])
+            data = archive(data)
             if c.file in frozen:
                 require(frozen[c.file] == data, ("worker or repeat disagreement", c))
             else:
@@ -232,6 +239,9 @@ def summarize(results, costs):
             fast[0]["dps"],
             ref[0]["dps"],
         )
+        fast_order = sorted(fast, key=lambda i: -fast[i]["gain_pct"])
+        ref_order = sorted(ref, key=lambda i: -ref[i]["gain_pct"])
+        print(p, "fast/reference order by omitted entry", fast_order, ref_order)
         errors = []
         for omit in OMIT[1:]:
             a, b = fast[omit], ref[omit]
