@@ -169,7 +169,7 @@ impl Slayer {
             || rampage_us != model.rampage_delay[3]
             || rampage_us >= unit
             || law.icd_ms * 1000 > unit
-            || duration_us + rampage_us > 33 * unit
+            || 3 * (duration_us + rampage_us) > 67 * unit
         {
             return Err(Error::Entry.into());
         }
