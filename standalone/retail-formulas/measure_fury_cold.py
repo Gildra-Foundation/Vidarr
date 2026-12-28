@@ -53,17 +53,48 @@ def change(x, a):
     return dict(gain=gain, gushing=bleed, other=gain - bleed)
 
 
-def audit(folder):
+def refined_files(folder):
+    return {h: folder / "resolution" / f"cold-2-2-{h}.csv" for h in study.PHASES}
+
+
+def refine(binary, folder):
+    """Retrospective forecasts only. Keep the original comparison immutable."""
+    audit(folder)
+    (folder / "resolution").mkdir()
+    records = []
+    for h, path in refined_files(folder).items():
+        cmd = [binary, "2", "--heroes", "--cold", "--bins=2"]
+        if h == 15:
+            cmd.append("--execute")
+        records.append(measure(cmd, path))
+        study.groups(path, h, refined=True)
+    with (folder / "resolution" / "measurements.csv").open("x", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=records[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(records)
+
+
+def audit(folder, refined=False):
     files = [*study.FORECAST.values(), *study.REFERENCE.values()]
     records = manifest(folder, [folder / f for f in files[:-1]], files[-1])
+    if refined:
+        first, last = refined_files(folder).values()
+        records = manifest(first.parent, [first], last.name)
     totals = []
     for h, file in study.FORECAST.items():
-        predicted = study.groups(folder / file, h)
+        frozen = study.groups(folder / file, h)
+        predicted = (
+            study.groups(refined_files(folder)[h], h, refined=True)
+            if refined
+            else frozen
+        )
         observed = study.groups(folder / study.REFERENCE[h], h, True)
         for key in base.CASES:
             for flags in study.TALENTS:
                 x, y = predicted[flags][key], observed[flags][key]
-                require(x["dps"] == y["dps"], "reference forecast changed")
+                require(
+                    frozen[flags][key]["dps"] == y["dps"], "reference forecast changed"
+                )
                 expected = change(x, predicted[0, 0][key])
                 baseline = observed[0, 0][key]
                 control = change(y, baseline)
@@ -145,6 +176,11 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path, nargs="?")
     parser.add_argument("--simc", type=Path)
     parser.add_argument("--check", type=Path)
+    parser.add_argument(
+        "--refined",
+        action="store_true",
+        help="Reassess existing controls at rage step 2 and two weapon bins",
+    )
     args = parser.parse_args()
     if args.check:
         if args.binary or args.folder or args.simc:
@@ -154,5 +190,10 @@ if __name__ == "__main__":
         if not (args.binary and args.folder):
             parser.error("provide BINARY NEW_FOLDER or --check FOLDER")
         folder = args.folder.resolve()
-        run(args.binary.resolve(), folder, (args.simc or base.SIMC).resolve())
-    show(*audit(folder))
+        if args.refined:
+            if args.simc:
+                parser.error("--refined does not run SimC")
+            refine(args.binary.resolve(), folder)
+        else:
+            run(args.binary.resolve(), folder, (args.simc or base.SIMC).resolve())
+    show(*audit(folder, args.refined))

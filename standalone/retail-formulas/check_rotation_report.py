@@ -183,7 +183,7 @@ def executioner(r, label, reference, slayer):
     return values
 
 
-def cases(name, data, weapon_bins=1, *, actor_factory=actor):
+def cases(name, data, weapon_bins=1, *, actor_factory=actor, expected_grid=None):
     heroes = name.startswith("heroes-")
     execute = "execute-" in name
     sources = {**COMPONENTS, "execute": ("execute",)} if execute else COMPONENTS
@@ -213,7 +213,7 @@ def cases(name, data, weapon_bins=1, *, actor_factory=actor):
                 f"{label} control settings",
             )
         else:
-            require(row.pop("grid") == GRIDS[name], f"{label} grid")
+            require(row.pop("grid") == (expected_grid or GRIDS[name]), f"{label} grid")
             require(0 < int(row["states"]) <= int(row["links"]), f"{label} chain size")
         r = {key: number(value, label) for key, value in row.items()}
         require(

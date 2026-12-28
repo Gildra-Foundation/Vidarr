@@ -121,6 +121,22 @@ class ColdSteelStudy(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     verify.groups(path, 15, ref)
 
+    def test_refined_controls_require_both_resource_and_phase_resolution(self):
+        path = self.folder / "cold-2-2-15.csv"
+        data = self.rows(15)
+        for row in data:
+            row.update(grid="Two", weapon_bins=2)
+        write(path, data)
+        verify.groups(path, 15, refined=True)
+        for name, value in (("grid", "Five"), ("weapon_bins", 1)):
+            broken = [dict(row) for row in data]
+            broken[0][name] = value
+            write(path, broken)
+            with self.assertRaises(ValueError):
+                verify.groups(path, 15, refined=True)
+        with self.assertRaises(ValueError):
+            verify.groups(path, 15, reference=True, refined=True)
+
     def test_native_aggregate_uses_partial_ticks_and_conditional_grants(self):
         control = verify.Control("slayer", 100, (1, 1))
         wound = dict(

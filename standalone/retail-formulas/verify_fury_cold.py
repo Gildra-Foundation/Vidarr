@@ -140,9 +140,10 @@ def validate_bleed(row, cold, reference):
     )
 
 
-def groups(path, health, reference=False):
+def groups(path, health, reference=False, *, refined=False):
     """Reuse the hero schema and resource checks on each separate talent block."""
     require(health in PHASES, "health")
+    require(not (reference and refined), "M70 has no rage grid")
     label = "heroes-execute" if health == 15 else "heroes"
     name = f"{label}-reference.csv" if reference else f"{label}-5.csv"
     reader = csv.reader(StringIO(path.read_text()), strict=True)
@@ -181,7 +182,13 @@ def groups(path, health, reference=False):
             projected = {k: row[k] for k in columns}
             projected[bt_dps] = float(row[bt_dps]) + float(row[prefix + "gushing_dps"])
             writer.writerow(projected)
-        cases = report.cases(name, buf.getvalue().encode(), actor_factory=actor)
+        cases = report.cases(
+            name,
+            buf.getvalue().encode(),
+            weapon_bins=2 if refined else 1,
+            actor_factory=actor,
+            expected_grid="Two" if refined else None,
+        )
         for key, case in cases.items():
             row = block[key]
             case.update({k: float(row[prefix + k]) for k in BLEED})
