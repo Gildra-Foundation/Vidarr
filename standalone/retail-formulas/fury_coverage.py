@@ -91,6 +91,10 @@ SLAYER_NEUTRAL = {
     }.items()
 }
 
+BERSERKER_SCOPE = (
+    "Требует Recklessness (112281) и все предыдущие ступени узла 110412. "
+    "Переполнение стаков не поддерживается. " + COOLDOWN_LIMITS
+)
 COMMON = {
     **CLASS_NEUTRAL,
     **INACTIVE,
@@ -159,14 +163,6 @@ COMMON = {
         "Гибрид с фоновой Avatar допускает Recklessness и Reckless Abandon (119139), "
         "сохраняет фазу и остаток между блоками"
     ),
-}
-BERSERKER_SCOPE = (
-    "Только список Slayer с Recklessness (112281) без 117411. Совместим с Anger Management (134032). "
-    "Нужны все предыдущие ступени узла 110412. Переполнение стаков не поддерживается"
-)
-SLAYER = {
-    **SLAYER_NEUTRAL,
-    117398: "С 117411. Урон обеих рук Raging Blow и Execute с учётом Executioner. Только второй эффект 444779",
     137004: (
         "Rampage наносит на 10% больше урона. Через 1 мс после первого удара выдаёт стак "
         "Berserk на 8 с с отдельным сроком. Каждый стак повышает силу на 3%. "
@@ -180,6 +176,10 @@ SLAYER = {
         "Recklessness длится 18 с. Три стака от ручной активации блокируют выдачу от "
         "одновременного Rampage на 0,5 с. " + BERSERKER_SCOPE
     ),
+}
+SLAYER = {
+    **SLAYER_NEUTRAL,
+    117398: "С 117411. Урон обеих рук Raging Blow и Execute с учётом Executioner. Только второй эффект 444779",
     117411: (
         "Slayer’s Strike от Bloodthirst, обеих рук Raging Blow, четвёртого удара Rampage "
         "и основной руки Execute. Executioner усиливает Execute. "
@@ -256,7 +256,8 @@ THANE = {
         "до включения бафа. Гибрид учитывает совместное действие Storm Surge (136070), "
         "Capacitance (136068) и Burst of Power (117404) при ручном Avatar. "
         "С фоновой Avatar матрица и гибрид допускают Recklessness (112281), "
-        "Sudden Death (112301), Reckless Abandon (119139) и Anger Management (134032) вместе. "
+        "Sudden Death (112301), Reckless Abandon (119139), Anger Management (134032) "
+        "и все четыре ранга Rampaging Berserker (узел 110412) вместе. "
         "Сочетание Deep Wounds (136451) и Recklessness доступно только в гибриде с фоновой Avatar. "
         "При ручном Avatar гибрид исключает Recklessness. "
         "Частота срабатываний в avatar_procs_per_s для аналитического расчёта "
@@ -507,6 +508,8 @@ def dps_evidence(entry):
         or entry in THANE_NEUTRAL
     ):
         return "нейтрален по DPS в одноцелевом контроле Rust при указанных условиях"
+    if entry in {137002, 137003, 137004}:
+        return "изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer"
     if entry in {
         112209,
         134226,
@@ -517,9 +520,6 @@ def dps_evidence(entry):
         117404,
         134032,
         136451,
-        137004,
-        137003,
-        137002,
     }:
         return "изменение DPS в одноцелевом контроле Rust со сверкой в SimC"
     if entry in THANE_DAMAGE or entry in {

@@ -286,6 +286,7 @@ class Inventory(unittest.TestCase):
             "112301",
             "119139",
             "134032",
+            "110412",
             "136451",
             "136070",
             "136068",
@@ -337,16 +338,27 @@ class Inventory(unittest.TestCase):
         self.assertIn("117414", self.commands["storm_bolt"]["rotation_note"])
         self.assertNotIn("thane", self.commands["storm_bolt"]["priority_lists"])
 
-    def test_110412_admission_is_limited_to_regular_recklessness_windows(self):
+    def test_110412_requires_recklessness_and_background_avatar_on_thane(self):
         rows = [t for t in self.talents if t["node"] == 110412]
         self.assertEqual(
             sorted((t["entry"], t["rank"]) for t in rows),
             [(137002, 1), (137003, 1), (137003, 2), (137004, 1)],
         )
         for row in rows:
-            self.assertEqual(row["rotation_admission"], "slayer")
+            self.assertEqual(row["rotation_admission"], "slayer thane")
             self.assertFalse(row["rotation_reward"])
-            for token in ("112281", "117411", "134032", "110412"):
+            self.assertIn("только для списка Slayer", row["dps_evidence"])
+            for token in (
+                "112281",
+                "117411",
+                "134032",
+                "110412",
+                "117400",
+                "117402",
+                "112285",
+                "112205",
+                "117382",
+            ):
                 self.assertIn(token, row["rotation_scope"])
 
     def test_deep_wounds_changes_thane_execute_and_keeps_a_separate_reward(self):
@@ -406,6 +418,15 @@ class Inventory(unittest.TestCase):
         admitted = [r for r in self.talents if r["rotation_admission"]]
         self.assertEqual(len(admitted), 115)
         self.assertEqual(len({r["entry"] for r in admitted}), 106)
+        for branch, ranks, entries in [("slayer", 95, 86), ("thane", 107, 98)]:
+            selected = [
+                r["entry"]
+                for r in admitted
+                if branch in r["rotation_admission"].split()
+            ]
+            self.assertEqual(
+                (len(selected), len(set(selected))), (ranks, entries), branch
+            )
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -528,14 +549,23 @@ class Inventory(unittest.TestCase):
             self.assertEqual(
                 counts,
                 {
-                    ("Elkardia", "admitted"): 66,
-                    ("Elkardia", "missing"): 4,
+                    ("Elkardia", "admitted"): 69,
+                    ("Elkardia", "missing"): 1,
                     ("MID1", "admitted"): 62,
                     ("MID1", "missing"): 13,
                     ("MID2", "admitted"): 62,
                     ("MID2", "missing"): 13,
                     ("MID2", "outside"): 5,
                 },
+            )
+            self.assertEqual(
+                {
+                    r["entry"]
+                    for r in records
+                    if r["profile"] == "Elkardia"
+                    and r["individual_admission"] == "missing"
+                },
+                {136735},
             )
             mid = {
                 112271,
@@ -636,6 +666,19 @@ fn main() {
     let prepare = |selected: &[(u32, u8)]| Fury::new(selected).unwrap()
         .prepare_hybrid_storm("pandaren", &[gear], true, [&weapon, &weapon], Armor::RAID_90.into(), Grid::Five);
     prepare(&talents).unwrap();
+    // Check each valid prefix alongside Anger Management and both bleeds.
+    // Only the matrix guard should reject carrying Deep Wounds here.
+    let mut ranked = talents.clone();
+    ranked.push((134032, 1));
+    for (entry, rank) in [(137004, 1), (137003, 1), (137003, 2), (137002, 1)] {
+        if rank == 2 {
+            assert_eq!(ranked.pop(), Some((entry, 1)));
+        }
+        ranked.push((entry, rank));
+        let build = Fury::new(&ranked).unwrap();
+        assert_eq!(build.unsupported_rotation_talents(Branch::Thane).collect::<Vec<_>>(), [136451]);
+        prepare(&ranked).unwrap();
+    }
     talents.extend([(112285, 1), (112205, 1), (117382, 1)]);
     assert!(matches!(prepare(&talents), Err(Failure::UnsupportedTalent(_))));
     for line in io::stdin().lock().lines() {
@@ -652,7 +695,9 @@ fn main() {
                 (_, 119139) => &[112281],
                 (_, 114644) => &[112182],
                 (Branch::Slayer, 134032 | 137004) => &[112281],
-                (Branch::Thane, 134032) => &[112281, 117400, 117402],
+                (Branch::Thane, 134032 | 137004) => &[112281, 117400, 117402],
+                (Branch::Thane, 137003) => &[112281, 117400, 117402, 137004],
+                (Branch::Thane, 137002) => &[112281, 117400, 117402, 137004, 137003],
                 (Branch::Slayer, 137003) => &[112281, 137004],
                 (Branch::Slayer, 137002) => &[112281, 137004, 137003],
                 (Branch::Slayer, 117381 | 136075 | 117398 | 117392 | 123408 | 117410) => &[117411],
@@ -668,9 +713,9 @@ fn main() {
             };
             let mut selected = vec![(id, rank)];
             selected.extend(prerequisites.iter().map(|&entry| (entry, if entry == 137003 {2} else {1})));
-            if branch == Branch::Slayer && id == 137002 {
+            if id == 137002 {
                 let mut short = selected.clone();
-                short.last_mut().unwrap().1 = 1;
+                short.iter_mut().find(|t| t.0 == 137003).unwrap().1 = 1;
                 assert_eq!(check(&short), Failure::UnsupportedTalent(id));
             }
             // Omit each prerequisite separately, keeping all others.
@@ -678,7 +723,7 @@ fn main() {
                 let omitted = selected.remove(j + 1);
                 // Without Lightning Strikes, the guard rejects Avatar of the
                 // Storm before checking the talents that depend on its mode.
-                if branch == Branch::Thane && id == 134032 && *required == 117400 {
+                if branch == Branch::Thane && matches!(id, 134032 | 137002..=137004) && *required == 117400 {
                     let fury = Fury::new(&selected).unwrap();
                     assert!(fury.unsupported_rotation_talents(branch).any(|x| x == id));
                     assert_eq!(check(&selected), Failure::UnsupportedTalent(117402));
@@ -691,6 +736,11 @@ fn main() {
             let expected = if v[3+i] == 1 { Failure::Formula(Error::Entry) }
                            else { Failure::UnsupportedTalent(id) };
             assert_eq!(check(&selected), expected, "{branch:?} {id}/{rank}");
+            if branch == Branch::Thane && matches!(id, 137002..=137004) {
+                let mut manual = selected.clone();
+                manual.extend([(112285, 1), (112205, 1), (117382, 1)]);
+                assert_eq!(check(&manual), Failure::UnsupportedTalent(id));
+            }
             if branch == Branch::Thane && matches!(id, 117382 | 117394 | 118833) {
                 selected.push((112301, 1));
                 let with_sd = if id == 118833 { Failure::UnsupportedTalent(112281) }

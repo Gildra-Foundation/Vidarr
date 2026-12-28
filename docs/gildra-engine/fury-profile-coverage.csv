@@ -26,9 +26,9 @@ Elkardia,thane,Fury,109967,137487,1,Carving Blades,admitted,accepted,измен�
 Elkardia,thane,Fury,109969,136454,1,Scent of Blood,admitted,accepted,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 Elkardia,thane,Fury,110203,136735,1,Odyn's Fury,missing,blocked,не проверено
 Elkardia,thane,Fury,110330,136890,1,Invigorating Fury,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
-Elkardia,thane,Fury,110412,137002,1,Rampaging Berserker,missing,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-Elkardia,thane,Fury,110412,137003,2,Rampaging Berserker,missing,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-Elkardia,thane,Fury,110412,137004,1,Rampaging Berserker,missing,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
+Elkardia,thane,Fury,110412,137002,1,Rampaging Berserker,admitted,accepted,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
+Elkardia,thane,Fury,110412,137003,2,Rampaging Berserker,admitted,accepted,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
+Elkardia,thane,Fury,110412,137004,1,Rampaging Berserker,admitted,accepted,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
 Elkardia,thane,Mountain Thane,94792,118834,1,Thorim's Might,admitted,accepted,отдельный вклад ранга не проверен
 Elkardia,thane,Mountain Thane,94798,118836,1,Steadfast as the Peaks,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
 Elkardia,thane,Mountain Thane,94800,117397,1,Ground Current,admitted,accepted,нейтрален по DPS в одноцелевом контроле Rust при указанных условиях
@@ -96,9 +96,9 @@ MID1,slayer,Fury,109964,136449,1,Surge of Adrenaline,missing,blocked,не про
 MID1,slayer,Fury,109966,136451,1,Deep Wounds,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID1,slayer,Fury,109968,136453,1,Executioner's Wrath,admitted,accepted,изменение DPS в одноцелевом контроле Rust
 MID1,slayer,Fury,110203,136735,1,Odyn's Fury,missing,blocked,не проверено
-MID1,slayer,Fury,110412,137002,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-MID1,slayer,Fury,110412,137003,2,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-MID1,slayer,Fury,110412,137004,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
+MID1,slayer,Fury,110412,137002,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
+MID1,slayer,Fury,110412,137003,2,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
+MID1,slayer,Fury,110412,137004,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
 MID1,slayer,Slayer,94784,117381,1,Show No Mercy,admitted,accepted,отдельный вклад ранга не проверен
 MID1,slayer,Slayer,94786,117383,1,Culling Cyclone,missing,blocked,не проверено
 MID1,slayer,Slayer,94787,123770,1,Opportunist,missing,blocked,не проверено
@@ -171,9 +171,9 @@ MID2,slayer,Fury,109964,136449,1,Surge of Adrenaline,missing,blocked,не про
 MID2,slayer,Fury,109966,136451,1,Deep Wounds,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID2,slayer,Fury,109968,136453,1,Executioner's Wrath,admitted,accepted,изменение DPS в одноцелевом контроле Rust
 MID2,slayer,Fury,110203,136735,1,Odyn's Fury,missing,blocked,не проверено
-MID2,slayer,Fury,110412,137002,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-MID2,slayer,Fury,110412,137003,2,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
-MID2,slayer,Fury,110412,137004,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
+MID2,slayer,Fury,110412,137002,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
+MID2,slayer,Fury,110412,137003,2,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
+MID2,slayer,Fury,110412,137004,1,Rampaging Berserker,admitted,blocked,изменение DPS в одноцелевом контроле Rust. Архивная сверка с SimC только для списка Slayer
 MID2,slayer,Omnium,110271,136814,1,Rune of Overload,outside,outside,не проверено
 MID2,slayer,Omnium,110272,136818,1,Rune of Masterful Cunning,outside,outside,не проверено
 MID2,slayer,Omnium,110273,136817,1,Rune of Lingering,outside,outside,не проверено
