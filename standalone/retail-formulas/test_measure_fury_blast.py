@@ -50,6 +50,24 @@ class BlastStudy(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name) / "study"
 
+    def test_gains_use_previous_talent_as_denominator_and_match_profile_and_health(
+        self,
+    ):
+        cases = {}
+        for health in verify.HEALTH:
+            for profile in base.PROFILES:
+                scale = health * (2 if profile == "high" else 1)
+                for branch, active, flash in verify.MODES:
+                    cases[health, profile, branch, active, flash] = dict(
+                        dps=scale * (1 + active + flash),
+                        simc_dps=scale * (1 + 3 * active + flash),
+                    )
+        result = list(measure.gains(cases))
+        self.assertEqual(len(result), 8)
+        for health, profile, name, model, reference in result:
+            expected = (100.0, 300.0) if name == "Thunder Blast" else (50.0, 25.0)
+            self.assertEqual((model, reference), expected)
+
     def test_require_complete_balanced_forecasts(self):
         self.folder.mkdir()
         write(self.folder / "blast-100.csv", forecasts(100))

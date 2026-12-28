@@ -198,6 +198,19 @@ audit = partial(study.audit, series=SERIES)
 run = partial(study.run, series=SERIES)
 
 
+def gains(cases):
+    """Match adjacent talent choices within the same health and stat control."""
+    for health in verify.HEALTH:
+        for profile in base.PROFILES:
+            prior = cases[health, profile, "thane", 0, 0]
+            for flash, name in enumerate(("Thunder Blast", "Flashing Skies")):
+                current = cases[health, profile, "thane", 1, flash]
+                prediction = 100 * (current["dps"] / prior["dps"] - 1)
+                reference = 100 * (current["simc_dps"] / prior["simc_dps"] - 1)
+                yield health, profile, name, prediction, reference
+                prior = current
+
+
 def show(records, cases):
     for record in records:
         print(f"{record['file']}  {record['seconds']} с  {record['max_rss_kib']} КиБ")
@@ -226,6 +239,18 @@ def show(records, cases):
             )
     errors = [abs(r["error_pct"]) for r in cases.values()]
     print(f"Средняя абсолютная ошибка {mean(errors):.5f}%, максимум {max(errors):.5f}%")
+
+    differences = []
+    for health, profile, name, prediction, reference in gains(cases):
+        differences.append(abs(prediction - reference))
+        print(
+            f"{health}% {profile} + {name}  {prediction:+.4f}% / {reference:+.4f}%"
+            f"  {prediction - reference:+.4f} п.п."
+        )
+    print(
+        f"Средняя абсолютная ошибка прироста {mean(differences):.5f} п.п.,"
+        f" максимум {max(differences):.5f} п.п."
+    )
 
 
 if __name__ == "__main__":
