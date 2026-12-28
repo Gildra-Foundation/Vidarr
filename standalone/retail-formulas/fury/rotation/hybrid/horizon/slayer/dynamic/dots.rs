@@ -1,0 +1,407 @@
+//! Slayer periodic rewards in thirds of a microsecond. Advance across a
+//! constant stat interval (0, dt]. The caller can split off the last third
+//! when a tick coincides with a change of aura, speed or target debuff.
+use super::super::{Action, Error, Failure, Reward, Slayer};
+use crate::{
+    fury::{
+        bloodbath::Bleed,
+        rotation::{hybrid::rolling::Rolling, storm::Phases, State},
+    },
+    spell,
+};
+use std::{cmp::Ordering, sync::LazyLock};
+
+// A prepared Rend term already contains the rounded precombat period.
+// Recovering the raw period from that value would round the interval twice.
+fn rend_period(haste: f64) -> Result<u32, Error> {
+    static MS: LazyLock<Option<f64>> = LazyLock::new(|| {
+        let effect = spell(388539)?.effects.iter().find(|e| e.id == 1024287)?;
+        Some(effect.period * 1000.)
+    });
+    let ms = (MS.ok_or(Error::Entry)? * haste).round();
+    if !(1. ..=f64::from(u32::MAX / 3000)).contains(&ms) {
+        return Err(Error::Stats);
+    }
+    Ok(ms as u32 * 3000)
+}
+
+fn thirds(us: u64) -> Result<u32, Error> {
+    u32::try_from(us.checked_mul(3).ok_or(Error::Overflow)?).map_err(|_| Error::Overflow)
+}
+
+// Bloodbath adds a full duration without restarting tick progress. Odyn
+// cannot overlap itself, and the first tick can have a cast-specific lag.
+#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Debug)]
+struct Fixed {
+    next: u32,
+    period: u32,
+    count: u32,
+}
+
+impl Fixed {
+    fn apply(&mut self, b: Bleed, lag_us: u64) -> Result<(), Error> {
+        let period = thirds(b.period_us)?;
+        if period == 0 || b.duration_us == 0 || b.duration_us % b.period_us != 0 {
+            return Err(Error::Entry);
+        }
+        let count = u32::try_from(b.duration_us / b.period_us).map_err(|_| Error::Overflow)?;
+        if self.count == 0 {
+            self.next = period.checked_add(thirds(lag_us)?).ok_or(Error::Overflow)?;
+            self.period = period;
+        } else if self.period != period || lag_us != 0 {
+            return Err(Error::Entry);
+        }
+        self.count = self.count.checked_add(count).ok_or(Error::Overflow)?;
+        Ok(())
+    }
+
+    fn advance(&mut self, dt: u64) -> u32 {
+        if self.count == 0 {
+            return 0;
+        }
+        let Some(after) = dt.checked_sub(u64::from(self.next)) else {
+            self.next -= dt as u32;
+            return 0;
+        };
+        let period = u64::from(self.period);
+        let full = 1 + after / period;
+        if full >= u64::from(self.count) {
+            let count = self.count;
+            *self = Self::default();
+            count
+        } else {
+            self.count -= full as u32;
+            self.next = (period - after % period) as u32;
+            full as u32
+        }
+    }
+}
+
+// dot.cpp:815–822,942–969. A refresh extends the end, preserving the
+// scheduled tick. Rend reads haste only to schedule the next full tick.
+#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Debug)]
+struct Pandemic {
+    left: u32,
+    next: u32,
+    period: u32,
+}
+
+impl Pandemic {
+    fn apply(&mut self, duration_us: u64, period: u32) -> Result<(), Error> {
+        let duration = thirds(duration_us)?;
+        if period == 0 || duration == 0 {
+            return Err(Error::Stats);
+        }
+        if self.left == 0 {
+            self.period = period;
+            self.next = period;
+        }
+        let carry = u64::from(self.left).min(3 * u64::from(duration) / 10);
+        self.left = duration.checked_add(carry as u32).ok_or(Error::Overflow)?;
+        Ok(())
+    }
+
+    fn advance(
+        &mut self,
+        dt: u64,
+        period: impl FnOnce() -> Result<u32, Error>,
+    ) -> Result<f64, Error> {
+        if self.left == 0 {
+            return Ok(0.);
+        }
+        let active = dt.min(u64::from(self.left)) as u32;
+        let mut ticks = 0.;
+        if active < self.next {
+            self.next -= active;
+        } else {
+            let after = active - self.next;
+            self.period = period()?;
+            ticks = 1. + f64::from(after / self.period);
+            self.next = self.period - after % self.period;
+        }
+        self.left -= active;
+        if self.left == 0 {
+            // dot.cpp:1156–1167, action.cpp:5214–5216. A partial tick
+            // uses the original interval of the outstanding payment.
+            ticks += f64::from(self.period - self.next) / f64::from(self.period);
+            *self = Self::default();
+        }
+        Ok(ticks)
+    }
+}
+
+// Preserve the exact rolling weight in the sparse frontier key, as in
+// hybrid::wounds::Pending, even after multiple overlapping Executes.
+#[derive(Clone, Copy, Default, Debug)]
+struct Wounds(Rolling);
+
+impl PartialEq for Wounds {
+    fn eq(&self, other: &Self) -> bool {
+        self.0.key() == other.0.key()
+    }
+}
+impl Eq for Wounds {}
+impl PartialOrd for Wounds {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+impl Ord for Wounds {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.0.key().cmp(&other.0.key())
+    }
+}
+
+#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) struct Dots {
+    wounds: Wounds,
+    bath: Fixed,
+    odyn: Fixed,
+    gushing: Pandemic,
+    rend: Pandemic,
+}
+
+impl Dots {
+    pub(super) fn next_tick(&self) -> Option<u64> {
+        [
+            self.wounds.0.key()[2],
+            u64::from(self.bath.next),
+            u64::from(self.odyn.next),
+            u64::from(self.gushing.next.min(self.gushing.left)),
+            u64::from(self.rend.next.min(self.rend.left)),
+        ]
+        .into_iter()
+        .filter(|&t| t != 0)
+        .min()
+    }
+
+    // One application per actual impact, including a contact from
+    // Unhinged. Only the original crit refreshes Gushing Wound.
+    pub(super) fn apply(
+        &mut self,
+        law: &Slayer,
+        phases: &Phases,
+        action: Action,
+        blood_crit: bool,
+        attack_haste: f64,
+        r: &mut Reward,
+    ) -> Result<(), Failure> {
+        let base = &law.levels[0];
+        let model = &phases.up;
+        match action {
+            Action::Bloodthirst | Action::Bloodbath => {
+                if action == Action::Bloodbath {
+                    self.bath.apply(model.bleed.ok_or(Error::Entry)?, 0)?;
+                }
+                if let Some(b) = base.gushing.filter(|_| blood_crit) {
+                    self.gushing.apply(b.duration_us, thirds(b.period_us)?)?;
+                    r.gushing_applications += 1.;
+                }
+            }
+            Action::Whirlwind => {
+                if let Some(b) = base.rend {
+                    self.rend.apply(b.duration_us, rend_period(attack_haste)?)?;
+                    r.rend_applications += 1.;
+                }
+            }
+            Action::Execute => {
+                if let Some(b) = model.wounds {
+                    self.wounds.0.advance(
+                        3 * b.period_us,
+                        b.duration_us / b.period_us,
+                        true,
+                        0,
+                        |_, _| unreachable!(),
+                    )?;
+                }
+            }
+            Action::OdynsFury => {
+                let cast = model.odyn.ok_or(Error::Entry)?;
+                if self.odyn.count != 0 {
+                    return Err(Error::Stats.into());
+                }
+                self.odyn.apply(cast.spell.bleed, cast.offsets[0])?;
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
+    /// Accumulate the separate periodic rewards only. The caller adds
+    /// the appropriate components to total damage once, retaining the
+    /// option of sharing transitions between builds with and without Rend.
+    pub(super) fn advance(
+        &mut self,
+        law: &Slayer,
+        phases: &Phases,
+        level: u8,
+        reck: bool,
+        enraged: bool,
+        borne: f64,
+        overwhelmed: f64,
+        attack_haste: f64,
+        dt: u64,
+        r: &mut Reward,
+    ) -> Result<(), Failure> {
+        if dt == 0 {
+            return Ok(());
+        }
+        let bath = self.bath.advance(dt);
+        let odyn = self.odyn.advance(dt);
+        let rend = self.rend.advance(dt, || rend_period(attack_haste))?;
+        let period = self.gushing.period;
+        let gushing = self.gushing.advance(dt, || Ok(period))?;
+        let mut weight = 0.;
+        if self.wounds.0.active() {
+            let [period, ticks, ..] = self.wounds.0.key();
+            self.wounds
+                .0
+                .advance(period, ticks, false, dt, |_, amount| weight += amount)?;
+        }
+        let up = usize::from(enraged);
+        let scale = borne * overwhelmed;
+        if bath != 0 || odyn != 0 || weight > 0. {
+            let model = phases.during(State::default(), u64::from(reck)).0;
+            if bath != 0 {
+                r.bath += f64::from(bath) * model.bleed.ok_or(Error::Entry)?.damage[up] * scale;
+            }
+            if odyn != 0 {
+                r.odyn += f64::from(odyn)
+                    * model.odyn.ok_or(Error::Entry)?.spell.bleed.damage[up]
+                    * scale;
+            }
+            if weight > 0. {
+                r.wounds += weight * model.wounds.ok_or(Error::Entry)?.damage[up] * scale;
+            }
+        }
+        if gushing > 0. || rend > 0. {
+            let terms = law
+                .levels
+                .get(2 * usize::from(level) + usize::from(reck))
+                .ok_or(Error::Entry)?;
+            if rend > 0. {
+                r.rend += rend * terms.rend.ok_or(Error::Entry)?.damage[up] * scale;
+            }
+            if gushing > 0. {
+                // ColdSteel.bleed already contains the Bloodborne bonus.
+                r.gushing += gushing * terms.gushing.ok_or(Error::Entry)?.damage[up] * overwhelmed;
+            }
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::super::tests::{build, model};
+    use super::*;
+
+    const SEC: u64 = 3_000_000;
+    fn close(a: f64, b: f64) {
+        assert!((a - b).abs() <= 1e-10 * b.abs().max(1.), "{a} vs {b}");
+    }
+
+    #[test]
+    fn rend_refresh_preserves_outstanding_interval_and_only_the_next_tick_reads_haste() {
+        let m = model(&build(&[137472]));
+        let p = &m.phases[0].phases;
+        let law = m.slayer.as_ref().unwrap();
+        let base = law.levels[0].rend.unwrap();
+        let mut dots = Dots::default();
+        let mut r = Reward::default();
+        let advance = |dots: &mut Dots, dt, haste, r: &mut Reward| {
+            dots.advance(law, p, 0, false, false, 1., 1., haste, dt, r)
+                .unwrap()
+        };
+        dots.apply(law, p, Action::Whirlwind, false, 1., &mut r)
+            .unwrap();
+        advance(&mut dots, 2 * SEC, 1., &mut r);
+        dots.apply(law, p, Action::Whirlwind, false, 0.5, &mut r)
+            .unwrap();
+        assert_eq!(dots.next_tick(), Some(SEC));
+        advance(&mut dots, SEC - 1, 0.5, &mut r);
+        assert_eq!(r.rend, 0.);
+        advance(&mut dots, 1, 0.5, &mut r);
+        close(r.rend, base.damage[0]);
+        assert_eq!(dots.next_tick(), Some(3 * SEC / 2));
+        // New end at 2 + 15 + 4.5 = 21.5 s. Twelve more full ticks
+        // through second 21 and one third of the 1.5 s interval.
+        advance(&mut dots, 18 * SEC, 0.5, &mut r);
+        assert_eq!(dots.next_tick(), Some(SEC / 2));
+        advance(&mut dots, SEC / 2, 1., &mut r);
+        close(r.rend, (13. + 1. / 3.) * base.damage[0]);
+        assert_eq!(dots, Dots::default());
+        assert_eq!(r.rend_applications, 2.);
+        assert_eq!(rend_period(0.750_2).unwrap(), 2_251 * 3000);
+    }
+
+    #[test]
+    fn only_a_crit_refreshes_gushing_and_bloodborne_is_included_once() {
+        let m = model(&build(&[112270, 112271, 112281, 119139]));
+        let p = &m.phases[0].phases;
+        let law = m.slayer.as_ref().unwrap();
+        let mut dots = Dots::default();
+        let mut r = Reward::default();
+        dots.apply(law, p, Action::Bloodthirst, true, 1., &mut r)
+            .unwrap();
+        dots.advance(law, p, 0, true, true, 1.2, 1.04, 0.7, 2 * SEC - 1, &mut r)
+            .unwrap();
+        let before = dots;
+        dots.apply(law, p, Action::Bloodthirst, false, 1., &mut r)
+            .unwrap();
+        assert_eq!(dots, before);
+        dots.apply(law, p, Action::Bloodbath, true, 1., &mut r)
+            .unwrap();
+        assert_eq!(dots.next_tick(), Some(1));
+        dots.advance(law, p, 0, false, false, 1.2, 1.04, 1., 1, &mut r)
+            .unwrap();
+        close(r.gushing, law.levels[0].gushing.unwrap().damage[0] * 1.04);
+        assert_eq!(r.gushing_applications, 2.);
+        assert_eq!(r.bath, 0.);
+        assert_eq!(r.damage, 0.);
+        assert_eq!(dots.gushing.left, 23_400_000 - 1);
+    }
+
+    #[test]
+    fn rolling_execute_and_additive_bloodbath_keep_distinct_clocks_during_odyn() {
+        let m = model(&build(&[112281, 119139, 112301, 136451, 136735]));
+        let law = m.slayer.as_ref().unwrap();
+        let p = &m.phases[0].phases;
+        let mut dots = Dots::default();
+        let mut r = Reward::default();
+        for action in [Action::Bloodbath, Action::Execute, Action::OdynsFury] {
+            dots.apply(law, p, action, false, 1., &mut r).unwrap();
+        }
+        let pay = |dots: &mut Dots, dt, r: &mut Reward| {
+            dots.advance(law, p, 0, true, true, 1., 1.05, 0.55, dt, r)
+                .unwrap();
+        };
+        pay(&mut dots, SEC / 2, &mut r);
+        for action in [Action::Bloodbath, Action::Execute] {
+            dots.apply(law, p, action, false, 1., &mut r).unwrap();
+        }
+        let model = p.during(State::default(), 1).0;
+        let wound = 1.05 * model.wounds.unwrap().damage[1];
+        let bath = 1.05 * model.bleed.unwrap().damage[1];
+        let odyn = 1.05 * model.odyn.unwrap().spell.bleed.damage[1];
+        let mut single = dots;
+        let mut whole = Reward::default();
+        pay(&mut single, 12 * SEC - SEC / 2, &mut whole);
+        assert_eq!(dots.next_tick(), Some(SEC / 2));
+        pay(&mut dots, SEC / 2, &mut r);
+        close(r.wounds, wound * 12. / 7.);
+        close(r.odyn, odyn);
+        assert_eq!(r.bath, 0.);
+        pay(&mut dots, 2 * SEC, &mut r);
+        close(r.bath, bath);
+        pay(&mut dots, 9 * SEC, &mut r);
+        close(r.wounds, 12. * wound);
+        close(r.odyn, 4. * odyn);
+        close(r.bath, 4. * bath);
+        close(r.wounds, whole.wounds);
+        close(r.odyn, whole.odyn);
+        close(r.bath, whole.bath);
+        assert_eq!(dots, single);
+        assert_eq!(dots, Dots::default());
+    }
+}
