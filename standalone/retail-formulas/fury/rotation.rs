@@ -486,6 +486,18 @@ impl Model {
         action: Option<Action>,
         terms_at: impl Fn(u64) -> &'a Self,
     ) -> Result<[Effect; 4], Failure> {
+        self.effects_through(s, action, terms_at, |_| true)
+    }
+
+    /// Keep a cast's joint effect law intact. Only delayed impacts can
+    /// be lost to a terminal cut. Full decisions retain every impact.
+    fn effects_through<'a>(
+        &self,
+        s: State,
+        action: Option<Action>,
+        terms_at: impl Fn(u64) -> &'a Self,
+        lands: impl Fn(u64) -> bool,
+    ) -> Result<[Effect; 4], Failure> {
         let t = &self.strikes;
         let up = usize::from(s.enrage > 0);
         let same = Effect {
@@ -548,6 +560,7 @@ impl Model {
                     .rampage_delay
                     .iter()
                     .enumerate()
+                    .filter(|&(_, &delay)| lands(delay))
                     .map(|(i, &delay)| {
                         let bonus = self
                             .executioners_wrath
@@ -581,7 +594,9 @@ impl Model {
                 let cast = self.odyn.ok_or(Error::Entry)?;
                 let mut damage = 0.;
                 for (i, delay) in cast.offsets.into_iter().enumerate() {
-                    damage += terms_at(delay).odyn.ok_or(Error::Entry)?.spell.hits[i];
+                    if lands(delay) {
+                        damage += terms_at(delay).odyn.ok_or(Error::Entry)?.spell.hits[i];
+                    }
                 }
                 effects[0] = Effect {
                     damage,
@@ -596,6 +611,7 @@ impl Model {
                     .ww_delay
                     .iter()
                     .enumerate()
+                    .filter(|&(_, &delay)| lands(delay))
                     .map(|(i, &delay)| {
                         terms_at(delay).whirlwind[usize::from(s.enrage > delay)].damage[i]
                     })

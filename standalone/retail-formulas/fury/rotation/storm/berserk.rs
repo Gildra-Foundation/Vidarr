@@ -120,24 +120,90 @@ impl<'a> Frame<'a> {
         action: Option<Action>,
         reck_left: u64,
     ) -> Result<[Effect; 4], Failure> {
-        let at = |us: u64| {
-            let offset = 3 * us;
-            let level = self.level(offset);
-            let avatar = u64::from(s.storm.0) > offset;
-            if reck_left > offset {
-                let t = level.timed.as_ref().expect("manual Recklessness");
-                if avatar {
-                    &t.up
-                } else {
-                    &t.down
-                }
-            } else if avatar {
-                &level.up
-            } else {
-                &level.down
-            }
-        };
+        let window = Impacts::from(self);
+        let at = |us| window.at(s, reck_left, 3 * us);
         at(0).effects_at(s, action, at)
+    }
+
+    pub fn hit(
+        self,
+        s: State,
+        action: Option<Action>,
+        original: &Model,
+        effects: &[Effect; 4],
+        length: u64,
+    ) -> Result<Hit, Failure> {
+        Impacts::from(self).hit(s, action, original, effects, length)
+    }
+}
+
+impl Phases {
+    /// At a terminal boundary, credit all instantaneous effects and only
+    /// the delayed impacts and auto damage earned through the cut. The
+    /// decision precedes the cut. All offsets are thirds of a microsecond.
+    pub(in crate::fury::rotation) fn prefix_hit(
+        &self,
+        s: State,
+        action: Option<Action>,
+        reck_left: u64,
+        frame: Option<Frame<'_>>,
+        length: u64,
+    ) -> Result<Hit, Failure> {
+        if length == 0
+            || length > 6 * self.up.strikes.gcd_us
+            || self.down.clap.is_some()
+            || self.down.blast.is_some()
+            || self.down.conductive.is_some()
+            || (reck_left > 0 && self.timed.is_none())
+            || frame.is_some_and(|f| !std::ptr::eq(f.base, self))
+        {
+            return Err(Error::Entry.into());
+        }
+        let window = Impacts { base: self, frame };
+        let at = |us| window.at(s, reck_left, 3 * us);
+        let model = at(0);
+        let effects = model.effects_through(s, action, at, |us| us <= length / 3)?;
+        window.hit(s, action, model, &effects, length)
+    }
+}
+
+// Full stack-adjusted decisions and terminal prefixes share the same
+// valuation. A build without Berserk has just the base level throughout.
+#[derive(Clone, Copy)]
+struct Impacts<'a> {
+    base: &'a Phases,
+    frame: Option<Frame<'a>>,
+}
+
+impl<'a> From<Frame<'a>> for Impacts<'a> {
+    fn from(frame: Frame<'a>) -> Self {
+        Self {
+            base: frame.base,
+            frame: Some(frame),
+        }
+    }
+}
+
+impl<'a> Impacts<'a> {
+    fn level(self, offset: u64) -> &'a Phases {
+        self.frame.map_or(self.base, |f| f.level(offset))
+    }
+
+    fn at(self, s: State, reck_left: u64, offset: u64) -> &'a Model {
+        let level = self.level(offset);
+        let avatar = u64::from(s.storm.0) > offset;
+        if reck_left > offset {
+            let t = level.timed.as_ref().expect("manual Recklessness");
+            if avatar {
+                &t.up
+            } else {
+                &t.down
+            }
+        } else if avatar {
+            &level.up
+        } else {
+            &level.down
+        }
     }
 
     // Recklessness changes rage from swings but not their damage. Resolve
@@ -155,7 +221,11 @@ impl<'a> Frame<'a> {
         let mut damage = 0.;
         let mut level = self.level(0);
         let avatar_us = (avatar_left + 1) / 3;
-        for offset in self.window.changes(length).chain(std::iter::once(length)) {
+        let changes = self
+            .frame
+            .into_iter()
+            .flat_map(|f| f.window.changes(length));
+        for offset in changes.chain(std::iter::once(length)) {
             let right = (offset + 1) / 3;
             while left < right {
                 let avatar = left < avatar_us;
@@ -182,7 +252,7 @@ impl<'a> Frame<'a> {
 
     /// The new Avatar reserve begins after the parent and its bolt.
     /// Marginalize it only for swings in the following holding interval.
-    pub fn hit(
+    fn hit(
         self,
         s: State,
         action: Option<Action>,
@@ -277,6 +347,7 @@ mod tests {
             (137003, 2),
             (137002, 1),
             (136451, 1),
+            (136735, 1),
         ])
         .unwrap();
         let prepare = build
@@ -368,6 +439,102 @@ mod tests {
     }
 
     #[test]
+    fn terminal_rampage_cuts_at_each_hand_before_and_after_aura_expiry() {
+        let (base, table) = fixture(1);
+        let delays = base.up.rampage_delay.map(|us| us * 3);
+        let s = State {
+            rage: Rage::from_points(100.).unwrap(),
+            storm: super::super::Reserve(delays[1] as u32),
+            ..Default::default()
+        };
+        let action = Some(Action::Rampage);
+        let reck = delays[2];
+        let stacks = table.frame(&base, Mark::default(), false, action).unwrap();
+        for frame in [None, Some(stacks)] {
+            // The first hit precedes the delayed stack. Avatar expires
+            // exactly at hit two and Recklessness exactly at hit three.
+            let after = frame.map_or(&base, |_| &table.levels[0]);
+            // The final two hands land together at 900ms.
+            assert_eq!(delays[2], delays[3]);
+            let hits = [
+                base.timed.as_ref().unwrap().up.rampage.damage[0],
+                after.timed.as_ref().unwrap().down.rampage.damage[1],
+                after.down.rampage.damage[2] + after.down.rampage.damage[3],
+            ];
+            let mut paid = 0.;
+            for (offset, amount) in delays.into_iter().zip(hits) {
+                let direct = |length| {
+                    base.prefix_hit(s, action, reck, frame, length)
+                        .unwrap()
+                        .direct
+                };
+                if offset > 0 {
+                    close(direct(offset - 1), paid * base.up.physical);
+                }
+                paid += amount;
+                close(direct(offset.max(1)), paid * base.up.physical);
+            }
+        }
+        assert!(base.prefix_hit(s, action, reck, None, 0).is_err());
+    }
+
+    #[test]
+    fn terminal_odyn_credits_immediate_hands_or_only_landed_delayed_hands() {
+        let (mut base, mut table) = fixture(24);
+        let action = Some(Action::OdynsFury);
+        let s = State::default();
+        let hits = base.down.odyn.unwrap().spell.hits;
+        let first = base.prefix_hit(s, action, 0, None, 1).unwrap();
+        close(first.direct, hits.iter().sum::<f64>() * base.down.physical);
+        assert_eq!((first.lightning, first.autos), (0., 0.));
+        base.apply_odyn_delays().unwrap();
+        table.apply_odyn_delays().unwrap();
+        let frame = table.frame(&base, Mark::default(), true, action).unwrap();
+        let delays = base.down.odyn.unwrap().offsets.map(|us| 3 * us);
+        let reck = 3 * base.up.strikes.gcd_us;
+        let hits = table.levels[2]
+            .timed
+            .as_ref()
+            .unwrap()
+            .down
+            .odyn
+            .unwrap()
+            .spell
+            .hits;
+        let mut paid = 0.;
+        for (i, offset) in delays.into_iter().enumerate() {
+            let direct = |length| {
+                base.prefix_hit(s, action, reck, Some(frame), length)
+                    .unwrap()
+                    .direct
+            };
+            close(direct(offset - 1), paid * base.down.physical);
+            paid += hits[i];
+            close(direct(offset), paid * base.down.physical);
+        }
+    }
+
+    #[test]
+    fn partial_wait_uses_the_same_swing_phase_through_two_expirations() {
+        let (base, _) = fixture(24);
+        let s = State {
+            weapon_phase: 23,
+            enrage: 100_000,
+            storm: super::super::Reserve(3 * 50_000),
+            ..Default::default()
+        };
+        let value =
+            |m: &Model, start, end, up| m.autos.damage_between(start, end, up, 23, 24).unwrap();
+        let hit = base.prefix_hit(s, None, 0, None, 3 * 120_000).unwrap();
+        let expected = value(&base.up, 0, 50_000, true)
+            + value(&base.down, 50_000, 100_000, true)
+            + value(&base.down, 100_000, 120_000, false);
+        assert!(expected > 0.);
+        close(hit.autos, expected * base.down.physical);
+        assert_eq!((hit.lightning, hit.direct), (0., 0.));
+    }
+
+    #[test]
     fn fixed_manual_packet_matches_full_rows_for_power_bolts_and_partial_weapon_phases() {
         for bins in [1, 24] {
             let (base, t) = fixture(bins);
@@ -404,6 +571,14 @@ mod tests {
                         );
                         close(hit.lightning, expected(Reward::LightningDps));
                         close(hit.autos, expected(Reward::WeaponDps));
+                        // Both the bare table and the active stack path
+                        // must match integration over all successor edges.
+                        for (source, frame) in [(fixed, None), (&base, Some(w))] {
+                            let full = source.prefix_hit(s, action, reck, frame, 3 * unit).unwrap();
+                            close(full.direct, hit.direct);
+                            close(full.lightning, hit.lightning);
+                            close(full.autos, hit.autos);
+                        }
                     }
                 }
             }
