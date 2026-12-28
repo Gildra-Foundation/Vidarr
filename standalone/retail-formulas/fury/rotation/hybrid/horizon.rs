@@ -416,6 +416,7 @@ impl Horizon {
             Some(storm),
             Some(Finite {
                 selected: split.action,
+                hold: None,
                 wake_in,
                 hands,
             }),
@@ -431,7 +432,7 @@ impl Horizon {
                 cursor.mark = f.window.next(degrees);
                 Ok(f.active().then_some(f))
             },
-            |action, ms, effects, frame| {
+            |action, ms, effects, frame, _| {
                 let duration = (ms / 500) * self.unit;
                 let length = duration.min(remaining);
                 if let Some(law) = &self.slayer {

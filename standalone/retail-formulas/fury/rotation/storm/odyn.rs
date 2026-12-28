@@ -252,10 +252,11 @@ pub(in crate::fury::rotation) mod tests {
                     execute_in.map(|wake_in| super::super::super::Finite {
                         wake_in,
                         selected: None,
+                        hold: None,
                         hands: None,
                     }),
                     |_, _| Ok(None),
-                    |_, _, _, _| Ok(std::ops::ControlFlow::Continue(())),
+                    |_, _, _, _, _| Ok(std::ops::ControlFlow::Continue(())),
                     Destinations::All(&mut rows),
                 )
                 .unwrap();

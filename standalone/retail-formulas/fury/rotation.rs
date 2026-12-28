@@ -305,6 +305,8 @@ struct Effect {
 struct Finite {
     // When a PRD split needs the chosen action before visiting the row.
     selected: Option<Action>,
+    // Foreground lock (base milliseconds) and joint rage of guaranteed ticks.
+    hold: Option<(Ms, Rage)>,
     wake_in: Ms,
     hands: Option<Arrivals>,
 }
@@ -422,6 +424,16 @@ impl Model {
         s: State,
         expiry: Option<(&Self, u64)>,
     ) -> Result<Option<Action>, Failure> {
+        self.choose_at(s, expiry, None, f64::MAX)
+    }
+
+    fn choose_at(
+        &self,
+        s: State,
+        expiry: Option<(&Self, u64)>,
+        blade_cooldown: Option<u64>,
+        target_time_to_die: f64,
+    ) -> Result<Option<Action>, Failure> {
         // APL 89,93 distinguish only down, under two seconds and at
         // least two seconds left. The latter is the interior of a band.
         let avatar_remains = if !self.avatar {
@@ -443,9 +455,9 @@ impl Model {
                     wrath_and_fury: self.wrath,
                     deep_wounds: self.wounds.is_some(),
                     recklessness: self.recklessness,
-                    // Until Bladestorm is admitted, its unstarted cooldown
-                    // is ready (Slayer APL 50).
-                    bladestorm_ready: true,
+                    // An unlearned spell still has an unstarted cooldown in APL 50.
+                    bladestorm_ready: blade_cooldown.unwrap_or(0) == 0,
+                    target_time_to_die,
                     avatar_remains,
                     thunder_blast_stacks: s.blast.count,
                     thunder_blast_remains: self.blast_remains(s.blast),
@@ -458,6 +470,7 @@ impl Model {
                     Action::CrushingBlow => self.replaced && s.debt <= t.ready_debt,
                     Action::Rampage => s.rage >= self.cost,
                     Action::Whirlwind => true,
+                    Action::Bladestorm => blade_cooldown == Some(0),
                     Action::OdynsFury => self.odyn.is_some() && s.odyn == 0,
                     Action::Execute => {
                         (self.execute_health || s.sd.stacks > 0)
@@ -662,7 +675,7 @@ impl Model {
                     ..same
                 };
             }
-            None => effects[0] = same,
+            Some(Action::Bladestorm | Action::StormBolt) | None => effects[0] = same,
             _ => return Err(Error::Entry.into()),
         }
         // A single Lightning check on the parent. Its rage, if any, belongs
@@ -825,7 +838,7 @@ impl Model {
             storm,
             None,
             |_, _| Ok(None),
-            |action, ms, effects, _| {
+            |action, ms, effects, _, _| {
                 observe(action, ms, effects)?;
                 Ok(std::ops::ControlFlow::Continue(()))
             },
@@ -851,12 +864,14 @@ impl Model {
             Ms,
             &[Effect; 4],
             Option<storm::berserk::Frame<'a>>,
+            &[DeathBranch; 2],
         ) -> Result<std::ops::ControlFlow<()>, Failure>,
         mut destinations: Destinations<'_>,
     ) -> Result<(Ms, Rage), Failure> {
-        let action = match finite.and_then(|f| f.selected) {
-            Some(a) => Some(a),
-            None => self.choose_in_window(s, expiry)?,
+        let hold = finite.and_then(|f| f.hold);
+        let action = match finite {
+            Some(f) if f.selected.is_some() || hold.is_some() => f.selected,
+            _ => self.choose_in_window(s, expiry)?,
         };
         // Certify the action and delay assumptions of blast::both_spent_before_expiry
         // over all reachable states, including the first after a manual reset.
@@ -945,6 +960,9 @@ impl Model {
                     b.cost,
                 )
             }
+            Some(Action::Bladestorm | Action::StormBolt) | None if hold.is_some() => {
+                (None, hold.unwrap().1, zero)
+            }
             None => (None, zero, zero),
             _ => return Err(Error::Entry.into()),
         };
@@ -962,7 +980,9 @@ impl Model {
         } else {
             s.execute
         };
-        let (delta, wait_rounding) = if index.is_none() {
+        let (delta, wait_rounding) = if let Some((ms, _)) = hold {
+            (ms, 0.)
+        } else if index.is_none() {
             let mut strikes = s.bt.min(s.debt.saturating_sub(t.ready_debt));
             if (self.execute_health || s.sd.stacks > 0)
                 && s.execute > 0
@@ -1067,7 +1087,7 @@ impl Model {
         // over bolts, rage, weapon phases, Power and Sudden Death.
         // A terminal reward has no successor. Avoid computing and
         // sampling outcomes that cannot influence another decision.
-        if observe(action, delta, &effects, frame)?.is_break() {
+        if observe(action, delta, &effects, frame, &death)?.is_break() {
             return Ok((delta, spend));
         }
         // TickLaw integrates the same conditional outcomes once. No
@@ -1375,6 +1395,7 @@ impl Model {
                             let blast = &charges[t.pick(charges[0].probability)];
                             let burst = &power[t.pick(power[0].probability)];
                             draw.gushing = gushing;
+                            draw.consumed = sd.consumed;
                             draw.next = Some(destination(rage, sd, blast, burst));
                         }
                         continue;

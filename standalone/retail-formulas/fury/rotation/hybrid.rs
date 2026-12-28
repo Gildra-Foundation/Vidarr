@@ -159,6 +159,7 @@ fn rewards(r: &[f64; TERMS]) -> Immediate {
 pub(super) struct Draw {
     // The chosen Bloodthirst crit also determines the next bleed clock.
     pub(super) gushing: bool,
+    pub(super) consumed: bool,
     mass: f64,
     pub(super) next: Option<State>,
     expected: Immediate,
@@ -361,7 +362,7 @@ impl Storm {
                 path.stacks
                     .advance(self, degree == 0, left > 0, action, ticks)
             },
-            |action, delta, effects, frame| {
+            |action, delta, effects, frame, _| {
                 if let Some(f) = frame {
                     let ticks = 3 * delta / model.strikes.gcd_ms;
                     let hit = f.hit(
