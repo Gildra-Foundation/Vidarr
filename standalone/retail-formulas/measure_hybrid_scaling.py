@@ -19,6 +19,7 @@ ARCHIVE = (
     Path(__file__).resolve().parents[2]
     / "docs/gildra-engine/fury-rotation/hybrid/single/hybrid.csv"
 )
+EXTENDED = ARCHIVE.parents[1] / "extended/hybrid.csv"
 WORKERS = (1, 2, 4, 8)
 MODES = {"single.csv": ("--case=5",), "batch.csv": ()}
 PARAMS = ("wall_s", "user_s", "sys_s", "max_rss_kib")
@@ -162,9 +163,10 @@ def audit(folder):
         )
         grouped.setdefault((name, workers), []).append((wall, user, system, rss))
     # Read the saved Rust forecast only after all repeat digests are fixed.
-    if batches == 32:
+    reference = {32: ARCHIVE, 128: EXTENDED}.get(batches)
+    if reference is not None:
         require(
-            data["batch.csv"] == ARCHIVE.read_bytes(),
+            data["batch.csv"] == reference.read_bytes(),
             "different archived Rust forecast",
         )
     return batches, grouped
@@ -176,10 +178,15 @@ def show(batches, grouped):
         "Прогноз для 15% low с Burst of Power совпал с вариантом 5 в пакете. Все повторы и потоки дали одинаковые прогнозы."
     )
     print(
-        "Архив Rust совпал." if batches == 32 else "Архив Rust доступен для 32 групп."
+        "Архив Rust совпал."
+        if batches in (32, 128)
+        else "Архив Rust доступен для 32 и 128 групп."
     )
     print(
-        "file workers repeats", *(f"{k}_min/median/max" for k in PARAMS), "wall_speedup"
+        "file workers repeats",
+        *(f"{k}_min/median/max" for k in PARAMS),
+        "cpu_s_median",
+        "wall_speedup",
     )
     for (name, workers), values in grouped.items():
         base = median(v[0] for v in grouped[name, 1])
@@ -192,6 +199,7 @@ def show(batches, grouped):
                 "/".join(f"{n:.6f}" for n in (min(col), median(col), max(col)))
                 for col in zip(*values, strict=True)
             ),
+            f"{median(user + system for _, user, system, _ in values):.6f}",
             f"{speedup:.3f}x",
         )
 

@@ -97,6 +97,17 @@ class Scaling(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "archived"):
                 study.audit(self.folder)
 
+    def test_extended_budget_uses_the_matching_archive(self):
+        self.substitute(128)
+        saved = self.root / "extended.csv"
+        saved.write_text(forecast(128))
+        study.run(self.binary, self.folder, 1, 128)
+        with patch.object(study, "EXTENDED", saved):
+            self.assertEqual(study.audit(self.folder)[0], 128)
+            saved.write_text(forecast(32))
+            with self.assertRaisesRegex(ValueError, "archived"):
+                study.audit(self.folder)
+
     def test_offline_manifest_and_matching_row_checks(self):
         self.substitute(5)
         study.run(self.binary, self.folder, 1, 5)
