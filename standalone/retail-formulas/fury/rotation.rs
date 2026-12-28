@@ -57,6 +57,9 @@ pub struct RotationRates {
     pub recklessness_uptime: f64,
     pub avatar_uptime: f64,
     pub overlap: f64,
+    /// Included in generated and wasted respectively.
+    pub activation_rage_per_second: f64,
+    pub activation_waste_per_second: f64,
     /// Total grants, counting both triggers if they coincide.
     pub sudden_death_per_second: f64,
     pub sudden_death_rppm_per_second: f64,
@@ -225,6 +228,8 @@ enum Reward {
     SuddenDeathConsumed,
     SuddenDeathAttempts,
     SuddenDeathUptime,
+    ActivationRage,
+    ActivationWaste,
     Count,
 }
 const TERMS: usize = Reward::Count as usize;
@@ -1007,6 +1012,8 @@ impl Fury {
             recklessness_uptime: usage.reck_up,
             avatar_uptime: usage.avatar_up,
             overlap: usage.overlap,
+            activation_rage_per_second: r.per_second[Reward::ActivationRage as usize],
+            activation_waste_per_second: r.per_second[Reward::ActivationWaste as usize],
             sudden_death_per_second: r.per_second[Reward::SuddenDeath as usize] + forced,
             sudden_death_rppm_per_second: r.per_second[Reward::SuddenDeath as usize],
             imminent_demise_per_second: forced,

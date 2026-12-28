@@ -1,7 +1,7 @@
 //! Shared manual cooldowns. Collapse the zero-time APL prefix into
 //! the law of the following decision. All nonzero holding rewards,
 //! including any idle overshoot, belong to the previous decision.
-use super::{Branch, Failure, Fury, Model, Rage, State, TERMS};
+use super::{Branch, Failure, Fury, Model, Rage, Reward, State, TERMS};
 use crate::{
     markov::{
         cycle::{self, Band},
@@ -22,6 +22,7 @@ pub(super) struct Usage {
 #[derive(Clone, Copy)]
 struct Mode {
     current: usize,
+    activation: Rage,
     // At most one aura boundary can fall inside any legal holding time.
     expiry: Option<(usize, u64)>,
 }
@@ -33,6 +34,7 @@ pub(super) fn balance(
     prepare: impl Fn(bool, bool) -> Result<Model, Failure>,
 ) -> Result<(Rates<TERMS>, Usage), Failure> {
     let mut timer = 0;
+    let mut grant = Rage::default();
     let mut durations = [0; 2];
     let mut cuts = Vec::new();
     for (i, entry) in [112281, 112285].into_iter().enumerate() {
@@ -44,9 +46,10 @@ pub(super) fn balance(
         } else {
             fury.avatar_cooldown()?
         };
-        if (timer > 0 && timer != cast.cooldown_ms * 1000) || cast.rage != Rage::default() {
+        if timer > 0 && timer != cast.cooldown_ms * 1000 {
             return Err(Error::Entry.into());
         }
+        grant = Rage::from_points(grant.points() + cast.rage.points())?;
         timer = cast.cooldown_ms * 1000;
         durations[i] = cast.duration_ms * 1000;
         cuts.push(durations[i]);
@@ -98,6 +101,7 @@ pub(super) fn balance(
             bands.push(Band {
                 mode: Mode {
                     current,
+                    activation: Rage::default(),
                     expiry: None,
                 },
                 power: (split - base) as usize,
@@ -109,6 +113,7 @@ pub(super) fn balance(
             bands.push(Band {
                 mode: Mode {
                     current,
+                    activation: Rage::default(),
                     expiry: Some((after, remains)),
                 },
                 power: 1,
@@ -116,17 +121,49 @@ pub(super) fn balance(
         }
         start = end;
     }
+    if grant != Rage::default() {
+        // Only the leading coefficient receives the activation grant. It
+        // changes affordability before evaluating the first attack.
+        let first = bands[0];
+        if first.power > 1 {
+            bands[0].power -= 1;
+            bands.insert(0, Band { power: 1, ..first });
+        }
+        bands[0].mode.activation = grant;
+    }
+    let law = |mut s: State, m: Mode| -> Result<_, Failure> {
+        let model = &models[m.current];
+        let expiry = m.expiry.map(|(i, us)| (&models[i], us));
+        if m.activation == Rage::default() {
+            return model.row_expiring(s, None, expiry);
+        }
+        // The DBC grant occurs before Recklessness, so no generator
+        // multiplier applies. Cap it before any spending or refund.
+        let gain = model
+            .rage
+            .balance(s.rage, Rage::default(), m.activation)?
+            .ok_or(Error::Stats)?;
+        s.rage = gain.remaining;
+        let mut outcomes = model.row_expiring(s, None, expiry)?;
+        for e in &mut outcomes {
+            e.rewards[Reward::Generated as usize] += m.activation.points();
+            e.rewards[Reward::Wasted as usize] += gain.wasted.points();
+            e.rewards[Reward::ActivationRage as usize] = m.activation.points();
+            e.rewards[Reward::ActivationWaste as usize] = gain.wasted.points();
+        }
+        Ok(outcomes)
+    };
     let (rates, seconds) = cycle::stationary(
         State::default(),
         &bands,
         unit,
         divisor,
         max_delay as usize,
-        |s, m| {
-            let expiry = m.expiry.map(|(i, us)| (&models[i], us));
-            models[m.current].row_expiring(s, None, expiry)
-        },
+        law,
     )?;
+    if (rates.per_second[Reward::ActivationRage as usize] * seconds - grant.points()).abs() > 1e-8 {
+        return Err(crate::markov::Error::InvalidLaw.into());
+    }
     let [reck, avatar] = durations;
     let usage = Usage {
         reck: f64::from(reck > 0) / seconds,
