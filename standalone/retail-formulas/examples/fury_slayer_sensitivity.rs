@@ -1,5 +1,6 @@
 //! Hold the two closest talent selections fixed. Vary one timing
 //! assumption at a time with an independent paired stream per profile.
+//! Usage: fury_slayer_sensitivity [workers] [poll]
 #[allow(dead_code)]
 #[path = "support/mid.rs"]
 mod mid;
@@ -51,7 +52,28 @@ fn clocks() -> [(&'static str, SlayerTiming); 10] {
 }
 
 fn main() {
-    let workers = std::env::args().nth(1).map_or(4, |s| s.parse().unwrap());
+    let mut args = std::env::args().skip(1);
+    let workers = args.next().map_or(4, |s| s.parse().unwrap());
+    let modes = match args.next().as_deref() {
+        None => clocks().to_vec(),
+        Some("poll") => {
+            let t = SlayerTiming::M70;
+            vec![
+                (
+                    "mean",
+                    SlayerTiming {
+                        poll: SlayerPoll::Mean,
+                        ..t
+                    },
+                ),
+                ("distributed", t),
+                ("distributed4", SlayerTiming { lag_ms: 4, ..t }),
+                ("distributed6", SlayerTiming { lag_ms: 6, ..t }),
+            ]
+        }
+        _ => panic!("expected poll"),
+    };
+    assert!(args.next().is_none());
     println!("profile,timing,seed,groups,seconds,base,without_pair,gain_pct,gain_se_pp,bolt_casts,bolt_dps,base_lock_s,other_lock_s");
     for index in 1..=2 {
         let p = mid::speed_controls(index);
@@ -59,7 +81,7 @@ fn main() {
         let inputs = [p[0].candidate(), other.candidate()];
         let mut models = Horizon::prepare_slayer_variable_charge(&inputs, workers).unwrap();
         let seed = 501071 + index as u64;
-        for (name, clock) in clocks() {
+        for &(name, clock) in &modes {
             for m in &mut models {
                 m.set_slayer_timing(clock).unwrap();
             }
