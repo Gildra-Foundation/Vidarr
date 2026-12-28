@@ -4,7 +4,8 @@ Run `python3 fury_coverage.py` and `python3 -m unittest test_fury_coverage`.
 One talent row is one (entry, rank), including alternative choices. APL rows
 group equal commands, counting source lines, never casts. Static expressions
 use report.py's operation vocabulary. They do not prove an effect is modeled.
-The companion test exercises every rank against the compiled two_strikes API.
+The companion test exercises every rank against two_strikes and the compiled
+rotation input guard, including the required hero talents.
 Priority means a guard can be evaluated given external state and readiness.
 Rotation lists name actions enabled in the single-target state law. A reward
 field names a direct damage source, never an additional total to add to DPS.
@@ -64,19 +65,35 @@ COMMON = {
     112276: "Восстановление зарядов и усиление Raging Blow после Rampage",
     112277: "Обязательная атака. Расход ярости и Enrage",
     112279: "Порог здоровья Execute и время восстановления",
-    112300: "Обнуляет стоимость Execute и даёт ярость",
     112298: "В Slayer дополнительная ярость Whirlwind по одной цели. Урон по соседним целям не связан",
+    112300: "Обнуляет стоимость Execute и даёт ярость",
+    112301: (
+        "Шанс зависит от скорости, внутренний кулдаун 3 с. До двух стаков с общим сроком 12 с. "
+        "Прок сбрасывает кулдаун Execute и снимает порог здоровья. "
+        "Длинные интервалы между проками учитываются приближённо, без Imminent Demise"
+    ),
     119112: "Мастерство под Enrage",
     134031: "Скорость автоатак в Berserker Stance",
     134033: "Множитель силы атаки",
 }
-SLAYER = {117411: "Slayer's Strike от Bloodthirst, Raging Blow и Rampage. Без Execute"}
+SLAYER = {
+    117411: (
+        "Slayer’s Strike от Bloodthirst, обеих рук Raging Blow, четвёртого удара Rampage "
+        "и основной руки Execute. Executioner усиливает Execute. "
+        "При переполнении пяти стаков сроки истечения учитываются приближённо"
+    ),
+    117381: (
+        "Требует Slayer’s Dominance (117411). Каждый стак Executioner добавляет "
+        "3 п.п. к шансу крита Execute и 3% к дополнительному урону крита"
+    ),
+    136075: "Требует Slayer’s Dominance (117411). Срок каждого стака Executioner растёт с 12 до 18 с",
+}
 THANE = {
     112205: "Thunder Clap по одной цели при наличии ярости и готовности",
     117400: "Lightning Strike от Raging Blow, Execute и доступного Thunder Clap",
     117413: "С Lightning Strikes меняет затраты, приток ярости и урон Thunder Clap",
     117389: "С Lightning Strikes меняет шанс молнии",
-    118834: "С Lightning Strikes меняет ярость от молнии и урон Raging Blow",
+    118834: "С Lightning Strikes меняет ярость от молнии и урон обеих рук Raging Blow и Execute",
 }
 ROTATION = COMMON | SLAYER | THANE
 PRIORITY_LISTS = ("slayer", "slayer_aoe", "thane", "thane_aoe")
@@ -184,14 +201,15 @@ def action_rows(groups, spells, talents):
             key for key in lists if key in ("slayer", "thane") and action in CASTS
         ]
         selected = [r for r in bound if r["list"] in single]
-        # The restricted rotation leaves Avatar, Recklessness and Sudden Death off.
+        # Avatar and Recklessness are unavailable. Sudden Death is supplied
+        # by the state law, even on a line shadowed by a previous command.
         # Mark their required positive guards, without trying to infer the
         # reachability of other rows from a name or from the priority order.
         blocked = [
             r["line"]
             for r in selected
             if "|" not in r["options"]
-            and re.match(r"^if=buff\.(avatar|recklessness|sudden_death)\.up(?:&|$)", r["options"])
+            and re.match(r"^if=buff\.(avatar|recklessness)\.up(?:&|$)", r["options"])
         ]
         yield dict(
             action=action,
@@ -216,7 +234,12 @@ def action_rows(groups, spells, talents):
                 "auto_attack": "Обе руки отдельно от выбора действия",
                 "berserker_stance": "Фиксируется талантом. Переключение стойки не моделируется",
                 "thunder_clap": "Требует таланта Thunder Clap",
-                "execute": "Только фиксированное здоровье в пределах порога, без Slayer’s Dominance, Sudden Death и Deep Wounds. Строка 99 требует Deep Wounds",
+                "execute": (
+                    "Фиксированное здоровье до 20% включительно, с Massacre до 35%, "
+                    "с Sudden Death при любом здоровье. В модели Fury Sudden Death сохраняет "
+                    "стоимость 20–40 ярости без Improved Execute. У Slayer учтён Executioner. "
+                    "Строки 61 и 63 следуют за безусловной 60. Строка 99 требует недоступный Deep Wounds"
+                ),
             }.get(
                 action,
                 "Только выбор по внешнему состоянию" if bound and not single else "",

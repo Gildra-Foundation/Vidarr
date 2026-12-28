@@ -134,7 +134,12 @@ class Inventory(unittest.TestCase):
             actions["rampage"]["rotation_inactive_buff_lines"], "49 50 53 92"
         )
         self.assertEqual(actions["thunder_clap"]["rotation_inactive_buff_lines"], "102")
-        self.assertEqual(actions["execute"]["rotation_inactive_buff_lines"], "52 56 61")
+        # 52 still requires Recklessness. The Sudden Death guard on 61 is
+        # supported, though the unconditional Execute on 60 comes first.
+        self.assertEqual(actions["execute"]["rotation_inactive_buff_lines"], "52 56")
+        self.assertEqual(
+            actions["execute"]["rotation_action_lines"], "52 56 60 61 63 99 103"
+        )
         for key in ("thunder_blast", "recklessness"):
             self.assertEqual(actions[key]["apl_priority_evaluated"], "yes")
             self.assertFalse(actions[key]["rotation_reward"])
@@ -143,11 +148,24 @@ class Inventory(unittest.TestCase):
 
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 40)
-        self.assertEqual(len({r["entry"] for r in admitted}), 32)
+        self.assertEqual(len(admitted), 43)
+        self.assertEqual(len({r["entry"] for r in admitted}), 35)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
+        # Live 18428cd trait_data.inc, entries 112301, 117381, 136075.
+        # These effects change availability or damage of an existing
+        # action and never add another damage source.
+        for entry, spell, branch in (
+            (112301, 29725, "slayer thane"),
+            (117381, 444771, "slayer"),
+            (136075, 1270718, "slayer"),
+        ):
+            row = by_entry[entry]
+            self.assertEqual((row["spell"], row["rotation_admission"]), (spell, branch))
+            self.assertFalse(row["rotation_reward"])
+            if branch == "slayer":
+                self.assertIn("117411", row["rotation_scope"])
         self.assertEqual(by_entry[117411]["rotation_reward"], "slayer_dps")
         self.assertEqual(by_entry[117400]["rotation_reward"], "lightning_dps")
         self.assertEqual(by_entry[117389]["rotation_admission"], "thane")
@@ -235,16 +253,23 @@ fn main() {
         // Entries passing the input guard must reach the missing-action
         // error. The probe never solves a full rotation or claims rank DPS.
         for (i, branch) in [Branch::Slayer, Branch::Thane].into_iter().enumerate() {
-            let mut selected = vec![(id, rank)];
-            if branch == Branch::Thane && matches!(id, 117389 | 117413 | 118834) {
-                selected.push((117400, 1));
-            }
-            let error = Fury::new(&selected).unwrap()
+            let check = |selected: &[(u32, u8)]| Fury::new(selected).unwrap()
                 .rotation(branch, "pandaren", &[gear], true, [&weapon, &weapon], Armor::RAID_90, Grid::Five)
                 .unwrap_err();
+            let prerequisite = match (branch, id) {
+                (Branch::Slayer, 117381 | 136075) => Some(117411),
+                (Branch::Thane, 117389 | 117413 | 118834) => Some(117400),
+                _ => None,
+            };
+            let mut selected = vec![(id, rank)];
+            if let Some(required) = prerequisite {
+                assert_eq!(check(&selected), Failure::UnsupportedTalent(id),
+                           "{branch:?} {id}/{rank} without {required}");
+                selected.push((required, 1));
+            }
             let expected = if v[3+i] == 1 { Failure::Formula(Error::Entry) }
                            else { Failure::UnsupportedTalent(id) };
-            assert_eq!(error, expected, "{branch:?} {id}/{rank}");
+            assert_eq!(check(&selected), expected, "{branch:?} {id}/{rank}");
         }
         let rates = |r| {
             let mut talents = match id {

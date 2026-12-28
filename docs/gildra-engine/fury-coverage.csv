@@ -80,7 +80,7 @@ Fury,,90427,single,112298,1,1,False,Improved Whirlwind,12950,raw,#1 Unresolved(r
 Fury,,90428,single,112299,1,2,False,Cruelty,392931,numeric,#1 Multiplier(1+(5.0)/100),,True,Урон обеих атак под Enrage,slayer thane,Урон обеих атак под Enrage,,изменение в контроле двух атак
 Fury,,90428,single,112299,2,2,False,Cruelty,392931,numeric,#1 Multiplier(1+(10.0)/100),,True,Урон обеих атак под Enrage,slayer thane,Урон обеих атак под Enrage,,изменение в контроле двух атак
 Fury,,90429,single,112300,1,1,False,Improved Execute,316402,mixed,#1 Multiplier(1+(-100.0)/100) | #2 Unresolved(raw(-200.0)) | #3 Flat(200.0),,False,,slayer thane,Обнуляет стоимость Execute и даёт ярость,,отдельный вклад ранга не проверен
-Fury,,90430,single,112301,1,1,False,Sudden Death,29725,raw,#1 Unresolved(raw(40.0)),,False,,,,,не проверено
+Fury,,90430,single,112301,1,1,False,Sudden Death,29725,raw,#1 Unresolved(raw(40.0)),,False,,slayer thane,"Шанс зависит от скорости, внутренний кулдаун 3 с. До двух стаков с общим сроком 12 с. Прок сбрасывает кулдаун Execute и снимает порог здоровья. Длинные интервалы между проками учитываются приближённо, без Imminent Demise",,отдельный вклад ранга не проверен
 Fury,,109962,single,136447,1,1,False,Ragedrinker,1265356,links,#1 ProcLink(1265403) | #2 ProcLink(1283442),,False,,,,,не проверено
 Fury,,109963,single,136448,1,1,False,Vicious Contempt,383885,numeric,#1 Fraction(25.0/100),,False,,,,,не проверено
 Fury,,109964,single,136449,1,1,False,Surge of Adrenaline,1265359,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
@@ -96,7 +96,7 @@ Fury,,110412,tiered,137004,1,1,False,Rampaging Berserker,1269308,mixed,#1 Multip
 Fury,,110412,tiered,137003,1,2,False,Rampaging Berserker,1269309,raw,#1 Unresolved(raw(-150.0)) | #2 Unresolved(raw(5.0)),,False,,,,,не проверено
 Fury,,110412,tiered,137003,2,2,False,Rampaging Berserker,1269309,raw,#1 Unresolved(raw(-300.0)) | #2 Unresolved(raw(10.0)),,False,,,,,не проверено
 Fury,,110412,tiered,137002,1,1,False,Rampaging Berserker,1269310,mixed,#1 Multiplier(1+(50.0)/100) | #2 Unresolved(raw(3.0)),,False,,,,,не проверено
-Slayer,60,94784,single,117381,1,1,False,Show No Mercy,444771,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
+Slayer,60,94784,single,117381,1,1,False,Show No Mercy,444771,raw,#1 Unresolved(raw(0.0)),,False,,slayer,Требует Slayer’s Dominance (117411). Каждый стак Executioner добавляет 3 п.п. к шансу крита Execute и 3% к дополнительному урону крита,,отдельный вклад ранга не проверен
 Slayer,60,94786,choice,117383,1,1,False,Culling Cyclone,444778,numeric,#1 Fraction(20.0/100),,False,,,,,не проверено
 Slayer,60,94786,choice,123409,1,1,False,Brutal Finish,446085,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
 Slayer,60,94787,choice,117384,1,1,False,Fierce Followthrough,444773,links,#1 ProcLink(458689),,False,,,,,не проверено
@@ -108,14 +108,14 @@ Slayer,60,94801,single,117398,1,1,False,Slayer's Malice,444779,numeric,#1 Multip
 Slayer,60,94809,single,117406,1,1,False,Reap the Storm,444775,mixed,#1 Unresolved(raw(8.0)) | #2 Unresolved(raw(3.0)) | #3 Fraction(20.0/100) | #4 Fraction(20.0/100),,False,,,,,не проверено
 Slayer,60,94810,single,117407,1,1,False,Overwhelming Blades,444772,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
 Slayer,60,94813,single,117410,1,1,False,Death Drive,444770,raw,#1 Unresolved(raw(15.0)),,False,,,,,не проверено
-Slayer,60,94814,single,117411,1,1,True,Slayer's Dominance,444767,mixed,#1 Unresolved(raw(15.0)) | #2 Fraction(25.0/100),42 43,False,,slayer,"Slayer's Strike от Bloodthirst, Raging Blow и Rampage. Без Execute",slayer_dps,отдельный вклад ранга не проверен
+Slayer,60,94814,single,117411,1,1,True,Slayer's Dominance,444767,mixed,#1 Unresolved(raw(15.0)) | #2 Fraction(25.0/100),42 43,False,,slayer,"Slayer’s Strike от Bloodthirst, обеих рук Raging Blow, четвёртого удара Rampage и основной руки Execute. Executioner усиливает Execute. При переполнении пяти стаков сроки истечения учитываются приближённо",slayer_dps,отдельный вклад ранга не проверен
 Slayer,60,94820,single,117417,1,1,False,Unrelenting Onslaught,444780,mixed,#1 Unresolved(raw(5.0)) | #2 Unresolved(raw(1.0)) | #3 Unresolved(raw(446035.0)) | #4 Multiplier(1+(20.0)/100),,False,,,,,не проверено
 Slayer,60,109815,single,136074,1,1,False,Unhinged,386628,mixed,#1 Unresolved(raw(2.0)) | #2 Fraction(100.0/100),,False,,,,,не проверено
-Slayer,60,109816,single,136075,1,1,False,Deadly Focus,1270718,numeric,#1 Flat(6000.0),,False,,,,,не проверено
+Slayer,60,109816,single,136075,1,1,False,Deadly Focus,1270718,numeric,#1 Flat(6000.0),,False,,slayer,Требует Slayer’s Dominance (117411). Срок каждого стака Executioner растёт с 12 до 18 с,,отдельный вклад ранга не проверен
 Slayer,60,109817,single,136076,1,1,False,Violent Euphoria,1270717,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
 Mountain Thane,61,94785,single,117382,1,1,False,Thunder Blast,435607,numeric,#1 Fraction(35.0/100) | #2 Multiplier(1+(40.0)/100) | #3 Flat(10.0),,False,,,,,не проверено
 Mountain Thane,61,94792,choice,117389,1,1,False,Gathering Clouds,436201,numeric,#1 Multiplier(1+(30.0)/100),,False,,thane,С Lightning Strikes меняет шанс молнии,,отдельный вклад ранга не проверен
-Mountain Thane,61,94792,choice,118834,1,1,False,Thorim's Might,436152,numeric,#1 Flat(30.0) | #2 Multiplier(1+(25.0)/100),,False,,thane,С Lightning Strikes меняет ярость от молнии и урон Raging Blow,,отдельный вклад ранга не проверен
+Mountain Thane,61,94792,choice,118834,1,1,False,Thorim's Might,436152,numeric,#1 Flat(30.0) | #2 Multiplier(1+(25.0)/100),,False,,thane,С Lightning Strikes меняет ярость от молнии и урон обеих рук Raging Blow и Execute,,отдельный вклад ранга не проверен
 Mountain Thane,61,94797,choice,117394,1,1,False,Flashing Skies,437079,raw,#1 Unresolved(raw(0.0)),,False,,,,,не проверено
 Mountain Thane,61,94797,choice,118833,1,1,False,Snap Induction,456270,links,#1 ProcLink(435615),,False,,,,,не проверено
 Mountain Thane,61,94798,choice,117395,1,1,False,Keep Your Feet on the Ground,438590,mixed,#1 ProcLink(438591) | #2 Multiplier(1+(-2.0)/100),,False,,,,,не проверено
