@@ -1,7 +1,7 @@
 //! Duration rules for the variable Slayer law. A single time unit is
 //! one third of a microsecond in both modes. Integer arithmetic here is
 //! for duration conversion, not a bucket for decisions or buff lifetimes.
-use super::{Error, Point, Speed};
+use super::{Error, Point, SlayerPoll, Speed};
 
 const MS: u64 = 3000;
 
@@ -14,8 +14,8 @@ pub struct SlayerTiming {
     pub queue_ms: u8,
     /// Deterministic response time following a nonzero GCD.
     pub lag_ms: u8,
-    /// Interval between retries while locked. Zero wakes at the deadline.
-    pub poll_ms: u8,
+    /// How to resume foreground choices after a Bladestorm lock.
+    pub poll: SlayerPoll,
     /// Asynchronous stacking auras. Zero applies at the original trigger.
     pub berserk_ms: u8,
     pub executioner_ms: u8,
@@ -26,14 +26,21 @@ impl SlayerTiming {
     /// Nominal M70 inputs. Deterministic delays approximate the distributed
     /// queue, retry and aura times. The default retains the ideal clock.
     /// sim.cpp:1422–1427,1490, player.cpp:344–351, buff.cpp:777–784.
-    pub const M70: Self = Self {
+    pub const M70_FIXED: Self = Self {
         whole_ms: true,
         queue_ms: 250,
         lag_ms: 5,
-        poll_ms: 100,
+        poll: SlayerPoll::FixedMs(100),
         berserk_ms: 30,
         executioner_ms: 30,
         frenzy_ms: 30,
+    };
+
+    /// Retain the distribution of retry times where the next choice is
+    /// sensitive to the phase of the lock. Other delays remain nominal.
+    pub const M70: Self = Self {
+        poll: SlayerPoll::Distributed,
+        ..Self::M70_FIXED
     };
 
     pub(super) fn gcd_us(self, speed: Speed) -> u64 {

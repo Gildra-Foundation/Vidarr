@@ -1,4 +1,4 @@
-//! MID1|MID2 exact|fixed|charge DURATION_US BUDGET SEED WORKERS [blade|unhinged|haste] [ms|queue|ms-queue|response|berserk|async]
+//! MID1|MID2 exact|fixed|charge DURATION_US BUDGET SEED WORKERS [blade|unhinged|haste] [ms|queue|ms-queue|response|berserk|async|mean|distributed]
 //! For exact, supply a state cap and seed 0. Otherwise supply a sample count.
 //! Exact and fixed use one Slayer build and a 50 ms off-hand delay.
 //! Charge pairs controls against the base over the full delay distribution.

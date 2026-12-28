@@ -1,7 +1,7 @@
 //! Cooldown tolerance admits a pending action, never an early reward.
 //! Retain only the selected spell. The existing hand, bleed, aura and
 //! resource law still runs while we wait for its current deadline.
-use super::{Action, Error, Failure, Point, Reward, Speed, View};
+use super::{Action, Error, Failure, Point, Reward, SlayerPoll, Speed, View};
 
 const MS: u64 = 3000;
 
@@ -58,7 +58,11 @@ impl View<'_> {
     ) -> Result<(Option<Action>, u64), Failure> {
         let timing = self.law.timing;
         let window = u64::from(timing.queue_ms) * MS;
-        let retry = u64::from(timing.poll_ms) * MS;
+        let retry = match timing.poll {
+            SlayerPoll::AtDeadline => 0,
+            SlayerPoll::FixedMs(ms) => u64::from(ms) * MS,
+            SlayerPoll::Distributed | SlayerPoll::Mean => 100 * MS,
+        };
         let queued = x.queued.take();
         if let Some(a) = queued {
             let left = self.delay(x, a);
@@ -97,6 +101,16 @@ impl View<'_> {
             if bolt && x.spin.bolt <= window {
                 Action::StormBolt
             } else {
+                if matches!(timing.poll, SlayerPoll::Distributed | SlayerPoll::Mean) {
+                    // There is no intervening GCD. Stop at the first new
+                    // choice, including the opening of a Bolt queue window.
+                    let wait = if bolt {
+                        x.spin.remaining.min(x.spin.bolt - window)
+                    } else {
+                        x.spin.remaining
+                    };
+                    return Ok((None, wait));
+                }
                 let mut wait = duration.min(x.spin.remaining);
                 if bolt {
                     wait = wait.min(x.spin.bolt);

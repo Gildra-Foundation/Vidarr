@@ -3,13 +3,13 @@
 #[allow(dead_code)]
 #[path = "support/mid.rs"]
 mod mid;
-use retail_formulas::fury::rotation::hybrid::{Horizon, SlayerTiming};
+use retail_formulas::fury::rotation::hybrid::{Horizon, SlayerPoll, SlayerTiming};
 
 const OMIT: [u32; 2] = [112198, 118850];
 const GROUPS: usize = 8192;
 
 fn clocks() -> [(&'static str, SlayerTiming); 10] {
-    let t = SlayerTiming::M70;
+    let t = SlayerTiming::M70_FIXED;
     let ideal = SlayerTiming::default();
     let aura = |ms| SlayerTiming {
         berserk_ms: ms,
@@ -31,8 +31,20 @@ fn clocks() -> [(&'static str, SlayerTiming); 10] {
         ("async", t),
         ("lag4", SlayerTiming { lag_ms: 4, ..t }),
         ("lag6", SlayerTiming { lag_ms: 6, ..t }),
-        ("poll90", SlayerTiming { poll_ms: 90, ..t }),
-        ("poll110", SlayerTiming { poll_ms: 110, ..t }),
+        (
+            "poll90",
+            SlayerTiming {
+                poll: SlayerPoll::FixedMs(90),
+                ..t
+            },
+        ),
+        (
+            "poll110",
+            SlayerTiming {
+                poll: SlayerPoll::FixedMs(110),
+                ..t
+            },
+        ),
         ("aura25", aura(25)),
         ("aura35", aura(35)),
     ]

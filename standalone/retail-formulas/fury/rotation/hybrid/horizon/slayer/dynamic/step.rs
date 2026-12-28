@@ -42,6 +42,33 @@ impl View<'_> {
             ..Default::default()
         };
         let (action, duration) = self.decide(&mut x, &mut r)?;
+        let mode = self.law.timing.poll;
+        if action.is_none()
+            && x.queued.is_none()
+            && x.spin.remaining > 0
+            && matches!(mode, SlayerPoll::Distributed | SlayerPoll::Mean)
+        {
+            return poll::visit(
+                mode,
+                duration,
+                self.hp.length() - x.elapsed,
+                draw,
+                |wait, p, draw| self.run_interval(x, r, None, wait, p, draw, &mut emit),
+            );
+        }
+        self.run_interval(x, r, action, duration, 1., draw, &mut emit)
+    }
+
+    fn run_interval(
+        &self,
+        mut x: Point,
+        r: Reward,
+        action: Option<Action>,
+        duration: u64,
+        mass: f64,
+        draw: &mut Option<Ticket>,
+        emit: &mut Emit<'_>,
+    ) -> Result<(), Failure> {
         let m = self.model(&x);
         let speed = self.law.speed(&x);
         let (cuts, tail) = self.law.layout.split(x.tail, action, duration)?;
@@ -62,7 +89,7 @@ impl View<'_> {
             let mut l = Lane {
                 x,
                 r,
-                p,
+                p: mass * p,
                 index: 0,
                 pair: action == Some(Action::Bladestorm),
             };
@@ -86,7 +113,7 @@ impl View<'_> {
                         | Action::Bloodbath
                         | Action::RagingBlow
                         | Action::CrushingBlow),
-                    ) => self.strike(l, a, false, draw, |l, d| self.sweep(&band, l, d, &mut emit)),
+                    ) => self.strike(l, a, false, draw, |l, d| self.sweep(&band, l, d, emit)),
                     Some(Action::Rampage) => {
                         let outcomes = m.rampage.outcomes();
                         let w = weights(outcomes.map(|o| o.probability), draw);
@@ -126,7 +153,7 @@ impl View<'_> {
                             if o.hack_and_slash {
                                 s.hack = 3000 * m.rampage.hack_buff_ms;
                             }
-                            self.sweep(&band, child, draw, &mut emit)?;
+                            self.sweep(&band, child, draw, emit)?;
                         }
                         Ok(())
                     }
@@ -134,7 +161,7 @@ impl View<'_> {
                         if let Some(a) = action {
                             self.other(&mut l, a, speed, reset || forced, band.end - band.start)?;
                         }
-                        self.sweep(&band, l, draw, &mut emit)
+                        self.sweep(&band, l, draw, emit)
                     }
                 },
             )?;

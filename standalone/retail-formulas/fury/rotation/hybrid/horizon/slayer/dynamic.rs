@@ -4,6 +4,8 @@
 mod auras;
 mod dots;
 mod impact;
+mod poll;
+pub use poll::SlayerPoll;
 mod queue;
 mod step;
 mod timing;
@@ -468,7 +470,7 @@ mod tests {
         let mut h = model(&[112281, 112284]);
         h.set_slayer_timing(SlayerTiming {
             queue_ms: 250,
-            poll_ms: 100,
+            poll: SlayerPoll::FixedMs(100),
             ..Default::default()
         })
         .unwrap();
