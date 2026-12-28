@@ -1334,3 +1334,43 @@ fn bloodborne_boosts_only_ticks_and_preserves_extension_weight() {
         );
     }
 }
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "conditional periodic rewards for release builds"
+)]
+fn storm_of_blood_uses_only_available_sources_and_respects_bloodborne() {
+    for branch in [Branch::Slayer, Branch::Thane] {
+        let run = |e: &[(u32, u8)]| calc(branch, Grid::Five, e, phase(100.)).unwrap();
+        let mut active = vec![];
+        if branch == Branch::Thane {
+            let empty = run(&[(137472, 1)]);
+            close(empty.rend_uptime + empty.rend_dps, 0.);
+            active.extend([(112205, 1), (117400, 1), (117413, 1)]);
+        }
+        let base = run(&active);
+        active.push((137472, 1));
+        let r = run(&active);
+        assert!(r.rend_dps > 0. && r.rend_uptime > 0. && r.rend_uptime <= 1. + 1e-8);
+        close(r.dps - r.rend_dps, base.dps);
+        close(
+            r.rend_applications_per_second,
+            base.whirlwind_per_second + base.clap_per_second,
+        );
+        active.push((112270, 1));
+        let boosted = run(&active);
+        assert!(boosted.rend_dps > r.rend_dps && boosted.rend_dps <= 1.2 * r.rend_dps + 1e-7);
+        close(boosted.rend_uptime, r.rend_uptime);
+        close(boosted.dps - boosted.rend_dps, base.dps);
+    }
+    assert!(matches!(
+        calc(
+            Branch::Slayer,
+            Grid::Five,
+            &[(137472, 1), (112281, 1)],
+            phase(100.)
+        ),
+        Err(Failure::UnsupportedTalent(137472))
+    ));
+}

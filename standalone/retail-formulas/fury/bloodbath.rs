@@ -57,7 +57,7 @@ impl Fury {
         self.periodic_bleed((262115, 623125), race, stats, dps, recklessness, avatar)
     }
 
-    fn periodic_bleed(
+    pub(super) fn periodic_bleed(
         &self,
         (id, effect): (u32, u32),
         race: &str,
@@ -86,7 +86,7 @@ impl Fury {
             .effects()
             .find(|e| e.effect.id == effect)
             .ok_or(Error::Entry)?;
-        // No tick on application, no haste scaling. Field period is in seconds.
+        // Base period in seconds. Rend adjusts the interval after this step.
         let duration_us = duration_ms.checked_mul(1000).ok_or(Error::Overflow)?;
         let period_us = (tick.effect.period * 1e6).round() as u64;
         if period_us == 0 || duration_us == 0 || duration_us % period_us != 0 {
@@ -104,7 +104,7 @@ impl Fury {
         else {
             return Err(Error::Entry);
         };
-        // Both have attribute 265 (action.cpp:669,2069). Recklessness #4
+        // These physical bleeds have attribute 265 (action.cpp:669,2069). Recklessness #4
         // raises tick crit. Neither Spite nor #13 targets these bleeds.
         let critical = match race {
             "dwarf" => CriticalDamage::mountain(),

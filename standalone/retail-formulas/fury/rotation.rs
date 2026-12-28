@@ -9,6 +9,7 @@ mod power;
 mod power_age;
 mod priority_fold;
 mod projection;
+mod rend;
 mod stacks;
 mod storm;
 mod strike_damage;
@@ -92,6 +93,10 @@ pub struct RotationRates {
     pub bloodbath_per_second: f64,
     pub crushing_blow_dps: f64,
     pub crushing_blow_per_second: f64,
+    pub rend_dps: f64,
+    pub rend_uptime: f64,
+    pub rend_applications_per_second: f64,
+    pub rend_effective_ticks_per_second: f64,
     pub wounds_dps: f64,
     pub wounds_ticks_per_second: f64,
     pub wounds_effective_ticks_per_second: f64,
@@ -1137,6 +1142,15 @@ impl Fury {
                 // the direct strike only (sc_warrior.cpp:2661,2897).
                 136448 | 136447 | 136454 | 136453 | 112270 => (),
                 136451 if !timed && self.entry(117385).is_none() => (),
+                // Thane never uses Whirlwind. Without Crashing Thunder
+                // and Thunder Clap this talent has no single-target source.
+                137472
+                    if (!timed && self.entry(117385).is_none())
+                        || (branch == Branch::Thane
+                            && (self.entry(112205).is_none() || self.entry(117413).is_none())) =>
+                {
+                    ()
+                }
                 // Berserk changes only AP. Its finite conditional reward
                 // currently requires the regular Slayer cooldown product.
                 137002..=137004
@@ -1531,6 +1545,7 @@ impl Fury {
                 wrath: self.entry(112255).is_some(),
             };
             model.fold_blast_age = model.wounds.is_none()
+                && self.entry(137472).is_none()
                 && (self.entry(112285).is_some() || power.is_some())
                 && [112255, 112259, 117413]
                     .iter()
@@ -1553,6 +1568,7 @@ impl Fury {
         let blast_chance = model.blast.as_ref().map_or(0., |b| b[0].chance);
         let mut usage = windows::Usage::default();
         let mut wounds = markov::rolling::Rates::default();
+        let mut rend = rend::Rates::default();
         let demise = self.entry(117385).is_some();
         let (r, slayer_per_second, slayer_dps, residual, executioner, forced) = if timed {
             let (r, t) = windows::balance(self, branch, model, prepare)?;
@@ -1566,6 +1582,7 @@ impl Fury {
         } else {
             let (base, periodic) = model.stationary()?;
             wounds = periodic;
+            rend = rend::measure(self, &model, &base, race, &stats, dps)?;
             if let Some(proc) = dominance {
                 let stacks = model
                     .execute
@@ -1645,6 +1662,10 @@ impl Fury {
             crushing_blow_dps,
             bloodbath_per_second: r.per_second[Reward::BloodbathPerSecond as usize],
             crushing_blow_per_second: r.per_second[Reward::CrushingBlowPerSecond as usize],
+            rend_dps: rend.damage,
+            rend_uptime: rend.uptime,
+            rend_applications_per_second: rend.applications,
+            rend_effective_ticks_per_second: rend.effective,
             wounds_dps: wounds.damage,
             wounds_ticks_per_second: wounds.ticks,
             wounds_effective_ticks_per_second: wounds.effective,
@@ -1680,7 +1701,11 @@ impl Fury {
             dps: 0.,
             states: r.states,
             transitions: r.transitions,
-            residual: r.residual.max(residual).max(wounds.residual),
+            residual: r
+                .residual
+                .max(residual)
+                .max(wounds.residual)
+                .max(rend.residual),
             weapon_dps,
             bloodthirst_dps,
             raging_blow_dps,
@@ -1717,7 +1742,8 @@ impl RotationRates {
             + self.bloodbath_dps
             + self.crushing_blow_dps
             + self.bloodbath_dot_dps
-            + self.wounds_dps;
+            + self.wounds_dps
+            + self.rend_dps;
         if dps.is_finite() {
             Ok(dps)
         } else {
