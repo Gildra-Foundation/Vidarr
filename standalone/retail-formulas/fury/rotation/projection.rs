@@ -1,0 +1,108 @@
+//! Precompute a probability projection for every representable balance.
+//! The optional nonuniform mesh preserves current affordability and the
+//! linear pieces of Execute cost. It need not preserve future decisions
+//! after further grants, or the full distribution within each piece.
+use super::{Grid, Rage};
+use crate::Error;
+type Pair = [(Rage, f64); 2];
+
+pub(super) struct Projection(Vec<Pair>);
+
+impl Projection {
+    pub fn new(
+        grid: Grid,
+        cap: Rage,
+        rampage: Rage,
+        execute: Option<[Rage; 2]>,
+        clap: Option<Rage>,
+    ) -> Result<Self, Error> {
+        let max = cap.units();
+        if !matches!(grid, Grid::Thresholds) {
+            return Ok(Self(
+                (0..=max)
+                    .map(|t| grid.uniform(Rage::from_units(t)))
+                    .collect::<Result<_, _>>()?,
+            ));
+        }
+        let step = Rage::from_points(5.)?.units();
+        let mut anchors: Vec<_> = (0..=max).step_by(step as usize).collect();
+        anchors.push(max);
+        // APL 49/87: >= 100. APL 59: > 100.
+        let boundary = Rage::from_points(100.)?.units();
+        for first in [rampage.units(), boundary, boundary + 1]
+            .into_iter()
+            .chain(execute.into_iter().flatten().map(Rage::units))
+            .chain(clap.map(Rage::units))
+        {
+            if first > 0 && first <= max {
+                anchors.extend([first - 1, first]);
+            }
+        }
+        anchors.sort_unstable();
+        anchors.dedup();
+        let mut table = Vec::with_capacity(max as usize + 1);
+        for span in anchors.windows(2) {
+            let (lo, hi) = (span[0], span[1]);
+            for t in lo..hi {
+                let w = f64::from(t - lo) / f64::from(hi - lo);
+                table.push([(Rage::from_units(lo), 1. - w), (Rage::from_units(hi), w)]);
+            }
+        }
+        table.push([(cap, 1.), (cap, 0.)]);
+        Ok(Self(table))
+    }
+
+    pub fn project(&self, remaining: Rage) -> Pair {
+        // RageRules::balance has already applied the resource cap.
+        self.0[remaining.units() as usize]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn rage(points: f64) -> Rage {
+        Rage::from_points(points).unwrap()
+    }
+
+    #[test]
+    fn expectations_affordability_and_strict_comparisons_survive_projection() {
+        for cap in [100., 130.] {
+            for (minimum, maximum) in [(20., 40.), (0., 20.), (17.5, 35.)] {
+                let grid = Projection::new(
+                    Grid::Thresholds,
+                    rage(cap),
+                    rage(80.),
+                    Some([rage(minimum), rage(maximum)]),
+                    Some(rage(10.)),
+                )
+                .unwrap();
+                let flags = |v: f64| [v >= minimum, v >= 10., v >= 80., v >= 100., v > 100.];
+                for t in 0..=rage(cap).units() {
+                    let r = Rage::from_units(t);
+                    let x = r.points();
+                    let mut mean = 0.;
+                    let mut spend = 0.;
+                    let mut mass = 0.;
+                    for (q, p) in grid.project(r) {
+                        if p == 0. {
+                            continue;
+                        }
+                        let y = q.points();
+                        assert!(p > 0. && y <= cap);
+                        assert_eq!(flags(y), flags(x));
+                        mass += p;
+                        mean += p * y;
+                        if y >= minimum {
+                            spend += p * y.min(maximum);
+                        }
+                    }
+                    assert!((1. - mass).abs() < 1e-14);
+                    assert!((mean - x).abs() < 1e-12);
+                    let expected = if x >= minimum { x.min(maximum) } else { 0. };
+                    assert!((spend - expected).abs() < 1e-12);
+                }
+            }
+        }
+    }
+}

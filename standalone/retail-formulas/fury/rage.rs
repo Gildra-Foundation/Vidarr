@@ -9,6 +9,14 @@ use crate::{spell, Error, Op, Stats, Value};
 pub struct Rage(u16);
 
 impl Rage {
+    pub(super) fn units(self) -> u16 {
+        self.0
+    }
+
+    pub(super) fn from_units(units: u16) -> Self {
+        Self(units)
+    }
+
     pub fn from_points(points: f64) -> Result<Self, Error> {
         let ticks = 20. * points;
         if !(0. ..=u16::MAX as f64).contains(&ticks) || (ticks - ticks.round()).abs() > 1e-8 {

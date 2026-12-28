@@ -2,6 +2,7 @@
 //! The priority list is a function of resource and aura state. One row
 //! integrates all outcomes for that state, including conditional resource
 //! waste. No encounter duration, event queue or sampled action sequence.
+mod projection;
 mod windows;
 use super::{
     analytical::{Failure, StrikeTerms},
@@ -104,6 +105,9 @@ pub enum Grid {
     One,
     Two,
     Five,
+    /// Five-point spacing with extra knots directly on either side of
+    /// active cost thresholds and both APL comparisons with 100.
+    Thresholds,
 }
 /// One weapon bin integrates over the entire swing period independently.
 /// Multiple bins keep phase and rage correlated across decisions, requiring
@@ -122,12 +126,13 @@ impl From<Grid> for Resolution {
     }
 }
 impl Grid {
-    fn project(self, rage: Rage) -> Result<[(Rage, f64); 2], Error> {
+    fn uniform(self, rage: Rage) -> Result<[(Rage, f64); 2], Error> {
         let step = match self {
             Self::Exact => return Ok([(rage, 1.), (rage, 0.)]),
             Self::One => 1.,
             Self::Two => 2.,
             Self::Five => 5.,
+            Self::Thresholds => return Err(Error::Entry),
         };
         let x = rage.points() / step;
         let upper = x.fract();
@@ -159,7 +164,7 @@ struct Model {
     sd: Option<Renewal>,
     execute_health: bool,
     policy: Priority,
-    grid: Grid,
+    grid: projection::Projection,
     weapon_bins: u8,
     strikes: StrikeTerms,
     autos: WeaponWindow,
@@ -674,7 +679,7 @@ impl Model {
                 rewards[Reward::Generated as usize] =
                     incoming.points() + grant.points() + effect.bonus_gain.points();
                 rewards[Reward::Wasted as usize] = balance.wasted.points() + total.wasted.points();
-                for (rage, w) in self.grid.project(total.remaining)? {
+                for (rage, w) in self.grid.project(total.remaining) {
                     if w == 0. {
                         continue;
                     }
@@ -907,6 +912,14 @@ impl Fury {
             } else {
                 None
             };
+            let cost = Rage::from_points(rampage.cost)?;
+            let grid = projection::Projection::new(
+                grid,
+                rage.cap(),
+                cost,
+                execute.map(|e| [e[0].minimum_cost, e[0].maximum_cost]),
+                clap.map(|c| c[0].cost),
+            )?;
             Ok(Model {
                 recklessness,
                 avatar,
@@ -919,7 +932,7 @@ impl Fury {
                 strikes,
                 autos,
                 rampage,
-                cost: Rage::from_points(rampage.cost)?,
+                cost,
                 physical: target.armor.physical_factor()?,
                 grid,
                 weapon_bins,
@@ -1046,7 +1059,7 @@ fn rage_projection_preserves_the_mean_for_every_input() {
     for tick in 0..=2600 {
         let points = tick as f64 / 20.;
         for grid in [Grid::Exact, Grid::One, Grid::Two, Grid::Five] {
-            let terms = grid.project(Rage::from_points(points).unwrap()).unwrap();
+            let terms = grid.uniform(Rage::from_points(points).unwrap()).unwrap();
             let mean = terms.iter().map(|(r, p)| r.points() * p).sum::<f64>();
             assert!((mean - points).abs() < 1e-12);
             assert!(terms.iter().all(|(r, p)| r.points() <= 130. && *p >= 0.));

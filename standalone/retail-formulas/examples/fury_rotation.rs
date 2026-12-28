@@ -12,10 +12,11 @@ use retail_formulas::{
 fn main() {
     let grid = match std::env::args().nth(1).as_deref() {
         Some("exact") => Grid::Exact,
+        Some("thresholds") => Grid::Thresholds,
         Some("5") => Grid::Five,
         Some("2") => Grid::Two,
         None | Some("1") => Grid::One,
-        _ => panic!("expected rage grid 1, 2, 5 or exact"),
+        _ => panic!("expected rage grid 1, 2, 5, thresholds or exact"),
     };
     let weapon = |min: f64, max: f64| Weapon {
         min,
