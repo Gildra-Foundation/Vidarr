@@ -105,12 +105,13 @@ fn compare_all(actual: &RotationRates, full: RotationRates, additions: &[u32]) {
     // Exhaustive destructuring makes every new output require a comparison.
     macro_rules! fields {
         ($($field:ident),+ $(,)?) => {
-            let RotationRates { states, transitions, executioner, residual, power, $($field,)+ } = full;
+            let RotationRates { states, transitions, executioner, residual, power, berserker, $($field,)+ } = full;
             assert_eq!(actual.states, states);
             assert_eq!(actual.transitions, transitions);
             assert!(actual.executioner.is_none() && executioner.is_none());
             assert_eq!(actual.residual, residual);
             assert_eq!(actual.power, power);
+            assert_eq!(actual.berserker, berserker);
             $(
                 assert!(
                     (actual.$field - $field).abs() <= 1e-12 * $field.abs().max(1.),

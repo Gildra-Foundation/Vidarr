@@ -807,3 +807,45 @@ fn sudden_death_crosses_recklessness_and_its_replacement_attacks() {
         close(r.bloodbath_ticks_per_second, 2. * r.bloodbath_per_second);
     }
 }
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "joint asynchronous strength rewards for release builds"
+)]
+fn berserker_conditions_spending_and_all_strength_rewards_on_the_same_state() {
+    let extra = [
+        (112281, 1),
+        (119139, 1),
+        (137004, 1),
+        (137003, 2),
+        (137002, 1),
+    ];
+    let run = |n| calc(Branch::Slayer, Grid::Five, &extra[..n], phase(15.)).unwrap();
+    let base = run(2);
+    let first = run(3);
+    close(first.rampage_per_second, base.rampage_per_second);
+    close(first.enrage_uptime, base.enrage_uptime);
+    close(first.execute_per_second, base.execute_per_second);
+    close(first.berserker.granted_per_second, first.rampage_per_second);
+    assert!(first.bloodbath_dot_dps > base.bloodbath_dot_dps);
+    assert!(first.execute_dps > base.execute_dps && first.weapon_dps > base.weapon_dps);
+    assert!(first.rampage_dps > 1.10 * base.rampage_dps);
+    let last = run(5);
+    let b = last.berserker;
+    close(last.recklessness_uptime, 18. * last.recklessness_per_second);
+    close(b.mean_stacks, 8. * b.granted_per_second);
+    close(last.generated + last.refunded, last.spent + last.wasted);
+    close(
+        last.spent - last.execute_spend,
+        80. * last.rampage_per_second - 30. * b.rampage_reck_per_second,
+    );
+    close(last.refunded, 0.02 * (last.spent - last.execute_spend));
+    let blocked =
+        last.rampage_per_second + 3. * last.recklessness_per_second - b.granted_per_second;
+    assert!(blocked > 0. && blocked <= last.recklessness_per_second + 1e-10);
+    close(
+        last.bloodbath_ticks_per_second,
+        2. * last.bloodbath_per_second,
+    );
+}

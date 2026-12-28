@@ -1,6 +1,7 @@
 //! Shared manual cooldowns. Collapse the zero-time APL prefix into
 //! the law of the following decision. All nonzero holding rewards,
 //! including any idle overshoot, belong to the previous decision.
+mod berserker;
 use super::{storm, Branch, Failure, Fury, Model, Rage, Reward, State, TERMS};
 use crate::{
     markov::{
@@ -9,9 +10,11 @@ use crate::{
     },
     Error,
 };
+pub use berserker::BerserkerRates;
 
 #[derive(Default)]
 pub(super) struct Usage {
+    pub berserker: BerserkerRates,
     pub reck: f64,
     pub avatar: f64,
     pub storm_charges: f64,
@@ -26,6 +29,7 @@ pub(super) struct Usage {
 struct Mode {
     current: usize,
     activation: Rage,
+    berserk_stacks: u8,
     snap: bool,
     storm_charges: u8,
     prefix: u64,
@@ -37,10 +41,11 @@ pub(super) fn balance(
     fury: &Fury,
     branch: Branch,
     plain: Model,
-    prepare: impl Fn(bool, bool) -> Result<Model, Failure>,
+    prepare: impl Fn(bool, bool, u8) -> Result<Model, Failure>,
 ) -> Result<(Rates<TERMS>, Usage), Failure> {
     let mut snap = false;
     let mut storm_charges = 0;
+    let mut berserk_stacks = 0;
     let mut proc_us = 0;
     let mut timer = 0;
     let mut extra = 0;
@@ -61,6 +66,7 @@ pub(super) fn balance(
         }
         snap |= cast.snap_induction;
         storm_charges += cast.storm_charges;
+        berserk_stacks += cast.berserk_stacks;
         proc_us += cast.storm_duration_ms * 1000;
         extra += cast.blast_extension_ms * 1000;
         grant = Rage::from_points(grant.points() + cast.rage.points())?;
@@ -97,7 +103,7 @@ pub(super) fn balance(
         let current = if end == timer {
             0
         } else {
-            models.push(prepare(start < durations[0], start < durations[1])?);
+            models.push(prepare(start < durations[0], start < durations[1], 0)?);
             models.len() - 1
         };
         if limit < base + max_delay {
@@ -127,6 +133,7 @@ pub(super) fn balance(
                 mode: Mode {
                     current,
                     activation: Rage::default(),
+                    berserk_stacks: 0,
                     snap: false,
                     storm_charges: 0,
                     prefix: 0,
@@ -143,6 +150,7 @@ pub(super) fn balance(
                 mode: Mode {
                     current,
                     activation: Rage::default(),
+                    berserk_stacks: 0,
                     snap: false,
                     storm_charges: 0,
                     prefix: 0,
@@ -153,7 +161,7 @@ pub(super) fn balance(
         }
         start = end;
     }
-    if grant != Rage::default() || snap || storm_charges > 0 {
+    if grant != Rage::default() || snap || storm_charges > 0 || berserk_stacks > 0 {
         // Only the leading coefficient receives the activation grant. It
         // changes affordability before evaluating the first attack.
         let first = bands[0];
@@ -162,6 +170,7 @@ pub(super) fn balance(
             bands.insert(0, Band { power: 1, ..first });
         }
         bands[0].mode.activation = grant;
+        bands[0].mode.berserk_stacks = berserk_stacks;
         bands[0].mode.snap = snap;
         bands[0].mode.storm_charges = storm_charges;
     }
@@ -170,7 +179,11 @@ pub(super) fn balance(
     // be used as a representative for any of the later coefficients.
     let mut full = None;
     for (i, b) in bands.iter_mut().enumerate() {
-        if b.mode.activation != Rage::default() || b.mode.snap || b.mode.storm_charges > 0 {
+        if b.mode.activation != Rage::default()
+            || b.mode.snap
+            || b.mode.storm_charges > 0
+            || b.mode.berserk_stacks > 0
+        {
             continue;
         }
         if let Some((after, cut)) = b.mode.expiry {
@@ -273,12 +286,13 @@ pub(super) fn balance(
                 && m.lightning.iter().all(|l| l.rage == Rage::default())
                 && m.rampage_delay.iter().all(|&d| d < unit)
         });
-    let balance = if block_aura {
+    let mut balance = if block_aura {
         let coupled = models[0].power.is_some();
         let active = storm_active.ok_or(Error::Entry)?;
         let off = Mode {
             current: 0,
             activation: Rage::default(),
+            berserk_stacks: 0,
             snap: false,
             storm_charges: 0,
             prefix: 0,
@@ -370,6 +384,7 @@ pub(super) fn balance(
             Mode {
                 current: if left > 0 { active } else { 0 },
                 activation: Rage::default(),
+                berserk_stacks: 0,
                 snap: false,
                 storm_charges: 0,
                 prefix: held,
@@ -412,6 +427,7 @@ pub(super) fn balance(
             Mode {
                 current: if left > 0 { active } else { 0 },
                 activation: Rage::default(),
+                berserk_stacks: 0,
                 snap: false,
                 storm_charges: 0,
                 prefix: 0,
@@ -451,7 +467,12 @@ pub(super) fn balance(
             law,
         )?
     };
-    let [bleed, ticks] = if let Some(periodic) = models[0].bleed {
+    let mut berserker = BerserkerRates::default();
+    let [bleed, ticks] = if fury.berserker_rank()? > 0 {
+        let (stacks, bleed) = berserker::measure(&mut balance, &models, prepare, berserk_stacks)?;
+        berserker = stacks;
+        bleed
+    } else if let Some(periodic) = models[0].bleed {
         let reward = balance.observe(0u64, |s, m, r, d, left| {
             let expiry = m
                 .expiry
@@ -496,6 +517,7 @@ pub(super) fn balance(
         return Err(crate::markov::Error::InvalidLaw.into());
     }
     let usage = Usage {
+        berserker,
         bleed,
         ticks,
         reck: f64::from(reck > 0) / seconds,

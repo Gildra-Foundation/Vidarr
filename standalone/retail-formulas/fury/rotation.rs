@@ -40,6 +40,7 @@ use crate::{
 };
 pub use power::PowerRates;
 pub use variants::{ThaneBonuses, ThaneDamage};
+pub use windows::BerserkerRates;
 
 /// A single, stationary target phase. The shorthand Armor input
 /// selects full health, where Execute requires a proc.
@@ -60,6 +61,7 @@ impl From<Armor> for Target {
 #[derive(Clone, Debug)]
 pub struct RotationRates {
     pub power: PowerRates,
+    pub berserker: BerserkerRates,
     /// Stored base rows. A conditional proc may add channels to each row.
     pub states: usize,
     pub transitions: usize,
@@ -393,6 +395,15 @@ impl Model {
                 .filter(|(_, us)| delay >= *us)
                 .map_or(self, |(model, _)| model)
         };
+        self.effects_at(s, action, terms_at)
+    }
+
+    fn effects_at<'a>(
+        &self,
+        s: State,
+        action: Option<Action>,
+        terms_at: impl Fn(u64) -> &'a Self,
+    ) -> Result<[Effect; 4], Failure> {
         let t = &self.strikes;
         let up = usize::from(s.enrage > 0);
         let same = Effect {
@@ -445,15 +456,12 @@ impl Model {
                 };
             }
             Some(Action::Rampage) => {
-                let damage = if expiry.is_none() {
-                    self.rampage.expected_damage()
-                } else {
-                    self.rampage_delay
-                        .iter()
-                        .enumerate()
-                        .map(|(i, &delay)| terms_at(delay).rampage.damage[i])
-                        .sum()
-                };
+                let damage = self
+                    .rampage_delay
+                    .iter()
+                    .enumerate()
+                    .map(|(i, &delay)| terms_at(delay).rampage.damage[i])
+                    .sum();
                 for (e, outcome) in effects.iter_mut().zip(self.rampage.outcomes()) {
                     *e = Effect {
                         probability: outcome.probability,
@@ -1089,6 +1097,15 @@ impl Fury {
                 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276 | 112277
                 | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 112301 | 119112
                 | 134031 | 134033 => (),
+                // Berserk changes only AP. Its finite conditional reward
+                // currently requires the regular Slayer cooldown product.
+                137004 | 137003 | 137002
+                    if branch == Branch::Slayer
+                        && self.entry(112281).is_some()
+                        && self.entry(117411).is_none() =>
+                {
+                    ()
+                }
                 119139 if self.entry(112281).is_some() => (),
                 // On the Slayer list Recklessness does not interrupt the
                 // regular GCD lattice of Sudden Death attempts. Its stacks,
@@ -1175,7 +1192,8 @@ impl Fury {
         } else {
             None
         };
-        let prepare = |recklessness, avatar| -> Result<Model, Failure> {
+        let prepare = |recklessness, avatar, stacks| -> Result<Model, Failure> {
+            let (stats, _) = self.precombat_with_berserk(race, items, full_plate, stacks)?;
             let bleed = if self.entry(119139).is_some() {
                 Some(self.bloodbath_bleed(race, &stats, dps, recklessness, avatar)?)
             } else {
@@ -1198,7 +1216,7 @@ impl Fury {
                 )
             };
             let autos = WeaponWindow::new(hands(false)?, hands(true)?)?;
-            let rampage = self.rampage(
+            let rampage = self.rampage_terms(
                 &stats,
                 dps,
                 critical,
@@ -1207,6 +1225,7 @@ impl Fury {
                     avatar,
                     ..Default::default()
                 },
+                true,
             )?;
             let mut rampage_delay = [0; 4];
             let parent = spell(184367).ok_or(Error::Entry)?;
@@ -1383,7 +1402,7 @@ impl Fury {
             }
             Ok(model)
         };
-        let model = prepare(false, false)?;
+        let model = prepare(false, false, 0)?;
         let power = model.power;
         let blast_chance = model.blast.as_ref().map_or(0., |b| b[0].chance);
         let mut usage = windows::Usage::default();
@@ -1463,6 +1482,7 @@ impl Fury {
             return Err(Failure::Chain(markov::Error::InvalidLaw));
         }
         let mut rates = RotationRates {
+            berserker: usage.berserker,
             power: PowerRates::from_rewards(&r.per_second, power)?,
             blast_dps,
             blast_per_second,
