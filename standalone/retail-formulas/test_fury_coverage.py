@@ -122,6 +122,8 @@ class Inventory(unittest.TestCase):
                 "recklessness": "slayer thane",
                 "avatar": "thane",
                 "bloodthirst": "slayer thane",
+                "bloodbath": "slayer thane",
+                "crushing_blow": "slayer thane",
                 "execute": "slayer thane",
                 "raging_blow": "slayer thane",
                 "rampage": "slayer thane",
@@ -130,7 +132,7 @@ class Inventory(unittest.TestCase):
             },
         )
         self.assertEqual(
-            sum(len(r["rotation_action_lines"].split()) for r in priority), 27
+            sum(len(r["rotation_action_lines"].split()) for r in priority), 33
         )
         # 52 requires both Recklessness and Sudden Death. The individual
         # buffs are supported but their joint state is not.
@@ -164,15 +166,40 @@ class Inventory(unittest.TestCase):
             self.assertEqual(command["rotation_lists"], branches)
             self.assertEqual(command["rotation_action_lines"], lines)
             self.assertFalse(row["rotation_reward"])
-            for restricted in (117411, 112301, 134032, 119139):
+            for restricted in (117411, 112301, 134032):
                 self.assertIn(str(restricted), row["rotation_scope"])
-        for entry in (134032, 119139):
-            self.assertFalse(by_entry[entry]["rotation_admission"])
+        self.assertFalse(by_entry[134032]["rotation_admission"])
+
+    def test_reckless_abandon_replacements_have_separate_rewards(self):
+        passive = next(r for r in self.talents if r["entry"] == 119139)
+        self.assertEqual(passive["spell"], 396749)
+        self.assertEqual(passive["rotation_admission"], "slayer thane")
+        self.assertFalse(passive["rotation_reward"])
+        for field in (
+            "112281",
+            "117411",
+            "112301",
+            "activation_rage_per_s",
+            "activation_waste_per_s",
+        ):
+            self.assertIn(field, passive["rotation_scope"])
+        for action, spell, lines, rewards in (
+            ("bloodbath", 335096, "57 88 91", "bloodbath_dps bloodbath_dot_dps"),
+            ("crushing_blow", 335097, "54 90 94", "crushing_blow_dps"),
+        ):
+            row = self.commands[action]
+            self.assertEqual(row["spell"], spell)
+            self.assertEqual(row["rotation_action_lines"], lines)
+            self.assertEqual(row["rotation_reward"], rewards)
+            for token in ("112281", "119139", f"{action}_per_s"):
+                self.assertIn(token, row["rotation_note"])
+        for token in ("113344", "bloodbath_ticks_per_s"):
+            self.assertIn(token, self.commands["bloodbath"]["rotation_note"])
 
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 46)
-        self.assertEqual(len({r["entry"] for r in admitted}), 38)
+        self.assertEqual(len(admitted), 47)
+        self.assertEqual(len({r["entry"] for r in admitted}), 39)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -199,13 +226,20 @@ class Inventory(unittest.TestCase):
         self.assertFalse(by_entry[117389]["rotation_reward"])
         self.assertTrue(by_entry[112224]["two_strikes_accepts"])
         self.assertFalse(by_entry[112224]["rotation_admission"])
-        fields = {r["rotation_reward"] for r in [*admitted, *self.commands.values()]}
+        fields = {
+            field
+            for row in [*admitted, *self.commands.values()]
+            for field in row["rotation_reward"].split()
+        }
         self.assertEqual(
-            fields - {""},
+            fields,
             {
                 "weapon_dps",
                 "execute_dps",
                 "bloodthirst_dps",
+                "bloodbath_dps",
+                "bloodbath_dot_dps",
+                "crushing_blow_dps",
                 "raging_blow_dps",
                 "rampage_dps",
                 "whirlwind_dps",
@@ -284,6 +318,7 @@ fn main() {
                 .rotation(branch, "pandaren", &[gear], true, [&weapon, &weapon], Armor::RAID_90, Grid::Five)
                 .unwrap_err();
             let prerequisites: &[u32] = match (branch, id) {
+                (_, 119139) => &[112281],
                 (Branch::Slayer, 117381 | 136075) => &[117411],
                 (Branch::Slayer, 117385) => &[117411, 112301],
                 (Branch::Thane, 117389 | 117413 | 118834) => &[117400],
@@ -301,6 +336,16 @@ fn main() {
             let expected = if v[3+i] == 1 { Failure::Formula(Error::Entry) }
                            else { Failure::UnsupportedTalent(id) };
             assert_eq!(check(&selected), expected, "{branch:?} {id}/{rank}");
+            if id == 119139 {
+                for other in [112301, 117411] {
+                    assert_eq!(check(&[(112281, 1), (119139, 1), (other, 1)]),
+                               Failure::UnsupportedTalent(112281), "{branch:?} with {other}");
+                }
+                if branch == Branch::Thane {
+                    assert_eq!(check(&[(119139, 1), (112285, 1)]), Failure::UnsupportedTalent(id));
+                    assert_eq!(check(&[(119139, 1), (112281, 1), (112285, 1)]), expected);
+                }
+            }
             if matches!(id, 112281 | 112285) && v[3+i] == 1 {
                 for other in [112301, 117411] {
                     if branch == Branch::Thane && other == 117411 {

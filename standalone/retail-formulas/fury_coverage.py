@@ -7,8 +7,8 @@ use report.py's operation vocabulary. They do not prove an effect is modeled.
 The companion test exercises every rank against two_strikes and the compiled
 rotation input guard, including the required hero talents.
 Priority means a guard can be evaluated given external state and readiness.
-Rotation lists name actions enabled in the single-target state law. A reward
-field names a direct damage source, never an additional total to add to DPS.
+Rotation lists name actions enabled in the single-target state law. Reward
+fields list space-separated damage components already included in total DPS.
 Talent admission checks only the input filter, not full mechanic coverage.
 """
 
@@ -52,11 +52,10 @@ STRIKES = {
 # Static review of Fury::rotation and its component formulas. Distinguish
 # inputs rejected by its guard from effects active only in a specific state.
 # The separate two-strike control accepts Wild Strikes, this model does not.
-COOLDOWN_SCOPE = (
-    "Восстановление 90 с, без глобального кулдауна. "
-    "Без Slayer’s Dominance (117411), Sudden Death (112301), "
-    "Anger Management (134032) и Reckless Abandon (119139)"
+COOLDOWN_LIMITS = (
+    "Без Slayer’s Dominance (117411), Sudden Death (112301) и Anger Management (134032)"
 )
+COOLDOWN_SCOPE = "Восстановление 90 с, без глобального кулдауна. " + COOLDOWN_LIMITS
 COMMON = {
     **{entry: text for entry, text in CONTROL.items() if entry != 112224},
     112182: "При выборе стойки множитель урона автоатак",
@@ -84,6 +83,12 @@ COMMON = {
         "Длинные интервалы между обычными проками учитываются приближённо"
     ),
     119112: "Мастерство под Enrage",
+    119139: (
+        "Требует Recklessness (112281). До активации даёт 50 ярости. "
+        "Приток и потеря сверх лимита учтены в activation_rage_per_s и activation_waste_per_s. "
+        "Во время бафа Bloodbath заменяет Bloodthirst, а Crushing Blow заменяет Raging Blow. "
+        "Кулдаун и заряды сохраняются при смене атак. " + COOLDOWN_LIMITS
+    ),
     134031: "Скорость автоатак в Berserker Stance",
     134033: "Множитель силы атаки",
 }
@@ -112,10 +117,10 @@ THANE = {
         "На 20 с усиливает урон атак и автоатак на 20%. "
         "При наличии Lightning Strikes умножает шанс молнии на 1,3. " + COOLDOWN_SCOPE
     ),
-    117400: "Lightning Strike от Raging Blow, Execute и доступного Thunder Clap",
+    117400: "Lightning Strike от Raging Blow, Crushing Blow, Execute и доступного Thunder Clap",
     117413: "С Lightning Strikes меняет затраты, приток ярости и урон Thunder Clap",
     117389: "С Lightning Strikes меняет шанс молнии",
-    118834: "С Lightning Strikes меняет ярость от молнии и урон обеих рук Raging Blow и Execute",
+    118834: "С Lightning Strikes меняет ярость от молнии и урон обеих рук Raging Blow, Crushing Blow и Execute",
 }
 ROTATION = COMMON | SLAYER | THANE
 PRIORITY_LISTS = ("slayer", "slayer_aoe", "thane", "thane_aoe")
@@ -125,6 +130,8 @@ CASTS = {
     "recklessness": "",
     "avatar": "",
     "bloodthirst": "bloodthirst_dps",
+    "bloodbath": "bloodbath_dps bloodbath_dot_dps",
+    "crushing_blow": "crushing_blow_dps",
     "execute": "execute_dps",
     "raging_blow": "raging_blow_dps",
     "rampage": "rampage_dps",
@@ -256,6 +263,17 @@ def action_rows(groups, spells, talents):
                 "auto_attack": "Обе руки отдельно от выбора действия",
                 "recklessness": "До атаки в обеих ветках. При одновременной готовности применяется до Avatar",
                 "avatar": "У Thane до атаки. В одноцелевом списке Slayer ручного применения нет",
+                "bloodbath": (
+                    "Требует Reckless Abandon (119139) и активный Recklessness (112281). "
+                    "Общий кулдаун с Bloodthirst. Прямой удар 335096 и кровотечение 113344 "
+                    "учтены раздельно. Каждый удар продлевает кровотечение на 6 с без сдвига тиков. "
+                    "Тики каждые 3 с учитывают действующие усиления и продолжаются после Recklessness. "
+                    "Частота применений в bloodbath_per_s, тиков в bloodbath_ticks_per_s"
+                ),
+                "crushing_blow": (
+                    "Требует Reckless Abandon (119139) и активный Recklessness (112281). "
+                    "Общие заряды с Raging Blow. Обе руки за одно применение в crushing_blow_per_s"
+                ),
                 "berserker_stance": "Фиксируется талантом. Переключение стойки не моделируется",
                 "thunder_clap": "Требует таланта Thunder Clap",
                 "execute": (
