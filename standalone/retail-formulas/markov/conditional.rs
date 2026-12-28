@@ -77,15 +77,21 @@ impl<S: Copy, const N: usize> Balance<S, N> {
         for (row, &mass) in x.iter_mut().zip(&self.mass) {
             row[0] = mass;
         }
-        let mut out = vec![[0.; K]; rows.len()];
+        // Balance stores all outgoing edges of each row consecutively.
+        // Fuse Q and P: only one transformed row has to stay live.
+        let groups: Vec<_> = self.edges.chunk_by(|a, b| a.0 == b.0).collect();
         let mut rhs = vec![[0.; K]; rows.len()];
         // Fixed-point iteration on all matrix entries, starting with the
         // stationary base marginal. No elapsed time or encounter length.
         for _ in 0..512 {
             let mut events = 0.;
             let mut reward = 0.;
-            for ((source, dest), &(q, value)) in x.iter().zip(&mut out).zip(&rows) {
-                dest.fill(0.);
+            rhs.fill([0.; K]);
+            for &edges in &groups {
+                let i = edges[0].0 as usize;
+                let (q, value) = rows[i];
+                let source = &x[i];
+                let mut dest = [0.; K];
                 let mut success = 0.;
                 for k in 0..K {
                     let p = source[k] * q.chance[k];
@@ -95,20 +101,21 @@ impl<S: Copy, const N: usize> Balance<S, N> {
                 dest[q.reset as usize] += success;
                 events += success;
                 reward += success * value;
-            }
-            rhs.fill([0.; K]);
-            for &(i, j, p) in &self.edges {
-                let (from, to) = (&out[i as usize], &mut rhs[j as usize]);
-                for k in 0..K {
-                    to[k] += p * from[k];
+                for &(_, j, p) in edges {
+                    let to = &mut rhs[j as usize];
+                    for k in 0..K {
+                        to[k] += p * dest[k];
+                    }
                 }
             }
-            let residual = x
-                .iter()
-                .flatten()
-                .zip(rhs.iter().flatten())
-                .map(|(a, b)| (a - b).abs())
-                .sum::<f64>();
+            // Independent, shorter partial sums expose contiguous SIMD lanes.
+            let mut errors = [0.; K];
+            for (a, b) in x.iter().zip(&rhs) {
+                for k in 0..K {
+                    errors[k] += (a[k] - b[k]).abs();
+                }
+            }
+            let residual = errors.iter().sum::<f64>();
             if residual < 1e-12 {
                 let marginal = x
                     .iter()
