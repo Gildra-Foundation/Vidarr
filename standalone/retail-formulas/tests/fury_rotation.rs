@@ -103,11 +103,48 @@ fn target_armor_does_not_change_frequencies_or_rage() {
 }
 
 #[test]
-fn no_silent_fallback_for_missing_recklessness() {
-    assert_eq!(
-        calc(Branch::Slayer, Grid::Five, &[(112281, 1)], Armor::RAID_90).unwrap_err(),
-        Failure::UnsupportedTalent(112281)
-    );
+fn unsupported_cooldown_interactions_are_explicit() {
+    for (branch, entries) in [
+        (Branch::Slayer, vec![(112285, 1)]),
+        (Branch::Slayer, vec![(112281, 1), (117411, 1)]),
+        (Branch::Thane, vec![(112285, 1), (112301, 1)]),
+        (Branch::Thane, vec![(112281, 1), (119139, 1)]),
+        (Branch::Thane, vec![(112281, 1), (134032, 1)]),
+    ] {
+        assert!(matches!(
+            calc(branch, Grid::Five, &entries, Armor::RAID_90),
+            Err(Failure::UnsupportedTalent(_))
+        ));
+    }
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "periodic Markov products for release builds"
+)]
+fn cooldown_windows_preserve_joint_rage_and_holding_times() {
+    for (branch, extra) in [
+        (Branch::Slayer, vec![(112281, 1)]),
+        (Branch::Thane, vec![(112281, 1), (112285, 1)]),
+    ] {
+        let r = calc(branch, Grid::Five, &extra, phase(15.)).unwrap();
+        assert!(r.residual <= 1e-10);
+        close(r.spent, 80. * r.rampage_per_second + r.execute_spend);
+        close(r.generated + r.refunded - r.wasted, r.spent);
+        assert!(r.execute_per_second > 0.);
+        let period = 1. / r.recklessness_per_second;
+        assert!((90. ..93.).contains(&period));
+        close(r.recklessness_uptime * period, 12.);
+        if branch == Branch::Thane {
+            close(r.avatar_uptime * period, 20.);
+            close(r.overlap, r.recklessness_uptime);
+            close(r.avatar_per_second, r.recklessness_per_second);
+        } else {
+            close(r.avatar_uptime + r.avatar_per_second + r.overlap, 0.);
+            close(r.idle_fraction, 0.);
+        }
+    }
 }
 
 #[test]

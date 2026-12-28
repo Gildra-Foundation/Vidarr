@@ -2,6 +2,7 @@
 //! The priority list is a function of resource and aura state. One row
 //! integrates all outcomes for that state, including conditional resource
 //! waste. No encounter duration, event queue or sampled action sequence.
+mod windows;
 use super::{
     analytical::{Failure, StrikeTerms},
     auto_attacks::Active,
@@ -50,6 +51,11 @@ pub struct RotationRates {
     pub transitions: usize,
     pub residual: f64,
     pub dps: f64,
+    pub recklessness_per_second: f64,
+    pub avatar_per_second: f64,
+    pub recklessness_uptime: f64,
+    pub avatar_uptime: f64,
+    pub overlap: f64,
     /// Total grants, counting both triggers if they coincide.
     pub sudden_death_per_second: f64,
     pub sudden_death_rppm_per_second: f64,
@@ -147,6 +153,9 @@ struct State {
 }
 
 struct Model {
+    recklessness: bool,
+    avatar: bool,
+    rampage_delay: [u64; 4],
     sd: Option<Renewal>,
     execute_health: bool,
     policy: Priority,
@@ -226,6 +235,12 @@ impl Model {
                     hack_and_slash: s.hack > 0,
                     sudden_death: s.sd.stacks > 0,
                     wrath_and_fury: self.wrath,
+                    recklessness: self.recklessness,
+                    // Until Bladestorm is admitted, its unstarted cooldown
+                    // is ready (Slayer APL 50). Thunder Blast is unavailable,
+                    // so only the Avatar flag is observable.
+                    bladestorm_ready: true,
+                    avatar_remains: f64::from(self.avatar),
                     ..Default::default()
                 },
                 |a| match a {
@@ -247,7 +262,17 @@ impl Model {
             .map_err(Failure::Priority)
     }
 
-    fn effects(&self, s: State, action: Option<Action>) -> Result<[Effect; 4], Failure> {
+    fn effects(
+        &self,
+        s: State,
+        action: Option<Action>,
+        expiry: Option<(&Self, u64)>,
+    ) -> Result<[Effect; 4], Failure> {
+        let terms_at = |delay| {
+            expiry
+                .filter(|(_, us)| delay >= *us)
+                .map_or(self, |(model, _)| model)
+        };
         let t = &self.strikes;
         let up = usize::from(s.enrage > 0);
         let same = Effect {
@@ -300,10 +325,19 @@ impl Model {
                 };
             }
             Some(Action::Rampage) => {
+                let damage = if expiry.is_none() {
+                    self.rampage.expected_damage()
+                } else {
+                    self.rampage_delay
+                        .iter()
+                        .enumerate()
+                        .map(|(i, &delay)| terms_at(delay).rampage.damage[i])
+                        .sum()
+                };
                 for (e, outcome) in effects.iter_mut().zip(self.rampage.outcomes()) {
                     *e = Effect {
                         probability: outcome.probability,
-                        damage: self.rampage.expected_damage(),
+                        damage,
                         enrage: 1000 * self.rampage.enrage_ms,
                         returned: Rage::from_points(outcome.refund)?,
                         bonus_gain: Rage::default(),
@@ -326,7 +360,9 @@ impl Model {
                     .ww_delay
                     .iter()
                     .enumerate()
-                    .map(|(i, &delay)| self.whirlwind[usize::from(s.enrage > delay)].damage[i])
+                    .map(|(i, &delay)| {
+                        terms_at(delay).whirlwind[usize::from(s.enrage > delay)].damage[i]
+                    })
                     .sum();
                 effects[0] = Effect { damage, ..same };
             }
@@ -472,6 +508,14 @@ impl Model {
         s: State,
         demise_delay: Option<u64>,
     ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
+        self.row_expiring(s, demise_delay, None)
+    }
+    fn row_expiring(
+        &self,
+        s: State,
+        demise_delay: Option<u64>,
+        expiry: Option<(&Self, u64)>,
+    ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
         let action = self.choose(s)?;
         let t = &self.strikes;
         let zero = Rage::default();
@@ -570,17 +614,32 @@ impl Model {
             ],
         };
         let mut row = Vec::with_capacity(16);
-        for effect in self.effects(s, action)? {
+        for effect in self.effects(s, action, expiry)? {
             if effect.probability == 0. {
                 continue;
             }
             let enraged = effect.enrage.min(micros) as f64 / 1e6;
-            let (autos, law) = self.autos.joint(
-                micros,
-                effect.enrage.min(micros),
-                s.weapon_phase,
-                self.weapon_bins,
-            )?;
+            let (autos, whole, parts) =
+                if let Some((after, us)) = expiry.filter(|(_, us)| *us < micros) {
+                    let (damage, law) = self.autos.split(
+                        &after.autos,
+                        micros,
+                        effect.enrage.min(micros),
+                        us,
+                        s.weapon_phase,
+                        self.weapon_bins,
+                    )?;
+                    (damage, None, law)
+                } else {
+                    let (damage, law) = self.autos.joint(
+                        micros,
+                        effect.enrage.min(micros),
+                        s.weapon_phase,
+                        self.weapon_bins,
+                    )?;
+                    (damage, Some(law), Vec::new())
+                };
+            let law = whole.into_iter().flatten().chain(parts);
             let gain = Rage::from_points(
                 grant.points() + effect.returned.points() + effect.bonus_gain.points(),
             )?;
@@ -682,12 +741,20 @@ impl Fury {
         if !(target.health_pct > 0. && target.health_pct <= 100.) {
             return Err(Error::Stats.into());
         }
+        let timed = self.entry(112281).is_some() || self.entry(112285).is_some();
         for entry in &self.0 {
             match entry.talent().entry {
                 112182 | 112185 | 112216 | 112233 | 112235 | 112240 | 112245 | 112248 | 112255
                 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276 | 112277
                 | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 112301 | 119112
                 | 134031 | 134033 => (),
+                112281 | 112285
+                    if (entry.talent().entry == 112281 || branch == Branch::Thane)
+                        && self.entry(117411).is_none()
+                        && self.entry(112301).is_none() =>
+                {
+                    ()
+                }
                 117411 if branch == Branch::Slayer => (),
                 117385
                     if branch == Branch::Slayer
@@ -715,57 +782,11 @@ impl Fury {
         }
         let stats = self.precombat(race, items, full_plate)?;
         let dps = weapons.map(|w| w.dps);
-        let strikes = self.strike_terms(race, &stats, dps)?;
+
         let critical = if race == "dwarf" {
             CriticalDamage::mountain()
         } else {
             CriticalDamage::default()
-        };
-        let hands = |enraged| {
-            self.auto_attacks(
-                race,
-                &stats,
-                weapons,
-                Active {
-                    enraged,
-                    berserker_stance: self.entry(112182).is_some(),
-                    ..Default::default()
-                },
-            )
-        };
-        let autos = WeaponWindow::new(hands(false)?, hands(true)?)?;
-        let rampage = self.rampage(&stats, dps, critical, Default::default())?;
-        // A successful Hack and Slash has finished its short ICD by the next GCD.
-        if rampage.hack_icd_ms * 1000 > strikes.gcd_us {
-            return Err(Error::Stats.into());
-        }
-        let ww = |enraged| {
-            self.whirlwind(
-                &stats,
-                dps,
-                critical,
-                WhirlwindState {
-                    enraged,
-                    ..Default::default()
-                },
-            )
-        };
-        let rage = self.rage_rules(false)?;
-        let ww_terms = spell(190411).ok_or(Error::Entry)?.effects;
-        let mut ww_delay = [0; 6];
-        for (i, delay) in ww_delay.iter_mut().enumerate() {
-            *delay = u64::from(ww_terms.get(i + 3).ok_or(Error::Entry)?.delay_ms) * 1000;
-        }
-        let thunder = |enraged| ThunderState {
-            enraged,
-            ..Default::default()
-        };
-        let bolt = |active| self.lightning_strikes(&stats, dps, critical, thunder(active));
-        let clap = if self.entry(112205).is_some() {
-            let cast = |active| self.thunder_clap(&stats, dps, critical, thunder(active));
-            Some([cast(false)?, cast(true)?])
-        } else {
-            None
         };
         let dominance = if self.entry(117411).is_some() {
             let terms = |enraged| {
@@ -783,55 +804,142 @@ impl Fury {
         } else {
             None
         };
-        let attack = |enraged| {
-            self.execute(
+        let prepare = |recklessness, avatar| -> Result<Model, Failure> {
+            let strikes = self.strike_terms_active(race, &stats, dps, recklessness, avatar)?;
+            let hands = |enraged| {
+                self.auto_attacks(
+                    race,
+                    &stats,
+                    weapons,
+                    Active {
+                        enraged,
+                        recklessness,
+                        avatar,
+                        berserker_stance: self.entry(112182).is_some(),
+                        ..Default::default()
+                    },
+                )
+            };
+            let autos = WeaponWindow::new(hands(false)?, hands(true)?)?;
+            let rampage = self.rampage(
                 &stats,
                 dps,
                 critical,
-                ExecuteState {
-                    enraged,
+                super::rampage::RampageState {
+                    recklessness,
+                    avatar,
                     ..Default::default()
                 },
-            )
+            )?;
+            let mut rampage_delay = [0; 4];
+            let parent = spell(184367).ok_or(Error::Entry)?;
+            for (i, delay) in rampage_delay.iter_mut().enumerate() {
+                *delay = u64::from(
+                    parent
+                        .effects
+                        .iter()
+                        .find(|e| e.index == i as u16 + 2)
+                        .ok_or(Error::Entry)?
+                        .delay_ms,
+                ) * 1000;
+            }
+            // A successful Hack and Slash has finished its short ICD by the next GCD.
+            if rampage.hack_icd_ms * 1000 > strikes.gcd_us {
+                return Err(Error::Stats.into());
+            }
+            let ww = |enraged| {
+                self.whirlwind(
+                    &stats,
+                    dps,
+                    critical,
+                    WhirlwindState {
+                        recklessness,
+                        avatar,
+                        enraged,
+                        ..Default::default()
+                    },
+                )
+            };
+            let rage = self.rage_rules(recklessness)?;
+            let ww_terms = spell(190411).ok_or(Error::Entry)?.effects;
+            let mut ww_delay = [0; 6];
+            for (i, delay) in ww_delay.iter_mut().enumerate() {
+                *delay = u64::from(ww_terms.get(i + 3).ok_or(Error::Entry)?.delay_ms) * 1000;
+            }
+            let thunder = |enraged| ThunderState {
+                recklessness,
+                avatar,
+                enraged,
+                ..Default::default()
+            };
+            let bolt = |active| self.lightning_strikes(&stats, dps, critical, thunder(active));
+            let clap = if self.entry(112205).is_some() {
+                let cast = |active| self.thunder_clap(&stats, dps, critical, thunder(active));
+                Some([cast(false)?, cast(true)?])
+            } else {
+                None
+            };
+            let attack = |enraged| {
+                self.execute(
+                    &stats,
+                    dps,
+                    critical,
+                    ExecuteState {
+                        recklessness,
+                        avatar,
+                        enraged,
+                        ..Default::default()
+                    },
+                )
+            };
+            let normal = attack(false)?;
+            let sd = if self.entry(112301).is_some() {
+                Some(
+                    self.sudden_death(&stats)?
+                        .renewal(strikes.gcd_ms, strikes.gcd_us)?,
+                )
+            } else {
+                None
+            };
+            let execute_health = normal.target_ready(target.health_pct);
+            let execute = if execute_health || sd.is_some() {
+                Some([normal, attack(true)?])
+            } else {
+                None
+            };
+            Ok(Model {
+                recklessness,
+                avatar,
+                rampage_delay,
+                sd,
+                execute_health,
+                execute,
+                lightning: [bolt(false)?, bolt(true)?],
+                clap,
+                strikes,
+                autos,
+                rampage,
+                cost: Rage::from_points(rampage.cost)?,
+                physical: target.armor.physical_factor()?,
+                grid,
+                weapon_bins,
+                policy: Priority::prepare(branch).map_err(Failure::Priority)?,
+                bt_gain: rage.strike(Strike::Bloodthirst)?,
+                rb_gain: rage.strike(Strike::RagingBlow)?,
+                rage,
+                whirlwind: [ww(false)?, ww(true)?],
+                ww_delay,
+                wrath: self.entry(112255).is_some(),
+            })
         };
-        let normal = attack(false)?;
-        let sd = if self.entry(112301).is_some() {
-            Some(
-                self.sudden_death(&stats)?
-                    .renewal(strikes.gcd_ms, strikes.gcd_us)?,
-            )
-        } else {
-            None
-        };
-        let execute_health = normal.target_ready(target.health_pct);
-        let execute = if execute_health || sd.is_some() {
-            Some([normal, attack(true)?])
-        } else {
-            None
-        };
-        let model = Model {
-            sd,
-            execute_health,
-            execute,
-            lightning: [bolt(false)?, bolt(true)?],
-            clap,
-            strikes,
-            autos,
-            rampage,
-            cost: Rage::from_points(rampage.cost)?,
-            physical: target.armor.physical_factor()?,
-            grid,
-            weapon_bins,
-            policy: Priority::prepare(branch).map_err(Failure::Priority)?,
-            bt_gain: rage.strike(Strike::Bloodthirst)?,
-            rb_gain: rage.strike(Strike::RagingBlow)?,
-            rage,
-            whirlwind: [ww(false)?, ww(true)?],
-            ww_delay,
-            wrath: self.entry(112255).is_some(),
-        };
+        let model = prepare(false, false)?;
+        let mut usage = windows::Usage::default();
         let demise = self.entry(117385).is_some();
-        let (r, slayer_per_second, slayer_dps, residual, executioner, forced) = if demise {
+        let (r, slayer_per_second, slayer_dps, residual, executioner, forced) = if timed {
+            let (r, t) = windows::balance(self, branch, model, prepare)?;
+            usage = t;
+            (r, 0., 0., 0., None, 0.)
+        } else if demise {
             let stacks = self.stack_terms(&stats, dps, critical)?;
             let (r, events, damage, stacks) =
                 model.demise(dominance.ok_or(Error::Entry)?, stacks)?;
@@ -839,7 +947,8 @@ impl Fury {
         } else {
             let base = markov::rates::balance_hashed(State::default(), |s| model.row(s, None))?;
             if let Some(proc) = dominance {
-                let stacks = execute
+                let stacks = model
+                    .execute
                     .map(|_| self.stack_terms(&stats, dps, critical))
                     .transpose()?;
                 let (extra, executioner) = model.slayer(&base, proc, stacks)?;
@@ -880,6 +989,11 @@ impl Fury {
             return Err(Failure::Chain(markov::Error::NonUniqueOrIllConditioned));
         }
         Ok(RotationRates {
+            recklessness_per_second: usage.reck,
+            avatar_per_second: usage.avatar,
+            recklessness_uptime: usage.reck_up,
+            avatar_uptime: usage.avatar_up,
+            overlap: usage.overlap,
             sudden_death_per_second: r.per_second[Reward::SuddenDeath as usize] + forced,
             sudden_death_rppm_per_second: r.per_second[Reward::SuddenDeath as usize],
             imminent_demise_per_second: forced,
