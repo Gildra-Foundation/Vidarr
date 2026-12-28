@@ -106,14 +106,26 @@ struct ShortGcd {
     damage: [f64; 2],
 }
 
-enum Joint {
-    Pair(std::array::IntoIter<(Rage, f64), 4>),
-    Multiple(std::vec::IntoIter<(Rage, f64)>),
-    Binned(std::vec::IntoIter<(Rage, f64, u8)>),
+// One contiguous buffer holds all phase transitions. Each row is a slice
+// in the exact order produced by the uncached integrator.
+type Transition = (Rage, f64, u8);
+
+#[derive(Default)]
+struct BinnedGcd {
+    micros: u64,
+    rows: Vec<(f64, std::ops::Range<usize>)>,
+    transitions: Vec<Transition>,
 }
 
-impl Iterator for Joint {
-    type Item = (Rage, f64, u8);
+enum Joint<'a> {
+    Pair(std::array::IntoIter<(Rage, f64), 4>),
+    Multiple(std::vec::IntoIter<(Rage, f64)>),
+    Binned(std::vec::IntoIter<Transition>),
+    Cached(std::slice::Iter<'a, Transition>),
+}
+
+impl Iterator for Joint<'_> {
+    type Item = Transition;
 
     #[inline]
     fn next(&mut self) -> Option<Self::Item> {
@@ -121,6 +133,7 @@ impl Iterator for Joint {
             Self::Pair(it) => it.next()?,
             Self::Multiple(it) => it.next()?,
             Self::Binned(it) => return it.next(),
+            Self::Cached(it) => return it.next().copied(),
         };
         Some((gain, probability, 0))
     }
@@ -131,6 +144,7 @@ pub(super) struct WeaponWindow {
     damage_rate: [f64; 2],
     gains: [Rage; 4],
     gcd: ShortGcd,
+    binned: BinnedGcd,
 }
 
 impl WeaponWindow {
@@ -140,6 +154,7 @@ impl WeaponWindow {
         Ok(Self {
             hands: [main, off],
             gcd: ShortGcd::default(),
+            binned: BinnedGcd::default(),
             damage_rate: [normal.dps(), active.dps()],
             gains: [
                 Rage::default(),
@@ -154,6 +169,10 @@ impl WeaponWindow {
     /// Resolve them once per stat window using exactly the ordinary law.
     pub(super) fn with_gcd(mut self, micros: u64) -> Self {
         let seconds = micros as f64 / 1e6;
+        self.binned = BinnedGcd {
+            micros,
+            ..Default::default()
+        };
         self.gcd =
             if self.hands[0].period == self.hands[1].period && seconds <= self.hands[0].period {
                 let active = [0., seconds];
@@ -166,6 +185,35 @@ impl WeaponWindow {
                 ShortGcd::default()
             };
         self
+    }
+
+    /// Cache the two full-GCD laws at each synchronized hand phase.
+    /// A partial Enrage window or another bin count still integrates
+    /// the original interval. One bin uses the existing uniform law.
+    pub(super) fn with_bins(mut self, bins: u8) -> Result<Self, Error> {
+        let micros = self.binned.micros;
+        if bins == 0 || micros == 0 {
+            return Err(Error::Stats);
+        }
+        let mut table = BinnedGcd {
+            micros,
+            ..Default::default()
+        };
+        if bins > 1 {
+            let count = 2 * usize::from(bins);
+            table.rows.reserve_exact(count);
+            table.transitions.reserve(4 * count);
+            for phase in 0..bins {
+                for active in [0, micros] {
+                    let start = table.transitions.len();
+                    let damage =
+                        self.append_binned(micros, active, phase, bins, &mut table.transitions)?;
+                    table.rows.push((damage, start..table.transitions.len()));
+                }
+            }
+        }
+        self.binned = table;
+        Ok(self)
     }
 
     /// Expected damage of both hands on [from, to), in microseconds from
@@ -246,7 +294,7 @@ impl WeaponWindow {
         enraged: u64,
         phase: u8,
         bins: u8,
-    ) -> Result<(f64, impl Iterator<Item = (Rage, f64, u8)>), Error> {
+    ) -> Result<(f64, impl Iterator<Item = Transition> + '_), Error> {
         if phase >= bins || micros == 0 || enraged > micros {
             return Err(Error::Stats);
         }
@@ -266,7 +314,30 @@ impl WeaponWindow {
             };
             return Ok((damage, law));
         }
+        if micros == self.binned.micros
+            && (enraged == 0 || enraged == micros)
+            && self.binned.rows.len() == 2 * usize::from(bins)
+        {
+            let index = 2 * usize::from(phase) + usize::from(enraged != 0);
+            let (damage, range) = &self.binned.rows[index];
+            return Ok((
+                *damage,
+                Joint::Cached(self.binned.transitions[range.clone()].iter()),
+            ));
+        }
         let mut joint = Vec::new();
+        let damage = self.append_binned(micros, enraged, phase, bins, &mut joint)?;
+        Ok((damage, Joint::Binned(joint.into_iter())))
+    }
+
+    fn append_binned(
+        &self,
+        micros: u64,
+        enraged: u64,
+        phase: u8,
+        bins: u8,
+        joint: &mut Vec<Transition>,
+    ) -> Result<f64, Error> {
         let mut damage = 0.;
         {
             let [main, off] = self.hands;
@@ -326,7 +397,7 @@ impl WeaponWindow {
                 }
             }
         }
-        Ok((damage, Joint::Binned(joint.into_iter())))
+        Ok(damage)
     }
 
     /// White attacks change rage generation under Recklessness and damage
@@ -628,6 +699,7 @@ mod tests {
         };
         let w = WeaponWindow {
             gcd: ShortGcd::default(),
+            binned: BinnedGcd::default(),
             hands: [hand(10.), hand(1.)],
             damage_rate: [1., 2.],
             gains: [0., 10., 1., 11.].map(|r| Rage::from_points(r).unwrap()),
@@ -710,6 +782,7 @@ mod phase_tests {
         };
         WeaponWindow {
             gcd: ShortGcd::default(),
+            binned: BinnedGcd::default(),
             hands: [w, Weapon { gain: 2., ..w }],
             damage_rate: [10., 15.],
             gains: [0., 4., 2., 6.].map(|r| Rage::from_points(r).unwrap()),
@@ -753,6 +826,71 @@ mod phase_tests {
         let long = synced().with_gcd(3_600_001);
         assert_eq!(long.gcd.micros, 0);
         same(&long, 3_600_001, 0);
+    }
+
+    #[test]
+    fn cached_bin_rows_preserve_damage_bits_and_order_for_every_phase() {
+        let law = |w: &WeaponWindow, micros, active, phase, bins| {
+            let (damage, law) = w.joint(micros, active, phase, bins).unwrap();
+            (
+                damage.to_bits(),
+                law.map(|(rage, p, next)| (rage, p.to_bits(), next))
+                    .collect::<Vec<_>>(),
+            )
+        };
+        for gcd in [1_184_919, 1_500_000, 3_600_000, 3_600_001, 9_200_000] {
+            let raw = synced().with_gcd(gcd);
+            for bins in [2, 3, 7, 24, 48, 255] {
+                let cached = synced().with_gcd(gcd).with_bins(bins).unwrap();
+                assert_eq!(cached.binned.rows.len(), 2 * usize::from(bins));
+                for phase in 0..bins {
+                    for (dt, active) in [
+                        (gcd, 0),
+                        (gcd, gcd),
+                        (gcd, gcd / 2),
+                        (gcd - 1, 0),
+                        (gcd + 1, gcd + 1),
+                    ] {
+                        assert_eq!(
+                            law(&raw, dt, active, phase, bins),
+                            law(&cached, dt, active, phase, bins)
+                        );
+                    }
+                }
+                // Cache keys include resolution as well as time.
+                for other in [1, 5] {
+                    assert_eq!(
+                        law(&raw, gcd, gcd, 0, other),
+                        law(&cached, gcd, gcd, 0, other)
+                    );
+                }
+                assert!(cached.joint(gcd, 0, bins, bins).is_err());
+                assert!(cached.joint(0, 0, 0, bins).is_err());
+                assert!(cached.joint(gcd, gcd + 1, 0, bins).is_err());
+                assert!(cached.with_gcd(gcd + 1).binned.rows.is_empty());
+            }
+        }
+    }
+
+    #[test]
+    fn preparing_a_binned_gcd_preserves_errors_and_one_bin_fallback() {
+        let dt = 1_500_000;
+        assert!(synced().with_gcd(dt).with_bins(0).is_err());
+        assert!(synced().with_gcd(0).with_bins(2).is_err());
+        assert!(matches!(
+            synced().with_gcd(u64::MAX).with_bins(2),
+            Err(Error::Overflow)
+        ));
+        let uneven = || {
+            let mut w = synced();
+            w.hands[1].period = 2.6;
+            w.with_gcd(dt)
+        };
+        assert!(matches!(uneven().with_bins(2), Err(Error::Stats)));
+        let single = uneven().with_bins(1).unwrap();
+        assert!(single.binned.rows.is_empty());
+        assert!(single.joint(dt, dt, 0, 1).is_ok());
+        assert!(single.joint(dt, dt, 0, 2).is_err());
     }
 
     #[test]
@@ -911,6 +1049,7 @@ mod phase_tests {
     fn split_crosses_both_boundaries_in_short_and_long_windows() {
         let window = |gain, damage_rate| WeaponWindow {
             gcd: ShortGcd::default(),
+            binned: BinnedGcd::default(),
             hands: [
                 Weapon {
                     period: 2.,
