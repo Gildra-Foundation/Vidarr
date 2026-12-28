@@ -834,9 +834,9 @@ impl Model {
         demise_delay: Option<u64>,
         expiry: Option<(&Self, u64)>,
         storm: Option<storm::Window<'_>>,
-        // None for a stationary phase. Otherwise the unhasted delay to
-        // the first decision lattice point with Execute available by HP.
-        execute_in: Option<Ms>,
+        // A finite window may interrupt an idle interval at the first
+        // lattice point with a new action. None for stationary phases.
+        wake_in: Option<Ms>,
         stacks: impl FnOnce(Option<Action>, Ms) -> Result<Option<storm::berserk::Frame<'a>>, Failure>,
         observe: impl FnOnce(
             Option<Action>,
@@ -959,8 +959,8 @@ impl Model {
             {
                 strikes = strikes.min(s.execute);
             }
-            if let Some(wait) = execute_in.filter(|&t| t != 0) {
-                strikes = strikes.min(wait.max(s.execute));
+            if let Some(wait) = wake_in.filter(|&t| t != 0) {
+                strikes = strikes.min(wait);
             }
             if s.odyn != 0 {
                 strikes = strikes.min(storm::odyn::Cast::wait(s.odyn, t.gcd_us, t.gcd_ms));
@@ -1299,7 +1299,7 @@ impl Model {
                         // A falling target can enter Execute range first.
                         execute: if outcome.proc
                             || demise_delay.is_some()
-                            || (execute_in.is_none()
+                            || (wake_in.is_none()
                                 && !self.execute_health
                                 && outcome.next.stacks == 0)
                         {

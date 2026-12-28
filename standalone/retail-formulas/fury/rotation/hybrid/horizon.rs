@@ -1,0 +1,328 @@
+//! Finite Markov rewards on the Thane decision lattice. A single
+//! distribution crosses all health thresholds. Propagate it explicitly
+//! on small windows or sample only the joint successor on large ones.
+mod solve;
+pub use solve::Forecast;
+
+use super::{
+    super::{storm::berserk::clock::Mark, Destinations, Grid},
+    health::{self, Health, HEALTH},
+    wounds::Pending,
+    Action, Candidate, Draw, Failure, Rage, State, Storm, ODYN, TERMS,
+};
+use crate::{
+    markov::{self, Outcome},
+    Error,
+};
+use std::ops::ControlFlow;
+
+type Edge = Outcome<State, TERMS>;
+
+/// One target, initially at full health, falling linearly to zero.
+/// Synchronized melee start with empty rage, without Charge or item procs.
+/// Compile once, then reuse at multiple durations and precision budgets.
+pub struct Horizon {
+    phases: Vec<Storm>,
+    map: [usize; 4],
+    base: State,
+    swings: [(Rage, f64); 4],
+    opening: f64,
+    unit: u64,
+}
+
+#[derive(Clone, Copy, Default)]
+struct Cursor {
+    elapsed: u64,
+    reck: u64,
+    cooldown: u64,
+    mark: Mark,
+    pending: Pending,
+    s: State,
+}
+
+#[derive(Clone, Copy, Default)]
+struct Reward {
+    damage: f64,
+    lightning: f64,
+    odyn: f64,
+    wounds: f64,
+    bath: f64,
+    reck_time: f64,
+    casts: f64,
+    executes: f64,
+    rampages: f64,
+    odyn_casts: f64,
+    final_damage: f64,
+    final_lightning: f64,
+    decisions: f64,
+}
+
+impl Horizon {
+    /// Build distinct health tables in one parallel preparation pass.
+    /// Phase keys are never inferred from measured DPS.
+    pub fn prepare_many(
+        candidates: &[Candidate<'_>],
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
+        if candidates.is_empty() || workers == 0 {
+            return Err(Error::Stats.into());
+        }
+        let mut plan = Vec::new();
+        let mut layouts = Vec::new();
+        for c in candidates {
+            if c.target.health_pct != 100.
+                || c.resolution.rage != Grid::Exact
+                || c.resolution.weapon_bins < 2
+            {
+                return Err(Error::Stats.into());
+            }
+            let mut map = health::representatives(c.build);
+            let start = plan.len();
+            for (i, hp) in HEALTH.into_iter().enumerate() {
+                if map[i] == i {
+                    map[i] = plan.len() - start;
+                    let mut table = *c;
+                    table.target.health_pct = hp;
+                    plan.push(table);
+                } else {
+                    map[i] = map[map[i]];
+                }
+            }
+            layouts.push((map, plan.len() - start));
+        }
+        let mut tables = Storm::prepare_many(&plan, workers)?.into_iter();
+        layouts
+            .into_iter()
+            .zip(candidates)
+            .map(|((map, n), c)| {
+                let phases = tables.by_ref().take(n).collect::<Vec<_>>();
+                let m = &phases[0];
+                let plain = m.phases.at(State::default()).0;
+                let unit = plain.strikes.gcd_us;
+                if phases.iter().any(|p| {
+                    p.manual != 0
+                        || p.phases.up.clap.is_some()
+                        || p.phases.up.strikes.gcd_us != unit
+                        || p.phases.up.strikes.gcd_ms != 1500
+                        || p.phases.cast() != m.phases.cast()
+                }) {
+                    return Err(Error::Entry.into());
+                }
+                let (damage, swings) = plain.autos.opening_pair()?;
+                let opening = damage * plain.physical;
+                let base = State {
+                    fresh_meat: c.build.entry(112268).is_some(),
+                    sd: plain.sd.map(|law| law.pull()).unwrap_or_default(),
+                    ..State::default()
+                };
+                if swings.iter().any(|&(r, _)| r > plain.rage.cap()) {
+                    return Err(Error::Stats.into());
+                }
+                Ok(Self {
+                    phases,
+                    map,
+                    base,
+                    swings,
+                    opening,
+                    unit,
+                })
+            })
+            .collect()
+    }
+
+    fn initial(&self, rage: Rage) -> Cursor {
+        Cursor {
+            s: State { rage, ..self.base },
+            ..Default::default()
+        }
+    }
+
+    fn clock(&self, us: u64) -> Result<Health, Failure> {
+        let health = Health::new(us)?;
+        // A draw uses one stream position per decision plus an opening
+        // position. The minimum decision interval is one third of a GCD.
+        if health.length().div_ceil(self.unit) >= u64::from(u32::MAX) {
+            return Err(Error::Stats.into());
+        }
+        Ok(health)
+    }
+
+    /// Update the common clocks once for the parent. Every edge inherits
+    /// that history, while its own resource, charge and aura state stays joint.
+    /// On a sampled row cursor.s is replaced here. On a matrix row the
+    /// caller merges the individual edges into the next sparse frontier.
+    fn row(
+        &self,
+        cursor: &mut Cursor,
+        health: Health,
+        draw: Option<f64>,
+        edges: &mut Vec<Edge>,
+    ) -> Result<(Reward, bool), Failure> {
+        let elapsed = cursor.elapsed;
+        let remaining = health.length() - elapsed;
+        let table = &self.phases[self.map[health.index(elapsed)]];
+        let phases = &table.phases;
+        let cast = phases.cast();
+        let first = cast.is_some() && cursor.cooldown == 0;
+        if let Some(c) = cast.filter(|_| first) {
+            if cursor.reck != 0 {
+                return Err(markov::Error::InvalidLaw.into());
+            }
+            phases.activate(&mut cursor.s)?;
+            cursor.cooldown = 3000 * c.cooldown_ms;
+            cursor.reck = 3000 * c.duration_ms;
+        }
+        let s = cursor.s;
+        let left = cursor.reck;
+        let (model, expiry, storm) = phases.during(s, left);
+        let wait = health.execute_at(self.map[1] == 1).saturating_sub(elapsed);
+        let lattice = |delay: u64| {
+            if delay == 0 {
+                u64::MAX
+            } else {
+                delay.div_ceil(self.unit) * 500
+            }
+        };
+        // A real cast holds the GCD. Only an idle wait can end early
+        // when a health gate opens or Recklessness becomes available.
+        let wake_in = lattice(wait).max(s.execute).min(lattice(cursor.cooldown));
+        let mut result = Reward {
+            casts: f64::from(first),
+            decisions: 1.,
+            ..Default::default()
+        };
+        let mut sampled = Draw::default();
+        edges.clear();
+        let destinations = match draw {
+            Some(u) => Destinations::Sample(u, &mut sampled),
+            None => Destinations::All(edges),
+        };
+        let mut periodic = cursor.pending.path();
+        let mut adjusted = None;
+        let (delta, spent) = model.visit_expiring(
+            s,
+            None,
+            expiry,
+            Some(storm),
+            Some(wake_in),
+            |action, ms| {
+                let Some(t) = &table.stacks else {
+                    return Ok(None);
+                };
+                let f = t.frame(phases, cursor.mark, first, action)?;
+                let degrees = ms / 500;
+                if !(1..=6).contains(&degrees) || degrees * 500 != ms {
+                    return Err(markov::Error::InvalidLaw.into());
+                }
+                cursor.mark = f.window.next(degrees);
+                Ok(f.active().then_some(f))
+            },
+            |action, ms, effects, frame| {
+                let duration = (ms / 500) * self.unit;
+                let length = duration.min(remaining);
+                result.executes = f64::from(action == Some(Action::Execute));
+                result.rampages = f64::from(action == Some(Action::Rampage));
+                result.odyn_casts = f64::from(action == Some(Action::OdynsFury));
+                result.reck_time = left.min(length) as f64 / 3e6;
+                periodic.observe_through(
+                    model,
+                    s,
+                    action,
+                    length,
+                    effects,
+                    phases.wounds.as_ref(),
+                    left,
+                    frame,
+                )?;
+                [result.wounds, result.bath] = periodic.damage();
+                if remaining <= duration {
+                    let hit = phases.prefix_hit(s, action, left, frame, length)?;
+                    let dot = match model.odyn {
+                        None => 0.,
+                        Some(c) => {
+                            c.reward(
+                                model,
+                                s,
+                                action,
+                                effects,
+                                phases.odyn.as_ref().ok_or(Error::Entry)?,
+                                frame,
+                                left,
+                                length,
+                            )?
+                            .1[0]
+                        }
+                    };
+                    result.lightning = hit.lightning;
+                    result.odyn = dot + result.odyn_casts * hit.direct;
+                    result.damage =
+                        hit.direct + hit.lightning + hit.autos + dot + result.wounds + result.bath;
+                    result.final_damage = result.damage;
+                    result.final_lightning = hit.lightning;
+                    return Ok(ControlFlow::Break(()));
+                }
+                if let Some(f) = frame {
+                    adjusted = Some(f.hit(s, action, model, effects, duration)?);
+                }
+                Ok(ControlFlow::Continue(()))
+            },
+            destinations,
+        )?;
+        let duration = delta / 500 * self.unit;
+        if delta == 0 || delta % 500 != 0 || delta > 3000 {
+            return Err(markov::Error::InvalidLaw.into());
+        }
+        if remaining <= duration {
+            cursor.elapsed = health.length();
+            return Ok((result, true));
+        }
+        let mean = if draw.is_some() {
+            let (next, rewards) = sampled.finish()?;
+            cursor.s = next;
+            rewards
+        } else {
+            let mut mean = [0.; super::IMMEDIATE];
+            let mut mass = 0.;
+            for edge in edges {
+                let p = edge.probability;
+                if !(0. ..=1.).contains(&p) {
+                    return Err(markov::Error::InvalidLaw.into());
+                }
+                mass += p;
+                for (sum, reward) in mean.iter_mut().zip(super::rewards(&edge.rewards)) {
+                    *sum += p * reward;
+                }
+            }
+            if (mass - 1.).abs() > 1e-10 {
+                return Err(markov::Error::InvalidLaw.into());
+            }
+            mean
+        };
+        let dot = mean[ODYN + 1];
+        match adjusted {
+            Some(hit) => {
+                result.lightning = hit.lightning;
+                result.odyn = result.odyn_casts * hit.direct + dot;
+                result.damage = hit.direct + hit.lightning + hit.autos + dot;
+            }
+            None => {
+                result.lightning = mean[1];
+                result.odyn = mean[ODYN] + dot;
+                result.damage = mean[0];
+            }
+        }
+        result.damage += result.wounds + result.bath;
+        let saved = match cast.and_then(|c| c.anger) {
+            Some(anger) => 3 * anger.reduction_us(spent)?,
+            None => 0,
+        };
+        cursor.elapsed += duration;
+        cursor.cooldown = cursor.cooldown.saturating_sub(saved + duration);
+        cursor.reck = left.saturating_sub(duration);
+        cursor.pending = periodic.pending();
+        Ok((result, false))
+    }
+}
+
+#[cfg(test)]
+mod tests;

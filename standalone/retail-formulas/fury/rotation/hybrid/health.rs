@@ -68,8 +68,8 @@ impl Health {
     }
 
     /// Earliest elapsed third at which health alone allows Execute.
-    pub(super) fn execute_at(&self, build: &Fury) -> u64 {
-        if build.entry(MASSACRE).is_some() {
+    pub(super) fn execute_at(&self, massacre: bool) -> u64 {
+        if massacre {
             self.at_35
         } else {
             self.at_20
@@ -110,7 +110,7 @@ mod tests {
             } else {
                 20.
             };
-            assert_eq!(h.execute_at(&build), if massacre { at } else { low });
+            assert_eq!(h.execute_at(massacre), if massacre { at } else { low });
             let map = representatives(&build);
             assert_eq!(map, expected);
             for (i, &hp) in HEALTH.iter().enumerate() {

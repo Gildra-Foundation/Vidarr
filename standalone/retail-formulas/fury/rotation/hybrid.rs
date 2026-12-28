@@ -5,11 +5,13 @@
 mod adaptive;
 mod berserk;
 mod health;
+mod horizon;
 mod paired;
 mod reuse;
 mod rolling;
 mod wounds;
 pub use adaptive::{Precision, Refinement};
+pub use horizon::{Forecast, Horizon};
 pub use paired::Gain;
 
 use super::{

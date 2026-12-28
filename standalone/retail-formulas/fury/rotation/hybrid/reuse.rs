@@ -79,7 +79,7 @@ impl Key {
     }
 }
 
-fn multiplier(base: &Storm, variant: &Storm) -> Option<f64> {
+pub(super) fn multiplier(base: &Storm, variant: &Storm) -> Option<f64> {
     // Equal build inputs can still request different impact schedules.
     if base.phases.up.odyn.map(|c| c.offsets) != variant.phases.up.odyn.map(|c| c.offsets) {
         return None;
