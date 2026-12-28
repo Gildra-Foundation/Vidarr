@@ -1,15 +1,6 @@
-//! A single refreshable aura for both charges. Its age is stored in
-//! unhasted milliseconds on the same lattice as the shared cooldown.
-//! Convert cumulative age once, so different partitions of the same
-//! elapsed time cannot produce different states by rounding.
+use super::stacks::Stacks;
 use super::{Action, Model, Ms, Rage, State};
 use crate::Error;
-
-#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
-pub(super) struct Stacks {
-    pub count: u8,
-    age: u16,
-}
 
 #[derive(Clone, Copy, Default)]
 pub(super) struct Branch {
@@ -19,32 +10,6 @@ pub(super) struct Branch {
     pub wasted: bool,
     pub expired: u8,
     pub seconds: f64,
-}
-
-impl Stacks {
-    /// buff.cpp:2242,2532. Reapplying at the cap refreshes duration.
-    pub fn grant(&mut self, cap: u8) -> bool {
-        self.age = 0;
-        let waste = self.count == cap;
-        self.count += u8::from(!waste);
-        waste
-    }
-
-    fn spend(&mut self) -> Result<(), Error> {
-        self.count = self.count.checked_sub(1).ok_or(Error::Entry)?;
-        if self.count == 0 {
-            self.age = 0;
-        }
-        Ok(())
-    }
-
-    fn remains(self, duration_us: u64, elapsed: impl Fn(Ms) -> u64) -> u64 {
-        if self.count == 0 {
-            0
-        } else {
-            duration_us.saturating_sub(elapsed(self.age.into()))
-        }
-    }
 }
 
 impl Branch {
@@ -61,17 +26,7 @@ impl Branch {
         delta: Ms,
         elapsed: impl Fn(Ms) -> u64,
     ) -> Result<(), Error> {
-        if self.next.count == 0 {
-            return Ok(());
-        }
-        let age = u64::from(self.next.age) + delta;
-        self.seconds = self.next.remains(duration_us, &elapsed).min(elapsed(delta)) as f64 / 1e6;
-        if elapsed(age) >= duration_us {
-            self.expired = self.next.count;
-            self.next = Stacks::default();
-        } else {
-            self.next.age = age.try_into().map_err(|_| Error::Overflow)?;
-        }
+        (self.expired, self.seconds) = self.next.hold(duration_us, delta, elapsed)?;
         Ok(())
     }
 }

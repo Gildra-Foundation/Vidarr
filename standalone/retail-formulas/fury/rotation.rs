@@ -5,6 +5,7 @@
 mod blast;
 mod bleed;
 mod projection;
+mod stacks;
 mod storm;
 mod thunder_clock;
 mod variants;
@@ -176,7 +177,7 @@ impl Grid {
 #[derive(Hash, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 struct State {
     sd: Age,
-    blast: blast::Stacks,
+    blast: stacks::Stacks,
     // Number of credited extensions in the active manual window.
     extensions: u8,
     storm: storm::Reserve,
