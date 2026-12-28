@@ -165,6 +165,31 @@ impl WeaponWindow {
         })
     }
 
+    /// One synchronized attempt per hand at time zero, before Enrage.
+    /// Damage is before armor. Keep all four gains separate for the
+    /// caller's cap and opening decision, then start the next period in
+    /// phase zero. No extra uniform-phase wait precedes this pair.
+    pub(super) fn opening_pair(&self) -> Result<(f64, [(Rage, f64); 4]), Error> {
+        let [main, off] = self.hands;
+        if main.period != off.period
+            || !main.period.is_finite()
+            || main.period <= 0.
+            || !(0. ..=1.).contains(&main.hit[0])
+            || !(0. ..=1.).contains(&off.hit[0])
+            || self.damage_rate[0] < 0.
+        {
+            return Err(Error::Stats);
+        }
+        let damage = main.period * self.damage_rate[0];
+        if !damage.is_finite() {
+            return Err(Error::Overflow);
+        }
+        Ok((
+            damage,
+            self.pair(Self::pair_probabilities(main.hit[0], off.hit[0])),
+        ))
+    }
+
     /// Two frequent uniform-phase rows have no internal Enrage boundary.
     /// Resolve them once per stat window using exactly the ordinary law.
     pub(super) fn with_gcd(mut self, micros: u64) -> Self {
@@ -594,21 +619,22 @@ impl WeaponWindow {
         std::array::from_fn(|i| (self.gains[i], p[i]))
     }
 
+    fn pair_probabilities(m: f64, o: f64) -> [f64; 4] {
+        [(1. - m) * (1. - o), m * (1. - o), (1. - m) * o, m * o]
+    }
+
     fn single_probabilities(&self, seconds: f64, enraged: f64) -> [f64; 4] {
         let plain = seconds - enraged;
         let [main, off] = self.hands;
         if main.period == off.period {
-            let pair = |k: usize| {
-                let (a, b) = (main.hit[k], off.hit[k]);
-                [(1. - a) * (1. - b), a * (1. - b), (1. - a) * b, a * b]
-            };
+            let pair = |k: usize| Self::pair_probabilities(main.hit[k], off.hit[k]);
             let (n, e) = (pair(0), pair(1));
             let mut p = std::array::from_fn(|i| (plain * n[i] + enraged * e[i]) / main.period);
             p[0] += 1. - seconds / main.period;
             p
         } else {
             let [m, o] = self.hands.map(|h| h.chance(plain, enraged));
-            [(1. - m) * (1. - o), m * (1. - o), (1. - m) * o, m * o]
+            Self::pair_probabilities(m, o)
         }
     }
 
@@ -650,6 +676,63 @@ mod tests {
         fury::{auto_attacks::Active, Fury},
         stock::Weapon as Gear,
     };
+
+    #[test]
+    fn opening_pair_agrees_with_the_nine_outcomes_before_enrage() {
+        let f = Fury::at_level(&[(112272, 1)], 81).unwrap();
+        let mut stats = f.precombat("blood_elf", &[], false).unwrap();
+        stats.crit = 0.4;
+        stats.attack_haste = 0.8;
+        let main = Gear {
+            min: 54.,
+            max: 102.,
+            speed: 3.6,
+            dps: 21.8,
+        };
+        let off = Gear {
+            min: 52.,
+            max: 87.,
+            speed: 3.6,
+            dps: 19.3,
+        };
+        let hands = |enraged| {
+            f.auto_attacks(
+                "blood_elf",
+                &stats,
+                [&main, &off],
+                Active {
+                    enraged,
+                    ..Default::default()
+                },
+            )
+            .unwrap()
+        };
+        let normal = hands(false);
+        let mut expected = [0.; 4];
+        let mut damage = 0.;
+        let w = WeaponWindow::new(normal, hands(true))
+            .unwrap()
+            .with_gcd(1_200_000)
+            .with_bins(24)
+            .unwrap();
+        let (reward, law) = w.opening_pair().unwrap();
+        for pair in normal.joint() {
+            let i = usize::from(pair.main != ResultKind::Miss)
+                + 2 * usize::from(pair.off != ResultKind::Miss);
+            assert_eq!(law[i].0, Rage::from_points(pair.rage).unwrap());
+            expected[i] += pair.probability;
+            damage += pair.probability * pair.damage;
+        }
+        assert!((reward - damage).abs() < 1e-10);
+        for ((_, p), q) in law.into_iter().zip(expected) {
+            assert!(q > 0. && (p - q).abs() < 1e-12);
+        }
+        // The following GCD in bin zero cannot pay the opener twice.
+        let (next, mut rows) = w.joint(1_200_000, 0, 0, 24).unwrap();
+        assert_eq!(next, 0.);
+        assert!(rows.all(|(gain, _, _)| gain == Rage::default()));
+    }
+
     #[test]
     fn separate_periods_and_partial_miss_suppression() {
         let f = Fury::new(&[(112272, 1)]).unwrap();
@@ -674,6 +757,7 @@ mod tests {
             .unwrap()
         };
         let w = WeaponWindow::new(hands(false), hands(true)).unwrap();
+        assert_eq!(w.opening_pair(), Err(Error::Stats));
         let (damage, law) = w.terms(1.5, 0.5).unwrap();
         let pieces = w.damage_between(0, 500_000, true, 0, 1).unwrap()
             + w.damage_between(500_000, 1_500_000, false, 0, 1).unwrap();
@@ -809,6 +893,30 @@ mod phase_tests {
             damage_rate: [10., 15.],
             gains: [0., 4., 2., 6.].map(|r| Rage::from_points(r).unwrap()),
         }
+    }
+
+    #[test]
+    fn opening_pair_validates_periods_hit_probabilities_and_damage() {
+        for period in [0., f64::INFINITY, -1.] {
+            let mut w = synced();
+            for h in &mut w.hands {
+                h.period = period;
+            }
+            assert_eq!(w.opening_pair(), Err(Error::Stats));
+        }
+        let mut w = synced();
+        w.hands[0].hit[0] = f64::NAN;
+        assert_eq!(w.opening_pair(), Err(Error::Stats));
+        w.hands[0].hit[0] = 1.;
+        w.hands[1].hit[0] = 0.;
+        let (damage, law) = w.opening_pair().unwrap();
+        assert_eq!(damage, 36.);
+        assert_eq!(
+            law.map(|(r, p)| (r.points(), p)),
+            [(0., 0.), (4., 1.), (2., 0.), (6., 0.)]
+        );
+        w.damage_rate[0] = f64::MAX;
+        assert_eq!(w.opening_pair(), Err(Error::Overflow));
     }
 
     #[test]
