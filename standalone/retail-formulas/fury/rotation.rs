@@ -5,6 +5,7 @@
 mod blast;
 mod bleed;
 mod power;
+mod power_age;
 mod projection;
 mod stacks;
 mod storm;
@@ -200,6 +201,7 @@ struct State {
 struct Model {
     power: Option<BurstOfPower>,
     fold_blast_age: bool,
+    fold_power_age: bool,
     bleed: Option<super::bloodbath::Bleed>,
     replaced: bool,
     recklessness: bool,
@@ -669,6 +671,16 @@ impl Model {
         {
             return Err(markov::Error::InvalidLaw.into());
         }
+        if self.fold_power_age
+            && s.power.count > 0
+            && s.bt == 0
+            && !matches!(
+                action,
+                Some(Action::ThunderBlast | Action::Rampage | Action::Bloodthirst)
+            )
+        {
+            return Err(markov::Error::InvalidLaw.into());
+        }
         // APL 89 sees the old deadline. sc_warrior.cpp:4036–4045
         // extends once per Blast, irrespective of how many bolts fire.
         // The extra duration exceeds one GCD, so this row cannot cross
@@ -824,7 +836,7 @@ impl Model {
             }
             // Power and Avatar share the same bolt count. Splitting
             // their probabilities before resolving the bolts is invalid.
-            let power = power::branches(
+            let mut power = power::branches(
                 self.power,
                 s.power,
                 consume.is_some(),
@@ -832,6 +844,11 @@ impl Model {
                 delta,
                 |ms| self.elapsed(ms),
             )?;
+            if self.fold_power_age {
+                for branch in &mut power {
+                    branch.next.age = 0;
+                }
+            }
             // Lightning schedules a zero-time background activation. All
             // parent and bolt rewards above use the original Avatar state.
             let (during, clap) = if procs > 0 {
@@ -932,9 +949,9 @@ impl Model {
                     if w == 0. {
                         continue;
                     }
-                    if self.fold_blast_age
+                    if ((self.fold_blast_age && s.blast.count > 0)
+                        || (self.fold_power_age && s.power.count > 0))
                         && action == Some(Action::Rampage)
-                        && s.blast.count > 0
                         && rage >= self.cost
                     {
                         return Err(markov::Error::InvalidLaw.into());
@@ -1298,6 +1315,7 @@ impl Fury {
             let mut model = Model {
                 power,
                 fold_blast_age: false,
+                fold_power_age: false,
                 capacitance,
                 thunder_clock: thunder_clock::Clock::new(&strikes, clap.as_ref(), blast.as_ref())?,
                 bleed,
@@ -1343,6 +1361,13 @@ impl Fury {
                     .iter()
                     .all(|id| self.entry(*id).is_none())
                 && model.can_fold_blast_age();
+            if power.is_some() && self.entry(136070).is_none() {
+                let manual = self
+                    .entry(112285)
+                    .map(|_| self.avatar_cooldown())
+                    .transpose()?;
+                model.fold_power_age = power_age::can_fold(&model, manual.map(|m| m.cooldown_ms));
+            }
             Ok(model)
         };
         let model = prepare(false, false)?;
