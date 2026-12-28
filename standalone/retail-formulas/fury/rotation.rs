@@ -303,6 +303,8 @@ struct Effect {
 
 #[derive(Clone, Copy)]
 struct Finite {
+    // When a PRD split needs the chosen action before visiting the row.
+    selected: Option<Action>,
     wake_in: Ms,
     hands: Option<Arrivals>,
 }
@@ -852,7 +854,10 @@ impl Model {
         ) -> Result<std::ops::ControlFlow<()>, Failure>,
         mut destinations: Destinations<'_>,
     ) -> Result<(Ms, Rage), Failure> {
-        let action = self.choose_in_window(s, expiry)?;
+        let action = match finite.and_then(|f| f.selected) {
+            Some(a) => Some(a),
+            None => self.choose_in_window(s, expiry)?,
+        };
         // Certify the action and delay assumptions of blast::both_spent_before_expiry
         // over all reachable states, including the first after a manual reset.
         if self.fold_blast_age

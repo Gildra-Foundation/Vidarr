@@ -11,6 +11,11 @@ pub struct Forecast {
     pub dps: f64,
     pub standard_error: f64,
     pub lightning_dps: f64,
+    /// Already included in DPS. Executioner is the increase on Execute.
+    pub slayer_dps: f64,
+    pub executioner_bonus_dps: f64,
+    pub slayer_hits: f64,
+    pub demise_grants: f64,
     pub odyn_dps: f64,
     pub wounds_dps: f64,
     pub bloodbath_dot_dps: f64,
@@ -29,6 +34,10 @@ pub struct Forecast {
 impl Reward {
     fn add(&mut self, r: Self, p: f64) {
         self.damage += p * r.damage;
+        self.slayer += p * r.slayer;
+        self.executioner += p * r.executioner;
+        self.slayer_hits += p * r.slayer_hits;
+        self.demise_grants += p * r.demise_grants;
         self.lightning += p * r.lightning;
         self.odyn += p * r.odyn;
         self.wounds += p * r.wounds;
@@ -47,6 +56,10 @@ impl Reward {
         if ![
             self.damage,
             self.lightning,
+            self.slayer,
+            self.executioner,
+            self.slayer_hits,
+            self.demise_grants,
             self.odyn,
             self.wounds,
             self.bath,
@@ -57,7 +70,8 @@ impl Reward {
         .iter()
         .all(|v| v.is_finite() && *v >= 0.)
             || self.reck_time > seconds * n * (1. + 1e-10)
-            || self.lightning + self.odyn + self.wounds + self.bath > self.damage * (1. + 1e-10)
+            || self.slayer + self.executioner + self.lightning + self.odyn + self.wounds + self.bath
+                > self.damage * (1. + 1e-10)
             || self.final_damage > self.damage * (1. + 1e-10)
         {
             return Err(markov::Error::InvalidLaw.into());
@@ -67,6 +81,10 @@ impl Reward {
             dps: self.damage / time,
             standard_error: se / seconds,
             lightning_dps: self.lightning / time,
+            slayer_dps: self.slayer / time,
+            executioner_bonus_dps: self.executioner / time,
+            slayer_hits: self.slayer_hits / n,
+            demise_grants: self.demise_grants / n,
             odyn_dps: self.odyn / time,
             wounds_dps: self.wounds / time,
             bloodbath_dot_dps: self.bath / time,
@@ -92,6 +110,7 @@ impl Cursor {
             self.cooldown,
             self.mark,
             self.pending.key(),
+            self.tracker,
             self.s,
         )
     }
@@ -260,23 +279,33 @@ impl Horizon {
         let mut mass = 0.;
         let mut edges = Vec::new();
         while let Some((_, (mut cursor, p))) = frontier.pop_first() {
-            if work >= limit {
-                return Err(markov::Error::TooManyStates.into());
-            }
-            work += 1;
-            let (reward, terminal) = self.row(&mut cursor, clock, None, &mut edges)?;
-            totals.add(reward, p);
-            if terminal {
-                mass += p;
-            } else {
-                for edge in &edges {
-                    if edge.probability == 0. {
-                        continue;
-                    }
-                    cursor.s = edge.next;
-                    frontier.entry(cursor.key()).or_insert((cursor, 0.)).1 += p * edge.probability;
-                    if frontier.len() > limit - work {
-                        return Err(markov::Error::TooManyStates.into());
+            let (first, [miss, hit]) = self.begin(&mut cursor, clock)?;
+            for (split, weight) in [(miss, 1. - hit.chance), (hit, hit.chance)] {
+                if weight == 0. {
+                    continue;
+                }
+                let mut cursor = cursor;
+                let p = p * weight;
+                if work >= limit {
+                    return Err(markov::Error::TooManyStates.into());
+                }
+                work += 1;
+                let (reward, terminal) =
+                    self.resolve(&mut cursor, clock, None, &mut edges, first, split)?;
+                totals.add(reward, p);
+                if terminal {
+                    mass += p;
+                } else {
+                    for edge in &edges {
+                        if edge.probability == 0. {
+                            continue;
+                        }
+                        cursor.s = edge.next;
+                        frontier.entry(cursor.key()).or_insert((cursor, 0.)).1 +=
+                            p * edge.probability;
+                        if frontier.len() > limit - work {
+                            return Err(markov::Error::TooManyStates.into());
+                        }
                     }
                 }
             }
@@ -324,7 +353,9 @@ impl Horizon {
     }
 
     fn share(&self, other: &Self) -> Option<f64> {
-        if self.map != other.map
+        if self.slayer.is_some()
+            || other.slayer.is_some()
+            || self.map != other.map
             || self.schedule != other.schedule
             || self.delay != other.delay
             || self.opening != other.opening

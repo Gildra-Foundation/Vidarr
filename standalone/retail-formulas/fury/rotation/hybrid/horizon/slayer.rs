@@ -1,0 +1,231 @@
+//! Finite single-target Slayer. The physical action is selected once, before
+//! the shared PRD outcome. Immediate damage integrates both outcomes. Only
+//! the successor needs to know which branch produced the new stacks.
+use super::{
+    super::{reuse, storm, Branch},
+    executioner::Tracker,
+    Action, Candidate, Error, Failure, Reward, Storm,
+};
+use crate::{
+    critical::CriticalDamage,
+    fury::{
+        dominance::{Dominance, DominanceOutcome, DominanceState},
+        executioner::StackTerms,
+    },
+};
+
+pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
+    let b = c.build;
+    // The outer single-target APL selects this list only with Dominance.
+    b.entry(117411).ok_or(Error::Entry)?;
+    let reck = b.entry(112281).is_some();
+    let modes = b.rotation_modes(Branch::Slayer);
+    // Keep the stationary guard intact. This path has its own cooldown,
+    // bleed and executioner clocks, but no Gushing Wound or Rend clock.
+    let supported = |id| match id {
+        112281 | 136451 | 136735 => true,
+        134032 => reck,
+        137002..=137004 => reck && b.berserker_rank().is_ok(),
+        _ => false,
+    };
+    if let Some(id) = b
+        .rotation_blockers(modes)
+        .find(|&id| !supported(id))
+        .or_else(|| {
+            [112271, 137472]
+                .into_iter()
+                .find(|&id| b.entry(id).is_some())
+        })
+    {
+        return Err(Failure::UnsupportedTalent(id));
+    }
+    let prepare = b.model_factory(
+        Branch::Slayer,
+        c.race,
+        c.items,
+        c.full_plate,
+        c.weapons,
+        c.target,
+        c.resolution,
+        None,
+    )?;
+    let plain = prepare(false, false, 0)?;
+    let timed = if reck {
+        Some((prepare(true, false, 0)?, b.recklessness_cooldown()?))
+    } else {
+        None
+    };
+    let phases = storm::Phases::slayer(plain, timed)?;
+    let stacks = (b.berserker_rank()? > 0)
+        .then(|| storm::berserk::Table::new(&phases, &prepare))
+        .transpose()?;
+    Ok(Storm {
+        key: reuse::Key::new(
+            b,
+            c.race,
+            c.items,
+            c.full_plate,
+            c.weapons,
+            c.target,
+            c.resolution,
+            false,
+        )?,
+        period: phases.period().unwrap_or(64 * 3),
+        phases,
+        stacks,
+        manual: 0,
+        charges: 0,
+    })
+}
+
+struct Terms {
+    strike: [Dominance; 2],
+    execute: StackTerms,
+}
+
+pub(super) struct Slayer {
+    levels: Vec<Terms>,
+    duration_us: u64,
+    rampage_us: u64,
+    unit: u64,
+    demise: bool,
+}
+
+#[derive(Clone, Copy, Default)]
+pub(super) struct Split {
+    pub action: Option<Action>,
+    pub chance: f64,
+    pub offset: u64,
+    pub grants_on_hit: bool,
+    pub delay: Option<u64>,
+    pub next: Tracker,
+}
+
+impl Slayer {
+    pub fn new(c: &Candidate<'_>, phase: &Storm) -> Result<Self, Failure> {
+        let b = c.build;
+        let dps = c.weapons.map(|w| w.dps);
+        let crit = if c.race == "dwarf" {
+            CriticalDamage::mountain()
+        } else {
+            CriticalDamage::default()
+        };
+        let mut levels = Vec::new();
+        // One table per attainable strength and Recklessness state.
+        // Health affects the priority, never these two damage terms.
+        let limit = phase.stacks.as_ref().map_or(0, |t| t.clock.levels());
+        for k in 0..=limit {
+            let (stats, _) = b.precombat_with_berserk(c.race, c.items, c.full_plate, k)?;
+            for recklessness in [false, true] {
+                if recklessness && phase.phases.cast().is_none() {
+                    break;
+                }
+                let make = |enraged| {
+                    b.dominance(
+                        &stats,
+                        dps,
+                        crit,
+                        DominanceState {
+                            enraged,
+                            recklessness,
+                            ..Default::default()
+                        },
+                    )
+                };
+                levels.push(Terms {
+                    strike: [make(false)?, make(true)?],
+                    execute: b.stack_terms_active(&stats, dps, crit, recklessness)?,
+                });
+            }
+        }
+        let model = &phase.phases.up;
+        let unit = model.strikes.gcd_us;
+        let law = levels[0].strike[0];
+        let rampage_us = law.rampage_delay_ms * 1000;
+        let duration_us = b.executioner_duration_ms()? * 1000;
+        if rampage_us != model.rampage_delay[3]
+            || rampage_us >= unit
+            || law.icd_ms * 1000 > unit
+            || duration_us + rampage_us > 33 * unit
+        {
+            return Err(Error::Entry.into());
+        }
+        Ok(Self {
+            levels,
+            duration_us,
+            rampage_us,
+            unit,
+            demise: b.entry(117385).is_some(),
+        })
+    }
+
+    pub fn split(&self, tracker: Tracker, action: Action) -> Result<[Split; 2], Failure> {
+        // The only surviving lockout can be from Rampage #4. Both ICD
+        // and delay are integral milliseconds. Flooring GCD preserves
+        // the ready-at-equality comparison even at 1399999 us.
+        let [miss, hit] = self.levels[0].strike[0].outcomes(
+            tracker.failures,
+            tracker.icd_ms.into(),
+            action,
+            self.unit / 1000,
+        )?;
+        let delayed = action == Action::Rampage;
+        let advance = |o: DominanceOutcome| {
+            tracker.advance(
+                o,
+                delayed,
+                self.unit,
+                self.rampage_us,
+                self.duration_us,
+                self.demise,
+            )
+        };
+        let (no, _) = advance(miss)?;
+        let (yes, grant) = advance(hit)?;
+        let common = Split {
+            action: Some(action),
+            chance: hit.probability,
+            offset: if delayed { 3 * self.rampage_us } else { 0 },
+            grants_on_hit: grant,
+            next: no,
+            delay: None,
+        };
+        Ok([
+            common,
+            Split {
+                next: yes,
+                delay: grant.then_some(self.rampage_us),
+                ..common
+            },
+        ])
+    }
+
+    pub fn reward(
+        &self,
+        result: &mut Reward,
+        split: Split,
+        before: Tracker,
+        enraged: bool,
+        reck_left: u64,
+        physical: f64,
+        level: u8,
+    ) {
+        let active = usize::from(reck_left > split.offset);
+        let terms = &self.levels[2 * usize::from(level) + active];
+        let up = enraged || split.action == Some(Action::Rampage);
+        result.slayer_hits = split.chance;
+        result.demise_grants = f64::from(split.grants_on_hit) * split.chance;
+        result.slayer = split.chance * terms.strike[usize::from(up)].damage * physical;
+        // Base Execute already includes both hands at zero stacks. Only
+        // the difference is due here. The off hand sees an immediate proc.
+        if split.action == Some(Action::Execute) {
+            result.executioner = terms
+                .execute
+                .expected_bonus(up, before.count(), split.chance)
+                * physical;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

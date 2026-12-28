@@ -224,6 +224,7 @@ mod tests {
                     Some(storm),
                     execute_in.map(|wake_in| super::super::super::Finite {
                         wake_in,
+                        selected: None,
                         hands: None,
                     }),
                     |_, _| Ok(None),

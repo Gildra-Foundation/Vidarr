@@ -75,7 +75,7 @@ impl Clock {
     // Successive delayed grants are at least one full GCD apart. Their
     // equal lag cancels. In a half-open lifetime the maximum number is
     // ceil(duration / GCD), plus at most one manual package.
-    pub(super) fn levels(self) -> u8 {
+    pub(in crate::fury::rotation) fn levels(self) -> u8 {
         (self.duration.div_ceil(3 * self.unit) + u64::from(self.manual)).min(u64::from(self.cap))
             as u8
     }

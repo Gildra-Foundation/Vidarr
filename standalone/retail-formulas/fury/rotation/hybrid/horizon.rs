@@ -1,7 +1,12 @@
-//! Finite Markov rewards on the Thane decision lattice. A single
+//! Finite Markov rewards on the Fury decision lattice. A single
 //! distribution crosses all health thresholds. Propagate it explicitly
 //! on small windows or sample only the joint successor on large ones.
 mod delay;
+mod executioner;
+mod slayer;
+use super::{Branch, Ticket};
+use executioner::Tracker;
+use slayer::{Slayer, Split};
 mod solve;
 use delay::Delay;
 mod standings;
@@ -37,6 +42,7 @@ pub struct Pull {
 /// Compile once, then reuse at multiple durations and precision budgets.
 pub struct Horizon {
     phases: Vec<Storm>,
+    slayer: Option<Slayer>,
     map: [usize; 4],
     base: State,
     schedule: Option<Schedule>,
@@ -69,12 +75,17 @@ struct Cursor {
     cooldown: u64,
     mark: Mark,
     pending: Pending,
+    tracker: Tracker,
     s: State,
 }
 
 #[derive(Clone, Copy, Default)]
 struct Reward {
     damage: f64,
+    slayer: f64,
+    executioner: f64,
+    slayer_hits: f64,
+    demise_grants: f64,
     lightning: f64,
     odyn: f64,
     wounds: f64,
@@ -96,7 +107,7 @@ impl Horizon {
         candidates: &[Candidate<'_>],
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
-        Self::compile(candidates, None, workers)
+        Self::compile(candidates, None, Branch::Thane, workers)
     }
 
     /// Keep a fixed weapon clock for the entire horizon. Specify one bin
@@ -107,7 +118,24 @@ impl Horizon {
         pull: Pull,
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
-        Self::compile(candidates, Some(pull), workers)
+        Self::compile(candidates, Some(pull), Branch::Thane, workers)
+    }
+
+    /// Single-target Slayer with a fixed opening and constant GCD.
+    pub fn prepare_slayer_pull(
+        candidates: &[Candidate<'_>],
+        pull: Pull,
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
+        Self::compile(candidates, Some(pull), Branch::Slayer, workers)
+    }
+
+    /// Slayer with the same truncated off-hand delay as prepare_charge.
+    pub fn prepare_slayer_charge(
+        candidates: &[Candidate<'_>],
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
+        Self::charge(candidates, Branch::Slayer, workers)
     }
 
     /// Charge with a truncated opening delay distribution. The marginal
@@ -116,11 +144,19 @@ impl Horizon {
         candidates: &[Candidate<'_>],
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
+        Self::charge(candidates, Branch::Thane, workers)
+    }
+
+    fn charge(
+        candidates: &[Candidate<'_>],
+        branch: Branch,
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
         let pull = Pull {
             charge: true,
             off_hand_us: Delay::FIRST_MS * 1000,
         };
-        let mut models = Self::prepare_pull(candidates, pull, workers)?;
+        let mut models = Self::compile(candidates, Some(pull), branch, workers)?;
         for m in &mut models {
             m.delay = Some(Delay::charge(m.schedule.ok_or(Error::Entry)?)?);
         }
@@ -130,6 +166,7 @@ impl Horizon {
     fn compile(
         candidates: &[Candidate<'_>],
         pull: Option<Pull>,
+        branch: Branch,
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
         if candidates.is_empty() || workers == 0 {
@@ -161,7 +198,20 @@ impl Horizon {
             }
             layouts.push((map, plan.len() - start));
         }
-        let mut tables = Storm::prepare_many(&plan, workers)?.into_iter();
+        let mut tables = match branch {
+            Branch::Thane => Storm::prepare_many(&plan, workers)?,
+            Branch::Slayer => {
+                let mut phases = Vec::with_capacity(plan.len());
+                markov::parallel::ordered(
+                    plan.len(),
+                    std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?,
+                    |i| slayer::phase(plan[i]),
+                    |_, model| phases.push(model),
+                )?;
+                phases
+            }
+        }
+        .into_iter();
         layouts
             .into_iter()
             .zip(candidates)
@@ -212,6 +262,10 @@ impl Horizon {
                     return Err(Error::Stats.into());
                 }
                 Ok(Self {
+                    slayer: match branch {
+                        Branch::Thane => None,
+                        Branch::Slayer => Some(Slayer::new(c, m)?),
+                    },
                     phases,
                     map,
                     base,
@@ -252,14 +306,26 @@ impl Horizon {
     fn row(
         &self,
         cursor: &mut Cursor,
-        Clock { health, schedule }: Clock,
+        clock: Clock,
         draw: Option<f64>,
         edges: &mut Vec<Edge>,
     ) -> Result<(Reward, bool), Failure> {
-        let elapsed = cursor.elapsed;
-        let remaining = health.length() - elapsed;
-        let table = &self.phases[self.map[health.index(elapsed)]];
-        let phases = &table.phases;
+        let (first, splits) = self.begin(cursor, clock)?;
+        let (choice, draw) = match draw {
+            Some(u) if self.slayer.is_some() => {
+                let mut ticket = Ticket(u);
+                let i = ticket.pick(1. - splits[0].chance);
+                (splits[i], Some(ticket.0.min(1.0_f64.next_down())))
+            }
+            // Exact Slayer rows are split in solve::conditional.
+            None if self.slayer.is_some() => return Err(Error::Entry.into()),
+            _ => (splits[0], draw),
+        };
+        self.resolve(cursor, clock, draw, edges, first, choice)
+    }
+
+    fn begin(&self, cursor: &mut Cursor, clock: Clock) -> Result<(bool, [Split; 2]), Failure> {
+        let phases = &self.phases[self.map[clock.health.index(cursor.elapsed)]].phases;
         let cast = phases.cast();
         let first = cast.is_some() && cursor.cooldown == 0;
         if let Some(c) = cast.filter(|_| first) {
@@ -270,6 +336,33 @@ impl Horizon {
             cursor.cooldown = 3000 * c.cooldown_ms;
             cursor.reck = 3000 * c.duration_ms;
         }
+        let splits = if let Some(law) = &self.slayer {
+            let (model, expiry, _) = phases.during(cursor.s, cursor.reck);
+            // Whirlwind is the unconditional filler on the Slayer list.
+            let action = model
+                .choose_in_window(cursor.s, expiry)?
+                .ok_or(Error::Entry)?;
+            law.split(cursor.tracker, action)?
+        } else {
+            [Split::default(); 2]
+        };
+        Ok((first, splits))
+    }
+
+    fn resolve(
+        &self,
+        cursor: &mut Cursor,
+        Clock { health, schedule }: Clock,
+        draw: Option<f64>,
+        edges: &mut Vec<Edge>,
+        first: bool,
+        split: Split,
+    ) -> Result<(Reward, bool), Failure> {
+        let elapsed = cursor.elapsed;
+        let remaining = health.length() - elapsed;
+        let table = &self.phases[self.map[health.index(elapsed)]];
+        let phases = &table.phases;
+        let cast = phases.cast();
         let s = cursor.s;
         let left = cursor.reck;
         let (model, expiry, storm) = phases.during(s, left);
@@ -308,10 +401,14 @@ impl Horizon {
         let mut adjusted = None;
         let (delta, spent) = model.visit_expiring(
             s,
-            None,
+            split.delay,
             expiry,
             Some(storm),
-            Some(Finite { wake_in, hands }),
+            Some(Finite {
+                selected: split.action,
+                wake_in,
+                hands,
+            }),
             |action, ms| {
                 let Some(t) = &table.stacks else {
                     return Ok(None);
@@ -327,6 +424,23 @@ impl Horizon {
             |action, ms, effects, frame| {
                 let duration = (ms / 500) * self.unit;
                 let length = duration.min(remaining);
+                if let Some(law) = &self.slayer {
+                    if ms != 1500 {
+                        return Err(markov::Error::InvalidLaw.into());
+                    }
+                    if split.offset <= length {
+                        let level = frame.map_or(0, |f| f.window.count(split.offset));
+                        law.reward(
+                            &mut result,
+                            split,
+                            cursor.tracker,
+                            s.enrage > 0,
+                            left,
+                            model.physical,
+                            level,
+                        );
+                    }
+                }
                 result.executes = f64::from(action == Some(Action::Execute));
                 result.rampages = f64::from(action == Some(Action::Rampage));
                 result.odyn_casts = f64::from(action == Some(Action::OdynsFury));
@@ -364,6 +478,7 @@ impl Horizon {
                     result.odyn = dot + result.odyn_casts * hit.direct;
                     result.damage =
                         hit.direct + hit.lightning + hit.autos + dot + result.wounds + result.bath;
+                    result.damage += result.slayer + result.executioner;
                     result.final_damage = result.damage;
                     result.final_lightning = hit.lightning;
                     return Ok(ControlFlow::Break(()));
@@ -418,7 +533,8 @@ impl Horizon {
                 result.damage = mean[0];
             }
         }
-        result.damage += result.wounds + result.bath;
+        result.damage += result.wounds + result.bath + result.slayer + result.executioner;
+        cursor.tracker = split.next;
         let saved = match cast.and_then(|c| c.anger) {
             Some(anger) => 3 * anger.reduction_us(spent)?,
             None => 0,

@@ -41,6 +41,16 @@ impl Fury {
         dps: [f64; 2],
         critical: CriticalDamage,
     ) -> Result<StackTerms, Error> {
+        self.stack_terms_active(stats, dps, critical, false)
+    }
+
+    pub(super) fn stack_terms_active(
+        &self,
+        stats: &Precombat,
+        dps: [f64; 2],
+        critical: CriticalDamage,
+        recklessness: bool,
+    ) -> Result<StackTerms, Error> {
         if spell(445584).and_then(|s| s.max_stacks) != Some(CAP as u16) {
             return Err(Error::Entry);
         }
@@ -48,6 +58,7 @@ impl Fury {
         for (enraged, rows) in bonus.iter_mut().enumerate() {
             let state = ExecuteState {
                 enraged: enraged != 0,
+                recklessness,
                 ..Default::default()
             };
             let baseline = self.execute(stats, dps, critical, state)?.expected_damage();
@@ -75,6 +86,11 @@ impl Fury {
 }
 
 impl StackTerms {
+    pub(super) fn expected_bonus(&self, enraged: bool, stacks: u8, chance: f64) -> f64 {
+        let [miss, hit] = self.bonus[usize::from(enraged)][usize::from(stacks)];
+        miss + chance * (hit - miss)
+    }
+
     pub(super) fn rates<const K: usize>(
         &self,
         joint: &Joint<K>,
