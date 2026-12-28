@@ -150,6 +150,13 @@ class Inventory(unittest.TestCase):
             self.assertFalse(actions[key]["rotation_reward"])
         self.assertEqual(actions["auto_attack"]["apl_priority_evaluated"], "no")
         self.assertEqual(actions["auto_attack"]["rotation_reward"], "weapon_dps")
+        self.assertIn("задержку второй руки", actions["auto_attack"]["rotation_note"])
+        charge = actions["charge"]
+        self.assertEqual(charge["apl_sources"], "default@29")
+        self.assertFalse(charge["rotation_lists"])
+        self.assertFalse(charge["rotation_reward"])
+        for token in ("стартов", "Thane", "до Recklessness", "20 ярости", "126664"):
+            self.assertIn(token, charge["rotation_note"])
 
     def test_finite_pull_scope_does_not_change_the_stationary_two_strike_control(self):
         rows = {r["entry"]: r for r in self.talents}
