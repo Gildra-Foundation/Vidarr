@@ -1,4 +1,4 @@
-//! BINS WORKERS SEED GROUPS adaptive|buffered|fixed [charge]
+//! BINS WORKERS SEED GROUPS adaptive|buffered|checked|fixed [charge]
 //! Use 1 and charge for the exact swing clock with a variable opening delay.
 //! Compare five one-entry omissions to the same full 120-second build.
 #[path = "support/elkardia.rs"]
@@ -27,7 +27,10 @@ fn main() {
         None => false,
         _ => panic!("expected charge or no opening flag"),
     };
-    assert!(args.next().is_none() && matches!(mode.as_str(), "fixed" | "adaptive" | "buffered"));
+    assert!(
+        args.next().is_none()
+            && matches!(mode.as_str(), "fixed" | "adaptive" | "buffered" | "checked")
+    );
     assert!(if charge { bins == 1 } else { bins >= 2 });
     assert!(workers > 0 && (2..=u32::MAX as usize).contains(&groups));
 
@@ -61,21 +64,25 @@ fn main() {
     let (confirmation, counts, rows, refs, gains, pilot) = if mode != "fixed" {
         let goal = Precision {
             // Compare nominal allocation with a stricter planning target.
-            target_se_pp: if mode == "buffered" { 0.065 } else { 0.08 },
+            target_se_pp: if mode == "adaptive" { 0.08 } else { 0.065 },
             min_batches: 128,
             max_batches: 4096,
         };
-        let r =
-            Horizon::compare_adaptive(&models, DURATION_US, seed, groups, goal, workers).unwrap();
-        assert_eq!(
-            r.met,
-            r.gains
-                .iter()
-                .all(|g| g.standard_error_pp <= goal.target_se_pp)
-        );
+        let r = if mode == "checked" {
+            Horizon::compare_checked(&models, DURATION_US, seed, groups, goal, 0.08, workers)
+        } else {
+            Horizon::compare_adaptive(&models, DURATION_US, seed, groups, goal, workers)
+        }
+        .unwrap();
+        let target = if mode == "checked" {
+            0.08
+        } else {
+            goal.target_se_pp
+        };
+        assert_eq!(r.met, r.gains.iter().all(|g| g.standard_error_pp <= target));
         assert_eq!(r.pilot_gains.len(), OMIT.len() - 1);
         (
-            r.seed,
+            r.seeds,
             r.counts,
             r.estimates,
             r.references,
@@ -85,7 +92,14 @@ fn main() {
     } else {
         let (rows, gains) = Horizon::compare(&models, DURATION_US, seed, groups, workers).unwrap();
         let refs = vec![rows[0].dps; OMIT.len() - 1];
-        (seed, vec![groups; OMIT.len()], rows, refs, gains, None)
+        (
+            vec![seed; OMIT.len()],
+            vec![groups; OMIT.len()],
+            rows,
+            refs,
+            gains,
+            None,
+        )
     };
     assert_eq!(
         (counts.len(), rows.len(), refs.len(), gains.len()),
@@ -98,6 +112,7 @@ fn main() {
         let rank = standings.iter().position(|v| v.index == i).unwrap() + 1;
         let standing = standings[rank - 1];
         let count = counts[i];
+        let confirmation = confirmation[i];
         // A shorter confirmation uses only the matching baseline prefix.
         let (reference, gain, se) = if i == 0 {
             (r.dps, 0., 0.)

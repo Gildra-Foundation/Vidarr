@@ -14,7 +14,7 @@ from measure_fury_storm_wounds import following_seed
 FIELDS = "omit,bins,mode,seed,groups,confirmation_seed,count,dps,se,reference_dps,gain_pct,gain_se_pp,pilot_se_pp,work,paired_dps,rank,contender"
 META = ["series", "repeat", "workers", *PARAMS, "sha256"]
 OMIT = (0, 136735, 112279, 112268, 136069, 117404)
-TARGET = {"adaptive": 0.08, "buffered": 0.065}
+TARGET = {"adaptive": 0.08, "buffered": 0.065, "checked": 0.065}
 
 
 def schedule(charge):
@@ -22,7 +22,9 @@ def schedule(charge):
     # A rotation of the execution order, with a different seed per repeat.
     for i, seed in enumerate((511307, 616393, 717427, 818471, 919511)):
         modes = ["fast", "adaptive", "buffered", "fixed"]
-        for name in modes[i % 4 :] + modes[: i % 4]:
+        if charge:
+            modes.append("checked")
+        for name in modes[i % len(modes) :] + modes[: i % len(modes)]:
             n = {"fast": 512, "fixed": 4096}.get(name, 128)
             yield name, i, 4, bins, seed, n, name if name in TARGET else "fixed"
     yield "serial", 0, 1, bins, 511307, 128, "buffered"
@@ -59,6 +61,11 @@ def check(folder, charge):
     costs = read(folder / "precision-times.csv", META)
     require(len(predictions) == 6 * len(costs), "size")
     cases = {}
+    prior = {
+        (r["repeat"], int(r["omit"])): r
+        for r in predictions
+        if r["series"] == "buffered"
+    }
     for j, (timing, params) in enumerate(zip(costs, schedule(charge), strict=True)):
         name, i, w, bins, seed, n, mode = params
         rows = predictions[6 * j : 6 * j + 6]
@@ -77,11 +84,30 @@ def check(folder, charge):
         require(sha256(raw.encode()).hexdigest() == timing["sha256"], key)
         confirm = seed if mode == "fixed" else following_seed(seed, n)
         count = int(rows[0]["count"])
-        require(count == max(int(r["count"]) for r in rows[1:]), key)
+        if mode != "checked":
+            require(count == max(int(r["count"]) for r in rows[1:]), key)
         for r, omit in zip(rows, OMIT, strict=True):
+            retry = False
+            if mode == "checked":
+                before = prior[str(i), omit]
+                old = int(before["count"])
+                prior_se = float(before["gain_se_pp"])
+                retry = prior_se > 0.08 and old < 4096
+                if retry:
+                    step = prior_se / TARGET[mode]
+                    require(
+                        int(r["count"]) == max(128, min(4096, ceil(old * step * step))),
+                        key,
+                    )
+                    require(r["pilot_se_pp"] == before["pilot_se_pp"], key)
+                else:
+                    require(
+                        all(r[k] == before[k] for k in columns[:14] if k != "mode"), key
+                    )
+            actual_seed = following_seed(confirm, 4096) if retry else confirm
             require(
                 tuple(r.values())[:8]
-                == tuple(map(str, (name, i, omit, bins, mode, seed, n, confirm))),
+                == tuple(map(str, (name, i, omit, bins, mode, seed, n, actual_seed))),
                 key,
             )
             p = r["pilot_se_pp"]
@@ -89,6 +115,8 @@ def check(folder, charge):
             size = int(r["count"])
             if mode == "fixed":
                 require(size == n, key)
+            elif retry:
+                require(isfinite(float(p)), key)
             elif omit:
                 f = float(p) / TARGET[mode]
                 require(
@@ -103,7 +131,7 @@ def check(folder, charge):
             require(all(isfinite(v) for v in (dps, se, base, gain, err)), key)
             require(min(dps, base, se) > 0 and err >= 0 and int(r["work"]) >= size, key)
             require(isclose(gain, 100 * (dps / base - 1), abs_tol=1e-8), key)
-            if size == count:
+            if size == count and not retry:
                 require(base == float(rows[0]["dps"]), key)
             if not omit:
                 require(gain == err == 0, key)
