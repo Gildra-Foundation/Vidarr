@@ -178,15 +178,7 @@ mod tests {
     }
 
     #[test]
-    fn variable_clock_accepts_all_haste_ranks_and_cold_steel() {
-        assert_eq!(
-            blocked_ranks(true),
-            [
-                (112205, 1, 117402),
-                (112285, 1, 117402),
-                (117382, 1, 117402),
-                (118833, 1, 118833),
-            ]
-        );
+    fn variable_clock_accepts_every_individual_rank_in_the_inventory() {
+        assert!(blocked_ranks(true).is_empty());
     }
 }
