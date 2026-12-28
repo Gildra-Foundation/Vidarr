@@ -97,10 +97,40 @@ impl Weapon {
     }
 }
 
+// Store only the probabilities. The gains and their order are identical
+// for all one-pair cases, including zero-probability misses.
+#[derive(Default)]
+struct ShortGcd {
+    micros: u64,
+    probabilities: [[f64; 4]; 2],
+    damage: [f64; 2],
+}
+
+enum Joint {
+    Pair(std::array::IntoIter<(Rage, f64), 4>),
+    Multiple(std::vec::IntoIter<(Rage, f64)>),
+    Binned(std::vec::IntoIter<(Rage, f64, u8)>),
+}
+
+impl Iterator for Joint {
+    type Item = (Rage, f64, u8);
+
+    #[inline]
+    fn next(&mut self) -> Option<Self::Item> {
+        let (gain, probability) = match self {
+            Self::Pair(it) => it.next()?,
+            Self::Multiple(it) => it.next()?,
+            Self::Binned(it) => return it.next(),
+        };
+        Some((gain, probability, 0))
+    }
+}
+
 pub(super) struct WeaponWindow {
     hands: [Weapon; 2],
     damage_rate: [f64; 2],
     gains: [Rage; 4],
+    gcd: ShortGcd,
 }
 
 impl WeaponWindow {
@@ -109,6 +139,7 @@ impl WeaponWindow {
         let off = Weapon::new(normal.off, active.off)?;
         Ok(Self {
             hands: [main, off],
+            gcd: ShortGcd::default(),
             damage_rate: [normal.dps(), active.dps()],
             gains: [
                 Rage::default(),
@@ -117,6 +148,25 @@ impl WeaponWindow {
                 Rage::from_points(main.gain + off.gain)?,
             ],
         })
+    }
+
+    /// Two frequent uniform-phase rows have no internal Enrage boundary.
+    /// Resolve them once per stat window using exactly the ordinary law.
+    pub(super) fn with_gcd(mut self, micros: u64) -> Self {
+        let seconds = micros as f64 / 1e6;
+        self.gcd = if self.hands[0].period == self.hands[1].period
+            && seconds <= self.hands[0].period
+        {
+            let active = [0., seconds];
+            ShortGcd {
+                micros,
+                probabilities: active.map(|up| self.single_probabilities(seconds, up)),
+                damage: active.map(|up| self.mean_damage(seconds, up)),
+            }
+        } else {
+            ShortGcd::default()
+        };
+        self
     }
 
     /// Expected damage of both hands on [from, to), in microseconds from
@@ -163,9 +213,13 @@ impl WeaponWindow {
         Ok(damage)
     }
 
-    /// Use the allocation-free four-outcome law whenever neither hand
-    /// can swing twice. Longer gaps use a mixture over the phase ranges.
-    pub(super) fn terms(
+    fn mean_damage(&self, seconds: f64, enraged: f64) -> f64 {
+        self.damage_rate[0] * (seconds - enraged) + self.damage_rate[1] * enraged
+    }
+
+    // Uncached uniform-phase reference, including sub-microsecond periods.
+    #[cfg(test)]
+    fn terms(
         &self,
         seconds: f64,
         enraged: f64,
@@ -173,8 +227,7 @@ impl WeaponWindow {
         if !seconds.is_finite() || seconds <= 0. || !(0. ..=seconds).contains(&enraged) {
             return Err(Error::Stats);
         }
-        let plain = seconds - enraged;
-        let damage = self.damage_rate[0] * plain + self.damage_rate[1] * enraged;
+        let damage = self.mean_damage(seconds, enraged);
         let (short, long) = if self.hands.iter().all(|h| seconds <= h.period) {
             (Some(self.single(seconds, enraged)), Vec::new())
         } else {
@@ -198,14 +251,25 @@ impl WeaponWindow {
         if phase >= bins || micros == 0 || enraged > micros {
             return Err(Error::Stats);
         }
-        let mut marginal = None;
+        if bins == 1 {
+            if micros == self.gcd.micros && (enraged == 0 || enraged == micros) {
+                let i = usize::from(enraged != 0);
+                let law = self.pair(self.gcd.probabilities[i]);
+                return Ok((self.gcd.damage[i], Joint::Pair(law.into_iter())));
+            }
+            let seconds = micros as f64 / 1e6;
+            let active = enraged as f64 / 1e6;
+            let damage = self.mean_damage(seconds, active);
+            let law = if self.hands.iter().all(|h| seconds <= h.period) {
+                Joint::Pair(self.single(seconds, active).into_iter())
+            } else {
+                Joint::Multiple(self.multiple(seconds, active)?.into_iter())
+            };
+            return Ok((damage, law));
+        }
         let mut joint = Vec::new();
         let mut damage = 0.;
-        if bins == 1 {
-            let (mean, law) = self.terms(micros as f64 / 1e6, enraged as f64 / 1e6)?;
-            marginal = Some(law);
-            damage = mean;
-        } else {
+        {
             let [main, off] = self.hands;
             if main.period != off.period {
                 return Err(Error::Stats);
@@ -263,14 +327,7 @@ impl WeaponWindow {
                 }
             }
         }
-        Ok((
-            damage,
-            marginal
-                .into_iter()
-                .flatten()
-                .map(|(r, p)| (r, p, 0))
-                .chain(joint),
-        ))
+        Ok((damage, Joint::Binned(joint.into_iter())))
     }
 
     /// Integrate one synchronized pair of hands across a change in damage
@@ -309,7 +366,7 @@ impl WeaponWindow {
         }
         micros.checked_mul(bins).ok_or(Error::Overflow)?;
         // As in joint(), bins > 1 use integer microsecond translations.
-        // The one-bin marginal uses the unrounded period from terms().
+        // The one-bin marginal uses the unrounded period.
         let width = if bins == 1 { 1. } else { ticks as f64 };
         let boundary = |us: u64| {
             if bins == 1 {
@@ -398,10 +455,17 @@ impl WeaponWindow {
     }
 
     fn single(&self, seconds: f64, enraged: f64) -> [(Rage, f64); 4] {
+        self.pair(self.single_probabilities(seconds, enraged))
+    }
+
+    fn pair(&self, p: [f64; 4]) -> [(Rage, f64); 4] {
+        std::array::from_fn(|i| (self.gains[i], p[i]))
+    }
+
+    fn single_probabilities(&self, seconds: f64, enraged: f64) -> [f64; 4] {
         let plain = seconds - enraged;
-        let [m, o] = self.hands.map(|h| h.chance(plain, enraged));
         let [main, off] = self.hands;
-        let p = if main.period == off.period {
+        if main.period == off.period {
             let pair = |k: usize| {
                 let (a, b) = (main.hit[k], off.hit[k]);
                 [(1. - a) * (1. - b), a * (1. - b), (1. - a) * b, a * b]
@@ -411,9 +475,9 @@ impl WeaponWindow {
             p[0] += 1. - seconds / main.period;
             p
         } else {
+            let [m, o] = self.hands.map(|h| h.chance(plain, enraged));
             [(1. - m) * (1. - o), m * (1. - o), (1. - m) * o, m * o]
-        };
-        std::array::from_fn(|i| (self.gains[i], p[i]))
+        }
     }
 
     fn multiple(&self, seconds: f64, enraged: f64) -> Result<Vec<(Rage, f64)>, Error> {
@@ -524,6 +588,7 @@ mod tests {
             gain,
         };
         let w = WeaponWindow {
+            gcd: ShortGcd::default(),
             hands: [hand(10.), hand(1.)],
             damage_rate: [1., 2.],
             gains: [0., 10., 1., 11.].map(|r| Rage::from_points(r).unwrap()),
@@ -605,10 +670,50 @@ mod phase_tests {
             gain: 4.,
         };
         WeaponWindow {
+            gcd: ShortGcd::default(),
             hands: [w, Weapon { gain: 2., ..w }],
             damage_rate: [10., 15.],
             gains: [0., 4., 2., 6.].map(|r| Rage::from_points(r).unwrap()),
         }
+    }
+
+    #[test]
+    fn prepared_gcd_preserves_damage_probability_bits_and_hand_order() {
+        fn same(w: &WeaponWindow, micros: u64, active: u64) {
+            let (expected, law) = w.terms(micros as f64 / 1e6, active as f64 / 1e6).unwrap();
+            let (actual, joint) = w.joint(micros, active, 0, 1).unwrap();
+            assert_eq!(actual.to_bits(), expected.to_bits());
+            assert!(joint
+                .map(|(r, p, phase)| (r, p.to_bits(), phase))
+                .eq(law.map(|(r, p)| (r, p.to_bits(), 0))));
+        }
+        for gcd in [1_184_919, 1_222_222, 3_600_000] {
+            let w = synced().with_gcd(gcd);
+            assert_eq!(w.gcd.micros, gcd);
+            for active in [0, 1, gcd / 2, gcd - 1, gcd] {
+                same(&w, gcd, active);
+            }
+            same(&w, 2 * gcd, 0);
+            same(&w, gcd / 3, gcd / 3);
+            assert!(w.joint(gcd, gcd + 1, 0, 1).is_err());
+            assert!(w.joint(gcd, 0, 1, 1).is_err());
+            for phase in 0..2 {
+                let a = synced();
+                let (d, law) = a.joint(gcd, gcd, phase, 2).unwrap();
+                let (actual, binned) = w.joint(gcd, gcd, phase, 2).unwrap();
+                assert_eq!(d.to_bits(), actual.to_bits());
+                assert!(law.eq(binned));
+            }
+        }
+
+        let mut uneven = synced();
+        uneven.hands[1].period = 2.6;
+        let uneven = uneven.with_gcd(1_500_000);
+        assert_eq!(uneven.gcd.micros, 0);
+        same(&uneven, 1_500_000, 1_500_000);
+        let long = synced().with_gcd(3_600_001);
+        assert_eq!(long.gcd.micros, 0);
+        same(&long, 3_600_001, 0);
     }
 
     #[test]
@@ -704,6 +809,7 @@ mod phase_tests {
     #[test]
     fn split_crosses_both_boundaries_in_short_and_long_windows() {
         let window = |gain, damage_rate| WeaponWindow {
+            gcd: ShortGcd::default(),
             hands: [
                 Weapon {
                     period: 2.,

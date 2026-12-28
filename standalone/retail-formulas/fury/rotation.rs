@@ -1381,7 +1381,7 @@ impl Fury {
                     },
                 )
             };
-            let autos = WeaponWindow::new(hands(false)?, hands(true)?)?;
+            let autos = WeaponWindow::new(hands(false)?, hands(true)?)?.with_gcd(strikes.gcd_us);
             let rampage = self.rampage_terms(
                 &stats,
                 dps,
