@@ -190,15 +190,15 @@ impl SuddenDeath {
 }
 
 /// The stationary age and gap use unhasted milliseconds. On a finite
-/// Thane horizon these same two fields hold the exact pull clocks below.
+/// horizon these same two fields hold the exact pull clocks below.
 #[derive(Hash, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
 pub(super) struct Age {
     pub stacks: u8,
     age: u16,
     gap: u16,
-    /// Zero for ordinary renewal. Imminent Demise uses values >= 2
-    /// (twice the elapsed GCDs, plus one for the delayed Rampage hit).
-    /// The unused value 1 tags a finite Thane clock without growing Age.
+    /// Zero for stationary renewal, PULL for finite renewal. Imminent
+    /// Demise stores twice the elapsed GCDs plus one for the delayed
+    /// Rampage hit, tagged with PULL_EXTERNAL on a finite horizon.
     external: u8,
 }
 
@@ -208,6 +208,7 @@ pub(super) struct Age {
 // One u16 holds 12 bits of ordinary steps and 4 of current gap (<=14).
 // The other holds 9 bits of capped gaps and 7 of aura age (12 s <=48).
 const PULL: u8 = 1;
+const PULL_EXTERNAL: u8 = 128;
 const OLD: u16 = 127;
 #[derive(Default, Clone, Copy)]
 struct PullClock {
@@ -325,6 +326,13 @@ impl SuddenDeath {
 }
 
 impl Renewal {
+    fn is_pull(self, s: Age) -> bool {
+        // At 1500 unhasted ms per GCD, the u16 stationary lifetime
+        // spans at most 44 GCDs plus one for the delayed grant. Smaller
+        // stationary grids can use the high bit for ordinary expiry.
+        s.external == PULL || (self.gcd == 1500 && s.external >= PULL_EXTERNAL)
+    }
+
     /// At the pull no proc has occurred, so the ICD is ready but the
     /// RPPM gap is zero. Only eligible attempts later than t=0 count.
     pub(super) fn pull(&self) -> Age {
@@ -348,6 +356,15 @@ impl Renewal {
         {
             return Err(Error::Stats);
         }
+        let external = if s.external == PULL {
+            None
+        } else {
+            let remaining = self.remaining_us(s);
+            if delta != self.gcd || s.external < PULL_EXTERNAL + 2 || remaining == 0 {
+                return Err(Error::Stats);
+            }
+            Some(remaining * 3)
+        };
         let dt = u16::try_from(delta / 500).map_err(|_| Error::Stats)?;
         let limit = u64::from(GAP) * 3000;
         let mut clock = PullClock::from_age(s);
@@ -375,10 +392,11 @@ impl Renewal {
         } else {
             0.
         };
+        let lifetime = u64::from(self.law.duration_ms) * 3000;
+        let incoming = external.unwrap_or(lifetime.saturating_sub(age));
         let term = |proc: bool, probability: f64| {
             let mut next = if proc { PullClock::default() } else { clock };
-            let lifetime = u64::from(self.law.duration_ms) * 3000;
-            let remaining = lifetime.saturating_sub(u64::from(next.age) * unit);
+            let remaining = if proc { lifetime } else { incoming };
             let mut stacks = (s.stacks + u8::from(proc)).min(self.law.max_stacks);
             let consumed = action == Some(Action::Execute) && stacks != 0;
             stacks -= u8::from(consumed);
@@ -393,13 +411,17 @@ impl Renewal {
             }
             next.age = next.age.saturating_add(dt).min(OLD);
             next.gap = next.gap.saturating_add(dt).min(limit.div_ceil(unit) as u16);
+            let mut next = next.pack(stacks);
+            if external.is_some() && !proc && stacks > 0 {
+                next.external = s.external + 2;
+            }
             Branch {
                 probability,
                 proc,
                 attempt,
                 consumed,
                 active_seconds: active as f64 / 3e6,
-                next: next.pack(stacks),
+                next,
             }
         };
         Ok([term(false, 1. - chance), term(chance > 0., chance)])
@@ -416,12 +438,21 @@ impl Renewal {
         if s.external == 0 {
             return duration.saturating_sub((f64::from(s.age) * self.us_per_unit).round() as u64);
         }
-        let delay = if s.external & 1 == 0 {
+        if s.external == PULL {
+            let age = u64::from(PullClock::from_age(s).age) * self.gcd_us;
+            return duration.saturating_sub(age / 3);
+        }
+        let external = if self.is_pull(s) {
+            s.external & !PULL_EXTERNAL
+        } else {
+            s.external
+        };
+        let delay = if external & 1 == 0 {
             0
         } else {
             self.rampage_us
         };
-        (duration + delay).saturating_sub(u64::from(s.external >> 1) * self.gcd_us)
+        (duration + delay).saturating_sub(u64::from(external >> 1) * self.gcd_us)
     }
 
     /// Conditional on the caller's Imminent Demise counter reaching its
@@ -443,8 +474,7 @@ impl Renewal {
             _ => return Err(Error::Entry),
         };
         let duration = u64::from(self.law.duration_ms) * 1000;
-        if s.external == PULL
-            || delta != self.gcd
+        if delta != self.gcd
             || delay_us != offset
             || delay_us > self.gcd_us
             || (duration + delay_us).div_ceil(self.gcd_us) > 127
@@ -471,12 +501,20 @@ impl Renewal {
                 0
             };
             b.active_seconds = (remaining.min(delay_us) + active) as f64 / 1e6;
-            b.next.external =
-                if b.next.stacks == 0 || (delay_us == 0 && Ms::from(b.next.age) == delta) {
-                    0
+            let expiry = 2 + u8::from(delay_us > 0);
+            b.next.external = if self.is_pull(s) {
+                // A simultaneous natural grant already carries the same
+                // expiry. Otherwise keep a separate clock even at cap.
+                if b.next.stacks == 0 || (delay_us == 0 && b.proc) {
+                    PULL
                 } else {
-                    2 + u8::from(delay_us > 0)
-                };
+                    PULL_EXTERNAL | expiry
+                }
+            } else if b.next.stacks == 0 || (delay_us == 0 && Ms::from(b.next.age) == delta) {
+                0
+            } else {
+                expiry
+            };
         }
         Ok(branches)
     }
@@ -487,7 +525,7 @@ impl Renewal {
         action: Option<Action>,
         delta: Ms,
     ) -> Result<[Branch; 2], Error> {
-        if s.external == PULL {
+        if self.is_pull(s) {
             return self.pull_row(s, action, delta);
         }
         let dt = u16::try_from(delta).map_err(|_| Error::Stats)?;
@@ -590,8 +628,116 @@ mod tests {
         assert!(proc.attempt && proc.proc && proc.consumed);
         assert_eq!(proc.next.stacks, 1);
         assert!((proc.probability - 3.5 * law.law.rppm / 60.).abs() < 1e-14);
-        assert!(law.with_demise(law.pull(), action, 1500, 0).is_err());
+        assert!(matches!(
+            law.with_demise(law.pull(), action, 1500, 0),
+            Err(Error::Entry)
+        ));
         assert!(law.row(law.pull(), action, 501).is_err());
+    }
+
+    #[test]
+    fn pull_demise_preserves_the_full_natural_attempt_history() {
+        let law = demise(1_281_011);
+        let mut natural = law.pull();
+        let mut joint = law.pull();
+        let mut protected = false;
+        // Keep the same outcomes through a drought and an eventual
+        // success. Interleave capped and short gaps plus grants on ICD.
+        for i in 0..70 {
+            let grant = i % 3 == 0;
+            let action = if grant || i % 8 < 4 {
+                Some(Action::Bloodthirst)
+            } else {
+                None
+            };
+            let base = law.row(natural, action, 1500).unwrap();
+            let added = if grant {
+                law.with_demise(joint, action, 1500, 0).unwrap()
+            } else {
+                law.row(joint, action, 1500).unwrap()
+            };
+            for (a, b) in base.into_iter().zip(added) {
+                assert_eq!((a.attempt, a.proc), (b.attempt, b.proc));
+                assert_eq!(a.probability, b.probability);
+                assert_eq!((a.next.age, a.next.gap), (b.next.age, b.next.gap));
+                if grant {
+                    assert_eq!(law.remaining_us(b.next), 12_000_000 - law.gcd_us);
+                }
+            }
+            if i == 0 {
+                assert!(!added[0].attempt);
+                assert_eq!(added[0].next.stacks, 1);
+            }
+            if i == 1 {
+                assert!(added[0].attempt);
+                assert_eq!(added[1].next.stacks, 2);
+                assert_eq!(added[1].next.external, PULL);
+            }
+            if i == 66 {
+                assert!(!added[0].attempt);
+            }
+            protected |= added[1].probability > 3.5 * law.law.rppm / 60.;
+            let select = usize::from(i == 65);
+            assert!(added[select].probability > 0.);
+            natural = base[select].next;
+            joint = added[select].next;
+        }
+        assert!(protected);
+    }
+
+    #[test]
+    fn pull_execute_spends_one_stack_after_both_grants() {
+        let law = demise(1_500_000);
+        let execute = Some(Action::Execute);
+        let [first, _] = law.with_demise(law.pull(), execute, 1500, 0).unwrap();
+        assert!(first.consumed && !first.attempt);
+        assert_eq!((first.next.stacks, first.active_seconds), (0, 0.));
+        let [miss, both] = law.with_demise(first.next, execute, 1500, 0).unwrap();
+        assert!(miss.attempt && miss.consumed && both.proc && both.consumed);
+        assert_eq!((miss.next.stacks, both.next.stacks), (0, 1));
+        assert_eq!(law.remaining_us(both.next), 10_500_000);
+        let [locked, _] = law.with_demise(both.next, execute, 1500, 0).unwrap();
+        assert!(locked.consumed && !locked.attempt);
+        assert_eq!(locked.next.stacks, 1);
+        assert_eq!(law.remaining_us(locked.next), 10_500_000);
+        let [miss, hit] = law.with_demise(locked.next, execute, 1500, 0).unwrap();
+        assert!(miss.attempt && hit.proc);
+        assert_eq!((miss.next.stacks, hit.next.stacks), (1, 1));
+        assert_eq!(law.remaining_us(hit.next), 10_500_000);
+    }
+
+    #[test]
+    fn pull_rampage_checks_shared_expiry_before_the_delayed_hit() {
+        let action = Some(Action::Rampage);
+        for gcd in [1_499_999, 1_500_000, 1_500_001] {
+            let law = demise(gcd);
+            let delay = law.rampage_us;
+            let [first, _] = law.with_demise(law.pull(), action, 1500, delay).unwrap();
+            assert_eq!(first.active_seconds, (gcd - delay) as f64 / 1e6);
+            let mut s = first.next;
+            for _ in 1..8 {
+                s = law.row(s, None, 1500).unwrap()[0].next;
+            }
+            let remaining = 12_000_000 + delay - 8 * gcd;
+            assert_eq!(law.remaining_us(s), remaining);
+            assert!(law.row(s, action, 500).is_err());
+            let [expired, natural] = law.row(s, action, 1500).unwrap();
+            assert_eq!(expired.active_seconds, remaining as f64 / 1e6);
+            assert_eq!((expired.next.stacks, expired.next.external), (0, PULL));
+            assert_eq!(law.remaining_us(natural.next), 12_000_000 - gcd);
+            let [refresh, both] = law.with_demise(s, action, 1500, delay).unwrap();
+            assert_eq!(refresh.next.stacks, 1 + u8::from(remaining > delay));
+            assert_eq!(
+                refresh.active_seconds,
+                (remaining.min(delay) + gcd - delay) as f64 / 1e6
+            );
+            assert!(both.proc);
+            assert_eq!(both.next.stacks, 2);
+            assert_eq!(both.active_seconds, gcd as f64 / 1e6);
+            for branch in [refresh, both] {
+                assert_eq!(law.remaining_us(branch.next), 12_000_000 + delay - gcd);
+            }
+        }
     }
 
     #[test]
