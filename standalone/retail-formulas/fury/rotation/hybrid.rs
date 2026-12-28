@@ -151,7 +151,9 @@ impl Groups {
     }
 }
 
-struct Storm {
+/// A validated, immutable Mountain Thane phase. Reuse it across
+/// independent batches and repeated estimates at different budgets.
+pub struct Storm {
     down: Model,
     up: Model,
     period: u64,
@@ -195,9 +197,9 @@ impl Storm {
         Ok((next, expected, ticks, model.elapsed(delta) as f64 / 1e6))
     }
 
-    fn run(&self, budget: Budget) -> Result<Estimate, Failure> {
+    fn validate(&self, budget: Budget) -> Result<(), Failure> {
         let Budget {
-            seed,
+            seed: _,
             batches,
             warmup,
             cycles,
@@ -214,31 +216,79 @@ impl Storm {
         {
             return Err(Error::Stats.into());
         }
-        let mut groups = Groups::default();
+        Ok(())
+    }
+
+    fn batch(&self, budget: Budget, batch: usize) -> Result<(Values, f64, u64), Failure> {
+        let Budget {
+            seed,
+            warmup,
+            cycles,
+            ..
+        } = budget;
+        let rounds = warmup + cycles;
         let mut steps = 0u64;
-        for batch in 0..batches {
-            let mut rng = Stream::new(seed, batch);
-            let mut state = State::default();
-            let mut total = [0.; OUTPUTS];
-            let mut time = 0.;
-            for period in 0..rounds {
-                state = self.activate(state)?;
-                let mut degree = 0;
-                while degree < self.period {
-                    let (next, expected, ticks, seconds) = self.draw(state, rng.uniform())?;
-                    if period >= warmup {
-                        for (s, x) in total.iter_mut().zip(expected) {
-                            *s += x;
-                        }
-                        time += seconds;
+        let mut rng = Stream::new(seed, batch);
+        let mut state = State::default();
+        let mut total = [0.; OUTPUTS];
+        let mut time = 0.;
+        for period in 0..rounds {
+            state = self.activate(state)?;
+            let mut degree = 0;
+            while degree < self.period {
+                let (next, expected, ticks, seconds) = self.draw(state, rng.uniform())?;
+                if period >= warmup {
+                    for (s, x) in total.iter_mut().zip(expected) {
+                        *s += x;
                     }
-                    state = next;
-                    degree += ticks;
-                    steps += 1;
+                    time += seconds;
                 }
+                state = next;
+                degree += ticks;
+                steps += 1;
             }
-            groups.add(total, time);
         }
+        Ok((total, time, steps))
+    }
+
+    /// The caller sets one thread limit for all candidates. Group IDs
+    /// determine the streams, independently of the scheduling order.
+    pub fn estimate_many(
+        models: &[Self],
+        budget: Budget,
+        workers: usize,
+    ) -> Result<Vec<Estimate>, Failure> {
+        let workers = std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?;
+        for model in models {
+            model.validate(budget)?;
+        }
+        let count = models
+            .len()
+            .checked_mul(budget.batches)
+            .ok_or(Error::Overflow)?;
+        let mut totals: Vec<_> = models.iter().map(|_| (Groups::default(), 0u64)).collect();
+        markov::parallel::ordered(
+            count,
+            workers,
+            |i| models[i % models.len()].batch(budget, i / models.len()),
+            |i, (total, time, steps)| {
+                let (groups, sum) = &mut totals[i % models.len()];
+                groups.add(total, time);
+                *sum += steps;
+            },
+        )?;
+        totals
+            .into_iter()
+            .map(|(groups, steps)| Self::finish(groups, steps))
+            .collect()
+    }
+
+    pub fn estimate(&self, budget: Budget, workers: usize) -> Result<Estimate, Failure> {
+        let mut estimates = Self::estimate_many(std::slice::from_ref(self), budget, workers)?;
+        Ok(estimates.pop().expect("single model"))
+    }
+
+    fn finish(groups: Groups, steps: u64) -> Result<Estimate, Failure> {
         let (mean, standard_error) = groups.rates()?;
         let [dps, lightning_dps, avatar_uptime, power_procs_per_second, storm_procs_per_second, generated, refunded, spent, wasted] =
             mean;
@@ -275,6 +325,20 @@ impl Fury {
         resolution: impl Into<Resolution>,
         budget: Budget,
     ) -> Result<Estimate, Failure> {
+        self.prepare_hybrid_storm(race, items, full_plate, weapons, target, resolution)?
+            .estimate(budget, 1)
+    }
+
+    /// Compile the shared terms once before distributing independent work.
+    pub fn prepare_hybrid_storm(
+        &self,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        weapons: [&Weapon; 2],
+        target: Target,
+        resolution: impl Into<Resolution>,
+    ) -> Result<Storm, Failure> {
         let prepare = self.model_factory(
             Branch::Thane,
             race,
@@ -324,7 +388,7 @@ impl Fury {
         {
             return Err(Error::Entry.into());
         }
-        Storm {
+        Ok(Storm {
             down,
             up,
             period: (3000 * cast.cooldown_ms).div_ceil(unit),
@@ -333,8 +397,7 @@ impl Fury {
                 .map_err(|_| Error::Overflow)?,
             trigger: 1000 * cast.storm_duration_ms,
             charges: cast.storm_charges,
-        }
-        .run(budget)
+        })
     }
 }
 

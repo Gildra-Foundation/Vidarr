@@ -1,12 +1,13 @@
 //! Eight fixed Thane controls. No file input or simulator dependency.
 //! Arguments: workers, seed, batches, discarded renewals, measured renewals.
+//! Append --case=0 through --case=7 to benchmark a single variant.
 use retail_formulas::{
     armor::Armor,
     fury::{
         analytical::Failure,
         equipped::ItemStats,
         rotation::{
-            hybrid::{Budget, Estimate},
+            hybrid::{Budget, Estimate, Storm},
             Grid, Target,
         },
         Fury,
@@ -14,13 +15,7 @@ use retail_formulas::{
     stock::Weapon,
 };
 
-fn estimate(
-    high: bool,
-    health: u8,
-    power: bool,
-    budget: Budget,
-    extra: &[(u32, u8)],
-) -> Result<Estimate, Failure> {
+fn prepare(high: bool, health: u8, power: bool, extra: &[(u32, u8)]) -> Result<Storm, Failure> {
     let mut entries = vec![
         (112182, 1),
         (112216, 1),
@@ -78,23 +73,21 @@ fn estimate(
         armor: Armor::RAID_90,
         health_pct: f64::from(health),
     };
-    Fury::new(&entries)?.hybrid_storm(
+    Fury::new(&entries)?.prepare_hybrid_storm(
         race,
         &[gear],
         false,
         [&main, &off],
         target,
         Grid::Five,
-        budget,
     )
 }
 
-fn candidate(i: usize, budget: Budget) -> String {
+fn row(i: usize, r: Estimate, budget: Budget) -> String {
     let health = if i < 4 { 100 } else { 15 };
     let high = i & 2 != 0;
     let profile = if high { "high" } else { "low" };
     let power = i & 1;
-    let r = estimate(high, health, power != 0, budget, &[]).unwrap();
     let Budget {
         seed,
         batches,
@@ -108,28 +101,14 @@ fn candidate(i: usize, budget: Budget) -> String {
     )
 }
 
-fn run(workers: usize, budget: Budget) -> Vec<String> {
-    // Interleave independent candidates. Each one reduces its own batches
-    // in canonical order, including when the worker count changes.
-    let mut output = vec![String::new(); 8];
-    std::thread::scope(|scope| {
-        let jobs: Vec<_> = (0..workers)
-            .map(|worker| {
-                scope.spawn(move || {
-                    (worker..8)
-                        .step_by(workers)
-                        .map(|i| (i, candidate(i, budget)))
-                        .collect::<Vec<_>>()
-                })
-            })
-            .collect();
-        for job in jobs {
-            for (i, row) in job.join().unwrap() {
-                output[i] = row;
-            }
-        }
-    });
-    output
+fn run(workers: usize, budget: Budget, case: Option<usize>) -> Vec<String> {
+    let ids = case.map_or(0..8, |i| i..i + 1);
+    let models: Vec<_> = ids
+        .clone()
+        .map(|i| prepare(i & 2 != 0, if i < 4 { 100 } else { 15 }, i & 1 != 0, &[]).unwrap())
+        .collect();
+    let estimates = Storm::estimate_many(&models, budget, workers).unwrap();
+    ids.zip(estimates).map(|(i, r)| row(i, r, budget)).collect()
 }
 
 fn main() {
@@ -142,11 +121,17 @@ fn main() {
         warmup: param("4").parse().unwrap(),
         cycles: param("64").parse().unwrap(),
     };
+    let case = args.next().map(|arg| {
+        arg.strip_prefix("--case=")
+            .expect("expected --case=N")
+            .parse::<usize>()
+            .unwrap()
+    });
     assert!(
-        args.next().is_none() && (1..=8).contains(&workers),
-        "usage: fury_hybrid [workers seed batches warmup cycles]"
+        args.next().is_none() && (1..=8).contains(&workers) && case.is_none_or(|i| i < 8),
+        "usage: fury_hybrid [workers seed batches warmup cycles [--case=0..7]]"
     );
-    let output = run(workers, budget);
+    let output = run(workers, budget, case);
     println!("health,profile,power,seed,batches,warmup,cycles,dps,se,lightning_dps,avatar_uptime,power_procs_per_s,storm_procs_per_s,generated,refunded,spent,wasted,steps");
     for row in output {
         println!("{row}");
@@ -163,10 +148,25 @@ mod tests {
         cycles: 1,
     };
 
+    fn estimate(
+        high: bool,
+        health: u8,
+        power: bool,
+        budget: Budget,
+        extra: &[(u32, u8)],
+    ) -> Result<Estimate, Failure> {
+        prepare(high, health, power, extra)?.estimate(budget, 1)
+    }
+
     #[test]
     fn workers_change_neither_the_results_nor_their_order() {
-        let rows = run(1, TINY);
-        assert_eq!(rows, run(4, TINY));
+        let rows = run(1, TINY, None);
+        assert_eq!(rows, run(4, TINY, None));
+        assert_eq!(rows[5..6], run(8, TINY, Some(5)));
+        let model = prepare(false, 15, true, &[]).unwrap();
+        assert_eq!(rows[5], row(5, model.estimate(TINY, 2).unwrap(), TINY));
+        assert!(model.estimate(TINY, 0).is_err());
+        assert!(Storm::estimate_many(&[], TINY, 4).unwrap().is_empty());
         assert_ne!(
             estimate(false, 100, true, TINY, &[]).unwrap().dps,
             estimate(false, 100, true, Budget { seed: 2, ..TINY }, &[])
