@@ -72,3 +72,70 @@ fn brutal_checks_each_landing_and_the_previous_pair_can_consume_it() {
         close(mass, 1.);
     }
 }
+
+#[test]
+fn fierce_spends_on_both_lists_and_rearms_only_on_the_same_critical() {
+    let h = model(&[117384, 112284, 136074, 112271, 112281, 119139]);
+    let v = h
+        .variable
+        .as_ref()
+        .unwrap()
+        .view(&h, Health::new(1_000).unwrap())
+        .unwrap();
+    for background in [false, true] {
+        for bath in [false, true] {
+            let mut x = Point {
+                hands: [9_000_000; 2],
+                cooldown: 12_000_000,
+                reck: if bath { 10_000_000 } else { 0 },
+                ..Point::default()
+            };
+            if background {
+                x.spin.remaining = 3_000;
+                x.spin.tick = 3_000;
+                x.spin.odd = true;
+            } else {
+                x.queued = Some(if bath {
+                    Action::Bloodbath
+                } else {
+                    Action::Bloodthirst
+                });
+            }
+            let run = |fierce| {
+                let mut mass = [0.; 2];
+                let mut damage = 0.;
+                v.row(Point { fierce, ..x }, &mut None, |y, p, r| {
+                    let crit = r.gushing_applications > 0.;
+                    if background {
+                        assert_eq!(r.unhinged_crits, f64::from(crit));
+                        assert_eq!(r.unhinged_bb, f64::from(bath));
+                        assert_eq!(r.unhinged_bt, f64::from(!bath));
+                    }
+                    assert_eq!(
+                        y.fierce,
+                        if crit {
+                            36_000_000 - if background { 0 } else { 3_000 }
+                        } else {
+                            0
+                        }
+                    );
+                    mass[usize::from(crit)] += p;
+                    damage += p * if background {
+                        r.unhinged
+                    } else {
+                        r.damage - r.slayer
+                    };
+                    Ok(())
+                })
+                .unwrap();
+                close(mass.iter().sum(), 1.);
+                close(mass[1], v.model(&x).strikes.bt_crit);
+                assert!(mass[0] > 0. && damage > 0.);
+                damage
+            };
+            let plain = run(0);
+            close(run(3_001), plain * 1.2);
+            close(run(3_000), plain * if background { 1. } else { 1.2 });
+        }
+    }
+}

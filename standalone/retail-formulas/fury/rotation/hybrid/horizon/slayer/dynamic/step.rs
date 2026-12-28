@@ -246,22 +246,20 @@ impl View<'_> {
         let t = &m.strikes;
         let speed = self.law.speed(&lane.x);
         let effects = m.effects(lane.x.s, Some(a), None)?;
-        let damage = self.direct(&lane.x)
+        let blood = matches!(a, Action::Bloodthirst | Action::Bloodbath);
+        let mut damage = self.direct(&lane.x)
             * effects
                 .iter()
                 .map(|e| e.probability * e.damage)
                 .sum::<f64>();
+        if blood && lane.x.fierce > 0 {
+            damage *= 1. + self.slayer.fierce.extra;
+        }
         if background {
             lane.r.unhinged += damage;
         } else {
-            lane.r.hit(
-                if matches!(a, Action::Bloodthirst | Action::Bloodbath) {
-                    Direct::Blood
-                } else {
-                    Direct::Blow
-                },
-                damage,
-            );
+            lane.r
+                .hit(if blood { Direct::Blood } else { Direct::Blow }, damage);
         }
         for (e, q) in effects
             .into_iter()
@@ -273,7 +271,15 @@ impl View<'_> {
             let mut l = lane;
             l.p *= q;
             let Lane { x, r, .. } = &mut l;
-            if matches!(a, Action::Bloodthirst | Action::Bloodbath) {
+            if blood {
+                // Both Unhinged and foreground hits consume the old aura.
+                // A critical contact then arms the next one with the same
+                // outcome that feeds Cold Steel and the bleed.
+                x.fierce = if e.blood_crit {
+                    self.slayer.fierce.thirds
+                } else {
+                    0
+                };
                 let mut gain = m.bt_gain;
                 if let Some(c) = m.cold.filter(|_| e.blood_crit && x.cold == 0) {
                     x.cold = 3000 * c.icd_ms;

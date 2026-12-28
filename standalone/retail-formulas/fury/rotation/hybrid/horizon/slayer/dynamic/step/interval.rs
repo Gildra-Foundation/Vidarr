@@ -315,6 +315,7 @@ impl View<'_> {
             *t = t.saturating_sub(dt);
         }
         x.brutal = x.brutal.saturating_sub(dt as u32);
+        x.fierce = x.fierce.saturating_sub(dt as u32);
         x.s.opportunist = x.s.opportunist.saturating_sub(dt as u32);
         x.s.odyn = x.s.odyn.saturating_sub(dt as u32);
         let enrage = x.s.enrage_thirds().saturating_sub(dt);

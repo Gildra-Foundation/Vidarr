@@ -29,7 +29,7 @@ pub(super) fn phase(c: Candidate<'_>, variable: bool) -> Result<Storm, Failure> 
     let supported = |id| match id {
         112281 | 136451 | 136735 | 112271 | 137472 | 112284 | 117383 | 117407 | 117417 | 112198
         | 118850 | 117406 | 123770 | 136074 => true,
-        112224 | 112267 | 112275 | 136076 | 136449 | 123409 => variable,
+        112224 | 112267 | 112275 | 136076 | 136449 | 123409 | 117384 => variable,
         134032 => reck,
         137002..=137004 => reck && b.berserker_rank().is_ok(),
         _ => false,
@@ -137,6 +137,7 @@ pub(super) struct Slayer {
     pub unhinged: bool,
     pub cyclone: f64,
     pub brutal: DirectBuff,
+    pub fierce: DirectBuff,
 }
 
 #[derive(Clone, Copy, Default)]
@@ -254,6 +255,7 @@ impl Slayer {
         Ok(Self {
             unhinged,
             cyclone: b.cyclone(),
+            fierce: DirectBuff::load(b.entry(117384).is_some(), 458689, &[23881, 335096])?,
             brutal: DirectBuff::load(
                 b.entry(123409).is_some(),
                 446918,
