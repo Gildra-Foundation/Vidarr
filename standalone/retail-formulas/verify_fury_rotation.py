@@ -12,6 +12,7 @@ Execute uses parent cast counts and includes the damage of both hands once.
 
 import argparse
 import csv
+from dataclasses import dataclass
 from hashlib import file_digest, sha256
 import json
 from math import isclose, isfinite
@@ -81,13 +82,26 @@ HANDS = ("auto_attack_mh", "auto_attack_oh")
 CASES = [(p, b) for p in PROFILES for b in BRANCHES]
 
 
-def actor(profile, branch, heroes=False, execute=False):
+@dataclass(frozen=True)
+class ExecuteControl:
+    """An independently pinned extra spec talent on the base Execute APL."""
+
+    entry: int
+    aura: str
+    talents: str
+    health: int
+
+
+def actor(profile, branch, heroes=False, execute=False, *, control=None):
     race, stats, weapons = PROFILES[profile]
 
     def entries(tree):
         return "/".join(f"{e}:{rank}" for e, rank in tree.items())
 
     traits = CLASS | {112205: 1} if heroes and branch == "thane" else CLASS
+    if control and (heroes or not execute):
+        raise ValueError("spec control requires the base Execute action list")
+    spec = SPEC | {control.entry: 1} if control else SPEC
     lines = [
         f"warrior={profile}_{branch}",
         "spec=fury",
@@ -99,7 +113,7 @@ def actor(profile, branch, heroes=False, execute=False):
         "world_lag_stddev=0",
         *(f"reaction_time_{key}=0" for key in REACTION),
         f"class_talents={entries(traits)}/114644:1/114644:0",
-        f"spec_talents={entries(SPEC)}",
+        f"spec_talents={entries(spec)}",
         *([f"hero_talents={entries(HEROES[branch])}"] if heroes else []),
         *(f"gear_{name}={amount}" for name, amount in zip(STATS, stats, strict=True)),
         *(
@@ -114,7 +128,13 @@ def actor(profile, branch, heroes=False, execute=False):
     ]
     if execute:
         # This is an option on the enemy, not on the active warrior.
-        lines.extend(["enemy=execute_target_15", "enemy_fixed_health_percentage=15"])
+        health = control.health if control else 15
+        lines.extend(
+            [
+                f"enemy=execute_target_{health}",
+                f"enemy_fixed_health_percentage={health}",
+            ]
+        )
     return "\n".join(lines) + "\n"
 
 
@@ -177,8 +197,9 @@ def check(row, **expected):
             raise ValueError(f"Unexpected {key} {row.get(key)!r}, expected {value!r}")
 
 
-def verify_actor(p, profile, branch, heroes=False):
+def verify_actor(p, profile, branch, heroes=False, *, control=None):
     race, stats, weapons = PROFILES[profile]
+    talents = HERO_TALENTS[branch] if heroes else TALENTS
     check(
         p,
         name=f"{profile}_{branch}",
@@ -186,7 +207,7 @@ def verify_actor(p, profile, branch, heroes=False):
         level=90,
         role="attack",
         specialization="Fury Warrior",
-        talents=HERO_TALENTS[branch] if heroes else TALENTS,
+        talents=control.talents if control else talents,
         world_lag=0,
         world_lag_stddev=0,
         brain_lag=0,
@@ -211,6 +232,8 @@ def verify_actor(p, profile, branch, heroes=False):
     (stance,) = p["buffs_constant"]
     check(stance, name="berserker_stance", uptime=100)
     names = {"enrage", "executioner"} if heroes and branch == "slayer" else {"enrage"}
+    if control:
+        names.add(control.aura)
     uptime = {buff["name"]: buff["uptime"] / 100 for buff in p["buffs"]}
     if (
         set(uptime) != names
@@ -262,7 +285,11 @@ def verify_execute(parent, lightning):
         raise ValueError("invalid Execute damage or cast count")
 
 
-def reference(report, profile, branch, n, seconds, heroes=False, execute=False):
+def reference(
+    report, profile, branch, n, seconds, heroes=False, execute=False, *, control=None
+):
+    if control and (heroes or not execute):
+        raise ValueError("spec control requires the base Execute action list")
     check(report, git_revision="18428cd", no_networking=True)
     s = report["sim"]
     check(s["options"], **settings(n, seconds))
@@ -274,10 +301,11 @@ def reference(report, profile, branch, n, seconds, heroes=False, execute=False):
     (target,) = s["targets"]
     check(target, level=93)
     if execute:
-        check(target, name="execute_target_15")
+        health = control.health if control else 15
+        check(target, name=f"execute_target_{health}")
     check(target["collected_data"]["buffed_stats"]["stats"], armor=1470)
     (p,) = s["players"]
-    uptime = verify_actor(p, profile, branch, heroes)
+    uptime = verify_actor(p, profile, branch, heroes, control=control)
     data = p["collected_data"]
     check(data["fight_length"], count=n, min=seconds, max=seconds)
     check(data["dps"], count=n)
@@ -345,6 +373,8 @@ def reference(report, profile, branch, n, seconds, heroes=False, execute=False):
 def predictions(stream, heroes=False, execute=False):
     reader = csv.DictReader(stream)
     names = reader.fieldnames or []
+    if any(name.startswith("sd_") for name in names):
+        raise ValueError("Sudden Death requires its dedicated verifier")
     if len(set(names)) != len(names) or not {"profile", "branch", "dps"}.issubset(
         names
     ):
@@ -365,10 +395,14 @@ def predictions(stream, heroes=False, execute=False):
     return results
 
 
-def compare(expected, binary, n, seconds, heroes=False, execute=False):
+def verify_binary(binary):
     with binary.open("rb") as f:
         if file_digest(f, "sha256").hexdigest() != PIN:
             raise ValueError("expected the pinned M70 executable")
+
+
+def compare(expected, binary, n, seconds, heroes=False, execute=False):
+    verify_binary(binary)
     for profile, branch in CASES:
         text = actor(profile, branch, heroes, execute)
         observed = reference(
