@@ -1,7 +1,9 @@
 //! Finite Markov rewards on the Thane decision lattice. A single
 //! distribution crosses all health thresholds. Propagate it explicitly
 //! on small windows or sample only the joint successor on large ones.
+mod delay;
 mod solve;
+use delay::Delay;
 mod standings;
 pub use solve::{Assessment, Forecast};
 pub use standings::Standing;
@@ -38,9 +40,26 @@ pub struct Horizon {
     map: [usize; 4],
     base: State,
     schedule: Option<Schedule>,
+    delay: Option<Delay>,
     swings: [(Rage, f64); 4],
     opening: f64,
     unit: u64,
+}
+
+#[derive(Clone, Copy)]
+struct Clock {
+    health: Health,
+    schedule: Option<Schedule>,
+}
+
+impl Clock {
+    fn delayed(self, ms: u64) -> Result<Self, Error> {
+        let schedule = self.schedule.ok_or(Error::Stats)?.delayed(ms)?;
+        Ok(Self {
+            schedule: Some(schedule),
+            ..self
+        })
+    }
 }
 
 #[derive(Clone, Copy, Default)]
@@ -89,6 +108,23 @@ impl Horizon {
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
         Self::compile(candidates, Some(pull), workers)
+    }
+
+    /// Charge with a truncated opening delay distribution. The marginal
+    /// hit table at time zero includes the main hand only in every branch.
+    pub fn prepare_charge(
+        candidates: &[Candidate<'_>],
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
+        let pull = Pull {
+            charge: true,
+            off_hand_us: Delay::FIRST_MS * 1000,
+        };
+        let mut models = Self::prepare_pull(candidates, pull, workers)?;
+        for m in &mut models {
+            m.delay = Some(Delay::charge(m.schedule.ok_or(Error::Entry)?)?);
+        }
+        Ok(models)
     }
 
     fn compile(
@@ -180,6 +216,7 @@ impl Horizon {
                     map,
                     base,
                     schedule,
+                    delay: None,
                     swings,
                     opening,
                     unit,
@@ -195,14 +232,17 @@ impl Horizon {
         }
     }
 
-    fn clock(&self, us: u64) -> Result<Health, Failure> {
+    fn clock(&self, us: u64) -> Result<Clock, Failure> {
         let health = Health::new(us)?;
         // A draw uses one stream position per decision plus an opening
         // position. The minimum decision interval is one third of a GCD.
         if health.length().div_ceil(self.unit) >= u64::from(u32::MAX) {
             return Err(Error::Stats.into());
         }
-        Ok(health)
+        Ok(Clock {
+            health,
+            schedule: self.schedule,
+        })
     }
 
     /// Update the common clocks once for the parent. Every edge inherits
@@ -212,7 +252,7 @@ impl Horizon {
     fn row(
         &self,
         cursor: &mut Cursor,
-        health: Health,
+        Clock { health, schedule }: Clock,
         draw: Option<f64>,
         edges: &mut Vec<Edge>,
     ) -> Result<(Reward, bool), Failure> {
@@ -243,7 +283,7 @@ impl Horizon {
         };
         // A real cast holds the GCD. Only an idle wait can end early
         // when a health gate opens or Recklessness becomes available.
-        let hands = self.schedule.map(|clock| clock.after(elapsed));
+        let hands = schedule.map(|clock| clock.after(elapsed));
         let mut wake_in = lattice(wait).max(s.execute).min(lattice(cursor.cooldown));
         // A white hit may enable a spender before either generator is
         // ready. Only idle waits may be shortened to that lattice point.

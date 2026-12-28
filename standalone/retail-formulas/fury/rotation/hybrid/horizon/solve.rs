@@ -1,6 +1,6 @@
 use super::{
     super::{paired, reuse, Gain, Stream},
-    markov, Cursor, Error, Failure, Health, Horizon, Reward,
+    markov, Clock, Cursor, Error, Failure, Health, Horizon, Reward,
 };
 use std::{collections::BTreeMap, num::NonZeroUsize};
 
@@ -170,6 +170,24 @@ impl Horizon {
     /// model. Never discard small branches or return partial estimates.
     pub fn exact(&self, duration_us: u64, limit: usize) -> Result<Forecast, Failure> {
         let clock = self.clock(duration_us)?;
+        // Resolve one conditional law at a time so memory is bounded by
+        // a single frontier. The state budget applies across all offsets.
+        let (totals, work) = if let Some(delay) = &self.delay {
+            let mut sum = Reward::default();
+            let mut work = 0;
+            for (ms, p) in delay.offsets() {
+                let (r, count) = self.conditional(clock.delayed(ms)?, limit - work)?;
+                sum.add(r, p);
+                work += count;
+            }
+            (sum, work)
+        } else {
+            self.conditional(clock, limit)?
+        };
+        totals.finish(duration_us as f64 / 1e6, 1., 0., work as u64)
+    }
+
+    fn conditional(&self, clock: Clock, limit: usize) -> Result<(Reward, usize), Failure> {
         let mut frontier = BTreeMap::new();
         for (rage, p) in self.swings {
             if p == 0. {
@@ -210,17 +228,26 @@ impl Horizon {
         if (mass - 1.).abs() > 1e-9 {
             return Err(markov::Error::InvalidLaw.into());
         }
-        totals.finish(duration_us as f64 / 1e6, 1., 0., work as u64)
+        Ok((totals, work))
     }
 
-    fn sample(&self, clock: Health, seed: u64, group: usize) -> Result<Reward, Failure> {
+    fn sample(&self, health: Health, seed: u64, group: usize) -> Result<Reward, Failure> {
         let mut rng = Stream::new(seed, group);
-        // Initial white damage is integrated. Only rage changes the policy.
+        let mut clock = Clock {
+            health,
+            schedule: self.schedule,
+        };
+        // Initial white damage is integrated. Conditional on the opening
+        // rage interval, the residual coordinate is uniform. Reuse it for
+        // the delay to keep all later paired decisions aligned.
         let mut u = rng.uniform();
         let mut rage = self.swings[3].0;
         for (gain, p) in self.swings {
             if u < p {
                 rage = gain;
+                if let Some(delay) = &self.delay {
+                    clock = clock.delayed(delay.offset((u / p).min(1.0_f64.next_down())))?;
+                }
                 break;
             }
             u -= p;
@@ -243,6 +270,7 @@ impl Horizon {
     fn share(&self, other: &Self) -> Option<f64> {
         if self.map != other.map
             || self.schedule != other.schedule
+            || self.delay != other.delay
             || self.opening != other.opening
             || self.swings != other.swings
         {

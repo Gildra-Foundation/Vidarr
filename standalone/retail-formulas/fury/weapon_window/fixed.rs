@@ -36,6 +36,19 @@ impl Schedule {
         })
     }
 
+    pub fn off_period_us(self) -> u64 {
+        self.period[1] / 3
+    }
+
+    pub fn delayed(mut self, ms: u64) -> Result<Self, Error> {
+        let delay = ms.checked_mul(3000).ok_or(Error::Overflow)?;
+        if delay == 0 || delay >= self.period[1] || self.first.0[1] == 0 {
+            return Err(Error::Stats);
+        }
+        self.first.0[1] = delay;
+        Ok(self)
+    }
+
     pub fn first(self) -> Arrivals {
         self.first
     }

@@ -306,3 +306,61 @@ fn unequal_confirmation_prefixes_match_separate_fixed_contrasts() {
     .is_err());
     assert!(Horizon::compare_adaptive(&input, us, seed, u32::MAX as usize, goal, 4).is_err());
 }
+
+#[test]
+fn the_delay_is_one_conditional_input_for_the_whole_horizon() {
+    let v: &[&[u32]] = &[&[112281, 119139, 112272, 112268]];
+    let mut m = variants(
+        v,
+        Some(Pull {
+            charge: true,
+            off_hand_us: 10_000,
+        }),
+    );
+    let delay = Delay::charge(m[0].schedule.unwrap()).unwrap();
+    // Independent standard normal CDF. P(floor(D) < 50) =
+    // (Phi(0) - Phi(-1.6))/(1 - Phi(-1.6)).
+    let p = 0.4710118225587811;
+    close(delay.offsets().map(|(_, x)| x).sum(), 1.);
+    close(
+        delay.offsets().map(|(ms, x)| ms as f64 * x).sum(),
+        52.434181664659924,
+    );
+    close(
+        delay
+            .offsets()
+            .filter(|(ms, _)| *ms < 50)
+            .map(|(_, x)| x)
+            .sum(),
+        p,
+    );
+    assert_eq!(delay.offset(1. - p - 1e-10), 50);
+    assert_eq!(delay.offset(1. - p + 1e-10), 49);
+    assert_eq!(delay.offset(1.0_f64.next_down()), 10);
+    // Compare the exact mixture with the two possibilities at 49.999 ms.
+    // No stack grant, expiry or change of Enrage can intervene at 10–49 ms.
+    let us = 49_999;
+    let early = m[0].exact(us, 4).unwrap().dps;
+    let late = variants(
+        v,
+        Some(Pull {
+            charge: true,
+            off_hand_us: 50_000,
+        }),
+    )[0]
+    .exact(us, 4)
+    .unwrap()
+    .dps;
+    assert!(early > late);
+    m[0].delay = Some(delay);
+    let exact = m[0].exact(us, 5000).unwrap();
+    close(exact.dps, early * p + late * (1. - p));
+    assert_eq!(
+        m[0].exact(us, exact.work as usize - 1),
+        Err(Failure::Chain(markov::Error::TooManyStates))
+    );
+    let serial = Horizon::compare(&m, us, 715839, 4096, 1).unwrap();
+    assert_eq!(serial, Horizon::compare(&m, us, 715839, 4096, 4).unwrap());
+    assert!(serial.0[0].standard_error > 0.);
+    assert!((serial.0[0].dps - exact.dps).abs() < 5. * serial.0[0].standard_error);
+}
