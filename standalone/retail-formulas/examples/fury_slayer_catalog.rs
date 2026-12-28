@@ -9,57 +9,18 @@ use retail_formulas::{
         rotation::hybrid::{Candidate, Horizon, SlayerTiming},
         Fury,
     },
-    spec, talent,
+    talent,
 };
-use std::collections::{BTreeMap, BTreeSet};
-
-type Entry = (u32, u8);
-
-fn catalog() -> BTreeSet<Entry> {
-    spec(72)
-        .unwrap()
-        .nodes
-        .iter()
-        .flat_map(|node| node.iter().copied())
-        .filter_map(talent)
-        .filter(|t| t.specs.contains(&72))
-        .filter(|t| matches!(t.tree, 1 | 2) || t.tree == 3 && t.hero == 60)
-        .flat_map(|t| (1..=t.ranks).map(move |r| (t.entry, r)))
-        .collect()
-}
-
-fn variants(base: &[Entry]) -> BTreeMap<Entry, Vec<Entry>> {
-    let mut cases = BTreeMap::from([((0, 0), base.to_vec())]);
-    for entry @ (id, rank) in catalog() {
-        if base.contains(&entry) {
-            continue;
-        }
-        let t = talent(id).unwrap();
-        let mut next = base.to_vec();
-        // Lowering the middle tier of Rampaging Berserker also removes
-        // the final point. The first point stays active in either case.
-        if id == 137003 && rank == 1 {
-            next.retain(|e| e.0 != 137002);
-        }
-        if let Some(slot) = next
-            .iter_mut()
-            .find(|e| e.0 == id || t.choice && talent(e.0).unwrap().node == t.node)
-        {
-            *slot = entry;
-        } else {
-            next.push(entry);
-        }
-        cases.insert(entry, next);
-    }
-    cases
-}
+#[path = "support/catalog.rs"]
+mod catalog;
+const SLAYER: u16 = 60;
 
 fn main() {
     let workers = std::env::args().nth(1).unwrap().parse().unwrap();
     println!("profile\tentry\trank\tname\tremoved\tentries\tseed\tgroups\tdps\tse\tgain_pct\tgain_se_pp\tblade\tunhinged\trampages");
     for index in 1..=2 {
         let profile = mid::speed_profile(index);
-        let cases = variants(&profile.entries);
+        let cases = catalog::variants(&profile.entries, SLAYER);
         let builds: Vec<_> = cases
             .iter()
             .map(|(key, entries)| {
@@ -82,13 +43,7 @@ fn main() {
         let (rows, gains) = Horizon::compare(&models, 120_000_000, seed, groups, workers).unwrap();
         for (i, ((&(id, rank), entries), row)) in cases.iter().zip(rows).enumerate() {
             let name = talent(id).map_or("Base", |t| t.name);
-            let dropped = profile
-                .entries
-                .iter()
-                .filter(|e| !entries.contains(e))
-                .map(|(k, r)| format!("{k}@{r}"))
-                .collect::<Vec<_>>()
-                .join(",");
+            let dropped = catalog::removed(&profile.entries, entries);
             let (gain, se) = if i == 0 {
                 (0., 0.)
             } else {
@@ -102,14 +57,15 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::BTreeSet;
     #[test]
     fn every_positive_rank_reaches_the_variable_solver() {
-        let all = catalog();
+        let all = catalog::catalog(SLAYER);
         assert_eq!(all.len(), 114);
         assert_eq!(all.iter().map(|e| e.0).collect::<BTreeSet<_>>().len(), 104);
         for index in 1..=2 {
             let p = mid::speed_profile(index);
-            let cases = variants(&p.entries);
+            let cases = catalog::variants(&p.entries, SLAYER);
             assert_eq!(cases.len(), 40);
             assert_eq!(
                 cases.values().flatten().copied().collect::<BTreeSet<_>>(),
