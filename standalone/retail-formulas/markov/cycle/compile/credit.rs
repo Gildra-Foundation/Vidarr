@@ -3,7 +3,7 @@
 //! Its coefficients share the original sparse attack kernels. A monomial
 //! reaching the deadline maps directly to the renewal cut, never to the
 //! next power. Credit cannot accelerate physical rewards or aura expiry.
-use super::super::{Balance, Credit, Residual};
+use super::super::{Balance, Credit, Residual, Step};
 use super::{builder, Band, Error, Kernel, Outcome, Product, Support, MAX_LINKS, MAX_STATES};
 use std::collections::BTreeMap;
 use std::hash::Hash;
@@ -12,7 +12,7 @@ use std::hash::Hash;
 struct Cell {
     mask: Support,
     pending: Vec<u32>,
-    // One target per credit amount actually present at this coefficient.
+    // One target per (delay, credit) class at this coefficient.
     targets: Vec<usize>,
     elapsed: usize,
     left: u64,
@@ -27,10 +27,29 @@ pub(crate) fn accelerated<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N:
     bands: &[Band<M>],
     unit: u64,
     deadline: u64,
+    law: impl FnMut(S, M) -> Result<(Vec<Outcome<S, N>>, u64), E>,
+) -> Result<Balance<S, M, N>, E> {
+    accelerated_delayed(origins, bands, unit, 1, 1, deadline, law)
+}
+
+/// First passage with deterministic row-dependent credit and holding time.
+/// Each degree lasts unit/divisor microseconds. The supplied holding time
+/// is rounded to a microsecond only in the input law. The deadline and
+/// credit are whole microseconds. Neither changes the elapsed band index.
+pub(crate) fn accelerated_delayed<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N: usize>(
+    origins: &[S],
+    bands: &[Band<M>],
+    unit: u64,
+    divisor: u64,
+    max_delay: usize,
+    deadline_us: u64,
     mut law: impl FnMut(S, M) -> Result<(Vec<Outcome<S, N>>, u64), E>,
 ) -> Result<Balance<S, M, N>, E> {
+    let deadline = deadline_us.checked_mul(divisor).ok_or(Error::InvalidLaw)?;
     if origins.is_empty()
-        || unit == 0
+        || divisor == 0
+        || unit < divisor
+        || !(1..=256).contains(&max_delay)
         || deadline == 0
         || bands.is_empty()
         || bands.len() > u16::MAX as usize
@@ -41,7 +60,7 @@ pub(crate) fn accelerated<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N:
     if count > MAX_STATES {
         return Err(Error::TooManyStates.into());
     }
-    let mut graph = builder(origins, unit, 1, 1)?;
+    let mut graph = builder(origins, unit, divisor, max_delay)?;
     let mut owner = Vec::new();
     for (index, b) in bands.iter().enumerate() {
         if b.power == 0 || b.power > count - owner.len() {
@@ -86,21 +105,26 @@ pub(crate) fn accelerated<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N:
                 for i in pending.drain(..) {
                     let i = i as usize;
                     let group = &mut classes[band];
+                    let mut credit = None;
                     let row = graph.get(i, band, &mode, &mut |s, m| {
                         let (out, amount) = law(s, m)?;
-                        if unit.checked_add(amount).is_none() {
-                            return Err(Error::InvalidLaw.into());
-                        }
-                        let class = costs.iter().position(|&x| x == amount).unwrap_or_else(|| {
-                            costs.push(amount);
+                        credit = Some(amount);
+                        Ok::<_, E>(out)
+                    })?;
+                    if let Some(amount) = credit {
+                        let step = Step {
+                            delay: row.delay,
+                            saved: amount.checked_mul(divisor).ok_or(Error::InvalidLaw)?,
+                        };
+                        let class = costs.iter().position(|&x| x == step).unwrap_or_else(|| {
+                            costs.push(step);
                             costs.len() - 1
                         });
                         if group.len() <= i {
                             group.resize(i + 1, UNUSED);
                         }
                         group[i] = class;
-                        Ok::<_, E>(out)
-                    })?;
+                    }
                     let class = group[i];
                     let cell = &mut cells[id];
                     if cell.targets.len() <= class {
@@ -112,15 +136,20 @@ pub(crate) fn accelerated<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N:
                     }
                     let mut target = cell.targets[class];
                     if target == UNUSED {
-                        let left = cell.left.saturating_sub(unit + costs[class]);
+                        let delay = usize::from(row.delay);
+                        let advance = unit
+                            .checked_mul(u64::from(row.delay))
+                            .and_then(|dt| dt.checked_add(costs[class].saved))
+                            .ok_or(Error::InvalidLaw)?;
+                        let left = cell.left.saturating_sub(advance);
                         target = if left == 0 {
                             0
                         } else {
-                            let layer = tail.first_mut().ok_or(Error::InvalidLaw)?;
+                            let layer = tail.get_mut(delay - 1).ok_or(Error::InvalidLaw)?;
                             *layer.entry(left).or_insert_with(|| {
                                 let next = cells.len();
                                 cells.push(Cell {
-                                    elapsed: d + 1,
+                                    elapsed: d + delay,
                                     left,
                                     ..Cell::default()
                                 });
@@ -181,7 +210,7 @@ pub(crate) fn accelerated<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N:
             age: cell.elapsed,
             stride,
             shortest: 0,
-            left_us: cell.left,
+            left: cell.left,
         });
     }
     let mut offset = 0;
@@ -214,6 +243,7 @@ pub(crate) fn accelerated<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N:
         links: graph.links,
         credit: Some(Credit {
             unit,
+            divisor,
             classes,
             costs,
             nodes,
@@ -221,7 +251,7 @@ pub(crate) fn accelerated<S: Eq + Hash + Copy, M: Copy, E: From<Error>, const N:
     };
     let states = graph.states;
     let (rates, seconds, mass, clock) = product.balance(states.len())?;
-    if (1. + clock.reduction - clock.excess - deadline as f64 / 1e6 / seconds).abs() > 1e-9 {
+    if (1. + clock.reduction - clock.excess - deadline_us as f64 / 1e6 / seconds).abs() > 1e-9 {
         return Err(Error::InvalidLaw.into());
     }
     Ok(Balance {

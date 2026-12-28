@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use std::hash::{BuildHasherDefault, DefaultHasher, Hash};
 
 mod credit;
-pub(crate) use credit::accelerated;
+pub(crate) use credit::{accelerated, accelerated_delayed};
 
 struct Builder<S, const N: usize> {
     ids: HashMap<S, u32, BuildHasherDefault<DefaultHasher>>,

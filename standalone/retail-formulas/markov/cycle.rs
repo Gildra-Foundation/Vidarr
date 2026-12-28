@@ -12,7 +12,7 @@ mod aura;
 #[cfg(test)]
 mod aura_tests;
 mod compile;
-pub(crate) use compile::accelerated;
+pub(crate) use compile::{accelerated, accelerated_delayed};
 #[cfg(test)]
 mod conditional_tests;
 mod observed;
@@ -51,18 +51,25 @@ struct Kernel {
 
 // Ordinary products use wall-clock degree directly. With cooldown
 // reductions, one elapsed degree can have several distinct residuals.
-// The packed polynomial then has a separate stride for each cost.
+// The packed polynomial has a separate stride for each (delay, cost).
+// All deadlines and credits are in units of 1/divisor microseconds.
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct Step {
+    delay: u16,
+    saved: u64,
+}
 struct Credit {
     unit: u64,
+    divisor: u64,
     classes: Vec<Vec<usize>>,
-    costs: Vec<u64>,
+    costs: Vec<Step>,
     nodes: Vec<Residual>,
 }
 struct Residual {
     age: usize,
     stride: Vec<usize>,
     shortest: usize,
-    left_us: u64,
+    left: u64,
 }
 
 struct Product<const N: usize> {
@@ -139,13 +146,12 @@ impl<const N: usize> Product<N> {
                         };
                         if let Some(t) = totals.as_deref_mut() {
                             if let Some(c) = &self.credit {
-                                let saved = c.costs[c.classes[band][slot]];
-                                t[N + 1] += mass * saved as f64;
+                                let saved = c.costs[c.classes[band][slot]].saved;
+                                t[N + 1] += mass * saved as f64 / c.divisor as f64;
                                 if stride == 0 {
-                                    let elapsed =
-                                        (self.rewards[row.mean as usize].0 * 1e6).round() as u64;
-                                    t[N + 2] +=
-                                        mass * (elapsed + saved - c.nodes[degree].left_us) as f64;
+                                    let elapsed = c.unit * u64::from(row.delay);
+                                    let excess = elapsed + saved - c.nodes[degree].left;
+                                    t[N + 2] += mass * excess as f64 / c.divisor as f64;
                                 }
                             }
                         }
@@ -162,7 +168,15 @@ impl<const N: usize> Product<N> {
                         continue;
                     }
                     let (seconds, rewards) = &self.rewards[row.mean as usize];
-                    t[N] += v * seconds;
+                    // The input law reports whole microseconds. A fractional
+                    // credit lattice keeps the exact holding time throughout.
+                    let elapsed = match &self.credit {
+                        Some(c) if c.divisor > 1 => {
+                            (u64::from(row.delay) * c.unit) as f64 / c.divisor as f64 / 1e6
+                        }
+                        _ => *seconds,
+                    };
+                    t[N] += v * elapsed;
                     for (sum, &r) in t.iter_mut().zip(rewards) {
                         *sum += v * r;
                     }

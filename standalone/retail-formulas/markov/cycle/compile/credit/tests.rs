@@ -324,3 +324,115 @@ fn fine_credit_denominations_keep_the_sparse_product() {
     assert!(Strips::new(&b.product, b.states.len()).is_none());
     close(b.seconds, 180. * SECONDS);
 }
+
+#[test]
+fn fractional_delays_and_credits_match_explicit_clocks_and_rolling_marks() {
+    use crate::markov::cycle::{accelerated_delayed, strips::Strips};
+    // UNIT is not divisible by three. Twelve consecutive one-third
+    // holds must reach the exact tie, without losing four microseconds.
+    for long in 1..=6u64 {
+        for deadline in [4 * UNIT - 1, 4 * UNIT, 4 * UNIT + 1] {
+            let count = (3 * deadline).div_ceil(UNIT) as usize;
+            let bands = [band(0, 1), band(1, 3), band(2, count - 4)];
+            let hold = |s| if s { long } else { 1 };
+            // Same reduction at both possible holding times at activation.
+            let save = |s: bool, m: u8| if s && m != 0 { UNIT / 2 } else { 0 };
+            let b = accelerated_delayed(&[false], &bands, UNIT, 3, 6, deadline, |s, m| {
+                let mut row = law(s, m);
+                for e in &mut row {
+                    e.seconds = ((hold(s) * UNIT + 1) / 3) as f64 / 1e6;
+                }
+                Ok::<_, Error>((row, save(s, m)))
+            })
+            .unwrap();
+            if long > 1 {
+                assert!(Strips::new(&b.product, 2).is_none());
+            }
+            // Even the shortest branch exceeds four degrees. At least
+            // the all-false branch exits before fourteen degrees.
+            b.require_expired(UNIT, |r| if r[0] > 0. { 4 * UNIT } else { 0 })
+                .unwrap();
+            assert_eq!(
+                b.require_expired(UNIT, |r| if r[0] > 0. { 14 * UNIT } else { 0 }),
+                Err(Error::InvalidLaw)
+            );
+            // Only a true state at activation applies this short mark.
+            let [bonus] = b
+                .observe(0u64, |s, m, r, d, left| {
+                    assert_eq!(d, hold(s));
+                    let active = if m == 0 && s { 4 } else { left };
+                    Ok::<_, Error>((active.saturating_sub(d), [r[1] * active.min(d) as f64]))
+                })
+                .unwrap();
+
+            // Explicit expanded chain. Store total elapsed degrees, saved
+            // microseconds and the mark separately from the Boolean state.
+            let reference = stationary((false, 0u64, 0u64, false), |(s, age, saved, marked)| {
+                let m = match age {
+                    0 => 0,
+                    1..=3 => 1,
+                    _ => 2,
+                };
+                let end = age + hold(s);
+                let credit = saved + save(s, m);
+                let passed = end * UNIT + 3 * credit;
+                let active = if age == 0 { s } else { marked };
+                law(s, m)
+                    .into_iter()
+                    .map(|e| Outcome {
+                        next: if passed >= 3 * deadline {
+                            (e.next, 0, 0, false)
+                        } else {
+                            (e.next, end, credit, active)
+                        },
+                        probability: e.probability,
+                        seconds: (hold(s) * UNIT) as f64 / 3e6,
+                        rewards: [
+                            f64::from(age == 0),
+                            e.rewards[1],
+                            save(s, m) as f64 / 1e6,
+                            passed.saturating_sub(3 * deadline) as f64 / 3e6,
+                            e.rewards[1] * f64::from(active) * (end.min(4) - age.min(4)) as f64,
+                        ],
+                    })
+                    .collect()
+            })
+            .unwrap();
+            let [starts, damage, reduction, excess, bonus_rate] = reference.rates;
+            close(b.seconds, 1. / starts);
+            close(b.rates.per_second[0], starts);
+            close(b.rates.per_second[1], damage);
+            close(b.clock.reduction, reduction);
+            close(b.clock.excess, excess);
+            close(bonus, bonus_rate);
+        }
+    }
+}
+
+#[test]
+fn delayed_credit_rejects_invalid_lattices_and_overflow() {
+    use crate::markov::cycle::accelerated_delayed;
+    let run = |unit, divisor, delay, deadline, saved| {
+        accelerated_delayed(
+            &[false],
+            &[band(0, 3)],
+            unit,
+            divisor,
+            delay,
+            deadline,
+            |s, _| Ok::<_, Error>((deterministic(s, !s), saved)),
+        )
+    };
+    for bad in [
+        run(0, 0, 3, UNIT, 0),
+        run(UNIT, 0, 3, UNIT, 0),
+        run(UNIT, 3, 0, UNIT, 0),
+        run(UNIT, 3, 257, UNIT, 0),
+        run(UNIT, 3, 2, UNIT, 0),
+        run(UNIT, 3, 3, u64::MAX, 0),
+        run(UNIT, 3, 3, UNIT, u64::MAX),
+        run(UNIT, 3, 3, UNIT, u64::MAX / 3),
+    ] {
+        assert!(matches!(bad, Err(Error::InvalidLaw)));
+    }
+}

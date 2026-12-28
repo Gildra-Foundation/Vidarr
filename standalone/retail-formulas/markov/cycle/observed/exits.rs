@@ -10,6 +10,7 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
     /// Prove that a rolling duration cannot cross the cut, even on a
     /// path whose probability would underflow. Addition and saturation
     /// are monotone, so one maximum per structural coefficient suffices.
+    /// Express each grant and the duration of one degree in the same units.
     pub(crate) fn require_expired(
         &self,
         unit: u64,
@@ -27,7 +28,7 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
                     let left = std::mem::take(&mut front[i])
                         .checked_add(add(&self.product.rewards[row.mean as usize].1))
                         .ok_or(Error::InvalidLaw)?
-                        .saturating_sub(unit);
+                        .saturating_sub(unit.saturating_mul(u64::from(row.delay)));
                     if left == 0 {
                         continue;
                     }
@@ -61,6 +62,9 @@ impl<S: Copy, M: Copy, const N: usize> Balance<S, M, N> {
         let Some(clock) = &self.product.credit else {
             return self.observe_periodic(reset, memory, row);
         };
+        if clock.costs.iter().any(|s| s.delay != 1) {
+            return self.observe_periodic(reset, memory, row);
+        }
         let support = &self.product.support;
         let ranks: Vec<_> = support.iter().map(|s| s.ranks()).collect();
         let initial = support[0].indices().map(|i| self.mass[i]).collect();

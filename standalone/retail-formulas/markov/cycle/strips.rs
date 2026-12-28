@@ -28,11 +28,16 @@ fn gcd(mut a: u64, mut b: u64) -> u64 {
 impl Strips {
     pub(super) fn new<const N: usize>(product: &Product<N>, n: usize) -> Option<Self> {
         let c = product.credit.as_ref()?;
-        let step = c.costs.iter().copied().fold(0, gcd);
+        // This two-buffer contraction assumes each source reaches the
+        // next physical degree or the cut. Longer holds use sparse strides.
+        if c.costs.iter().any(|s| s.delay != 1) {
+            return None;
+        }
+        let step = c.costs.iter().map(|s| s.saved).fold(0, gcd);
         if step == 0 {
             return None;
         }
-        let deadline = c.nodes.first()?.left_us;
+        let deadline = c.nodes.first()?.left;
         let width = usize::try_from(deadline.div_ceil(step)).ok()?;
         if width > MAX_LINKS / (2 * n) {
             return None;
@@ -48,7 +53,7 @@ impl Strips {
                 let age = c.nodes[d].age;
                 let remaining = deadline - age as u64 * c.unit;
                 while d < k.degrees.end && c.nodes[d].age == age {
-                    let col = ((remaining - c.nodes[d].left_us) / step) as usize;
+                    let col = ((remaining - c.nodes[d].left) / step) as usize;
                     for i in product.support[d].indices() {
                         let b = &mut bounds[i];
                         b.0 = b.0.min(col);
@@ -68,7 +73,7 @@ impl Strips {
                     if rows > MAX_LINKS / 8 {
                         return None;
                     }
-                    let shift = usize::try_from(c.costs[c.classes[index][i]] / step).ok()?;
+                    let shift = usize::try_from(c.costs[c.classes[index][i]].saved / step).ok()?;
                     let cut = limit.saturating_sub(shift).clamp(lo, hi);
                     columns += hi - lo;
                     spans.push(Span {
