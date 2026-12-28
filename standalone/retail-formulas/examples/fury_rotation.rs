@@ -9,6 +9,15 @@ use retail_formulas::{
     },
     stock::Weapon,
 };
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Thunder {
+    None,
+    Blast,
+    Snap,
+    Flashing,
+}
+
 fn main() {
     let grid = match std::env::args().nth(1).as_deref() {
         Some("exact") => Grid::Exact,
@@ -32,6 +41,7 @@ fn main() {
     let mut cooldowns = false;
     let mut abandon = false;
     let mut blast = false;
+    let mut snap = false;
     let mut weapon_bins = 1u8;
     for arg in std::env::args().skip(2) {
         match arg.as_str() {
@@ -43,10 +53,11 @@ fn main() {
             "--cooldowns" => cooldowns = true,
             "--abandon" => abandon = true,
             "--blast" => blast = true,
+            "--snap" => snap = true,
             other => weapon_bins = other
                 .strip_prefix("--bins=")
                 .expect(
-                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast or --bins=N",
+                    "expected --heroes, --execute, --sudden, --slayer-only, --demise, --cooldowns, --abandon, --blast, --snap or --bins=N",
                 )
                 .parse()
                 .expect("invalid weapon bins"),
@@ -61,7 +72,19 @@ fn main() {
         !blast || !(heroes || sudden || slayer_only || demise || cooldowns),
         "--blast allows only --execute and --bins=N"
     );
+    assert!(
+        !snap || !(heroes || sudden || slayer_only || demise || cooldowns || blast),
+        "--snap allows only --execute and --bins=N"
+    );
+    assert!(
+        !cooldowns || !(heroes || sudden || demise),
+        "--cooldowns allows only --slayer-only, --execute and --bins=N"
+    );
+    blast |= snap;
+    abandon |= snap;
+    cooldowns |= snap;
     heroes |= blast;
+    let snap_header = if snap { ",snap_induction" } else { "" };
     let blast_header = if blast {
         ",thunder_blast,flashing_skies,blast_per_s,blast_dps,blast_uptime,blast_granted_per_s,blast_wasted_per_s,blast_expired_per_s,blast_lightning_per_s"
     } else {
@@ -73,10 +96,6 @@ fn main() {
         ""
     };
     assert!(
-        !cooldowns || !(heroes || sudden || demise),
-        "--cooldowns allows only --slayer-only, --execute and --bins=N"
-    );
-    assert!(
         !demise || (slayer_only && sudden && heroes),
         "--demise needs --slayer-only --heroes --sudden"
     );
@@ -86,23 +105,29 @@ fn main() {
         ""
     };
     // Only the Thane single-target list contains Avatar (apl.tsv:85–86).
-    let variants: &[_] = if blast {
+    let variants: &[_] = if snap {
         &[
-            ("thane", Branch::Thane, false, false, false, false),
-            ("thane", Branch::Thane, false, false, true, false),
-            ("thane", Branch::Thane, false, false, true, true),
+            ("thane", Branch::Thane, true, true, Thunder::Blast),
+            ("thane", Branch::Thane, true, true, Thunder::Snap),
+            ("thane", Branch::Thane, true, true, Thunder::Flashing),
+        ]
+    } else if blast {
+        &[
+            ("thane", Branch::Thane, false, false, Thunder::None),
+            ("thane", Branch::Thane, false, false, Thunder::Blast),
+            ("thane", Branch::Thane, false, false, Thunder::Flashing),
         ]
     } else if cooldowns {
         &[
-            ("slayer", Branch::Slayer, true, false, false, false),
-            ("thane", Branch::Thane, true, false, false, false),
-            ("thane", Branch::Thane, false, true, false, false),
-            ("thane", Branch::Thane, true, true, false, false),
+            ("slayer", Branch::Slayer, true, false, Thunder::None),
+            ("thane", Branch::Thane, true, false, Thunder::None),
+            ("thane", Branch::Thane, false, true, Thunder::None),
+            ("thane", Branch::Thane, true, true, Thunder::None),
         ]
     } else {
         &[
-            ("slayer", Branch::Slayer, false, false, false, false),
-            ("thane", Branch::Thane, false, false, false, false),
+            ("slayer", Branch::Slayer, false, false, Thunder::None),
+            ("thane", Branch::Thane, false, false, Thunder::None),
         ]
     };
     let demise_header = if demise {
@@ -144,7 +169,7 @@ fn main() {
     } else {
         ""
     };
-    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}{blast_header}");
+    println!("profile,branch,dps,grid,states,links,residual,bt_per_s,rb_per_s,rampage_per_s,ww_per_s,enrage,idle,generated,refunded,spent,wasted,auto_dps,bt_dps,rb_dps,rampage_dps,ww_dps,heroes,tc_per_s,lightning_per_s,slayer_per_s,tc_dps,lightning_dps,slayer_dps{extra}{sd_header}{stacks_header}{bin_header}{demise_header}{cooldown_header}{abandon_header}{blast_header}{snap_header}");
     for (profile, race, strength, ratings, main, off) in [
         (
             "low",
@@ -168,12 +193,17 @@ fn main() {
             ratings,
             ..Default::default()
         }];
-        for &(name, branch, recklessness, avatar, thunder_blast, flashing) in variants {
+        for &(name, branch, recklessness, avatar, thunder) in variants {
             if (slayer_only && branch != Branch::Slayer) || (abandon && !recklessness) {
                 continue;
             }
             let start = std::time::Instant::now();
             let mut active = entries.to_vec();
+            let thunder_blast = thunder != Thunder::None;
+            let flashing = thunder == Thunder::Flashing;
+            if thunder == Thunder::Snap {
+                active.push((118833, 1));
+            }
             if thunder_blast {
                 active.push((117382, 1));
             }
@@ -228,6 +258,13 @@ fn main() {
                 "{profile} {name} {:.3} ms",
                 start.elapsed().as_secs_f64() * 1000.
             );
+            let snap_value = if !snap {
+                ""
+            } else if thunder == Thunder::Snap {
+                ",1"
+            } else {
+                ",0"
+            };
             let blast_values = if blast {
                 format!(
                     ",{},{},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9}",
@@ -312,7 +349,7 @@ fn main() {
             } else {
                 String::new()
             };
-            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}{blast_values}",
+            println!("{profile},{name},{:.6},{grid:?},{},{},{:.4e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6},{:.6},{:.6},{},{:.8},{:.8},{:.8},{:.6},{:.6},{:.6}{extra}{sd}{stacks}{bin_value}{demise_values}{cooldown_values}{abandon_values}{blast_values}{snap_value}",
             r.dps,r.states,r.transitions,r.residual,r.bloodthirst_per_second,r.raging_blow_per_second,r.rampage_per_second,
             r.whirlwind_per_second,r.enrage_uptime,r.idle_fraction,r.generated,r.refunded,r.spent,r.wasted,
             r.weapon_dps,r.bloodthirst_dps,r.raging_blow_dps,r.rampage_dps,r.whirlwind_dps,u8::from(heroes),r.clap_per_second,r.lightning_per_second,r.slayer_per_second,r.clap_dps,r.lightning_dps,r.slayer_dps);
