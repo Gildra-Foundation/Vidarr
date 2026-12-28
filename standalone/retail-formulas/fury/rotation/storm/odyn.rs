@@ -107,6 +107,7 @@ impl super::Phases {
             .into_iter()
             .chain(self.timed.iter_mut().flat_map(|m| [&mut m.down, &mut m.up]))
         {
+            let model = std::sync::Arc::get_mut(model).ok_or(Error::Entry)?;
             let cast = model.odyn.as_mut().ok_or(Error::Entry)?;
             cast.offsets = cast.spell.delay_us;
         }
@@ -249,7 +250,7 @@ mod tests {
     #[test]
     fn fractional_expiry_before_one_gcd_prioritizes_rampage_over_bloodbath() {
         let mut phases = prepared();
-        let model = &mut phases.timed.as_mut().unwrap().down;
+        let model = std::sync::Arc::get_mut(&mut phases.timed.as_mut().unwrap().down).unwrap();
         // A 4s refresh followed by ten GCD thirds leaves exactly one
         // third of a microsecond less than a full 923077 us GCD.
         model.strikes.gcd_us = 923_077;

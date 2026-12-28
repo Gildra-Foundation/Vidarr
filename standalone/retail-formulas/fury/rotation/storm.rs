@@ -6,6 +6,7 @@ mod periodic;
 use super::super::cooldowns::Cooldown;
 use super::{wounds, Effect, Failure, Model, Outcome, Rage, Reward, State, WeaponWindow, TERMS};
 use crate::{Error, Ms};
+use std::sync::Arc;
 
 /// sc_warrior.cpp:2386–2389,4026–4045. Both Lightning executions test
 /// the original aura before either scheduled background cast applies.
@@ -58,8 +59,8 @@ pub(super) struct Window<'a> {
 }
 
 struct Timed {
-    down: Model,
-    up: Model,
+    down: Arc<Model>,
+    up: Arc<Model>,
     cast: Cooldown,
 }
 
@@ -67,8 +68,8 @@ struct Timed {
 /// stationary solver and selective sampling use this same expiry split.
 pub(super) struct Phases {
     timed: Option<Box<Timed>>,
-    down: Model,
-    pub up: Model,
+    down: Arc<Model>,
+    pub up: Arc<Model>,
     pub wounds: Option<wounds::storm::Terms>,
     pub odyn: Option<wounds::storm::Source>,
     proc_us: u64,
@@ -106,8 +107,8 @@ impl Phases {
             trigger,
             0,
             Some(Box::new(Timed {
-                down: reck_down,
-                up: reck_up,
+                down: Arc::new(reck_down),
+                up: Arc::new(reck_up),
                 cast,
             })),
         )
@@ -131,7 +132,7 @@ impl Phases {
             || (extension_us > 0 && extension_us <= unit)
             || [&down, &up]
                 .into_iter()
-                .chain(timed.iter().flat_map(|t| [&t.down, &t.up]))
+                .chain(timed.iter().flat_map(|t| [&*t.down, &*t.up]))
                 .any(|m| {
                     m.strikes.gcd_us != unit
                         || m.ww_delay
@@ -157,8 +158,8 @@ impl Phases {
             timed,
             odyn,
             wounds,
-            down,
-            up,
+            down: Arc::new(down),
+            up: Arc::new(up),
             proc_us,
             extension_us,
         })
@@ -219,7 +220,7 @@ impl Phases {
             both: &t.up,
             down: &t.down,
         });
-        let (down, up) = reck.map_or((&self.down, &self.up), |r| (r.down, r.both));
+        let (down, up) = reck.map_or((&*self.down, &*self.up), |r| (r.down, r.both));
         let model = if left > 0 { up } else { down };
         let expiry = (left > 0).then_some((down, (left + 1) / 3));
         (
