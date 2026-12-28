@@ -17,7 +17,13 @@ OMIT = (0, 136735, 112279, 112268, 136069, 117404)
 TARGET = {"adaptive": 0.08, "buffered": 0.065, "checked": 0.065}
 
 
-def schedule(charge):
+def reference_case(mid):
+    from measure_fury_slayer_horizon import cases
+
+    return next(c for c in cases() if c.profile == mid and c.series == "reference")
+
+
+def schedule(charge, mid=None):
     bins = 1 if charge else 24
     # A rotation of the execution order, with a different seed per repeat.
     for i, seed in enumerate((511307, 616393, 717427, 818471, 919511)):
@@ -28,20 +34,29 @@ def schedule(charge):
             n = {"fast": 512, "fixed": 4096}.get(name, 128)
             yield name, i, 4, bins, seed, n, name if name in TARGET else "fixed"
     yield "serial", 0, 1, bins, 511307, 128, "buffered"
-    yield "independent", 0, 4, 1 if charge else 48, 350017, 16384, "fixed"
+    if mid:
+        # Reproduce the frozen large-sample control after all predictions.
+        control = reference_case(mid)
+        yield "independent", 0, 4, 1, control.seed, control.budget, "fixed"
+    else:
+        yield "independent", 0, 4, 1 if charge else 48, 350017, 16384, "fixed"
 
 
-def run(binary, folder, charge):
-    with (folder / "precision.csv").open("x") as rows, (
-        folder / "precision-times.csv"
-    ).open("x") as times:
+def paths(folder, mid):
+    prefix = f"{mid}-" if mid else ""
+    return folder / f"{prefix}precision.csv", folder / f"{prefix}precision-times.csv"
+
+
+def run(binary, folder, charge, mid=None):
+    results, timings = paths(folder, mid)
+    with results.open("x") as rows, timings.open("x") as times:
         writer = csv.writer(times, lineterminator="\n")
         writer.writerow(META)
         print("series,repeat," + FIELDS, file=rows)
-        for name, i, w, bins, seed, n, mode in schedule(charge):
+        for name, i, w, bins, seed, n, mode in schedule(charge, mid):
             cmd = [binary.resolve(), *map(str, (bins, w, seed, n, mode))]
             if charge:
-                cmd.append("charge")
+                cmd.append(mid or "charge")
             data, perf = measure(cmd)
             header, *lines = data.decode().splitlines()
             require(header == FIELDS and len(lines) == 6, name)
@@ -55,10 +70,14 @@ def run(binary, folder, charge):
             print(name, i, perf["wall_s"], flush=True)
 
 
-def check(folder, charge):
+def check(folder, charge, mid=None):
+    omissions = OMIT
+    if mid:
+        from measure_fury_slayer_horizon import OMIT as omissions
+    results, timings = paths(folder, mid)
     columns = FIELDS.split(",")
-    predictions = read(folder / "precision.csv", ["series", "repeat", *columns])
-    costs = read(folder / "precision-times.csv", META)
+    predictions = read(results, ["series", "repeat", *columns])
+    costs = read(timings, META)
     require(len(predictions) == 6 * len(costs), "size")
     cases = {}
     prior = {
@@ -66,7 +85,9 @@ def check(folder, charge):
         for r in predictions
         if r["series"] == "buffered"
     }
-    for j, (timing, params) in enumerate(zip(costs, schedule(charge), strict=True)):
+    for j, (timing, params) in enumerate(
+        zip(costs, schedule(charge, mid), strict=True)
+    ):
         name, i, w, bins, seed, n, mode = params
         rows = predictions[6 * j : 6 * j + 6]
         key = (name, i)
@@ -86,7 +107,7 @@ def check(folder, charge):
         count = int(rows[0]["count"])
         if mode != "checked":
             require(count == max(int(r["count"]) for r in rows[1:]), key)
-        for r, omit in zip(rows, OMIT, strict=True):
+        for r, omit in zip(rows, omissions, strict=True):
             retry = False
             if mode == "checked":
                 before = prior[str(i), omit]
@@ -156,6 +177,16 @@ def check(folder, charge):
         cases[key] = rows, (wall, user + system, rss / 1024), timing["sha256"]
     require(cases["serial", 0][2] == cases["buffered", 0][2], "worker invariance")
     ref = cases["independent", 0][0]
+    if mid:
+        from measure_fury_slayer_horizon import validate
+
+        c = reference_case(mid)
+        frozen = validate(c, (folder / c.file).read_bytes(), {})
+        for row in ref:
+            expected = frozen[int(row["omit"])]
+            for k in ("dps", "se", "gain_pct", "gain_se_pp", "work"):
+                require(float(row[k]) == expected[k], (mid, k))
+        print(mid, "all reference forecasts match the frozen sample")
     for s in dict.fromkeys(k[0] for k in cases):
         trials = [v for (k, i), v in cases.items() if k == s]
         time, cpu, rss = zip(*(v[1] for v in trials))
@@ -213,12 +244,19 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--run", type=Path, nargs=2, metavar=("BINARY", "FOLDER"))
     mode.add_argument("--check", type=Path)
-    parser.add_argument(
+    opening = parser.add_mutually_exclusive_group()
+    opening.add_argument(
+        "--mid",
+        choices=("MID1", "MID2"),
+        help="use the corresponding Slayer Charge controls and saved reference in FOLDER",
+    )
+    opening.add_argument(
         "--charge",
         action="store_true",
         help="use fixed swing times and the distributed opening off-hand delay",
     )
     args = parser.parse_args()
+    charge = args.charge or bool(args.mid)
     if args.run:
-        run(*args.run, args.charge)
-    check(args.run[1] if args.run else args.check, args.charge)
+        run(*args.run, charge, args.mid)
+    check(args.run[1] if args.run else args.check, charge, args.mid)
