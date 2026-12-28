@@ -362,15 +362,15 @@ class Inventory(unittest.TestCase):
         for i in (117392, 123408, 117410, 117398):
             self.assertEqual(admitted[i]["rotation_admission"], "slayer")
             self.assertIn("117411", admitted[i]["rotation_scope"])
-        for i in (112209, 134226, 136447, 136454):
+        for i in (112209, 134226, 136447, 136454, 112271):
             self.assertIn("SimC", admitted[i]["dps_evidence"])
         self.assertIn("35%", admitted[136448]["rotation_scope"])
         self.assertIn("50%", admitted[137487]["rotation_scope"])
 
     def test_direct_and_conditional_rewards(self):
         admitted = [r for r in self.talents if r["rotation_admission"]]
-        self.assertEqual(len(admitted), 114)
-        self.assertEqual(len({r["entry"] for r in admitted}), 105)
+        self.assertEqual(len(admitted), 115)
+        self.assertEqual(len({r["entry"] for r in admitted}), 106)
         self.assertTrue(all(r["rotation_scope"] for r in admitted))
         self.assertFalse(any(r["rotation_admission"] for r in self.extra))
         by_entry = {r["entry"]: r for r in self.talents}
@@ -391,6 +391,9 @@ class Inventory(unittest.TestCase):
         self.assertIn("112301", by_entry[117385]["rotation_scope"])
         for missing in (112284, 117406):  # Bladestorm and Reap the Storm
             self.assertFalse(by_entry[missing]["rotation_admission"])
+        self.assertEqual(by_entry[112271]["rotation_reward"], "gushing_dps")
+        for token in ("385042", "112281", "112285", "117385"):
+            self.assertIn(token, by_entry[112271]["rotation_scope"])
         self.assertEqual(by_entry[137472]["rotation_reward"], "rend_dps")
         self.assertEqual(by_entry[117411]["rotation_reward"], "slayer_dps")
         self.assertEqual(by_entry[117400]["rotation_reward"], "lightning_dps")
@@ -410,6 +413,7 @@ class Inventory(unittest.TestCase):
                 "execute_dps",
                 "wounds_dps",
                 "rend_dps",
+                "gushing_dps",
                 "bloodthirst_dps",
                 "bloodbath_dps",
                 "bloodbath_dot_dps",
@@ -491,14 +495,15 @@ class Inventory(unittest.TestCase):
                 {
                     ("Elkardia", "admitted"): 65,
                     ("Elkardia", "missing"): 5,
-                    ("MID1", "admitted"): 61,
-                    ("MID1", "missing"): 14,
-                    ("MID2", "admitted"): 61,
-                    ("MID2", "missing"): 14,
+                    ("MID1", "admitted"): 62,
+                    ("MID1", "missing"): 13,
+                    ("MID2", "admitted"): 62,
+                    ("MID2", "missing"): 13,
                     ("MID2", "outside"): 5,
                 },
             )
             mid = {
+                112271,
                 112281,
                 137472,
                 136451,

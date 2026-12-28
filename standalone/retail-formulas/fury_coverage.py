@@ -95,7 +95,8 @@ COMMON = {
     134226: "Прямой урон Bloodthirst и Bloodbath. Плоский модификатор бонуса крита не применяется в M70",
     136447: "После крита Bloodthirst или Bloodbath усиливает обе руки Raging Blow и Crushing Blow на 10% в течение 4 с",
     136454: "Rampage даёт до двух зарядов с общим таймером 18 с. Bloodthirst или Bloodbath получает 10% за заряд и расходует один",
-    112270: "На 8 с после Bloodthirst или Bloodbath усиливает периодический урон Bloodbath, Deep Wounds и Rend на 20% в момент тика",
+    112271: "Крит Bloodthirst даёт 4 ярости и накладывает Gushing Wound (385042) на 6 с с переносом до 30%. Без ручных кулдаунов (112281, 112285) и Imminent Demise (117385)",
+    112270: "На 8 с после Bloodthirst или Bloodbath усиливает периодический урон Bloodbath, Deep Wounds, Gushing Wound и Rend на 20% в момент тика",
     136453: "Execute даёт 5 дополнительной ярости до Recklessness и на 4 с усиливает каждый попавший в окно удар Rampage на 10%",
     137472: "Rend от Whirlwind и с Crashing Thunder от Thunder Clap и Thunder Blast. При наличии источника только без ручных кулдаунов и Imminent Demise",
     136448: "Только ниже 35% здоровья цели повышает прямой урон Bloodthirst и Bloodbath на 25%",
@@ -307,6 +308,7 @@ PROCS = {
     117400: "lightning_dps",
     136451: "wounds_dps",
     137472: "rend_dps",
+    112271: "gushing_dps",
 }
 
 
@@ -485,6 +487,7 @@ def dps_evidence(entry):
         134226,
         136447,
         136454,
+        112271,
         117402,
         117404,
         134032,

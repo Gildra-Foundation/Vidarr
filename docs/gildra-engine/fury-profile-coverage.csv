@@ -80,7 +80,7 @@ MID1,slayer,Fury,90397,112266,2,Spite,admitted,accepted,изменение в к
 MID1,slayer,Fury,90398,112267,1,Frenzied Enrage,missing,blocked,не проверено
 MID1,slayer,Fury,90399,112268,1,Fresh Meat,admitted,accepted,изменение в контроле двух атак
 MID1,slayer,Fury,90401,112270,1,Bloodborne,admitted,accepted,изменение DPS в одноцелевом контроле Rust
-MID1,slayer,Fury,90402,112271,1,"Cold Steel, Hot Blood",missing,blocked,не проверено
+MID1,slayer,Fury,90402,112271,1,"Cold Steel, Hot Blood",admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID1,slayer,Fury,90403,112272,1,Focus in Chaos,admitted,accepted,отдельный вклад ранга не проверен
 MID1,slayer,Fury,90406,112275,1,Frenzy,missing,blocked,не проверено
 MID1,slayer,Fury,90407,112276,1,Hack and Slash,admitted,accepted,отдельный вклад ранга не проверен
@@ -155,7 +155,7 @@ MID2,slayer,Fury,90397,112266,2,Spite,admitted,accepted,изменение в к
 MID2,slayer,Fury,90398,112267,1,Frenzied Enrage,missing,blocked,не проверено
 MID2,slayer,Fury,90399,112268,1,Fresh Meat,admitted,accepted,изменение в контроле двух атак
 MID2,slayer,Fury,90401,112270,1,Bloodborne,admitted,accepted,изменение DPS в одноцелевом контроле Rust
-MID2,slayer,Fury,90402,112271,1,"Cold Steel, Hot Blood",missing,blocked,не проверено
+MID2,slayer,Fury,90402,112271,1,"Cold Steel, Hot Blood",admitted,blocked,изменение DPS в одноцелевом контроле Rust со сверкой в SimC
 MID2,slayer,Fury,90403,112272,1,Focus in Chaos,admitted,accepted,отдельный вклад ранга не проверен
 MID2,slayer,Fury,90406,112275,1,Frenzy,missing,blocked,не проверено
 MID2,slayer,Fury,90407,112276,1,Hack and Slash,admitted,accepted,отдельный вклад ранга не проверен
