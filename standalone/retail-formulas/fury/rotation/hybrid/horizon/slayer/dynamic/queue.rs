@@ -57,6 +57,8 @@ impl View<'_> {
             };
             wait = wait.min(gate.max(queue(x.s.execute)));
         }
+        // Avatar expiry can only postpone Thunder readiness. The interval
+        // rescales recharge there. Don't redraw a retry just for that boundary.
         for t in [
             queue(x.cooldown),
             queue(x.thunder.avatar_cd),
@@ -66,7 +68,6 @@ impl View<'_> {
                 0
             },
             u64::from(x.thunder.blast_left),
-            u64::from(x.s.storm.0),
             queue(u64::from(x.s.odyn)),
             x.hands[0],
             x.hands[1],
@@ -247,6 +248,20 @@ mod tests {
         x.s.bt = 1000 * MS;
         x.s.debt = 60_000 * MS;
         x
+    }
+
+    #[test]
+    fn avatar_expiry_alone_does_not_change_the_next_decision_time() {
+        let h = thane(&[]);
+        let v = h
+            .variable
+            .as_ref()
+            .unwrap()
+            .view(&h, Health::new(10_000_000).unwrap())
+            .unwrap();
+        let mut x = idle();
+        x.s.storm.0 = (100 * MS) as u32;
+        assert_eq!(v.idle(&x, v.law.speed(&x), 0), 173 * MS);
     }
 
     #[test]
