@@ -6,8 +6,8 @@ use crate::{fury::rampage::HITS, shared_modifier, spell, Error, Lifetime, Ms, Op
 
 #[derive(Clone, Copy)]
 pub(super) struct Wrath {
-    duration_us: u64,
-    multiplier: f64,
+    pub(super) duration_us: u64,
+    pub(super) multiplier: f64,
 }
 
 impl Wrath {
