@@ -1,4 +1,4 @@
-//! pick|winner|full SEED WORKERS GROUPS [CONFIRM_GROUPS]. Keep race, stats,
+//! pick|winner|paired|full SEED WORKERS GROUPS [CONFIRM_GROUPS]. Keep race, stats,
 //! weapon phases and points per tree fixed, without asserting path legality.
 #[path = "support/thane.rs"]
 mod thane;
@@ -85,17 +85,40 @@ fn main() -> io::Result<()> {
     let groups = args.next().unwrap().parse().unwrap();
     let confirm = args.next().map(|n| n.parse::<usize>().unwrap());
     assert!(args.next().is_none() && confirm.is_some() == (mode != "full"));
-    assert!(matches!(mode.as_str(), "pick" | "winner" | "full"));
+    assert!(matches!(
+        mode.as_str(),
+        "pick" | "winner" | "paired" | "full"
+    ));
     let models = prepare(workers);
     let mut out = io::BufWriter::new(io::stdout().lock());
     writeln!(out,"stage\tmask\tseed\tgroups\tdps\tse\tgain_pct\tgain_se_pp\trank\tcontender\tlightning\trampages\tclaps\trend")?;
     let top = if mode == "pick" { 5 } else { 1 };
     let mut screen = Horizon::screen(&models, DURATION, seed, groups, workers, top, 2.).unwrap();
-    if mode == "winner" {
+    if matches!(mode.as_str(), "winner" | "paired") {
         screen = screen.retain_top(5);
     }
     if let Some(n) = confirm {
         save(&mut out, "screen", screen.ranking())?;
+        if mode == "paired" {
+            let leader = screen
+                .ranking()
+                .iter()
+                .find(|r| r.rank == 1)
+                .unwrap()
+                .standing
+                .index;
+            let (verified, contrasts) = screen.confirm_against_leader(n, workers).unwrap();
+            save(&mut out, "verify", verified.ranking())?;
+            writeln!(out, "leader\tmask\tchange_pct\tse_pp\tunpaired_se_pp")?;
+            for (row, g) in verified.ranking().iter().zip(contrasts) {
+                writeln!(
+                    out,
+                    "{leader}\t{}\t{}\t{}\t{}",
+                    row.standing.index, g.percent, g.standard_error_pp, g.unpaired_error_pp
+                )?;
+            }
+            return out.flush();
+        }
         let verified = screen.confirm(n, workers).unwrap();
         save(&mut out, "verify", verified.ranking())
     } else {
