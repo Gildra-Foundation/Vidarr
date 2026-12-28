@@ -96,6 +96,20 @@ impl Phases {
         let r = &balance.rates.per_second;
         let [bleed, ticks] = if let Some(periodic) = &self.wounds {
             let source = periodic.bloodbath.as_ref().ok_or(Error::Entry)?;
+            // Even vanishingly rare paths must have released all pending
+            // ticks before a renewal with an accelerated deadline. A nonzero
+            // carry requires the hybrid clock, which retains it at the cut.
+            let duration = source
+                .period
+                .checked_mul(source.ticks)
+                .ok_or(Error::Overflow)?;
+            balance.require_expired(unit, |row| {
+                if row[Reward::BloodbathPerSecond as usize] > 0. {
+                    duration
+                } else {
+                    0
+                }
+            })?;
             let result = balance.observe(0u64, |mut s, m, row, d, left| -> Result<_, Failure> {
                 let applied = row[Reward::BloodbathPerSecond as usize] > 0.;
                 if !applied && left == 0 {
