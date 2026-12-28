@@ -64,14 +64,18 @@ def run(binary, folder):
             print(series, profile, hp, perf["wall_s"], perf["max_rss_kib"], flush=True)
 
 
-def check_pair(key, results):
+def check_pair(key, results, fixed=None):
     series, profile, hp = key
     lattice = profile == "lattice"
     rows = results[key]
     require([r["odyn"] for r in rows] == ["0", "1"], key)
     if series == "serial":
         require(rows == results["fast", profile, hp], key)
-    _, seed, groups, warmup, bins = CONFIG[series]
+    if fixed:
+        _, seed, groups, warmup, cycles, bins = fixed
+    else:
+        _, seed, groups, warmup, bins = CONFIG[series]
+        cycles = 64
     if series == "adaptive":
         pilot = float(results["fast", profile, hp][1]["gain_se_pp"])
         seed = following_seed(seed, groups)
@@ -181,18 +185,144 @@ def check_pair(key, results):
                 tuple(
                     int(row[k]) for k in ("seed", "groups", "warmup", "cycles", "bins")
                 )
-                == (seed, groups, warmup, 64, bins),
+                == (seed, groups, warmup, cycles, bins),
                 label,
             )
             require(
-                int(row["steps"]) > groups * (warmup + 64)
+                int(row["steps"]) > groups * (warmup + cycles)
                 and x["se"] > 0
                 and (x["gain_se_pp"] > 0) == bool(i),
                 label,
             )
 
 
-def check(folder):
+def diagnostics(results):
+    for hp in ("100", "15"):
+        # Fix seed and budget. Change only the hand and bleed offsets,
+        # then only the number of phase bins.
+        yield ("timing", "extended", hp), ("timing", 971532, 512, 8, 64, 48)
+        yield ("same_grid", "extended", hp), ("sample", 971532, 512, 8, 64, 24)
+        # Keep 16,384 periods per phase, quadruple group length.
+        yield ("duration", "lattice", hp), ("sample", 682931, 64, 64, 256, 0)
+    # A single fresh high-budget confirmation for pairs where the observed
+    # adaptive standard error missed the target. No independent result is
+    # consulted to choose which builds or phases to refine.
+    for (mode, profile, hp), pair in results.items():
+        if mode == "adaptive" and float(pair[1]["gain_se_pp"]) > 0.08:
+            yield ("confirm", profile, hp), ("sample", 452969, 512, 8, 64, 24)
+
+
+def control_header(series):
+    name = "timing" if series == "timing" else "odyn"
+    return COLUMNS["samples"].replace(",odyn,", f",{name},")
+
+
+def supplemental(binary, folder, results):
+    with (folder / "control-times.csv").open("x", newline="") as out, (
+        folder / "controls.csv"
+    ).open("x") as rows:
+        writer = csv.DictWriter(out, META, lineterminator="\n")
+        writer.writeheader()
+        print("series," + COLUMNS["samples"].replace(",odyn,", ",variant,"), file=rows)
+        for key, settings in diagnostics(results):
+            series, profile, hp = key
+            mode, *params = settings
+            data, perf = measure(
+                [binary.resolve(), profile, hp, mode, "4", *map(str, params)]
+            )
+            header, *lines = data.decode().splitlines()
+            require(header == control_header(series) and len(lines) == 2, key)
+            for line in lines:
+                print(series, line, sep=",", file=rows)
+            writer.writerow(
+                dict(zip(META[:4], (*key, 4)), **perf, sha256=sha256(data).hexdigest())
+            )
+            print(*key, perf["wall_s"], flush=True)
+
+
+def check_supplemental(folder, results):
+    cases = dict(diagnostics(results))
+    pairs = {key: [] for key in cases}
+    h = COLUMNS["samples"].replace(",odyn,", ",variant,")
+    for key, row in records(folder, "controls", ["series", *h.split(",")]):
+        require(key in cases, key)
+        del row["series"]
+        pairs[key].append(row)
+    seen = set()
+    for key, cost in records(folder, "control-times", META):
+        require(key in cases and key not in seen and cost["workers"] == "4", key)
+        seen.add(key)
+        series, profile, hp = key
+        mode, seed, groups, warmup, cycles, bins = cases[key]
+        a, b = pairs[key]
+        header = control_header(series)
+        raw = "\n".join([header, *(",".join(r.values()) for r in (a, b))]) + "\n"
+        require(sha256(raw.encode()).hexdigest() == cost["sha256"], key)
+        wall, user, system, rss = (float(cost[k]) for k in PARAMS)
+        require(
+            all(isfinite(v) and v >= 0 for v in (wall, user, system, rss))
+            and min(wall, user + system, rss) > 0,
+            key,
+        )
+        if mode == "timing":
+            ref = results["independent", profile, hp][1]
+            require((a["variant"], b["variant"]) == ("immediate", "delayed"), key)
+            # With exactly the same stream and grid, only the two Odyn
+            # damage terms, pending ticks and estimates derived from them
+            # can change. In particular cooldown, proc and rage stay fixed.
+            for k, v in ref.items():
+                if k not in ("odyn", "gain_pct", "gain_se_pp"):
+                    require(a[k] == v, (key, k))
+            for k, v in a.items():
+                if k not in (
+                    "variant",
+                    "dps",
+                    "odyn_direct",
+                    "odyn_dot",
+                    "odyn_ticks_per_s",
+                    "odyn_carry_per_s",
+                    "se",
+                    "gain_pct",
+                    "gain_se_pp",
+                ):
+                    require(b[k] == v, (key, k))
+            for row in (a, b):
+                close_ticks = float(row["odyn_ticks_per_s"]) + float(
+                    row["odyn_carry_per_s"]
+                )
+                require(
+                    isclose(close_ticks, 4 * float(row["odyn_per_s"]), abs_tol=1e-8),
+                    key,
+                )
+            change = lambda k: float(b[k]) - float(a[k])
+            require(
+                isclose(
+                    change("dps"),
+                    change("odyn_direct") + change("odyn_dot"),
+                    abs_tol=1e-8,
+                ),
+                key,
+            )
+            require(
+                isclose(
+                    float(b["gain_pct"]),
+                    100 * change("dps") / float(a["dps"]),
+                    abs_tol=1e-9,
+                )
+                and float(b["gain_se_pp"]) > 0,
+                key,
+            )
+        else:
+            rows = [
+                {("odyn" if k == "variant" else k): v for k, v in r.items()}
+                for r in (a, b)
+            ]
+            check_pair(key, {key: rows}, cases[key])
+        print(*key, "gain / SE", b["gain_pct"], b["gain_se_pp"])
+    require(seen == cases.keys(), "missing controls")
+
+
+def check(folder, supplement=None):
     results = {key: [] for key in cases()}
     for name, h in COLUMNS.items():
         for key, row in records(folder, name, ["series", *h.split(",")]):
@@ -220,6 +350,9 @@ def check(folder):
     for key in results:
         check_pair(key, results)
     print(len(results), "processes verified")
+    if supplement:
+        supplemental(supplement, folder, results)
+    check_supplemental(folder, results)
 
     for series, reference in [
         ("coarse", "matrix"),
@@ -269,7 +402,14 @@ if __name__ == "__main__":
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--run", nargs=2, type=Path, metavar=("BINARY", "FOLDER"))
     action.add_argument("--check", type=Path, metavar="FOLDER")
+    action.add_argument(
+        "--supplement", nargs=2, type=Path, metavar=("BINARY", "FOLDER")
+    )
     args = parser.parse_args()
     if args.run:
         run(*args.run)
-    check(args.check or args.run[1])
+    if args.check:
+        check(args.check)
+    else:
+        binary, folder = args.run or args.supplement
+        check(folder, binary)
