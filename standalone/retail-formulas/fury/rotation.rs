@@ -13,6 +13,7 @@ mod storm;
 mod thunder_clock;
 mod variants;
 mod windows;
+mod wounds;
 use super::{
     analytical::{Failure, StrikeTerms},
     auto_attacks::Active,
@@ -87,6 +88,10 @@ pub struct RotationRates {
     pub bloodbath_per_second: f64,
     pub crushing_blow_dps: f64,
     pub crushing_blow_per_second: f64,
+    pub wounds_dps: f64,
+    pub wounds_ticks_per_second: f64,
+    pub wounds_effective_ticks_per_second: f64,
+    pub wounds_uptime: f64,
     pub bloodbath_dot_dps: f64,
     pub bloodbath_ticks_per_second: f64,
     /// Total grants, counting both triggers if they coincide.
@@ -211,6 +216,7 @@ struct Model {
     fold_power_age: bool,
     stable_thunder_clock: bool,
     bleed: Option<super::bloodbath::Bleed>,
+    wounds: Option<super::bloodbath::Bleed>,
     replaced: bool,
     recklessness: bool,
     avatar: bool,
@@ -356,6 +362,7 @@ impl Model {
                     hack_and_slash: s.hack > 0,
                     sudden_death: s.sd.stacks > 0,
                     wrath_and_fury: self.wrath,
+                    deep_wounds: self.wounds.is_some(),
                     recklessness: self.recklessness,
                     // Until Bladestorm is admitted, its unstarted cooldown
                     // is ready (Slayer APL 50).
@@ -1104,6 +1111,7 @@ impl Fury {
                 | 112259 | 112261 | 112265 | 112266 | 112268 | 112272 | 112276 | 112277
                 | 112279 | 112292 | 112296 | 112298 | 112299 | 112300 | 112301 | 119112
                 | 134031 | 134033 => (),
+                136451 if !timed && self.entry(117385).is_none() => (),
                 // Berserk changes only AP. Its finite conditional reward
                 // currently requires the regular Slayer cooldown product.
                 137002..=137004
@@ -1366,6 +1374,11 @@ impl Fury {
                 capacitance,
                 thunder_clock: thunder_clock::Clock::new(&strikes, clap.as_ref(), blast.as_ref())?,
                 bleed,
+                wounds: if normal.applies_deep_wounds {
+                    Some(self.deep_wounds_bleed(race, &stats, dps, recklessness, avatar)?)
+                } else {
+                    None
+                },
                 replaced,
                 recklessness,
                 avatar,
@@ -1400,7 +1413,8 @@ impl Fury {
                 ww_delay,
                 wrath: self.entry(112255).is_some(),
             };
-            model.fold_blast_age = (self.entry(112285).is_some() || power.is_some())
+            model.fold_blast_age = model.wounds.is_none()
+                && (self.entry(112285).is_some() || power.is_some())
                 && [112255, 112259, 117413]
                     .iter()
                     .all(|id| self.entry(*id).is_some())
@@ -1421,6 +1435,7 @@ impl Fury {
         let power = model.power;
         let blast_chance = model.blast.as_ref().map_or(0., |b| b[0].chance);
         let mut usage = windows::Usage::default();
+        let mut wounds = markov::rolling::Rates::default();
         let demise = self.entry(117385).is_some();
         let (r, slayer_per_second, slayer_dps, residual, executioner, forced) = if timed {
             let (r, t) = windows::balance(self, branch, model, prepare)?;
@@ -1432,7 +1447,8 @@ impl Fury {
                 model.demise(dominance.ok_or(Error::Entry)?, stacks)?;
             (r, events, damage, 0., Some(stacks), events / 3.)
         } else {
-            let base = markov::rates::balance_hashed(State::default(), |s| model.row(s, None))?;
+            let (base, periodic) = model.stationary()?;
+            wounds = periodic;
             if let Some(proc) = dominance {
                 let stacks = model
                     .execute
@@ -1512,6 +1528,10 @@ impl Fury {
             crushing_blow_dps,
             bloodbath_per_second: r.per_second[Reward::BloodbathPerSecond as usize],
             crushing_blow_per_second: r.per_second[Reward::CrushingBlowPerSecond as usize],
+            wounds_dps: wounds.damage,
+            wounds_ticks_per_second: wounds.ticks,
+            wounds_effective_ticks_per_second: wounds.effective,
+            wounds_uptime: wounds.uptime,
             bloodbath_dot_dps: usage.bleed,
             bloodbath_ticks_per_second: usage.ticks,
             recklessness_per_second: usage.reck,
@@ -1543,7 +1563,7 @@ impl Fury {
             dps: 0.,
             states: r.states,
             transitions: r.transitions,
-            residual: r.residual.max(residual),
+            residual: r.residual.max(residual).max(wounds.residual),
             weapon_dps,
             bloodthirst_dps,
             raging_blow_dps,
@@ -1579,7 +1599,8 @@ impl RotationRates {
             + self.whirlwind_dps
             + self.bloodbath_dps
             + self.crushing_blow_dps
-            + self.bloodbath_dot_dps;
+            + self.bloodbath_dot_dps
+            + self.wounds_dps;
         if dps.is_finite() {
             Ok(dps)
         } else {

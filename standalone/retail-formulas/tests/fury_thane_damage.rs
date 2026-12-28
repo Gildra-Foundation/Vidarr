@@ -149,6 +149,10 @@ fn compare_all(actual: &RotationRates, full: RotationRates, additions: &[u32]) {
         execute_dps,
         execute_per_second,
         execute_spend,
+        wounds_dps,
+        wounds_ticks_per_second,
+        wounds_effective_ticks_per_second,
+        wounds_uptime,
         slayer_dps,
         slayer_per_second,
         weapon_dps,
@@ -179,6 +183,24 @@ fn compare_all(actual: &RotationRates, full: RotationRates, additions: &[u32]) {
         refunded,
         wasted,
     );
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "rolling bleed distribution for release builds"
+)]
+fn deep_wounds_survives_reuse_of_the_thane_damage_solution() {
+    let mut case = Case::new(&[136451]);
+    case.target.health_pct = 15.;
+    let solution = case.prepare().unwrap();
+    let base = solution.rates(ThaneBonuses::default()).unwrap();
+    let all = case.compare(&solution, &[117405, 136069, 117394]);
+    assert!(all.wounds_dps > 0. && all.wounds_uptime > 0.);
+    assert!((all.wounds_effective_ticks_per_second - 6. * all.execute_per_second).abs() < 1e-7);
+    assert!((all.wounds_uptime - all.wounds_ticks_per_second).abs() < 1e-7);
+    assert_eq!(all.wounds_dps, base.wounds_dps);
+    assert!(all.lightning_dps > base.lightning_dps);
 }
 
 #[test]

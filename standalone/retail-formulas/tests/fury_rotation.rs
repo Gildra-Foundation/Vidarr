@@ -469,6 +469,96 @@ fn phase(health_pct: f64) -> Target {
 }
 
 #[test]
+fn deep_wounds_rejects_unsupported_cooldown_and_imminent_demise_products() {
+    // Each companion build is valid on its own. In particular Avatar
+    // needs the Thane list and Imminent Demise needs both prerequisites.
+    for (branch, extra) in [
+        (Branch::Slayer, vec![(112281, 1), (136451, 1)]),
+        (Branch::Thane, vec![(112281, 1), (136451, 1)]),
+        (Branch::Thane, vec![(112285, 1), (136451, 1)]),
+        (
+            Branch::Slayer,
+            vec![(136451, 1), (117411, 1), (112301, 1), (117385, 1)],
+        ),
+    ] {
+        assert_eq!(
+            calc(branch, Grid::Five, &extra, phase(15.)).unwrap_err(),
+            Failure::UnsupportedTalent(136451)
+        );
+    }
+}
+
+#[test]
+fn deep_wounds_moves_thane_execute_ahead_of_ordinary_raging_blow() {
+    use retail_formulas::fury::priority::{Action::*, Conditions, Priority};
+    let policy = Priority::prepare(Branch::Thane).unwrap();
+    let choose = |deep_wounds, hack_and_slash| {
+        policy
+            .choose(
+                Conditions {
+                    rage: 40.,
+                    deep_wounds,
+                    hack_and_slash,
+                    ..Default::default()
+                },
+                |a| matches!(a, Execute | RagingBlow),
+            )
+            .unwrap()
+    };
+    assert_eq!(choose(false, false), Some(RagingBlow)); // lines 100, 103
+    assert_eq!(choose(true, false), Some(Execute)); // line 99
+    assert_eq!(choose(true, true), Some(RagingBlow)); // line 95
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "rolling bleed distribution for release builds"
+)]
+fn deep_wounds_conserves_six_tick_weights_per_execute_in_both_lists() {
+    let extra = [(136451, 1)];
+    for branch in [Branch::Slayer, Branch::Thane] {
+        let healthy = calc(branch, Grid::Five, &extra, phase(100.)).unwrap();
+        close(healthy.execute_per_second, 0.);
+        close(healthy.wounds_dps, 0.);
+        close(healthy.wounds_ticks_per_second, 0.);
+        close(healthy.wounds_effective_ticks_per_second, 0.);
+        close(healthy.wounds_uptime, 0.);
+
+        let plain = calc(branch, Grid::Five, &[], phase(15.)).unwrap();
+        let r = calc(branch, Grid::Five, &extra, phase(15.)).unwrap();
+        assert!(r.execute_per_second > 0. && r.wounds_dps > 0.);
+        assert!(r.wounds_uptime > 0. && r.wounds_uptime <= 1. + 1e-7);
+        assert!((r.wounds_uptime - r.wounds_ticks_per_second).abs() < 1e-7);
+        assert!((r.wounds_effective_ticks_per_second - 6. * r.execute_per_second).abs() < 1e-7);
+        // Refresh redistributes pending weight, never loses it. Each
+        // physical tick can pay out more than one unit of damage.
+        assert!(r.wounds_ticks_per_second <= r.wounds_effective_ticks_per_second + 1e-7);
+        close(r.spent + r.wasted, r.generated + r.refunded);
+        close(
+            r.dps,
+            r.weapon_dps
+                + r.execute_dps
+                + r.raging_blow_dps
+                + r.bloodthirst_dps
+                + r.whirlwind_dps
+                + r.rampage_dps
+                + r.wounds_dps,
+        );
+        if branch == Branch::Slayer {
+            close(r.dps - r.wounds_dps, plain.dps);
+            close(r.execute_per_second, plain.execute_per_second);
+            close(r.raging_blow_per_second, plain.raging_blow_per_second);
+            close(r.rampage_per_second, plain.rampage_per_second);
+            close(r.spent, plain.spent);
+            close(r.enrage_uptime, plain.enrage_uptime);
+        } else {
+            assert!((r.execute_per_second - plain.execute_per_second).abs() > 1e-8);
+        }
+    }
+}
+
+#[test]
 fn execute_uses_rage_from_the_same_state_as_rampage() {
     for branch in [Branch::Slayer, Branch::Thane] {
         let run = |pct| calc(branch, Grid::Five, &[], phase(pct)).unwrap();
