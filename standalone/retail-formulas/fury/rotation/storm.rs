@@ -116,6 +116,7 @@ impl Phases {
 
     /// Slayer shares the decision and cooldown clocks but never enters
     /// Avatar. Alias each unused Avatar column to its ordinary model.
+    /// Delayed hand bounds are checked by the selected Slayer law.
     pub fn slayer(down: Model, timed: Option<(Model, Cooldown)>) -> Result<Self, Failure> {
         let unit = down.strikes.gcd_us;
         let up = timed.as_ref().map_or(&down, |(m, _)| m);
@@ -132,10 +133,6 @@ impl Phases {
                     || m.clap.is_some()
                     || m.blast.is_some()
                     || m.replaced != (m.bleed.is_some() && m.recklessness)
-                    || m.ww_delay
-                        .iter()
-                        .chain(&m.rampage_delay)
-                        .any(|&us| us >= unit)
             })
         {
             return Err(Error::Entry.into());

@@ -45,6 +45,16 @@ impl Bladestorm {
     /// M70 sc_warrior.cpp:3236–3240,3277–3300. The hasted period is
     /// already rounded to milliseconds. The Demise ratio then truncates
     /// (timespan.hpp:132). Multiply that period by the new interval count.
+    pub(super) fn schedule_at(mut self, stacks: u8, haste: f64) -> Result<Schedule, Error> {
+        // The driver validates a one-second base period in bladestorm_base.
+        let ms = (1000. * haste).round();
+        if !(1. ..=f64::from(u32::MAX)).contains(&ms) {
+            return Err(Error::Stats);
+        }
+        self.base_period_ms = ms as u64;
+        self.schedule(stacks)
+    }
+
     pub fn schedule(self, stacks: u8) -> Result<Schedule, Error> {
         if stacks > self.demise_cap {
             return Err(Error::Stats);

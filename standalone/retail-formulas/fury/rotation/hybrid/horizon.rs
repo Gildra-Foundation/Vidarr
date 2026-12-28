@@ -30,6 +30,27 @@ use crate::{
 };
 use std::ops::ControlFlow;
 
+// Refine one uniform coordinate without drawing per effect. Exact mode
+// simply retains the original probabilities, including zero-mass edges.
+fn weights<const N: usize>(p: [f64; N], draw: &mut Option<Ticket>) -> [f64; N] {
+    let Some(ticket) = draw else { return p };
+    let mut left = 1.;
+    let mut result = [0.; N];
+    let last = p.iter().rposition(|&q| q > 0.).expect("nonempty law");
+    for (i, q) in p.into_iter().enumerate() {
+        if q == 0. {
+            continue;
+        }
+        if i == last || q >= left || ticket.pick(q / left) == 0 {
+            result[i] = 1.;
+            ticket.0 = ticket.0.min(1.0_f64.next_down());
+            return result;
+        }
+        left -= q;
+    }
+    unreachable!()
+}
+
 type Edge = Outcome<State, TERMS>;
 
 /// Stationary target in melee. Auto-attack starts first. A zero offset
@@ -42,11 +63,12 @@ pub struct Pull {
 }
 
 /// One target, initially at full health, falling linearly to zero.
-/// Empty initial rage. No item procs or temporary haste changes.
+/// Empty initial rage. Temporary haste requires the variable Slayer law.
 /// Compile once, then reuse at multiple durations and precision budgets.
 pub struct Horizon {
     phases: Vec<Storm>,
     slayer: Option<Slayer>,
+    variable: Option<Box<slayer::dynamic::Law>>,
     map: [usize; 4],
     base: State,
     schedule: Option<Schedule>,
@@ -140,7 +162,7 @@ impl Horizon {
         candidates: &[Candidate<'_>],
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
-        Self::compile(candidates, None, Branch::Thane, workers)
+        Self::compile(candidates, None, Branch::Thane, workers, false)
     }
 
     /// Keep a fixed weapon clock for the entire horizon. Specify one bin
@@ -151,7 +173,7 @@ impl Horizon {
         pull: Pull,
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
-        Self::compile(candidates, Some(pull), Branch::Thane, workers)
+        Self::compile(candidates, Some(pull), Branch::Thane, workers, false)
     }
 
     /// Single-target Slayer with a fixed opening and constant GCD.
@@ -160,7 +182,7 @@ impl Horizon {
         pull: Pull,
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
-        Self::compile(candidates, Some(pull), Branch::Slayer, workers)
+        Self::compile(candidates, Some(pull), Branch::Slayer, workers, false)
     }
 
     /// Slayer with the same truncated off-hand delay as prepare_charge.
@@ -168,7 +190,7 @@ impl Horizon {
         candidates: &[Candidate<'_>],
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
-        Self::charge(candidates, Branch::Slayer, workers)
+        Self::charge(candidates, Branch::Slayer, workers, false)
     }
 
     /// Charge with a truncated opening delay distribution. The marginal
@@ -177,19 +199,35 @@ impl Horizon {
         candidates: &[Candidate<'_>],
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
-        Self::charge(candidates, Branch::Thane, workers)
+        Self::charge(candidates, Branch::Thane, workers, false)
+    }
+
+    /// General and weapon-only haste, preserving actual contact deadlines.
+    pub fn prepare_slayer_variable_pull(
+        candidates: &[Candidate<'_>],
+        pull: Pull,
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
+        Self::compile(candidates, Some(pull), Branch::Slayer, workers, true)
+    }
+    pub fn prepare_slayer_variable_charge(
+        candidates: &[Candidate<'_>],
+        workers: usize,
+    ) -> Result<Vec<Self>, Failure> {
+        Self::charge(candidates, Branch::Slayer, workers, true)
     }
 
     fn charge(
         candidates: &[Candidate<'_>],
         branch: Branch,
         workers: usize,
+        variable: bool,
     ) -> Result<Vec<Self>, Failure> {
         let pull = Pull {
             charge: true,
             off_hand_us: Delay::FIRST_MS * 1000,
         };
-        let mut models = Self::compile(candidates, Some(pull), branch, workers)?;
+        let mut models = Self::compile(candidates, Some(pull), branch, workers, variable)?;
         for m in &mut models {
             m.delay = Some(Delay::charge(m.schedule.ok_or(Error::Entry)?)?);
         }
@@ -201,6 +239,7 @@ impl Horizon {
         pull: Option<Pull>,
         branch: Branch,
         workers: usize,
+        variable: bool,
     ) -> Result<Vec<Self>, Failure> {
         if candidates.is_empty() || workers == 0 {
             return Err(Error::Stats.into());
@@ -238,7 +277,7 @@ impl Horizon {
                 markov::parallel::ordered(
                     plan.len(),
                     std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?,
-                    |i| slayer::phase(plan[i]),
+                    |i| slayer::phase(plan[i], variable),
                     |_, model| phases.push(model),
                 )?;
                 phases
@@ -263,16 +302,24 @@ impl Horizon {
                     return Err(Error::Entry.into());
                 }
                 let schedule = pull
-                    .map(|p| Schedule::new(&plain.autos, p.off_hand_us, 6 * unit))
+                    .map(|p| {
+                        Schedule::new(
+                            &plain.autos,
+                            p.off_hand_us,
+                            if variable { 0 } else { 6 * unit },
+                        )
+                    })
                     .transpose()?;
                 let (mut damage, mut swings) = match schedule {
                     Some(clock) => clock.first().terms(0, 0, |_| &plain.autos)?,
                     None => plain.autos.opening_pair()?,
                 };
+                let mut charge = Rage::default();
                 if pull.is_some_and(|p| p.charge) {
                     let stats = c.build.precombat(c.race, c.items, c.full_plate)?;
                     let (impact, grant) =
                         c.build.opening_charge(c.race, &stats, c.weapons[0].dps)?;
+                    charge = grant;
                     damage += impact;
                     for (rage, _) in &mut swings {
                         *rage = plain
@@ -295,9 +342,19 @@ impl Horizon {
                     return Err(Error::Stats.into());
                 }
                 Ok(Self {
+                    variable: if variable {
+                        Some(Box::new(slayer::dynamic::Law::new(
+                            c,
+                            m,
+                            pull.ok_or(Error::Entry)?.off_hand_us,
+                            charge,
+                        )?))
+                    } else {
+                        None
+                    },
                     slayer: match branch {
                         Branch::Thane => None,
-                        Branch::Slayer => Some(Slayer::new(c, m)?),
+                        Branch::Slayer => Some(Slayer::new(c, m, variable)?),
                     },
                     phases,
                     map,
@@ -322,8 +379,14 @@ impl Horizon {
     fn clock(&self, us: u64) -> Result<Clock, Failure> {
         let health = Health::new(us)?;
         // A draw uses one stream position per decision plus an opening
-        // position. The minimum decision interval is one third of a GCD.
-        if health.length().div_ceil(self.unit) >= u64::from(u32::MAX) {
+        // position. Variable Slayer may include short waits for the end of
+        // a lock and Bolt. At most two such waits between full GCDs.
+        let stride = if self.variable.is_some() {
+            750_000
+        } else {
+            self.unit
+        };
+        if health.length().div_ceil(stride) >= u64::from(u32::MAX) {
             return Err(Error::Stats.into());
         }
         Ok(Clock {

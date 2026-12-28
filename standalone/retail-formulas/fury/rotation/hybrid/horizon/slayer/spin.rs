@@ -18,8 +18,8 @@ use crate::{
 const LOCK: u8 = 8; // 4 hasted seconds / 1.5 hasted seconds per GCD
 
 pub(super) struct Cast {
-    hit: [Bladestorm; 2],
-    bolt: Option<[StormBolt; 2]>,
+    pub(super) hit: [Bladestorm; 2],
+    pub(super) bolt: Option<[StormBolt; 2]>,
 }
 
 impl Cast {
@@ -64,11 +64,11 @@ impl Cast {
 
 #[derive(Default, Clone, Copy)]
 pub(super) struct Rules {
-    lifetime: u64,
-    per_stack: f64,
-    cap: u8,
-    reduction: u64,
-    grants: u8,
+    pub(super) lifetime: u64,
+    pub(super) per_stack: f64,
+    pub(super) cap: u8,
+    pub(super) reduction: u64,
+    pub(super) grants: u8,
 }
 
 impl Rules {

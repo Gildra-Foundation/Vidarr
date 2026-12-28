@@ -31,8 +31,16 @@ impl Table {
         base: &Phases,
         prepare: &impl Fn(bool, bool, u8) -> Result<Model, Failure>,
     ) -> Result<Self, Failure> {
+        Self::with_minimum(base, prepare, base.up.strikes.gcd_us)
+    }
+
+    pub(in crate::fury::rotation) fn with_minimum(
+        base: &Phases,
+        prepare: &impl Fn(bool, bool, u8) -> Result<Model, Failure>,
+        minimum_us: u64,
+    ) -> Result<Self, Failure> {
         let cast = base.cast().ok_or(Error::Entry)?;
-        let clock = Clock::new(base.up.strikes.gcd_us, cast.berserk_stacks)?;
+        let clock = Clock::new(minimum_us, cast.berserk_stacks)?;
         if base.down.rampage_delay[0] != 0
             || base.down.rampage_delay[1..].iter().any(|&us| us <= 1000)
             || base.down.clap.is_some()

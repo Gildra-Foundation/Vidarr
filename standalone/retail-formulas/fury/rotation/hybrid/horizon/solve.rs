@@ -355,13 +355,21 @@ impl Horizon {
             let mut sum = Reward::default();
             let mut work = 0;
             for (ms, p) in delay.offsets() {
-                let (r, count) = self.conditional(clock.delayed(ms)?, limit - work)?;
+                let (r, count) = if let Some(v) = &self.variable {
+                    v.exact(self, clock.health, ms * 1000, limit - work)?
+                } else {
+                    self.conditional(clock.delayed(ms)?, limit - work)?
+                };
                 sum.add(r, p);
                 work += count;
             }
             (sum, work)
         } else {
-            self.conditional(clock, limit)?
+            if let Some(v) = &self.variable {
+                v.exact(self, clock.health, v.off_us, limit)?
+            } else {
+                self.conditional(clock, limit)?
+            }
         };
         totals
             .passives(true, self.slayer.as_ref().map_or(1., |s| s.cyclone))
@@ -444,6 +452,9 @@ impl Horizon {
 
     fn sample(&self, health: Health, seed: u64, group: usize) -> Result<Reward, Failure> {
         let mut rng = Stream::new(seed, group);
+        if let Some(v) = &self.variable {
+            return v.sample(self, health, &mut rng);
+        }
         let mut clock = Clock {
             health,
             schedule: self.schedule,
@@ -479,7 +490,8 @@ impl Horizon {
     }
 
     pub(super) fn share(&self, other: &Self) -> Option<f64> {
-        if self.slayer.is_some() != other.slayer.is_some()
+        if self.variable.is_some() != other.variable.is_some()
+            || self.slayer.is_some() != other.slayer.is_some()
             || self.map != other.map
             || self.schedule != other.schedule
             || self.delay != other.delay

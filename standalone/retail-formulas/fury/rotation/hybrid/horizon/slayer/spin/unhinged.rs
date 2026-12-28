@@ -2,34 +2,13 @@
 //! only at odd ticks, before the two hands. The instant tick is zero.
 //! At most two contacts per row. Exact and sampled contractions share
 //! all conditional rewards and destinations.
-use super::super::super::{executioner::Contacts, Clock, Horizon, Ticket};
+use super::super::super::{executioner::Contacts, weights, Clock, Horizon, Ticket};
 use super::{Action, Cursor, Error, Failure, Frame, Rage, Reward, Slayer, Split, Window};
 use crate::fury::{
     rotation::{storm::Phases, Effect, Model},
     sudden_death::Branch,
     weapon_window::Schedule,
 };
-
-// Refine one uniform coordinate without drawing per effect. Exact mode
-// simply retains the original probabilities, including zero-mass edges.
-fn weights<const N: usize>(p: [f64; N], draw: &mut Option<Ticket>) -> [f64; N] {
-    let Some(ticket) = draw else { return p };
-    let mut left = 1.;
-    let mut result = [0.; N];
-    let last = p.iter().rposition(|&q| q > 0.).expect("nonempty law");
-    for (i, q) in p.into_iter().enumerate() {
-        if q == 0. {
-            continue;
-        }
-        if i == last || q >= left || ticket.pick(q / left) == 0 {
-            result[i] = 1.;
-            ticket.0 = ticket.0.min(1.0_f64.next_down());
-            return result;
-        }
-        left -= q;
-    }
-    unreachable!()
-}
 
 #[derive(Clone, Copy)]
 struct Node {

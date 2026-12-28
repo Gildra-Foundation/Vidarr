@@ -1,5 +1,326 @@
-//! Finite conditional rewards at variable haste, with exact real deadlines.
+//! Nonuniform decision intervals. Marginalize immediate damage and
+//! contract only the joint successors carrying feedback. Exact and
+//! conditional evaluation share the entire transition function.
 mod auras;
 mod dots;
 mod impact;
-use super::{Action, Error};
+mod step;
+use super::super::{weights, Health, Horizon, State, Ticket};
+use super::{Action, Candidate, Error, Failure, Reward, Slayer, Storm, Terms};
+use crate::{
+    fury::{
+        auto_attacks::{
+            wild::{Impact as White, Law as WhiteLaw},
+            Active,
+        },
+        equipped::Precombat,
+        haste::{self, Speed, Trigger},
+        rage::Rage,
+        rotation::{storm::Phases, Model},
+        sudden_death::{Dynamic, SuddenDeath},
+    },
+    markov::{self, sample::Stream},
+};
+use std::collections::BTreeMap;
+
+pub(in crate::fury::rotation::hybrid::horizon) struct Law {
+    pub off_us: u64,
+    charge: Rage,
+    auras: auras::Rules,
+    speed: haste::Rules,
+    layout: impact::Layout,
+    sd: Option<SuddenDeath>,
+    base: Precombat,
+    stance: bool,
+    periods: [f64; 2],
+    // Per strength, Recklessness, Enrage, ready/locked ICD and hand mask.
+    white: Vec<[WhiteLaw; 3]>,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
+struct Point {
+    elapsed: u64,
+    s: State,
+    reck: u64,
+    cooldown: u64,
+    cold: u64,
+    tail: u64,
+    hands: [u64; 2],
+    speed: haste::Timers,
+    auras: auras::Timers,
+    sd: Dynamic,
+    dots: dots::Dots,
+    spin: Spin,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
+struct Spin {
+    cd: u64,
+    bolt: u64,
+    remaining: u64,
+    tick: u64,
+    odd: bool,
+    target: u8,
+    target_left: u64,
+    demise: u8,
+    demise_left: u64,
+}
+
+struct View<'a> {
+    h: &'a Horizon,
+    law: &'a Law,
+    slayer: &'a Slayer,
+    hp: Health,
+}
+
+impl Law {
+    pub fn new(
+        c: &Candidate<'_>,
+        phase: &Storm,
+        off_us: u64,
+        charge: Rage,
+    ) -> Result<Self, Failure> {
+        let b = c.build;
+        let base = b.precombat(c.race, c.items, c.full_plate)?;
+        let stance = b.entry(112182).is_some();
+        let auras = auras::Rules::new(b)?;
+        let levels = phase.stacks.as_ref().map_or(0, |t| t.clock.levels());
+        if auras.levels() > levels {
+            return Err(Error::Entry.into());
+        }
+        let mut white = Vec::new();
+        for level in 0..=levels {
+            let (stats, _) = b.precombat_with_berserk(c.race, c.items, c.full_plate, level)?;
+            for recklessness in [false, true] {
+                if recklessness && phase.phases.cast().is_none() {
+                    break;
+                }
+                for enraged in [false, true] {
+                    let pair = b.auto_attacks(
+                        c.race,
+                        &stats,
+                        c.weapons,
+                        Active {
+                            berserker_stance: stance,
+                            recklessness,
+                            enraged,
+                            ..Default::default()
+                        },
+                    )?;
+                    for ready in [false, true] {
+                        white.push([
+                            pair.wild(White::Main, ready)?,
+                            pair.wild(White::Off, ready)?,
+                            pair.wild(White::Both, ready)?,
+                        ]);
+                    }
+                }
+            }
+        }
+        let m = &phase.phases.up;
+        Ok(Self {
+            base,
+            stance,
+            auras,
+            white,
+            layout: impact::Layout::new(m.rampage_delay, m.ww_delay)?,
+            speed: b.haste_rules()?,
+            periods: c.weapons.map(|w| (w.speed * 1000.).round()),
+            sd: b
+                .entry(112301)
+                .map(|_| b.sudden_death_with_haste(1., 1.))
+                .transpose()?,
+            off_us,
+            charge,
+        })
+    }
+
+    fn view<'a>(&'a self, h: &'a Horizon, hp: Health) -> Result<View<'a>, Failure> {
+        Ok(View {
+            h,
+            law: self,
+            slayer: h.slayer.as_ref().ok_or(Error::Entry)?,
+            hp,
+        })
+    }
+
+    pub fn sample(&self, h: &Horizon, hp: Health, rng: &mut Stream) -> Result<Reward, Failure> {
+        let view = self.view(h, hp)?;
+        let mut draw = Some(Ticket(rng.uniform()));
+        let mut x = Point::default();
+        view.open(self.off_us, &mut draw, |p, _| x = p)?;
+        let mut r = Reward {
+            damage: h.opening,
+            ..Reward::default()
+        };
+        while x.elapsed < hp.length() {
+            let mut draw = Some(Ticket(rng.uniform()));
+            let start = x.elapsed;
+            view.row(x, &mut draw, |y, q, amount| {
+                if q != 1. || x.elapsed != start {
+                    return Err(markov::Error::InvalidLaw.into());
+                }
+                x = y;
+                r.add(amount, q);
+                Ok(())
+            })?;
+            if x.elapsed <= start || x.elapsed > hp.length() {
+                return Err(markov::Error::InvalidLaw.into());
+            }
+        }
+        Ok(r)
+    }
+
+    pub fn exact(
+        &self,
+        h: &Horizon,
+        hp: Health,
+        off_us: u64,
+        limit: usize,
+    ) -> Result<(Reward, usize), Failure> {
+        let view = self.view(h, hp)?;
+        let mut frontier = BTreeMap::new();
+        view.open(off_us, &mut None, |x, p| {
+            *frontier.entry(x).or_insert(0.) += p
+        })?;
+        let mut sum = Reward {
+            damage: h.opening,
+            ..Default::default()
+        };
+        let mut work = 0;
+        let mut mass = 0.;
+        while let Some((x, p)) = frontier.pop_first() {
+            if work >= limit {
+                return Err(markov::Error::TooManyStates.into());
+            }
+            work += 1;
+            view.row(x, &mut None, |y, q, amount| {
+                if y.elapsed <= x.elapsed || y.elapsed > hp.length() {
+                    return Err(markov::Error::InvalidLaw.into());
+                }
+                sum.add(amount, p * q);
+                if y.elapsed == hp.length() {
+                    mass += p * q;
+                } else {
+                    *frontier.entry(y).or_insert(0.) += p * q;
+                    if frontier.len() > limit - work {
+                        return Err(markov::Error::TooManyStates.into());
+                    }
+                }
+                Ok(())
+            })?;
+        }
+        if (mass - 1.).abs() > 1e-8 {
+            return Err(markov::Error::InvalidLaw.into());
+        }
+        Ok((sum, work))
+    }
+
+    fn speed(&self, x: &Point) -> Result<Speed, Failure> {
+        Ok(self.speed.speed(
+            &self.base,
+            x.speed.active(Active {
+                enraged: x.s.enrage > 0,
+                berserker_stance: self.stance,
+                ..Default::default()
+            }),
+            x.speed.buffs(),
+        )?)
+    }
+
+    fn rescale(&self, x: &mut Point, old: Speed) -> Result<(), Failure> {
+        let new = self.speed(x)?;
+        let (hands, [bt, execute, debt]) =
+            old.rescale(new, x.hands, [x.s.bt, x.s.execute, x.s.debt])?;
+        x.hands = hands;
+        x.s.bt = bt;
+        x.s.execute = execute;
+        x.s.debt = debt;
+        Ok(())
+    }
+
+    fn white(&self, x: &Point, idx: usize) -> &WhiteLaw {
+        let i = 2 * (2 * x.level() + usize::from(x.s.enrage > 0))
+            + usize::from(self.speed.wild_ready(&x.speed));
+        &self.white[i][idx]
+    }
+
+    fn reset_hand(&self, hand: usize, speed: Speed) -> u64 {
+        (self.periods[hand] * speed.swing_time).round() as u64 * 3000
+    }
+}
+
+impl Point {
+    fn level(&self) -> usize {
+        2 * usize::from(self.auras.berserk()) + usize::from(self.reck > 0)
+    }
+    fn gain(&mut self, m: &Model, spend: Rage, gain: Rage) -> Result<(), Failure> {
+        self.s.rage = m
+            .rage
+            .balance(self.s.rage, spend, gain)?
+            .ok_or(Error::Stats)?
+            .remaining;
+        Ok(())
+    }
+}
+
+impl<'a> View<'a> {
+    fn phases(&self, x: &Point) -> &'a Phases {
+        let t = &self.h.phases[self.h.map[self.hp.index(x.elapsed)]];
+        t.stacks
+            .as_ref()
+            .map_or(&t.phases, |s| s.level(&t.phases, x.auras.berserk()))
+    }
+    fn model(&self, x: &Point) -> &'a Model {
+        self.phases(x).during(x.s, x.reck).0
+    }
+    fn terms(&self, x: &Point) -> &'a Terms {
+        &self.slayer.levels[x.level()]
+    }
+    fn factor(&self, x: &Point) -> f64 {
+        1. + self.slayer.rules.per_stack * f64::from(x.spin.target)
+    }
+
+    fn open(
+        &self,
+        off_us: u64,
+        draw: &mut Option<Ticket>,
+        mut emit: impl FnMut(Point, f64),
+    ) -> Result<(), Failure> {
+        let mut x = Point::default();
+        x.s.fresh_meat = self.h.base.fresh_meat;
+        let model = self.model(&x);
+        let speed = self.law.speed(&x)?;
+        let law = self.law.white(&x, if off_us == 0 { 2 } else { 0 });
+        let p = weights::<7>(
+            std::array::from_fn(|i| law.edges().get(i).map_or(0., |e| e.probability)),
+            draw,
+        );
+        for (edge, q) in law.edges().iter().zip(p) {
+            if q == 0. {
+                continue;
+            }
+            let mut y = x;
+            let delay = match (&self.h.delay, &*draw) {
+                (Some(d), Some(u)) => d.offset(u.0) * 1000,
+                _ => off_us,
+            };
+            y.gain(model, Rage::default(), edge.rage)?;
+            y.gain(model, Rage::default(), self.law.charge)?;
+            y.hands = [
+                self.law.reset_hand(0, speed),
+                if delay == 0 {
+                    self.law.reset_hand(1, speed)
+                } else {
+                    3 * delay
+                },
+            ];
+            if edge.trigger {
+                self.law.speed.grant(&mut y.speed, Trigger::WhiteCrit)?;
+                self.law.rescale(&mut y, speed)?;
+            }
+            emit(y, q);
+        }
+        Ok(())
+    }
+}

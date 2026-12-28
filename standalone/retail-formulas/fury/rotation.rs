@@ -442,6 +442,23 @@ impl Model {
         blade_cooldown: Option<u64>,
         target_time_to_die: f64,
     ) -> Result<Option<Action>, Failure> {
+        self.choose_timed(
+            s,
+            expiry,
+            blade_cooldown,
+            target_time_to_die,
+            self.strikes.gcd_us,
+        )
+    }
+
+    fn choose_timed(
+        &self,
+        s: State,
+        expiry: Option<(&Self, u64)>,
+        blade_cooldown: Option<u64>,
+        target_time_to_die: f64,
+        gcd_us: u64,
+    ) -> Result<Option<Action>, Failure> {
         // APL 89,93 distinguish only down, under two seconds and at
         // least two seconds left. The latter is the interior of a band.
         let avatar_remains = if !self.avatar {
@@ -455,7 +472,7 @@ impl Model {
         self.policy
             .choose(
                 Conditions {
-                    gcd: t.gcd_us as f64 / 1e6,
+                    gcd: gcd_us as f64 / 1e6,
                     rage: s.rage.points(),
                     enrage_remains: s.enrage_thirds() as f64 / 3e6,
                     hack_and_slash: s.hack > 0,
@@ -1703,6 +1720,31 @@ impl Fury {
         resolution: Resolution,
         with_conductivity: Option<&'a Fury>,
     ) -> Result<impl Fn(bool, bool, u8) -> Result<Model, Failure> + 'a, Failure> {
+        self.model_factory_timed(
+            branch,
+            race,
+            items,
+            full_plate,
+            weapons,
+            target,
+            resolution,
+            with_conductivity,
+            false,
+        )
+    }
+
+    fn model_factory_timed<'a>(
+        &'a self,
+        branch: Branch,
+        race: &'a str,
+        items: &'a [ItemStats],
+        full_plate: bool,
+        weapons: [&'a Weapon; 2],
+        target: Target,
+        resolution: Resolution,
+        with_conductivity: Option<&'a Fury>,
+        variable_slayer: bool,
+    ) -> Result<impl Fn(bool, bool, u8) -> Result<Model, Failure> + 'a, Failure> {
         let Resolution {
             rage: grid,
             weapon_bins,
@@ -1756,7 +1798,18 @@ impl Fury {
                     },
                 )
             };
-            let autos = WeaponWindow::new(hands(false)?, hands(true)?)?;
+            // A variable Slayer reads only the opening hand from this
+            // fixed window. Its joint law compiles all later hands at
+            // their actual speed, including Frenzied Enrage.
+            let opening = hands(false)?;
+            let autos = WeaponWindow::new(
+                opening,
+                if variable_slayer {
+                    opening
+                } else {
+                    hands(true)?
+                },
+            )?;
             // Stack snapshots only integrate damage at the original hand
             // phase. Cache successor probabilities on the transition law.
             let autos = if stacks == 0 {
@@ -1858,8 +1911,8 @@ impl Fury {
                 None
             };
             let executioners_wrath = if normal.executioners_wrath_ms > 0 && execute.is_some() {
-                // All hits must precede the next possible Execute refresh.
-                if rampage_delay.into_iter().any(|d| d >= strikes.gcd_us) {
+                // On the fixed lattice all hits must precede the next Execute refresh.
+                if !variable_slayer && rampage_delay.into_iter().any(|d| d >= strikes.gcd_us) {
                     return Err(Failure::UnsupportedHaste);
                 }
                 Some(wrath::Wrath::new()?)

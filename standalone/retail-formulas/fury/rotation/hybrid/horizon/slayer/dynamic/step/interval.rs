@@ -1,0 +1,292 @@
+//! Integrate a bounded action interval over constant stat segments. Only
+//! a white-hit group, the last Rampage hand or Unhinged can add branches.
+//! Periodic effects are contracted by their clocks, not by rolling ticks.
+use super::*;
+use impact::Impact;
+
+impl View<'_> {
+    pub(super) fn sweep(
+        &self,
+        b: &Band,
+        mut lane: Lane,
+        draw: &mut Option<Ticket>,
+        emit: &mut Emit<'_>,
+    ) -> Result<(), Failure> {
+        let mut pair = lane.x.spin.remaining > 0 && lane.x.spin.tick == 0;
+        loop {
+            let (x, r) = (&mut lane.x, &mut lane.r);
+            if pair {
+                let t = self.terms(x).blade.as_ref().ok_or(Error::Entry)?;
+                let speed = self.law.speed(x)?;
+                // Schedule the next period before Unhinged changes Enrage.
+                let gap = 3 * t.hit[0]
+                    .schedule_at(x.spin.demise, speed.attack_haste)?
+                    .period_us;
+                if self.slayer.unhinged && x.spin.odd {
+                    let a = if self.model(x).replaced {
+                        Action::Bloodbath
+                    } else {
+                        Action::Bloodthirst
+                    };
+                    return self.dominance(
+                        lane,
+                        u8::from(a == Action::Bloodthirst),
+                        false,
+                        draw,
+                        |l, _, d| {
+                            self.strike(l, a, true, d, |mut l, d| {
+                                self.pair(&mut l, gap)?;
+                                self.sweep(b, l, d, emit)
+                            })
+                        },
+                    );
+                }
+                self.pair(&mut lane, gap)?;
+                pair = false;
+                continue;
+            }
+            let cut = b.cuts.get(lane.index);
+            if let Some((_, impact)) = cut.filter(|(at, _)| *at == x.elapsed - b.start) {
+                lane.index += 1;
+                let m = self.model(x);
+                let scale = self.direct(x);
+                match impact {
+                    Impact::Whirl(i) => {
+                        let hits = &m.whirlwind[usize::from(x.s.enrage > 0)].damage;
+                        r.damage += scale * (hits[i] + hits[i + 1]);
+                    }
+                    Impact::Second => {
+                        r.damage += scale * x.auras.wrath(&self.law.auras) * m.rampage.damage[1]
+                    }
+                    Impact::Tail | Impact::Last => {
+                        r.damage += scale
+                            * x.auras.wrath(&self.law.auras)
+                            * m.rampage.damage[2..].iter().sum::<f64>();
+                        let speed = self.law.speed(x)?;
+                        self.law
+                            .speed
+                            .grant(&mut x.speed, Trigger::FourthRampageHit)?;
+                        self.law.rescale(x, speed)?;
+                        return self
+                            .dominance(lane, 1, false, draw, |l, _, d| self.sweep(b, l, d, emit));
+                    }
+                }
+                continue;
+            }
+            if x.hands.contains(&0) {
+                let speed = self.law.speed(x)?;
+                let m = self.model(x);
+                let idx = match x.hands {
+                    [0, 0] => 2,
+                    [0, _] => 0,
+                    _ => 1,
+                };
+                let white = self.law.white(x, idx);
+                r.damage += white.damage * speed.swing_damage * m.physical;
+                for i in 0..2 {
+                    if x.hands[i] == 0 {
+                        x.hands[i] = self.law.reset_hand(i, speed);
+                    }
+                }
+                let p = weights::<7>(
+                    std::array::from_fn(|i| white.edges().get(i).map_or(0., |e| e.probability)),
+                    draw,
+                );
+                for (e, q) in white.edges().iter().zip(p) {
+                    if q == 0. {
+                        continue;
+                    }
+                    let mut l = lane;
+                    l.p *= q;
+                    l.x.gain(m, Rage::default(), e.rage)?;
+                    if e.trigger {
+                        self.law.speed.grant(&mut l.x.speed, Trigger::WhiteCrit)?;
+                        self.law.rescale(&mut l.x, speed)?;
+                    }
+                    self.sweep(b, l, draw, emit)?;
+                }
+                return Ok(());
+            }
+            if x.elapsed == b.end {
+                // Cyclone and Rend are passive outputs shared by multiple
+                // builds. Reward::passives adds those exactly once later.
+                r.damage += r.slayer
+                    + r.executioner
+                    + r.unhinged
+                    + r.bladestorm
+                    + r.bolt
+                    + r.reap
+                    + r.gushing
+                    + r.odyn
+                    + r.wounds
+                    + r.bath;
+                if x.elapsed == self.hp.length() {
+                    r.final_damage = r.damage;
+                    r.final_blade = r.bladestorm;
+                    r.final_rend = r.rend;
+                }
+                return emit(*x, lane.p, *r);
+            }
+            let mut dt = (b.end - x.elapsed).min(x.hands[0]).min(x.hands[1]);
+            if let Some((t, _)) = cut {
+                dt = dt.min(b.start + t - x.elapsed);
+            }
+            if x.spin.remaining > 0 {
+                dt = dt.min(x.spin.tick);
+            }
+            let (left, bonus) = self.borne(x);
+            let change = [
+                x.auras.next_change().unwrap_or(0),
+                x.speed.next_change().unwrap_or(0),
+                x.s.enrage_thirds(),
+                x.reck,
+                x.spin.target_left,
+                left,
+            ]
+            .into_iter()
+            .filter(|&t| t != 0)
+            .min()
+            .unwrap_or(u64::MAX);
+            dt = dt.min(change);
+            // On a tie with a pair, periodic rewards see the new target
+            // stacks but the Unhinged strike itself still reads the old ones.
+            let boundary = dt == change || (x.spin.remaining > 0 && x.spin.tick == dt);
+            let equality = boundary && x.dots.next_tick().is_some_and(|t| t <= dt);
+            if dt == 0 {
+                return Err(Error::Stats.into());
+            }
+            pair = x.spin.remaining > 0 && x.spin.tick == dt;
+            let speed = self.law.speed(x)?;
+            self.periodic(
+                x,
+                r,
+                speed,
+                if left > 0 { 1. + bonus } else { 1. },
+                dt - u64::from(equality),
+                false,
+            )?;
+            self.advance(x, r, speed, dt)?;
+            if equality {
+                let (left, bonus) = self.borne(x);
+                self.periodic(
+                    x,
+                    r,
+                    self.law.speed(x)?,
+                    if left > 0 { 1. + bonus } else { 1. },
+                    1,
+                    pair,
+                )?;
+            }
+        }
+    }
+
+    fn pair(&self, l: &mut Lane, gap: u64) -> Result<(), Failure> {
+        let Lane { x, r, .. } = l;
+        let hit =
+            self.terms(x).blade.as_ref().ok_or(Error::Entry)?.hit[usize::from(x.s.enrage > 0)];
+        let m = self.model(x);
+        let rules = self.slayer.rules;
+        let first = hit.damage[0] * self.factor(x);
+        x.spin.add(rules, hit.overwhelmed_after);
+        let second = hit.damage[1] * self.factor(x)
+            / (1. + rules.per_stack * f64::from(hit.overwhelmed_after));
+        r.bladestorm += (first + second) * m.physical;
+        r.bladestorm_ticks += 1.;
+        r.bladestorm_rage += hit.rage.points();
+        x.gain(m, Rage::default(), hit.rage)?;
+        if x.spin.remaining == 0 {
+            x.spin.demise = 0;
+            x.spin.demise_left = 0;
+            x.spin.odd = false;
+            let old = self.law.speed(x)?;
+            self.law.speed.grant(&mut x.speed, Trigger::BladestormEnd)?;
+            self.law.rescale(x, old)?;
+        } else {
+            x.spin.tick = x.spin.remaining.min(gap);
+            x.spin.odd = !x.spin.odd;
+        }
+        Ok(())
+    }
+
+    fn borne(&self, x: &Point) -> (u64, f64) {
+        self.model(x)
+            .blood
+            .periodic_thirds(x.s.blood, false, self.h.unit, 1500)
+    }
+
+    fn periodic(
+        &self,
+        x: &mut Point,
+        r: &mut Reward,
+        speed: Speed,
+        borne: f64,
+        dt: u64,
+        pair: bool,
+    ) -> Result<(), Failure> {
+        let factor = if pair {
+            let hit = self.terms(x).blade.as_ref().ok_or(Error::Entry)?.hit[0];
+            let rules = self.slayer.rules;
+            1. + rules.per_stack * f64::from((x.spin.target + hit.overwhelmed_after).min(rules.cap))
+        } else {
+            self.factor(x)
+        };
+        x.dots.advance(
+            self.slayer,
+            self.phases(x),
+            x.auras.berserk(),
+            x.reck > 0,
+            x.s.enrage > 0,
+            borne,
+            factor,
+            speed.attack_haste,
+            dt,
+            r,
+        )
+    }
+
+    fn advance(&self, x: &mut Point, r: &mut Reward, speed: Speed, dt: u64) -> Result<(), Failure> {
+        r.reck_time += dt.min(x.reck) as f64 / 3e6;
+        r.locked_seconds += dt.min(x.spin.remaining) as f64 / 3e6;
+        r.overwhelmed_seconds += dt.min(x.spin.target_left) as f64 / 3e6;
+        x.s.blood = self
+            .model(x)
+            .blood
+            .advance_fixed(x.s.blood, None, false, dt, self.h.unit)?;
+        x.elapsed += dt;
+        for t in [
+            &mut x.reck,
+            &mut x.cooldown,
+            &mut x.cold,
+            &mut x.s.bt,
+            &mut x.s.execute,
+            &mut x.s.debt,
+            &mut x.s.hack,
+            &mut x.spin.cd,
+            &mut x.spin.bolt,
+            &mut x.spin.remaining,
+            &mut x.spin.tick,
+            &mut x.spin.target_left,
+            &mut x.spin.demise_left,
+        ] {
+            *t = t.saturating_sub(dt);
+        }
+        x.s.opportunist = x.s.opportunist.saturating_sub(dt as u32);
+        x.s.odyn = x.s.odyn.saturating_sub(dt as u32);
+        let enrage = x.s.enrage_thirds().saturating_sub(dt);
+        x.s.enrage = enrage.div_ceil(3);
+        x.s.enrage_pad = (3 * x.s.enrage - enrage) as u8;
+        if x.spin.target_left == 0 {
+            x.spin.target = 0;
+        }
+        if x.spin.demise_left == 0 {
+            x.spin.demise = 0;
+        }
+        for hand in &mut x.hands {
+            *hand -= dt;
+        }
+        x.sd.advance(dt);
+        x.auras.advance(&self.law.auras, dt)?;
+        x.speed.advance(dt);
+        self.law.rescale(x, speed)
+    }
+}

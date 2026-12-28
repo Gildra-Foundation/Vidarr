@@ -18,7 +18,7 @@ use crate::{
     },
 };
 
-pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
+pub(super) fn phase(c: Candidate<'_>, variable: bool) -> Result<Storm, Failure> {
     let b = c.build;
     // The outer single-target APL selects this list only with Dominance.
     b.entry(117411).ok_or(Error::Entry)?;
@@ -29,6 +29,7 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
     let supported = |id| match id {
         112281 | 136451 | 136735 | 112271 | 137472 | 112284 | 117383 | 117407 | 117417 | 112198
         | 118850 | 117406 | 123770 | 136074 => true,
+        112224 | 112267 | 112275 | 136076 | 136449 => variable,
         134032 => reck,
         137002..=137004 => reck && b.berserker_rank().is_ok(),
         _ => false,
@@ -36,7 +37,7 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
     if let Some(id) = b.rotation_blockers(modes).find(|&id| !supported(id)) {
         return Err(Failure::UnsupportedTalent(id));
     }
-    let prepare = b.model_factory(
+    let prepare = b.model_factory_timed(
         Branch::Slayer,
         c.race,
         c.items,
@@ -45,6 +46,7 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
         c.target,
         c.resolution,
         None,
+        variable,
     )?;
     let plain = prepare(false, false, 0)?;
     let timed = if reck {
@@ -54,7 +56,13 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
     };
     let phases = storm::Phases::slayer(plain, timed)?;
     let stacks = (b.berserker_rank()? > 0)
-        .then(|| storm::berserk::Table::new(&phases, &prepare))
+        .then(|| {
+            if variable {
+                storm::berserk::Table::with_minimum(&phases, &prepare, 750_000)
+            } else {
+                storm::berserk::Table::new(&phases, &prepare)
+            }
+        })
         .transpose()?;
     Ok(Storm {
         key: reuse::Key::new(
@@ -113,7 +121,7 @@ impl Slayer {
         self.levels[0].rend.is_some()
     }
 
-    pub fn new(c: &Candidate<'_>, phase: &Storm) -> Result<Self, Failure> {
+    pub fn new(c: &Candidate<'_>, phase: &Storm, variable: bool) -> Result<Self, Failure> {
         let b = c.build;
         let dps = c.weapons.map(|w| w.dps);
         let crit = if c.race == "dwarf" {
@@ -184,7 +192,10 @@ impl Slayer {
         let unit = model.strikes.gcd_us;
         // Only a consuming Execute can trigger Reap against one target.
         // Successive Executes are at least one GCD apart, even on a reset.
-        if levels[0].reap.is_some_and(|r| r[0].icd_ms * 1000 > unit) {
+        if levels[0]
+            .reap
+            .is_some_and(|r| r[0].icd_ms * 1000 > if variable { 750_000 } else { unit })
+        {
             return Err(Error::Entry.into());
         }
         let law = levels[0].strike[0];
@@ -193,9 +204,11 @@ impl Slayer {
         if (levels[0].rend.is_some()
             && (model.ww_delay[0] != 0 || !model.whirlwind[0].applies_rend))
             || rampage_us != model.rampage_delay[3]
-            || rampage_us >= unit
+            // The fixed table has no pending hand or explicit ICD at
+            // an arbitrary offset. Variable Slayer validates its own layout.
+            || (!variable && (model.ww_delay.iter().chain(&model.rampage_delay).any(|&us|us>=unit)
             || law.icd_ms * 1000 > unit
-            || 3 * (duration_us + rampage_us) > 67 * unit
+            || 3 * (duration_us + rampage_us) > 67 * unit))
         {
             return Err(Error::Entry.into());
         }
