@@ -97,7 +97,70 @@ impl Cursor {
     }
 }
 
+/// Each gain compares a candidate to the baseline on the same prefix
+/// of independent groups. The baseline forecast uses the longest prefix.
+#[derive(Debug)]
+pub struct Assessment {
+    pub pilot_gains: Vec<Gain>,
+    pub seed: u64,
+    pub counts: Vec<usize>,
+    pub estimates: Vec<Forecast>,
+    pub references: Vec<f64>,
+    pub gains: Vec<Gain>,
+    pub met: bool,
+}
+
+struct Results {
+    estimates: Vec<Forecast>,
+    references: Vec<f64>,
+    gains: Vec<Gain>,
+}
+
+impl Horizon {
+    /// Choose a separate budget for each comparison. Discard all pilot
+    /// observations before estimating a single gain. A shortfall remains
+    /// explicit even at the configured ceiling.
+    pub fn compare_adaptive(
+        models: &[Self],
+        duration_us: u64,
+        seed: u64,
+        pilot: usize,
+        goal: super::super::Precision,
+        workers: usize,
+    ) -> Result<Assessment, Failure> {
+        if models.len() < 2 {
+            return Err(Error::Stats.into());
+        }
+        let next = goal.confirmation_seed(seed, pilot)?;
+        let (_, pilot_gains) = Self::compare(models, duration_us, seed, pilot, workers)?;
+        let mut counts = vec![0];
+        for g in &pilot_gains {
+            let n = goal.size(pilot, g.standard_error_pp);
+            counts[0] = counts[0].max(n);
+            counts.push(n);
+        }
+        let Results {
+            estimates,
+            references,
+            gains,
+        } = Self::reduce(models, duration_us, next, &counts, workers)?;
+        let met = gains
+            .iter()
+            .all(|g| g.standard_error_pp <= goal.target_se_pp);
+        Ok(Assessment {
+            pilot_gains,
+            seed: next,
+            counts,
+            estimates,
+            references,
+            gains,
+            met,
+        })
+    }
+}
+
 struct Law<'a> {
+    count: usize,
     model: &'a Horizon,
     outputs: Vec<(usize, f64)>,
 }
@@ -204,8 +267,29 @@ impl Horizon {
         groups: usize,
         workers: usize,
     ) -> Result<(Vec<Forecast>, Vec<Gain>), Failure> {
+        let r = Self::reduce(
+            models,
+            duration_us,
+            seed,
+            &vec![groups; models.len()],
+            workers,
+        )?;
+        Ok((r.estimates, r.gains))
+    }
+
+    fn reduce(
+        models: &[Self],
+        duration_us: u64,
+        seed: u64,
+        counts: &[usize],
+        workers: usize,
+    ) -> Result<Results, Failure> {
         let workers = NonZeroUsize::new(workers).ok_or(Error::Stats)?;
-        if models.is_empty() || groups < 2 || groups > u32::MAX as usize {
+        if models.is_empty()
+            || counts.len() != models.len()
+            || counts[0] > u32::MAX as usize
+            || counts.iter().any(|&n| n < 2 || n > counts[0])
+        {
             return Err(Error::Stats.into());
         }
         let mut laws: Vec<Law<'_>> = Vec::new();
@@ -215,15 +299,43 @@ impl Horizon {
             let &mut j = by_key.entry(&model.phases[0].key).or_insert(laws.len());
             if let Some(law) = laws.get_mut(j) {
                 if let Some(q) = law.model.share(model) {
+                    law.count = law.count.max(counts[i]);
                     law.outputs.push((i, q));
                     continue;
                 }
             }
             laws.push(Law {
+                count: counts[i],
                 model,
                 outputs: vec![(i, 1.)],
             });
         }
+        // Stable sort keeps baseline first. For each range of group
+        // indices only a prefix of laws is needed. Schedule those tasks
+        // contiguously, without empty jobs or a group-by-candidate buffer.
+        laws.sort_by_key(|l| std::cmp::Reverse(l.count));
+        let mut blocks = Vec::new();
+        let mut jobs = 0usize;
+        let mut first = 0;
+        for (i, law) in laws.iter().enumerate().rev() {
+            if law.count == first {
+                continue;
+            }
+            let width = i + 1;
+            blocks.push((jobs, first, width));
+            jobs = jobs
+                .checked_add(
+                    (law.count - first)
+                        .checked_mul(width)
+                        .ok_or(Error::Overflow)?,
+                )
+                .ok_or(Error::Overflow)?;
+            first = law.count;
+        }
+        let locate = |job| {
+            let (start, first, width) = blocks[blocks.partition_point(|&(s, _, _)| s <= job) - 1];
+            (&laws[(job - start) % width], first + (job - start) / width)
+        };
         let clock = Health::new(duration_us)?;
         let time = duration_us as f64 / 1e6;
         let mut rows = vec![Reward::default(); models.len()];
@@ -232,17 +344,21 @@ impl Horizon {
             .map(|_| paired::Pairs::default())
             .collect();
         let mut base = 0.;
+        let mut references = vec![0.; models.len() - 1];
         markov::parallel::ordered(
-            groups.checked_mul(laws.len()).ok_or(Error::Overflow)?,
+            jobs,
             workers,
             |i| {
-                laws[i % laws.len()]
-                    .model
-                    .sample(clock, seed, i / laws.len())
+                let (law, group) = locate(i);
+                law.model.sample(clock, seed, group)
             },
             |i, r| {
-                let n = (i / laws.len()) as f64;
-                for &(index, q) in &laws[i % laws.len()].outputs {
+                let (law, group) = locate(i);
+                let n = group as f64;
+                for &(index, q) in &law.outputs {
+                    if group >= counts[index] {
+                        continue;
+                    }
                     let mut sample = r;
                     sample.damage += sample.lightning * (q - 1.);
                     sample.lightning *= q;
@@ -251,6 +367,9 @@ impl Horizon {
                         base = sample.damage;
                     } else {
                         pairs[index - 1].add((base, time), (sample.damage, time));
+                        if group + 1 == counts[index] {
+                            references[index - 1] = rows[0].damage / (time * (n + 1.));
+                        }
                     }
                     if n > 0. {
                         let diff = sample.damage - rows[index].damage / n;
@@ -260,16 +379,23 @@ impl Horizon {
                 }
             },
         )?;
-        let n = groups as f64;
-        let answers = rows
+        let estimates = rows
             .into_iter()
             .zip(variance)
-            .map(|(r, v)| r.finish(time, n, (v / (n * (n - 1.))).sqrt(), r.decisions as u64))
+            .zip(counts)
+            .map(|((r, v), &count)| {
+                let n = count as f64;
+                r.finish(time, n, (v / (n * (n - 1.))).sqrt(), r.decisions as u64)
+            })
             .collect::<Result<_, _>>()?;
         let gains = pairs
             .into_iter()
             .map(|p| p.finish().ok_or(markov::Error::NonFiniteRate))
             .collect::<Result<_, _>>()?;
-        Ok((answers, gains))
+        Ok(Results {
+            estimates,
+            references,
+            gains,
+        })
     }
 }

@@ -22,7 +22,18 @@ pub struct Refinement {
 }
 
 impl Precision {
-    fn size(self, n: usize, worst_se_pp: f64) -> usize {
+    pub(super) fn confirmation_seed(self, seed: u64, pilot: usize) -> Result<u64, Failure> {
+        if !self.target_se_pp.is_finite()
+            || self.target_se_pp <= 0.
+            || self.min_batches < 2
+            || self.max_batches < self.min_batches
+        {
+            return Err(Error::Stats.into());
+        }
+        Ok(Stream::following_seed(seed, pilot, self.max_batches).ok_or(Error::Stats)?)
+    }
+
+    pub(super) fn size(self, n: usize, worst_se_pp: f64) -> usize {
         let factor = worst_se_pp / self.target_se_pp;
         let needed = (n as f64 * factor * factor).ceil();
         (needed as usize).clamp(self.min_batches, self.max_batches)
@@ -39,15 +50,7 @@ impl Storm {
         goal: Precision,
         workers: usize,
     ) -> Result<Refinement, Failure> {
-        if !goal.target_se_pp.is_finite()
-            || goal.target_se_pp <= 0.
-            || goal.min_batches < 2
-            || goal.max_batches < goal.min_batches
-        {
-            return Err(Error::Stats.into());
-        }
-        let seed = Stream::following_seed(pilot.seed, pilot.batches, goal.max_batches)
-            .ok_or(Error::Stats)?;
+        let seed = goal.confirmation_seed(pilot.seed, pilot.batches)?;
         let (_, pilot_gains) = Self::compare(models, pilot, workers)?;
         let worst = pilot_gains
             .iter()

@@ -155,3 +155,53 @@ fn sharing_bolts_preserves_final_damage_and_non_lightning_rewards() {
     assert_eq!(rows[0].execute_casts, rows[1].execute_casts);
     assert_eq!(rows[0].decisions, rows[1].decisions);
 }
+
+#[test]
+fn unequal_confirmation_prefixes_match_separate_fixed_contrasts() {
+    use super::super::Precision;
+    let input = models(&[&[], &[136069], &[112268], &[112301], &[112279]]);
+    let us = 35_000_000;
+    let seed = 957441;
+    let pilot = 32;
+    let goal = Precision {
+        target_se_pp: 0.35,
+        min_batches: 8,
+        max_batches: 127,
+    };
+    let r = Horizon::compare_adaptive(&input, us, seed, pilot, goal, 4).unwrap();
+    let serial = Horizon::compare_adaptive(&input, us, seed, pilot, goal, 1).unwrap();
+    assert_eq!(r.counts, serial.counts);
+    assert_eq!(r.estimates, serial.estimates);
+    assert_eq!(r.gains, serial.gains);
+    assert_eq!(
+        r.seed,
+        super::super::Stream::following_seed(seed, pilot, goal.max_batches).unwrap()
+    );
+    assert_eq!(r.counts[0], *r.counts[1..].iter().max().unwrap());
+    assert!(r.counts.iter().any(|&v| v < r.counts[0]));
+    assert_eq!(
+        r.met,
+        r.gains
+            .iter()
+            .all(|g| g.standard_error_pp <= goal.target_se_pp)
+    );
+    for (i, &n) in r.counts.iter().enumerate().skip(1) {
+        let (fixed, gains) = Horizon::compare(&input, us, r.seed, n, 2).unwrap();
+        assert_eq!(fixed[i], r.estimates[i]);
+        assert_eq!(fixed[0].dps, r.references[i - 1]);
+        assert_eq!(gains[i - 1], r.gains[i - 1]);
+    }
+    assert!(Horizon::compare_adaptive(
+        &input,
+        us,
+        seed,
+        pilot,
+        Precision {
+            target_se_pp: 0.,
+            ..goal
+        },
+        4
+    )
+    .is_err());
+    assert!(Horizon::compare_adaptive(&input, us, seed, u32::MAX as usize, goal, 4).is_err());
+}

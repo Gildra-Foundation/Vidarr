@@ -2,7 +2,7 @@
 //! distribution crosses all health thresholds. Propagate it explicitly
 //! on small windows or sample only the joint successor on large ones.
 mod solve;
-pub use solve::Forecast;
+pub use solve::{Assessment, Forecast};
 
 use super::{
     super::{storm::berserk::clock::Mark, Destinations, Grid},
