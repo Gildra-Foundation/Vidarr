@@ -53,7 +53,8 @@ STRIKES = {
 # inputs rejected by its guard from effects active only in a specific state.
 # The separate two-strike control accepts Wild Strikes, this model does not.
 COOLDOWN_LIMITS = (
-    "Без Slayer’s Dominance (117411), Sudden Death (112301) и Anger Management (134032)"
+    "Без Slayer’s Dominance (117411) и Anger Management (134032). "
+    "С Sudden Death (112301) только в списке Slayer"
 )
 COOLDOWN_SCOPE = "Восстановление 90 с, без глобального кулдауна. " + COOLDOWN_LIMITS
 COMMON = {
@@ -80,7 +81,8 @@ COMMON = {
         "Шанс обычного прока зависит от скорости, его внутренний кулдаун 3 с. "
         "До двух стаков с общим сроком 12 с для обоих источников. "
         "Прок сбрасывает кулдаун Execute и снимает порог здоровья. "
-        "Длинные интервалы между обычными проками учитываются приближённо"
+        "Длинные интервалы между обычными проками учитываются приближённо. "
+        "С Recklessness (112281) и Reckless Abandon (119139) только в списке Slayer без 117411"
     ),
     119112: "Мастерство под Enrage",
     119139: (
@@ -179,7 +181,9 @@ THANE = {
     112205: "Thunder Clap по одной цели при наличии ярости и готовности. При активной ауре Thunder Blast недоступен",
     112285: (
         "На 20 с усиливает урон атак и автоатак на 20%. "
-        "При наличии Lightning Strikes умножает шанс молнии на 1,3. " + COOLDOWN_SCOPE
+        "При наличии Lightning Strikes умножает шанс молнии на 1,3. "
+        "Восстановление 90 с, без глобального кулдауна. "
+        "Без Slayer’s Dominance (117411), Sudden Death (112301) и Anger Management (134032)"
     ),
     117382: (
         "Требует Lightning Strikes (117400) и Thunder Clap (112205). "

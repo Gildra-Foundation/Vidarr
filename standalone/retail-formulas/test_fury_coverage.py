@@ -469,8 +469,11 @@ fn main() {
             }
             if id == 119139 {
                 for other in [112301, 117411] {
+                    let combined = if branch == Branch::Slayer && other == 112301 {
+                        Failure::Formula(Error::Entry)
+                    } else { Failure::UnsupportedTalent(112281) };
                     assert_eq!(check(&[(112281, 1), (119139, 1), (other, 1)]),
-                               Failure::UnsupportedTalent(112281), "{branch:?} with {other}");
+                               combined, "{branch:?} with {other}");
                 }
                 if branch == Branch::Thane {
                     assert_eq!(check(&[(119139, 1), (112285, 1)]), Failure::UnsupportedTalent(id));
@@ -482,7 +485,10 @@ fn main() {
                     if branch == Branch::Thane && other == 117411 {
                         continue; // Slayer's Dominance is already excluded on Thane.
                     }
-                    assert_eq!(check(&[(id, rank), (other, 1)]), Failure::UnsupportedTalent(id),
+                    let combined = if branch == Branch::Slayer && id == 112281 && other == 112301 {
+                        Failure::Formula(Error::Entry)
+                    } else { Failure::UnsupportedTalent(id) };
+                    assert_eq!(check(&[(id, rank), (other, 1)]), combined,
                                "{branch:?} {id}/{rank} with {other}");
                 }
                 if id == 112285 {
