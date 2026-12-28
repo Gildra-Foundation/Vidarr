@@ -1036,3 +1036,37 @@ fn vicious_contempt_stacks_with_crushing_force_but_not_on_the_bloodbath_bleed() 
         0.25 * (base.bloodthirst_dps + base.bloodbath_dps),
     );
 }
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "joint Slayer proc and Execute distribution"
+)]
+fn slayers_malice_scales_the_two_attack_families_once_with_executioner() {
+    let extra = vec![(112209, 1), (117411, 1), (117381, 1), (136075, 1)];
+    for pct in [100., 15.] {
+        let run = |selection: &[(u32, u8)]| {
+            calc(Branch::Slayer, Grid::Five, selection, phase(pct)).unwrap()
+        };
+        let base = run(&extra);
+        let mut selected = extra.clone();
+        selected.push((117398, 1));
+        let buffed = run(&selected);
+        assert!(base.raging_blow_dps > 0.);
+        assert_eq!(base.execute_dps > 0., pct < 20.);
+        close(buffed.execute_dps, base.execute_dps * 1.15);
+        close(buffed.raging_blow_dps, base.raging_blow_dps * 1.15);
+        close(
+            buffed.dps - base.dps,
+            0.15 * (base.raging_blow_dps + base.execute_dps),
+        );
+        close(buffed.generated, base.generated);
+        close(buffed.slayer_per_second, base.slayer_per_second);
+        if pct < 20. {
+            close(
+                buffed.executioner.unwrap().bonus_dps,
+                1.15 * base.executioner.unwrap().bonus_dps,
+            );
+        }
+    }
+}

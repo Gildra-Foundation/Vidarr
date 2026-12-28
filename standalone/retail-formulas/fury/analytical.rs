@@ -292,7 +292,18 @@ impl Fury {
             None => (1., 1.),
         };
         let critical_bonus = critical.bonus() * spite_bonus;
-        let rb_factor = training
+        // Fury disables the first Slayer's Malice effect. The second
+        // also applies to Execute's children in execute.rs (M70:7876).
+        let malice = match self.entry(117398) {
+            Some(t) => shared_modifier(&rb_ids, |hit| {
+                t.effects()
+                    .find(|e| e.effect.index == 2)?
+                    .amount_factor(hit, false)
+            })?,
+            None => 1.,
+        };
+        let rb_factor = malice
+            * training
             * (1.
                 + (crit + extra).min(1.)
                     * critical_bonus

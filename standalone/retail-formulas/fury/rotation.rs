@@ -1154,7 +1154,11 @@ impl Fury {
                 {
                     ()
                 }
-                117381 | 136075 if branch == Branch::Slayer && self.entry(117411).is_some() => (),
+                117381 | 136075 | 117398
+                    if branch == Branch::Slayer && self.entry(117411).is_some() =>
+                {
+                    ()
+                }
                 112205 if branch == Branch::Thane => (),
                 136070
                     if branch == Branch::Thane
