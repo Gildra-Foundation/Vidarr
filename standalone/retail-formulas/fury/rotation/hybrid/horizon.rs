@@ -69,7 +69,7 @@ pub struct Pull {
 /// Empty initial rage. Temporary haste requires a variable horizon.
 /// Compile once, then reuse at multiple durations and precision budgets.
 pub struct Horizon {
-    phases: Vec<Storm>,
+    phases: Vec<std::sync::Arc<Storm>>,
     slayer: Option<Slayer>,
     variable: Option<Box<slayer::dynamic::Law>>,
     map: [usize; 4],
@@ -324,14 +324,18 @@ impl Horizon {
             layouts.push((map, plan.len() - start));
         }
         let mut tables = match branch {
-            Branch::Thane => Storm::thane_tables(&plan, workers, variable)?,
+            Branch::Thane if variable => super::reuse::variable_thane(&plan, workers)?,
+            Branch::Thane => Storm::prepare_many(&plan, workers)?
+                .into_iter()
+                .map(std::sync::Arc::new)
+                .collect(),
             Branch::Slayer => {
                 let mut phases = Vec::with_capacity(plan.len());
                 markov::parallel::ordered(
                     plan.len(),
                     std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?,
                     |i| slayer::phase(plan[i], variable),
-                    |_, model| phases.push(model),
+                    |_, model| phases.push(std::sync::Arc::new(model)),
                 )?;
                 phases
             }

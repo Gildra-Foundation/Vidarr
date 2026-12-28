@@ -806,16 +806,13 @@ impl Fury {
         )
     }
 
-    fn thane_phase(
-        &self,
-        race: &str,
-        items: &[ItemStats],
-        full_plate: bool,
-        weapons: [&Weapon; 2],
-        target: Target,
-        resolution: Resolution,
-        variable: bool,
-    ) -> Result<Storm, Failure> {
+    /// Cheap inventory check, before allocating stat tables. Passing
+    /// does not validate item data, level, target or talent point budgets.
+    pub fn check_variable_thane_talents(&self) -> Result<(), Failure> {
+        self.thane_talents(true).map(|_| ())
+    }
+
+    fn thane_talents(&self, variable: bool) -> Result<super::RotationModes, Failure> {
         let modes = self.rotation_modes(Branch::Thane);
         let background = modes.background_storm;
         let supported = |id| {
@@ -840,17 +837,6 @@ impl Fury {
         if variable && !background {
             return Err(Error::Entry.into());
         }
-        let prepare = self.model_factory_timed(
-            Branch::Thane,
-            race,
-            items,
-            full_plate,
-            weapons,
-            target,
-            resolution,
-            None,
-            variable,
-        )?;
         for id in [112271, 118833, 117385]
             .into_iter()
             .filter(|&id| !variable || id != 112271)
@@ -864,6 +850,32 @@ impl Fury {
                 return Err(Failure::UnsupportedTalent(id));
             }
         }
+        Ok(modes)
+    }
+
+    fn thane_phase(
+        &self,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        weapons: [&Weapon; 2],
+        target: Target,
+        resolution: Resolution,
+        variable: bool,
+    ) -> Result<Storm, Failure> {
+        let modes = self.thane_talents(variable)?;
+        let background = modes.background_storm;
+        let prepare = self.model_factory_timed(
+            Branch::Thane,
+            race,
+            items,
+            full_plate,
+            weapons,
+            target,
+            resolution,
+            None,
+            variable,
+        )?;
         let down = prepare(false, false, 0)?;
         let up = prepare(false, true, 0)?;
         let key = reuse::Key::new(

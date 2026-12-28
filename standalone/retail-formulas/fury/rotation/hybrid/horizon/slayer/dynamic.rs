@@ -520,6 +520,42 @@ mod tests {
     }
 
     #[test]
+    fn only_equivalent_thane_phases_share_preparation_and_draws() {
+        use crate::fury::Fury;
+        use std::sync::Arc;
+        let inputs = [
+            0, 112188, 112284, 117394, 136069, 112224, 112271, 117404, 112205,
+        ]
+        .map(|extra| {
+            let ids = [112261, 112265, 112277, 117400, 117402, extra]
+                .into_iter()
+                .filter(|&id| id != 0)
+                .map(|id| (id, 1))
+                .collect::<Vec<_>>();
+            Fury::new(&ids).unwrap()
+        });
+        let candidates = inputs.each_ref().map(candidate);
+        assert!(matches!(
+            Horizon::prepare_thane_variable_charge(&candidates, 2),
+            Err(Failure::UnsupportedTalent(117402))
+        ));
+        let m = Horizon::prepare_thane_variable_charge(&candidates[..8], 2).unwrap();
+        for (i, h) in m.iter().enumerate() {
+            assert_eq!(Arc::ptr_eq(&h.phases[0], &m[0].phases[0]), i < 4);
+            assert_eq!(m[0].share(h).is_some(), i <= 4);
+            assert!(!Arc::ptr_eq(&h.phases[0], &h.phases[1]));
+        }
+        let (all, _) = Horizon::compare(&m, 20_000_000, 535, 64, 3).unwrap();
+        for i in 0..8 {
+            let separate = Horizon::prepare_thane_variable_charge(&candidates[i..=i], 1).unwrap();
+            let (own, _) = Horizon::compare(&separate, 20_000_000, 535, 64, 1).unwrap();
+            assert!((all[i].dps - own[0].dps).abs() < 1e-8);
+            assert!((all[i].lightning_dps - own[0].lightning_dps).abs() < 1e-8);
+            assert_eq!(all[i].rampage_casts, own[0].rampage_casts);
+        }
+    }
+
+    #[test]
     fn queue_waits_for_the_actual_cooldown_without_losing_a_white_contact() {
         let mut h = model(&[]);
         h.set_slayer_timing(SlayerTiming {

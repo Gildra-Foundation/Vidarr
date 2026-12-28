@@ -3,7 +3,7 @@
 use super::super::{variants::bolt_damage, Grid};
 use super::{Fury, ItemStats, Resolution, Storm, Target, Values, Weapon};
 use crate::{fury::utility, Error};
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, sync::Arc};
 
 // Conservative equality on the inputs to model_factory. Never use a
 // rounded stat, a DPS estimate or a hash alone to establish equivalence.
@@ -107,6 +107,56 @@ impl Key {
             talents,
         })
     }
+}
+
+/// Canonicalize inputs *before* preparing the large strength tables.
+/// These removals require the stationary, background-only Thane list.
+/// Check every build first, even if an earlier key might match it.
+pub(super) fn variable_thane(
+    plan: &[super::Candidate<'_>],
+    workers: usize,
+) -> Result<Vec<Arc<Storm>>, super::Failure> {
+    let mut keys = BTreeMap::new();
+    let mut unique = Vec::new();
+    let mut order = Vec::with_capacity(plan.len());
+    for c in plan {
+        c.build.check_variable_thane_talents()?;
+        let mut key = Key::new(
+            c.build,
+            c.race,
+            c.items,
+            c.full_plate,
+            c.weapons,
+            c.target,
+            c.resolution,
+            false,
+        )?;
+        let stance = c.build.entry(112182).is_some();
+        key.talents.retain(|&(id, _)| {
+            // No Bladestorm, Whirlwind, Thunder Blast, second target or incoming damage.
+            !matches!(
+                id,
+                112284 | 117394 | 112260 | 136452 | 137487 | 117395 | 118836 | 117414 | 118835
+            ) && !utility::neutral_in_control(id)
+                && !utility::fury_defensive(id)
+                && !utility::inactive_on_list(id, stance, false)
+        });
+        // Conductivity can share draws only after proving proportional
+        // damage in every phase. Keep its distinct tables until then.
+        if let Some(t) = c.build.entry(136069) {
+            key.talents.push((136069, t.rank()));
+        }
+        let index = keys.entry(key).or_insert_with(|| {
+            unique.push(*c);
+            unique.len() - 1
+        });
+        order.push(*index);
+    }
+    let tables: Vec<_> = Storm::thane_tables(&unique, workers, true)?
+        .into_iter()
+        .map(Arc::new)
+        .collect();
+    Ok(order.into_iter().map(|i| Arc::clone(&tables[i])).collect())
 }
 
 pub(super) fn multiplier(base: &Storm, variant: &Storm) -> Option<f64> {
