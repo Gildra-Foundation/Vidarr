@@ -77,6 +77,27 @@ impl Profile {
         }
     }
 
+    /// Substitute alternatives in the same choice nodes without changing ranks.
+    #[allow(dead_code)]
+    pub(super) fn choices(&self, changes: &[(u32, u32)]) -> Self {
+        let mut entries = self.entries.clone();
+        for &(from, to) in changes {
+            let [old, new] = [from, to].map(|id| retail_formulas::talent(id).unwrap());
+            assert!(old.choice && new.choice && old.node == new.node);
+            entries.iter_mut().find(|e| e.0 == from).unwrap().0 = to;
+        }
+        let mut included: Vec<_> = entries.iter().map(|e| e.0).collect();
+        included.sort_unstable();
+        Self {
+            included,
+            omitted: self.omitted.clone(),
+            omnium: self.omnium.clone(),
+            build: Fury::new(&entries).unwrap(),
+            entries,
+            ..*self
+        }
+    }
+
     pub fn omission(&self, base: &Self) -> String {
         let label = self
             .omitted
