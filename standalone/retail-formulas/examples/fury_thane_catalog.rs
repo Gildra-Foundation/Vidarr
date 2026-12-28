@@ -65,7 +65,7 @@ fn main() {
         }
     }
     let (forecasts, gains) = Horizon::compare(&models, 120_000_000, SEED, groups, workers).unwrap();
-    println!("profile\tentry\trank\tname\tremoved\tentries\tstatus\tseed\tgroups\tdps\tse\tgain_pct\tgain_se_pp\tlightning\trampages");
+    println!("profile\tentry\trank\tname\tremoved\tentries\tseed\tgroups\tdps\tse\tgain_pct\tgain_se_pp\tlightning\trampages\tstatus");
     for ((&(id, rank), entries), slot) in cases.iter().zip(slots) {
         let name = talent(id).map_or("Base", |t| t.name);
         let dropped = catalog::removed(&original, entries);
@@ -82,11 +82,54 @@ fn main() {
                     (gains[i - 1].percent, gains[i - 1].standard_error_pp)
                 };
                 println!(
-                    "ok\t{SEED}\t{groups}\t{}\t{}\t{gain}\t{se}\t{}\t{}",
+                    "{SEED}\t{groups}\t{}\t{}\t{gain}\t{se}\t{}\t{}\tok",
                     f.dps, f.standard_error, f.lightning_dps, f.rampage_casts
                 );
             }
-            Err(id) => println!("unsupported_{id}\t\t\t\t\t\t\t\t"),
+            Err(id) => println!("\t\t\t\t\t\t\t\tunsupported_{id}"),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::BTreeSet;
+
+    #[test]
+    fn report_every_missing_rank_including_a_blocker_on_a_different_node() {
+        let all = catalog::catalog(THANE);
+        assert_eq!(all.len(), 115);
+        assert_eq!(all.iter().map(|e| e.0).collect::<BTreeSet<_>>().len(), 105);
+        let original = selected();
+        let cases = catalog::variants(&original, THANE);
+        assert_eq!(cases.len(), 46);
+        assert_eq!(
+            cases.values().flatten().copied().collect::<BTreeSet<_>>(),
+            all
+        );
+        let mut blocked = Vec::new();
+        for ((id, rank), entries) in cases {
+            match prepare(&entries, 1) {
+                Ok(_) => (),
+                Err(Failure::UnsupportedTalent(blocker)) => blocked.push((id, rank, blocker)),
+                Err(e) => panic!("unexpected failure on {id}@{rank}: {e:?}"),
+            }
+        }
+        assert_eq!(
+            blocked,
+            [
+                (112205, 1, 117402),
+                (112224, 1, 112224),
+                (112224, 2, 112224),
+                (112267, 1, 112267),
+                (112271, 1, 112271),
+                (112275, 1, 112275),
+                (112285, 1, 117402),
+                (117382, 1, 117402),
+                (118833, 1, 118833),
+                (136449, 1, 136449)
+            ]
+        );
     }
 }
