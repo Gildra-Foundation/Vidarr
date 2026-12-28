@@ -27,6 +27,7 @@ pub(in crate::fury::rotation) struct Clock {
 #[derive(Clone, Copy)]
 pub(in crate::fury::rotation) struct Window {
     clock: Clock,
+    origin: u64,
     mark: Mark,
     delayed: bool,
     pub(in crate::fury::rotation) granted: u8,
@@ -109,6 +110,7 @@ impl Clock {
         let delayed = rampage && u64::from(mark.manual_left) + self.icd <= self.duration + LAG;
         let window = Window {
             clock: self,
+            origin: 0,
             mark,
             delayed,
             granted: manual + u8::from(delayed),
@@ -136,7 +138,15 @@ impl Mark {
 }
 
 impl Window {
+    /// A subinterval observes the same delayed grant and deadlines.
+    /// Only the parent advances the persistent mark.
+    pub(in crate::fury::rotation) fn shifted(mut self, offset: u64) -> Self {
+        self.origin += offset;
+        self
+    }
+
     pub(in crate::fury::rotation) fn count(self, t: u64) -> u8 {
+        let t = self.origin + t;
         let end = self.clock.duration + LAG;
         let old = if t == 0 || self.mark.prior == 0 {
             self.mark.prior
@@ -150,6 +160,7 @@ impl Window {
     }
 
     pub(in crate::fury::rotation) fn next(self, degree: u64) -> Mark {
+        debug_assert_eq!(self.origin, 0);
         debug_assert!((1..=6).contains(&degree));
         let prior = (self.mark.prior << degree) | (u32::from(self.delayed) << (degree - 1));
         Mark {
@@ -232,6 +243,17 @@ impl Window {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shifted_window_keeps_original_expiry_even_at_equality() {
+        let c = Clock::new(1_333_333, 2).unwrap();
+        let base = c.interval(Mark::default(), true, false).unwrap();
+        let offset = 1_714_299;
+        let part = base.shifted(offset);
+        assert_eq!(part.count(c.duration - offset - 1), 2);
+        assert_eq!(part.count(c.duration - offset), 0);
+        assert_eq!(part.shifted(3).count(5), base.count(offset + 8));
+    }
 
     #[test]
     fn bound_uses_half_open_intervals_and_caps_extreme_haste() {

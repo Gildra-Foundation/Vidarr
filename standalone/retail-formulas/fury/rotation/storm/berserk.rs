@@ -103,7 +103,14 @@ impl Table {
 }
 
 impl<'a> Frame<'a> {
-    pub(super) fn level(self, offset: u64) -> &'a Phases {
+    pub(in crate::fury::rotation) fn shifted(self, offset: u64) -> Self {
+        Self {
+            window: self.window.shifted(offset),
+            ..self
+        }
+    }
+
+    pub(in crate::fury::rotation) fn level(self, offset: u64) -> &'a Phases {
         match self.window.count(offset) {
             0 => self.base,
             n => &self.table.levels[usize::from(n) - 1],
