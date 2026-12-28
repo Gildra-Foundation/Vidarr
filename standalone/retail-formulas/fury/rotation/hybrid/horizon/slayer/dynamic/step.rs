@@ -21,11 +21,6 @@ struct Lane {
 
 type Emit<'a> = dyn FnMut(Point, f64, Reward) -> Result<(), Failure> + 'a;
 
-fn hasted(ms: u64, speed: Speed) -> u64 {
-    // Match the decision clock when a cooldown is an integral number of GCDs.
-    ms * (1_500_000. * speed.attack_haste).round() as u64 / 500
-}
-
 impl Spin {
     fn add(&mut self, rules: super::super::spin::Rules, n: u8) {
         if n > 0 && rules.cap > 0 {
@@ -58,7 +53,7 @@ impl View<'_> {
         }
         let m = self.model(&x);
         let speed = self.law.speed(&x);
-        let gcd = (1_500_000. * speed.attack_haste).round().max(750000.) as u64;
+        let gcd = self.law.timing.gcd_us(speed);
         let mut duration = 3 * gcd;
         let blade = self.terms(&x).blade.as_ref();
         let action = if x.spin.remaining > 0 {
@@ -76,7 +71,7 @@ impl View<'_> {
             let mut s = x.s;
             s.sd.stacks = x.sd.stacks();
             let ready = m.strikes.ready_debt;
-            s.debt = if s.debt <= hasted(ready, speed) {
+            s.debt = if s.debt <= self.law.timing.ready_debt(ready, self.law.recharge, speed) {
                 0
             } else {
                 ready + 1
@@ -153,7 +148,10 @@ impl View<'_> {
                         base.x.auras.rampage(&self.law.auras)?;
                         self.anger(&mut base.x, m.cost)?;
                         self.apply(&mut base, Action::Rampage, false, speed)?;
-                        let recharge = hasted(m.strikes.recharge, self.law.speed(&base.x));
+                        let recharge = self
+                            .law
+                            .timing
+                            .cooldown(m.strikes.recharge, self.law.speed(&base.x));
                         for (o, q) in outcomes.into_iter().zip(w) {
                             if q == 0. {
                                 continue;
@@ -289,7 +287,7 @@ impl View<'_> {
                     r.unhinged_crits += f64::from(e.blood_crit);
                     r.unhinged_rage += gain.points();
                 } else {
-                    x.s.bt = hasted(3 * t.gcd_ms, speed);
+                    x.s.bt = self.law.timing.cooldown(3 * t.gcd_ms, speed);
                 }
                 x.s.fresh_meat = false;
                 x.gain(m, Rage::default(), gain)?;
@@ -305,7 +303,7 @@ impl View<'_> {
                 if e.reset_blow {
                     self.law.speed.grant(&mut x.speed, Trigger::BlowReset)?;
                 } else {
-                    x.s.debt += hasted(t.recharge, speed);
+                    x.s.debt += self.law.timing.cooldown(t.recharge, speed);
                 }
                 x.gain(m, Rage::default(), m.rb_gain)?;
             }
@@ -358,7 +356,7 @@ impl View<'_> {
                     r.audit.rage += spend.points();
                 }
                 if !reset {
-                    x.s.execute = hasted(e.base_cooldown_ms, speed);
+                    x.s.execute = self.law.timing.cooldown(e.base_cooldown_ms, speed);
                 }
                 if x.sd.consume() {
                     let k = x.auras.executioner();

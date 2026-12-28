@@ -5,6 +5,7 @@ mod auras;
 mod dots;
 mod impact;
 mod step;
+mod timing;
 use super::super::{weights, Health, Horizon, State, Ticket};
 use super::{Action, Candidate, Error, Failure, Reward, Slayer, Storm, Terms};
 use crate::{
@@ -21,9 +22,12 @@ use crate::{
     markov::{self, sample::Stream},
 };
 use std::collections::BTreeMap;
+pub use timing::SlayerTiming;
 
 pub(in crate::fury::rotation::hybrid::horizon) struct Law {
     pub off_us: u64,
+    pub timing: SlayerTiming,
+    recharge: u64,
     charge: Rage,
     auras: auras::Rules,
     speed: haste::Rules,
@@ -167,6 +171,8 @@ impl Law {
         }
         let m = &phase.phases.up;
         Ok(Self {
+            timing: SlayerTiming::default(),
+            recharge: m.strikes.recharge,
             rates,
             auras,
             white,
@@ -272,12 +278,7 @@ impl Law {
         if old.swing_time == new.swing_time && old.attack_haste == new.attack_haste {
             return Ok(());
         }
-        let (hands, [bt, execute, debt]) =
-            old.rescale(new, x.hands, [x.s.bt, x.s.execute, x.s.debt])?;
-        x.hands = hands;
-        x.s.bt = bt;
-        x.s.execute = execute;
-        x.s.debt = debt;
+        self.timing.rescale(x, old, new, self.recharge)?;
         Ok(())
     }
 
@@ -291,6 +292,9 @@ impl Law {
     // unfinished swing carries progress from the old clock. Rescaling
     // an already rounded new period would round it twice.
     fn repeat(&self, x: &mut Point, old: Speed, trigger: bool) -> Result<(), Failure> {
+        // A running hand can round down to the current instant. It still
+        // owes its contact even when the other hand just fired.
+        let due = x.hands.map(|t| t == 0);
         let speed = if trigger {
             self.speed.grant(&mut x.speed, Trigger::WhiteCrit)?;
             self.rescale(x, old)?;
@@ -298,8 +302,8 @@ impl Law {
         } else {
             old
         };
-        for (hand, ms) in x.hands.iter_mut().zip(self.periods) {
-            if *hand == 0 {
+        for ((hand, ms), fired) in x.hands.iter_mut().zip(self.periods).zip(due) {
+            if fired {
                 *hand = (ms * speed.swing_time).round() as u64 * 3000;
                 if *hand == 0 {
                     return Err(Error::Stats.into());
@@ -424,6 +428,24 @@ mod tests {
         x.hands[1] = 0;
         law.repeat(&mut x, old, false).unwrap();
         assert_eq!(x.hands, [before[0]; 2]);
+    }
+
+    #[test]
+    fn a_crit_does_not_skip_the_off_hand_rounded_down_to_now() {
+        let mut h = model(&[112224]);
+        let law = h.variable.as_mut().unwrap();
+        law.timing.whole_ms = true;
+        let mut x = Point {
+            hands: [0, 3000],
+            ..Point::default()
+        };
+        law.repeat(&mut x, law.speed(&Point::default()), true)
+            .unwrap();
+        assert_eq!(x.hands[1], 0);
+        assert!(x.hands[0] > 0);
+        let speed = law.speed(&x);
+        law.repeat(&mut x, speed, false).unwrap();
+        assert!(x.hands[1] > 0);
     }
 
     #[test]

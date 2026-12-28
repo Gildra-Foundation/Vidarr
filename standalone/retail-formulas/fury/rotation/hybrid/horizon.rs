@@ -16,6 +16,7 @@ use slayer::{
 mod solve;
 use delay::Delay;
 mod standings;
+pub use slayer::dynamic::SlayerTiming;
 pub use solve::{Assessment, Forecast, Ranked, Screen};
 pub use standings::Standing;
 
@@ -219,6 +220,13 @@ impl Horizon {
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
         Self::charge(candidates, Branch::Slayer, workers, true)
+    }
+
+    /// Change the time assumptions of a prepared variable-speed Slayer.
+    /// No precomputed stat or damage terms depend on these clock choices.
+    pub fn set_slayer_timing(&mut self, timing: SlayerTiming) -> Result<(), Failure> {
+        self.variable.as_mut().ok_or(Error::Entry)?.timing = timing;
+        Ok(())
     }
 
     fn charge(

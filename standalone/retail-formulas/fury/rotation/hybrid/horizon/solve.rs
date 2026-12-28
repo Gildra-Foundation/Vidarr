@@ -497,7 +497,7 @@ impl Horizon {
     }
 
     pub(super) fn share(&self, other: &Self) -> Option<f64> {
-        if self.variable.is_some() != other.variable.is_some()
+        if self.variable.as_ref().map(|v| v.timing) != other.variable.as_ref().map(|v| v.timing)
             || self.slayer.is_some() != other.slayer.is_some()
             || self.map != other.map
             || self.schedule != other.schedule
