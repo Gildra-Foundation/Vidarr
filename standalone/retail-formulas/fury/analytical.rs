@@ -48,6 +48,9 @@ struct State {
 pub(super) struct StrikeTerms {
     pub(super) gcd_ms: Ms,
     pub(super) gcd_us: u64,
+    // M70 action.cpp:1289 and util/timespan.hpp:132-135 truncate
+    // the product before any microsecond or nearest-ms rounding.
+    pub(super) hasted_gcd_ms: Ms,
     pub(super) duration_us: u64,
     pub(super) recharge: Ms,
     pub(super) ready_debt: Ms,
@@ -320,6 +323,7 @@ impl Fury {
         Ok(StrikeTerms {
             gcd_ms,
             gcd_us: (gcd * 1000.).round() as u64,
+            hasted_gcd_ms: gcd as Ms,
             duration_us: duration * 1000,
             recharge: charges.recharge_ms,
             ready_debt: (capacity - 1) * charges.recharge_ms,
@@ -425,6 +429,38 @@ mod tests {
             (x - expected).abs() <= 1e-12 * expected.abs().max(1.),
             "{x} vs {expected}"
         );
+    }
+
+    #[test]
+    fn fourth_rampage_proc_respects_the_millisecond_gcd_boundary() {
+        use crate::fury::{dominance::DominanceState, priority::Action};
+        let fury = Fury::new(&[(112261, 1), (112265, 1), (112277, 1), (117411, 1)]).unwrap();
+        let weapons = [100., 90.];
+        for (rating, ready) in [(314., true), (315., false), (316., false)] {
+            let item = ItemStats {
+                ratings: [0., rating, 0., 0.],
+                ..Default::default()
+            };
+            let stats = fury.precombat("pandaren", &[item], false).unwrap();
+            let strikes = fury.strike_terms("pandaren", &stats, weapons).unwrap();
+            let dominance = fury
+                .dominance(
+                    &stats,
+                    weapons,
+                    CriticalDamage::default(),
+                    DominanceState::default(),
+                )
+                .unwrap();
+            let gap = strikes.hasted_gcd_ms;
+            assert_eq!(gap >= 1400, ready, "rating {rating}, gcd {gap}");
+            let grant = dominance.kernel(Action::Rampage, gap).unwrap();
+            let next = dominance.kernel(Action::Bloodthirst, gap).unwrap();
+            assert_eq!(next.chance[grant.reset as usize] > 0., ready);
+            if rating == 315. {
+                assert_eq!(gap, 1399);
+                assert_eq!((strikes.gcd_us + 500) / 1000, 1400);
+            }
+        }
     }
 
     #[test]

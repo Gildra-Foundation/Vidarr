@@ -607,7 +607,7 @@ impl Model {
     ) -> Result<(markov::conditional::Additional, Option<ExecutionerRates>), Failure> {
         use Action::*;
         let actions = [Bloodthirst, RagingBlow, Rampage, Whirlwind, Execute];
-        let gcd = (self.strikes.gcd_us + 500) / 1000;
+        let gcd = self.strikes.hasted_gcd_ms;
         let kernels = actions
             .map(|a| proc[0].kernel(a, gcd))
             .into_iter()
@@ -655,7 +655,7 @@ impl Model {
         let actions = [Bloodthirst, RagingBlow, Rampage, Whirlwind, Execute];
         let gcd = self.strikes.gcd_us;
         let kernels = actions
-            .map(|a| proc[0].kernel(a, (gcd + 500) / 1000))
+            .map(|a| proc[0].kernel(a, self.strikes.hasted_gcd_ms))
             .into_iter()
             .collect::<Result<Vec<_>, _>>()?;
         let delay = proc[0].rampage_delay_ms * 1000;
