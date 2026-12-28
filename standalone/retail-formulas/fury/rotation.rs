@@ -192,6 +192,7 @@ struct State {
 }
 
 struct Model {
+    fold_blast_age: bool,
     bleed: Option<super::bloodbath::Bleed>,
     replaced: bool,
     recklessness: bool,
@@ -646,6 +647,15 @@ impl Model {
         storm: Option<storm::Window<'_>>,
     ) -> Result<Vec<Outcome<State, TERMS>>, Failure> {
         let action = self.choose_in_window(s, expiry)?;
+        // Certify the action and delay assumptions of blast::both_spent_before_expiry
+        // over all reachable states, including the first after a manual reset.
+        if self.fold_blast_age
+            && s.blast.count > 0
+            && s.clap.ready()
+            && !matches!(action, Some(Action::ThunderBlast | Action::Rampage))
+        {
+            return Err(markov::Error::InvalidLaw.into());
+        }
         // APL 89 sees the old deadline. sc_warrior.cpp:4036–4045
         // extends once per Blast, irrespective of how many bolts fire.
         // The extra duration exceeds one GCD, so this row cannot cross
@@ -886,6 +896,13 @@ impl Model {
                 for (rage, w) in self.grid.project(total.remaining) {
                     if w == 0. {
                         continue;
+                    }
+                    if self.fold_blast_age
+                        && action == Some(Action::Rampage)
+                        && s.blast.count > 0
+                        && rage >= self.cost
+                    {
+                        return Err(markov::Error::InvalidLaw.into());
                     }
                     for outcome in &death {
                         if outcome.probability == 0. {
@@ -1222,7 +1239,8 @@ impl Fury {
                     Ok::<_, Error>([amount(false)?, amount(true)?])
                 })
                 .transpose()?;
-            Ok(Model {
+            let mut model = Model {
+                fold_blast_age: false,
                 capacitance,
                 thunder_clock: thunder_clock::Clock::new(&strikes, clap.as_ref(), blast.as_ref())?,
                 bleed,
@@ -1259,7 +1277,15 @@ impl Fury {
                 whirlwind: [ww(false)?, ww(true)?],
                 ww_delay,
                 wrath: self.entry(112255).is_some(),
-            })
+            };
+            model.fold_blast_age = [112285, 112255, 112259, 117413]
+                .iter()
+                .all(|id| self.entry(*id).is_some())
+                && [112276, 112281, 118834, 112301]
+                    .iter()
+                    .all(|id| self.entry(*id).is_none())
+                && model.can_fold_blast_age();
+            Ok(model)
         };
         let model = prepare(false, false)?;
         let blast_chance = model.blast.as_ref().map_or(0., |b| b[0].chance);
