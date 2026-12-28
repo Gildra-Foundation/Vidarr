@@ -57,7 +57,7 @@ fn blockers_are_local_to_the_solver_and_unmodeled_mechanics_fail_closed() {
     let _ = model(&b);
     let no_list = Fury::new(&[(112261, 1), (112265, 1), (112277, 1)]).unwrap();
     assert!(Horizon::prepare_slayer_pull(&[candidate(&no_list)], Pull::default(), 1).is_err());
-    for id in [117385, 112284, 117406, 112224] {
+    for id in [117385, 136074, 117406, 112224] {
         let b = build(&[id]);
         assert!(
             matches!(Horizon::prepare_slayer_pull(&[candidate(&b)],Pull::default(),1),
@@ -219,7 +219,7 @@ fn one_bloodbath_crit_pays_rage_and_refreshes_the_matching_bleed_clock() {
         })
         .sum();
     let mut edges = Vec::new();
-    let (r, _, full) = m
+    let (r, _, (full, _)) = m
         .resolve(&mut parent, clock, None, &mut edges, first, split)
         .unwrap();
     assert_eq!(parent.bleeds[1], BleedClock::default());

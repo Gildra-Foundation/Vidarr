@@ -2,6 +2,7 @@
 //! the shared PRD outcome. Immediate damage integrates both outcomes. Only
 //! the successor needs to know which branch produced the new stacks.
 mod bleeds;
+pub(super) mod spin;
 use super::{
     super::{reuse, storm, Branch},
     executioner::Tracker,
@@ -25,7 +26,8 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
     // Keep the stationary guard intact. This path has its own cooldown,
     // pandemic, rolling bleed and executioner clocks.
     let supported = |id| match id {
-        112281 | 136451 | 136735 | 112271 | 137472 => true,
+        112281 | 136451 | 136735 | 112271 | 137472 | 112284 | 117383 | 117407 | 117417 | 112198
+        | 118850 => true,
         134032 => reck,
         137002..=137004 => reck && b.berserker_rank().is_ok(),
         _ => false,
@@ -75,6 +77,7 @@ pub(super) fn phase(c: Candidate<'_>) -> Result<Storm, Failure> {
 
 struct Terms {
     strike: [Dominance; 2],
+    blade: Option<spin::Cast>,
     execute: StackTerms,
     rend: Option<Bleed>,
     gushing: Option<Bleed>,
@@ -86,11 +89,14 @@ pub(super) struct Slayer {
     rampage_us: u64,
     unit: u64,
     demise: bool,
+    rules: spin::Rules,
 }
 
 #[derive(Clone, Copy, Default)]
 pub(super) struct Split {
     pub action: Option<Action>,
+    pub degrees: u64,
+    pub proc: bool,
     pub chance: f64,
     pub offset: u64,
     pub grants_on_hit: bool,
@@ -135,6 +141,7 @@ impl Slayer {
                 };
                 levels.push(Terms {
                     strike: [make(false)?, make(true)?],
+                    blade: spin::Cast::prepare(c, &stats, crit, recklessness)?,
                     execute: b.stack_terms_active(&stats, dps, crit, recklessness)?,
                     rend: b
                         .entry(137472)
@@ -174,6 +181,7 @@ impl Slayer {
             return Err(Error::Entry.into());
         }
         Ok(Self {
+            rules: spin::Rules::prepare(c, levels[0].blade.as_ref(), unit)?,
             levels,
             duration_us,
             rampage_us,
@@ -207,6 +215,8 @@ impl Slayer {
         let (yes, grant) = advance(hit)?;
         let common = Split {
             action: Some(action),
+            degrees: 3,
+            proc: false,
             chance: hit.probability,
             offset: if delayed { 3 * self.rampage_us } else { 0 },
             grants_on_hit: grant,
@@ -217,6 +227,7 @@ impl Slayer {
             common,
             Split {
                 next: yes,
+                proc: hit.proc,
                 delay: grant.then_some(self.rampage_us),
                 ..common
             },

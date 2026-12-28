@@ -13,6 +13,16 @@ pub struct Forecast {
     pub lightning_dps: f64,
     /// Already included in DPS. Executioner is the increase on Execute.
     pub slayer_dps: f64,
+    pub bladestorm_dps: f64,
+    pub bladestorm_casts: f64,
+    pub bladestorm_ticks: f64,
+    pub bladestorm_rage: f64,
+    pub bolt_dps: f64,
+    pub bolt_casts: f64,
+    pub locked_seconds: f64,
+    pub demise_stacks_spent: f64,
+    pub overwhelmed_seconds: f64,
+    pub blade_cdr_seconds: f64,
     pub gushing_dps: f64,
     pub rend_dps: f64,
     pub gushing_applications: f64,
@@ -39,6 +49,16 @@ impl Reward {
     fn add(&mut self, r: Self, p: f64) {
         self.damage += p * r.damage;
         self.slayer += p * r.slayer;
+        self.bladestorm += p * r.bladestorm;
+        self.bladestorm_casts += p * r.bladestorm_casts;
+        self.bladestorm_ticks += p * r.bladestorm_ticks;
+        self.bladestorm_rage += p * r.bladestorm_rage;
+        self.bolt += p * r.bolt;
+        self.bolt_casts += p * r.bolt_casts;
+        self.locked_seconds += p * r.locked_seconds;
+        self.demise_stacks_spent += p * r.demise_stacks_spent;
+        self.overwhelmed_seconds += p * r.overwhelmed_seconds;
+        self.blade_cdr_seconds += p * r.blade_cdr_seconds;
         self.gushing += p * r.gushing;
         self.rend += p * r.rend;
         self.gushing_applications += p * r.gushing_applications;
@@ -80,6 +100,16 @@ impl Reward {
             self.damage,
             self.lightning,
             self.slayer,
+            self.bladestorm,
+            self.bladestorm_casts,
+            self.bladestorm_ticks,
+            self.bladestorm_rage,
+            self.bolt,
+            self.bolt_casts,
+            self.locked_seconds,
+            self.demise_stacks_spent,
+            self.overwhelmed_seconds,
+            self.blade_cdr_seconds,
             self.gushing,
             self.rend,
             self.gushing_applications,
@@ -100,6 +130,8 @@ impl Reward {
             || self.rend
                 + self.gushing
                 + self.slayer
+                + self.bladestorm
+                + self.bolt
                 + self.executioner
                 + self.lightning
                 + self.odyn
@@ -116,6 +148,16 @@ impl Reward {
             standard_error: se / seconds,
             lightning_dps: self.lightning / time,
             slayer_dps: self.slayer / time,
+            bladestorm_dps: self.bladestorm / time,
+            bladestorm_casts: self.bladestorm_casts / n,
+            bladestorm_ticks: self.bladestorm_ticks / n,
+            bladestorm_rage: self.bladestorm_rage / n,
+            bolt_dps: self.bolt / time,
+            bolt_casts: self.bolt_casts / n,
+            locked_seconds: self.locked_seconds / n,
+            demise_stacks_spent: self.demise_stacks_spent / n,
+            overwhelmed_seconds: self.overwhelmed_seconds / n,
+            blade_cdr_seconds: self.blade_cdr_seconds / n,
             gushing_dps: self.gushing / time,
             rend_dps: self.rend / time,
             gushing_applications: self.gushing_applications / n,
@@ -150,6 +192,7 @@ impl Cursor {
             self.pending.key(),
             self.tracker,
             self.bleeds,
+            self.spin,
             self.s,
         )
     }
@@ -337,7 +380,7 @@ impl Horizon {
                     return Err(markov::Error::TooManyStates.into());
                 }
                 work += 1;
-                let (reward, terminal, refreshed) =
+                let (reward, terminal, (refreshed, consumed)) =
                     self.resolve(&mut cursor, clock, None, &mut edges, first, split)?;
                 totals.add(reward, p);
                 if terminal {
@@ -350,6 +393,9 @@ impl Horizon {
                         let mut cursor = cursor;
                         if edge.rewards[super::super::Reward::Gushing as usize] > 0. {
                             cursor.bleeds[1] = refreshed;
+                        }
+                        if edge.rewards[super::super::Reward::SuddenDeathConsumed as usize] > 0. {
+                            cursor.spin = consumed;
                         }
                         cursor.s = edge.next;
                         frontier.entry(cursor.key()).or_insert((cursor, 0.)).1 +=

@@ -7,7 +7,10 @@ mod slayer;
 use super::{Branch, Ticket};
 use crate::fury::rotation::rend::Clock as BleedClock;
 use executioner::Tracker;
-use slayer::{Slayer, Split};
+use slayer::{
+    spin::{Spin, Window},
+    Slayer, Split,
+};
 mod solve;
 use delay::Delay;
 mod standings;
@@ -77,6 +80,7 @@ struct Cursor {
     mark: Mark,
     pending: Pending,
     tracker: Tracker,
+    spin: Spin,
     bleeds: [BleedClock; 2],
     s: State,
 }
@@ -87,6 +91,16 @@ struct Reward {
     damage: f64,
     final_rend: f64,
     slayer: f64,
+    bladestorm: f64,
+    bladestorm_casts: f64,
+    bladestorm_ticks: f64,
+    bladestorm_rage: f64,
+    bolt: f64,
+    bolt_casts: f64,
+    locked_seconds: f64,
+    demise_stacks_spent: f64,
+    overwhelmed_seconds: f64,
+    blade_cdr_seconds: f64,
     gushing: f64,
     rend: f64,
     gushing_applications: f64,
@@ -336,7 +350,7 @@ impl Horizon {
     fn begin(&self, cursor: &mut Cursor, clock: Clock) -> Result<(bool, [Split; 2]), Failure> {
         let phases = &self.phases[self.map[clock.health.index(cursor.elapsed)]].phases;
         let cast = phases.cast();
-        let first = cast.is_some() && cursor.cooldown == 0;
+        let first = cast.is_some() && cursor.cooldown == 0 && !cursor.spin.active();
         if let Some(c) = cast.filter(|_| first) {
             if cursor.reck != 0 {
                 return Err(markov::Error::InvalidLaw.into());
@@ -347,11 +361,19 @@ impl Horizon {
         }
         let splits = if let Some(law) = &self.slayer {
             let (model, expiry, _) = phases.during(cursor.s, cursor.reck);
-            // Whirlwind is the unconditional filler on the Slayer list.
-            let action = model
-                .choose_in_window(cursor.s, expiry)?
-                .ok_or(Error::Entry)?;
-            law.split(cursor.tracker, action)?
+            if cursor.spin.active() {
+                law.locked(cursor, false)?
+            } else {
+                let ttd = (clock.health.length() - cursor.elapsed) as f64 / 3e6;
+                let action = model
+                    .choose_at(cursor.s, expiry, law.cooldown(cursor.spin), ttd)?
+                    .ok_or(Error::Entry)?;
+                if action == Action::Bladestorm {
+                    law.locked(cursor, true)?
+                } else {
+                    law.split(cursor.tracker, action)?
+                }
+            }
         } else {
             [Split::default(); 2]
         };
@@ -366,7 +388,7 @@ impl Horizon {
         edges: &mut Vec<Edge>,
         first: bool,
         split: Split,
-    ) -> Result<(Reward, bool, BleedClock), Failure> {
+    ) -> Result<(Reward, bool, (BleedClock, Spin)), Failure> {
         let elapsed = cursor.elapsed;
         let remaining = health.length() - elapsed;
         let table = &self.phases[self.map[health.index(elapsed)]];
@@ -409,6 +431,13 @@ impl Horizon {
         let mut periodic = cursor.pending.path();
         let mut refreshed = BleedClock::default();
         let mut adjusted = None;
+        let mut extra_direct = 0.;
+        let mut modified_dot = None;
+        let before = *cursor;
+        let window = match &self.slayer {
+            Some(law) => law.window(&before, split, remaining)?,
+            None => Window::default(),
+        };
         let (delta, spent) = model.visit_expiring(
             s,
             split.delay,
@@ -416,7 +445,7 @@ impl Horizon {
             Some(storm),
             Some(Finite {
                 selected: split.action,
-                hold: None,
+                hold: window.hold,
                 wake_in,
                 hands,
             }),
@@ -432,12 +461,52 @@ impl Horizon {
                 cursor.mark = f.window.next(degrees);
                 Ok(f.active().then_some(f))
             },
-            |action, ms, effects, frame, _| {
-                let duration = (ms / 500) * self.unit;
+            |action, ms, effects, frame, death| {
+                let duration = ((ms / 500) * self.unit).max(window.terminal);
                 let length = duration.min(remaining);
+                let consumed = death
+                    .iter()
+                    .filter(|b| b.consumed)
+                    .map(|b| b.probability)
+                    .sum::<f64>();
+                let factor = |t| window.periodic(t, consumed);
                 if let Some(law) = &self.slayer {
-                    if ms != 1500 {
+                    if ms != split.degrees * 500 {
                         return Err(markov::Error::InvalidLaw.into());
+                    }
+                    window.observe(&mut result, consumed);
+                    law.hits(
+                        &before,
+                        split,
+                        &window,
+                        frame,
+                        model.physical,
+                        length,
+                        &mut result,
+                    )?;
+                    let (end, bonus) = window.direct();
+                    if bonus > 0. && window.hold.is_none() {
+                        // Only the delayed portion before expiry is amplified.
+                        // White damage is never part of this adjustment.
+                        let direct = if length >= duration && end > length {
+                            effects
+                                .iter()
+                                .map(|e| e.probability * e.damage)
+                                .sum::<f64>()
+                                * model.physical
+                        } else {
+                            phases
+                                .prefix_hit(
+                                    s,
+                                    action,
+                                    left,
+                                    frame,
+                                    length.min(end.saturating_sub(1).max(1)),
+                                    hands,
+                                )?
+                                .direct
+                        };
+                        extra_direct = direct * bonus;
                     }
                     refreshed = law.bleeds(
                         model,
@@ -449,7 +518,7 @@ impl Horizon {
                         length,
                         &mut cursor.bleeds,
                         &mut result,
-                        |_| 1.,
+                        factor,
                     );
                     if split.offset <= length {
                         let level = frame.map_or(0, |f| f.window.count(split.offset));
@@ -462,13 +531,19 @@ impl Horizon {
                             model.physical,
                             level,
                         );
+                        result.slayer *= if split.offset < window.direct().0 {
+                            1. + window.direct().1
+                        } else {
+                            1.
+                        };
+                        result.executioner *= 1. + window.direct().1;
                     }
                 }
                 result.executes = f64::from(action == Some(Action::Execute));
                 result.rampages = f64::from(action == Some(Action::Rampage));
                 result.odyn_casts = f64::from(action == Some(Action::OdynsFury));
                 result.reck_time = left.min(length) as f64 / 3e6;
-                periodic.observe_through(
+                periodic.observe_through_with_overwhelmed(
                     model,
                     s,
                     action,
@@ -477,14 +552,14 @@ impl Horizon {
                     phases.wounds.as_ref(),
                     left,
                     frame,
+                    factor,
                 )?;
                 [result.wounds, result.bath] = periodic.damage();
-                if remaining <= duration {
-                    let hit = phases.prefix_hit(s, action, left, frame, length, hands)?;
-                    let dot = match model.odyn {
+                if remaining <= duration || result.overwhelmed_seconds > 0. {
+                    modified_dot = Some(match model.odyn {
                         None => 0.,
                         Some(c) => {
-                            c.reward(
+                            c.reward_with_overwhelmed(
                                 model,
                                 s,
                                 action,
@@ -493,15 +568,21 @@ impl Horizon {
                                 frame,
                                 left,
                                 length,
+                                factor,
                             )?
                             .1[0]
                         }
-                    };
+                    });
+                }
+                if remaining <= duration {
+                    let hit = phases.prefix_hit(s, action, left, frame, length, hands)?;
+                    let dot = modified_dot.unwrap_or_default();
                     result.lightning = hit.lightning;
-                    result.odyn = dot + result.odyn_casts * hit.direct;
+                    result.odyn = dot + result.odyn_casts * (hit.direct + extra_direct);
                     result.damage =
                         hit.direct + hit.lightning + hit.autos + dot + result.wounds + result.bath;
                     result.damage += result.slayer + result.executioner + result.gushing;
+                    result.damage += extra_direct + result.bladestorm + result.bolt;
                     result.final_rend = result.rend;
                     result.final_damage = result.damage;
                     result.final_lightning = hit.lightning;
@@ -514,15 +595,19 @@ impl Horizon {
             },
             destinations,
         )?;
-        let duration = delta / 500 * self.unit;
+        let duration = (delta / 500 * self.unit).max(window.terminal);
         if delta == 0 || delta % 500 != 0 || delta > 3000 {
             return Err(markov::Error::InvalidLaw.into());
         }
         if remaining <= duration {
             cursor.elapsed = health.length();
-            return Ok((result, true, refreshed));
+            return Ok((result, true, (refreshed, window.consumed)));
         }
+        cursor.spin = window.next;
         let mean = if draw.is_some() {
+            if sampled.consumed {
+                cursor.spin = window.consumed;
+            }
             if sampled.gushing {
                 cursor.bleeds[1] = refreshed;
             }
@@ -547,7 +632,8 @@ impl Horizon {
             }
             mean
         };
-        let dot = mean[ODYN + 1];
+        let base_dot = mean[ODYN + 1];
+        let dot = modified_dot.unwrap_or(base_dot);
         match adjusted {
             Some(hit) => {
                 result.lightning = hit.lightning;
@@ -557,11 +643,13 @@ impl Horizon {
             None => {
                 result.lightning = mean[1];
                 result.odyn = mean[ODYN] + dot;
-                result.damage = mean[0];
+                result.damage = mean[0] + (dot - base_dot);
             }
         }
         result.damage +=
             result.wounds + result.bath + result.slayer + result.executioner + result.gushing;
+        result.damage += extra_direct + result.bladestorm + result.bolt;
+        result.odyn += result.odyn_casts * extra_direct;
         cursor.tracker = split.next;
         let saved = match cast.and_then(|c| c.anger) {
             Some(anger) => 3 * anger.reduction_us(spent)?,
@@ -571,7 +659,7 @@ impl Horizon {
         cursor.cooldown = cursor.cooldown.saturating_sub(saved + duration);
         cursor.reck = left.saturating_sub(duration);
         cursor.pending = periodic.pending();
-        Ok((result, false, refreshed))
+        Ok((result, false, (refreshed, window.consumed)))
     }
 }
 
