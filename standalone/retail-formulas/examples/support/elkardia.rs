@@ -20,7 +20,7 @@ const COMPACT_ONLY: [u32; 3] = [112301, 136447, 136454]; // Sudden Death, Ragedr
 // location and quality. The eight required armor slots are all plate.
 // Columns: strength, armor, crit, haste, mastery, versatility.
 #[rustfmt::skip]
-const SLOTS: [(&str, [u16; 6]); 16] = [
+pub(crate) const SLOTS: [(&str, [u16; 6]); 16] = [
     ("head=oathsworn_helm,id=154029,bonus_id=13638", [22, 50, 21, 23, 0, 0]),
     ("neck=eversong_chain,id=248049,bonus_id=6652/13573/13668,drop_level=81", [0, 0, 56, 0, 53, 0]),
     ("shoulders=oathsworn_pauldrons,id=154031,bonus_id=13638", [16, 46, 17, 16, 0, 0]),

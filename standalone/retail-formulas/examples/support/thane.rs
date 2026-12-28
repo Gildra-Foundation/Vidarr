@@ -1,6 +1,6 @@
 //! Full Thane profile with one target and no gear effects.
 #[path = "elkardia.rs"]
-mod elkardia;
+pub(crate) mod elkardia;
 pub use elkardia::control;
 use retail_formulas::{
     armor::Armor,
