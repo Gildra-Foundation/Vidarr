@@ -174,6 +174,21 @@ impl Terms {
         left: u64,
         stacks: Option<storm::berserk::Frame<'_>>,
     ) -> Result<(u64, [f64; 2]), Failure> {
+        self.bath_reward_with_overwhelmed(law, reck_left, length, applied, left, stacks, |_| 1.)
+    }
+
+    /// Bloodbath 113344 is in the Overwhelmed mask alongside Deep Wounds.
+    /// The multiplier is evaluated at the tick, even across a refresh.
+    pub(in crate::fury::rotation) fn bath_reward_with_overwhelmed(
+        &self,
+        law: &TickLaw,
+        reck_left: u64,
+        length: u64,
+        applied: bool,
+        left: u64,
+        stacks: Option<storm::berserk::Frame<'_>>,
+        overwhelmed: impl Fn(u64) -> f64,
+    ) -> Result<(u64, [f64; 2]), Failure> {
         if !applied && left == 0 {
             return Ok((0, [0.; 2]));
         }
@@ -199,7 +214,7 @@ impl Terms {
                         .as_ref()
                         .expect("same Bloodbath clock")
                 });
-                law.amount(tick, offset, reck_left)
+                law.amount(tick, offset, reck_left) * overwhelmed(offset)
             })
             .sum();
         Ok((remaining, [damage, paid as f64]))

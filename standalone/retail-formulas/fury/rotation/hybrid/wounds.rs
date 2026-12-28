@@ -93,6 +93,33 @@ impl Path {
         reck_left: u64,
         stacks: Option<super::storm::berserk::Frame<'_>>,
     ) -> Result<(), Failure> {
+        self.observe_through_with_overwhelmed(
+            model,
+            state,
+            action,
+            length,
+            effects,
+            terms,
+            reck_left,
+            stacks,
+            |_| 1.,
+        )
+    }
+
+    /// The caller resolves the target's multiplier at each tick offset in
+    /// thirds of a microsecond. The pending rolling weight stays unmodified.
+    pub(super) fn observe_through_with_overwhelmed(
+        &mut self,
+        model: &Model,
+        state: State,
+        action: Option<Action>,
+        length: u64,
+        effects: &[Effect; 4],
+        terms: Option<&Terms>,
+        reck_left: u64,
+        stacks: Option<super::storm::berserk::Frame<'_>>,
+        overwhelmed: impl Fn(u64) -> f64,
+    ) -> Result<(), Failure> {
         match action {
             Some(Action::Bloodbath) if terms.is_none() => {
                 return Err(markov::Error::InvalidLaw.into())
@@ -124,20 +151,21 @@ impl Path {
                                 .as_ref()
                                 .expect("same Deep Wounds clock")
                         });
-                        self.damage += weight * reward.amount(tick, t, reck_left);
+                        self.damage += weight * reward.amount(tick, t, reck_left) * overwhelmed(t);
                         self.ticks += 1;
                         self.weight += weight;
                     })?;
         }
         let applied = action == Some(Action::Bloodbath);
         if applied || self.bath_left > 0 {
-            let (left, [damage, ticks]) = terms.bath_reward(
+            let (left, [damage, ticks]) = terms.bath_reward_with_overwhelmed(
                 law.get_or_insert_with(tick),
                 reck_left,
                 length,
                 applied,
                 self.bath_left,
                 stacks,
+                overwhelmed,
             )?;
             self.bath_left = left;
             self.bath_casts += u64::from(applied);
@@ -203,6 +231,61 @@ impl Path {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn overwhelmed_changes_neither_the_rolling_weight_nor_the_bloodbath_clock() {
+        use crate::fury::{
+            bloodbath::Bleed,
+            rotation::{storm::odyn::tests::prepared, wounds::storm::Source},
+        };
+        let phases = prepared();
+        let state = State::default();
+        let model = phases.at(state).0;
+        let source = || {
+            Source::new(
+                [Some(Bleed {
+                    period_us: 1_000_000,
+                    duration_us: 3_000_000,
+                    damage: [100.; 2],
+                }); 4],
+            )
+            .unwrap()
+        };
+        let terms = Terms {
+            wounds: source(),
+            bloodbath: source(),
+        };
+        let mut effects = [Effect::default(); 4];
+        effects[0].probability = 1.;
+        let mut path = Path {
+            bath_left: 2 * SECOND + 1,
+            ..Default::default()
+        };
+        path.clock
+            .advance(SECOND, 3, true, SECOND - 1, |_, _| unreachable!())
+            .unwrap();
+        let mut plain = path.pending().path();
+        let length = SECOND + 1;
+        plain
+            .observe_through(model, state, None, length, &effects, Some(&terms), 0, None)
+            .unwrap();
+        path.observe_through_with_overwhelmed(
+            model,
+            state,
+            None,
+            length,
+            &effects,
+            Some(&terms),
+            0,
+            None,
+            |t| if t < SECOND + 1 { 1.05 } else { 1. },
+        )
+        .unwrap();
+        assert_eq!(plain.damage(), [200.; 2]);
+        assert_eq!(path.damage(), [205.; 2]);
+        assert_eq!(path.pending().key(), plain.pending().key());
+        assert_eq!((path.ticks, path.weight, path.bath_ticks), (2, 2., 2.));
+    }
 
     #[test]
     fn pending_history_keeps_both_deadlines_and_forgets_all_earned_damage() {

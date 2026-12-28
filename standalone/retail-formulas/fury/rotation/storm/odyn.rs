@@ -82,6 +82,33 @@ impl Cast {
         reck_left: u64,
         length: u64,
     ) -> Result<(u32, [f64; 2]), Failure> {
+        self.reward_with_overwhelmed(
+            model,
+            state,
+            action,
+            effects,
+            source,
+            frame,
+            reck_left,
+            length,
+            |_| 1.,
+        )
+    }
+
+    /// The 445836 target mask includes Odyn's periodic source 385060.
+    /// Evaluate its multiplier at each payment in thirds of a microsecond.
+    pub fn reward_with_overwhelmed(
+        self,
+        model: &Model,
+        state: State,
+        action: Option<Action>,
+        effects: &[Effect; 4],
+        source: &Source,
+        frame: Option<Frame<'_>>,
+        reck_left: u64,
+        length: u64,
+        overwhelmed: impl Fn(u64) -> f64,
+    ) -> Result<(u32, [f64; 2]), Failure> {
         let (next, offset, n) =
             self.interval(state.odyn, action == Some(Action::OdynsFury), length)?;
         if n == 0 {
@@ -95,7 +122,7 @@ impl Cast {
                 Some(f) => f.level(t).odyn.as_ref().ok_or(Error::Entry)?,
                 None => source,
             };
-            amount += law.amount(tick, t, reck_left);
+            amount += law.amount(tick, t, reck_left) * overwhelmed(t);
         }
         Ok((next, [amount, n as f64]))
     }
@@ -116,7 +143,7 @@ impl super::Phases {
 }
 
 #[cfg(test)]
-mod tests {
+pub(in crate::fury::rotation) mod tests {
     use super::*;
     use crate::fury::{bloodbath::Bleed, rage::Rage};
 
@@ -138,7 +165,7 @@ mod tests {
         .unwrap()
     }
 
-    fn prepared() -> super::super::Phases {
+    pub(in crate::fury::rotation) fn prepared() -> super::super::Phases {
         use super::super::super::{Branch, Fury, Grid, Resolution, Weapon};
         use super::super::Phases;
         use crate::armor::Armor;
@@ -319,6 +346,52 @@ mod tests {
             procs += e.probability * v(Reward::SuddenDeath);
         }
         assert!(procs > 0. && procs < 1.);
+    }
+
+    #[test]
+    fn overwhelmed_changes_the_payment_only_at_its_tick() {
+        let phases = prepared();
+        let mut c = cast();
+        c.spell.bleed.damage = [100.; 2];
+        let source = Source::new([Some(c.spell.bleed); 4]).unwrap().unwrap();
+        let mut effects = [Effect::default(); 4];
+        effects[0].probability = 1.;
+        let state = State {
+            odyn: c.cooldown - 2_999_999,
+            ..Default::default()
+        };
+        let length = 3_000_001;
+        let plain = c
+            .reward(
+                &phases.down,
+                state,
+                None,
+                &effects,
+                &source,
+                None,
+                0,
+                length,
+            )
+            .unwrap();
+        let boosted = c
+            .reward_with_overwhelmed(
+                &phases.down,
+                state,
+                None,
+                &effects,
+                &source,
+                None,
+                0,
+                length,
+                |t| match t {
+                    1 => 1.03,
+                    3_000_001 => 1.,
+                    _ => panic!("unexpected tick at {t}"),
+                },
+            )
+            .unwrap();
+        assert_eq!(plain.1, [200., 2.]);
+        assert_eq!(boosted, (plain.0, [203., 2.]));
     }
 
     #[test]
