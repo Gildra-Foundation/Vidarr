@@ -1,0 +1,12 @@
+baseline verified
+missing_outsider rejected
+same_draws rejected
+wrong_depth rejected
+wrong_realm rejected
+drop_candidate rejected
+bad_seed rejected
+missing_close rejected
+bad_contrast rejected
+bad_price rejected
+bad_gain rejected
+restored verified

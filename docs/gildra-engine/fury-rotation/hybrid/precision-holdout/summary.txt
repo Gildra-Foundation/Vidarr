@@ -1,0 +1,13 @@
+unique 414
+outsiders 390
+top5_purchase 3
+top5_with_keep 3
+leader_match 3
+purchase_match 3
+unresolved 3
+matched_purchases 20
+multiple control contenders 1
+control rival within conservative 3.2 SE 4
+outside within conservative 3.2 SE 1
+maximum control regret pp 0.0026227476911984127
+mean and maximum absolute gain deviation pp 0.06198798486839783 0.3096434679067741
