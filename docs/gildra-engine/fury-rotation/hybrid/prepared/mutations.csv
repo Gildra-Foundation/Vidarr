@@ -1,0 +1,26 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,2,
+realm,"self.realm
+","self.realm + 1
+",101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+captured_budget,"self.budget
+","self.budget + 1
+",101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+discard_last,audit.reasons.into_iter().collect(),audit.reasons.into_iter().take(1).collect(),101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+distinct_inputs,distinct_inputs: self.distinct_inputs,distinct_inputs: self.distinct_inputs + 1,101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+receipt,receipt.region.capacity(),receipt.region.len(),101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+source_slots,self.receipt.sources.capacity(),self.receipt.sources.len(),101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+payload,size_of_val(&*self.reasons),0,101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+reserve,rows.len() + 1,rows.len(),101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+drop_offer,slot.extend_from_slice(rows),slot.extend_from_slice(&rows[..rows.len().saturating_sub(1)]),101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+replace_worker_count,"self.budget, workers)
+    }
+
+    /// Diagnostics","self.budget, 1)
+    }
+
+    /// Diagnostics",101,killed,2,prepared_offers_cannot_bypass_actor_or_worker_checks
+short_cap,"plate::streamed(actor, self.offers(), self.budget","plate::streamed(actor, self.offers(), u64::MAX",101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+full_cap,"plate::exhaustive(actor, self.offers(), self.budget","plate::exhaustive(actor, self.offers(), 0",101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+missing_control,"plate::exhaustive(actor,","plate::streamed(actor,",101,killed,2,generated_jobs_keep_exact_receipts_costs_offers_and_rankings
+restored,,,0,clean,2,

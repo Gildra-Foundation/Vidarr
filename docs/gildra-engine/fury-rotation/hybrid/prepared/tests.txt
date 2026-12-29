@@ -1,0 +1,9 @@
+running 6 tests
+test prepared::tests::generated_jobs_keep_exact_receipts_costs_offers_and_rankings ... ok
+test prepared::tests::prepared_offers_cannot_bypass_actor_or_worker_checks ... ok
+test prepared::tests::raw_budget_boundary_and_unknown_realm ... ok
+test prepared::tests::raw_independent_parallel ... ok
+test prepared::tests::raw_reused_and_independent_builds_match_across_worker_counts ... ok
+test prepared::tests::raw_reused_parallel ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 8.80s
