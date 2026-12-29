@@ -31,7 +31,7 @@ def cases():
                 yield f"{realm}-{mode}-{trial}.tsv", fixture, realm, mode, trial, seed + offset
 
 
-def run(binary, folder):
+def run(binary, folder, schedule=cases):
     binary = binary.resolve(strict=True)
     for fixture, digest, _, _ in MARKETS.values():
         checked(fixture, digest)
@@ -39,7 +39,7 @@ def run(binary, folder):
     with (folder / "timings.csv").open("x", newline="") as src:
         writer = csv.writer(src, lineterminator="\n")
         writer.writerow(HEADER)
-        for name, fixture, _, mode, _, seed in cases():
+        for name, fixture, _, mode, _, seed in schedule():
             data, stats = measure(
                 [binary, mode, fixture, str(BUDGET), "8", str(seed), str(GROUPS), "32"]
             )
@@ -116,19 +116,12 @@ def rounds(data, realm, seed, trial, mode, carts):
     return "refined", again["pick"]
 
 
-def check(folder):
-    carts = {realm: eligible(realm) for realm in MARKETS}
-    costs = {}
-    repeat = {}
-    controls = {
-        realm: full_leader(fixture.parent, carts[realm], realm)
-        for realm, (fixture, *_) in MARKETS.items()
-    }
+def observations(folder, schedule):
     with (folder / "timings.csv").open() as src:
         reader = csv.reader(src)
-        require(next(reader) == HEADER, "header")
+        require(next(reader, None) == HEADER, "header")
         for (name, _, realm, mode, trial, seed), row in zip(
-            cases(), reader, strict=True
+            schedule(), reader, strict=True
         ):
             require(
                 len(row) == len(HEADER)
@@ -143,39 +136,57 @@ def check(folder):
             )
             data = (folder / name).read_bytes()
             require(sha256(data).hexdigest() == row[-1], name)
-            stage, result = rounds(data, realm, seed, trial, mode, carts[realm])
-            if mode == "adaptive":
-                repeat[realm, trial] = data if stage == "refined" else None
-            elif repeat[realm, trial]:
-                require(repeat[realm, trial] == data, "different confirmation")
-            costs.setdefault((realm, mode), []).append(
-                (wall, user + sys_cpu, kib / 1024)
+            yield (name, realm, mode, trial, seed), data, (
+                wall,
+                user + sys_cpu,
+                kib / 1024,
             )
-            # A different control winner is a measured outcome, never an
-            # invalid file. Include pilots which did not need refinement.
-            winner = next(iter(result))
-            control = controls[realm]
-            print(
-                name,
-                stage,
-                "winner",
-                winner,
-                "gain_pct",
-                result[winner]["gain_pct"],
-                "contenders",
-                sum(int(x["contender"]) for x in result.values()),
-                "control",
-                control,
-                "in_finalists",
-                control in result,
-                "same_winner",
-                control == winner,
-            )
+
+
+def summary(costs):
     for label, rows in costs.items():
         wall, cpu, rss = zip(*rows)
         print(
             label, "seconds, CPU seconds, peak MiB", median(wall), median(cpu), max(rss)
         )
+
+
+def check(folder):
+    carts = {realm: eligible(realm) for realm in MARKETS}
+    costs = {}
+    repeat = {}
+    controls = {
+        realm: full_leader(fixture.parent, carts[realm], realm)
+        for realm, (fixture, *_) in MARKETS.items()
+    }
+    for (name, realm, mode, trial, seed), data, cost in observations(folder, cases):
+        stage, result = rounds(data, realm, seed, trial, mode, carts[realm])
+        if mode == "adaptive":
+            repeat[realm, trial] = data if stage == "refined" else None
+        elif repeat[realm, trial]:
+            require(repeat[realm, trial] == data, "different confirmation")
+        costs.setdefault((realm, mode), []).append(cost)
+        # A different control winner is a measured outcome, never an
+        # invalid file. Include pilots which did not need refinement.
+        winner = next(iter(result))
+        control = controls[realm]
+        print(
+            name,
+            stage,
+            "winner",
+            winner,
+            "gain_pct",
+            result[winner]["gain_pct"],
+            "contenders",
+            sum(int(x["contender"]) for x in result.values()),
+            "control",
+            control,
+            "in_finalists",
+            control in result,
+            "same_winner",
+            control == winner,
+        )
+    summary(costs)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 //! Two disjoint plate slots with no other effects or uniqueness constraints.
 //! Use only validated offers from extract_fury_static.py, one realm at a time.
-//! static|curve|pick|full|adaptive|confirm MARKET BUDGET_COPPER WORKERS [SEED GROUPS BATCH_SIZE]
+//! static|curve|pick|full|adaptive|confirm|paired MARKET BUDGET_COPPER WORKERS [SEED GROUPS BATCH_SIZE]
 #[path = "support/thane.rs"]
 mod thane;
 
@@ -121,7 +121,8 @@ fn combinations(slots: &[Vec<Offer>; 2], budget: u64) -> (usize, Vec<(Cart, [Ite
 fn main() -> io::Result<()> {
     let mut args = std::env::args().skip(1);
     let mode = args.next().unwrap();
-    let rounds = matches!(mode.as_str(), "adaptive" | "confirm");
+    let paired = mode == "paired";
+    let rounds = paired || matches!(mode.as_str(), "adaptive" | "confirm");
     assert!(rounds || matches!(mode.as_str(), "static" | "curve" | "pick" | "full"));
     let data = std::fs::read_to_string(args.next().unwrap())?;
     let budget = args.next().unwrap().parse().unwrap();
@@ -145,11 +146,23 @@ fn main() -> io::Result<()> {
         slots[1].len(),
         carts.len()
     )?;
-    let extra = if rounds { "\tseed\tgroups" } else { "" };
+    let extra = if paired {
+        "\tseed\tgroups\tpick_index\tvs_pick_pct\tvs_pick_se_pp"
+    } else if rounds {
+        "\tseed\tgroups"
+    } else {
+        ""
+    };
     writeln!(out,"stage\trank\tindex\thead_lot\tchest_lot\tprice_copper\tpriority\tdps\tse\tgain_pct\tgain_se_pp\tcontender{extra}")?;
     let mut prediction = |rank: usize, id: usize, priority: f64| -> io::Result<()> {
         let c = carts[id].0;
-        let empty = if rounds { "\t-\t-" } else { "" };
+        let empty = if paired {
+            "\t-\t-\t-\t-\t-"
+        } else if rounds {
+            "\t-\t-"
+        } else {
+            ""
+        };
         writeln!(
             out,
             "static\t{rank}\t{id}\t{}\t{}\t{}\t{priority}\t-\t-\t-\t-\t-{empty}",
@@ -209,9 +222,18 @@ fn main() -> io::Result<()> {
             let r = row.standing;
             let id = r.index;
             let c = carts[id].0;
+            let pair = if paired {
+                if let Some((id, g)) = row.against_pick {
+                    format!("\t{id}\t{}\t{}", g.percent, g.standard_error_pp)
+                } else {
+                    "\t-\t-\t-".to_owned()
+                }
+            } else {
+                String::new()
+            };
             writeln!(
                 out,
-                "{stage}\t{}\t{id}\t{}\t{}\t{}\t\t{}\t{}\t{}\t{}\t{}{suffix}",
+                "{stage}\t{}\t{id}\t{}\t{}\t{}\t\t{}\t{}\t{}\t{}\t{}{suffix}{pair}",
                 i + 1,
                 c.head,
                 c.chest,
@@ -226,9 +248,14 @@ fn main() -> io::Result<()> {
         out.flush()
     };
     if let Some(screen) = screen {
-        let check = screen.verify(config, 2.).unwrap();
+        let check = if paired {
+            screen.verify_paired(config, 2.)
+        } else {
+            screen.verify(config, 2.)
+        }
+        .unwrap();
         publish("pick", check.ranking(), check.seed(), check.groups())?;
-        if mode == "confirm" || (mode == "adaptive" && check.is_close()) {
+        if mode == "confirm" || ((mode == "adaptive" || paired) && check.needs_refinement()) {
             let larger = config.groups.checked_mul(4).unwrap();
             let refined = check.confirm(larger).unwrap();
             publish(
