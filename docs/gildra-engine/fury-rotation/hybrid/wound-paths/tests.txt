@@ -1,0 +1,6 @@
+running 4 tests
+test fury::rotation::hybrid::horizon::slayer::dynamic::dots::paths::exact_and_sampled_manual_cooldowns_preserve_the_same_tick_law ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::dots::paths::generated_refreshes_keep_deadlines_and_only_an_expiration_pays_a_fraction ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::dots::paths::same_critical_contact_grants_rage_only_when_ready_and_always_starts_a_wound ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::dots::paths::three_expirations_change_only_ticks_strictly_inside_their_windows ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 495 filtered out; finished in 1.36s

@@ -294,12 +294,25 @@ impl Dots {
         if gushing > 0. {
             // Use tick-time Avatar, Recklessness and strength. ColdSteel.bleed
             // already includes Bloodborne for the entire pandemic duration.
+            #[cfg(feature = "slayer-audit")]
+            {
+                let mode = up | (usize::from(reck) << 1) | (usize::from(model.avatar) << 2);
+                let ticks = r
+                    .audit
+                    .gushing_ticks
+                    .get_mut(usize::from(level))
+                    .ok_or(Error::Stats)?;
+                ticks[mode] += gushing;
+            }
             let bleed = model.cold.ok_or(Error::Entry)?.bleed;
             r.gushing += gushing * bleed.damage[up] * overwhelmed;
         }
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod paths;
 
 #[cfg(test)]
 mod tests {

@@ -16,6 +16,10 @@ pub struct Audit {
     pub odyn_mh: f64,
     pub odyn_oh: f64,
     pub odyn_ticks: f64,
+    /// Full Gushing Wound tick equivalents at each payment. Rows are
+    /// Berserk stacks, columns use bits 0 Enrage, 1 Recklessness, 2 Avatar.
+    /// No damage weights or target multipliers enter these diagnostic counts.
+    pub gushing_ticks: [[f64; 8]; 11],
     /// Effective gains after overflow, including refunds.
     pub rage: f64,
     /// Foreground BT/BB and RB/CB casts. Excludes Unhinged.
@@ -46,6 +50,11 @@ impl Audit {
         self.odyn_mh += r.odyn_mh * p;
         self.odyn_oh += r.odyn_oh * p;
         self.odyn_ticks += r.odyn_ticks * p;
+        for (sum, samples) in self.gushing_ticks.iter_mut().zip(r.gushing_ticks) {
+            for (cell, value) in sum.iter_mut().zip(samples) {
+                *cell += value * p;
+            }
+        }
         self.rage += r.rage * p;
         self.blood_casts += r.blood_casts * p;
         self.blow_casts += r.blow_casts * p;
