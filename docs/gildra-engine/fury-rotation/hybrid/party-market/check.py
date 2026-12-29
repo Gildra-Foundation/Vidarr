@@ -62,7 +62,9 @@ def check_bands(rows, pick, width, unresolved, key):
     require(unresolved is close, key)
 
 
-def verify_row(r, i, j, mode, trace, caps, *, profiles=PROFILES, seeds=SEEDS):
+def verify_row(
+    r, i, j, mode, trace, caps, *, profiles=PROFILES, seeds=SEEDS, groups=GROUPS
+):
     name, realm, budget = JOBS[i].split("/")
     key = (name, realm, WEARERS[j])
     facts, shape = trace[key], caps[key]
@@ -95,7 +97,7 @@ def verify_row(r, i, j, mode, trace, caps, *, profiles=PROFILES, seeds=SEEDS):
     require(
         forecast["width_se"] == 2
         and forecast["seed"] == seeds[mode]
-        and forecast["groups"] == GROUPS
+        and forecast["groups"] == groups
         and forecast["duration_us"] == 120_000_000,
         key,
     )
@@ -126,13 +128,13 @@ def verify_row(r, i, j, mode, trace, caps, *, profiles=PROFILES, seeds=SEEDS):
         if step == "refined":
             require(
                 result["seed"]
-                == (seeds["plate"] + GROUPS * (0x9E3779B97F4A7C15 << 32)) % 2**64
+                == (seeds["plate"] + groups * (0x9E3779B97F4A7C15 << 32)) % 2**64
                 and result["seed"] not in seeds.values()
-                and result["groups"] == 4 * GROUPS,
+                and result["groups"] == 4 * groups,
                 key,
             )
         else:
-            require(result["seed"] == seeds[mode] and result["groups"] == GROUPS, key)
+            require(result["seed"] == seeds[mode] and result["groups"] == groups, key)
         rows = result["ranking"]
         index = {v["index"]: v for v in rows}
         require(
