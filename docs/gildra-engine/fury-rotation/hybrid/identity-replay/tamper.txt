@@ -1,0 +1,13 @@
+original verified
+profile rejected
+reuse_seed rejected
+shallow rejected
+selection rejected
+outsider rejected
+price rejected
+gain rejected
+contrast rejected
+unresolved rejected
+refinement rejected
+paired_se rejected
+restored verified
