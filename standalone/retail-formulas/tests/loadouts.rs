@@ -209,3 +209,43 @@ fn archived_actor_retains_omnium_and_rejects_overrides() {
     }
     assert!(from_simc_profile(254, &format!("talents={text}\nomnium_talents=128404:1")).is_err());
 }
+
+#[test]
+fn zero_tree_identifier_only_permits_the_exact_pinned_loadout() {
+    use retail_formulas::loadout::{decode_pinned, tree_hash, PinError};
+    let [mid1, mid2, elkardia] = [
+        include_str!("../../fury-poc/inputs/MID1.simc"),
+        include_str!("../../fury-poc/inputs/MID2.simc"),
+        include_str!("../../fury-poc/hero.simc"),
+    ]
+    .map(|source| {
+        source
+            .lines()
+            .find_map(|line| line.strip_prefix("talents="))
+            .unwrap()
+    });
+    assert_eq!(mid1, mid2);
+    assert_eq!(tree_hash(72, mid1), Ok([0; 16]));
+    assert_eq!(
+        decode_pinned(72, mid2, mid1).unwrap().allocated,
+        decode(72, mid1).unwrap().allocated
+    );
+    for (input, pin) in [(mid1, elkardia), (elkardia, mid2)] {
+        assert_eq!(
+            decode_pinned(72, input, pin).err(),
+            Some(PinError::TreeMismatch)
+        );
+    }
+    // Same first four node bits, so character 26 can be copied intact.
+    let alternate = format!("{}{}", &mid1[..26], &elkardia[26..]);
+    assert_eq!(tree_hash(72, &alternate), Ok([0; 16]));
+    assert_eq!(
+        decode_pinned(72, &alternate, mid1).err(),
+        Some(PinError::UnverifiedVariant)
+    );
+    let alternate = format!("{}{}", &elkardia[..26], &mid1[26..]);
+    assert_eq!(
+        decode_pinned(72, &alternate, elkardia).unwrap().allocated,
+        decode(72, mid1).unwrap().allocated
+    );
+}

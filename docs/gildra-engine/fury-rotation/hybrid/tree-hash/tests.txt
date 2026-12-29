@@ -1,0 +1,20 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+cfe04d327a061653c7560daf6d62889e5ca083b524e5bf0d4f1cb633b19fceb7  ../fury-poc/hero.simc
+316c5db19899d44f35a9725733f5cee71a3cf0c60e931cfdfa8166a7ca19bdee  ../fury-poc/inputs/MID1.simc
+ec6efee81850c5c01ff9faa707dec78836b08fa873939ea5b2bd5486a41f6f45  ../fury-poc/inputs/MID2.simc
+dbdae233efbab6acdd3e5f4bf152a67e4559a59152ffbfb0056710b2aaf4731d  tests/loadouts.csv
+a2aa6d25f05f5d8e148976169e1048340c8053e5d0e1c9b3ab7f222c28f18a35  tests/exports.csv
+running 3 tests
+test loadout::tests::zero_pin_is_not_a_wildcard ... ok
+test loadout::tests::pin_requires_canonical_exports_on_both_sides ... ok
+test loadout::tests::pin_checks_every_tree_bit_and_leaves_selections_intact ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 466 filtered out; finished in 0.21s
+running 6 tests
+test fury_tiers_and_inactive_starter ... ok
+test invalid_inputs ... ok
+test zero_tree_identifier_only_permits_the_exact_pinned_loadout ... ok
+test archived_actor_retains_omnium_and_rejects_overrides ... ok
+test hero_exports ... ok
+test live_loadouts ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s

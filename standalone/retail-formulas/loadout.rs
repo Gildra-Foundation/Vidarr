@@ -1,6 +1,6 @@
 //! Retail loadout version 2. See player.cpp generate_tree_nodes and
 //! parse_traits_hash. This is profile preparation, outside the fight loop.
-use crate::{select_build, spec, talent, Error, Selected};
+use crate::{select_build, spec, talent, Error, Selected, Spec};
 
 struct Bits {
     values: Vec<u8>,
@@ -31,18 +31,61 @@ pub struct Loadout {
 /// is opaque. Import only with matching build data. Omnium is separate.
 /// The caller still has to check combat support and legal talent paths.
 pub fn decode(id: u16, text: &str) -> Result<Loadout, Error> {
-    parse(id, text, false)
+    parse(header(id, text)?, false)
 }
 
 /// For archived SimC inputs only. Allow extra zero digits or omitted
 /// trailing unselected nodes. Never synthesize a missing rank or choice.
 pub fn decode_simc(id: u16, text: &str) -> Result<Loadout, Error> {
-    parse(id, text, true)
+    parse(header(id, text)?, true)
 }
 
-fn parse(id: u16, text: &str, legacy: bool) -> Result<Loadout, Error> {
+#[derive(Debug, PartialEq)]
+pub enum PinError {
+    Reference(Error),
+    Invalid(Error),
+    TreeMismatch,
+    /// The identifiers are absent and the candidate differs from the archived text.
+    UnverifiedVariant,
+}
+
+/// Read the 16 bytes in serialization order from a canonical version 2
+/// export. Validate the selections as well, so a truncated reference fails.
+pub fn tree_hash(id: u16, text: &str) -> Result<[u8; 16], Error> {
+    let source = header(id, text)?;
+    let hash = source.hash;
+    parse(source, false)?;
+    Ok(hash)
+}
+
+/// Compare the tree identifier before interpreting any candidate nodes.
+/// The caller supplies an independent, trusted export from the same data
+/// revision. A zero identifier only permits the exact archived string.
+/// This checks neither talent path legality nor combat support.
+pub fn decode_pinned(id: u16, text: &str, reference: &str) -> Result<Loadout, PinError> {
+    if text == reference {
+        return decode(id, reference).map_err(PinError::Reference);
+    }
+    let expected = tree_hash(id, reference).map_err(PinError::Reference)?;
+    let candidate = header(id, text).map_err(PinError::Invalid)?;
+    if candidate.hash != expected {
+        return Err(PinError::TreeMismatch);
+    }
+    if expected == [0; 16] {
+        return Err(PinError::UnverifiedVariant);
+    }
+    parse(candidate, false).map_err(PinError::Invalid)
+}
+
+struct Header {
+    class: &'static Spec,
+    bits: Bits,
+    hash: [u8; 16],
+}
+
+fn header(id: u16, text: &str) -> Result<Header, Error> {
     let class = spec(id).ok_or(Error::Spec)?;
-    if text.len() * 6 > 152 + 12 * class.nodes.len() + 5 {
+    if text.len() > (152 + 12 * class.nodes.len() + 5) / 6 {
         return Err(Error::Entry);
     }
     let mut bits = Bits {
@@ -65,12 +108,23 @@ fn parse(id: u16, text: &str, legacy: bool) -> Result<Loadout, Error> {
     if bits.read(16)? != id {
         return Err(Error::Spec);
     }
-    bits.head += 128;
-    let mut entries = Vec::new();
-    let length = bits.values.len() * 6;
-    if length < 152 + class.nodes.len() {
+    if bits.values.len() * 6 < 152 + class.nodes.len() {
         return Err(Error::Entry);
     }
+    let mut hash = [0; 16];
+    for byte in &mut hash {
+        *byte = bits.read(8)? as u8;
+    }
+    Ok(Header { class, bits, hash })
+}
+
+fn parse(source: Header, legacy: bool) -> Result<Loadout, Error> {
+    let Header {
+        class, mut bits, ..
+    } = source;
+    let id = class.id;
+    let mut entries = Vec::new();
+    let length = bits.values.len() * 6;
     for &node in class.nodes {
         if legacy && bits.head >= length {
             bits.head += 1;
@@ -207,4 +261,76 @@ fn parse_profile(
 pub struct Coverage {
     pub unsupported: Vec<u32>,
     pub missing: Vec<u32>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn elkardia() -> &'static str {
+        include_str!("../fury-poc/hero.simc")
+            .lines()
+            .find_map(|line| line.strip_prefix("talents="))
+            .unwrap()
+    }
+
+    #[test]
+    fn pin_checks_every_tree_bit_and_leaves_selections_intact() {
+        let reference = elkardia();
+        let original = decode(72, reference).unwrap().allocated;
+        let hash = 0xdd6771e122ec5b9d70cfc8d1d20ec592u128;
+        assert_eq!(tree_hash(72, reference), Ok(hash.to_le_bytes()));
+        let alphabet = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        for bit in 0..128 {
+            let mut export = reference.as_bytes().to_vec();
+            let digit = &mut export[4 + bit / 6];
+            let index = alphabet.iter().position(|b| b == digit).unwrap();
+            *digit = alphabet[index ^ (1 << (bit % 6))];
+            let changed = std::str::from_utf8(&export).unwrap();
+            assert_eq!(
+                tree_hash(72, changed),
+                Ok((hash ^ (1 << bit)).to_le_bytes())
+            );
+            assert_eq!(decode(72, changed).unwrap().allocated, original);
+            assert_eq!(
+                decode_pinned(72, changed, reference).err(),
+                Some(PinError::TreeMismatch)
+            );
+        }
+    }
+
+    #[test]
+    fn zero_pin_is_not_a_wildcard() {
+        let valid = elkardia();
+        let zero = format!("{}{}{}", &valid[..4], "A".repeat(22), &valid[26..]);
+        assert_eq!(tree_hash(72, &zero), Ok([0; 16]));
+        assert!(decode_pinned(72, &zero, &zero).is_ok());
+        assert_eq!(
+            decode_pinned(72, &format!("{zero}A"), &zero).err(),
+            Some(PinError::UnverifiedVariant)
+        );
+    }
+
+    #[test]
+    fn pin_requires_canonical_exports_on_both_sides() {
+        let valid = elkardia();
+        assert_eq!(decode_pinned(72, valid, valid).unwrap().padding_delta, 0);
+        let invalid = format!("{valid}A");
+        assert!(decode_simc(72, &invalid).is_ok());
+        assert_eq!(tree_hash(72, &invalid), Err(Error::Entry));
+        assert_eq!(
+            decode_pinned(72, &invalid, valid).err(),
+            Some(PinError::Invalid(Error::Entry))
+        );
+        for candidate in [valid, &invalid] {
+            assert_eq!(
+                decode_pinned(72, candidate, &invalid).err(),
+                Some(PinError::Reference(Error::Entry))
+            );
+        }
+        assert_eq!(
+            decode_pinned(71, valid, valid).err(),
+            Some(PinError::Reference(Error::Spec))
+        );
+    }
 }
