@@ -1,0 +1,17 @@
+feasible 21223
+unique 7314
+between 18
+unresolved rival_upper_pp 3
+unresolved purchase_upper_pp 4
+fixed hit 3
+fixed buy_hit 3
+fixed overlap 16
+fixed first 2
+fixed maximum loss pp 0.08852045117627089
+fixed outside unresolved 1
+chain hit 3
+chain buy_hit 3
+chain overlap 18
+chain first 2
+chain maximum loss pp 0.08852045117627089
+chain outside unresolved 1

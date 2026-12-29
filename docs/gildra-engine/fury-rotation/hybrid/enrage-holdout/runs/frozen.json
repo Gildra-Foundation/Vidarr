@@ -1,0 +1,20 @@
+{
+  "binary": "ee5000e8d213f563ac35e53000c424e9ba28d0d5d6d7e72a8bf50f7ff235fcad",
+  "cases": "0283b3522dd0b14a9ba9b7c9fce8cf5a0d60b0aa7f49e7065687df955605caac",
+  "fixed": {
+    "digest": "3eab203a103169df02b7dcf44f0ed3399e952ce9f18f39558fd7beab8df06949",
+    "priority_ns": 215140268,
+    "wall_s": "5.199496675",
+    "user_s": "3.818923",
+    "sys_s": "0.124954",
+    "max_rss_kib": 78888
+  },
+  "chain": {
+    "digest": "5585a6a3bdbedbed82a7a29b903aaa155d491468ba21db321d855823fe40e797",
+    "priority_ns": 388619375,
+    "wall_s": "6.397899769",
+    "user_s": "4.210226",
+    "sys_s": "0.078991",
+    "max_rss_kib": 78940
+  }
+}
