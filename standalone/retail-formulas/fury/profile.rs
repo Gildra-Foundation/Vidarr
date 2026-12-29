@@ -20,6 +20,27 @@ use std::collections::BTreeMap;
 mod input;
 pub use input::{Piece, ProfileInput};
 
+/// Canonical M70 race names and mask IDs for the admitted Fury passives.
+/// Generic Pandaren has no faction. Equipment must cover all three IDs.
+pub const RACES: [(&str, u8); 8] = [
+    ("human", 1),
+    ("dwarf", 3),
+    ("tauren", 6),
+    ("goblin", 9),
+    ("blood_elf", 10),
+    ("worgen", 22),
+    ("pandaren", 24),
+    ("highmountain_tauren", 28),
+];
+
+fn race_record(race: &str) -> Option<(&'static str, u8)> {
+    RACES.into_iter().find(|&(key, _)| key == race)
+}
+
+pub fn race_id(race: &str) -> Option<u8> {
+    race_record(race).map(|(_, id)| id)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Control {
     Elkardia,
@@ -41,27 +62,35 @@ pub enum Issue {
 }
 
 pub struct StaticProfile {
+    character: Character,
+    gear: Gear,
+}
+
+struct Character {
     build: Fury,
     branch: Branch,
     spent: tree::Points,
     race: &'static str,
-    gear: Gear,
     omnium: Vec<(u32, u8)>,
 }
 
 struct Gear {
-    rows: [&'static str; 16],
     // Strength, armor, four ratings, bonus armor. Preserve the last
     // column even though incoming ordinary pieces cannot grant it.
     allocations: [Option<[u32; 7]>; 16],
-    new_weapons: [Option<Weapon>; 2],
     stats: [ItemStats; 1],
     full_plate: bool,
-    weapons: [&'static Weapon; 2],
+    weapons: [Weapon; 2],
 }
 
 impl Gear {
-    fn resolve(control: Control) -> Result<Self, Error> {
+    fn resolve(control: Control) -> Result<(Self, [&'static str; 16]), Error> {
+        let copy = |w: &Weapon| Weapon {
+            min: w.min,
+            max: w.max,
+            speed: w.speed,
+            dps: w.dps,
+        };
         if control == Control::Elkardia {
             // The original actor and the stock export use different slot orders.
             let mut rows = [""; 16];
@@ -79,14 +108,15 @@ impl Gear {
             if rows.contains(&"") {
                 return Err(Error::Entry);
             }
-            return Ok(Self {
+            return Ok((
+                Self {
+                    allocations,
+                    stats: elkardia::GEAR,
+                    full_plate: true,
+                    weapons: [copy(&elkardia::MAIN), copy(&elkardia::OFF)],
+                },
                 rows,
-                allocations,
-                new_weapons: [None, None],
-                stats: elkardia::GEAR,
-                full_plate: true,
-                weapons: [&elkardia::MAIN, &elkardia::OFF],
-            });
+            ));
         }
         let stock = stock::profile(control.name())
             .filter(|s| s.spec == 72 && s.items.len() == 16)
@@ -95,35 +125,36 @@ impl Gear {
         let totals = gear.totals();
         let ratings = gear.ratings();
         let weapon = |i: usize| stock.items[i].weapon.as_ref().ok_or(Error::Entry);
-        Ok(Self {
-            rows: std::array::from_fn(|i| stock.items[i].encoded),
-            allocations: std::array::from_fn(|i| {
-                let v = &stock.items[i].stats;
-                let stats = [0, 36, 27, 28, 29, 30, 37].map(|column| v[column]);
-                stats
+        Ok((
+            Self {
+                allocations: std::array::from_fn(|i| {
+                    let v = &stock.items[i].stats;
+                    let stats = [0, 36, 27, 28, 29, 30, 37].map(|column| v[column]);
+                    stats
+                        .iter()
+                        .all(|&x| x >= 0)
+                        .then(|| stats.map(|x| x as u32))
+                }),
+                stats: [ItemStats {
+                    strength: totals[0].into(),
+                    armor: totals[36].into(),
+                    bonus_armor: totals[37].into(),
+                    ratings: [
+                        ratings.crit,
+                        ratings.haste,
+                        ratings.mastery,
+                        ratings.versatility,
+                    ],
+                }],
+                full_plate: stock
+                    .items
                     .iter()
-                    .all(|&x| x >= 0)
-                    .then(|| stats.map(|x| x as u32))
-            }),
-            new_weapons: [None, None],
-            stats: [ItemStats {
-                strength: totals[0].into(),
-                armor: totals[36].into(),
-                bonus_armor: totals[37].into(),
-                ratings: [
-                    ratings.crit,
-                    ratings.haste,
-                    ratings.mastery,
-                    ratings.versatility,
-                ],
-            }],
-            full_plate: stock
-                .items
-                .iter()
-                .filter(|item| matches!(item.slot, 0 | 2 | 4..=9))
-                .all(|item| (item.class, item.subclass) == (4, 4)),
-            weapons: [weapon(14)?, weapon(15)?],
-        })
+                    .filter(|item| matches!(item.slot, 0 | 2 | 4..=9))
+                    .all(|item| (item.class, item.subclass) == (4, 4)),
+                weapons: [copy(weapon(14)?), copy(weapon(15)?)],
+            },
+            std::array::from_fn(|i| stock.items[i].encoded),
+        ))
     }
 }
 
@@ -151,6 +182,10 @@ impl Control {
             .strip_prefix('"')
             .and_then(|v| v.strip_suffix('"'))
             .unwrap_or(name);
+        Self::named(name)
+    }
+
+    fn named(name: &str) -> Option<Self> {
         [Self::Elkardia, Self::Mid1, Self::Mid2]
             .into_iter()
             .find(|c| c.name() == name)
@@ -187,16 +222,78 @@ impl Control {
     /// M70 with Charge, behind a single raid target. Optional role and
     /// position fields may only confirm these conditions. No overrides.
     pub fn load_static(self, source: &str) -> Result<StaticProfile, Vec<Issue>> {
-        self.parse(source, false).map(|p| p.actor)
+        ProfileInput::parse(source, Some(self), false)?
+            .resolve(|_, _| None)
+            .map_err(|why| vec![why])
     }
 
     /// Keep mismatched gear rows unresolved until the caller can validate
     /// the exact physical variants against the character and the slot.
     pub fn prepare_profile(self, source: &str) -> Result<ProfileInput, Vec<Issue>> {
-        self.parse(source, true)
+        ProfileInput::parse(source, Some(self), true)
+    }
+}
+
+fn independent_identity(
+    fields: &mut BTreeMap<&str, &str>,
+    issues: &mut Vec<Issue>,
+) -> Option<(u8, &'static str)> {
+    match fields.remove("warrior") {
+        None => issues.push(Issue::Missing("warrior")),
+        Some(text) => {
+            let name = text
+                .strip_prefix('"')
+                .and_then(|s| s.strip_suffix('"'))
+                .unwrap_or(text);
+            if name.trim().is_empty()
+                || name.trim() != name
+                || name.contains(['"', '='])
+                || name.chars().any(char::is_control)
+                || Control::named(name).is_some()
+            {
+                issues.push(Issue::Mismatch("warrior"));
+            }
+        }
+    }
+    let level = match fields.remove("level") {
+        Some("81") => Some(81),
+        Some("90") => Some(90),
+        Some(_) => {
+            issues.push(Issue::Mismatch("level"));
+            None
+        }
+        None => {
+            issues.push(Issue::Missing("level"));
+            None
+        }
+    };
+    let race = match fields.remove("race") {
+        Some(text) => race_record(text).map(|(name, _)| name).or_else(|| {
+            issues.push(Issue::Mismatch("race"));
+            None
+        }),
+        None => {
+            issues.push(Issue::Missing("race"));
+            None
+        }
+    };
+    level.zip(race)
+}
+
+impl ProfileInput {
+    /// Build a stat-only Fury profile from explicitly supplied equipment.
+    /// No row is borrowed from a named control. All 16 slots must appear.
+    /// Neck, back, fingers and trinkets may explicitly say "empty".
+    /// Every other value must be verified by the importer through resolve.
+    pub fn parse_independent(source: &str) -> Result<Self, Vec<Issue>> {
+        Self::parse(source, None, true)
     }
 
-    fn parse(self, source: &str, allow_changes: bool) -> Result<ProfileInput, Vec<Issue>> {
+    fn parse(
+        source: &str,
+        control: Option<Control>,
+        allow_changes: bool,
+    ) -> Result<Self, Vec<Issue>> {
         let mut pending = Vec::new();
         let mut issues = Vec::new();
         let mut fields = BTreeMap::new();
@@ -218,10 +315,11 @@ impl Control {
             }
         }
 
-        let (level, race) = match self {
-            Self::Elkardia => (elkardia::LEVEL, elkardia::RACE),
-            Self::Mid1 => (90, "pandaren"),
-            Self::Mid2 => (90, "dwarf"),
+        let identity = match control {
+            Some(Control::Elkardia) => Some((elkardia::LEVEL, elkardia::RACE)),
+            Some(Control::Mid1) => Some((90, "pandaren")),
+            Some(Control::Mid2) => Some((90, "dwarf")),
+            None => independent_identity(&mut fields, &mut issues),
         };
         let mut check = |key: &'static str, expected: &str, required: bool| match fields.remove(key)
         {
@@ -234,27 +332,42 @@ impl Control {
             }
             _ => {}
         };
-        check("warrior", self.name(), true);
-        check("level", &level.to_string(), true);
+        if let (Some(control), Some((level, race))) = (control, identity) {
+            check("warrior", control.name(), true);
+            check("level", &level.to_string(), true);
+            check("race", race, true);
+        }
         check("spec", "fury", true);
-        check("race", race, true);
         check("role", "attack", false);
         check("position", "back", false);
         check("source", "default", false);
-        let gear = Gear::resolve(self);
-        if let Ok(gear) = &gear {
-            for (key, value) in SLOT_NAMES.into_iter().zip(gear.rows) {
-                match fields.remove(key) {
-                    None => issues.push(Issue::Missing(key)),
-                    Some(actual) if actual == value => (),
-                    Some(actual) if allow_changes => pending.push((key, actual.to_owned())),
-                    Some(_) => issues.push(Issue::Mismatch(key)),
+        let pinned = control.map(Gear::resolve).transpose().unwrap_or_else(|e| {
+            issues.push(Issue::StaticData(e));
+            None
+        });
+        for (i, key) in SLOT_NAMES.into_iter().enumerate() {
+            match fields.remove(key) {
+                None => issues.push(Issue::Missing(key)),
+                Some(actual) if pinned.as_ref().is_some_and(|(_, rows)| rows[i] == actual) => (),
+                Some("empty") if control.is_none() => {
+                    if !matches!(
+                        key,
+                        "neck" | "back" | "finger1" | "finger2" | "trinket1" | "trinket2"
+                    ) {
+                        issues.push(Issue::Mismatch(key))
+                    }
                 }
+                Some(actual) if allow_changes => pending.push((key, actual.to_owned())),
+                Some(_) => issues.push(Issue::Mismatch(key)),
             }
         }
-        let gear = gear.map_err(|e| issues.push(Issue::StaticData(e))).ok();
         let build = match fields.remove("talents") {
-            Some(s) => Self::build(s, level).map_err(|e| issues.push(e)).ok(),
+            Some(s) => identity.and_then(|(level, race)| {
+                Control::build(s, level)
+                    .map(|build| (build, race))
+                    .map_err(|e| issues.push(e))
+                    .ok()
+            }),
             None => {
                 issues.push(Issue::Missing("talents"));
                 None
@@ -274,20 +387,27 @@ impl Control {
             })
             .unwrap_or_default();
         issues.extend(fields.keys().map(|&name| Issue::Unsupported(name.into())));
-        if let (Some((build, branch, spent)), Some(gear)) = (build, gear) {
-            if let Err(e) = build.static_priority(race, &gear.stats, gear.full_plate, gear.weapons)
-            {
-                issues.push(Issue::Mechanics(e));
+        if let Some(((build, branch, spent), race)) = build {
+            let previous = pinned.map(|(gear, _)| gear);
+            if let Some(gear) = &previous {
+                if let Err(e) = build.static_priority(
+                    race,
+                    &gear.stats,
+                    gear.full_plate,
+                    gear.weapons.each_ref(),
+                ) {
+                    issues.push(Issue::Mechanics(e));
+                }
             }
             if issues.is_empty() {
-                return Ok(ProfileInput {
+                return Ok(Self {
                     pending,
-                    actor: StaticProfile {
+                    previous,
+                    character: Character {
                         build,
                         branch,
                         spent,
                         race,
-                        gear,
                         omnium,
                     },
                 });
@@ -306,29 +426,25 @@ impl StaticProfile {
     }
 
     pub fn spent(&self) -> tree::Points {
-        self.spent
+        self.character.spent
     }
     pub fn branch(&self) -> Branch {
-        self.branch
+        self.character.branch
     }
     pub fn entries(&self) -> usize {
-        self.build.0.len()
+        self.character.build.0.len()
     }
     pub fn excluded_omnium(&self) -> &[(u32, u8)] {
-        &self.omnium
+        &self.character.omnium
     }
     pub fn candidate(&self) -> Candidate<'_> {
         Candidate {
-            build: &self.build,
-            race: self.race,
+            build: &self.character.build,
+            race: self.character.race,
             items: &self.gear.stats,
             full_plate: self.gear.full_plate,
-            weapons: std::array::from_fn(|i| {
-                self.gear.new_weapons[i]
-                    .as_ref()
-                    .unwrap_or(self.gear.weapons[i])
-            }),
-            target: if self.build.level() == 81 {
+            weapons: self.gear.weapons.each_ref(),
+            target: if self.character.build.level() == 81 {
                 Armor::RAID_81
             } else {
                 Armor::RAID_90
@@ -341,6 +457,9 @@ impl StaticProfile {
         }
     }
 }
+
+#[cfg(test)]
+mod independent;
 
 #[cfg(test)]
 mod tests {

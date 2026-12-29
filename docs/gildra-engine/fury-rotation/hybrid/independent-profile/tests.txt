@@ -1,0 +1,14 @@
+running 11 tests
+test fury::profile::independent::head_and_chest_purchases_remove_only_the_resolved_copies ... ok
+test fury::profile::independent::independent_headers_slots_and_talent_exclusions_are_mandatory ... ok
+test fury::profile::independent::independent_names_do_not_select_or_override_a_control ... ok
+test fury::profile::independent::verify_every_equipped_piece_and_weapon_before_scoring ... ok
+test fury::profile::input::tests::a_new_baseline_is_replaced_once_and_retains_the_other_hand ... ok
+test fury::profile::input::tests::a_partial_or_invalid_resolution_cannot_score ... ok
+test fury::profile::input::tests::arbitrary_subsets_reconstruct_every_slot_and_stat_column ... ok
+test fury::profile::tests::every_required_field_is_checked_even_on_a_named_character ... ok
+test fury::profile::tests::preserve_ranks_hands_and_exclusions ... ok
+test fury::profile::tests::report_independent_blockers_in_one_pass ... ok
+test fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 537 filtered out; finished in 1.70s

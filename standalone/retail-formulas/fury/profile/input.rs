@@ -1,6 +1,6 @@
 //! An unresolved loadout cannot be scored. An importer supplies one checked
 //! piece per changed slot, without changing the level, talents or race.
-use super::{Issue, StaticProfile, Weapon, SLOT_NAMES};
+use super::{Character, Gear, Issue, ItemStats, StaticProfile, Weapon, SLOT_NAMES};
 
 /// The importer verifies eligibility, armor type, handedness, independent
 /// stock and absence of effects. An ordinary piece replaces the entire old
@@ -12,17 +12,18 @@ pub struct Piece {
 }
 
 pub struct ProfileInput {
-    pub(super) actor: StaticProfile,
+    pub(super) character: Character,
+    pub(super) previous: Option<Gear>,
     pub(super) pending: Vec<(&'static str, String)>,
 }
 
 impl ProfileInput {
     pub fn identity(&self) -> (&'static str, u8) {
-        (self.actor.race, self.actor.build.level())
+        (self.character.race, self.character.build.level())
     }
 
     pub fn excluded_omnium(&self) -> &[(u32, u8)] {
-        self.actor.excluded_omnium()
+        &self.character.omnium
     }
 
     pub fn changes(&self) -> impl ExactSizeIterator<Item = (&'static str, &str)> {
@@ -37,27 +38,43 @@ impl ProfileInput {
         self,
         mut verified: impl FnMut(&'static str, &str) -> Option<Piece>,
     ) -> Result<StaticProfile, Issue> {
-        let Self { mut actor, pending } = self;
-        if pending.is_empty() {
-            return Ok(actor);
-        }
-        let gear = &mut actor.gear;
+        let Self {
+            character,
+            previous,
+            pending,
+        } = self;
+        // A fresh actor starts with no stats and no weapon defaults.
+        // Its importer must verify plate for each required armor slot.
+        let independent = previous.is_none();
+        let (mut allocations, mut stats, mut hands, previous_plate) = match previous {
+            Some(gear) if pending.is_empty() => return Ok(StaticProfile { character, gear }),
+            Some(gear) => (
+                gear.allocations,
+                gear.stats[0],
+                gear.weapons.map(Some),
+                Some(gear.full_plate),
+            ),
+            None => ([None; 16], ItemStats::default(), [None, None], None),
+        };
         for (slot, text) in pending {
             let item = verified(slot, &text).ok_or(Issue::Mismatch(slot))?;
             let i = SLOT_NAMES
                 .iter()
                 .position(|&s| s == slot)
                 .ok_or(Issue::Mismatch(slot))?;
-            let old = gear.allocations[i].ok_or(Issue::Mismatch(slot))?;
+            let old = if independent {
+                [0; 7]
+            } else {
+                allocations[i].ok_or(Issue::Mismatch(slot))?
+            };
             match (slot, item.weapon) {
-                ("main_hand", Some(w)) => gear.new_weapons[0] = Some(w),
-                ("off_hand", Some(w)) => gear.new_weapons[1] = Some(w),
+                ("main_hand", Some(w)) => hands[0] = Some(w),
+                ("off_hand", Some(w)) => hands[1] = Some(w),
                 ("main_hand" | "off_hand", None) | (_, Some(_)) => {
                     return Err(Issue::Mismatch(slot))
                 }
                 _ => (),
             }
-            let stats = &mut gear.stats[0];
             let delta = |j: usize| f64::from(item.stats[j]) - f64::from(old[j]);
             stats.strength += delta(0);
             stats.armor += delta(1);
@@ -66,8 +83,42 @@ impl ProfileInput {
                 *r += delta(j + 2);
             }
             let [s, a, c, h, m, v] = item.stats;
-            gear.allocations[i] = Some([s, a, c, h, m, v, 0]);
+            allocations[i] = Some([s, a, c, h, m, v, 0]);
         }
+        // The resolver attests the armor class. Grant specialization only
+        // after every armor slot has an accepted physical piece.
+        let full_plate = previous_plate.unwrap_or_else(|| {
+            SLOT_NAMES
+                .iter()
+                .zip(&allocations)
+                .filter(|(slot, _)| {
+                    matches!(
+                        **slot,
+                        "head"
+                            | "shoulders"
+                            | "chest"
+                            | "wrists"
+                            | "hands"
+                            | "waist"
+                            | "legs"
+                            | "feet"
+                    )
+                })
+                .all(|(_, allocation)| allocation.is_some())
+        });
+        let [main, off] = hands;
+        let actor = StaticProfile {
+            character,
+            gear: Gear {
+                allocations,
+                stats: [stats],
+                full_plate,
+                weapons: [
+                    main.ok_or(Issue::Mismatch("main_hand"))?,
+                    off.ok_or(Issue::Mismatch("off_hand"))?,
+                ],
+            },
+        };
         let c = actor.candidate();
         c.build
             .static_priority(c.race, c.items, c.full_plate, c.weapons)
