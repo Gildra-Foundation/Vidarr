@@ -1,6 +1,9 @@
+import signal
+import subprocess
 import unittest
+from unittest.mock import patch
 
-from mutate_fury import FILTERS, MUTATIONS, ROOT, classify, replace
+from mutate_fury import FILTERS, MUTATIONS, ROOT, SUITES, cargo_test, classify, replace
 
 
 class MutantChecks(unittest.TestCase):
@@ -28,9 +31,37 @@ class MutantChecks(unittest.TestCase):
             with self.subTest(code=code, output=output):
                 self.assertEqual(classify(code, output, old)[0], "invalid")
 
+    @patch("mutate_fury.os.killpg")
+    @patch("mutate_fury.subprocess.Popen")
+    def test_timeout_stops_the_process_group_and_invalidates_the_result(
+        self, popen, killpg
+    ):
+        child = popen.return_value.__enter__.return_value
+        child.pid = 1234
+        child.communicate.side_effect = [
+            subprocess.TimeoutExpired("cargo", 180),
+            ("test partial ... FAILED", ""),
+        ]
+        result = cargo_test(ROOT, FILTERS)
+        self.assertTrue(popen.call_args.kwargs["start_new_session"])
+        killpg.assert_called_once_with(1234, signal.SIGKILL)
+        self.assertEqual(classify(result.returncode, result.stdout, None)[0], "invalid")
+
+    def test_successful_gear_output_cannot_qualify_for_the_priority_suite(self):
+        filters, _ = SUITES["gear"]
+        output = "".join(f"test {prefix}example ... ok\n" for prefix in filters)
+        output += "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured;"
+        self.assertEqual(classify(0, output, None, filters)[0], "clean")
+        self.assertEqual(classify(0, output, None)[0], "invalid")
+        self.assertEqual(SUITES["fury"], (FILTERS, MUTATIONS))
+
     def test_every_mutation_alters_one_production_site_only(self):
         names = set()
-        for name, path, old, new in MUTATIONS:
+        for _, mutations in SUITES.values():
+            self.check_sites(mutations, names)
+
+    def check_sites(self, mutations, names):
+        for name, path, old, new in mutations:
             self.assertNotIn(name, names)
             names.add(name)
             with self.subTest(name=name):

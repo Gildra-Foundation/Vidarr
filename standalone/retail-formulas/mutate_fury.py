@@ -1,11 +1,13 @@
 """Run one targeted first-order mutant at a time in a throwaway crate."""
 
 import argparse
+from contextlib import suppress
 import csv
 import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
 
@@ -52,6 +54,50 @@ MUTATIONS = [
     ("below_threshold", PROJECTION, "first - 1, first", "first, first"),
 ]
 
+SELECTION = "selection.rs"
+GEAR = "fury/rotation/hybrid/gear.rs"
+GEAR_MUTATIONS = [
+    (
+        "ties",
+        SELECTION,
+        "prev.priority >= choice.priority",
+        "prev.priority > choice.priority",
+    ),
+    ("unbounded", SELECTION, "LIMIT: usize = 5", "LIMIT: usize = usize::MAX"),
+    ("infinite_score", SELECTION, "!priority.is_finite()", "priority.is_nan()"),
+    ("market_id", GEAR, "finalists[row.standing.index].0", "row.standing.index"),
+    ("reference_id", GEAR, "*id = finalists[*id].0;", "*id += 0;"),
+    ("pair_score", GEAR, "pairs[standing.index]", "pairs[0]"),
+    (
+        "batch_limit",
+        GEAR,
+        "self.compare_to_pick(inputs, slot)?",
+        "Comparison { batch_size: inputs.len(), ..*self }.compare_to_pick(inputs, slot)?",
+    ),
+    (
+        "repeat_seed",
+        GEAR,
+        "Stream::following_seed(self.origin, self.reserved, groups)",
+        "Stream::following_seed(self.origin, self.reserved, groups).map(|_| self.origin)",
+    ),
+    ("same_count", GEAR, "groups <= self.groups()", "groups < self.groups()"),
+    ("zero_width", GEAR, "width < 0.", "width <= 0."),
+    ("strict_tie", GEAR, "gain.standard_error_pp >= 0.", "gain.standard_error_pp > 0."),
+    (
+        "ignore_error",
+        GEAR,
+        "gain.percent + self.width * gain.standard_error_pp",
+        "gain.percent",
+    ),
+]
+SUITES = {
+    "fury": (FILTERS, MUTATIONS),
+    "gear": (
+        ("selection::tests::", "fury::rotation::hybrid::gear::tests::"),
+        GEAR_MUTATIONS,
+    ),
+}
+
 
 def replace(source, old, new):
     production, split, tests = source.partition("#[cfg(test)]")
@@ -60,11 +106,11 @@ def replace(source, old, new):
     return production.replace(old, new) + split + tests
 
 
-def classify(code, output, baseline):
+def classify(code, output, baseline, filters=FILTERS):
     tests = dict(re.findall(r"^test (\S+) \.\.\. (ok|FAILED)$", output, re.M))
     failed = sorted(name for name, result in tests.items() if result == "FAILED")
     if (
-        not all(any(name.startswith(prefix) for name in tests) for prefix in FILTERS)
+        not all(any(name.startswith(prefix) for name in tests) for prefix in filters)
         or (baseline is not None and tests.keys() != baseline.keys())
         or not re.search(
             rf"^test result: {'FAILED' if failed else 'ok'}\. {len(tests)-len(failed)} passed; {len(failed)} failed; 0 ignored;",
@@ -81,37 +127,58 @@ def classify(code, output, baseline):
     return ("killed" if failed else "survived"), tests
 
 
-def run(crate, writer):
-    originals = {path: (crate / path).read_text() for _, path, _, _ in MUTATIONS}
+def cargo_test(crate, filters, timeout=180):
+    # Cargo runs rustc and libtest as children. A timeout on Cargo alone
+    # can leave a mutant consuming CPU after the throwaway crate is gone.
+    cmd = [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib",
+        "--",
+        "--test-threads=1",
+        *filters,
+    ]
+    with subprocess.Popen(
+        cmd,
+        env=dict(os.environ, CARGO_TARGET_DIR=str(crate.parent / "target")),
+        cwd=crate,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        start_new_session=True,
+    ) as proc:
+        try:
+            stdout, stderr = proc.communicate(timeout=timeout)
+        except (subprocess.TimeoutExpired, KeyboardInterrupt) as cause:
+            with suppress(ProcessLookupError):
+                os.killpg(proc.pid, signal.SIGKILL)
+            stdout, stderr = proc.communicate()
+            if isinstance(cause, KeyboardInterrupt):
+                raise
+            return subprocess.CompletedProcess(
+                cmd, -signal.SIGKILL, stdout, f"{cause}\n{stderr}"
+            )
+        return subprocess.CompletedProcess(cmd, proc.returncode, stdout, stderr)
+
+
+def run(crate, writer, suite="fury"):
+    filters, mutations = SUITES[suite]
+    originals = {path: (crate / path).read_text() for _, path, _, _ in mutations}
     baseline = None
     success = True
     for name, path, old, new in [
         ("baseline", "", "", ""),
-        *MUTATIONS,
+        *mutations,
         ("restored", "", "", ""),
     ]:
         if path:
             (crate / path).write_text(replace(originals[path], old, new))
-        result = subprocess.run(
-            [
-                "cargo",
-                "test",
-                "--locked",
-                "--offline",
-                "--lib",
-                "--",
-                "--test-threads=1",
-                *FILTERS,
-            ],
-            env=dict(os.environ, CARGO_TARGET_DIR=str(crate.parent / "target")),
-            cwd=crate,
-            capture_output=True,
-            text=True,
-            timeout=180,
-        )
+        result = cargo_test(crate, filters)
         if path:
             (crate / path).write_text(originals[path])
-        state, tests = classify(result.returncode, result.stdout, baseline)
+        state, tests = classify(result.returncode, result.stdout, baseline, filters)
         if name == "restored" and tests == baseline and state == "survived":
             state = "clean"
         failed = sorted(n for n, v in tests.items() if v == "FAILED")
@@ -140,6 +207,7 @@ def run(crate, writer):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--suite", choices=SUITES, default="fury")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="fury-mutants-") as work:
         crate = Path(work) / ROOT.name
@@ -158,7 +226,7 @@ def main():
             writer.writerow(
                 "mutation source before after exit status tests failed".split()
             )
-            return 0 if run(crate, writer) else 1
+            return 0 if run(crate, writer, args.suite) else 1
 
 
 if __name__ == "__main__":
