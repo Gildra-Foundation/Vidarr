@@ -1,0 +1,5 @@
+test align_short_and_long_histories_and_keep_unresolved_results ... ok
+test focus_freezes_only_the_remaining_rivals_after_two_complete_looks ... ok
+test focus_rejects_an_undeclared_or_repeated_final_pass ... ok
+test no_close_request_never_creates_a_final_batch ... ok
+test reject_ambiguous_or_unfunded_final_windows_before_output ... ok

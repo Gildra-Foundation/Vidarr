@@ -150,12 +150,20 @@ impl<'a> GearCheck<'a> {
             pilot: first.pilot,
             prior: first.reserved,
         };
-        // Discard the previous scores. Reuse only the frozen candidates
-        // and their formula references, never the observed winners.
-        round.evaluate(
+        // The first pairs may protect candidates from elimination, but
+        // never contribute to a later score or its standard error.
+        let gaps = checks
+            .iter()
+            .map(|(c, _)| c.initial_gaps())
+            .collect::<Result<Vec<_>, _>>()?;
+        let (mut refined, unique, work) = round.evaluate(
             base,
             checks.into_iter().map(|(c, n)| (c.finalists, c.pick, n)),
-        )
+        )?;
+        for (c, pilot) in refined.iter_mut().zip(gaps) {
+            c.pilot_gaps = pilot;
+        }
+        Ok((refined, unique, work))
     }
 
     fn compatible(&self, first: &Self) -> bool {
@@ -177,7 +185,7 @@ impl<'a> GearCheck<'a> {
 
     /// Optional final-pass elimination, once the caller has persisted the
     /// full paired refinement. Keep equipped, the original formula reference,
-    /// the current leader and all challengers within the paired threshold.
+    /// both leaders and all challengers close to either round's leader.
     /// Persist finalist_indices() before confirm_aligned. The previous
     /// ranking remains intact, including every reason for elimination.
     pub fn focus_final(mut self, plan: crate::selection::rounds::Plan) -> Result<Self, Failure> {
@@ -206,6 +214,17 @@ impl<'a> GearCheck<'a> {
         // A mandatory anchor is not by itself a reason to run another pass.
         if close.is_empty() {
             return Err(Error::Stats.into());
+        }
+        // Only a close refinement triggers the final. Once required,
+        // exclude a challenger only if BOTH full passes separated it.
+        // The pilot leader has zero lead and zero error against itself.
+        if self.pilot_gaps.len() != self.ranking.len() {
+            return Err(Error::Stats.into());
+        }
+        for (id, lead, se) in std::mem::take(&mut self.pilot_gaps).into_vec() {
+            if plan.keep_for_final(lead, se).map_err(|_| Error::Stats)? {
+                close.push(id);
+            }
         }
         self.finalists
             .retain(|&(id, _)| id == 0 || id == pick || id == leader || close.contains(&id));
@@ -387,6 +406,7 @@ impl Round {
                 origin,
                 pilot,
                 reserved: prior.checked_add(groups).ok_or(Error::Overflow)?,
+                pilot_gaps: Box::default(),
                 focused: None,
             });
         }
@@ -461,6 +481,7 @@ mod tests {
             origin: c.origin,
             pilot: c.pilot,
             reserved: c.reserved,
+            pilot_gaps: c.pilot_gaps.clone(),
             focused: c.focused,
         }
     }

@@ -202,9 +202,9 @@ fn focus_freezes_only_the_remaining_rivals_after_two_complete_looks() {
     assert_eq!(batches.len(), 1);
     let batch = &batches[0];
     assert_eq!(batch["jobs"], json!([0, 2, 3]));
-    assert_eq!(batch["before"], 12);
+    assert_eq!(batch["before"], 14);
     let unique = batch["candidates"].as_u64().unwrap();
-    assert_eq!(unique, 8);
+    assert_eq!(unique, 9);
     assert_eq!(batch["vector_groups"], unique * 64);
     let meta = read(&subset, "complete.json");
     for i in 0..4 {
@@ -225,6 +225,13 @@ fn focus_freezes_only_the_remaining_rivals_after_two_complete_looks() {
         let pick = frozen["predictions"][0]["index"].as_u64().unwrap();
         let leader = prior["ranking"][0]["index"].as_u64().unwrap();
         let mut keep = BTreeSet::from([0, leader, pick]);
+        let pilot = read(&dir, "checked.json");
+        for r in pilot["ranking"].as_array().unwrap() {
+            let gap = &r["vs_leader"];
+            if -gap["delta_dps"].as_f64().unwrap() <= 3.3 * gap["se_dps"].as_f64().unwrap() {
+                keep.insert(r["index"].as_u64().unwrap());
+            }
+        }
         let mut excluded = Vec::new();
         for r in prior["ranking"].as_array().unwrap() {
             let id = r["index"].as_u64().unwrap();
@@ -235,7 +242,7 @@ fn focus_freezes_only_the_remaining_rivals_after_two_complete_looks() {
                 excluded.push(id);
             }
         }
-        assert_eq!(keep.len(), if i == 2 { 2 } else { 5 });
+        assert_eq!(keep.len(), if i == 2 { 2 } else { 6 });
         assert_eq!(
             read(&dir, "focus.json"),
             json!({"retained":keep,"excluded":excluded,"leader":leader,"width_se":3.3,"groups":64})

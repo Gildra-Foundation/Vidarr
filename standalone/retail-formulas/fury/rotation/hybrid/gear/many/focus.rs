@@ -125,6 +125,22 @@ fn generated_pair_margins_keep_anchors_and_only_live_challengers() {
             g.delta_dps = -(gap as f64);
             g.standard_error = se as f64;
         }
+        // Generate the pilot independently, with a different leader and
+        // order possible. Only the second pass can trigger a final.
+        c.pilot_gaps.rotate_left(draw() as usize % 6);
+        let mut protected = Vec::new();
+        let mut first_gap = 0;
+        for (i, (id, lead, error)) in c.pilot_gaps.iter_mut().enumerate() {
+            if i != 0 {
+                first_gap += draw() % 30;
+            }
+            let se = if i == 0 { 0 } else { draw() % 16 };
+            *lead = first_gap as f64;
+            *error = se as f64;
+            if 10 * first_gap <= 33 * se {
+                protected.push(*id);
+            }
+        }
         let prior = c.ranking().to_vec();
         let result = c.focus_final(plan(2, 11));
         if live.is_empty() {
@@ -133,6 +149,7 @@ fn generated_pair_margins_keep_anchors_and_only_live_challengers() {
             continue;
         }
         let next = result.unwrap();
+        live.extend(protected);
         live.extend([0, 8, leader]);
         live.sort_unstable();
         live.dedup();
@@ -186,6 +203,8 @@ fn focus_rejects_reuse_unpaired_or_inconsistent_history() {
     reject(copy_check(&refined), |c| c.pilot = 3);
     reject(copy_check(&refined), |c| c.reserved += 1);
     reject(copy_check(&refined), |c| c.pick = None);
+    reject(copy_check(&refined), |c| c.pilot_gaps = Box::default());
+    reject(copy_check(&refined), |c| c.pilot_gaps[5].2 = f64::NAN);
     reject(copy_check(&refined), |c| c.ranking[5].against_leader = None);
     reject(copy_check(&refined), |c| {
         c.ranking[5].against_leader.as_mut().unwrap().leader = 1
@@ -210,4 +229,65 @@ fn focus_rejects_reuse_unpaired_or_inconsistent_history() {
     assert!(GearCheck::confirm_aligned(vec![copy_check(&pending)], 2, 12, 1).is_err());
     let (result, count, work) = GearCheck::confirm_aligned(vec![pending], 2, 11, 1).unwrap();
     assert_eq!((result[0].ranking().len(), count, work), (6, 1, 11));
+}
+
+#[test]
+fn pilot_leader_and_boundary_survive_a_refinement_reversal_in_their_own_list() {
+    let build = build(117400);
+    let same = [item(25.); 5];
+    let actor = Candidate {
+        items: &same[0],
+        ..base(&build)
+    };
+    let cfg = Comparison {
+        groups: 2,
+        workers: 1,
+        batch_size: 5,
+        ..config(Branch::Thane)
+    };
+    let initial = actor
+        .screen_gear(&same, 1, gear)
+        .unwrap()
+        .verify_paired(cfg, 2.)
+        .unwrap();
+    assert_eq!(initial.pick, Some(1));
+    let pilot = |order: [usize; 6]| {
+        let mut c = copy_check(&initial);
+        // IDs 0 and 1 are mandatory but separated in this look. One
+        // challenger meets the boundary exactly, the next just misses.
+        let leads = [0., 3.3, 3.3f64.next_up(), 6., 7., 8.];
+        for (i, row) in c.ranking.iter_mut().enumerate() {
+            row.standing.index = order[i];
+            let g = row.against_leader.as_mut().unwrap();
+            g.leader = order[0];
+            g.delta_dps = -leads[i];
+            g.standard_error = if i == 0 { 0. } else { 1. };
+        }
+        c
+    };
+    let a = pilot([2, 3, 4, 5, 0, 1]);
+    let b = pilot([4, 2, 3, 5, 0, 1]);
+    let mut invalid = copy_check(&a);
+    invalid.ranking[5].against_leader.as_mut().unwrap().leader = 4;
+    assert!(invalid.confirm(4).is_err());
+    let solo = copy_check(&a).confirm(4).unwrap();
+    let (mut both, _, _) = GearCheck::confirm_prefixes(vec![(a, 4), (b, 8)], 1).unwrap();
+    both.push(solo);
+    for (mut refined, excluded) in both.into_iter().zip([4, 3, 4]) {
+        // The new leader and its only close challenger were both clear
+        // losses in the pilot. Only the intersection of losses can leave.
+        for (i, row) in refined.ranking.iter_mut().enumerate() {
+            row.standing.index = [5, 0, 1, 2, 3, 4][i];
+            let g = row.against_leader.as_mut().unwrap();
+            g.leader = 5;
+            g.delta_dps = -[0., 1., 5., 6., 7., 8.][i];
+            g.standard_error = if i == 0 { 0. } else { 1. };
+        }
+        let pending = refined.focus_final(plan(2, 11)).unwrap();
+        assert_eq!(
+            pending.finalist_indices().collect::<Vec<_>>(),
+            (0..6).filter(|id| *id != excluded).collect::<Vec<_>>()
+        );
+        assert!(pending.pilot_gaps.is_empty());
+    }
 }

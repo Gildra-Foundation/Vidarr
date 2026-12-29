@@ -44,6 +44,10 @@ pub struct GearRow {
     pub against_leader: Option<DpsGap>,
 }
 
+// Only the first paired gaps are retained until a potential final cut.
+// Each belongs to an original local ID, regardless of either rank order.
+type PilotGaps = Box<[(usize, f64, f64)]>;
+
 pub struct GearCheck<'a> {
     finalists: Vec<(usize, Candidate<'a>)>,
     config: Comparison,
@@ -53,6 +57,7 @@ pub struct GearCheck<'a> {
     origin: u64,
     pilot: usize,
     reserved: usize,
+    pilot_gaps: PilotGaps,
     // Set only between focus_final and the aligned pass. Even when every
     // finalist survives, the reserved final depth cannot change.
     focused: Option<std::num::NonZeroUsize>,
@@ -150,6 +155,7 @@ impl<'a> GearScreen<'a> {
             origin: config.seed,
             pilot: config.groups,
             reserved: config.groups,
+            pilot_gaps: Box::default(),
             focused: None,
         })
     }
@@ -331,9 +337,28 @@ impl GearCheck<'_> {
     /// The second pass may have fewer active requests. Change only the
     /// allocated workers, retaining the original finalists and stream.
     pub fn confirm_with_workers(mut self, groups: usize, workers: usize) -> Result<Self, Failure> {
-        (self.config, self.reserved) = self.next_round(groups, workers)?;
+        let next = self.next_round(groups, workers)?;
+        self.pilot_gaps = self.initial_gaps()?;
+        (self.config, self.reserved) = next;
         self.ranking = evaluate(&self.finalists, self.config, self.width, self.pick)?;
         Ok(self)
+    }
+
+    fn initial_gaps(&self) -> Result<PilotGaps, Error> {
+        if self.pick.is_none() || self.groups() != self.pilot {
+            return Ok(Box::default());
+        }
+        let leader = self.ranking.first().ok_or(Error::Stats)?.standing.index;
+        self.ranking
+            .iter()
+            .map(|row| {
+                let gap = row.against_leader.ok_or(Error::Stats)?;
+                if gap.leader != leader {
+                    return Err(Error::Stats);
+                }
+                Ok((row.standing.index, -gap.delta_dps, gap.standard_error))
+            })
+            .collect()
     }
 
     fn next_round(&self, groups: usize, workers: usize) -> Result<(Comparison, usize), Failure> {

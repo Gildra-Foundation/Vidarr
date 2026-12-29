@@ -1,0 +1,12 @@
+all rows, final vector-groups, total 72 3456 4080
+1 wall median min max CPU RSS MiB 2.3065 2.2947 2.3263 1.7311 16.9727
+3 wall median min max CPU RSS MiB 1.7032 1.1741 1.8063 1.7621 18.3281
+prior rows, final vector-groups, total 63 1728 2352
+1 wall median min max CPU RSS MiB 1.1119 1.1030 1.2791 1.0520 16.9883
+3 wall median min max CPU RSS MiB 1.0465 0.9588 1.2405 1.1198 17.6680
+both rows, final vector-groups, total 64 1920 2544
+1 wall median min max CPU RSS MiB 1.2236 1.1288 2.0092 1.0910 16.9336
+3 wall median min max CPU RSS MiB 1.0669 1.0275 1.0844 1.1770 17.4453
+Thane list 1 ID 2 groups, leader, deficit, paired SE 8 1 67.19846861101905 31.455592129337635
+Thane list 1 ID 2 groups, leader, deficit, paired SE 32 4 35.697880459103544 0.2261309325309304
+Thane list 1 ID 2 groups, leader, deficit, paired SE 192 4 36.127498882135114 0.09334108598777736
