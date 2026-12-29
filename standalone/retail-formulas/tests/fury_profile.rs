@@ -52,7 +52,11 @@ fn assert_same(a: Candidate<'_>, b: Candidate<'_>) {
 
 #[test]
 fn three_controls_match_the_original_inputs_and_rune_scope() {
-    let build = thane::control(&thane::selected(), 0);
+    let mut ranks = thane::selected();
+    // The archived fixture expanded FULL at maximum level. At 81 only
+    // the first stage of Rampaging Berserker is available.
+    ranks.retain(|(entry, _)| !matches!(entry, 137003 | 137002));
+    let build = thane::control(&ranks, 0);
     let mid1 = mid::speed_profile(1);
     let mid2 = mid::speed_profile(2);
     for ((id, text), expected) in
@@ -65,7 +69,7 @@ fn three_controls_match_the_original_inputs_and_rune_scope() {
         assert_eq!(
             (p.branch(), p.entries()),
             if id == Control::Elkardia {
-                (Branch::Thane, 70)
+                (Branch::Thane, 68)
             } else {
                 (Branch::Slayer, 75)
             }

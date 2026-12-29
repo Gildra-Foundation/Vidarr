@@ -7,7 +7,7 @@ use super::{
     equipped::ItemStats,
     priority::Branch,
     rotation::{hybrid::Candidate, Grid, Resolution},
-    Fury,
+    tree, Fury,
 };
 use crate::{
     armor::Armor,
@@ -32,7 +32,7 @@ pub enum Issue {
     Missing(&'static str),
     Mismatch(&'static str),
     Talents(PinError),
-    UnverifiedPath,
+    Path(tree::Invalid),
     Mechanics(Failure),
     StaticData(Error),
 }
@@ -40,6 +40,7 @@ pub enum Issue {
 pub struct StaticProfile {
     build: Fury,
     branch: Branch,
+    spent: tree::Points,
     race: &'static str,
     gear: Gear,
     omnium: Vec<(u32, u8)>,
@@ -105,9 +106,6 @@ impl Gear {
     }
 }
 
-const ELKARDIA: &str = "CgEASWsDSHNyPDXnbxuIhH3ZdDAAAAAAgGDmxMzyyMjZmxYmZmZmZmZ2GGMzYegZmBAACgNwmRjZAxCGWAMgFAYmBYwsZmxMMG";
-const MID: &str = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDzMmZ2MzMzMDjZmZGzMzsMzMmZmZzYmBAAixy2ALgJYGmAzwGwMDjNAAYmhxYYMYM";
-
 impl Control {
     fn name(self) -> &'static str {
         match self {
@@ -117,56 +115,32 @@ impl Control {
         }
     }
 
-    /// Until the full path graph is available, permit only point-preserving
-    /// choices at the same nodes as the pinned build. Zero-hash exports
-    /// have the stricter byte-for-byte rule enforced by decode_pinned.
-    fn build(self, encoded: &str, level: u8, branch: Branch) -> Result<Fury, Issue> {
-        let reference = if self == Self::Elkardia {
-            ELKARDIA
-        } else {
-            MID
+    /// Talent legality is independent of the combination of mechanics
+    /// available to this solver. Fail on either issue before any scoring.
+    fn build(encoded: &str, level: u8) -> Result<(Fury, Branch, tree::Points), Issue> {
+        let checked = tree::decode(encoded, level).map_err(|why| match why {
+            tree::Invalid::Encoding(e) => Issue::Talents(e),
+            other => Issue::Path(other),
+        })?;
+        let branch = match checked.hero {
+            60 => Branch::Slayer,
+            61 => Branch::Thane,
+            _ => return Err(Issue::Path(tree::Invalid::Selector)),
         };
-        let selected = loadout::decode_pinned(72, encoded, reference).map_err(Issue::Talents)?;
-        if encoded != reference {
-            let base = loadout::decode(72, reference).map_err(Issue::StaticData)?;
-            if selected.allocated.len() != base.allocated.len()
-                || !selected
-                    .allocated
-                    .iter()
-                    .zip(base.allocated)
-                    .all(|(&(id, rank), (old, n))| {
-                        let [a, b] = [id, old].map(|key| crate::talent(key).unwrap());
-                        rank == n
-                            && (id == old
-                                || (a.choice && b.choice && a.node == b.node && a.hero == b.hero))
-                    })
-            {
-                return Err(Issue::UnverifiedPath);
-            }
-        }
         let mut entries = Vec::new();
-        let mut selector = None;
-        for choice in selected.active {
+        for choice in checked.selected.active {
             let t = choice.talent();
             match t.tree {
                 1..=3 => entries.push((t.entry, choice.rank())),
-                4 => selector = Some(t.hero),
-                _ => return Err(Issue::UnverifiedPath),
+                4 => (),
+                _ => return Err(Issue::StaticData(Error::Entry)),
             }
-        }
-        if selector
-            != Some(match branch {
-                Branch::Slayer => 60,
-                Branch::Thane => 61,
-            })
-        {
-            return Err(Issue::UnverifiedPath);
         }
         let build = Fury::at_level(&entries, level).map_err(Issue::StaticData)?;
         build
             .check_variable_talents(branch)
             .map_err(Issue::Mechanics)?;
-        Ok(build)
+        Ok((build, branch, checked.spent))
     }
 
     /// M70 with Charge, behind a single raid target. Optional role and
@@ -192,10 +166,10 @@ impl Control {
             }
         }
 
-        let (level, race, branch) = match self {
-            Self::Elkardia => (elkardia::LEVEL, elkardia::RACE, Branch::Thane),
-            Self::Mid1 => (90, "pandaren", Branch::Slayer),
-            Self::Mid2 => (90, "dwarf", Branch::Slayer),
+        let (level, race) = match self {
+            Self::Elkardia => (elkardia::LEVEL, elkardia::RACE),
+            Self::Mid1 => (90, "pandaren"),
+            Self::Mid2 => (90, "dwarf"),
         };
         let mut check = |key: &'static str, expected: &str, required: bool| match fields.remove(key)
         {
@@ -223,10 +197,7 @@ impl Control {
         }
         let gear = gear.map_err(|e| issues.push(Issue::StaticData(e))).ok();
         let build = match fields.remove("talents") {
-            Some(s) => self
-                .build(s, level, branch)
-                .map_err(|e| issues.push(e))
-                .ok(),
+            Some(s) => Self::build(s, level).map_err(|e| issues.push(e)).ok(),
             None => {
                 issues.push(Issue::Missing("talents"));
                 None
@@ -246,7 +217,7 @@ impl Control {
             })
             .unwrap_or_default();
         issues.extend(fields.keys().map(|&name| Issue::Unsupported(name.into())));
-        if let (Some(build), Some(gear)) = (build, gear) {
+        if let (Some((build, branch, spent)), Some(gear)) = (build, gear) {
             if let Err(e) = build.static_priority(race, &gear.stats, gear.full_plate, gear.weapons)
             {
                 issues.push(Issue::Mechanics(e));
@@ -255,6 +226,7 @@ impl Control {
                 return Ok(StaticProfile {
                     build,
                     branch,
+                    spent,
                     race,
                     gear,
                     omnium,
@@ -266,6 +238,9 @@ impl Control {
 }
 
 impl StaticProfile {
+    pub fn spent(&self) -> tree::Points {
+        self.spent
+    }
     pub fn branch(&self) -> Branch {
         self.branch
     }
@@ -298,6 +273,7 @@ impl StaticProfile {
 
 #[cfg(test)]
 mod tests {
+    use super::tree::{ELKARDIA, MID};
     use super::*;
     const HERO: &str = include_str!("../../fury-poc/hero.simc");
     fn errors(source: &str) -> Vec<Issue> {
@@ -363,10 +339,10 @@ mod tests {
             [Issue::Talents(PinError::TreeMismatch)]
         );
         let alternate = format!("{}{}", &ELKARDIA[..26], &MID[26..]);
-        assert_eq!(
-            errors(&HERO.replace(ELKARDIA, &alternate)),
-            [Issue::UnverifiedPath]
-        );
+        assert!(matches!(
+            errors(&HERO.replace(ELKARDIA, &alternate)).as_slice(),
+            [Issue::Path(tree::Invalid::Budget { .. })]
+        ));
     }
 
     #[test]
@@ -375,9 +351,10 @@ mod tests {
         let p = Control::Elkardia.load_static(&text).unwrap();
         assert_eq!(p.branch(), Branch::Thane);
         assert_eq!(p.excluded_omnium(), [(136822, 1), (136823, 1)]);
-        assert_eq!(p.entries(), 70);
+        assert_eq!(p.entries(), 68);
         let c = p.candidate();
-        let base = loadout::decode(72, ELKARDIA).unwrap();
+        let base = tree::decode(ELKARDIA, 81).unwrap().selected;
+        assert_eq!(c.build.berserker_rank(), Ok(1));
         let talents = |v: &crate::Selected| (v.talent().entry, v.rank());
         assert!(c.build.0.iter().map(talents).eq(base
             .active
