@@ -1,0 +1,16 @@
+nodes 107 edges 151 granted 4
+gates [0, 8, 20, 23]
+cross [(94785, 90343), (94797, 90343), (94816, 90343)]
+caps [(110412, [(81, 1), (84, 3), (90, 4)])]
+build rejected tree
+edge_type rejected not a sufficient edge
+edge_target rejected edge disagreement
+first_rank rejected first-rank edge
+incomplete rejected first-rank edge
+free rejected 94803
+parents rejected edge disagreement
+tier rejected 110412
+apex rejected 110412
+gate rejected 110412
+thunder rejected 94785
+visibility rejected visibility
