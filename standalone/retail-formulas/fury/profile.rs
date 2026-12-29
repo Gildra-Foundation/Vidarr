@@ -20,14 +20,16 @@ use std::collections::BTreeMap;
 mod input;
 pub use input::{Piece, ProfileInput};
 
-/// Canonical M70 race names and mask IDs for the admitted Fury passives.
+/// Canonical M70 race names and mask IDs for the admitted Fury profiles.
 /// Generic Pandaren has no faction. Equipment must cover all three IDs.
-pub const RACES: [(&str, u8); 16] = [
+pub const RACES: [(&str, u8); 18] = [
     ("human", 1),
+    ("orc", 2),
     ("dwarf", 3),
     ("night_elf", 4),
     ("tauren", 6),
     ("gnome", 7),
+    ("troll", 8),
     ("goblin", 9),
     ("blood_elf", 10),
     ("draenei", 11),

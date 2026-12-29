@@ -107,6 +107,8 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
             ("pandaren_horde", 26, "pandaren"),
             ("kul_tiran", 32, "highmountain_tauren"),
             ("gnome", 7, "human"),
+            ("orc", 2, "human"),
+            ("troll", 8, "human"),
             ("night_elf_day", 4, "human"),
             ("night_elf_night", 4, "human"),
         ] {
@@ -214,6 +216,8 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
         assert_eq!(scores("pandaren_horde"), scores("pandaren"));
         assert_eq!(scores("kul_tiran"), scores("highmountain_tauren"));
         assert_ne!(scores("draenei"), scores("human"));
+        assert_ne!(scores("orc"), scores("troll"));
+        assert_ne!(scores("troll"), scores("draenei"));
         assert_ne!(scores("night_elf_day"), scores("night_elf_night"));
         assert_ne!(scores("dracthyr_horde"), scores("tauren"));
     }
@@ -314,7 +318,9 @@ fn incomplete_or_unverified_gear_rejects_the_whole_batch_before_output() {
             row("finger1="),
             &row("finger2=").replace("finger2=", "finger1="),
         ),
-        s.replace("race=human", "race=orc"),
+        s.replace("race=human", "race=orcish"),
+        s.replace("race=human", "race=orc\ntime_of_day=day"),
+        s.replace("race=human", "race=troll\ntime_of_day=night"),
         s.replace("race=human", "race=night_elf"),
         s.replace("race=human", "race=night_elf\ntime_of_day=dawn"),
         s.replace("race=human", "race=night_elf_day"),
@@ -341,21 +347,25 @@ fn incomplete_or_unverified_gear_rejects_the_whole_batch_before_output() {
     // Real faction-locked chest lots have no supported stat conversion.
     // Only the matching faction may reach conversion. Opposite and
     // unspecified factions must stop at the racial mask first.
-    for (lot, permitted, forbidden) in [
+    for (lot, permitted, forbidden, horde_check) in [
         (
             "us-20261225-0018/1151/1860690583",
             "dracthyr_alliance",
             "dracthyr_horde",
+            "race",
         ),
         (
             "eu-20261224/1403/1288355815",
             "pandaren_horde",
             "pandaren_alliance",
+            "stat_conversion",
         ),
     ] {
         for (race, reason) in [
             (permitted, "stat_conversion"),
             (forbidden, "race"),
+            ("orc", horde_check),
+            ("troll", horde_check),
             ("pandaren", "race"),
         ] {
             let file = root.0.join(format!("{race}.simc"));

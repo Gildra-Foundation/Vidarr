@@ -54,6 +54,8 @@ pub enum Wearer {
     KulTiran81,
     NightElf81,
     Gnome81,
+    Orc81,
+    Troll81,
     BloodElf90,
     Pandaren81,
     Dwarf81,
@@ -70,12 +72,14 @@ pub enum Wearer {
     KulTiran90,
     NightElf90,
     Gnome90,
+    Orc90,
+    Troll90,
 }
 
 // The two halves of SUPPORTED differ only in level. The wire rule below
 // never uses a drop level in place of the exact variant's required level.
 // These are the M70 race ID and faction (1 Horde, 2 Alliance, 0 unknown).
-const RACES: [(&str, u8, u8); 16] = [
+const RACES: [(&str, u8, u8); 18] = [
     ("blood_elf", 10, 1),
     ("pandaren", 24, 0),
     ("dwarf", 3, 2),
@@ -92,6 +96,8 @@ const RACES: [(&str, u8, u8); 16] = [
     ("kul_tiran", 32, 2),
     ("night_elf", 4, 2),
     ("gnome", 7, 2),
+    ("orc", 2, 1),
+    ("troll", 8, 1),
 ];
 
 impl Wearer {
@@ -114,6 +120,8 @@ impl Wearer {
         Self::KulTiran81,
         Self::NightElf81,
         Self::Gnome81,
+        Self::Orc81,
+        Self::Troll81,
         Self::BloodElf90,
         Self::Pandaren81,
         Self::Dwarf81,
@@ -130,6 +138,8 @@ impl Wearer {
         Self::KulTiran90,
         Self::NightElf90,
         Self::Gnome90,
+        Self::Orc90,
+        Self::Troll90,
     ];
 
     pub const fn index(self) -> usize {
@@ -161,7 +171,9 @@ impl Wearer {
             | Self::PandarenHorde81
             | Self::KulTiran81
             | Self::NightElf81
-            | Self::Gnome81 => 81,
+            | Self::Gnome81
+            | Self::Orc81
+            | Self::Troll81 => 81,
             Self::BloodElf90
             | Self::Pandaren90
             | Self::Dwarf90
@@ -177,7 +189,9 @@ impl Wearer {
             | Self::PandarenHorde90
             | Self::KulTiran90
             | Self::NightElf90
-            | Self::Gnome90 => 90,
+            | Self::Gnome90
+            | Self::Orc90
+            | Self::Troll90 => 90,
         }
     }
 
@@ -849,6 +863,8 @@ mod identities {
             "kul_tiran",
             "night_elf",
             "gnome",
+            "orc",
+            "troll",
             "worgen",
             "dwarf",
             "pandaren",
@@ -866,7 +882,15 @@ mod identities {
                 assert_eq!(Wearer::for_identity(mode, lvl), Ok(w));
             }
         }
-        for bad in ["night_elf_dawn", "", "Human", "orc", "gnome ", "human "] {
+        for bad in [
+            "night_elf_dawn",
+            "",
+            "Human",
+            "orc ",
+            "Troll",
+            "gnome ",
+            "human ",
+        ] {
             assert!(Wearer::for_identity(bad, 81).is_err());
         }
     }
@@ -917,6 +941,8 @@ mod identities {
                     "kul_tiran" => (1 << 31, 1),
                     "night_elf" => (1 << 3, 1),
                     "gnome" => (1 << 6, 1),
+                    "orc" => (1 << 1, 2),
+                    "troll" => (1 << 7, 2),
                     name => panic!("{name}"),
                 };
                 let expected = if class == 2 {
