@@ -1,0 +1,14 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,17,
+wrong_base,fury/equipped.rs,NightElf = 4,NightElf = 5,101,killed,17,"fury::equipped::racial::generated_racial_properties_hold_on_both_scales,fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly"
+day_no_crit,fury/equipped.rs, || race == ELUNE_DAY,,101,killed,17,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+night_no_haste,fury/equipped.rs, || race == ELUNE_NIGHT,,101,killed,17,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+double_buff,fury/equipped.rs,race == ELUNE_DAY,racial == Racial::NightElf,101,killed,17,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+night_as_day,fury/profile.rs,"Some(""night"") => Some(ELUNE_NIGHT)","Some(""night"") => Some(ELUNE_DAY)",101,killed,17,"fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly,fury::profile::independent::explicit_time_is_mandatory_only_for_night_elves"
+unconditional_day,fury/profile.rs,"Some(""day"") => Some(ELUNE_DAY)",Some(_) => Some(ELUNE_DAY),101,killed,17,"fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly,fury::profile::independent::explicit_time_is_mandatory_only_for_night_elves"
+ignore_race,fury/profile.rs,"Some(""night_elf"") => match","Some(""human"") => match",101,killed,17,"fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly,fury::profile::independent::explicit_time_is_mandatory_only_for_night_elves,fury::profile::independent::independent_names_do_not_select_or_override_a_control"
+optional_time,fury/profile.rs,"issues.push(Issue::Missing(""time_of_day""));
+                None",Some(ELUNE_NIGHT),101,killed,17,fury::profile::independent::explicit_time_is_mandatory_only_for_night_elves
+wrong_mask,fury/profile.rs,"ELUNE_DAY | ELUNE_NIGHT => ""night_elf""","ELUNE_DAY => ""night_elf""",101,killed,17,"fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly,fury::profile::independent::explicit_time_is_mandatory_only_for_night_elves"
+shared_draws,fury/rotation/hybrid/reuse.rs,elune_day: race == crate::fury::profile::ELUNE_DAY,elune_day: false,101,killed,17,fury::rotation::hybrid::reuse::tests::touch_of_elune_separates_cache_entries_on_both_branches
+restored,,,,0,clean,17,

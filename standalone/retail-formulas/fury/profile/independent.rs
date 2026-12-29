@@ -13,6 +13,11 @@ const OPTIONAL: [&str; 6] = ["neck", "back", "finger1", "finger2", "trinket1", "
 
 fn source(race: &str, level: u8, mask: u32) -> String {
     let talents = if level == 81 { ELKARDIA } else { MID };
+    let race = match race {
+        "night_elf_day" => "night_elf\ntime_of_day=day",
+        "night_elf_night" => "night_elf\ntime_of_day=night",
+        other => other,
+    };
     let mut source =
         format!("warrior=\"Иней\"\nlevel={level}\nrace={race}\nspec=fury\ntalents={talents}\n");
     for (i, key) in SLOT_NAMES.iter().enumerate().rev() {
@@ -184,10 +189,14 @@ fn verify_every_equipped_piece_and_weapon_before_scoring() {
 fn every_race_level_and_optional_slot_subset_reconstructs_exactly() {
     assert_eq!(
         RACES.map(|pair| pair.1),
-        [1, 3, 6, 9, 10, 11, 16, 17, 22, 24, 25, 26, 28, 32]
+        [1, 3, 4, 6, 9, 10, 11, 16, 17, 22, 24, 25, 26, 28, 32]
     );
     assert_eq!(race_id("orc"), None);
-    for (race, id) in RACES {
+    for (race, id) in RACES
+        .into_iter()
+        .filter(|(r, _)| *r != "night_elf")
+        .chain([("night_elf_day", 4), ("night_elf_night", 4)])
+    {
         for level in [81, 90] {
             for mask in 0u32..64 {
                 let text = source(race, level, mask);
@@ -275,5 +284,32 @@ fn head_and_chest_purchases_remove_only_the_resolved_copies() {
             (expected.strength, expected.armor, expected.ratings)
         );
         assert_eq!(c.weapons.map(|w| w.speed), [3.6, 2.6]);
+    }
+}
+
+#[test]
+fn explicit_time_is_mandatory_only_for_night_elves() {
+    for level in [81, 90] {
+        let night_elf = source("night_elf", level, 63);
+        let parse = |text: &str| ProfileInput::parse_independent(text).map(|p| p.identity());
+        assert_eq!(parse(&night_elf), Err(vec![Issue::Missing("time_of_day")]));
+        for term in ["day", "night"] {
+            let mode = format!("night_elf_{term}");
+            let key = format!("time_of_day={term}");
+            let profile = format!("{night_elf}{key}\n");
+            let (race, _) = parse(&profile).unwrap();
+            assert_eq!(race, mode);
+            assert_eq!(equipment_race(race), "night_elf");
+            assert!(parse(&night_elf.replace("night_elf", &mode)).is_err());
+            assert!(parse(&format!("{profile}{key}\n")).is_err());
+            assert!(parse(&profile.replace("night_elf", "blood_elf")).is_err());
+            assert!(parse(&profile.replace("time_of_day", "timeofday")).is_err());
+        }
+        for bad in ["DAY", "dusk", "solar", "default", "1"] {
+            assert_eq!(
+                parse(&format!("{night_elf}time_of_day={bad}")),
+                Err(vec![Issue::Mismatch("time_of_day")])
+            );
+        }
     }
 }

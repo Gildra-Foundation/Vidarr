@@ -1,6 +1,9 @@
 //! Static contributions only. Does not authorize a combat model for the
 //! imported items, set bonuses, action list, race or Omnium runes.
-use super::{raw, Fury};
+use super::{
+    profile::{ELUNE_DAY, ELUNE_NIGHT},
+    raw, Fury,
+};
 use crate::{
     critical::CriticalDamage,
     ratings::{Attributes, Ratings, Scale},
@@ -42,6 +45,7 @@ pub(super) fn plate_factor(full: bool) -> f64 {
 enum Racial {
     Human = 1,
     Dwarf = 3,
+    NightElf = 4,
     Tauren = 6,
     Goblin = 9,
     BloodElf = 10,
@@ -64,6 +68,7 @@ impl Fury {
         Ok(match race {
             "human" => Racial::Human,
             "dwarf" => Racial::Dwarf,
+            ELUNE_DAY | ELUNE_NIGHT => Racial::NightElf,
             "tauren" => Racial::Tauren,
             "goblin" => Racial::Goblin,
             "blood_elf" => Racial::BloodElf,
@@ -91,6 +96,7 @@ impl Fury {
             Racial::Dwarf | Racial::Tauren => CriticalDamage::mountain(),
             Racial::Human
             | Racial::Pandaren
+            | Racial::NightElf
             | Racial::Goblin
             | Racial::BloodElf
             | Racial::Worgen
@@ -130,12 +136,19 @@ impl Fury {
         // Arcane Acuity 154742 and Viciousness 68975 add one percentage
         // point after conversion. Mountaineer 255658 does so for versatility.
         // Time is Money 69042 multiplies haste after rating conversion.
-        let racial_crit = if matches!(racial, Racial::BloodElf | Racial::Worgen) {
-            0.01
+        // Touch of Elune grants exactly one passive for the whole request:
+        // 154796#1 by day or 154797#1 by night. Do not read the wall clock.
+        let racial_crit =
+            if matches!(racial, Racial::BloodElf | Racial::Worgen) || race == ELUNE_DAY {
+                0.01
+            } else {
+                0.
+            };
+        let haste = if racial == Racial::Goblin || race == ELUNE_NIGHT {
+            1.01
         } else {
-            0.
+            1.
         };
-        let haste = if racial == Racial::Goblin { 1.01 } else { 1. };
         // Brush It Off 291628#1 has the same aura 471 as Mountaineer.
         let vers = if matches!(racial, Racial::Highmountain | Racial::KulTiran) {
             0.01

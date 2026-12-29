@@ -22,9 +22,10 @@ pub use input::{Piece, ProfileInput};
 
 /// Canonical M70 race names and mask IDs for the admitted Fury passives.
 /// Generic Pandaren has no faction. Equipment must cover all three IDs.
-pub const RACES: [(&str, u8); 14] = [
+pub const RACES: [(&str, u8); 15] = [
     ("human", 1),
     ("dwarf", 3),
+    ("night_elf", 4),
     ("tauren", 6),
     ("goblin", 9),
     ("blood_elf", 10),
@@ -43,8 +44,19 @@ fn race_record(race: &str) -> Option<(&'static str, u8)> {
     RACES.into_iter().find(|&(key, _)| key == race)
 }
 
+pub(super) const ELUNE_DAY: &str = "night_elf_day";
+pub(super) const ELUNE_NIGHT: &str = "night_elf_night";
+
+/// Physical M70 identity used for item masks, independent of ambient effects.
+pub fn equipment_race(race: &str) -> &str {
+    match race {
+        ELUNE_DAY | ELUNE_NIGHT => "night_elf",
+        _ => race,
+    }
+}
+
 pub fn race_id(race: &str) -> Option<u8> {
-    race_record(race).map(|(_, id)| id)
+    race_record(equipment_race(race)).map(|(_, id)| id)
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -287,6 +299,18 @@ fn independent_identity(
         }
     };
     let race = match fields.remove("race") {
+        Some("night_elf") => match fields.remove("time_of_day") {
+            Some("day") => Some(ELUNE_DAY),
+            Some("night") => Some(ELUNE_NIGHT),
+            Some(_) => {
+                issues.push(Issue::Mismatch("time_of_day"));
+                None
+            }
+            None => {
+                issues.push(Issue::Missing("time_of_day"));
+                None
+            }
+        },
         Some(text) => race_record(text).map(|(name, _)| name).or_else(|| {
             issues.push(Issue::Mismatch("race"));
             None
@@ -304,6 +328,8 @@ impl ProfileInput {
     /// No row is borrowed from a named control. All 16 slots must appear.
     /// Neck, back, fingers and trinkets may explicitly say "empty".
     /// Every other value must be verified by the importer through resolve.
+    /// For race=night_elf require time_of_day=day or time_of_day=night.
+    /// Only the resulting actor's combat identity carries this suffix.
     pub fn parse_independent(source: &str) -> Result<Self, Vec<Issue>> {
         Self::parse(source, None, true)
     }

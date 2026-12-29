@@ -106,6 +106,8 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
             ("pandaren_alliance", 25, "pandaren"),
             ("pandaren_horde", 26, "pandaren"),
             ("kul_tiran", 32, "highmountain_tauren"),
+            ("night_elf_day", 4, "human"),
+            ("night_elf_night", 4, "human"),
         ] {
             assert_eq!(retail_formulas::fury::profile::race_id(race), Some(id));
             let mut row = rows
@@ -114,9 +116,14 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
                 .unwrap()
                 .clone();
             let original = fs::read_to_string(base().with_file_name(&row[0])).unwrap();
+            let identity = match race {
+                "night_elf_day" => "night_elf\ntime_of_day=day",
+                "night_elf_night" => "night_elf\ntime_of_day=night",
+                _ => race,
+            };
             let generated = original
                 .replace(&format!("-{source}\""), &format!("-{race}\""))
-                .replace(&format!("race={source}\n"), &format!("race={race}\n"));
+                .replace(&format!("race={source}\n"), &format!("race={identity}\n"));
             row[0] = row[0].replace(source, race);
             row[1] = race.to_owned();
             row[5] = format!("{:x}", Sha256::digest(generated.as_bytes()));
@@ -129,12 +136,13 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
     let kits: Value = serde_json::from_str(KITS).unwrap();
     let out = root.run("result", &files, "8", None);
     let summary = read(&out, "complete.json");
-    assert_eq!(summary["jobs"].as_array().unwrap().len(), 28);
+    let view_count = retail_market::catalog::Wearer::SUPPORTED.len();
+    assert_eq!(summary["jobs"].as_array().unwrap().len(), view_count + 2);
     assert_eq!(summary["scope"], "fury_plain_head_chest");
     assert_eq!(summary["complete_market"], false);
     let allocation = read(&out, "resources.json");
     assert_eq!(allocation["preparations"], 1);
-    assert_eq!(allocation["wearer_views"], 28);
+    assert_eq!(allocation["wearer_views"], view_count);
     let mut identities = BTreeMap::new();
     for (i, r) in rows.iter().enumerate() {
         let dir = out.join(i.to_string());
@@ -205,10 +213,14 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
         assert_eq!(scores("pandaren_horde"), scores("pandaren"));
         assert_eq!(scores("kul_tiran"), scores("highmountain_tauren"));
         assert_ne!(scores("draenei"), scores("human"));
+        assert_ne!(scores("night_elf_day"), scores("night_elf_night"));
         assert_ne!(scores("dracthyr_horde"), scores("tauren"));
     }
     for wearer in retail_market::catalog::Wearer::SUPPORTED {
-        assert!(identities.contains_key(&(wearer.race(), wearer.level())));
+        assert!(identities.keys().any(|&(race, level)| {
+            retail_formulas::fury::profile::equipment_race(race) == wearer.race()
+                && level == wearer.level()
+        }));
     }
 }
 
@@ -302,6 +314,9 @@ fn incomplete_or_unverified_gear_rejects_the_whole_batch_before_output() {
             &row("finger2=").replace("finger2=", "finger1="),
         ),
         s.replace("race=human", "race=orc"),
+        s.replace("race=human", "race=night_elf"),
+        s.replace("race=human", "race=night_elf\ntime_of_day=dawn"),
+        s.replace("race=human", "race=night_elf_day"),
         s.replace("race=human", "race=dracthyr"),
         s.replace("race=human", "race=pandaren_neutral"),
         s.replace("race=human", "race=lightforged_draenei"),

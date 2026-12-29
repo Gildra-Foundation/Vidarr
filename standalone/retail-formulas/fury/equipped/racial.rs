@@ -328,6 +328,8 @@ fn generated_racial_properties_hold_on_both_scales() {
             for (race, id, offset) in [
                 ("human", 1, 0.),
                 ("dwarf", 3, 2.),
+                ("night_elf_day", 4, -2.),
+                ("night_elf_night", 4, -2.),
                 ("tauren", 6, 2.),
                 ("goblin", 9, -3.),
                 ("blood_elf", 10, -3.),
@@ -381,11 +383,21 @@ fn generated_racial_properties_hold_on_both_scales() {
                     close(actual.attack_power, reference.attack_power);
                     close(
                         actual.crit,
-                        reference.crit + if matches!(id, 10 | 22) { 0.01 } else { 0. },
+                        reference.crit
+                            + if matches!(id, 10 | 22) || race == "night_elf_day" {
+                                0.01
+                            } else {
+                                0.
+                            },
                     );
                     close(
                         actual.attack_haste,
-                        reference.attack_haste / if id == 9 { 1.01 } else { 1. },
+                        reference.attack_haste
+                            / if id == 9 || race == "night_elf_night" {
+                                1.01
+                            } else {
+                                1.
+                            },
                     );
                     let awakened = matches!(id, 16 | 17);
                     close(
@@ -447,7 +459,7 @@ fn every_other_m70_identity_and_ambiguous_names_fail_closed() {
         let f = Fury::at_level(&[], level).unwrap();
         for race in [
             "orc",
-            "night_elf",
+            "night_elf_dawn",
             "undead",
             "gnome",
             "troll",

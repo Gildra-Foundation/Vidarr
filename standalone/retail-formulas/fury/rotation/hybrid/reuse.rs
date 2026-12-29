@@ -11,6 +11,8 @@ use std::{collections::BTreeMap, sync::Arc};
 pub(super) struct Key {
     level: u8,
     race: u8,
+    // Both choices share the same equipment mask, never the same draws.
+    elune_day: bool,
     full_plate: bool,
     items: Vec<[u64; 7]>,
     weapons: [[u64; 4]; 2],
@@ -93,6 +95,7 @@ impl Key {
         Ok(Self {
             level: build.level(),
             race: build.race_id(race)?,
+            elune_day: race == crate::fury::profile::ELUNE_DAY,
             full_plate,
             items,
             weapons,
@@ -287,6 +290,35 @@ mod slayer;
 mod tests {
     use super::*;
     use crate::armor::Armor;
+    #[test]
+    fn touch_of_elune_separates_cache_entries_on_both_branches() {
+        let w = Weapon {
+            min: 300.,
+            max: 420.,
+            speed: 3.6,
+            dps: 100.,
+        };
+        for level in [81, 90] {
+            let f = Fury::at_level(&[], level).unwrap();
+            let key = |race| {
+                Key::new(
+                    &f,
+                    race,
+                    &[],
+                    true,
+                    [&w; 2],
+                    Armor::RAID_90.into(),
+                    Grid::Exact.into(),
+                    false,
+                )
+                .unwrap()
+            };
+            assert!(key("night_elf_day") != key("night_elf_night"));
+            assert!(key("night_elf_day").slayer() != key("night_elf_night").slayer());
+            assert!(key("night_elf_night") == key("night_elf_night"));
+        }
+    }
+
     #[test]
     fn only_damage_changes_can_share_the_base_draws() {
         let w = Weapon {
