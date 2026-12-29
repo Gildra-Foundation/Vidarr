@@ -1,0 +1,10 @@
+baseline verified
+leader rejected
+sign rejected
+error rejected
+relative_gain rejected
+relative_error rejected
+sum rejected
+contribution rejected
+lot rejected
+restored verified
