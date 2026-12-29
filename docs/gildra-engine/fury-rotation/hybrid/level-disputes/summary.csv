@@ -1,0 +1,10 @@
+table,price,wearer,lots,keys,equal_without_cap_keys,ineligible,before_level_check,conversion,effect_or_limit,other_stats,weapon_or_stack,other_slot,head,chest,pair_keys,pair_equal_lots,pair_equal_keys
+base,high,BloodElf81,862,326,218,523,21,0,78,81,0,142,10,7,8,17,8
+base,high,Pandaren90,862,326,218,527,0,0,95,81,0,142,10,7,8,17,8
+base,high,Dwarf90,862,326,218,527,0,0,95,81,0,142,10,7,8,17,8
+base,within,BloodElf81,23403,11681,11170,14476,241,2,656,2515,0,4885,321,307,328,615,322
+base,within,Pandaren90,23403,11681,11170,14481,0,2,883,2518,0,4891,321,307,328,615,322
+base,within,Dwarf90,23403,11681,11170,14481,0,2,883,2518,0,4891,321,307,328,615,322
+extra,high,BloodElf81,34350,17983,13934,20394,66,109,2440,3502,0,6838,463,538,523,754,453
+extra,high,Pandaren90,34350,17983,13934,20537,0,109,2438,3478,0,6778,466,544,527,763,457
+extra,high,Dwarf90,34350,17983,13934,20429,0,109,2441,3508,0,6853,466,544,527,763,457

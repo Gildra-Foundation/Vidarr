@@ -1,0 +1,11 @@
+test_duplicate_lot (__main__.CheckTampering.test_duplicate_lot) ... ok
+test_extra_at_limit (__main__.CheckTampering.test_extra_at_limit) ... ok
+test_false_curve_agreement (__main__.CheckTampering.test_false_curve_agreement) ... ok
+test_invalid_key_index (__main__.CheckTampering.test_invalid_key_index) ... ok
+test_missing_lot (__main__.CheckTampering.test_missing_lot) ... ok
+test_one_wrong_profile (__main__.CheckTampering.test_one_wrong_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.210s
+
+OK

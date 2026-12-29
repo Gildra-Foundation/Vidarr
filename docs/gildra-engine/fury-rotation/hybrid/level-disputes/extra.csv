@@ -1,0 +1,10 @@
+equal_without_cap,family,keys,rows,elf_pair_rows,panda_pair_rows,dwarf_pair_rows
+0,1+49,10,14,0,0,0
+0,13,21,64,3,3,3
+0,13+42,1,1,0,0,0
+0,49,1764,5173,9,9,9
+0,49+52,238,442,16,16,16
+0,51,42,75,0,0,0
+0,missing_static_entry,1973,5241,219,219,219
+1,51_reproduced,12697,21019,707,712,712
+1,missing_static_entry,1237,2321,47,51,51

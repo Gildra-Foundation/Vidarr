@@ -1,0 +1,6 @@
+reference_rows 1872 reference_keys 1110
+keys Counter({'cap': 322, 'fixed+craft': 4, 'fixed': 2})
+lots Counter({'cap': 615, 'fixed': 9, 'fixed+craft': 4})
+cap_groups 209
+preview_ids [188027, 189538, 201951]
+exact_reference_keys 0
