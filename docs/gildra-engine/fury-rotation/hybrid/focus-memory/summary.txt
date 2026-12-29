@@ -1,0 +1,4 @@
+default wall min/median/max 24.3547 26.6846 36.552
+default CPU median 67.7761 RSS min/median/max 184.9453 200.4102 218.8008 over 2
+2 wall min/median/max 21.9453 25.185 30.0312
+2 CPU median 68.4505 RSS min/median/max 106.7266 106.8867 106.9609 over 0
