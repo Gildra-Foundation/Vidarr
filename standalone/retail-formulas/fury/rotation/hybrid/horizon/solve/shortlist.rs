@@ -14,7 +14,7 @@ pub(super) struct Leader {
 }
 
 impl Leader {
-    fn new(slot: usize, n: usize) -> Self {
+    pub(super) fn new(slot: usize, n: usize) -> Self {
         Self {
             slot,
             damage: vec![0.; n],
@@ -35,7 +35,7 @@ impl Leader {
         }
     }
 
-    fn finish(self) -> Result<Vec<Gain>, Failure> {
+    pub(super) fn finish(self) -> Result<Vec<Gain>, Failure> {
         if self.used != 0 {
             return Err(Error::Stats.into());
         }

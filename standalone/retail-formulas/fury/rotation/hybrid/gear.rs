@@ -1,7 +1,8 @@
 //! Freeze the five best purchases before any sampled calculation. A single
 //! actor supplies the build, race, target and precision of every comparison.
 use super::{
-    Candidate, Comparison, Error, Failure, Horizon, ItemStats, Score, Standing, Stream, Weapon,
+    Candidate, Comparison, Error, Failure, Gain, Horizon, ItemStats, Score, Standing, Stream,
+    Weapon,
 };
 use crate::selection::{self, Choice};
 
@@ -23,6 +24,9 @@ pub struct GearScreen<'a> {
 pub struct GearRow {
     pub standing: Standing,
     pub score: Score,
+    /// Original purchase index and paired gain relative to the preselected
+    /// formula leader. Does not change the equipped-relative ranking.
+    pub against_pick: Option<(usize, Gain)>,
 }
 
 pub struct GearCheck<'a> {
@@ -30,6 +34,7 @@ pub struct GearCheck<'a> {
     config: Comparison,
     width: f64,
     ranking: Vec<GearRow>,
+    pick: Option<usize>,
     origin: u64,
     reserved: usize,
 }
@@ -80,16 +85,34 @@ impl<'a> GearScreen<'a> {
     /// The baseline participates in the final ranking and can win. This
     /// consumes the frozen screen so unrelated gear cannot be substituted.
     pub fn verify(self, config: Comparison, width: f64) -> Result<GearCheck<'a>, Failure> {
+        self.check(config, width, None)
+    }
+
+    /// Freeze an additional reference from the formula, before any groups
+    /// are evaluated. This direct comparison requires the finalists to fit
+    /// together in the configured batch and will not raise that limit.
+    pub fn verify_paired(self, config: Comparison, width: f64) -> Result<GearCheck<'a>, Failure> {
+        let pick = self.best.first().map(|r| r.index + 1);
+        self.check(config, width, pick)
+    }
+
+    fn check(
+        self,
+        config: Comparison,
+        width: f64,
+        pick: Option<usize>,
+    ) -> Result<GearCheck<'a>, Failure> {
         let mut finalists = Vec::with_capacity(self.best.len() + 1);
         finalists.push((0, self.equipped));
         finalists.extend(self.best.into_iter().map(|r| (r.index + 1, r.value)));
         finalists.sort_unstable_by_key(|r| r.0);
-        let ranking = evaluate(&finalists, config, width)?;
+        let ranking = evaluate(&finalists, config, width, pick)?;
         Ok(GearCheck {
             finalists,
             config,
             width,
             ranking,
+            pick,
             origin: config.seed,
             reserved: config.groups,
         })
@@ -100,11 +123,22 @@ fn evaluate(
     finalists: &[(usize, Candidate<'_>)],
     config: Comparison,
     width: f64,
+    pick: Option<usize>,
 ) -> Result<Vec<GearRow>, Failure> {
     let inputs = finalists.iter().map(|r| r.1).collect::<Vec<_>>();
-    let mut ranked = config.rank(&inputs, width)?;
+    let slot = pick
+        .map(|id| {
+            finalists
+                .binary_search_by_key(&id, |x| x.0)
+                .map_err(|_| Error::Stats)
+        })
+        .transpose()?;
+    let mut ranked = config.rank_with_pick(&inputs, width, slot)?;
     for row in &mut ranked {
         row.standing.index = finalists[row.standing.index].0;
+        if let Some((id, _)) = &mut row.against_pick {
+            *id = finalists[*id].0;
+        }
     }
     Ok(ranked)
 }
@@ -113,17 +147,33 @@ impl Comparison {
     /// Rank every input. GearScreen uses the same estimator and ordering
     /// on the shortlist as this independent exhaustive control.
     pub fn rank(&self, inputs: &[Candidate<'_>], width: f64) -> Result<Vec<GearRow>, Failure> {
+        self.rank_with_pick(inputs, width, None)
+    }
+    fn rank_with_pick(
+        &self,
+        inputs: &[Candidate<'_>],
+        width: f64,
+        pick: Option<usize>,
+    ) -> Result<Vec<GearRow>, Failure> {
         if !width.is_finite() || width < 0. {
             return Err(Error::Stats.into());
         }
-        let scores = self.compare(inputs)?;
+        let (scores, pairs) = if let Some(slot) = pick {
+            self.compare_to_pick(inputs, slot)?
+        } else {
+            (self.compare(inputs)?, Vec::new())
+        };
         let gains = scores[1..].iter().map(|row| row.gain).collect::<Vec<_>>();
         let standings = Horizon::standings(scores[0].dps, &gains, 1, width)?;
         Ok(standings
             .into_iter()
             .map(|standing| {
                 let score = scores[standing.index];
-                GearRow { standing, score }
+                GearRow {
+                    standing,
+                    score,
+                    against_pick: pick.map(|i| (i, pairs[standing.index])),
+                }
             })
             .collect())
     }
@@ -146,6 +196,20 @@ impl GearCheck<'_> {
         self.ranking.iter().skip(1).any(|r| r.standing.contender)
     }
 
+    /// With a frozen formula reference, refine when the leader changed
+    /// or any challenger could match the leader on paired differences.
+    /// Keep a strict tie. No multiple-comparison guarantee is implied.
+    pub fn needs_refinement(&self) -> bool {
+        let Some(pick) = self.pick else {
+            return self.is_close();
+        };
+        self.ranking[0].standing.index != pick
+            || self.ranking.iter().skip(1).any(|row| {
+                let (_, gain) = row.against_pick.expect("paired reference");
+                gain.percent + self.width * gain.standard_error_pp >= 0.
+            })
+    }
+
     /// Always keep every finalist and the baseline. Use a larger disjoint
     /// range and replace, never pool, the previous estimates. Call after
     /// persisting ranking(). The optional policy belongs to the caller.
@@ -161,7 +225,7 @@ impl GearCheck<'_> {
             seed,
             ..self.config
         };
-        self.ranking = evaluate(&self.finalists, self.config, self.width)?;
+        self.ranking = evaluate(&self.finalists, self.config, self.width, self.pick)?;
         Ok(self)
     }
 }
@@ -257,6 +321,70 @@ mod tests {
                 ids.sort();
                 assert_eq!(ids, [0, 2, 3, 4, 6, 8]);
             }
+        }
+    }
+
+    #[test]
+    fn direct_pairs_match_a_separate_run_with_the_frozen_pick_equipped() {
+        let options = [0., 85., 60., 45., 1., 90., 10., 70.].map(|v| {
+            [ItemStats {
+                strength: v,
+                ..Default::default()
+            }]
+        });
+        for (branch, hero) in [(Branch::Thane, 117400), (Branch::Slayer, 117411)] {
+            let build = Fury::new(&[(112261, 1), (112265, 1), (112277, 1), (hero, 1)]).unwrap();
+            let equipped = base(&build);
+            let screen = || equipped.screen_gear(&options, 3, gear).unwrap();
+            let cfg = Comparison {
+                batch_size: 5,
+                ..config(branch)
+            };
+            assert!(screen().verify_paired(config(branch), 2.).is_err());
+            let mut plain = screen().verify(cfg, 2.).unwrap();
+            let mut direct = screen().verify_paired(cfg, 2.).unwrap();
+            for groups in [32, 64] {
+                if groups != 32 {
+                    plain = plain.confirm(groups).unwrap();
+                    direct = direct.confirm(groups).unwrap();
+                }
+                let mut all = vec![
+                    Candidate {
+                        items: &options[5],
+                        ..equipped
+                    },
+                    equipped,
+                ];
+                all.extend(options.iter().map(|items| Candidate { items, ..equipped }));
+                let reference = Comparison {
+                    groups,
+                    seed: direct.seed(),
+                    workers: 1,
+                    ..cfg
+                }
+                .compare(&all)
+                .unwrap();
+                for (p, d) in plain.ranking().iter().zip(direct.ranking()) {
+                    assert_eq!((p.standing, p.score), (d.standing, d.score));
+                    let (id, gain) = d.against_pick.unwrap();
+                    assert_eq!(id, 6);
+                    assert_eq!(gain, reference[d.standing.index + 1].gain);
+                }
+                let leader = direct.ranking()[0].standing.index;
+                let should = leader != 6
+                    || direct.ranking().iter().skip(1).any(|r| {
+                        let g = reference[r.standing.index + 1].gain;
+                        g.percent + 2. * g.standard_error_pp >= 0.
+                    });
+                assert_eq!(direct.needs_refinement(), should);
+            }
+            let ties = [[ItemStats::default()]; 2];
+            let tied = equipped
+                .screen_gear(&ties, 1, gear)
+                .unwrap()
+                .verify_paired(cfg, 2.)
+                .unwrap();
+            assert!(tied.needs_refinement());
         }
     }
 

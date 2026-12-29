@@ -1,7 +1,7 @@
 //! Compare large lists without retaining the prepared rotation for each row.
 //! Each batch uses the same baseline, seed and group indices, so a change
 //! in the memory limit does not change the paired estimator.
-use super::{Error, Failure, Gain, Horizon};
+use super::{shortlist::Leader, Error, Failure, Gain, Horizon};
 use crate::fury::{
     priority::Branch,
     rotation::hybrid::{Candidate, SlayerTiming},
@@ -41,6 +41,29 @@ impl Comparison {
     /// The equipped actor is input zero. Results retain all original positions.
     /// No sorting or elimination is performed inside a batch.
     pub fn compare(&self, inputs: &[Candidate<'_>]) -> Result<Vec<Score>, Failure> {
+        self.batches(inputs, None)
+    }
+
+    /// The second reference must be chosen before the first draw. Retain
+    /// just one group of damages and reduce both sets of gains together.
+    pub(in crate::fury::rotation::hybrid) fn compare_to_pick(
+        &self,
+        inputs: &[Candidate<'_>],
+        slot: usize,
+    ) -> Result<(Vec<Score>, Vec<Gain>), Failure> {
+        if slot >= inputs.len() || inputs.len() - 1 > self.batch_size {
+            return Err(Error::Stats.into());
+        }
+        let mut pairs = Leader::new(slot, inputs.len());
+        let scores = self.batches(inputs, Some(&mut pairs))?;
+        Ok((scores, pairs.finish()?))
+    }
+
+    fn batches(
+        &self,
+        inputs: &[Candidate<'_>],
+        mut pairs: Option<&mut Leader>,
+    ) -> Result<Vec<Score>, Failure> {
         if inputs.is_empty()
             || self.batch_size == 0
             || self.workers == 0
@@ -68,7 +91,7 @@ impl Comparison {
                 self.seed,
                 &counts,
                 self.workers,
-                None,
+                pairs.take(),
             )?;
             let baseline = Score {
                 dps: result.estimates[0].dps,
