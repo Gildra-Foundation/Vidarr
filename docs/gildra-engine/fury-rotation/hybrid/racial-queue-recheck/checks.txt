@@ -1,0 +1,18 @@
+plate changed DPS 4 of 24 moved 0
+control changed DPS 4 of 98 moved 0
+deep_a changed DPS 4 of 24 moved 0
+deep_b changed DPS 4 of 24 moved 0
+summary.csv changed rows 1
+intervals.csv changed rows 12
+leader_match 4
+top5_purchase 4
+outside_contenders 0
+unresolved 0
+deep_unresolved 0
+both deep leaders match control 4
+plate_control 20 MAE 0.081982 max 0.267641 outside_95 4
+deep_a_b 20 MAE 0.033667 max 0.113376 outside_95 1
+plate wall 4.801646497 CPU 9.03102 RSS MiB 81.4609
+control wall 21.859773141 CPU 36.57354 RSS MiB 96.0703
+deep_a wall 14.798671989 CPU 32.47958 RSS MiB 82.6836
+deep_b wall 18.473410649 CPU 32.70368 RSS MiB 83.2617
