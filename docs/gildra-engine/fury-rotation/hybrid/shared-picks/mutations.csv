@@ -1,0 +1,16 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,4,
+other_build,fury/rotation/hybrid/gear/many.rs,if !same_build,if false,101,killed,4,fury::rotation::hybrid::gear::many::tests::reject_mixed_profiles_including_weapon_order_and_resolution
+other_weapon,fury/rotation/hybrid/gear/many.rs,row.weapons.map(hands) != base.weapons.map(hands),false,101,killed,4,fury::rotation::hybrid::gear::many::tests::reject_mixed_profiles_including_weapon_order_and_resolution
+other_target,fury/rotation/hybrid/gear/many.rs,target(row) != target(base),false,101,killed,4,fury::rotation::hybrid::gear::many::tests::reject_mixed_profiles_including_weapon_order_and_resolution
+other_race,fury/rotation/hybrid/gear/many.rs,row.race != base.race,false,101,killed,4,fury::rotation::hybrid::gear::many::tests::reject_mixed_profiles_including_weapon_order_and_resolution
+other_gear,fury/rotation/hybrid/gear/many.rs,local == 0 && id != 0,false,101,killed,4,fury::rotation::hybrid::gear::many::tests::reject_mixed_profiles_including_weapon_order_and_resolution
+merge_armor,fury/rotation/hybrid/gear/many.rs,"item.armor, item.bonus_armor","item.armor + item.bonus_armor, 0.",101,killed,4,fury::rotation::hybrid::gear::many::tests::equality_uses_exact_columns_and_caps_the_union_before_sampling
+round_strength,fury/rotation/hybrid/gear/many.rs,"item.strength, item.armor","item.strength.floor(), item.armor",101,killed,4,fury::rotation::hybrid::gear::many::tests::equality_uses_exact_columns_and_caps_the_union_before_sampling
+strict_limit,fury/rotation/hybrid/gear/many.rs,id > config.batch_size,id >= config.batch_size,101,killed,4,"fury::rotation::hybrid::gear::many::tests::both_branches_preserve_local_picks_and_independent_confirmation,fury::rotation::hybrid::gear::many::tests::equality_uses_exact_columns_and_caps_the_union_before_sampling"
+skip_self,fury/rotation/hybrid/gear/many.rs,"score.gain = paired[&(0, 0)];",,101,killed,4,fury::rotation::hybrid::gear::many::tests::both_branches_preserve_local_picks_and_independent_confirmation
+reverse_pairs,fury/rotation/hybrid/horizon/solve/shortlist.rs,"(self.damage[base], time), (self.damage[compared], time)","(self.damage[compared], time), (self.damage[base], time)",101,killed,4,fury::rotation::hybrid::gear::tests::direct_pairs_match_a_separate_run_with_the_frozen_pick_equipped
+global_reference,fury/rotation/hybrid/horizon/solve/shortlist.rs,self.damage[base],self.damage[0],101,killed,4,fury::rotation::hybrid::gear::tests::direct_pairs_match_a_separate_run_with_the_frozen_pick_equipped
+wrong_recheck,fury/rotation/hybrid/gear/many.rs,reserved: config.groups,reserved: 0,101,killed,4,fury::rotation::hybrid::gear::many::tests::both_branches_preserve_local_picks_and_independent_confirmation
+wrong_seed,fury/rotation/hybrid/gear/many.rs,origin: config.seed,origin: config.seed+1,101,killed,4,fury::rotation::hybrid::gear::many::tests::both_branches_preserve_local_picks_and_independent_confirmation
+restored,,,,0,clean,4,

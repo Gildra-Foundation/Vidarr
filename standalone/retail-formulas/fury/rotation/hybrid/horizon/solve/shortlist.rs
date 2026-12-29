@@ -7,18 +7,24 @@ use super::{super::Standing, markov, paired, Error, Failure, Forecast, Gain, Hor
 // when all counts match. A shared law can emit nonadjacent indices. Keep
 // one group in original order, never the full sample matrix.
 pub(super) struct Leader {
-    slot: usize,
     damage: Vec<f64>,
+    edges: Vec<(usize, usize)>,
     pairs: Vec<paired::Pairs>,
     used: usize,
 }
 
 impl Leader {
     pub(super) fn new(slot: usize, n: usize) -> Self {
+        Self::for_edges(n, (0..n).map(|i| (slot, i)).collect())
+    }
+
+    /// The caller validates both endpoints before submitting work. Each
+    /// direction has its own denominator and covariance accumulator.
+    pub(super) fn for_edges(n: usize, edges: Vec<(usize, usize)>) -> Self {
         Self {
-            slot,
             damage: vec![0.; n],
-            pairs: (0..n).map(|_| paired::Pairs::default()).collect(),
+            pairs: edges.iter().map(|_| paired::Pairs::default()).collect(),
+            edges,
             used: 0,
         }
     }
@@ -27,9 +33,8 @@ impl Leader {
         self.damage[index] = damage;
         self.used += 1;
         if self.used == self.damage.len() {
-            let base = self.damage[self.slot];
-            for (p, &d) in self.pairs.iter_mut().zip(&self.damage) {
-                p.add((base, time), (d, time));
+            for (p, &(base, compared)) in self.pairs.iter_mut().zip(&self.edges) {
+                p.add((self.damage[base], time), (self.damage[compared], time));
             }
             self.used = 0;
         }

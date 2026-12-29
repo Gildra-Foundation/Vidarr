@@ -6,6 +6,8 @@ use super::{
 };
 use crate::selection::{self, Choice};
 
+mod many;
+
 #[derive(Clone, Copy)]
 pub struct Equipment<'a> {
     pub items: &'a [ItemStats],
@@ -96,16 +98,21 @@ impl<'a> GearScreen<'a> {
         self.check(config, width, pick)
     }
 
+    fn finalists(self) -> Vec<(usize, Candidate<'a>)> {
+        let mut finalists = Vec::with_capacity(self.best.len() + 1);
+        finalists.push((0, self.equipped));
+        finalists.extend(self.best.into_iter().map(|r| (r.index + 1, r.value)));
+        finalists.sort_unstable_by_key(|r| r.0);
+        finalists
+    }
+
     fn check(
         self,
         config: Comparison,
         width: f64,
         pick: Option<usize>,
     ) -> Result<GearCheck<'a>, Failure> {
-        let mut finalists = Vec::with_capacity(self.best.len() + 1);
-        finalists.push((0, self.equipped));
-        finalists.extend(self.best.into_iter().map(|r| (r.index + 1, r.value)));
-        finalists.sort_unstable_by_key(|r| r.0);
+        let finalists = self.finalists();
         let ranking = evaluate(&finalists, config, width, pick)?;
         Ok(GearCheck {
             finalists,
@@ -119,6 +126,18 @@ impl<'a> GearScreen<'a> {
     }
 }
 
+fn pick_slot(
+    finalists: &[(usize, Candidate<'_>)],
+    pick: Option<usize>,
+) -> Result<Option<usize>, Error> {
+    pick.map(|id| {
+        finalists
+            .binary_search_by_key(&id, |x| x.0)
+            .map_err(|_| Error::Stats)
+    })
+    .transpose()
+}
+
 fn evaluate(
     finalists: &[(usize, Candidate<'_>)],
     config: Comparison,
@@ -126,21 +145,19 @@ fn evaluate(
     pick: Option<usize>,
 ) -> Result<Vec<GearRow>, Failure> {
     let inputs = finalists.iter().map(|r| r.1).collect::<Vec<_>>();
-    let slot = pick
-        .map(|id| {
-            finalists
-                .binary_search_by_key(&id, |x| x.0)
-                .map_err(|_| Error::Stats)
-        })
-        .transpose()?;
-    let mut ranked = config.rank_with_pick(&inputs, width, slot)?;
+    let slot = pick_slot(finalists, pick)?;
+    let ranked = config.rank_with_pick(&inputs, width, slot)?;
+    Ok(reindex(ranked, finalists))
+}
+
+fn reindex(mut ranked: Vec<GearRow>, finalists: &[(usize, Candidate<'_>)]) -> Vec<GearRow> {
     for row in &mut ranked {
         row.standing.index = finalists[row.standing.index].0;
         if let Some((id, _)) = &mut row.against_pick {
             *id = finalists[*id].0;
         }
     }
-    Ok(ranked)
+    ranked
 }
 
 impl Comparison {
@@ -163,6 +180,15 @@ impl Comparison {
         } else {
             (self.compare(inputs)?, Vec::new())
         };
+        Self::order_scores(&scores, &pairs, pick, width)
+    }
+
+    fn order_scores(
+        scores: &[Score],
+        pairs: &[Gain],
+        pick: Option<usize>,
+        width: f64,
+    ) -> Result<Vec<GearRow>, Failure> {
         let gains = scores[1..].iter().map(|row| row.gain).collect::<Vec<_>>();
         let standings = Horizon::standings(scores[0].dps, &gains, 1, width)?;
         Ok(standings
@@ -262,13 +288,13 @@ mod tests {
         },
     };
 
-    const HAND: Weapon = Weapon {
+    pub(super) const HAND: Weapon = Weapon {
         min: 300.,
         max: 420.,
         speed: 3.6,
         dps: 100.,
     };
-    fn base(build: &Fury) -> Candidate<'_> {
+    pub(super) fn base(build: &Fury) -> Candidate<'_> {
         Candidate {
             build,
             race: "pandaren",
@@ -279,7 +305,7 @@ mod tests {
             resolution: Grid::Exact.into(),
         }
     }
-    fn config(branch: Branch) -> Comparison {
+    pub(super) fn config(branch: Branch) -> Comparison {
         Comparison {
             branch,
             timing: SlayerTiming::M70,
@@ -290,7 +316,7 @@ mod tests {
             batch_size: 2,
         }
     }
-    fn gear(row: &[ItemStats; 1]) -> Result<Equipment<'_>, Failure> {
+    pub(super) fn gear(row: &[ItemStats; 1]) -> Result<Equipment<'_>, Failure> {
         Ok(Equipment {
             items: row,
             full_plate: true,

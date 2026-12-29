@@ -59,6 +59,22 @@ impl Comparison {
         Ok((scores, pairs.finish()?))
     }
 
+    /// All paired observations must come from the same group of the same
+    /// reduction. Never split the union into independent baseline batches.
+    pub(in crate::fury::rotation::hybrid) fn compare_edges(
+        &self,
+        inputs: &[Candidate<'_>],
+        edges: Vec<(usize, usize)>,
+    ) -> Result<(Vec<Score>, Vec<Gain>), Failure> {
+        let n = inputs.len();
+        if n == 0 || n - 1 > self.batch_size || edges.iter().any(|&(a, b)| a >= n || b >= n) {
+            return Err(Error::Stats.into());
+        }
+        let mut pairs = Leader::for_edges(n, edges);
+        let scores = self.batches(inputs, Some(&mut pairs))?;
+        Ok((scores, pairs.finish()?))
+    }
+
     fn batches(
         &self,
         inputs: &[Candidate<'_>],
