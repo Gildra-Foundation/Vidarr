@@ -1,0 +1,6 @@
+requests 84 unique 112019 ties 2291
+max relative priority error 3.7635658001235074e-16
+distinguishable from swapped second stat 2291
+ties in shortlists 4 affected requests 4 leading priority 2
+ordered pair counts [('CH', 1074), ('CM', 14), ('HC', 631), ('HM', 17), ('MC', 5), ('VC', 524), ('VH', 26)]
+realm kit head chest rank and occurrences [(('1151', 'eu90', '1860761620', '0', 5), 2), (('3693', 'eu81b', '1858216519', '1860555162', 1), 2)]
