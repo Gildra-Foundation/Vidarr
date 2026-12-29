@@ -2,7 +2,7 @@
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
-    collections::BTreeSet,
+    collections::{BTreeMap, BTreeSet},
     fs,
     path::{Path, PathBuf},
     process::Command,
@@ -22,7 +22,13 @@ impl Work {
         Self(path)
     }
 
-    fn run(&self, name: &str, profiles: &[PathBuf], workers: &str, ok: bool) -> PathBuf {
+    fn run(
+        &self,
+        name: &str,
+        profiles: &[PathBuf],
+        workers: &str,
+        failure: Option<&str>,
+    ) -> PathBuf {
         let out = self.0.join(name);
         let mut cmd = Command::new(env!("CARGO_BIN_EXE_retail-market"));
         cmd.args([
@@ -40,10 +46,16 @@ impl Work {
         let result = cmd.arg(MARKET).output().unwrap();
         assert_eq!(
             result.status.code(),
-            Some(if ok { 0 } else { 1 }),
+            Some(if failure.is_none() { 0 } else { 1 }),
             "{name} {result:?}"
         );
-        assert_eq!(out.exists(), ok, "{name}");
+        assert_eq!(out.exists(), failure.is_none(), "{name}");
+        if let Some(reason) = failure {
+            assert!(
+                String::from_utf8_lossy(&result.stderr).contains(reason),
+                "{name} {result:?}"
+            );
+        }
         out
     }
 }
@@ -74,31 +86,64 @@ fn expect_stats(actor: &Value, stats: &[Value]) {
 fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
     let root = Work::new("matrix");
     let cases = fs::read_to_string(base().with_file_name("cases.csv")).unwrap();
-    let rows = cases
+    let mut rows = cases
         .lines()
         .skip(1)
-        .map(|row| row.split(',').collect::<Vec<_>>())
+        .map(|row| row.split(',').map(str::to_owned).collect::<Vec<_>>())
         .collect::<Vec<_>>();
-    let files = rows
+    assert_eq!(rows.len(), 16);
+    let mut files = rows
         .iter()
-        .map(|r| base().with_file_name(r[0]))
+        .map(|r| base().with_file_name(&r[0]))
         .collect::<Vec<_>>();
+    // Change only name and race in a complete independent source. Keep
+    // both factions on identical gear and talents to isolate their effects.
+    for level in ["81", "90"] {
+        for (race, id, source) in [
+            ("draenei", 11, "human"),
+            ("dracthyr_horde", 16, "tauren"),
+            ("dracthyr_alliance", 17, "tauren"),
+            ("pandaren_alliance", 25, "pandaren"),
+            ("pandaren_horde", 26, "pandaren"),
+            ("kul_tiran", 32, "highmountain_tauren"),
+        ] {
+            assert_eq!(retail_formulas::fury::profile::race_id(race), Some(id));
+            let mut row = rows
+                .iter()
+                .find(|r| r[1] == source && r[2] == level)
+                .unwrap()
+                .clone();
+            let original = fs::read_to_string(base().with_file_name(&row[0])).unwrap();
+            let generated = original
+                .replace(&format!("-{source}\""), &format!("-{race}\""))
+                .replace(&format!("race={source}\n"), &format!("race={race}\n"));
+            row[0] = row[0].replace(source, race);
+            row[1] = race.to_owned();
+            row[5] = format!("{:x}", Sha256::digest(generated.as_bytes()));
+            let file = root.0.join(&row[0]);
+            fs::write(&file, generated).unwrap();
+            files.push(file);
+            rows.push(row);
+        }
+    }
     let kits: Value = serde_json::from_str(KITS).unwrap();
-    let out = root.run("result", &files, "8", true);
+    let out = root.run("result", &files, "8", None);
     let summary = read(&out, "complete.json");
-    assert_eq!(summary["jobs"].as_array().unwrap().len(), 16);
+    assert_eq!(summary["jobs"].as_array().unwrap().len(), 28);
     assert_eq!(summary["scope"], "fury_plain_head_chest");
     assert_eq!(summary["complete_market"], false);
     let allocation = read(&out, "resources.json");
     assert_eq!(allocation["preparations"], 1);
-    assert_eq!(allocation["wearer_views"], 16);
-    let mut identities = BTreeSet::new();
+    assert_eq!(allocation["wearer_views"], 28);
+    let mut identities = BTreeMap::new();
     for (i, r) in rows.iter().enumerate() {
         let dir = out.join(i.to_string());
         let a = read(&dir, "actor.json");
-        let kit = &kits[r[3]];
+        let kit = &kits[r[3].as_str()];
         let level = r[2].parse::<u8>().unwrap();
-        assert!(identities.insert((r[1], level)));
+        assert!(identities
+            .insert((r[1].as_str(), level), dir.clone())
+            .is_none());
         assert_eq!(a["profile_sha256"], r[5]);
         assert_eq!(
             format!("{:x}", Sha256::digest(fs::read(&files[i]).unwrap())),
@@ -151,8 +196,19 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
             .collect::<BTreeSet<_>>();
         assert_eq!(frozen, ranked);
     }
+    for level in [81, 90] {
+        let scores = |race| read(&identities[&(race, level)], "checked.json");
+        // On this budget no faction-locked lot can be purchased. Identical
+        // passive effects must give identical paired rankings on equal input.
+        assert_eq!(scores("dracthyr_alliance"), scores("dracthyr_horde"));
+        assert_eq!(scores("pandaren_alliance"), scores("pandaren"));
+        assert_eq!(scores("pandaren_horde"), scores("pandaren"));
+        assert_eq!(scores("kul_tiran"), scores("highmountain_tauren"));
+        assert_ne!(scores("draenei"), scores("human"));
+        assert_ne!(scores("dracthyr_horde"), scores("tauren"));
+    }
     for wearer in retail_market::catalog::Wearer::SUPPORTED {
-        assert!(identities.contains(&(wearer.race(), wearer.level())));
+        assert!(identities.contains_key(&(wearer.race(), wearer.level())));
     }
 }
 
@@ -173,7 +229,7 @@ fn optional_slots_and_swapped_hands_are_derived_from_the_remaining_receipts() {
         text.push_str(&format!("{k}={v}\n"));
     }
     fs::write(&file, text).unwrap();
-    let out = root.run("run", &[base(), file], "4", true);
+    let out = root.run("run", &[base(), file], "4", None);
     let a = read(&out, "0/actor.json");
     let b = read(&out, "1/actor.json");
     assert_eq!(read(&out, "resources.json")["wearer_views"], 1);
@@ -206,8 +262,8 @@ fn controls_and_independent_blood_elves_share_only_the_catalog_across_worker_cou
         PathBuf::from(PINNED),
         base().with_file_name("Independent-81-blood_elf.simc"),
     ];
-    let a = root.run("single", &profiles, "1", true);
-    let b = root.run("many", &profiles, "8", true);
+    let a = root.run("single", &profiles, "1", None);
+    let b = root.run("many", &profiles, "8", None);
     let summary = read(&a, "complete.json");
     assert_eq!(summary["scope"], "fury_plain_head_chest");
     assert_eq!(summary, read(&b, "complete.json"));
@@ -246,6 +302,11 @@ fn incomplete_or_unverified_gear_rejects_the_whole_batch_before_output() {
             &row("finger2=").replace("finger2=", "finger1="),
         ),
         s.replace("race=human", "race=orc"),
+        s.replace("race=human", "race=dracthyr"),
+        s.replace("race=human", "race=pandaren_neutral"),
+        s.replace("race=human", "race=lightforged_draenei"),
+        s.replace("race=human", "race=kul_tiran")
+            .replace("level=81", "level=80"),
         s.replace("level=81", "level=82"),
         s.replace("Independent-81-human", "Fury81"),
         fs::read_to_string(PINNED)
@@ -258,6 +319,42 @@ fn incomplete_or_unverified_gear_rejects_the_whole_batch_before_output() {
         let file = root.0.join(format!("{i}.simc"));
         assert_ne!(case, s);
         fs::write(&file, case).unwrap();
-        root.run(&format!("reject{i}"), &[base(), file], "2", false);
+        root.run(&format!("reject{i}"), &[base(), file], "2", Some("Error:"));
+    }
+
+    // Real faction-locked chest lots have no supported stat conversion.
+    // Only the matching faction may reach conversion. Opposite and
+    // unspecified factions must stop at the racial mask first.
+    for (lot, permitted, forbidden) in [
+        (
+            "us-20261225-0018/1151/1860690583",
+            "dracthyr_alliance",
+            "dracthyr_horde",
+        ),
+        (
+            "eu-20261224/1403/1288355815",
+            "pandaren_horde",
+            "pandaren_alliance",
+        ),
+    ] {
+        for (race, reason) in [
+            (permitted, "stat_conversion"),
+            (forbidden, "race"),
+            ("pandaren", "race"),
+        ] {
+            let file = root.0.join(format!("{race}.simc"));
+            fs::write(
+                &file,
+                s.replace("race=human", &format!("race={race}"))
+                    .replace(row("chest="), &format!("chest=variant/{lot}")),
+            )
+            .unwrap();
+            root.run(
+                "restricted",
+                &[base(), file],
+                "2",
+                Some(&format!("profile 1 chest {lot}: {reason}")),
+            );
+        }
     }
 }

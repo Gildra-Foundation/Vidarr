@@ -1,0 +1,10 @@
+test_dropped_candidate (__main__.Audit.test_dropped_candidate) ... ok
+test_equal_factions_require_equal_priorities (__main__.Audit.test_equal_factions_require_equal_priorities) ... ok
+test_faction_swap_on_both_paths (__main__.Audit.test_faction_swap_on_both_paths) ... ok
+test_original (__main__.Audit.test_original) ... ok
+test_repeat_is_required (__main__.Audit.test_repeat_is_required) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.496s
+
+OK

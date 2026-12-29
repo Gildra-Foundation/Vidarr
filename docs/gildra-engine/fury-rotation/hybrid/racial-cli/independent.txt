@@ -1,0 +1,7 @@
+running 4 tests
+test all_races_and_levels_keep_their_own_slots_weapons_and_predictions ... ok
+test controls_and_independent_blood_elves_share_only_the_catalog_across_worker_counts ... ok
+test incomplete_or_unverified_gear_rejects_the_whole_batch_before_output ... ok
+test optional_slots_and_swapped_hands_are_derived_from_the_remaining_receipts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.46s
