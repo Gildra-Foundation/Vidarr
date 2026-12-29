@@ -1,0 +1,11 @@
+pinned n 42 wall 104.460 CPU 135.121 peak_MiB 129.551
+pinned same 42 refined 0 unresolved 0 stage_changes 0
+pinned-control n 3 wall 56.489 CPU 123.593 peak_MiB 65.363
+pinned full 79 outside 61 top5 3 wins 3 purchases 15 mae_pp 0.057822 max_pp 0.091736
+equipped n 42 wall 329.122 CPU 483.956 peak_MiB 112.164
+equipped same 42 refined 21 unresolved 6 stage_changes 0
+equipped-control n 3 wall 24.194 CPU 84.149 peak_MiB 73.609
+equipped full 54 outside 36 top5 3 wins 3 purchases 15 mae_pp 0.030663 max_pp 0.084471
+Elkardia changed 48 of 253 max_dps 0.078478 max_pp 0.000969
+MID1 changed 11 of 243 max_dps 0.039625 max_pp 6.5e-05
+MID2 changed 2 of 267 max_dps 0.000698 max_pp 1e-06

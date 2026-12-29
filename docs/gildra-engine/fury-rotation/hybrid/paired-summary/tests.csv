@@ -1,0 +1,48 @@
+crate,suite,passed,failed,ignored,measured,filtered
+retail-formulas,unittests lib.rs,526,0,0,0,0
+retail-formulas,tests/analytical_boundary.rs,1,0,0,0,0
+retail-formulas,tests/apl.rs,4,0,0,0,0
+retail-formulas,tests/effects.rs,18,0,0,0,0
+retail-formulas,tests/equipped.rs,1,0,0,0,0
+retail-formulas,tests/fury_analytical.rs,5,0,0,0,0
+retail-formulas,tests/fury_auto_attacks.rs,7,0,0,0,0
+retail-formulas,tests/fury_avatar_storm.rs,14,0,0,0,0
+retail-formulas,tests/fury_capacitance.rs,2,0,0,0,0
+retail-formulas,tests/fury_dominance.rs,7,0,0,0,0
+retail-formulas,tests/fury_elkardia.rs,2,0,0,0,0
+retail-formulas,tests/fury_execute.rs,13,0,0,0,0
+retail-formulas,tests/fury_haste_mid.rs,1,0,0,0,0
+retail-formulas,tests/fury_path_scores.rs,2,0,0,0,0
+retail-formulas,tests/fury_paths.rs,2,0,0,0,0
+retail-formulas,tests/fury_priority.rs,5,0,0,0,0
+retail-formulas,tests/fury_profile.rs,2,0,0,0,0
+retail-formulas,tests/fury_profile_plate.rs,1,0,0,0,0
+retail-formulas,tests/fury_rampage.rs,6,0,0,0,0
+retail-formulas,tests/fury_rank_paths.rs,2,0,0,0,0
+retail-formulas,tests/fury_rotation.rs,45,0,0,0,0
+retail-formulas,tests/fury_slayer_static.rs,1,0,0,0,0
+retail-formulas,tests/fury_storm_surge.rs,3,0,0,0,0
+retail-formulas,tests/fury_sudden_death.rs,5,0,0,0,0
+retail-formulas,tests/fury_sustain.rs,2,0,0,0,0
+retail-formulas,tests/fury_thane_damage.rs,8,0,0,0,0
+retail-formulas,tests/fury_thunder.rs,12,0,0,0,0
+retail-formulas,tests/fury_variable_preflight.rs,3,0,0,0,0
+retail-formulas,tests/fury_whirlwind.rs,6,0,0,0,0
+retail-formulas,tests/grants.rs,1,0,0,0,0
+retail-formulas,tests/loadouts.rs,6,0,0,0,0
+retail-formulas,tests/profiles.rs,2,0,0,0,0
+retail-formulas,tests/ratings.rs,2,0,0,0,0
+retail-formulas,tests/request_budget.rs,4,0,0,0,0
+retail-formulas,tests/roster.rs,1,0,0,0,0
+retail-formulas,tests/spec_ratings.rs,1,0,0,0,0
+retail-formulas,tests/stock.rs,4,0,0,0,0
+retail-formulas,Doc-tests retail_formulas,0,0,0,0,0
+retail-market,unittests src/lib.rs,51,0,1,0,0
+retail-market,unittests src/main.rs,0,0,0,0,0
+retail-market,tests/equipment.rs,2,0,0,0,0
+retail-market,tests/market.rs,3,0,0,0,0
+retail-market,tests/market_batch.rs,5,0,0,0,0
+retail-market,tests/party.rs,3,0,0,0,0
+retail-market,tests/reuse.rs,2,0,0,0,0
+retail-market,Doc-tests retail_market,0,0,0,0,0
+census,unittests src/lib.rs,1,0,0,0,51

@@ -1,0 +1,8 @@
+pinned batch 1 wall 25.308 [25.308,25.308] CPU 131.843 max_MiB 119.293
+pinned short 3 wall 5.124 [4.731,5.574] CPU 25.804 max_MiB 64.215
+pinned control 1 wall 21.982 [21.982,21.982] CPU 114.010 max_MiB 64.129
+speedup 4.29
+equipped batch 1 wall 87.972 [87.972,87.972] CPU 477.932 max_MiB 92.523
+equipped short 3 wall 4.931 [4.928,5.181] CPU 25.415 max_MiB 77.719
+equipped control 1 wall 14.947 [14.947,14.947] CPU 75.858 max_MiB 79.262
+speedup 3.031

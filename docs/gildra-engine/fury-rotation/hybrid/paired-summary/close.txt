@@ -1,0 +1,4 @@
+plate wall 22.482 CPU 96.02 RSS_MiB 92.191
+control wall 84.029 CPU 358.168 RSS_MiB 91.301
+5 realm 127 old 0 2 new 0 0 close 1 purchase 2 [1860011111, 0] price 321500 gain_pp -0.01805 se_pp 0.007194 second 2 outside 0 top5 True
+14 realm 11 old 3 3 new 3 3 close 0 purchase 3 [1858476012, 0] price 259900 gain_pp 0.068628 se_pp 0.007736 second 0 outside 1 top5 True
