@@ -1,0 +1,6 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,2,
+rotation_cap,fury/rotation.rs,"self.rage_rules_for(race, recklessness)?",self.rage_rules(recklessness)?,101,killed,2,fury::rotation::hybrid::gnome::same_speed_never_collapses_rage_limits
+sustain_cap,fury/sustain.rs,"self.rage_rules_for(race, false)?",self.rage_rules(false)?,101,killed,2,fury::rotation::hybrid::gnome::clipped_weapon_grants_use_the_same_racial_cap
+same_haste_key,fury/rotation/hybrid/reuse.rs,"race: build.race_id(race)?,","race: if race == ""gnome"" { 9 } else { build.race_id(race)? },",101,killed,2,fury::rotation::hybrid::gnome::same_speed_never_collapses_rage_limits
+restored,,,,0,clean,2,

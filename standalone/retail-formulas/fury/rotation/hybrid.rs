@@ -972,6 +972,9 @@ impl Fury {
 }
 
 #[cfg(test)]
+mod gnome;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 

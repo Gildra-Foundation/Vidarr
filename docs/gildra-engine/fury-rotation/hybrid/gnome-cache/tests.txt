@@ -1,0 +1,5 @@
+running 2 tests
+test fury::rotation::hybrid::gnome::clipped_weapon_grants_use_the_same_racial_cap ... ok
+test fury::rotation::hybrid::gnome::same_speed_never_collapses_rage_limits ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured

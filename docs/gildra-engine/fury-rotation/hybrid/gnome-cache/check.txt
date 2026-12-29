@@ -1,0 +1,8 @@
+Elkardia Thane 2048 +0.1198% SE 0.0735 pp
+Elkardia Slayer 2048 +0.3508% SE 0.0486 pp
+Mid1 Slayer 2048 -0.0334% SE 0.0423 pp
+Mid1 Thane 2048 +0.0333% SE 0.0206 pp
+Mid2 Slayer 2048 +0.0375% SE 0.0449 pp
+Mid2 Thane 2048 +0.0364% SE 0.0224 pp
+1 wall 3.945 [3.496, 4.549] s, CPU 1.597 s, peak RSS 16.93 MiB
+2 wall 2.885 [2.824, 2.888] s, CPU 1.616 s, peak RSS 16.93 MiB
