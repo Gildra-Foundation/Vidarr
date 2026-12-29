@@ -1,0 +1,8 @@
+full and retained rows 72 60
+final vector-groups 3456 1152
+all vector-groups 4080 1776
+workers mode median wall, min, max, CPU seconds, max RSS MiB
+1 all 2.6839 2.5949 2.7797 1.7470 16.9414
+1 focus 1.5284 1.4930 3.0393 0.9263 16.9062
+3 all 2.0216 1.9198 3.0581 1.7756 18.6328
+3 focus 1.7768 1.3734 1.8332 0.9246 17.4492

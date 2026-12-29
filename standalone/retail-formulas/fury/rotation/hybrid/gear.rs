@@ -53,6 +53,9 @@ pub struct GearCheck<'a> {
     origin: u64,
     pilot: usize,
     reserved: usize,
+    // Set only between focus_final and the aligned pass. Even when every
+    // finalist survives, the reserved final depth cannot change.
+    focused: Option<std::num::NonZeroUsize>,
 }
 
 impl<'a> Candidate<'a> {
@@ -147,6 +150,7 @@ impl<'a> GearScreen<'a> {
             origin: config.seed,
             pilot: config.groups,
             reserved: config.groups,
+            focused: None,
         })
     }
 }
@@ -254,6 +258,8 @@ impl Comparison {
 }
 
 impl GearCheck<'_> {
+    /// The complete observations from the last evaluated round. A pending
+    /// focus changes only the inputs to the next round.
     pub fn ranking(&self) -> &[GearRow] {
         &self.ranking
     }
@@ -331,7 +337,7 @@ impl GearCheck<'_> {
     }
 
     fn next_round(&self, groups: usize, workers: usize) -> Result<(Comparison, usize), Failure> {
-        if workers == 0 || groups <= self.groups() {
+        if self.focused.is_some() || workers == 0 || groups <= self.groups() {
             return Err(Error::Stats.into());
         }
         let seed =

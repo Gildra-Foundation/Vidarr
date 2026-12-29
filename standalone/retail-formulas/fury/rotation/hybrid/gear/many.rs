@@ -94,8 +94,14 @@ impl<'a> GearScreen<'a> {
 }
 
 impl<'a> GearCheck<'a> {
-    /// Plan only pending confirmations, including every original finalist
-    /// regardless of rank. The keys have the same scope as GearScreen's.
+    /// Original local IDs of the candidates to carry forward, including
+    /// equipped. After focus_final this can be shorter than ranking().
+    pub fn finalist_indices(&self) -> impl ExactSizeIterator<Item = usize> + '_ {
+        self.finalists.iter().map(|row| row.0)
+    }
+
+    /// Partition pending confirmations using exactly the retained candidates.
+    /// The keys have the same scope as GearScreen's.
     pub fn plate_keys(&self) -> Result<Vec<[u64; 7]>, Failure> {
         let (base, rows) = self.finalists.split_first().ok_or(Error::Stats)?;
         plate_keys(base.1, rows.iter().map(|r| r.1))
@@ -125,7 +131,8 @@ impl<'a> GearCheck<'a> {
     ) -> Result<(Vec<Self>, usize, usize), Failure> {
         let first = &checks.first().ok_or(Error::Stats)?.0;
         if checks.iter().any(|(c, groups)| {
-            *groups <= c.groups()
+            c.focused.is_some()
+                || *groups <= c.groups()
                 || !c.compatible(first)
                 || c.reserved != first.reserved
                 || c.config.seed != first.config.seed
@@ -161,6 +168,51 @@ impl<'a> GearCheck<'a> {
             && self.config.batch_size == first.config.batch_size
     }
 
+    // n is validated by Plan or aligned_round before any multiplication.
+    fn refined_at(&self, n: usize) -> bool {
+        (self.groups() == 2 * n || self.groups() == 4 * n)
+            && self.reserved == n + self.groups()
+            && Some(self.seed()) == super::Stream::following_seed(self.origin, n, self.groups())
+    }
+
+    /// Optional final-pass elimination, once the caller has persisted the
+    /// full paired refinement. Keep equipped, the original formula reference,
+    /// the current leader and all challengers within the paired threshold.
+    /// Persist finalist_indices() before confirm_aligned. The previous
+    /// ranking remains intact, including every reason for elimination.
+    pub fn focus_final(mut self, plan: crate::selection::rounds::Plan) -> Result<Self, Failure> {
+        let n = plan.initial();
+        let groups = plan.final_groups().ok_or(Error::Stats)?;
+        self.aligned_round(n, groups, self.config.workers)?;
+        if self.focused.is_some() || !self.refined_at(n) {
+            return Err(Error::Stats.into());
+        }
+        let pick = self.pick.ok_or(Error::Stats)?;
+        let (first, rest) = self.ranking.split_first().ok_or(Error::Stats)?;
+        let leader = first.standing.index;
+        let mut close = Vec::with_capacity(rest.len());
+        for row in rest {
+            let gap = row.against_leader.ok_or(Error::Stats)?;
+            if gap.leader != leader {
+                return Err(Error::Stats.into());
+            }
+            if plan
+                .keep_for_final(-gap.delta_dps, gap.standard_error)
+                .map_err(|_| Error::Stats)?
+            {
+                close.push(row.standing.index);
+            }
+        }
+        // A mandatory anchor is not by itself a reason to run another pass.
+        if close.is_empty() {
+            return Err(Error::Stats.into());
+        }
+        self.finalists
+            .retain(|&(id, _)| id == 0 || id == pick || id == leader || close.contains(&id));
+        self.focused = std::num::NonZeroUsize::new(groups);
+        Ok(self)
+    }
+
     /// Final pass after a pilot of n groups and a confirmation of 2n or
     /// 4n groups. Every list starts at 5n even when evaluated on its own.
     /// The unused suffix of a shorter confirmation is never sampled here.
@@ -176,10 +228,8 @@ impl<'a> GearCheck<'a> {
         let round = first.aligned_round(initial_groups, groups, workers)?;
         if checks.iter().any(|c| {
             !c.compatible(first)
-                || c.groups() != 2 * initial_groups && c.groups() != 4 * initial_groups
-                || c.reserved != initial_groups + c.groups()
-                || Some(c.seed())
-                    != super::Stream::following_seed(c.origin, initial_groups, c.groups())
+                || !c.refined_at(initial_groups)
+                || c.focused.is_some_and(|depth| depth.get() != groups)
         }) {
             return Err(Error::Stats.into());
         }
@@ -337,12 +387,15 @@ impl Round {
                 origin,
                 pilot,
                 reserved: prior.checked_add(groups).ok_or(Error::Overflow)?,
+                focused: None,
             });
         }
         Ok((checks, inputs.len(), work))
     }
 }
 
+#[cfg(test)]
+mod focus;
 #[cfg(test)]
 mod tests {
     use super::super::{
@@ -352,7 +405,7 @@ mod tests {
     use super::*;
     use crate::fury::{priority::Branch, rotation::Grid, Fury};
 
-    fn build(hero: u32) -> Fury {
+    pub(super) fn build(hero: u32) -> Fury {
         Fury::new(&[(112261, 1), (112265, 1), (112277, 1), (hero, 1)]).unwrap()
     }
 
@@ -391,14 +444,14 @@ mod tests {
         }
     }
 
-    fn item(strength: f64) -> [ItemStats; 1] {
+    pub(super) fn item(strength: f64) -> [ItemStats; 1] {
         [ItemStats {
             strength,
             ..Default::default()
         }]
     }
 
-    fn copy_check<'a>(c: &GearCheck<'a>) -> GearCheck<'a> {
+    pub(super) fn copy_check<'a>(c: &GearCheck<'a>) -> GearCheck<'a> {
         GearCheck {
             finalists: c.finalists.clone(),
             config: c.config,
@@ -408,6 +461,7 @@ mod tests {
             origin: c.origin,
             pilot: c.pilot,
             reserved: c.reserved,
+            focused: c.focused,
         }
     }
 
