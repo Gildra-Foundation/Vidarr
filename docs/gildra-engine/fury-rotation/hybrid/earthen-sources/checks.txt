@@ -1,0 +1,14 @@
+verified slots 144
+verified distinct item IDs 98
+static projections 45
+boundary projections 720
+detected armor * D("1.10") + bonus -> (armor + bonus) * D("1.10") ruby column 4
+detected armor * D("1.10") + bonus -> armor + bonus ruby column 4
+detected plates * plates -> plates ruby column 4
+detected armored * D("0.10") -> int(armored * D("0.10")) ruby column 5
+detected RATINGS.index(stat) -> (RATINGS.index(stat) + 1) % 4 ruby column 0
+detected level["mineral"] -> round(D(level["raw"])) ruby column 0
+detected if stat in RATINGS: -> if stat in RATINGS or stat == "stamina":         stat = "crit" if stat=="stamina" else stat amber column 0
+detected return curve[-1][1] -> return value ruby column 7
+detected return y + (value - x) * (limit - y) / (end - x) -> return value ruby column 7
+restored 720
