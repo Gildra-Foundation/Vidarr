@@ -1,0 +1,12 @@
+REJECTED race
+REJECTED level
+REJECTED reuse_seed
+REJECTED priority
+REJECTED price
+REJECTED missing
+REJECTED profile
+REJECTED frozen
+REJECTED views
+REJECTED memory
+REJECTED leader
+REJECTED gain
