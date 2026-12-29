@@ -39,7 +39,29 @@ fn vector(base: Candidate<'_>, row: Candidate<'_>) -> Result<[u64; 7], Failure> 
     Ok([item.strength, item.armor, item.bonus_armor, c, h, m, v].map(f64::to_bits))
 }
 
+fn plate_keys<'a>(
+    base: Candidate<'a>,
+    rows: impl Iterator<Item = Candidate<'a>>,
+) -> Result<Vec<[u64; 7]>, Failure> {
+    let equipped = vector(base, base)?;
+    let mut keys = Vec::new();
+    for row in rows {
+        let key = vector(base, row)?;
+        if key != equipped {
+            keys.push(key);
+        }
+    }
+    Ok(keys)
+}
+
 impl<'a> GearScreen<'a> {
+    /// Exact alternatives for partitioning lists of the same actor only.
+    /// The common baseline costs one evaluation per batch. A purchase
+    /// matching it still keeps its original ID during verification.
+    pub fn plate_keys(&self) -> Result<Vec<[u64; 7]>, Failure> {
+        plate_keys(self.equipped, self.best.iter().map(|r| r.value))
+    }
+
     /// Verify several frozen plate shortlists in a single reduction. Each
     /// candidate must have one aggregate stat row and the same actor, weapons
     /// and target. The caller must persist each list before this call.
@@ -68,6 +90,13 @@ impl<'a> GearScreen<'a> {
 }
 
 impl<'a> GearCheck<'a> {
+    /// Plan only pending confirmations, including every original finalist
+    /// regardless of rank. The keys have the same scope as GearScreen's.
+    pub fn plate_keys(&self) -> Result<Vec<[u64; 7]>, Failure> {
+        let (base, rows) = self.finalists.split_first().ok_or(Error::Stats)?;
+        plate_keys(base.1, rows.iter().map(|r| r.1))
+    }
+
     /// Confirm persisted shortlists with one fresh, larger group range.
     /// The original leaders (including no leader) and local IDs stay fixed.
     /// Only the previous worker grants may differ between the comparisons.
@@ -460,7 +489,20 @@ mod tests {
             batch_size: 7,
             ..config(Branch::Thane)
         };
-        assert_eq!(GearScreen::verify_many(make(), cfg, 2.).unwrap().1, 8);
+        let planned = make()
+            .iter()
+            .map(|s| s.plate_keys().unwrap())
+            .collect::<Vec<_>>();
+        let (checks, n) = GearScreen::verify_many(make(), cfg, 2.).unwrap();
+        assert_eq!(n, 8);
+        let all: BTreeSet<_> = planned.iter().flatten().copied().collect();
+        assert_eq!(all.len() + 1, n);
+        for (mut keys, c) in planned.into_iter().zip(checks) {
+            let mut verified = c.plate_keys().unwrap();
+            keys.sort_unstable();
+            verified.sort_unstable();
+            assert_eq!(verified, keys);
+        }
         let short = Comparison {
             batch_size: 6,
             ..cfg
@@ -468,6 +510,7 @@ mod tests {
         assert!(GearScreen::verify_many(make(), short, 2.).is_err());
         let duplicates = [item(35.); 3];
         let local = actor.screen_gear(&duplicates, 1, gear).unwrap();
+        assert!(local.plate_keys().unwrap().is_empty());
         assert!(GearScreen::verify_many(vec![local], config(Branch::Thane), 2.).is_err());
         assert!(GearScreen::verify_many(Vec::new(), cfg, 2.).is_err());
         for width in [-1., f64::NAN] {

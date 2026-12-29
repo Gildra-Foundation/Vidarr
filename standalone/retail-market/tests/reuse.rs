@@ -69,20 +69,12 @@ fn shared_checks_preserve_every_local_decision_and_grant() {
         let resources = run(&out, &jobs, "8", memory);
         let complete = read(&out, "complete.json");
         let batches = resources["verification_batches"].as_array().unwrap();
-        assert_eq!(batches.len(), 6);
-        for (i, batch) in batches.iter().enumerate() {
-            let actor = i % 3;
-            let ids: Vec<_> = if i < 3 {
-                (0..6).map(|j| 3 * j + actor).collect()
-            } else {
-                vec![18 + actor, 21 + actor]
-            };
+        assert_eq!(batches.len(), 3);
+        for (actor, batch) in batches.iter().enumerate() {
+            let ids: Vec<_> = (0..8).map(|j| 3 * j + actor).collect();
             assert_eq!(batch["jobs"], json!(ids));
-            assert_eq!(batch["before"], if i < 3 { 26 } else { 12 });
-            assert_eq!(
-                batch["candidates"],
-                if i < 3 { [11, 10, 10][actor] } else { 6 }
-            );
+            assert_eq!(batch["before"], 38);
+            assert_eq!(batch["candidates"], [11, 10, 10][actor]);
             let cost = ids
                 .iter()
                 .map(|&id| resources["request_bytes"][id].as_u64().unwrap())
@@ -103,15 +95,14 @@ fn shared_checks_preserve_every_local_decision_and_grant() {
         }
         let summaries = complete["jobs"].as_array().unwrap();
         assert_eq!(summaries.len(), 24);
-        // Pending rows from nonconsecutive requests (including rows
-        // across the six-list boundary) must share only within an actor.
+        // All pending lists here fit one block per actor, including gaps.
         let mut expected = Vec::new();
         for actor in 0..3 {
             let jobs: Vec<_> = (actor..summaries.len())
                 .step_by(3)
                 .filter(|&j| summaries[j]["stage"] == "refined")
                 .collect();
-            expected.extend(jobs.chunks(6).map(|p| p.to_vec()));
+            expected.extend(jobs.chunks(32).map(|p| p.to_vec()));
         }
         expected.sort_by_key(|jobs| jobs[0]);
         let confirmations = resources["refinement_batches"].as_array().unwrap();
@@ -153,5 +144,30 @@ fn shared_checks_preserve_every_local_decision_and_grant() {
                 }
             }
         }
+    }
+}
+
+#[test]
+fn identical_lists_still_respect_the_metadata_limit() {
+    let work = Scratch(std::env::temp_dir().join(format!("fury-block-{}", std::process::id())));
+    fs::create_dir(&work.0).unwrap();
+    let out = work.0.join("batch");
+    let resources = run(&out, &[US; 33], "2", "160");
+    let batches = resources["verification_batches"].as_array().unwrap();
+    assert_eq!(batches.len(), 6);
+    for (i, batch) in batches.iter().enumerate() {
+        let actor = i % 3;
+        let ids = if i < 3 {
+            (0..32).map(|j| actor + j * 3).collect::<Vec<_>>()
+        } else {
+            vec![96 + actor]
+        };
+        assert_eq!(batch["jobs"], json!(ids));
+        assert_eq!(batch["before"], ids.len() * 6);
+        assert_eq!(batch["candidates"], 6);
+        assert_eq!(
+            read(&out.join(ids[0].to_string()), "checked.json"),
+            read(&out.join(actor.to_string()), "checked.json")
+        );
     }
 }

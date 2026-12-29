@@ -6,7 +6,7 @@ use retail_formulas::{
         profile::StaticProfile,
         rotation::hybrid::{Comparison, GearCheck, GearRow, GearScreen, SlayerTiming},
     },
-    selection::requests,
+    selection::{partition, requests},
 };
 use retail_market::{
     catalog::{Catalog, Wearer},
@@ -296,7 +296,7 @@ impl Shared<'_> {
             seed: self.seed,
             groups: self.groups,
             workers,
-            batch_size: 32,
+            batch_size: ALTERNATIVES,
         };
         // Full controls never outlive their private memory reservation.
         if self.mode != Mode::Plate {
@@ -361,9 +361,8 @@ fn checked<'a>(m: &'a Market<'a>, check: GearCheck<'a>, path: &Path) -> Result<O
     }
 }
 
-// A shortlist holds up to five purchases. Six lists plus equipped always
-// fit the existing 32-alternative solver batch, even with no overlap.
-const SCREENS: usize = 6;
+// Count exact alternatives. Every partition pays once for equipped.
+const ALTERNATIVES: usize = 32;
 
 #[derive(Clone, Copy)]
 enum Round {
@@ -472,28 +471,44 @@ impl Queue<'_> {
             resident,
             out,
         } = *self;
-        // At most one open group per actor. On the second pass, compact only
-        // pending checks so gaps and earlier block boundaries cost no extra solve.
-        let mut batches: Vec<Batch<'a>> = Vec::new();
-        let mut charges: Vec<usize> = Vec::new();
-        let mut open = vec![None::<usize>; profiles];
-        for (i, result) in outcomes.iter_mut().enumerate() {
-            if matches!(round, Round::Refine(_)) && matches!(result, Outcome::Done(_)) {
-                continue;
+        // Independent plans per actor. Rebuild on the sparse set of pending
+        // checks so an earlier boundary cannot force duplicate confirmations.
+        let mut batches = Vec::new();
+        for actor in 0..profiles {
+            let mut ids = Vec::new();
+            let mut keys = Vec::new();
+            for i in (actor..outcomes.len()).step_by(profiles) {
+                let alternatives = match (round, &outcomes[i]) {
+                    (Round::Check, Outcome::Frozen(_, screen, _)) => screen.plate_keys(),
+                    (Round::Refine(_), Outcome::Pending(_, check)) => check.plate_keys(),
+                    (Round::Refine(_), Outcome::Done(_)) => continue,
+                    _ => return Err(Error::other("unexpected shortlist stage")),
+                };
+                keys.push(alternatives.map_err(debug)?);
+                ids.push(i);
             }
-            let actor = i % profiles;
-            let slot = *open[actor].get_or_insert_with(|| {
-                batches.push(Batch::new());
-                charges.push(0);
-                batches.len() - 1
-            });
-            let outcome = std::mem::replace(result, Outcome::Done(Value::Null));
-            batches[slot].take(i, outcome, round)?;
-            charges[slot] = charges[slot].max(memory.request_bytes[i]);
-            if batches[slot].rows.len() == SCREENS {
-                open[actor] = None;
+            for block in partition(&keys, ALTERNATIVES).map_err(debug)? {
+                let mut batch = Batch::new();
+                for &i in &ids[block] {
+                    let outcome = std::mem::replace(&mut outcomes[i], Outcome::Done(Value::Null));
+                    batch.take(i, outcome, round)?;
+                }
+                batches.push(batch);
             }
         }
+        // Keep dispatch and memory grants in original request order.
+        batches.sort_unstable_by_key(|batch| batch.rows[0].0);
+        let charges: Vec<_> = batches
+            .iter()
+            .map(|batch| {
+                batch
+                    .rows
+                    .iter()
+                    .map(|&(i, _)| memory.request_bytes[i])
+                    .max()
+                    .unwrap()
+            })
+            .collect();
         if batches.is_empty() {
             return Ok(Vec::new());
         }

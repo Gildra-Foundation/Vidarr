@@ -1,0 +1,4 @@
+pinned fixed batches_and_candidates (9, 114) (0, 0) vector_groups 466944 wall 44.303 CPU 170.182 RSS_MiB 114.957
+pinned planned batches_and_candidates (3, 86) (0, 0) vector_groups 352256 wall 26.462 CPU 130.477 RSS_MiB 114.824
+equipped fixed batches_and_candidates (9, 132) (5, 63) vector_groups 1572864 wall 196.232 CPU 553.433 RSS_MiB 109.180
+equipped planned batches_and_candidates (6, 121) (3, 52) vector_groups 1347584 wall 98.050 CPU 473.805 RSS_MiB 117.758
