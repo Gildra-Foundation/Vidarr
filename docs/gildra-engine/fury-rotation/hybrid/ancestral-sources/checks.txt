@@ -1,0 +1,13 @@
+baseline MATCH, unique 156 ambiguous 100
+client ID as M70 mask ID KILLED Warrior racial: [(8192, 1, 274738)] != [(34359738368, 1, 274738)]
+use category cooldown KILLED Fireblood: (30000, 0, 0, 0) != (120000, 0, 0, 0)
+swap rating masks KILLED haste: 917504 != 33554432
+nearest integer buff KILLED round 1.99899: 2 != 1
+drop epsilon KILLED round 1.999: 1 != 2
+truncate before tripling KILLED level 82 Fireblood: 87 != 89
+keep one Fireblood stack KILLED buff amounts: [(26, 69), (84, 224)] != [(78, 69), (252, 224)]
+ignore temporary rating KILLED probes: [['crit', 'haste'], ['crit', 'haste'], None, ['crit', 'haste'], ['crit', 'haste']] != [['crit', 'haste'], ['crit', 'mastery'], None, ['crit', 'haste'], None]
+ignore rating multiplier KILLED probes: [['crit', 'haste'], ['crit', 'mastery'], ['crit', 'haste'], ['crit', 'haste'], ['crit', 'haste']] != [['crit', 'haste'], ['crit', 'mastery'], None, ['crit', 'haste'], None]
+truncate composite KILLED probes: [['crit', 'haste'], ['crit', 'mastery'], None, ['crit', 'haste'], ['crit', 'haste']] != [['crit', 'haste'], ['crit', 'mastery'], None, ['crit', 'haste'], None]
+accept tie at cutoff KILLED pair (0, 0, 0, 0): [0, 1] != None
+reverse selection KILLED pair (0, 0, 1, 1): [0, 1] != [2, 3]

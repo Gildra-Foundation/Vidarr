@@ -1,0 +1,547 @@
+{
+  "build": "12.1.0.69587",
+  "commit": "18428cd3902412abc8ee274d19567d603e674e66",
+  "engine_sha256": {
+    "player/player.cpp": "b101a96fd748212c196730fc3b6b04a3517bde594401ab8abc97cd0830138786",
+    "player/player.hpp": "7c28e2264813fea679d53b030ac6ca68ca209df3d64d67ce5b9839b437732d68",
+    "util/util.cpp": "30737d317fa5d312985952fa2945093c523b583033b75d855dcf104141c14e4d",
+    "util/generic.hpp": "5810137099bac4fcd6cbc93f2bce4fcc381df589c60a27101f13b6165968cfca",
+    "util/rng.hpp": "ba361be06e145504d24450cc8e6adff83f07ffdf3015d88c4bea5267542111ca",
+    "class_modules/sc_warrior.cpp": "460dc1cb2e51a1c7ea94a3bd1320ec0e89743c9b0f329d6a6b9cbfdbe1b11bba",
+    "action/action.cpp": "b04a5f1e942c21ac7db3125f23247d3aecf6fc6701eb6d6c1350f0bb7a762e92",
+    "action/parse_effects.cpp": "48203b6bf57f0d593d6c72dc836bef7e446715e0a09764923bad20dcae233c58",
+    "buff/buff.hpp": "2ecf45ef36d0b6b520546d0aa42d84053e5cb1e3a948dd9a5ee16a543a80fcf8",
+    "buff/buff.cpp": "e0645fc16c38a8ade1b23e07d91620d620a9eac2107a27e4e91b2bf6edc4addc",
+    "dbc/racial_spells.cpp": "2a6f6f794a000518675795a33818226d94e272bb3ffe40cced8854a4b921fa13",
+    "dbc/spell_data.hpp": "ef81b1bb9a64f0605256b8889b55fff338229ecdb477a37f4a44bd487e5a390a",
+    "dbc/spell_data.cpp": "eeca62b634c2b7c5b09318c2f55b7de1c25a01d979618deb6c514cc8eca21a79",
+    "dbc/sc_const_data.cpp": "cf54989f52842087b67add28d9cd7ef4b721a746cf95dc597ca6a07a4a2cb2bd",
+    "sc_enums.hpp": "64e10c19d4b7e860b2d423342dc7cf13ad962477023d19e71c10b32adddc3c1f",
+    "dbc/generated/sc_spell_data.inc": "e9d7cf70f168c7fb8f06a907e757beeee0cbbb556ecbfa299df5adfe9dff133f",
+    "dbc/generated/racial_spells.inc": "7c92532ba14cb1ac346cac873600075172e4ed8bb9e81a1b1c6278b6cb6fb129",
+    "dbc/data_enums.hh": "2889f5766c8aedb305573a3f609819b43768d14cbfb6ed09a918b72b5d42597e",
+    "class_modules/apl/apl_warrior.cpp": "bc9473e51e3d4d233793d6d165eb0165183f61eebde5c119ddd8aaa7b1202ec1",
+    "dbc/generated/sc_scale_data.inc": "aec04efc71cf52db465bb7a258c559101926eafb39b4b362fc82d619180fa0d3",
+    "dbc/sc_extra_data.inc": "4b5d49d5be63d3ec82d799c91a3ef30f31080b075f23f6087991b164b9d01b7d"
+  },
+  "apl_sha256": "bccb8debc79b61b82d352790c1827420aad15dc539d36026ea2ac4e8c8b0062a",
+  "apl": [
+    {
+      "line": 39,
+      "source_line": 50,
+      "action": "fireblood",
+      "options": "-"
+    },
+    {
+      "line": 40,
+      "source_line": 51,
+      "action": "ancestral_call",
+      "options": "-"
+    }
+  ],
+  "levels": [
+    {
+      "level": 81,
+      "item": "40.52062962",
+      "warrior": 192,
+      "dark_iron_dwarf": 194,
+      "maghar_orc": 195,
+      "fireblood_raw": "78.17487042131082",
+      "strength": 78,
+      "ancestral_raw": "69.53340042792000",
+      "rating": 69
+    },
+    {
+      "level": 82,
+      "item": "46.16655865",
+      "warrior": 218,
+      "dark_iron_dwarf": 220,
+      "maghar_orc": 221,
+      "fireblood_raw": "89.06734110765765",
+      "strength": 89,
+      "ancestral_raw": "79.22181464340000",
+      "rating": 79
+    },
+    {
+      "level": 83,
+      "item": "52.59916141",
+      "warrior": 249,
+      "dark_iron_dwarf": 251,
+      "maghar_orc": 252,
+      "fireblood_raw": "101.47751074101801",
+      "strength": 101,
+      "ancestral_raw": "90.26016097956000",
+      "rating": 90
+    },
+    {
+      "level": 84,
+      "item": "59.92804882",
+      "warrior": 284,
+      "dark_iron_dwarf": 286,
+      "maghar_orc": 287,
+      "fireblood_raw": "115.61684739452202",
+      "strength": 115,
+      "ancestral_raw": "102.83653177512000",
+      "rating": 102
+    },
+    {
+      "level": 85,
+      "item": "77.79161239",
+      "warrior": 323,
+      "dark_iron_dwarf": 325,
+      "maghar_orc": 326,
+      "fireblood_raw": "150.08032391114379",
+      "strength": 150,
+      "ancestral_raw": "133.49040686124000",
+      "rating": 133
+    },
+    {
+      "level": 86,
+      "item": "88.63068195",
+      "warrior": 368,
+      "dark_iron_dwarf": 370,
+      "maghar_orc": 371,
+      "fireblood_raw": "170.99171808953895",
+      "strength": 170,
+      "ancestral_raw": "152.09025022620000",
+      "rating": 152
+    },
+    {
+      "level": 87,
+      "item": "100.9800098",
+      "warrior": 419,
+      "dark_iron_dwarf": 421,
+      "maghar_orc": 422,
+      "fireblood_raw": "194.8167946867578",
+      "strength": 194,
+      "ancestral_raw": "173.2816968168000",
+      "rating": 173
+    },
+    {
+      "level": 88,
+      "item": "100.9800098",
+      "warrior": 478,
+      "dark_iron_dwarf": 480,
+      "maghar_orc": 481,
+      "fireblood_raw": "194.8167946867578",
+      "strength": 194,
+      "ancestral_raw": "173.2816968168000",
+      "rating": 173
+    },
+    {
+      "level": 89,
+      "item": "115.0500273",
+      "warrior": 544,
+      "dark_iron_dwarf": 546,
+      "maghar_orc": 547,
+      "fireblood_raw": "221.9615307188253",
+      "strength": 221,
+      "ancestral_raw": "197.4258468468000",
+      "rating": 197
+    },
+    {
+      "level": 90,
+      "item": "131.0804863",
+      "warrior": 620,
+      "dark_iron_dwarf": 622,
+      "maghar_orc": 623,
+      "fireblood_raw": "252.8884700796243",
+      "strength": 252,
+      "ancestral_raw": "224.9341144908000",
+      "rating": 224
+    }
+  ],
+  "spells": [
+    {
+      "line": 10893,
+      "id": 265221,
+      "name": "Fireblood",
+      "race": "0x0000000000000800",
+      "classes": "0x00003fff",
+      "cooldown_ms": 120000,
+      "gcd_ms": 0,
+      "duration_ms": 0,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [],
+      "category": 1166,
+      "category_cd_ms": 30000,
+      "charge_cd_ms": 0
+    },
+    {
+      "line": 10898,
+      "id": 265226,
+      "name": "Fireblood",
+      "race": "0x0000000000000800",
+      "classes": "0x00003fff",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 8000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 48407,
+          "id": 709246,
+          "index": 0,
+          "type": 6,
+          "aura": 29,
+          "scale": -1,
+          "flags": 0,
+          "coefficient": "0.643087",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "0.0000",
+          "misc": 1
+        }
+      ],
+      "category": 0,
+      "category_cd_ms": 0,
+      "charge_cd_ms": 0
+    },
+    {
+      "line": 11464,
+      "id": 273104,
+      "name": "Fireblood",
+      "race": "0x0000000000000000",
+      "classes": "0x00000000",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 8000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [],
+      "category": 0,
+      "category_cd_ms": 0,
+      "charge_cd_ms": 0
+    },
+    {
+      "line": 11672,
+      "id": 274738,
+      "name": "Ancestral Call",
+      "race": "0x0000000000002000",
+      "classes": "0x00003fff",
+      "cooldown_ms": 120000,
+      "gcd_ms": 0,
+      "duration_ms": 15000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [],
+      "category": 0,
+      "category_cd_ms": 0,
+      "charge_cd_ms": 0
+    },
+    {
+      "line": 11673,
+      "id": 274739,
+      "name": "Rictus of the Laughing Skull",
+      "race": "0x0000000000002000",
+      "classes": "0x00003fff",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 15000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 49472,
+          "id": 727248,
+          "index": 0,
+          "type": 6,
+          "aura": 189,
+          "scale": -1,
+          "flags": 0,
+          "coefficient": "1.716000",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "0.0000",
+          "misc": 1792
+        }
+      ],
+      "category": 0,
+      "category_cd_ms": 0,
+      "charge_cd_ms": 0,
+      "rating": "crit"
+    },
+    {
+      "line": 11674,
+      "id": 274740,
+      "name": "Zeal of the Burning Blade",
+      "race": "0x0000000000000000",
+      "classes": "0x00000000",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 15000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 49473,
+          "id": 727249,
+          "index": 0,
+          "type": 6,
+          "aura": 189,
+          "scale": -1,
+          "flags": 0,
+          "coefficient": "1.716000",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "0.0000",
+          "misc": 917504
+        }
+      ],
+      "category": 0,
+      "category_cd_ms": 0,
+      "charge_cd_ms": 0,
+      "rating": "haste"
+    },
+    {
+      "line": 11675,
+      "id": 274741,
+      "name": "Ferocity of the Frostwolf",
+      "race": "0x0000000000002000",
+      "classes": "0x00003fff",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 15000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 49474,
+          "id": 727250,
+          "index": 0,
+          "type": 6,
+          "aura": 189,
+          "scale": -1,
+          "flags": 0,
+          "coefficient": "1.716000",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "0.0000",
+          "misc": 33554432
+        }
+      ],
+      "category": 0,
+      "category_cd_ms": 0,
+      "charge_cd_ms": 0,
+      "rating": "mastery"
+    },
+    {
+      "line": 11676,
+      "id": 274742,
+      "name": "Might of the Blackrock",
+      "race": "0x0000000000000000",
+      "classes": "0x00000000",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 15000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 49475,
+          "id": 727251,
+          "index": 0,
+          "type": 6,
+          "aura": 189,
+          "scale": -1,
+          "flags": 0,
+          "coefficient": "1.716000",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "0.0000",
+          "misc": 1879048192
+        }
+      ],
+      "category": 0,
+      "category_cd_ms": 0,
+      "charge_cd_ms": 0,
+      "rating": "versatility"
+    }
+  ],
+  "probe_order": [
+    "crit",
+    "haste",
+    "mastery",
+    "versatility"
+  ],
+  "probes": [
+    {
+      "raw": [
+        100,
+        92,
+        80,
+        60
+      ],
+      "temporary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multipliers": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "composite": [
+        100,
+        92,
+        80,
+        60
+      ],
+      "unique_pair": [
+        "crit",
+        "haste"
+      ]
+    },
+    {
+      "raw": [
+        100,
+        92,
+        80,
+        60
+      ],
+      "temporary": [
+        0,
+        0,
+        25,
+        0
+      ],
+      "multipliers": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "composite": [
+        100,
+        92,
+        105,
+        60
+      ],
+      "unique_pair": [
+        "crit",
+        "mastery"
+      ]
+    },
+    {
+      "raw": [
+        100,
+        92,
+        80,
+        60
+      ],
+      "temporary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multipliers": [
+        "1",
+        "1",
+        "1.15",
+        "1"
+      ],
+      "composite": [
+        100,
+        92,
+        92,
+        60
+      ],
+      "unique_pair": null
+    },
+    {
+      "raw": [
+        100,
+        100,
+        80,
+        60
+      ],
+      "temporary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "multipliers": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "composite": [
+        100,
+        100,
+        80,
+        60
+      ],
+      "unique_pair": [
+        "crit",
+        "haste"
+      ]
+    },
+    {
+      "raw": [
+        100,
+        92,
+        80,
+        60
+      ],
+      "temporary": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "multipliers": [
+        "1",
+        "1",
+        "1",
+        "1.5"
+      ],
+      "composite": [
+        100,
+        92,
+        80,
+        92
+      ],
+      "unique_pair": null
+    }
+  ]
+}
