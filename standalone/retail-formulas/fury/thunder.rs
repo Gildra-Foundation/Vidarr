@@ -121,6 +121,7 @@ struct Offense {
     dual: bool,
     mastery: f64,
     versatility: f64,
+    magical_affinity: bool,
     crit: f64,
     crit_bonus: f64,
     state: ThunderState,
@@ -174,6 +175,7 @@ impl Fury {
             dual: weapon_dps[1] > 0.,
             mastery: stats.mastery_points + extra,
             versatility: stats.damage_versatility,
+            magical_affinity: stats.magical_affinity,
             crit: stats.crit,
             crit_bonus: critical.bonus(),
             state,
@@ -191,6 +193,13 @@ impl Fury {
             return Err(Error::Entry);
         };
         let mut factor = direct(137050, 1, id)? * (1. + terms.versatility);
+        // 255665#1 (mask 126). Lightning is Nature (8). Blast uses the
+        // greatest school multiplier of Physical and Nature (9). With
+        // otherwise shared multipliers this increases the entire hit once.
+        // Clap and the separately applied Rend are purely physical.
+        if terms.magical_affinity && matches!(id, BOLT | BLAST) {
+            factor *= 1.01;
+        }
         if terms.dual {
             if let Some(t) = self.entry(112240) {
                 factor *= t

@@ -22,7 +22,7 @@ pub use input::{Piece, ProfileInput};
 
 /// Canonical M70 race names and mask IDs for the admitted Fury profiles.
 /// Generic Pandaren has no faction. Equipment must cover all three IDs.
-pub const RACES: [(&str, u8); 20] = [
+pub const RACES: [(&str, u8); 21] = [
     ("human", 1),
     ("orc", 2),
     ("dwarf", 3),
@@ -41,6 +41,7 @@ pub const RACES: [(&str, u8); 20] = [
     ("pandaren", 24),
     ("pandaren_alliance", 25),
     ("pandaren_horde", 26),
+    ("nightborne", 27),
     ("highmountain_tauren", 28),
     ("kul_tiran", 32),
 ];

@@ -19,6 +19,7 @@ fn stats() -> Precombat {
         attack_haste: 1.,
         mastery_points: 10.,
         mastery: 0.14,
+        magical_affinity: false,
         damage_versatility: 0.08,
     }
 }

@@ -251,6 +251,67 @@ fn lightning_chance_is_independent_of_racial_damage() {
 }
 
 #[test]
+fn nightborne_only_amplifies_blast_and_each_bolt_once() {
+    // Normalize strength before plate and Berserk. Compare all remaining
+    // outputs, including cooldowns, Rend, costs and conditional proc laws.
+    let mut random = 0x255665u32;
+    for level in [81, 90] {
+        for conductivity in [false, true] {
+            let mut ids = vec![
+                112205, 112281, 112285, 117382, 117400, 117402, 117404, 117413, 117394, 118834,
+                137004, 137472,
+            ];
+            if conductivity {
+                ids.push(136069);
+            }
+            let talents = ids.into_iter().map(|id| (id, 1)).collect::<Vec<_>>();
+            let f = Fury::at_level(&talents, level).unwrap();
+            for i in 0..256 {
+                let gear = ItemStats {
+                    strength: 10. * f64::from(i),
+                    ratings: std::array::from_fn(|_| {
+                        random = random.wrapping_mul(1664525).wrapping_add(1013904223);
+                        f64::from((random >> 8) % 6001)
+                    }),
+                    ..Default::default()
+                };
+                let state = ThunderState {
+                    enraged: i & 1 != 0,
+                    recklessness: i & 2 != 0,
+                    avatar: i & 4 != 0,
+                    burst_on_cooldown: i & 8 != 0,
+                };
+                let casts = |race, offset| {
+                    let item = ItemStats {
+                        strength: gear.strength + offset,
+                        ..gear
+                    };
+                    let (s, _) = f
+                        .precombat_with_berserk(race, &[item], i & 16 != 0, (i % 11) as u8)
+                        .unwrap();
+                    let k = f.racial_critical(race).unwrap();
+                    let bolt = f.lightning_strikes(&s, DPS, k, state).unwrap();
+                    let clap = f.thunder_clap(&s, DPS, k, state).unwrap();
+                    let blast = f.thunder_blast(&s, DPS, k, state).unwrap();
+                    assert!(blast.forced_lightning && blast.applies_rend && clap.applies_rend);
+                    assert_eq!(clap.lightning, bolt);
+                    assert_eq!(blast.lightning, bolt);
+                    (clap, blast)
+                };
+                let (a, b) = casts("pandaren", 0.);
+                let (mut c, mut d) = casts("nightborne", 2.);
+                close(c.lightning.damage / a.lightning.damage, 1.01);
+                close(d.damage / b.damage, 1.01);
+                d.damage = b.damage;
+                c.lightning.damage = a.lightning.damage;
+                d.lightning.damage = b.lightning.damage;
+                assert_eq!((a, b), (c, d));
+            }
+        }
+    }
+}
+
+#[test]
 fn guaranteed_crit_models_keep_identical_counts_in_both_hero_branches() {
     // No action-specific critical modifiers. At this artificial rating
     // every non-miss crits, so every reward must grow by exactly 2%.
@@ -341,6 +402,7 @@ fn generated_racial_properties_hold_on_both_scales() {
                 ("highmountain_tauren", 28, 1.),
                 ("pandaren_alliance", 25, 0.),
                 ("pandaren_horde", 26, 0.),
+                ("nightborne", 27, -2.),
                 ("kul_tiran", 32, 1.),
                 ("dracthyr_horde", 16, 0.),
                 ("dracthyr_alliance", 17, 0.),
@@ -402,6 +464,7 @@ fn generated_racial_properties_hold_on_both_scales() {
                                 1.
                             },
                     );
+                    assert_eq!(actual.magical_affinity, id == 27);
                     let awakened = matches!(id, 16 | 17);
                     close(
                         actual.mastery_points,
@@ -474,7 +537,7 @@ fn every_other_m70_identity_and_ambiguous_names_fail_closed() {
             "earthen_alliance",
             "haranir_horde",
             "haranir_alliance",
-            "nightborne",
+            "nightborne ",
             "void_elf",
             "lightforged_draenei",
             "zandalari_troll",

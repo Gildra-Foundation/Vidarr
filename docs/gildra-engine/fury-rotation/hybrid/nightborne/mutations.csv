@@ -1,0 +1,11 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,2,
+other_race,fury/equipped.rs,racial == Racial::Nightborne,racial == Racial::Worgen,101,killed,2,"fury::equipped::racial::generated_racial_properties_hold_on_both_scales,fury::equipped::racial::nightborne_only_amplifies_blast_and_each_bolt_once"
+wrong_base,fury/equipped.rs,Nightborne = 27,Nightborne = 29,101,killed,2,"fury::equipped::racial::generated_racial_properties_hold_on_both_scales,fury::equipped::racial::nightborne_only_amplifies_blast_and_each_bolt_once"
+clap,fury/thunder.rs,"matches!(id, BOLT | BLAST)",true,101,killed,2,fury::equipped::racial::nightborne_only_amplifies_blast_and_each_bolt_once
+no_blast,fury/thunder.rs,BOLT | BLAST,BOLT,101,killed,2,fury::equipped::racial::nightborne_only_amplifies_blast_and_each_bolt_once
+no_bolt,fury/thunder.rs,BOLT | BLAST,BLAST,101,killed,2,fury::equipped::racial::nightborne_only_amplifies_blast_and_each_bolt_once
+stack,fury/thunder.rs,factor *= 1.01;,factor *= 1.01 * 1.01;,101,killed,2,fury::equipped::racial::nightborne_only_amplifies_blast_and_each_bolt_once
+additive,fury/thunder.rs,factor *= 1.01;,factor += 0.01;,101,killed,2,fury::equipped::racial::nightborne_only_amplifies_blast_and_each_bolt_once
+feedback,fury/thunder.rs,"chance: chance.min(1.),","chance: (chance * if terms.magical_affinity {1.01} else {1.}).min(1.),",101,killed,2,fury::equipped::racial::nightborne_only_amplifies_blast_and_each_bolt_once
+restored,,,,0,clean,2,

@@ -27,6 +27,8 @@ pub struct Precombat {
     pub mastery_points: f64,
     pub mastery: f64,
     pub damage_versatility: f64,
+    /// M70 255665. Applies once to hits with a magical school.
+    pub magical_affinity: bool,
 }
 
 pub(super) fn plate_factor(full: bool) -> f64 {
@@ -61,6 +63,7 @@ enum Racial {
     Pandaren = 24,
     PandarenAlliance = 25,
     PandarenHorde = 26,
+    Nightborne = 27,
     Highmountain = 28,
     KulTiran = 32,
 }
@@ -89,6 +92,7 @@ impl Fury {
             "pandaren" => Racial::Pandaren,
             "pandaren_alliance" => Racial::PandarenAlliance,
             "pandaren_horde" => Racial::PandarenHorde,
+            "nightborne" => Racial::Nightborne,
             "highmountain_tauren" => Racial::Highmountain,
             "kul_tiran" => Racial::KulTiran,
             _ => return Err(Error::Entry),
@@ -116,6 +120,7 @@ impl Fury {
             | Racial::Highmountain
             | Racial::PandarenAlliance
             | Racial::PandarenHorde
+            | Racial::Nightborne
             | Racial::DarkIronDwarf
             | Racial::MagharOrc
             | Racial::Draenei
@@ -248,6 +253,7 @@ impl Fury {
             mastery_points,
             mastery: mastery_points * mastery / 100.,
             damage_versatility: bonuses.damage_versatility + vers,
+            magical_affinity: racial == Racial::Nightborne,
         };
         Ok((stats, unscaled * plate))
     }
