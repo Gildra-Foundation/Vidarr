@@ -667,6 +667,50 @@ mod identities {
     use super::*;
 
     #[test]
+    fn every_view_has_its_own_visit_even_after_the_sixteenth() {
+        // Use the same level-independent rejection to exercise the entire
+        // mask in one cache. The normal level split could hide aliasing.
+        let mut cache = Variants::default();
+        let mut order = Wearer::SUPPORTED;
+        let mut audits: [Audit; Wearer::SUPPORTED.len()] =
+            std::array::from_fn(|_| Audit::default());
+        let mut seen = std::collections::BTreeSet::new();
+        let mut state = 0x1742_6819_u32;
+        let mut resolved = 0;
+        for round in 0..256 {
+            let item = Item {
+                id: 121004,
+                context: round % 7,
+                ..Item::default()
+            };
+            for i in (1..order.len()).rev() {
+                state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+                order.swap(i, (state >> 8) as usize % (i + 1));
+            }
+            for (position, w) in order.into_iter().enumerate() {
+                if round > 0 && position % 5 == 0 {
+                    continue;
+                }
+                let audit = &mut audits[w.index()];
+                let previous = audit.distinct_inputs;
+                let fresh = seen.insert((w, item.context));
+                let outcome = cache.lookup(&item, w, audit, || {
+                    resolved += 1;
+                    Err("effect_or_constraint")
+                });
+                assert_eq!(outcome.unwrap_err(), "effect_or_constraint");
+                assert_eq!(
+                    audit.distinct_inputs,
+                    previous + usize::from(fresh),
+                    "{w:?} round {round}"
+                );
+            }
+        }
+        assert_eq!(resolved, 7);
+        assert!(audits.iter().all(|audit| audit.distinct_inputs == 7));
+    }
+
+    #[test]
     fn shared_resolution_preserves_late_wearer_counts_and_level_keys() {
         let mut caches = BTreeMap::<u8, Variants>::new();
         let mut counts: [Audit; Wearer::SUPPORTED.len()] =

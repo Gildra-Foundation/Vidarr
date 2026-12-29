@@ -1,0 +1,11 @@
+case,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,5,
+wrap_cache,intake,1u64 << wearer.index(),1u64 << (wearer.index() % 16),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth
+low_bits,intake,1u64 << wearer.index(),1u64 << (wearer.index() % 15),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+last_alias,intake,1u64 << wearer.index(),1u64 << wearer.index().min(30),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+replace,intake,c.seen |= bit;,c.seen = bit;,101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys
+repeat,intake,c.seen & bit == 0,true,101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys
+lost_visit,intake,c.seen & bit == 0,false,101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+empty_marks,intake,c.seen |= bit;,c.seen |= 0;,101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys
+reject_only,intake,c.seen & bit == 0,c.result.is_ok() && c.seen & bit == 0,101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys
+restored,,,,0,clean,5,
