@@ -106,6 +106,7 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
             ("pandaren_alliance", 25, "pandaren"),
             ("pandaren_horde", 26, "pandaren"),
             ("kul_tiran", 32, "highmountain_tauren"),
+            ("gnome", 7, "human"),
             ("night_elf_day", 4, "human"),
             ("night_elf_night", 4, "human"),
         ] {

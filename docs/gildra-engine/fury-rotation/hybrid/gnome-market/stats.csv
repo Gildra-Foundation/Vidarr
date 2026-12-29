@@ -1,0 +1,7 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,15,
+wrong_base,fury/equipped.rs,Gnome = 7,Gnome = 8,101,killed,15,"fury::equipped::racial::generated_racial_properties_hold_on_both_scales,fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly"
+lose_haste,fury/equipped.rs,Racial::Gnome | Racial::Goblin,Racial::Goblin,101,killed,15,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+alias_goblin,fury/equipped.rs,"""gnome"" => Racial::Gnome","""gnome"" => Racial::Goblin",101,killed,15,"fury::equipped::racial::generated_racial_properties_hold_on_both_scales,fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly"
+wrong_identity,fury/profile.rs,"(""gnome"", 7)","(""gnome"", 8)",101,killed,15,fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly
+restored,,,,0,clean,15,

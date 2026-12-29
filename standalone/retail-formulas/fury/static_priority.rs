@@ -292,7 +292,7 @@ mod tests {
         assert!(f
             .static_priority("dwarf", &[], false, [&HAND, &bad])
             .is_err());
-        assert!(f.static_priority("gnome", &[], false, [&HAND; 2]).is_err());
+        assert!(f.static_priority("troll", &[], false, [&HAND; 2]).is_err());
         let bad_stats = ItemStats {
             strength: -1.,
             ..Default::default()

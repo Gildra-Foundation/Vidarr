@@ -1,0 +1,5 @@
+case,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,4,
+same_level,intake,1u64 << wearer.index(),1u64 << (wearer.index() % 15),101,killed,4,intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+last_alias,intake,1u64 << wearer.index(),1u64 << wearer.index().min(30),101,killed,4,intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+restored,,,,0,clean,4,

@@ -1,0 +1,9 @@
+case,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,4,
+gnome_side,catalog,"(""gnome"", 7, 2)","(""gnome"", 7, 1)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+gnome_id,catalog,"(""gnome"", 7, 2)","(""gnome"", 9, 2)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+elune_side,catalog,"(""night_elf"", 4, 2)","(""night_elf"", 4, 1)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+elune_id,catalog,"(""night_elf"", 4, 2)","(""night_elf"", 3, 2)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+forget_mode,catalog,let race = retail_formulas::fury::profile::equipment_race(race);,,101,killed,4,catalog::identities::each_identity_is_unique_and_round_trips
+wrap_cache,intake,1u64 << wearer.index(),1u64 << (wearer.index() % 16),0,survived,4,
+restored,,,,0,clean,4,

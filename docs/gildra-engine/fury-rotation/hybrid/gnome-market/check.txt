@@ -1,0 +1,7 @@
+428022 raw rows, 14 markets, 392 previous views unchanged, 56 new views
+81 max head+chest lots 282 max unique pairs 4437
+90 max head+chest lots 351 max unique pairs 5921
+max incremental peak MiB 30.07
+prepare_live MiB 2.29
+reserved MiB 5.33
+mutants {'killed': 11, 'survived': 1}

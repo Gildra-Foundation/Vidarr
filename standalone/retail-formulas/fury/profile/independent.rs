@@ -189,7 +189,7 @@ fn verify_every_equipped_piece_and_weapon_before_scoring() {
 fn every_race_level_and_optional_slot_subset_reconstructs_exactly() {
     assert_eq!(
         RACES.map(|pair| pair.1),
-        [1, 3, 4, 6, 9, 10, 11, 16, 17, 22, 24, 25, 26, 28, 32]
+        [1, 3, 4, 6, 7, 9, 10, 11, 16, 17, 22, 24, 25, 26, 28, 32]
     );
     assert_eq!(race_id("orc"), None);
     for (race, id) in RACES

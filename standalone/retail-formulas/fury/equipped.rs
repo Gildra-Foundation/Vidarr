@@ -47,6 +47,7 @@ enum Racial {
     Dwarf = 3,
     NightElf = 4,
     Tauren = 6,
+    Gnome = 7,
     Goblin = 9,
     BloodElf = 10,
     Draenei = 11,
@@ -70,6 +71,7 @@ impl Fury {
             "dwarf" => Racial::Dwarf,
             ELUNE_DAY | ELUNE_NIGHT => Racial::NightElf,
             "tauren" => Racial::Tauren,
+            "gnome" => Racial::Gnome,
             "goblin" => Racial::Goblin,
             "blood_elf" => Racial::BloodElf,
             "draenei" => Racial::Draenei,
@@ -97,6 +99,7 @@ impl Fury {
             Racial::Human
             | Racial::Pandaren
             | Racial::NightElf
+            | Racial::Gnome
             | Racial::Goblin
             | Racial::BloodElf
             | Racial::Worgen
@@ -135,7 +138,7 @@ impl Fury {
         let base = Attributes::base_at(72, racial as u8, self.level())?;
         // Arcane Acuity 154742 and Viciousness 68975 add one percentage
         // point after conversion. Mountaineer 255658 does so for versatility.
-        // Time is Money 69042 multiplies haste after rating conversion.
+        // Time is Money 69042 and Nimble Fingers 92680 multiply haste after conversion.
         // Touch of Elune grants exactly one passive for the whole request:
         // 154796#1 by day or 154797#1 by night. Do not read the wall clock.
         let racial_crit =
@@ -144,7 +147,7 @@ impl Fury {
             } else {
                 0.
             };
-        let haste = if racial == Racial::Goblin || race == ELUNE_NIGHT {
+        let haste = if matches!(racial, Racial::Gnome | Racial::Goblin) || race == ELUNE_NIGHT {
             1.01
         } else {
             1.

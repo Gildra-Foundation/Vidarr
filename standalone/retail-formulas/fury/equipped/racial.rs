@@ -59,7 +59,7 @@ fn stats_and_chance_follow_the_race_after_rating_conversion() {
 #[test]
 fn unsupported_pairs_cannot_use_an_ordinary_critical_hit() {
     for (level, wrong) in [
-        (81, "gnome"),
+        (81, "gnome "),
         (81, "troll"),
         (81, "night_elf"),
         (90, "vulpera"),
@@ -331,6 +331,7 @@ fn generated_racial_properties_hold_on_both_scales() {
                 ("night_elf_day", 4, -2.),
                 ("night_elf_night", 4, -2.),
                 ("tauren", 6, 2.),
+                ("gnome", 7, -3.),
                 ("goblin", 9, -3.),
                 ("blood_elf", 10, -3.),
                 ("worgen", 22, 2.),
@@ -393,7 +394,7 @@ fn generated_racial_properties_hold_on_both_scales() {
                     close(
                         actual.attack_haste,
                         reference.attack_haste
-                            / if id == 9 || race == "night_elf_night" {
+                            / if matches!(id, 7 | 9) || race == "night_elf_night" {
                                 1.01
                             } else {
                                 1.
@@ -461,7 +462,7 @@ fn every_other_m70_identity_and_ambiguous_names_fail_closed() {
             "orc",
             "night_elf_dawn",
             "undead",
-            "gnome",
+            "Gnome",
             "troll",
             "dark_iron_dwarf",
             "vulpera",
