@@ -1,0 +1,8 @@
+baseline ok 1524
+physical_bonus killed 2 0.85 0.7
+no_bonus killed 2 0.85 0.7
+double_bonus killed 2 0.85 0.7
+sum_schools killed 3 0.85 0.7
+only_pure killed 9 0.85 1.0
+nature_only killed 2 0.85 0.7
+restored ok 1524

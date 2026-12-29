@@ -1,0 +1,38 @@
+branch,role,id,name,line,mask,no_player_mult,factor,rust
+both,opening,126664,Charge,4506,1,0,1.0,fury/charge.rs
+both,direct,23881,Bloodthirst,839,1,0,1.0,fury.rs
+both,direct,335096,Bloodbath,15536,1,0,1.0,fury.rs
+both,direct,96103,Raging Blow,3166,1,0,1.0,fury.rs
+both,direct,85384,Raging Blow,2762,1,0,1.0,fury.rs
+both,direct,335098,Crushing Blow,15538,1,0,1.0,fury.rs
+both,direct,335100,Crushing Blow,15540,1,0,1.0,fury.rs
+both,direct,280849,Execute,12454,1,0,1.0,fury/execute.rs
+both,direct,163558,Execute Off-Hand,5601,1,0,1.0,fury/execute.rs
+both,direct,184707,Rampage,6438,1,0,1.0,fury/rampage.rs
+both,direct,184709,Rampage,6439,1,0,1.0,fury/rampage.rs
+both,direct,201364,Rampage,7415,1,0,1.0,fury/rampage.rs
+both,direct,201363,Rampage,7414,1,0,1.0,fury/rampage.rs
+both,direct,385060,Odyn's Fury,19002,1,0,1.0,fury/odyn.rs
+both,direct,385061,Odyn's Fury Off-Hand,19003,1,0,1.0,fury/odyn.rs
+both,direct,385062,Odyn's Fury,19004,1,0,1.0,fury/odyn.rs
+both,direct,385061,Odyn's Fury Off-Hand,19003,1,0,1.0,fury/odyn.rs
+both,periodic,385060,Odyn's Fury,19002,1,0,1.0,fury/odyn.rs
+both,periodic,113344,Bloodbath,3784,1,0,1.0,fury/bloodbath.rs
+both,periodic,262115,Deep Wounds,10734,1,0,1.0,fury/bloodbath.rs
+both,periodic,385042,Gushing Wound,19000,1,0,1.0,fury/cold_steel.rs
+both,periodic,388539,Rend,19490,1,0,1.0,fury/rotation/rend.rs
+slayer,direct,199667,Whirlwind,7327,1,0,1.0,fury/whirlwind.rs
+slayer,direct,44949,Whirlwind Off-Hand,1621,1,0,1.0,fury/whirlwind.rs
+slayer,direct,199852,Whirlwind,7335,1,0,1.0,fury/whirlwind.rs
+slayer,direct,199851,Whirlwind Off-Hand,7334,1,0,1.0,fury/whirlwind.rs
+slayer,tick,50622,Bladestorm,1782,1,0,1.0,fury/bladestorm.rs
+slayer,tick,95738,Bladestorm Off-Hand,3152,1,0,1.0,fury/bladestorm.rs
+slayer,direct,107570,Storm Bolt,3512,1,0,1.0,fury/storm_bolt.rs
+slayer,background,445579,Slayer's Strike,24064,1,0,1.0,fury/dominance.rs
+slayer,background,446005,Reap the Storm,24082,1,0,1.0,fury/reap.rs
+thane,direct,6343,Thunder Clap,209,1,0,1.0,fury/thunder.rs
+thane,direct,435222,Thunder Blast,23094,9,0,1.01,fury/thunder.rs
+thane,background,435791,Lightning Strike,23147,8,0,1.01,fury/thunder.rs
+excluded,secondary_only,460670,Lightning Strike Ground Current,25920,8,0,1.01,
+excluded,absent_apl,260364,Arcane Pulse,10710,64,0,1.01,
+excluded,protection,1300690,Bloody Rebuke,31397,1,0,1.0,
