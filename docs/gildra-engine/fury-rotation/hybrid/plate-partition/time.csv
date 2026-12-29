@@ -1,0 +1,13 @@
+case,stage,actor,calls,ns1,ns2,ns3
+pinned,verification,Elkardia,1000,25483102,29575255,41088979
+pinned,verification,MID1,1000,12478915,12295904,13082253
+pinned,verification,MID2,1000,14163223,12849782,13278441
+pinned,refinement,Elkardia,1000,300084,311374,264742
+pinned,refinement,MID1,1000,61866,60935,60756
+pinned,refinement,MID2,1000,55880,53658,55959
+equipped,verification,Elkardia,1000,15513756,15030071,14264047
+equipped,verification,MID1,1000,14269367,14310975,12890203
+equipped,verification,MID2,1000,15933932,12403904,11919390
+equipped,refinement,Elkardia,1000,2680426,2554367,2612058
+equipped,refinement,MID1,1000,1401713,1206926,1320518
+equipped,refinement,MID2,1000,863571,864528,877620

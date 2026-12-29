@@ -1,0 +1,20 @@
+mutation,before,after,status,exit,tests,failures
+baseline,,,clean,0,5,
+zero,if limit == 0,if false,killed,101,5,tests::preflight_includes_the_last_list_and_all_its_local_ids
+early_limit,row.len() > limit,row.len() >= limit,killed,101,5,tests::generated_boundaries_match_all_cut_masks_and_permuted_keys tests::preflight_includes_the_last_list_and_all_its_local_ids
+first_only,keys.iter().enumerate(),keys.iter().take(1).enumerate(),killed,101,5,tests::preflight_includes_the_last_list_and_all_its_local_ids
+wrong_index,"index,\n                len:","index: 0,\n                len:",killed,101,5,tests::preflight_includes_the_last_list_and_all_its_local_ids
+skip_empty,ranges.push(start..end);,if !keys[start].is_empty() { ranges.push(start..end); },killed,101,5,tests::generated_boundaries_match_all_cut_masks_and_permuted_keys tests::repeated_and_empty_lists_still_consume_one_of_32_slots
+few_lists,.take(MAX_LISTS),.take(MAX_LISTS - 1),killed,101,5,tests::repeated_and_empty_lists_still_consume_one_of_32_slots
+many_lists,.take(MAX_LISTS),.take(MAX_LISTS + 1),killed,101,5,tests::repeated_and_empty_lists_still_consume_one_of_32_slots
+extra_key,seen.len() == limit,seen.len() > limit,killed,101,5,tests::cutting_before_the_limit_can_save_more_than_one_baseline tests::fewer_batches_win_even_when_their_first_cut_is_earlier tests::generated_boundaries_match_all_cut_masks_and_permuted_keys
+partial_row,break 'window;,break;,killed,101,5,tests::cutting_before_the_limit_can_save_more_than_one_baseline tests::fewer_batches_win_even_when_their_first_cut_is_earlier tests::generated_boundaries_match_all_cut_masks_and_permuted_keys
+omit_key,"seen.insert(pos, key);",let _ = pos;,killed,101,5,tests::cutting_before_the_limit_can_save_more_than_one_baseline tests::fewer_batches_win_even_when_their_first_cut_is_earlier tests::generated_boundaries_match_all_cut_masks_and_permuted_keys tests::repeated_and_empty_lists_still_consume_one_of_32_slots
+no_baseline,1 + seen.len(),seen.len(),killed,101,5,tests::cutting_before_the_limit_can_save_more_than_one_baseline tests::fewer_batches_win_even_when_their_first_cut_is_earlier tests::generated_boundaries_match_all_cut_masks_and_permuted_keys
+charge_twice,1 + seen.len(),2 + seen.len(),killed,101,5,tests::cutting_before_the_limit_can_save_more_than_one_baseline
+no_suffix,let rest = plans[next],let rest = plans[n],killed,101,5,tests::cutting_before_the_limit_can_save_more_than_one_baseline tests::fewer_batches_win_even_when_their_first_cut_is_earlier tests::generated_boundaries_match_all_cut_masks_and_permuted_keys tests::repeated_and_empty_lists_still_consume_one_of_32_slots
+reverse_tie,"(evaluations, batches) <= best","(evaluations, batches) < best",killed,101,5,tests::cutting_before_the_limit_can_save_more_than_one_baseline tests::generated_boundaries_match_all_cut_masks_and_permuted_keys tests::repeated_and_empty_lists_still_consume_one_of_32_slots
+ignore_batch_tie,"(evaluations, batches) <= best",evaluations <= best.0,killed,101,5,tests::fewer_batches_win_even_when_their_first_cut_is_earlier
+greedy,"(evaluations, batches) <= best",true,killed,101,5,tests::cutting_before_the_limit_can_save_more_than_one_baseline tests::fewer_batches_win_even_when_their_first_cut_is_earlier tests::generated_boundaries_match_all_cut_masks_and_permuted_keys tests::repeated_and_empty_lists_still_consume_one_of_32_slots
+trim,ranges.push(start..end);,ranges.push(start..end - 1);,killed,101,5,tests::cutting_before_the_limit_can_save_more_than_one_baseline tests::fewer_batches_win_even_when_their_first_cut_is_earlier tests::generated_boundaries_match_all_cut_masks_and_permuted_keys tests::preflight_includes_the_last_list_and_all_its_local_ids tests::repeated_and_empty_lists_still_consume_one_of_32_slots
+restored,,,clean,0,5,

@@ -1,0 +1,20 @@
+running 17 tests
+test selection::pairs::tests::exact_budget_boundary_never_wraps_prices_or_stats ... ok
+test selection::pairs::tests::generated_pairs_agree_with_exhaustive_search_under_reordering ... ok
+test selection::pairs::tests::heap_holds_only_affordable_rows_of_the_shorter_slot ... ok
+test selection::partition::tests::cutting_before_the_limit_can_save_more_than_one_baseline ... ok
+test selection::partition::tests::fewer_batches_win_even_when_their_first_cut_is_earlier ... ok
+test selection::partition::tests::generated_boundaries_match_all_cut_masks_and_permuted_keys ... ok
+test selection::partition::tests::preflight_includes_the_last_list_and_all_its_local_ids ... ok
+test selection::partition::tests::repeated_and_empty_lists_still_consume_one_of_32_slots ... ok
+test selection::requests::tests::generated_waves_bound_live_results_and_match_the_sequential_prefix ... ok
+test selection::requests::tests::recursive_batches_stay_local_and_unwinding_restores_capacity ... ok
+test selection::requests::tests::requests_and_inner_workers_reach_the_same_total_cap ... ok
+test selection::requests::tests::zero_limits_fail_without_dispatch_even_for_empty_batches ... ok
+test selection::stream::tests::first_invalid_input_has_a_global_index_and_no_later_window_is_read ... ok
+test selection::stream::tests::generated_streams_match_a_full_stable_sort ... ok
+test selection::stream::tests::memory_is_bounded_even_when_later_rows_keep_winning ... ok
+test selection::tests::generated_objectives_agree_with_full_stable_sort ... ok
+test selection::tests::partial_rankings_do_not_hide_invalid_options_or_misreport_their_index ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 501 filtered out; finished in 1.57s
