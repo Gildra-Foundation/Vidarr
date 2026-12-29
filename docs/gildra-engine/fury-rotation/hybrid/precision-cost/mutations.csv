@@ -1,0 +1,20 @@
+mutation,status,tests,failed
+baseline,clean,6,
+boundary,killed,6,test_strict_boundary_and_zero
+linear,killed,6,test_generated_contrasts test_observed_trigger test_promotions_match_independent_masks test_strict_boundary_and_zero
+tie,killed,6,test_strict_boundary_and_zero
+negative,killed,6,test_strict_boundary_and_zero
+all,killed,6,test_generated_contrasts test_observed_trigger
+first,killed,6,test_generated_contrasts test_observed_trigger
+skip_pick,killed,6,test_generated_contrasts
+width,killed,6,test_generated_contrasts test_observed_trigger
+union,killed,6,test_observed_trigger test_promotions_match_independent_masks
+prefix,killed,6,test_observed_trigger test_promotions_match_independent_masks
+drop_all,killed,6,test_promotions_match_independent_masks
+unbounded,killed,6,test_observed_trigger test_promotions_match_independent_masks
+separate,killed,6,test_jobs_and_limits
+bad_reuse,killed,6,test_jobs_and_limits
+history,killed,6,test_history_rejected
+seed,killed,6,test_observed_trigger
+omit_precheck,killed,6,test_observed_trigger
+restored,clean,6,
