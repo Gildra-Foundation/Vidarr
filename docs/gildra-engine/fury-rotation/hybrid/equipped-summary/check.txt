@@ -1,0 +1,28 @@
+retail-formulas 714
+retail-market 62
+profile-input 12 3
+equipped-budget 15 9
+equipped-import 11 3
+equipped-cli 7 2
+equipped-contract 10 3
+racial-paths 15 10
+wound-paths 13 4
+shared-confirm 17 2
+market-confirm 10 3
+cancel-retry 7 4
+detected 117
+verified intake/evidence.txt
+verified level-verification/check.txt
+verified 14 raw jobs
+verified party-market/check.txt
+verified equipped-market/check.txt
+verified market-retry/check.txt
+verified shared-confirm/check.txt
+verified racial-paths/check.txt
+verified cancel-retry/summary.csv
+verified wound-paths/check.csv
+verified wound-paths/fixed/check.csv
+verified market-confirm/check.txt
+verified close-purchases/check.txt
+verified market-retry/clock.txt
+unchanged jobs 42 wall 53.342 CPU 191.310 peak_MiB 111.738

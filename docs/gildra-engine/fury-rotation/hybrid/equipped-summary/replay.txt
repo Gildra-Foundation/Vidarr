@@ -1,0 +1,19 @@
+requests 10 10
+snapshot 13 3
+catalog 10 3
+plate 10 4
+dbc 15 4
+levels 8 4
+market-intake 10 2
+market-cli 9 3
+market-batch 12 5
+reservations 15 4
+prepared 13 2
+byte-budget 14 4
+input-bounds/snapshot 9 2
+input-bounds/catalog 3 3
+detected 151
+cold path, 14 requests, 5 exhaustive rankings and 1 close comparison verified
+level-bound path, same 14 requests, 5 exhaustive rankings and 1 close comparison verified
+four builds, serial, parallel and separate process results verified
+replayed all raw lots and matched every frozen purchase
