@@ -2,11 +2,41 @@ import csv
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from verify_fury_reports import MUTANTS, mutation_counts, parallel_controls
+from verify_fury_reports import (
+    MUTANTS,
+    REPORTS,
+    intake_mutations,
+    mutation_counts,
+    parallel_controls,
+)
 
 
 class AuditArchive(unittest.TestCase):
+    def test_intake_inventory_requires_failed_assertions_and_a_clean_restore(self):
+        self.assertEqual(intake_mutations(), 38)
+        with (REPORTS / "tree-hash/mutations.csv").open() as src:
+            rows = list(csv.reader(src))
+        with tempfile.TemporaryDirectory() as work, patch(
+            "verify_fury_reports.REPORTS", Path(work)
+        ):
+            f = Path(work) / "tree-hash/mutations.csv"
+            f.parent.mkdir()
+            for row, field, new in [
+                (1, 5, "killed"),
+                (2, 7, ""),
+                (2, 4, "0"),
+                (2, 5, "survived"),
+                (-1, 4, "101"),
+            ]:
+                changed = [r.copy() for r in rows]
+                changed[row][field] = new
+                with f.open("w", newline="") as out:
+                    csv.writer(out).writerows(changed)
+                with self.assertRaises(ValueError):
+                    intake_mutations()
+
     def test_worker_replays_match_the_market_outputs(self):
         self.assertEqual(parallel_controls(), 8)
 

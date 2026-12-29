@@ -1,10 +1,12 @@
 """Audit archived evidence locally without running the combat model.
 
-Use --mutate to also rebuild the isolated mutants and compare their results.
+Use --mutate to also rebuild the original fury and gear mutation suites.
 Run from standalone/retail-formulas on Linux.
 """
 
 import argparse
+from contextlib import redirect_stdout
+from io import StringIO
 import csv
 from itertools import product
 from math import isfinite
@@ -14,6 +16,9 @@ import sys
 import tempfile
 
 import audit_fury_hybrid_coverage as coverage
+from measure_fury_profiles import check as check_profiles
+from measure_fury_stream import check as check_stream
+from measure_fury_combined import check as check_combined
 from measure_fury_static_screen import MARKETS, check as check_market, checked, require
 from measure_gear_pairs import check as check_pairs
 from mutate_fury import ROOT, SUITES, replace
@@ -89,6 +94,74 @@ def parallel_controls():
     return len(keys)
 
 
+def intake_mutations():
+    # The newer campaigns use three harnesses. Check their native evidence
+    # without running commands from the report tree.
+    counts = {"tree-hash": 4, "preflight": 5, "profile": 9, "stream": 6, "combined": 5}
+    for suite, count in counts.items():
+        with (REPORTS / suite / "mutations.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        require(
+            len(rows) == count + 2 and len({r["mutation"] for r in rows}) == len(rows),
+            suite,
+        )
+        require(
+            len({r["tests"] for r in rows}) == 1 and int(rows[0]["tests"]) > 0, suite
+        )
+        controls = (
+            ("before", "after") if suite == "preflight" else ("baseline", "restored")
+        )
+        for r, label in zip((rows[0], rows[-1]), controls):
+            require(
+                (r["mutation"], r["exit"], r["status"], r["failed"])
+                == (label, "0", "clean", ""),
+                suite,
+            )
+        for r in rows[1:-1]:
+            require(
+                r["exit"] == "101" and r["status"] == "killed" and r["failed"], suite
+            )
+            if "source" in r:
+                replace((ROOT / r["source"]).read_text(), r["before"], r["after"])
+    with (REPORTS / "pairs/after.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    require(len(rows) == 9 and len({r["before"] for r in rows}) == 9, "pairs")
+    for r in rows:
+        require(
+            r["compile"] == "0"
+            and r["exit"] == "101"
+            and r["failed"].startswith("tests::"),
+            "pairs",
+        )
+        replace((ROOT / "selection/pairs.rs").read_text(), r["before"], r["after"])
+    return sum(counts.values()) + len(rows)
+
+
+def intake():
+    for path in (
+        "profile/inputs.sha256",
+        "profile/choices/inputs.sha256",
+        "intake/evidence.sha256",
+    ):
+        for line in (REPORTS / path).read_text().splitlines():
+            digest, name = line.split("  ", 1)
+            checked(ROOT / name, digest)
+    print("profile and streaming mutations detected", intake_mutations())
+    check_profiles(REPORTS / "profile/runs")
+    for directory, audit in (
+        ("stream-market", check_stream),
+        ("combined", check_combined),
+    ):
+        out = StringIO()
+        with redirect_stdout(out):
+            audit(REPORTS / directory / "runs")
+        require(
+            out.getvalue() == (REPORTS / directory / "summary.txt").read_text(),
+            directory,
+        )
+        print(out.getvalue(), end="")
+
+
 def verify(rebuild):
     records = coverage.audit(coverage.inputs())
     require(coverage.render(records) == coverage.REPORT.read_bytes(), "rank evidence")
@@ -126,6 +199,7 @@ def verify(rebuild):
     for realm, (fixture, *_) in MARKETS.items():
         check_market(fixture.parent, realm)
     check_pairs(REPORTS / "gear-selection/pairs")
+    intake()
 
 
 if __name__ == "__main__":
@@ -133,6 +207,6 @@ if __name__ == "__main__":
     parser.add_argument(
         "--mutate",
         action="store_true",
-        help="run fresh isolated mutation tests in addition to the archive audit",
+        help="also rebuild the original fury and gear mutant suites",
     )
     verify(parser.parse_args().mutate)
