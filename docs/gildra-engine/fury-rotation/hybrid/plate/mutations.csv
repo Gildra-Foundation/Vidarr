@@ -1,0 +1,15 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,4,
+accept_zero_id,fury/plate.rs,offer.lot == 0 || ,,101,killed,4,fury::plate::tests::rejects_invalid_lots_even_outside_budget_and_unsupported_runes
+accept_free,fury/plate.rs,offer.price == 0 || ,,101,killed,4,fury::plate::tests::rejects_invalid_lots_even_outside_budget_and_unsupported_runes
+cross_slot_duplicate,fury/plate.rs,!seen.insert(offer.lot),"!seen.insert((offer.lot, i))",101,killed,4,fury::plate::tests::rejects_invalid_lots_even_outside_budget_and_unsupported_runes
+ignore_runes,fury/plate.rs,!actor.excluded_omnium().is_empty(),false,101,killed,4,fury::plate::tests::rejects_invalid_lots_even_outside_budget_and_unsupported_runes
+swap_equipped,fury/plate.rs,"[0, 3]","[3, 0]",101,killed,4,fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot
+keep_chest,fury/plate.rs,!EQUIPPED.contains(&i),i != 0,101,killed,4,fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot
+swap_ratings,fury/plate.rs,"ratings: [c, h, m, v]","ratings: [h, c, m, v]",101,killed,4,fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot
+include_self,fury/plate.rs,group.cheapest < *cart,group.cheapest <= *cart,101,killed,4,"fury::plate::tests::generated_shortlists_agree_with_full_sort_and_price_ids,fury::plate::tests::paired_rounds_keep_the_frozen_reference_and_equipped"
+lose_multiplicity,fury/plate.rs,"feasible += n;
+        unique","feasible += 1;
+        unique",101,killed,4,fury::plate::tests::generated_shortlists_agree_with_full_sort_and_price_ids
+promote_baseline,fury/plate.rs,self.carts[1..],self.carts[..],101,killed,4,"fury::plate::tests::generated_shortlists_agree_with_full_sort_and_price_ids,fury::plate::tests::paired_rounds_keep_the_frozen_reference_and_equipped"
+restored,,,,0,clean,4,

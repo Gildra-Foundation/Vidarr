@@ -1,0 +1,16 @@
+running 4 tests
+test fury::plate::tests::rejects_invalid_lots_even_outside_budget_and_unsupported_runes ... ok
+test fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot ... ok
+test fury::plate::tests::generated_shortlists_agree_with_full_sort_and_price_ids ... ok
+test fury::plate::tests::paired_rounds_keep_the_frozen_reference_and_equipped ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 480 filtered out; finished in 0.52s
+
+
+running 4 tests
+test tests::duplicate_lots_or_corrupted_equipped_rows_cannot_enter_the_search ... ok
+test tests::only_cheapest_equivalent_cart_survives_after_budget_and_stock_checks ... ok
+test tests::lower_budgets_reproduce_the_same_prefix_and_parallel_scores ... ok
+test tests::bounded_windows_preserve_global_price_order_and_never_promote_the_baseline ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.94s

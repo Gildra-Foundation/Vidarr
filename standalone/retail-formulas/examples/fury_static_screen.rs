@@ -5,24 +5,19 @@
 mod profile;
 
 use retail_formulas::fury::{
-    elkardia,
-    equipped::ItemStats,
+    elkardia, plate,
     profile::Control,
-    rotation::hybrid::{Candidate, Comparison, Equipment, GearRow, SlayerTiming},
+    rotation::hybrid::{Candidate, Comparison, GearRow, SlayerTiming},
 };
-use retail_formulas::selection::pairs::{self, Cart, Offer};
-use std::{
-    collections::BTreeSet,
-    io::{self, Write},
-};
+use retail_formulas::selection::pairs::Offer;
+use std::io::{self, Write};
 
 const HEADER: &str =
     "slot\tlot\titem\tprice_copper\tquantity\tstrength\tarmor\tcrit\thaste\tmastery\tversatility";
 
-fn offers(text: &str) -> [Vec<Offer<6>>; 2] {
+fn offers(text: &str) -> plate::Slots {
     let mut lines = text.lines();
     assert_eq!(lines.next(), Some(HEADER));
-    let mut seen = BTreeSet::new();
     let mut equipped = [false; 2];
     let mut slots = [Vec::new(), Vec::new()];
     for line in lines {
@@ -42,122 +37,14 @@ fn offers(text: &str) -> [Vec<Offer<6>>; 2] {
             assert!(!equipped[slot] && price == 0 && stats == base.map(u32::from));
             equipped[slot] = true;
         } else {
-            assert!(price > 0 && seen.insert(lot));
+            slots[slot].push(Offer { lot, price, stats });
         }
-        slots[slot].push(Offer { lot, price, stats });
     }
     assert!(equipped.into_iter().all(|v| v));
     slots
 }
 
 const ORIGINAL: &str = include_str!("../../fury-poc/hero.simc");
-type Row = (Cart, [ItemStats; 1]);
-
-fn variants(slots: &[Vec<Offer<6>>; 2], budget: u64) -> impl Iterator<Item = (u128, Row)> + '_ {
-    let mut fixed = [0u32; 6];
-    for (i, (_, row)) in elkardia::SLOTS.iter().enumerate() {
-        if i != 0 && i != 3 {
-            for (dst, src) in fixed.iter_mut().zip(row) {
-                *dst += u32::from(*src);
-            }
-        }
-    }
-    pairs::disjoint(&slots[0], &slots[1], budget).map(move |group| {
-        let [strength, armor, c, h, m, v] =
-            std::array::from_fn(|i| group.stats[i] as f64 + f64::from(fixed[i]));
-        (
-            group.count,
-            (
-                group.cheapest,
-                [ItemStats {
-                    strength,
-                    armor,
-                    bonus_armor: 0.,
-                    ratings: [c, h, m, v],
-                }],
-            ),
-        )
-    })
-}
-
-fn combinations(slots: &[Vec<Offer<6>>; 2], budget: u64) -> (u128, Vec<Row>) {
-    let mut count = 0;
-    let mut result = variants(slots, budget)
-        .map(|(n, row)| {
-            count += n;
-            row
-        })
-        .collect::<Vec<_>>();
-    result.sort_unstable_by_key(|r| r.0);
-    assert_eq!(result[0].0.price, 0);
-    (count, result)
-}
-
-struct Market {
-    feasible: u128,
-    unique: usize,
-    carts: Vec<Row>,
-    // Only the shortlist needs a mapping to the old global price order.
-    indices: Option<Vec<usize>>,
-}
-impl Market {
-    fn id(&self, local: usize) -> usize {
-        self.indices.as_ref().map_or(local, |ids| ids[local])
-    }
-}
-
-fn streamed(
-    slots: &[Vec<Offer<6>>; 2],
-    budget: u64,
-    template: Candidate<'_>,
-    workers: usize,
-) -> io::Result<Market> {
-    let mut feasible = 0;
-    let mut unique = 0;
-    let mut equipped = None;
-    let purchases = variants(slots, budget).filter_map(|(n, row)| {
-        feasible += n;
-        unique += 1;
-        if row.0.price == 0 {
-            equipped = Some(row);
-            None
-        } else {
-            Some(row)
-        }
-    });
-    let best = retail_formulas::selection::stream::top_five(
-        purchases,
-        workers,
-        |row| row.0,
-        |(_, items)| {
-            template.build.static_priority(
-                template.race,
-                items,
-                template.full_plate,
-                template.weapons,
-            )
-        },
-    )
-    .map_err(|e| io::Error::other(format!("{e:?}")))?;
-    let mut carts = vec![equipped.ok_or_else(|| io::Error::other("missing equipped pair"))?];
-    carts.extend(best.into_iter().map(|r| r.value));
-    carts.sort_unstable_by_key(|r| r.0);
-
-    // Reconstruct stable IDs with a second merge, without another formula
-    // evaluation or a table of all intermediate carts.
-    let mut ids = vec![0; carts.len()];
-    for group in pairs::disjoint(&slots[0], &slots[1], budget) {
-        for (i, (cart, _)) in carts.iter().enumerate().skip(1) {
-            ids[i] += usize::from(group.cheapest < *cart);
-        }
-    }
-    Ok(Market {
-        feasible,
-        unique,
-        carts,
-        indices: Some(ids),
-    })
-}
 
 fn main() -> io::Result<()> {
     let mut args = std::env::args().skip(1);
@@ -184,7 +71,6 @@ fn main() -> io::Result<()> {
             ),
         ));
     }
-    let template = actor.candidate();
     let paired = matches!(mode.as_str(), "paired" | "combined");
     let rounds = paired || matches!(mode.as_str(), "adaptive" | "confirm");
     assert!(rounds || matches!(mode.as_str(), "static" | "curve" | "pick" | "full"));
@@ -193,33 +79,18 @@ fn main() -> io::Result<()> {
     let workers: usize = args.next().unwrap().parse().unwrap();
     assert!(workers > 0);
     let slots = offers(&data);
+    let [heads, chests] = slots.each_ref().map(|rows| rows.len() + 1);
     let market = if matches!(mode.as_str(), "full" | "curve") {
-        let (feasible, carts) = combinations(&slots, budget);
-        Market {
-            feasible,
-            unique: carts.len(),
-            carts,
-            indices: None,
-        }
+        plate::exhaustive(&actor, slots, budget, workers)
     } else {
-        streamed(&slots, budget, template, workers)?
-    };
-    let feasible = market.feasible;
-    let carts = &market.carts;
-
-    let inputs = || {
-        carts
-            .iter()
-            .map(|(_, items)| Candidate { items, ..template })
-            .collect::<Vec<_>>()
-    };
+        plate::streamed(&actor, slots, budget, workers)
+    }
+    .map_err(|e| io::Error::other(format!("{e:?}")))?;
     let mut out = io::BufWriter::new(io::stdout().lock());
     writeln!(
         out,
-        "market\t{budget}\t{}\t{}\t{feasible}\t{}",
-        slots[0].len(),
-        slots[1].len(),
-        market.unique
+        "market\t{budget}\t{heads}\t{chests}\t{}\t{}",
+        market.feasible, market.unique
     )?;
     let extra = if paired {
         "\tseed\tgroups\tpick_index\tvs_pick_pct\tvs_pick_se_pp"
@@ -230,7 +101,7 @@ fn main() -> io::Result<()> {
     };
     writeln!(out,"stage\trank\tindex\thead_lot\tchest_lot\tprice_copper\tpriority\tdps\tse\tgain_pct\tgain_se_pp\tcontender{extra}")?;
     let mut prediction = |rank: usize, id: usize, priority: f64| -> io::Result<()> {
-        let c = carts[id].0;
+        let c = market.cart(id);
         let id = market.id(id);
         let empty = if paired {
             "\t-\t-\t-\t-\t-"
@@ -247,7 +118,7 @@ fn main() -> io::Result<()> {
     };
     if mode == "curve" {
         assert!(args.next().is_none());
-        let scores = Candidate::static_priorities(&inputs(), workers).unwrap();
+        let scores = Candidate::static_priorities(&market.candidates(), workers).unwrap();
         let mut ids: Vec<_> = (0..scores.len()).collect();
         ids.sort_unstable_by(|&a, &b| scores[b].total_cmp(&scores[a]).then(a.cmp(&b)));
         for (i, id) in ids.into_iter().enumerate() {
@@ -258,17 +129,9 @@ fn main() -> io::Result<()> {
     let screen = if mode == "full" {
         None
     } else {
-        // Bind the five owned payloads to the checked actor. Re-evaluating
-        // their static scores here costs at most five formula calls.
-        let screen = template
-            .screen_gear(&carts[1..], workers, |(_, items)| {
-                Ok(Equipment {
-                    items,
-                    full_plate: template.full_plate,
-                    weapons: template.weapons,
-                })
-            })
-            .unwrap();
+        let screen = market
+            .screen()
+            .map_err(|e| io::Error::other(format!("{e:?}")))?;
         for (i, (id, score)) in screen.predictions().enumerate() {
             prediction(i + 1, id, score)?;
         }
@@ -299,7 +162,7 @@ fn main() -> io::Result<()> {
         for (i, row) in rows.iter().enumerate() {
             let r = row.standing;
             let id = r.index;
-            let c = carts[id].0;
+            let c = market.cart(id);
             let id = market.id(id);
             let pair = if paired {
                 if let Some((id, g)) = row.against_pick {
@@ -355,7 +218,7 @@ fn main() -> io::Result<()> {
     } else {
         publish(
             "full",
-            &config.rank(&inputs(), 2.).unwrap(),
+            &config.rank(&market.candidates(), 2.).unwrap(),
             config.seed,
             config.groups,
         )
@@ -367,6 +230,20 @@ mod tests {
     use super::*;
     const MARKET: &str =
         include_str!("../../../docs/gildra-engine/fury-rotation/hybrid/static-screen/market.tsv");
+
+    use retail_formulas::{fury::equipped::ItemStats, selection::pairs::Cart};
+
+    fn combinations(slots: &plate::Slots, budget: u64) -> (u128, Vec<(Cart, [ItemStats; 1])>) {
+        let actor = Control::Elkardia.load_static(ORIGINAL).unwrap();
+        let market = plate::exhaustive(&actor, slots.clone(), budget, 1).unwrap();
+        let rows = market
+            .candidates()
+            .into_iter()
+            .enumerate()
+            .map(|(i, candidate)| (market.cart(i), [candidate.items[0]]))
+            .collect();
+        (market.feasible, rows)
+    }
 
     #[test]
     fn only_cheapest_equivalent_cart_survives_after_budget_and_stock_checks() {
@@ -444,14 +321,14 @@ mod tests {
                 expected.push(0);
                 expected.sort_unstable();
                 for workers in [1, 8] {
-                    let result = streamed(&slots, budget, template, workers).unwrap();
+                    let result = plate::streamed(&actor, slots.clone(), budget, workers).unwrap();
                     assert_eq!((result.unique, result.feasible), (subset.len(), count));
-                    assert_eq!(result.indices.as_ref().unwrap(), &expected);
-                    assert_eq!(result.carts.len(), expected.len());
+                    let inputs = result.candidates();
+                    assert_eq!(inputs.len(), expected.len());
                     for (i, &id) in expected.iter().enumerate() {
                         assert_eq!(result.id(i), id);
-                        assert_eq!(result.carts[i].0, all[id].0);
-                        assert_eq!(result.carts[i].1[0].ratings, all[id].1[0].ratings);
+                        assert_eq!(result.cart(i), all[id].0);
+                        assert_eq!(inputs[i].items[0].ratings, all[id].1[0].ratings);
                     }
                 }
             }
@@ -460,11 +337,13 @@ mod tests {
 
     #[test]
     fn duplicate_lots_or_corrupted_equipped_rows_cannot_enter_the_search() {
-        for data in [
-            format!("{MARKET}{}\n", MARKET.lines().nth(2).unwrap()),
-            MARKET.replacen("\t154029\t", "\t1234\t", 1),
-        ] {
-            assert!(std::panic::catch_unwind(|| offers(&data)).is_err());
-        }
+        let actor = Control::Elkardia.load_static(ORIGINAL).unwrap();
+        let data = format!("{MARKET}{}\n", MARKET.lines().nth(2).unwrap());
+        assert!(matches!(
+            plate::streamed(&actor, offers(&data), 0, 1),
+            Err(plate::Error::InvalidLot(_))
+        ));
+        let data = MARKET.replacen("\t154029\t", "\t1234\t", 1);
+        assert!(std::panic::catch_unwind(|| offers(&data)).is_err());
     }
 }
