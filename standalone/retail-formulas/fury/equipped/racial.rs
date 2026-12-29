@@ -334,6 +334,11 @@ fn generated_racial_properties_hold_on_both_scales() {
                 ("worgen", 22, 2.),
                 ("pandaren", 24, 0.),
                 ("highmountain_tauren", 28, 1.),
+                ("pandaren_alliance", 25, 0.),
+                ("pandaren_horde", 26, 0.),
+                ("kul_tiran", 32, 1.),
+                ("dracthyr_horde", 16, 0.),
+                ("dracthyr_alliance", 17, 0.),
             ] {
                 assert_eq!(f.race_id(race), Ok(id));
                 close(
@@ -382,13 +387,90 @@ fn generated_racial_properties_hold_on_both_scales() {
                         actual.attack_haste,
                         reference.attack_haste / if id == 9 { 1.01 } else { 1. },
                     );
-                    close(actual.mastery, reference.mastery);
+                    let awakened = matches!(id, 16 | 17);
+                    close(
+                        actual.mastery_points,
+                        reference.mastery_points + if awakened { 1. } else { 0. },
+                    );
+                    close(
+                        actual.mastery,
+                        reference.mastery + if awakened { 0.014 } else { 0. },
+                    );
                     close(
                         actual.damage_versatility,
-                        reference.damage_versatility + if id == 28 { 0.01 } else { 0. },
+                        reference.damage_versatility
+                            + if matches!(id, 28 | 32) { 0.01 } else { 0. },
                     );
                 }
             }
+        }
+    }
+}
+
+#[test]
+fn heroic_presence_precedes_plate_berserk_and_the_single_floor() {
+    // M70 6562#1 * Item[level - 1], independently extracted in racial-gaps.
+    for (level, base, presence) in [(81, 193., 10.130157405), (90, 621., 32.770121575)] {
+        let f = Fury::at_level(&[(137004, 1), (112233, 2), (134033, 1)], level).unwrap();
+        assert_eq!(f.race_id("draenei"), Ok(11));
+        close(f.racial_critical("draenei").unwrap().expected(1.), 2.);
+        let baseline = f.precombat("pandaren", &[], false).unwrap();
+        for n in 0..256 {
+            let item = ItemStats {
+                strength: f64::from(n * 7),
+                armor: f64::from(n % 19),
+                ..Default::default()
+            };
+            let raw = base + presence + item.strength + item.armor / 10.;
+            for (full, plate) in [(false, 1.), (true, 1.05)] {
+                for stacks in 0..=10 {
+                    let (stats, before_berserk) = f
+                        .precombat_with_berserk("draenei", &[item], full, stacks)
+                        .unwrap();
+                    let strength = (raw * (plate * (1. + 0.03 * f64::from(stacks)))).floor();
+                    close(before_berserk, raw * plate);
+                    assert_eq!(stats.strength, strength);
+                    assert_eq!(stats.attack_power, (strength * 1.03).floor());
+                    assert_eq!(stats.mastery, baseline.mastery);
+                    assert_eq!(stats.crit, baseline.crit);
+                    assert_eq!(stats.attack_haste, baseline.attack_haste);
+                    assert_eq!(stats.damage_versatility, baseline.damage_versatility);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn every_other_m70_identity_and_ambiguous_names_fail_closed() {
+    for level in [81, 90] {
+        let f = Fury::at_level(&[], level).unwrap();
+        for race in [
+            "orc",
+            "night_elf",
+            "undead",
+            "gnome",
+            "troll",
+            "dark_iron_dwarf",
+            "vulpera",
+            "maghar_orc",
+            "mechagnome",
+            "earthen_horde",
+            "earthen_alliance",
+            "haranir_horde",
+            "haranir_alliance",
+            "nightborne",
+            "void_elf",
+            "lightforged_draenei",
+            "zandalari_troll",
+            "dracthyr",
+            "pandaren_neutral",
+            "draenei ",
+            "Kul_Tiran",
+        ] {
+            assert_eq!(crate::fury::profile::race_id(race), None);
+            assert_eq!(f.race_id(race), Err(Error::Entry));
+            assert!(matches!(f.precombat(race, &[], false), Err(Error::Entry)));
         }
     }
 }

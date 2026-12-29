@@ -45,9 +45,15 @@ enum Racial {
     Tauren = 6,
     Goblin = 9,
     BloodElf = 10,
+    Draenei = 11,
+    DracthyrHorde = 16,
+    DracthyrAlliance = 17,
     Worgen = 22,
     Pandaren = 24,
+    PandarenAlliance = 25,
+    PandarenHorde = 26,
     Highmountain = 28,
+    KulTiran = 32,
 }
 
 impl Fury {
@@ -61,9 +67,15 @@ impl Fury {
             "tauren" => Racial::Tauren,
             "goblin" => Racial::Goblin,
             "blood_elf" => Racial::BloodElf,
+            "draenei" => Racial::Draenei,
+            "dracthyr_horde" => Racial::DracthyrHorde,
+            "dracthyr_alliance" => Racial::DracthyrAlliance,
             "worgen" => Racial::Worgen,
             "pandaren" => Racial::Pandaren,
+            "pandaren_alliance" => Racial::PandarenAlliance,
+            "pandaren_horde" => Racial::PandarenHorde,
             "highmountain_tauren" => Racial::Highmountain,
+            "kul_tiran" => Racial::KulTiran,
             _ => return Err(Error::Entry),
         })
     }
@@ -82,7 +94,13 @@ impl Fury {
             | Racial::Goblin
             | Racial::BloodElf
             | Racial::Worgen
-            | Racial::Highmountain => CriticalDamage::default(),
+            | Racial::Highmountain
+            | Racial::PandarenAlliance
+            | Racial::PandarenHorde
+            | Racial::Draenei
+            | Racial::DracthyrAlliance
+            | Racial::DracthyrHorde
+            | Racial::KulTiran => CriticalDamage::default(),
         })
     }
 
@@ -118,7 +136,8 @@ impl Fury {
             0.
         };
         let haste = if racial == Racial::Goblin { 1.01 } else { 1. };
-        let vers = if racial == Racial::Highmountain {
+        // Brush It Off 291628#1 has the same aura 471 as Mountaineer.
+        let vers = if matches!(racial, Racial::Highmountain | Racial::KulTiran) {
             0.01
         } else {
             0.
@@ -151,7 +170,14 @@ impl Fury {
         };
         let (armor, extra) = self.armor_terms(totals.armor + totals.bonus_armor);
         let plate = plate_factor(full_plate);
-        let unscaled = f64::from(base.strength) + totals.strength + extra;
+        // Heroic Presence 6562#1 is a flat, level-scaled strength bonus.
+        // Keep its fractional part through plate, armor strength and Berserk.
+        let presence = if racial == Racial::Draenei {
+            0.25 * crate::market_set::item_scale(usize::from(self.level()))?
+        } else {
+            0.
+        };
+        let unscaled = f64::from(base.strength) + presence + totals.strength + extra;
         // Live 18428cd: warrior_t::composite_attribute includes armor strength.
         // parse_effects.cpp:845-854 combines the attribute multipliers before
         // player_t::get_attribute applies them and floors once. Reassociating
@@ -162,6 +188,14 @@ impl Fury {
             return Err(Error::Overflow);
         }
         let mastery = crate::spell(76856).ok_or(Error::Entry)?.effects[2].sp;
+        // Awakened 365575#1 adds one point to base mastery. Only the
+        // rating contribution passes through diminishing returns.
+        let base_mastery = if matches!(racial, Racial::DracthyrAlliance | Racial::DracthyrHorde) {
+            9.
+        } else {
+            8.
+        };
+        let mastery_points = base_mastery + bonuses.mastery_points;
         let stats = Precombat {
             strength,
             armor,
@@ -169,8 +203,8 @@ impl Fury {
             crit: 0.05 + bonuses.crit + self.raw(112248, 1) / 100. + racial_crit,
             attack_haste: ((1. + bonuses.haste) * (1. + self.raw(112224, 1) / 100.) * haste)
                 .recip(),
-            mastery_points: 8. + bonuses.mastery_points,
-            mastery: (8. + bonuses.mastery_points) * mastery / 100.,
+            mastery_points,
+            mastery: mastery_points * mastery / 100.,
             damage_versatility: bonuses.damage_versatility + vers,
         };
         Ok((stats, unscaled * plate))

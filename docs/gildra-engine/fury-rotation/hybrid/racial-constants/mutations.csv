@@ -1,0 +1,15 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,9,
+draenei_scale90,fury/equipped.rs,0.25 * crate::market_set::item_scale(usize::from(self.level()))?,0.25 * crate::market_set::item_scale(90)?,101,killed,9,fury::equipped::racial::heroic_presence_precedes_plate_berserk_and_the_single_floor
+draenei_floor,fury/equipped.rs,0.25 * crate::market_set::item_scale(usize::from(self.level()))?,(0.25 * crate::market_set::item_scale(usize::from(self.level()))?).floor(),101,killed,9,fury::equipped::racial::heroic_presence_precedes_plate_berserk_and_the_single_floor
+draenei_no_bonus,fury/equipped.rs,0.25 * crate::market_set::item_scale(usize::from(self.level()))?,0.,101,killed,9,fury::equipped::racial::heroic_presence_precedes_plate_berserk_and_the_single_floor
+mastery_fraction,fury/equipped.rs,mastery_points * mastery / 100.,(8. + bonuses.mastery_points) * mastery / 100.,101,killed,9,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+mastery_points,fury/equipped.rs,"mastery_points,
+            mastery:","mastery_points: 8. + bonuses.mastery_points,
+            mastery:",101,killed,9,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+awakened_one_side,fury/equipped.rs,Racial::DracthyrAlliance | Racial::DracthyrHorde,Racial::DracthyrHorde,101,killed,9,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+no_brush,fury/equipped.rs,Racial::Highmountain | Racial::KulTiran,Racial::Highmountain,101,killed,9,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+neutral_alias,fury/equipped.rs,"""pandaren_horde"" => Racial::PandarenHorde","""pandaren_horde"" => Racial::Pandaren",101,killed,9,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+opposite_side,fury/equipped.rs,"""pandaren_alliance"" => Racial::PandarenAlliance","""pandaren_alliance"" => Racial::PandarenHorde",101,killed,9,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+new_default,fury/equipped.rs,"_ => return Err(Error::Entry),","_ => Racial::Draenei,",101,killed,9,"fury::equipped::racial::every_other_m70_identity_and_ambiguous_names_fail_closed,fury::equipped::racial::unsupported_pairs_cannot_use_an_ordinary_critical_hit"
+restored,,,,0,clean,9,

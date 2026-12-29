@@ -1,0 +1,9 @@
+dracthyr_alliance 0.84179..0.98083%
+dracthyr_horde 0.84179..0.98083%
+draenei 0.88649..1.73514%
+kul_tiran 0.98163..1.12693%
+pandaren_alliance 0.00000..0.00000%
+pandaren_horde 0.00000..0.00000%
+1 5.884..6.406 s, median 6.149 s, CPU 3.124 s, peak 16.60 MiB
+2 2.908..3.470 s, median 2.966 s, CPU 3.077 s, peak 18.40 MiB
+96 rows, 10 killed mutants
