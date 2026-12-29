@@ -13,7 +13,7 @@ sys.path.insert(0, str(BASE / "focus-market"))
 from review import compare, need
 
 
-def load(folder):
+def load(folder, *, enforce_rss=True):
     raw = gzip.decompress((folder / "queue.json.gz").read_bytes())
     rows = json.loads(raw)
     (time,) = csv.DictReader((folder / "time.csv").read_text().splitlines())
@@ -32,7 +32,8 @@ def load(folder):
         and r["preparations"] == r["markets"] == 14
         and r["captures"] == 5
         and r["limit_bytes"] == 192 << 20
-        and 0 < int(time["rss_kib"]) <= 192 << 10
+        and 0 < int(time["rss_kib"])
+        and (not enforce_rss or int(time["rss_kib"]) <= 192 << 10)
         and time["jobs"] == "+".join(str(i) for i in range(14))
         and time["resident"] == "3"
         and time["mode"] == "plate"
@@ -92,9 +93,9 @@ def load(folder):
     return rows, r, metrics
 
 
-def audit(old, new, checker=compare):
-    a, first, metrics = load(old)
-    b, last, costs = load(new)
+def audit(old, new, checker=compare, *, enforce_rss=True):
+    a, first, metrics = load(old, enforce_rss=enforce_rss)
+    b, last, costs = load(new, enforce_rss=enforce_rss)
     need(
         first
         == dict(

@@ -1,0 +1,10 @@
+full jobs=224 finals=143 rows=858 batches=19 vector_groups=98816 wall_s=22.2104 cpu_s=71.576 peak_mib=187.3711
+focus jobs=224 finals=143 rows=721 batches=16 vector_groups=77824 wall_s=19.3244 cpu_s=65.7315 peak_mib=186.4766
+change 0
+missing 0
+unresolved_before 107
+unresolved 107
+different flags
+full RSS excess MiB 0
+focus RSS excess MiB 0
+protected 94
