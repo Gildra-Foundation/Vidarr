@@ -1,0 +1,24 @@
+running 5 tests
+test reservations::tests::concurrent_admission_respects_the_reserved_peak ... limit_MiB=128 shared_bytes=70339200 private_bytes=44040192 first_wave=1
+limit_MiB=256 shared_bytes=70339200 private_bytes=44040192 first_wave=4
+ok
+test reservations::tests::generated_plans_agree_with_distinct_keys_and_plain_accumulation ... ok
+test reservations::tests::preflight_checks_every_reservation_and_all_input_limits ... ok
+test reservations::tests::raw_caps_cover_all_realms_and_maximum_allowed_prices ... eu-20261224 1925 15140 2721864 36 128 2450 9632
+eu-20261224 1403 60178 11152095 275 4589 12082 19192
+eu-20261225-0022 1925 15112 2710559 36 128 2450 9632
+eu-20261225-0022 1403 60802 11299741 280 4589 12282 19392
+eu-20261225-0622 1925 14446 2560230 38 158 2530 9712
+eu-20261225-0622 1403 57644 10636584 272 4301 11962 19072
+us-20261225 127 24215 4416160 77 589 4178 11272
+us-20261225 3693 19309 3668500 17 61 1778 8872
+us-20261225 1151 10265 1826310 12 19 1554 8672
+us-20261225-0018 127 22894 4145619 74 543 4282 11152
+us-20261225-0018 3693 18971 3617399 16 52 1962 8832
+us-20261225-0018 1151 10258 1808138 12 19 1778 8672
+us-20261225-0018 11 41593 7437647 73 429 4266 11112
+us-20261225-0018 3676 57195 10401877 132 758 6650 13472
+ok
+test reservations::tests::variable_budgets_reserve_different_market_payloads_but_share_catalogs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 2.80s

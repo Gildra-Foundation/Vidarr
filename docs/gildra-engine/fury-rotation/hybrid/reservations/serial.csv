@@ -1,0 +1,2 @@
+snapshot,realm,workers,groups,tables_peak,tables_live,actor_peak,actor_live,catalog_peak,catalog_live,prepare_peak,prepare_live,payload,offers,distinct,screen_peak,plate_solver_peak,control_screen_peak,control_batch_peak
+eu-20261225-0022,1403,1,1024,34825659,33134368,6905,2048,20414522,1081744,31508610,11874,12282,280,4589,126664,8236744,1059192,9853336
