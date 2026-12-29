@@ -1,0 +1,12 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,1,
+reverse_leader,fury/rotation/hybrid/gear.rs,self.pick == Some(self.ranking[0].standing.index),self.pick != Some(self.ranking[0].standing.index),101,killed,1,fury::rotation::hybrid::gear::tests::paired_refinement_includes_ties_and_uses_the_error_of_the_challenger
+ignore_pair,fury/rotation/hybrid/gear.rs,self.needs_refinement(),false,101,killed,1,fury::rotation::hybrid::gear::tests::paired_refinement_includes_ties_and_uses_the_error_of_the_challenger
+always_pair,fury/rotation/hybrid/gear.rs,self.needs_refinement(),true,101,killed,1,fury::rotation::hybrid::gear::tests::paired_refinement_includes_ties_and_uses_the_error_of_the_challenger
+ignore_close,fury/rotation/hybrid/gear.rs,"} else {
+            self.is_close()","} else {
+            false",101,killed,1,fury::rotation::hybrid::gear::tests::paired_refinement_includes_ties_and_uses_the_error_of_the_challenger
+always_confirm,fury/rotation/hybrid/gear.rs,"} else {
+            self.is_close()","} else {
+            true",101,killed,1,fury::rotation::hybrid::gear::tests::paired_refinement_includes_ties_and_uses_the_error_of_the_challenger
+restored,,,,0,clean,1,

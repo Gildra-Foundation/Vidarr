@@ -106,7 +106,7 @@ def ranking(data, carts, realm, seed, mode, frozen):
     lines = data.splitlines()
     require(len(lines) in (13, 19), "round count")
     suffix = [b"seed", b"groups"]
-    if mode == "paired":
+    if mode in ("paired", "combined"):
         suffix.extend((b"pick_index", b"vs_pick_pct", b"vs_pick_se_pp"))
     require(lines[1].split(b"\t")[12:] == suffix, "round columns")
     require(
@@ -144,12 +144,14 @@ def ranking(data, carts, realm, seed, mode, frozen):
         require(set(result) == ids, "cohort changed")
         if i == 0:
             pilot = result
-    if mode == "paired":
-        repeated, leader = pair_decision(data)
+    if mode in ("paired", "combined"):
+        repeated, leader = pair_decision(data, combined=mode == "combined")
         require(
             int(leader) == next(iter(result)) and repeated == bool(len(stages) - 1),
             "paired decision",
         )
+    elif mode == "confirm":
+        require(len(stages) == 2, "missing confirmation")
     else:
         require(
             any(row["contender"] == "1" for row in list(pilot.values())[1:])

@@ -1,0 +1,9 @@
+Elkardia 1403 confirmed 3568 verified [3568, 3568, 3568] refined 0
+Elkardia 3676 confirmed 187 verified [187, 187, 187] refined 0
+build1 1403 confirmed 3568 verified [3568, 3568, 3568] refined 0
+build1 3676 confirmed 187 verified [187, 187, 187] refined 1
+build2 1403 confirmed 3568 verified [3568, 3568, 3568] refined 0
+build2 3676 confirmed 187 verified [187, 187, 187] refined 0
+build3 1403 confirmed 3568 verified [3568, 3568, 3568] refined 0
+build3 3676 confirmed 187 verified [187, 187, 187] refined 0
+matches 24 of 24 refined 1 median wall 1.0671 range 0.904872529 4.776554735 median CPU 5.3534 peak KiB 18748

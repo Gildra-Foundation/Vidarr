@@ -210,6 +210,18 @@ impl GearCheck<'_> {
             })
     }
 
+    /// Compare directly with the frozen reference while it leads. After a
+    /// change of leader we have no direct pairs against the new winner.
+    /// Use the original equipped-relative bands for *all* challengers in
+    /// that case. No reference is selected from observed samples.
+    pub fn unresolved(&self) -> bool {
+        if self.pick == Some(self.ranking[0].standing.index) {
+            self.needs_refinement()
+        } else {
+            self.is_close()
+        }
+    }
+
     /// Always keep every finalist and the baseline. Use a larger disjoint
     /// range and replace, never pool, the previous estimates. Call after
     /// persisting ranking(). The optional policy belongs to the caller.
@@ -412,10 +424,28 @@ mod tests {
         assert_eq!((id, gain.percent), (1, 0.));
         assert!(gain.standard_error_pp.abs() < 1e-12);
         assert!(tied.needs_refinement());
+        assert!(tied.unresolved());
 
         let clear = paired(1, 0.);
         assert_eq!(clear.ranking()[0].standing.index, 1);
         assert!(!clear.needs_refinement());
+        assert!(!clear.unresolved());
+
+        // The purchase is the only static pick. The equipped gear wins by
+        // a clear margin, then ties the purchase. Retain the original
+        // reference for every group even if it is no longer the winner.
+        let empty = [[ItemStats::default()]];
+        for (items, close) in [(&options[0], false), (&empty[0], true)] {
+            let check = Candidate { items, ..equipped }
+                .screen_gear(&empty, 1, gear)
+                .unwrap()
+                .verify_paired(config(Branch::Thane), 0.)
+                .unwrap();
+            assert_eq!(check.pick, Some(1));
+            assert_eq!(check.ranking()[0].standing.index, 0);
+            assert!(check.needs_refinement());
+            assert_eq!(check.unresolved(), close);
+        }
         let (_, g) = clear.ranking()[1].against_pick.unwrap();
         assert!(g.percent < 0. && g.standard_error_pp > 0.);
         // At fixed samples, moving the upper edge across zero must change
@@ -423,6 +453,7 @@ mod tests {
         let crossing = -g.percent / g.standard_error_pp;
         assert!(!paired(1, 0.9 * crossing).needs_refinement());
         assert!(paired(1, 1.1 * crossing).needs_refinement());
+        assert!(paired(1, 1.1 * crossing).unresolved());
     }
 
     #[test]
@@ -447,6 +478,7 @@ mod tests {
             [0, 1, 2, 3, 4, 5]
         );
         assert!(tied.is_close());
+        assert!(tied.unresolved());
         assert!(tied.confirm(cfg.groups).is_err());
         assert!(verify().confirm(u32::MAX as usize).is_err());
         assert!(equipped
@@ -461,6 +493,7 @@ mod tests {
             .unwrap();
         assert_eq!(none.ranking().len(), 1);
         assert!(!none.is_close());
+        assert!(!none.unresolved());
         options[6][0].strength = -1.;
         assert!(matches!(
             equipped.screen_gear(&options, 3, gear),

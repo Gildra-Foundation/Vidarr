@@ -43,7 +43,7 @@ def validate_pairs(data, reference):
     return repeat, winner == confirmed
 
 
-def pair_decision(data):
+def pair_decision(data, combined=False):
     lines = data.decode().splitlines()
     extra = ["pick_index", "vs_pick_pct", "vs_pick_se_pp"]
     require(lines[1].split("\t")[-3:] == extra, "pair fields")
@@ -81,7 +81,10 @@ def pair_decision(data):
                 require(e <= 1e-8, "self")
         winner = group[0]["index"]
         if stage == "pick":
-            repeat = winner != frozen or overlap
+            if combined and winner != frozen:
+                repeat = any(r["contender"] == "1" for r in group[1:])
+            else:
+                repeat = winner != frozen or overlap
     return repeat, winner
 
 

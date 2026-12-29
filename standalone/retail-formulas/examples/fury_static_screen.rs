@@ -1,6 +1,6 @@
 //! Two disjoint plate slots with no other effects or uniqueness constraints.
 //! Use only validated offers from extract_fury_static.py, one realm at a time.
-//! [--profile PATH] static|curve|pick|full|adaptive|confirm|paired MARKET BUDGET_COPPER WORKERS [SEED GROUPS BATCH_SIZE]
+//! [--profile PATH] static|curve|pick|full|adaptive|confirm|paired|combined MARKET BUDGET_COPPER WORKERS [SEED GROUPS BATCH_SIZE]
 #[path = "support/profile.rs"]
 mod profile;
 
@@ -185,7 +185,7 @@ fn main() -> io::Result<()> {
         ));
     }
     let template = actor.candidate();
-    let paired = mode == "paired";
+    let paired = matches!(mode.as_str(), "paired" | "combined");
     let rounds = paired || matches!(mode.as_str(), "adaptive" | "confirm");
     assert!(rounds || matches!(mode.as_str(), "static" | "curve" | "pick" | "full"));
     let data = std::fs::read_to_string(args.next().unwrap())?;
@@ -335,7 +335,13 @@ fn main() -> io::Result<()> {
         }
         .unwrap();
         publish("pick", check.ranking(), check.seed(), check.groups())?;
-        if mode == "confirm" || ((mode == "adaptive" || paired) && check.needs_refinement()) {
+        let repeat = match mode.as_str() {
+            "confirm" => true,
+            "combined" => check.unresolved(),
+            "adaptive" | "paired" => check.needs_refinement(),
+            _ => false,
+        };
+        if repeat {
             let larger = config.groups.checked_mul(4).unwrap();
             let refined = check.confirm(larger).unwrap();
             publish(
