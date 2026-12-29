@@ -1,0 +1,3 @@
+40 views per market, 560 views, 17120880 decisions
+6 compiled mutants detected
+wall s 39.020061 CPU s 16.31649 RSS MiB 75.605

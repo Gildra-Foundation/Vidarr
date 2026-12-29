@@ -1,0 +1,9 @@
+case,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,5,
+mask_alias,intake,1u64 << wearer.index(),1u64 << wearer.index().min(38),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+previous_stride,catalog,self.index() % RACES.len(),self.index() % 19,101,killed,5,catalog::identities::each_identity_is_unique_and_round_trips
+shift_id,catalog,return records[i].1;,return records[i].1 % 32 + 1;,101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+second_level,catalog,Self::$second => $b,Self::$second => $a,101,killed,5,catalog::identities::each_identity_is_unique_and_round_trips
+second_order,catalog,"$(Self::$second,)+","$(Self::$first,)+",101,killed,5,catalog::identities::each_identity_is_unique_and_round_trips intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::single_raw_capture_serves_every_requested_profile_once
+fallback,catalog,records[i].0.eq_ignore_ascii_case(name),i == 0,101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+restored,,,,0,clean,5,

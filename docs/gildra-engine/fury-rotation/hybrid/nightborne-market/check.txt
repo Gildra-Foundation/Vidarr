@@ -1,0 +1,5 @@
+42 views per market, 588 views, 17976924 decisions
+Nightborne81 masks 31 max lots 280 max pairs 4433
+Nightborne90 masks 31 max lots 349 max pairs 5913
+6 compiled mutants detected
+wall s 23.933807 CPU s 16.235645 RSS MiB 75.582

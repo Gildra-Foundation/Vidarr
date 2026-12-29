@@ -869,7 +869,11 @@ mod tests {
             assert_eq!(visited, [rows; Wearer::SUPPORTED.len()]);
             let hashes = digests.map(|digest| digest.finalize());
             for level in [81, 90] {
-                for (race, peer) in [("dark_iron_dwarf", "human"), ("maghar_orc", "orc")] {
+                for (race, peer) in [
+                    ("dark_iron_dwarf", "human"),
+                    ("maghar_orc", "orc"),
+                    ("nightborne", "orc"),
+                ] {
                     let i = Wearer::for_identity(race, level).unwrap().index();
                     let j = Wearer::for_identity(peer, level).unwrap().index();
                     assert_eq!(hashes[i], hashes[j], "{name} {realm} {race} {level}");

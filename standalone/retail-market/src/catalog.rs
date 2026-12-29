@@ -33,126 +33,79 @@ pub struct Eligible {
     pub set: bool,
 }
 
-/// Race controls eligibility and level controls variant allocation. The first
-/// three indices remain the original controls in archived audit order.
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
-#[repr(u8)]
-pub enum Wearer {
-    BloodElf81,
-    Pandaren90,
-    Dwarf90,
-    Human81,
-    Tauren81,
-    Goblin81,
-    Worgen81,
-    HighmountainTauren81,
-    Draenei81,
-    DracthyrHorde81,
-    DracthyrAlliance81,
-    PandarenAlliance81,
-    PandarenHorde81,
-    KulTiran81,
-    NightElf81,
-    Gnome81,
-    Orc81,
-    Troll81,
-    DarkIronDwarf81,
-    MagharOrc81,
-    BloodElf90,
-    Pandaren81,
-    Dwarf81,
-    Human90,
-    Tauren90,
-    Goblin90,
-    Worgen90,
-    HighmountainTauren90,
-    Draenei90,
-    DracthyrHorde90,
-    DracthyrAlliance90,
-    PandarenAlliance90,
-    PandarenHorde90,
-    KulTiran90,
-    NightElf90,
-    Gnome90,
-    Orc90,
-    Troll90,
-    DarkIronDwarf90,
-    MagharOrc90,
+// Resolve IDs at compile time from the profile catalog. Both pinned
+// ItemSparse versions use the compact M70 bits, including 11 and 13 for
+// Dark Iron and Mag'har. Runtime profile names remain case-sensitive.
+const fn m70_id(name: &str) -> u8 {
+    let records = &retail_formulas::fury::profile::RACES;
+    let mut i = 0;
+    while i < records.len() {
+        if records[i].0.eq_ignore_ascii_case(name) {
+            return records[i].1;
+        }
+        i += 1;
+    }
+    panic!("market race missing from Fury profile catalog")
 }
 
-// The two halves of SUPPORTED differ only in level. The wire rule below
-// never uses a drop level in place of the exact variant's required level.
-// These are the M70 race ID and faction (1 Horde, 2 Alliance, 0 unknown).
-const RACES: [(&str, u8, u8); 20] = [
-    ("blood_elf", 10, 1),
-    ("pandaren", 24, 0),
-    ("dwarf", 3, 2),
-    ("human", 1, 2),
-    ("tauren", 6, 1),
-    ("goblin", 9, 1),
-    ("worgen", 22, 2),
-    ("highmountain_tauren", 28, 1),
-    ("draenei", 11, 2),
-    ("dracthyr_horde", 16, 1),
-    ("dracthyr_alliance", 17, 2),
-    ("pandaren_alliance", 25, 2),
-    ("pandaren_horde", 26, 1),
-    ("kul_tiran", 32, 2),
-    ("night_elf", 4, 2),
-    ("gnome", 7, 2),
-    ("orc", 2, 1),
-    ("troll", 8, 1),
-    // Both pinned ItemSparse catalogs use compact race bits 11 and 13.
-    // ChrRaces IDs 34 and 36 would address unrelated bits in that field.
-    ("dark_iron_dwarf", 12, 2),
-    ("maghar_orc", 14, 1),
-];
+// Both halves of SUPPORTED follow the same race order. Keep variant names,
+// cache indices, levels and mask decisions together when adding a race.
+macro_rules! wearers {
+    ($(($name:literal, $side:literal, $first:ident: $a:literal, $second:ident: $b:literal)),+ $(,)?) => {
+        const RACES: &[(&str, u8, u8)] = &[$(($name, m70_id($name), $side)),+];
+
+        /// Race controls eligibility and level controls variant allocation.
+        #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+        #[repr(u8)]
+        pub enum Wearer {
+            $($first,)+
+            $($second,)+
+        }
+
+        impl Wearer {
+            pub const SUPPORTED: [Self; RACES.len() * 2] = [
+                $(Self::$first,)+
+                $(Self::$second,)+
+            ];
+
+            pub const fn level(self) -> u8 {
+                match self {
+                    $(Self::$first => $a, Self::$second => $b,)+
+                }
+            }
+        }
+    };
+}
+
+// Faction 1 Horde, 2 Alliance, 0 unknown. The first three entries retain
+// their original levels to preserve the control indices in archived audits.
+wearers! {
+    ("blood_elf", 1, BloodElf81: 81, BloodElf90: 90),
+    ("pandaren", 0, Pandaren90: 90, Pandaren81: 81),
+    ("dwarf", 2, Dwarf90: 90, Dwarf81: 81),
+    ("human", 2, Human81: 81, Human90: 90),
+    ("tauren", 1, Tauren81: 81, Tauren90: 90),
+    ("goblin", 1, Goblin81: 81, Goblin90: 90),
+    ("worgen", 2, Worgen81: 81, Worgen90: 90),
+    ("highmountain_tauren", 1, HighmountainTauren81: 81, HighmountainTauren90: 90),
+    ("draenei", 2, Draenei81: 81, Draenei90: 90),
+    ("dracthyr_horde", 1, DracthyrHorde81: 81, DracthyrHorde90: 90),
+    ("dracthyr_alliance", 2, DracthyrAlliance81: 81, DracthyrAlliance90: 90),
+    ("pandaren_alliance", 2, PandarenAlliance81: 81, PandarenAlliance90: 90),
+    ("pandaren_horde", 1, PandarenHorde81: 81, PandarenHorde90: 90),
+    ("kul_tiran", 2, KulTiran81: 81, KulTiran90: 90),
+    ("night_elf", 2, NightElf81: 81, NightElf90: 90),
+    ("gnome", 2, Gnome81: 81, Gnome90: 90),
+    ("orc", 1, Orc81: 81, Orc90: 90),
+    ("troll", 1, Troll81: 81, Troll90: 90),
+    ("dark_iron_dwarf", 2, DarkIronDwarf81: 81, DarkIronDwarf90: 90),
+    ("maghar_orc", 1, MagharOrc81: 81, MagharOrc90: 90),
+    ("nightborne", 1, Nightborne81: 81, Nightborne90: 90),
+}
 
 impl Wearer {
     /// Legacy control order for collect_all and its archived reports.
     pub const ALL: [Self; 3] = [Self::BloodElf81, Self::Pandaren90, Self::Dwarf90];
-    pub const SUPPORTED: [Self; RACES.len() * 2] = [
-        Self::BloodElf81,
-        Self::Pandaren90,
-        Self::Dwarf90,
-        Self::Human81,
-        Self::Tauren81,
-        Self::Goblin81,
-        Self::Worgen81,
-        Self::HighmountainTauren81,
-        Self::Draenei81,
-        Self::DracthyrHorde81,
-        Self::DracthyrAlliance81,
-        Self::PandarenAlliance81,
-        Self::PandarenHorde81,
-        Self::KulTiran81,
-        Self::NightElf81,
-        Self::Gnome81,
-        Self::Orc81,
-        Self::Troll81,
-        Self::DarkIronDwarf81,
-        Self::MagharOrc81,
-        Self::BloodElf90,
-        Self::Pandaren81,
-        Self::Dwarf81,
-        Self::Human90,
-        Self::Tauren90,
-        Self::Goblin90,
-        Self::Worgen90,
-        Self::HighmountainTauren90,
-        Self::Draenei90,
-        Self::DracthyrHorde90,
-        Self::DracthyrAlliance90,
-        Self::PandarenAlliance90,
-        Self::PandarenHorde90,
-        Self::KulTiran90,
-        Self::NightElf90,
-        Self::Gnome90,
-        Self::Orc90,
-        Self::Troll90,
-        Self::DarkIronDwarf90,
-        Self::MagharOrc90,
-    ];
 
     pub const fn index(self) -> usize {
         self as usize
@@ -164,51 +117,6 @@ impl Wearer {
 
     pub const fn race(self) -> &'static str {
         RACES[self.race_index()].0
-    }
-
-    pub const fn level(self) -> u8 {
-        match self {
-            Self::BloodElf81
-            | Self::Pandaren81
-            | Self::Dwarf81
-            | Self::Human81
-            | Self::Tauren81
-            | Self::Goblin81
-            | Self::Worgen81
-            | Self::HighmountainTauren81
-            | Self::Draenei81
-            | Self::DracthyrHorde81
-            | Self::DracthyrAlliance81
-            | Self::PandarenAlliance81
-            | Self::PandarenHorde81
-            | Self::KulTiran81
-            | Self::NightElf81
-            | Self::Gnome81
-            | Self::Orc81
-            | Self::Troll81
-            | Self::DarkIronDwarf81
-            | Self::MagharOrc81 => 81,
-            Self::BloodElf90
-            | Self::Pandaren90
-            | Self::Dwarf90
-            | Self::Human90
-            | Self::Tauren90
-            | Self::Goblin90
-            | Self::Worgen90
-            | Self::HighmountainTauren90
-            | Self::Draenei90
-            | Self::DracthyrHorde90
-            | Self::DracthyrAlliance90
-            | Self::PandarenAlliance90
-            | Self::PandarenHorde90
-            | Self::KulTiran90
-            | Self::NightElf90
-            | Self::Gnome90
-            | Self::Orc90
-            | Self::Troll90
-            | Self::DarkIronDwarf90
-            | Self::MagharOrc90 => 90,
-        }
     }
 
     pub fn from_profile(
@@ -721,6 +629,7 @@ mod tests {
                 assert!(matches!(side, 1 | 2));
                 assert_eq!(low & (1 << 11) != 0, side == 2);
                 assert_eq!(low & (1 << 13) != 0, side == 1);
+                assert_eq!(low & (1 << 26) != 0, side == 1);
                 let rules = &catalog.decisions[&id];
                 let wrong_slot = rules.decision(Wearer::Dwarf90) == Err("wrong_slot");
                 for (wearer, faction) in [
@@ -728,6 +637,8 @@ mod tests {
                     (Wearer::DarkIronDwarf90, 2),
                     (Wearer::MagharOrc81, 1),
                     (Wearer::MagharOrc90, 1),
+                    (Wearer::Nightborne81, 1),
+                    (Wearer::Nightborne90, 1),
                 ] {
                     let expected = if wrong_slot {
                         Some("wrong_slot")
@@ -761,7 +672,11 @@ mod tests {
             f[2] = ((mask >> 64) as i64).to_string();
             let rules = super::classify([4, 4, 1], &f).unwrap();
             for level in [81, 90] {
-                for (name, expected) in [("dark_iron_dwarf", 11), ("maghar_orc", 13)] {
+                for (name, expected) in [
+                    ("dark_iron_dwarf", 11),
+                    ("maghar_orc", 13),
+                    ("nightborne", 26),
+                ] {
                     let w = Wearer::for_identity(name, level).unwrap();
                     assert_eq!(
                         rules.decision(w).is_ok(),
@@ -930,12 +845,14 @@ mod identities {
     #[test]
     fn each_identity_is_unique_and_round_trips() {
         assert_eq!(RACES.len(), retail_formulas::fury::profile::RACES.len());
-        for (name, id, _) in RACES {
+        for &(name, id, _) in RACES {
             assert_eq!(retail_formulas::fury::profile::race_id(name), Some(id));
         }
         let mut pairs = BTreeSet::new();
         for (i, w) in Wearer::SUPPORTED.into_iter().enumerate() {
             assert_eq!(i, w.index());
+            let expected = format!("{}{}", w.race().replace('_', ""), w.level());
+            assert_eq!(format!("{w:?}").to_ascii_lowercase(), expected);
             assert!(pairs.insert((w.race(), w.level())));
             assert_eq!(Wearer::for_identity(w.race(), w.level()).unwrap(), w);
         }
@@ -956,6 +873,7 @@ mod identities {
             "troll",
             "dark_iron_dwarf",
             "maghar_orc",
+            "nightborne",
             "worgen",
             "dwarf",
             "pandaren",
@@ -974,6 +892,7 @@ mod identities {
             }
         }
         for bad in [
+            "nightborne ",
             "night_elf_dawn",
             "",
             "Human",
@@ -1003,6 +922,7 @@ mod identities {
                 4 => 7 << 23,
                 5 => 1 << 11,
                 6 => 1 << 13,
+                7 => 1 << 26,
                 _ => draw(),
             };
             let high = if i % 3 == 0 { 0 } else { u32::MAX };
@@ -1038,6 +958,7 @@ mod identities {
                     "troll" => (1 << 7, 2),
                     "dark_iron_dwarf" => (1 << 11, 1),
                     "maghar_orc" => (1 << 13, 2),
+                    "nightborne" => (1 << 26, 2),
                     name => panic!("{name}"),
                 };
                 let expected = if class == 2 {

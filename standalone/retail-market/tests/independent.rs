@@ -114,6 +114,7 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
             ("troll", 8, "human"),
             ("dark_iron_dwarf", 12, allied_source),
             ("maghar_orc", 14, allied_source),
+            ("nightborne", 27, "human"),
             ("night_elf_day", 4, "human"),
             ("night_elf_night", 4, "human"),
         ] {
@@ -224,6 +225,7 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
         assert_ne!(scores("orc"), scores("troll"));
         assert_ne!(scores("maghar_orc"), scores("orc"));
         assert_ne!(scores("dark_iron_dwarf"), scores("maghar_orc"));
+        assert_ne!(scores("nightborne"), scores("human"));
         assert_ne!(scores("troll"), scores("draenei"));
         assert_ne!(scores("night_elf_day"), scores("night_elf_night"));
         assert_ne!(scores("dracthyr_horde"), scores("tauren"));
@@ -330,6 +332,7 @@ fn incomplete_or_unverified_gear_rejects_the_whole_batch_before_output() {
         s.replace("race=human", "race=troll\ntime_of_day=night"),
         s.replace("race=human", "race=dark_iron_dwarf\ntime_of_day=day"),
         s.replace("race=human", "race=maghar_orc\ntime_of_day=night"),
+        s.replace("race=human", "race=nightborne\ntime_of_day=day"),
         s.replace("race=human", "race=night_elf"),
         s.replace("race=human", "race=night_elf\ntime_of_day=dawn"),
         s.replace("race=human", "race=night_elf_day"),
@@ -379,6 +382,7 @@ fn incomplete_or_unverified_gear_rejects_the_whole_batch_before_output() {
             ("troll", horde_check),
             ("maghar_orc", horde_check),
             ("dark_iron_dwarf", alliance_check),
+            ("nightborne", horde_check),
             ("pandaren", "race"),
         ] {
             let file = root.0.join(format!("{race}.simc"));
