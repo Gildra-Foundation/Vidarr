@@ -821,8 +821,8 @@ mod tests {
     }
 
     #[test]
-    fn early_charge_completion_preserves_a_pending_rampage_tail() {
-        let mut h = model(&[]);
+    fn haste_rescheduled_charge_preserves_a_pending_rampage_tail() {
+        let mut h = model(&[112259, 112275]);
         h.set_slayer_timing(SlayerTiming::M70).unwrap();
         let law = h.variable.as_ref().unwrap();
         let v = law.view(&h, Health::new(4_000_000).unwrap()).unwrap();
@@ -834,6 +834,12 @@ mod tests {
                 tail: tail * 3000,
                 ..Point::default()
             };
+            // Frenzy expires 1 ms before recharge. The rescaled charge
+            // still takes 1 ms, but its queue loses the extra millisecond.
+            law.speed
+                .grant(&mut x.speed, Trigger::FourthRampageHit)
+                .unwrap();
+            x.speed.advance((law.speed.frenzy_ms - 98) * 3000);
             x.s.debt =
                 law.timing
                     .ready_debt(v.model(&x).strikes.ready_debt, law.recharge, law.speed(&x))

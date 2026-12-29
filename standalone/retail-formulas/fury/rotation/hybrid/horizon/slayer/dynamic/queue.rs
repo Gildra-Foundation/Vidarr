@@ -9,14 +9,16 @@ impl View<'_> {
     fn blow_delay(&self, x: &Point, speed: Speed) -> u64 {
         let ready = self.model(x).strikes.ready_debt;
         let cutoff = self.law.timing.ready_debt(ready, self.law.recharge, speed);
-        let left = x.s.debt.saturating_sub(cutoff);
-        // cooldown.cpp:439–451 sets ready to first recharge + 1 ms when
-        // consuming the last charge. Subsequent haste rescaling clears it.
-        if left > 0 && x.last_charge {
-            left + MS
+        // A final charge queues at recharge + 1 ms (cooldown.cpp:439–451).
+        // Recharge makes a fresh choice ready, but leaves an existing
+        // appointment alone (cooldown.cpp:32–66, action.cpp:2161–2168).
+        // A haste change can reschedule it and clears last_charge.
+        let guard = x.last_charge && (x.s.debt > cutoff || x.queued.is_some());
+        x.s.debt.saturating_sub(if guard {
+            cutoff.saturating_sub(MS)
         } else {
-            left
-        }
+            cutoff
+        })
     }
 
     fn delay(&self, x: &Point, a: Action) -> u64 {
@@ -120,13 +122,13 @@ impl View<'_> {
             // The first row of the renewal table is the one-poll law.
             SlayerPoll::Distributed | SlayerPoll::Mean => MS,
         };
-        let queued = x.queued.take();
+        let queued = x.queued;
         if let Some(a) = queued {
             let left = self.delay(x, a);
             if left > 0 {
-                x.queued = queued;
                 return Ok((None, left));
             }
+            x.queued = None;
             if !self.valid(x, a) {
                 return Ok((None, retry.max(MS)));
             }
@@ -364,3 +366,6 @@ mod tests {
 
 #[cfg(test)]
 mod cancellation;
+
+#[cfg(test)]
+mod charges;

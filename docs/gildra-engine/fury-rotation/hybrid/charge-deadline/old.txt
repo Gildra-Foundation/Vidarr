@@ -1,0 +1,30 @@
+running 3 tests
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::charges::haste_before_recharge_reschedules_the_queue_and_clears_the_extra_millisecond ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::charges::splitting_the_wait_cannot_change_its_deadline_or_defer_a_new_cast ... FAILED
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::charges::white_contact_at_recharge_cannot_advance_a_queued_blow_past_the_rampage_tail ... FAILED
+
+failures:
+
+---- fury::rotation::hybrid::horizon::slayer::dynamic::queue::charges::splitting_the_wait_cannot_change_its_deadline_or_defer_a_new_cast stdout ----
+
+thread 'fury::rotation::hybrid::horizon::slayer::dynamic::queue::charges::splitting_the_wait_cannot_change_its_deadline_or_defer_a_new_cast' panicked at fury/rotation/hybrid/horizon/slayer/dynamic/queue/charges.rs:84:21:
+assertion `left == right` failed
+  left: 0
+ right: 3000
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- fury::rotation::hybrid::horizon::slayer::dynamic::queue::charges::white_contact_at_recharge_cannot_advance_a_queued_blow_past_the_rampage_tail stdout ----
+
+thread 'fury::rotation::hybrid::horizon::slayer::dynamic::queue::charges::white_contact_at_recharge_cannot_advance_a_queued_blow_past_the_rampage_tail' panicked at fury/rotation/hybrid/horizon/slayer/dynamic/queue/charges.rs:40:17:
+assertion `left == right` failed
+  left: 297000
+ right: 300000
+
+
+failures:
+    fury::rotation::hybrid::horizon::slayer::dynamic::queue::charges::splitting_the_wait_cannot_change_its_deadline_or_defer_a_new_cast
+    fury::rotation::hybrid::horizon::slayer::dynamic::queue::charges::white_contact_at_recharge_cannot_advance_a_queued_blow_past_the_rampage_tail
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 513 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `--lib`
