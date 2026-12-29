@@ -1,0 +1,3 @@
+run,mode,jobs,workers,resident,seed,groups,wall_s,user_s,sys_s,rss_kib
+0,plate,9,8,1,56113,4096,1.263374625,5.248320,0.092428,67440
+1,control,9,8,1,998731,4096,79.213122144,440.530142,3.460785,77544
