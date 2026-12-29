@@ -1,0 +1,503 @@
+{
+  "build": "12.1.0.69587",
+  "commit": "18428cd3902412abc8ee274d19567d603e674e66",
+  "engine_sha256": {
+    "class_modules/apl/apl_warrior.cpp": "bc9473e51e3d4d233793d6d165eb0165183f61eebde5c119ddd8aaa7b1202ec1",
+    "dbc/generated/sc_spell_data.inc": "e9d7cf70f168c7fb8f06a907e757beeee0cbbb556ecbfa299df5adfe9dff133f",
+    "dbc/generated/racial_spells.inc": "7c92532ba14cb1ac346cac873600075172e4ed8bb9e81a1b1c6278b6cb6fb129",
+    "dbc/generated/sc_scale_data.inc": "aec04efc71cf52db465bb7a258c559101926eafb39b4b362fc82d619180fa0d3",
+    "dbc/sc_extra_data.inc": "4b5d49d5be63d3ec82d799c91a3ef30f31080b075f23f6087991b164b9d01b7d",
+    "action/action.cpp": "b04a5f1e942c21ac7db3125f23247d3aecf6fc6701eb6d6c1350f0bb7a762e92",
+    "action/attack.hpp": "6868d045bcf7912f64a44e80f952b7052dc08f2c791cd3f67afd599a175b2ae1",
+    "action/attack.cpp": "3992c57eedc311d8dbca2ac09167598e1cd8bee719db577250b1a37f9bbec37e",
+    "action/dot.cpp": "885e6c299956519dca58b1a7e1650745f25d62a0105d62fe2214ebcac704c8eb",
+    "buff/buff.cpp": "e0645fc16c38a8ade1b23e07d91620d620a9eac2107a27e4e91b2bf6edc4addc",
+    "buff/buff.hpp": "2ecf45ef36d0b6b520546d0aa42d84053e5cb1e3a948dd9a5ee16a543a80fcf8",
+    "class_modules/sc_warrior.cpp": "460dc1cb2e51a1c7ea94a3bd1320ec0e89743c9b0f329d6a6b9cbfdbe1b11bba",
+    "dbc/generated/trait_data.inc": "7818328b2f870167cffefcb4e6571ec582dc3399064ac9d69a390d9becaa66b2",
+    "dbc/data_enums.hh": "2889f5766c8aedb305573a3f609819b43768d14cbfb6ed09a918b72b5d42597e",
+    "dbc/racial_spells.cpp": "2a6f6f794a000518675795a33818226d94e272bb3ffe40cced8854a4b921fa13",
+    "dbc/sc_const_data.cpp": "cf54989f52842087b67add28d9cd7ef4b721a746cf95dc597ca6a07a4a2cb2bd",
+    "dbc/spell_data.cpp": "eeca62b634c2b7c5b09318c2f55b7de1c25a01d979618deb6c514cc8eca21a79",
+    "dbc/spell_data.hpp": "ef81b1bb9a64f0605256b8889b55fff338229ecdb477a37f4a44bd487e5a390a",
+    "player/player.cpp": "b101a96fd748212c196730fc3b6b04a3517bde594401ab8abc97cd0830138786",
+    "sc_enums.hpp": "64e10c19d4b7e860b2d423342dc7cf13ad962477023d19e71c10b32adddc3c1f",
+    "sim/cooldown.cpp": "1c45a27a6d6eba382498485d3b97f62778041be718eec8b1fb5282e482d29baf",
+    "sim/event_manager.cpp": "f2abab5a71b0d793ece2e7cd96b8301890da5961950e3f810be0a1eed25ba201",
+    "util/timespan.hpp": "ed2cb3f1fb9f888985d878ffc8034405ed93884afc1a2ee968c57b2101425541",
+    "util/util.cpp": "30737d317fa5d312985952fa2945093c523b583033b75d855dcf104141c14e4d"
+  },
+  "apl_sha256": "bccb8debc79b61b82d352790c1827420aad15dc539d36026ea2ac4e8c8b0062a",
+  "apl_line_cpp_line_list_action": [
+    [
+      28,
+      39,
+      "default",
+      "auto_attack"
+    ],
+    [
+      29,
+      40,
+      "default",
+      "charge,if=time<=0.5|movement.distance>5"
+    ],
+    [
+      37,
+      48,
+      "default",
+      "berserking,if=buff.recklessness.up"
+    ],
+    [
+      38,
+      49,
+      "default",
+      "blood_fury"
+    ],
+    [
+      42,
+      53,
+      "default",
+      "run_action_list,name=slayer,if=talent.slayers_dominance&active_enemies=1"
+    ],
+    [
+      44,
+      55,
+      "default",
+      "run_action_list,name=thane,if=talent.lightning_strikes&active_enemies=1"
+    ],
+    [
+      47,
+      58,
+      "slayer",
+      "recklessness"
+    ],
+    [
+      85,
+      96,
+      "thane",
+      "recklessness"
+    ],
+    [
+      86,
+      97,
+      "thane",
+      "avatar"
+    ]
+  ],
+  "levels": [
+    {
+      "level": 81,
+      "warrior_line": 213,
+      "warrior": 192,
+      "race_offsets": {
+        "orc": 3,
+        "troll": 1
+      },
+      "strength": {
+        "orc": 195,
+        "troll": 193
+      },
+      "item_line": 336,
+      "item": "40.52062962",
+      "raw_ap": "52.12083494698398",
+      "buff_ap": 52
+    },
+    {
+      "level": 90,
+      "warrior_line": 222,
+      "warrior": 620,
+      "race_offsets": {
+        "orc": 3,
+        "troll": 1
+      },
+      "strength": {
+        "orc": 623,
+        "troll": 621
+      },
+      "item_line": 337,
+      "item": "131.0804863",
+      "raw_ap": "168.6060768374777",
+      "buff_ap": 168
+    }
+  ],
+  "spells": [
+    {
+      "line": 10,
+      "id": 100,
+      "name": "Charge",
+      "race": "0x0000000000000000",
+      "classes": "0x00000001",
+      "cooldown_ms": 1500,
+      "gcd_ms": 0,
+      "duration_ms": 0,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": []
+    },
+    {
+      "line": 93,
+      "id": 1719,
+      "name": "Recklessness",
+      "race": "0x0000000000000000",
+      "classes": "0x00000001",
+      "cooldown_ms": 90000,
+      "gcd_ms": 0,
+      "duration_ms": 12000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": []
+    },
+    {
+      "line": 715,
+      "id": 20572,
+      "name": "Blood Fury",
+      "race": "0x0000000000000002",
+      "classes": "0x0000002d",
+      "cooldown_ms": 120000,
+      "gcd_ms": 0,
+      "duration_ms": 15000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 32818,
+          "id": 11564,
+          "index": 0,
+          "type": 6,
+          "aura": 99,
+          "scale": -1,
+          "flags": 0,
+          "coefficient": "1.286279",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "0.0000"
+        },
+        {
+          "line": 32819,
+          "id": 11565,
+          "index": 1,
+          "type": 6,
+          "aura": 124,
+          "scale": -1,
+          "flags": 0,
+          "coefficient": "1.286279",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "0.0000"
+        }
+      ]
+    },
+    {
+      "line": 958,
+      "id": 26297,
+      "name": "Berserking",
+      "race": "0x0000000000000080",
+      "classes": "0x00003fff",
+      "cooldown_ms": 180000,
+      "gcd_ms": 0,
+      "duration_ms": 12000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 33169,
+          "id": 16247,
+          "index": 0,
+          "type": 6,
+          "aura": 193,
+          "scale": 0,
+          "flags": 0,
+          "coefficient": "0.000000",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "10.0000"
+        }
+      ]
+    },
+    {
+      "line": 3784,
+      "id": 113344,
+      "name": "Bloodbath",
+      "race": "0x0000000000000000",
+      "classes": "0x00000001",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 6000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 37511,
+          "id": 126202,
+          "index": 0,
+          "type": 6,
+          "aura": 3,
+          "scale": 0,
+          "flags": 0,
+          "coefficient": "0.000000",
+          "ap": "0.936300",
+          "period_ms": 3000,
+          "base": "0.0000"
+        }
+      ]
+    },
+    {
+      "line": 10734,
+      "id": 262115,
+      "name": "Deep Wounds",
+      "race": "0x0000000000000000",
+      "classes": "0x00000001",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 6000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 48165,
+          "id": 623125,
+          "index": 0,
+          "type": 6,
+          "aura": 3,
+          "scale": 0,
+          "flags": 0,
+          "coefficient": "0.000000",
+          "ap": "0.242466",
+          "period_ms": 1000,
+          "base": "0.0000"
+        }
+      ]
+    },
+    {
+      "line": 19000,
+      "id": 385042,
+      "name": "Gushing Wound",
+      "race": "0x0000000000000000",
+      "classes": "0x00000001",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 6000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 61648,
+          "id": 1018044,
+          "index": 0,
+          "type": 6,
+          "aura": 53,
+          "scale": 0,
+          "flags": 0,
+          "coefficient": "0.000000",
+          "ap": "0.405000",
+          "period_ms": 2000,
+          "base": "0.0000"
+        }
+      ]
+    },
+    {
+      "line": 19002,
+      "id": 385060,
+      "name": "Odyn's Fury",
+      "race": "0x0000000000000000",
+      "classes": "0x00000001",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 4000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 61657,
+          "id": 1018081,
+          "index": 1,
+          "type": 6,
+          "aura": 3,
+          "scale": 0,
+          "flags": 0,
+          "coefficient": "0.000000",
+          "ap": "1.300000",
+          "period_ms": 1000,
+          "base": "0.0000"
+        }
+      ]
+    },
+    {
+      "line": 9044,
+      "id": 227847,
+      "name": "Bladestorm",
+      "race": "0x0000000000000000",
+      "classes": "0x00000001",
+      "cooldown_ms": 90000,
+      "gcd_ms": 1500,
+      "duration_ms": 6000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [
+        169,
+        173,
+        273
+      ],
+      "effects": [
+        {
+          "line": 45915,
+          "id": 342669,
+          "index": 0,
+          "type": 6,
+          "aura": 23,
+          "scale": 0,
+          "flags": 0,
+          "coefficient": "0.000000",
+          "ap": "0.000000",
+          "period_ms": 1000,
+          "base": "8.0000"
+        }
+      ]
+    },
+    {
+      "line": 24085,
+      "id": 446035,
+      "name": "Bladestorm",
+      "race": "0x0000000000000000",
+      "classes": "0x00000001",
+      "cooldown_ms": 90000,
+      "gcd_ms": 1500,
+      "duration_ms": 6000,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [
+        169,
+        173,
+        273
+      ],
+      "effects": [
+        {
+          "line": 70808,
+          "id": 1143207,
+          "index": 0,
+          "type": 6,
+          "aura": 23,
+          "scale": 0,
+          "flags": 0,
+          "coefficient": "0.000000",
+          "ap": "0.000000",
+          "period_ms": 1000,
+          "base": "8.0000"
+        }
+      ]
+    },
+    {
+      "line": 714,
+      "id": 20557,
+      "name": "Beast Slaying",
+      "race": "0x0000000000000080",
+      "classes": "0x00003fff",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 0,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 32817,
+          "id": 11553,
+          "index": 0,
+          "type": 6,
+          "aura": 447,
+          "scale": 0,
+          "flags": 0,
+          "coefficient": "0.000000",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "20.0000"
+        }
+      ]
+    },
+    {
+      "line": 759,
+      "id": 21563,
+      "name": "Command",
+      "race": "0x0000000000000002",
+      "classes": "0x00003fff",
+      "cooldown_ms": 0,
+      "gcd_ms": 0,
+      "duration_ms": 0,
+      "scaling_limits": [
+        0,
+        0,
+        0
+      ],
+      "tick_flags": [],
+      "effects": [
+        {
+          "line": 32889,
+          "id": 12247,
+          "index": 0,
+          "type": 6,
+          "aura": 429,
+          "scale": 0,
+          "flags": 0,
+          "coefficient": "0.000000",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "1.0000"
+        },
+        {
+          "line": 32890,
+          "id": 1038628,
+          "index": 1,
+          "type": 6,
+          "aura": 531,
+          "scale": 0,
+          "flags": 0,
+          "coefficient": "0.000000",
+          "ap": "0.000000",
+          "period_ms": 0,
+          "base": "1.0000"
+        }
+      ]
+    }
+  ]
+}

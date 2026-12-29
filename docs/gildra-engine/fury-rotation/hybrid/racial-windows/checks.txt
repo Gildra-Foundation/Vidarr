@@ -1,0 +1,7 @@
+baseline MATCH
+unguarded Berserking KILLED ValueError: Fury APL line 37: 'default_->add_action( "berserking,if=buff.recklessness.up" );' != 'default_->add_action( "berserking" );'
+double AP KILLED ValueError: Blood Fury: [104, 336] != [52, 168]
+nearest AP KILLED ValueError: Blood Fury: [52, 169] != [52, 168]
+copy troll offset to orc KILLED report diff
+read cooldown as GCD KILLED ValueError: Recklessness: (90000, 90000, 12000) != (90000, 0, 12000)
+snapshot all ticks KILLED ValueError: compute on cast: 32768 != 0
