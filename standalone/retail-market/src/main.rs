@@ -3,13 +3,17 @@
 use retail_formulas::{
     fury::{
         plate::{self, Market},
-        priority::Branch,
         profile::{Control, StaticProfile},
         rotation::hybrid::{Comparison, GearCheck, GearRow, GearScreen, SlayerTiming},
     },
     selection::requests,
 };
-use retail_market::{catalog::Catalog, dbc, intake, levels, prepared::Prepared, reservations};
+use retail_market::{
+    catalog::{Catalog, Wearer},
+    dbc, intake, levels,
+    prepared::Prepared,
+    reservations,
+};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
@@ -90,10 +94,18 @@ fn details(m: &Market<'_>, rows: &[GearRow], seed: u64, groups: usize) -> Value 
 
 struct Actor {
     actor: StaticProfile,
+    wearer: Wearer,
     profile_sha256: String,
 }
 impl Actor {
-    fn load(path: &str) -> Result<Self> {
+    fn scope(&self) -> &'static str {
+        if self.wearer == Wearer::BloodElf81 {
+            "elkardia_plain_head_chest"
+        } else {
+            "fury_plain_head_chest"
+        }
+    }
+    fn load(path: &str, exclude_omnium: bool) -> Result<Self> {
         const MAX: u64 = 64 * 1024;
         let mut profile = String::new();
         File::open(path)?
@@ -102,11 +114,17 @@ impl Actor {
         if profile.len() as u64 > MAX {
             return Err(Error::other("profile exceeds 64 KiB"));
         }
-        let actor = Control::Elkardia.load_static(&profile).map_err(debug)?;
-        if !actor.excluded_omnium().is_empty() || actor.branch() != Branch::Thane {
-            return Err(Error::other("requires Mountain Thane without Omnium"));
+        let control = Control::identify(&profile)
+            .ok_or_else(|| Error::other("unknown or ambiguous profile"))?;
+        let actor = control.load_static(&profile).map_err(debug)?;
+        if !actor.excluded_omnium().is_empty() && !exclude_omnium {
+            return Err(Error::other(
+                "unsupported Omnium effects, use --exclude-omnium for a stat-only comparison",
+            ));
         }
+        let wearer = Wearer::from_profile(&actor).map_err(Error::other)?;
         Ok(Self {
+            wearer,
             profile_sha256: format!("{:x}", Sha256::digest(profile.as_bytes())),
             actor,
         })
@@ -117,7 +135,8 @@ type MarketKey<'a> = (&'a str, u32, u64);
 struct Shared<'a> {
     db: dbc::Tables,
     levels: levels::Levels,
-    markets: HashMap<MarketKey<'a>, OnceLock<std::result::Result<Prepared, String>>>,
+    markets: HashMap<MarketKey<'a>, OnceLock<std::result::Result<Box<[Prepared]>, String>>>,
+    wearers: Vec<Wearer>,
     mode: Mode,
     seed: u64,
     groups: usize,
@@ -135,15 +154,22 @@ fn summary(m: &Market<'_>, check: &GearCheck<'_>, refined: bool) -> Value {
 }
 
 impl Shared<'_> {
-    fn traced(&self, job: &Job<'_>, catalog: &Catalog, path: &Path) -> Result<intake::Intake> {
+    fn traced(
+        &self,
+        job: &Job<'_>,
+        catalog: &Catalog,
+        wearer: Wearer,
+        path: &Path,
+    ) -> Result<intake::Intake> {
         let mut writer = BufWriter::new(File::create_new(path.join("lots.jsonl"))?);
         let mut status = Ok(());
-        let input = intake::collect(
+        let input = intake::collect_for(
             catalog,
             job.realm,
             job.budget,
             &self.db,
             &self.levels,
+            wearer,
             |a, mask, why, plain| {
                 if status.is_ok() {
                     status = serde_json::to_writer(
@@ -172,35 +198,57 @@ impl Shared<'_> {
     ) -> Result<Outcome<'a>> {
         fs::create_dir(path)?;
         let actor = &input.actor;
-        let (offers, sums) = reservations::bounds(job.snapshot, job.realm).map_err(Error::other)?;
+        let (offers, sums) = reservations::bounds_for(job.snapshot, job.realm, input.wearer)
+            .map_err(Error::other)?;
         let check_offers = |audit: &intake::Audit| {
             if audit.ordinary[0] + audit.ordinary[3] > offers {
                 return Err("more offers than reserved".to_string());
             }
             Ok(())
         };
+        let candidate = actor.candidate();
+        save(
+            path,
+            "actor.json",
+            &json!({
+                "profile_sha256":input.profile_sha256,
+                "race":candidate.race,"level":candidate.build.level(),"branch":format!("{:?}",actor.branch()),
+                "excluded_omnium":actor.excluded_omnium(),"gear_effects":false,
+                "preserve_replaced_enhancements":false,
+                "equipped_stats":candidate.items.iter().map(|s|[s.strength,s.armor,s.bonus_armor,s.ratings[0],s.ratings[1],s.ratings[2],s.ratings[3]]).collect::<Vec<_>>(),
+                "weapon_dps":candidate.weapons.map(|w|w.dps)
+            }),
+        )?;
         let traced;
         let (receipt, audit, m) = if self.mode == Mode::Audit {
-            traced = self.traced(job, catalog, path)?;
+            traced = self.traced(job, catalog, input.wearer, path)?;
             check_offers(&traced.audit).map_err(Error::other)?;
-            let m = plate::streamed(actor, traced.slots, job.budget, workers);
+            let m = plate::streamed_stat_only(actor, traced.slots, job.budget, workers);
             (&traced.receipt, traced.audit, m)
         } else {
             // Share only the immutable offers. Build-specific totals, predictions
             // and paired samples are private to each request.
             let market = self.markets[&(job.snapshot, job.realm, job.budget)]
                 .get_or_init(|| {
-                    let market =
-                        Prepared::load(catalog, job.realm, job.budget, &self.db, &self.levels)?;
-                    check_offers(&market.audit())?;
-                    Ok(market)
+                    Prepared::load_many(
+                        catalog,
+                        job.realm,
+                        job.budget,
+                        &self.db,
+                        &self.levels,
+                        &self.wearers,
+                    )
                 })
                 .as_ref()
-                .map_err(|e| Error::other(e.clone()))?;
+                .map_err(|e| Error::other(e.clone()))?
+                .iter()
+                .find(|m| m.wearer() == input.wearer)
+                .ok_or_else(|| Error::other("missing wearer market"))?;
+            check_offers(&market.audit()).map_err(Error::other)?;
             let m = if self.mode == Mode::Control {
-                market.exhaustive(actor, workers)
+                market.exhaustive_stat_only(actor, workers)
             } else {
-                market.streamed(actor, workers)
+                market.streamed_stat_only(actor, workers)
             };
             (market.receipt(), market.audit(), m)
         };
@@ -212,7 +260,7 @@ impl Shared<'_> {
             path,
             "audit.json",
             &json!({
-                "scope":"elkardia_plain_head_chest","complete_market":false,
+                "scope":input.scope(),"complete_market":false,
                 "snapshot":job.snapshot,"realm":job.realm,"region":receipt.region,"budget":job.budget,
                 "digest":receipt.digest,"rows":receipt.rows,"slot_names":intake::SLOT_NAMES,"audit":audit,
                 "profile_sha256":input.profile_sha256
@@ -296,7 +344,7 @@ fn main() -> Result<()> {
     let [mode, data, fixtures, profile, workers, resident, seed, groups, out, jobs @ ..] =
         args.as_slice()
     else {
-        return Err(Error::other("audit|plate|control DATA FIXTURES PROFILE WORKERS RESIDENT SEED GROUPS OUT [--memory-mib N] [--also PROFILE]... SNAPSHOT/REALM/COPPER ..."));
+        return Err(Error::other("audit|plate|control DATA FIXTURES PROFILE WORKERS RESIDENT SEED GROUPS OUT [--exclude-omnium] [--memory-mib N] [--also PROFILE]... SNAPSHOT/REALM/COPPER ..."));
     };
     let mode = match mode.as_str() {
         "audit" => Mode::Audit,
@@ -318,8 +366,14 @@ fn main() -> Result<()> {
     }
     let mut profiles = vec![profile];
     let mut mib = None;
+    let mut exclude_omnium = false;
     let mut pending = jobs;
     while pending.first().is_some_and(|s| s.starts_with("--")) {
+        if pending[0] == "--exclude-omnium" && !exclude_omnium {
+            exclude_omnium = true;
+            pending = &pending[1..];
+            continue;
+        }
         let [flag, value, rest @ ..] = pending else {
             return Err(Error::other("missing option value"));
         };
@@ -348,16 +402,20 @@ fn main() -> Result<()> {
         .iter()
         .flat_map(|j| std::iter::repeat_n((j.snapshot, j.realm, j.budget), count))
         .collect();
-    let plan = reservations::Plan::new(&keys, count, mode == Mode::Control, workers, limit)
-        .map_err(Error::other)?;
-    let memory = plan.memory();
+    reservations::Plan::check_profiles(count, limit).map_err(Error::other)?;
     let data = Path::new(data);
     let out = Path::new(out);
     let actors = profiles
         .iter()
-        .map(|s| Actor::load(s))
+        .map(|s| Actor::load(s, exclude_omnium))
         .collect::<Result<Vec<_>>>()?;
+    let wearers = actors.iter().map(|a| a.wearer).collect::<Vec<_>>();
+    let plan =
+        reservations::Plan::for_party(&keys, &wearers, mode == Mode::Control, workers, limit)
+            .map_err(Error::other)?;
+    let memory = plan.memory();
     let shared = Shared {
+        wearers,
         db: dbc::load(data).map_err(Error::other)?,
         levels: levels::load(data).map_err(Error::other)?,
         markets: jobs
@@ -461,10 +519,12 @@ fn main() -> Result<()> {
         return Err(Error::other("incomplete confirmation"));
     }
     let mut retained = 0;
+    let mut views = 0;
     for cell in shared.markets.values() {
         if let Some(Ok(prepared)) = cell.get() {
             preparations += 1;
-            retained += prepared.retained_bytes();
+            views += prepared.len();
+            retained += prepared.iter().map(Prepared::retained_bytes).sum::<usize>();
         }
     }
     if retained > plan.prepared_bytes() || (mode != Mode::Audit && preparations != plan.markets()) {
@@ -475,14 +535,19 @@ fn main() -> Result<()> {
         "resources.json",
         &json!({
             "profiles":count, "markets":plan.markets(), "captures":plan.captures(),
-            "preparations":preparations, "prepared_bytes":retained,
+            "preparations":preparations, "wearer_views":views, "prepared_bytes":retained,
             "reserved_prepared_bytes":plan.prepared_bytes(), "shared_bytes":memory.shared_bytes,
             "request_bytes":memory.request_bytes, "limit_bytes":memory.limit_bytes, "workers":grants, "refinement_workers":refinement_workers
         }),
     )?;
+    let scope = if actors.iter().all(|a| a.wearer == Wearer::BloodElf81) {
+        actors[0].scope()
+    } else {
+        "fury_plain_head_chest"
+    };
     save(
         out,
         "complete.json",
-        &json!({"scope":"elkardia_plain_head_chest","complete_market":false,"jobs":results}),
+        &json!({"scope":scope,"complete_market":false,"jobs":results}),
     )
 }

@@ -1,0 +1,6 @@
+running 3 tests
+test audit_and_exhaustive_use_identical_wearers_and_candidate_ids ... ok
+test omissions_wrong_profiles_and_mixed_overcommit_are_rejected_before_output ... ok
+test repeated_profile_does_not_duplicate_preparation_or_reuse_another_race ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.18s
