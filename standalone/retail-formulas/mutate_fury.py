@@ -218,10 +218,10 @@ def main():
         crate = Path(work) / ROOT.name
         if ROOT in crate.parents:
             raise ValueError("use a temporary directory outside the source tree")
+        # A Rust module can live in a nested tests/ directory. Cargo's
+        # --lib already excludes integration and example targets.
         shutil.copytree(
-            ROOT,
-            crate,
-            ignore=shutil.ignore_patterns("target", "__pycache__", "tests", "examples"),
+            ROOT, crate, ignore=shutil.ignore_patterns("target", "__pycache__")
         )
         fixture = Path("fury-poc/hero.simc")
         (crate.parent / fixture.parent).mkdir()

@@ -1,0 +1,10 @@
+test_copy_keeps_nested_rust_modules_and_excludes_build_artifacts (test_mutate_fury.MutantChecks.test_copy_keeps_nested_rust_modules_and_excludes_build_artifacts) ... ok
+test_every_mutation_alters_one_production_site_only (test_mutate_fury.MutantChecks.test_every_mutation_alters_one_production_site_only) ... ok
+test_only_a_complete_run_with_the_same_tests_can_kill (test_mutate_fury.MutantChecks.test_only_a_complete_run_with_the_same_tests_can_kill) ... ok
+test_successful_gear_output_cannot_qualify_for_the_priority_suite (test_mutate_fury.MutantChecks.test_successful_gear_output_cannot_qualify_for_the_priority_suite) ... ok
+test_timeout_stops_the_process_group_and_invalidates_the_result (test_mutate_fury.MutantChecks.test_timeout_stops_the_process_group_and_invalidates_the_result) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests
+
+OK

@@ -1,12 +1,37 @@
+from pathlib import Path
 import signal
+import tempfile
 import subprocess
 import unittest
 from unittest.mock import patch
 
+import mutate_fury
 from mutate_fury import FILTERS, MUTATIONS, ROOT, SUITES, cargo_test, classify, replace
 
 
 class MutantChecks(unittest.TestCase):
+    def test_copy_keeps_nested_rust_modules_and_excludes_build_artifacts(self):
+        def check_copy(crate, writer, suite):
+            self.assertEqual((crate / nested).read_text(), "fn test() {}")
+            self.assertFalse((crate / "target").exists())
+            return True
+
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work) / "formulas"
+            nested = Path("fury/many/tests/focus.rs")
+            (root / nested.parent).mkdir(parents=True)
+            (root / nested).write_text("fn test() {}")
+            (root / "target").mkdir()
+            (root.parent / "fury-poc").mkdir()
+            (root.parent / "fury-poc/hero.simc").write_text("")
+            argv = ["mutate_fury", str(root.parent / "result.csv")]
+            with (
+                patch("mutate_fury.ROOT", root),
+                patch("mutate_fury.run", check_copy),
+                patch("sys.argv", argv),
+            ):
+                self.assertEqual(mutate_fury.main(), 0)
+
     def test_only_a_complete_run_with_the_same_tests_can_kill(self):
         names = [prefix + "example" for prefix in FILTERS]
         ok = "".join(f"test {n} ... ok\n" for n in names)
