@@ -36,6 +36,17 @@ def validate_pairs(data, reference):
     stripped = [lines[0]] + [line.rsplit("\t", 3)[0] for line in lines[1:]]
     control = reference.decode().splitlines()
     require(stripped == control[: len(stripped)], "rounds changed")
+    repeat, winner = pair_decision(data)
+    confirmed = next(
+        line.split("\t")[2] for line in control if line.startswith("refined\t1\t")
+    )
+    return repeat, winner == confirmed
+
+
+def pair_decision(data):
+    lines = data.decode().splitlines()
+    extra = ["pick_index", "vs_pick_pct", "vs_pick_se_pp"]
+    require(lines[1].split("\t")[-3:] == extra, "pair fields")
     rows = list(csv.DictReader(lines[1:], delimiter="\t"))
     require(all(None not in row and None not in row.values() for row in rows), "ragged")
     require(len(rows) >= 11 and rows[0]["stage"] == "static", "missing shortlist")
@@ -71,10 +82,7 @@ def validate_pairs(data, reference):
         winner = group[0]["index"]
         if stage == "pick":
             repeat = winner != frozen or overlap
-    confirmed = next(
-        line.split("\t")[2] for line in control if line.startswith("refined\t1\t")
-    )
-    return repeat, winner == confirmed
+    return repeat, winner
 
 
 def check(folder):

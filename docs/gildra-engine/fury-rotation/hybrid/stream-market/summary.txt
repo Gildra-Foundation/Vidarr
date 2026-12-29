@@ -1,0 +1,7 @@
+build1 3676 paired leader 187 adaptive leader 187
+build2 3676 paired leader 187 adaptive leader 187
+build3 3676 paired leader 187 adaptive leader 187
+build1 3676 outside contenders [] rank 3 verified 187 full 187 gain MAE pp 0.052049 max 0.0738 full/paired wall 15.54
+build2 3676 outside contenders [] rank 1 verified 187 full 187 gain MAE pp 0.015551 max 0.027994 full/paired wall 92.73
+build3 3676 outside contenders [] rank 3 verified 187 full 187 gain MAE pp 0.012181 max 0.021331 full/paired wall 16.51
+verified purchases 15 gain MAE pp 0.026594

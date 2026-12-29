@@ -1,0 +1,23 @@
+running 2 tests
+test three_controls_match_the_original_inputs_and_rune_scope ... ok
+test generated_order_and_whitespace_never_change_a_slot_or_hide_a_stale_variant ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+running 3 tests
+test variable_support_cannot_enable_temporary_haste_on_the_fixed_clock ... ok
+test the_guard_and_preparation_reject_the_same_incomplete_builds ... ok
+test every_catalog_variant_is_admitted_only_for_its_hero_tree ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+running 6 tests
+test fury_tiers_and_inactive_starter ... ok
+test invalid_inputs ... ok
+test archived_actor_retains_omnium_and_rejects_overrides ... ok
+test zero_tree_identifier_only_permits_the_exact_pinned_loadout ... ok
+test hero_exports ... ok
+test live_loadouts ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+running 4 tests
+test tests::duplicate_lots_or_corrupted_equipped_rows_cannot_enter_the_search ... ok
+test tests::only_cheapest_equivalent_cart_survives_after_budget_and_stock_checks ... ok
+test tests::lower_budgets_reproduce_the_same_prefix_and_parallel_scores ... ok
+test tests::bounded_windows_preserve_global_price_order_and_never_promote_the_baseline ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s

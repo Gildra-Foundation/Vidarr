@@ -1,0 +1,10 @@
+Error: Custom { kind: InvalidInput, error: "Unmodeled Omnium runes before scoring [(136822, 1), (136823, 1)]" }
+Error: Custom { kind: InvalidInput, error: "Rejected Elkardia before scoring [Mismatch(\"position\"), Unsupported(\"actions\"), Unsupported(\"dps\")]" }
+Elkardia 1403 matched
+Elkardia 3676 matched
+build1 1403 matched
+build1 3676 matched
+build2 1403 matched
+build2 3676 matched
+build3 1403 matched
+build3 3676 matched
