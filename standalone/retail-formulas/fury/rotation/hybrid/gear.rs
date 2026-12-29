@@ -1,0 +1,305 @@
+//! Freeze the five best purchases before any sampled calculation. A single
+//! actor supplies the build, race, target and precision of every comparison.
+use super::{
+    Candidate, Comparison, Error, Failure, Horizon, ItemStats, Score, Standing, Stream, Weapon,
+};
+use crate::selection::{self, Choice};
+
+#[derive(Clone, Copy)]
+pub struct Equipment<'a> {
+    pub items: &'a [ItemStats],
+    pub full_plate: bool,
+    pub weapons: [&'a Weapon; 2],
+}
+
+/// Indices in output always refer to the original input. The equipped
+/// actor is zero and the purchases are numbered from one, in input order.
+pub struct GearScreen<'a> {
+    equipped: Candidate<'a>,
+    best: Vec<Choice<Candidate<'a>>>,
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct GearRow {
+    pub standing: Standing,
+    pub score: Score,
+}
+
+pub struct GearCheck<'a> {
+    finalists: Vec<(usize, Candidate<'a>)>,
+    config: Comparison,
+    width: f64,
+    ranking: Vec<GearRow>,
+    origin: u64,
+    reserved: usize,
+}
+
+impl<'a> Candidate<'a> {
+    /// The caller checks legality, stock and price before this step. The
+    /// resolver can change only equipment. Errors index the purchase slice
+    /// (zero-based). A resolver failure must never drop an option silently.
+    pub fn screen_gear<T: Sync>(
+        self,
+        purchases: &'a [T],
+        workers: usize,
+        resolve: impl Fn(&'a T) -> Result<Equipment<'a>, Failure> + Sync,
+    ) -> Result<GearScreen<'a>, selection::Error<Failure>> {
+        let best = selection::top_five(purchases.len(), workers, |index| {
+            let Equipment {
+                items,
+                full_plate,
+                weapons,
+            } = resolve(&purchases[index])?;
+            let score = self
+                .build
+                .static_priority(self.race, items, full_plate, weapons)?;
+            Ok((
+                score,
+                Candidate {
+                    items,
+                    full_plate,
+                    weapons,
+                    ..self
+                },
+            ))
+        })?;
+        Ok(GearScreen {
+            equipped: self,
+            best,
+        })
+    }
+}
+
+impl<'a> GearScreen<'a> {
+    /// Persist this iterator before verification. Even if the equipped gear
+    /// is better than every purchase it cannot consume a shortlist slot.
+    pub fn predictions(&self) -> impl ExactSizeIterator<Item = (usize, f64)> + '_ {
+        self.best.iter().map(|r| (r.index + 1, r.priority))
+    }
+
+    /// The baseline participates in the final ranking and can win. This
+    /// consumes the frozen screen so unrelated gear cannot be substituted.
+    pub fn verify(self, config: Comparison, width: f64) -> Result<GearCheck<'a>, Failure> {
+        let mut finalists = Vec::with_capacity(self.best.len() + 1);
+        finalists.push((0, self.equipped));
+        finalists.extend(self.best.into_iter().map(|r| (r.index + 1, r.value)));
+        finalists.sort_unstable_by_key(|r| r.0);
+        let ranking = evaluate(&finalists, config, width)?;
+        Ok(GearCheck {
+            finalists,
+            config,
+            width,
+            ranking,
+            origin: config.seed,
+            reserved: config.groups,
+        })
+    }
+}
+
+fn evaluate(
+    finalists: &[(usize, Candidate<'_>)],
+    config: Comparison,
+    width: f64,
+) -> Result<Vec<GearRow>, Failure> {
+    let inputs = finalists.iter().map(|r| r.1).collect::<Vec<_>>();
+    let mut ranked = config.rank(&inputs, width)?;
+    for row in &mut ranked {
+        row.standing.index = finalists[row.standing.index].0;
+    }
+    Ok(ranked)
+}
+
+impl Comparison {
+    /// Rank every input. GearScreen uses the same estimator and ordering
+    /// on the shortlist as this independent exhaustive control.
+    pub fn rank(&self, inputs: &[Candidate<'_>], width: f64) -> Result<Vec<GearRow>, Failure> {
+        if !width.is_finite() || width < 0. {
+            return Err(Error::Stats.into());
+        }
+        let scores = self.compare(inputs)?;
+        let gains = scores[1..].iter().map(|row| row.gain).collect::<Vec<_>>();
+        let standings = Horizon::standings(scores[0].dps, &gains, 1, width)?;
+        Ok(standings
+            .into_iter()
+            .map(|standing| {
+                let score = scores[standing.index];
+                GearRow { standing, score }
+            })
+            .collect())
+    }
+}
+
+impl GearCheck<'_> {
+    pub fn ranking(&self) -> &[GearRow] {
+        &self.ranking
+    }
+    pub fn seed(&self) -> u64 {
+        self.config.seed
+    }
+    pub fn groups(&self) -> usize {
+        self.config.groups
+    }
+
+    /// Overlap of marginal gain bands is a refinement trigger. It is not
+    /// a simultaneous confidence interval or a bound on screening bias.
+    pub fn is_close(&self) -> bool {
+        self.ranking.iter().skip(1).any(|r| r.standing.contender)
+    }
+
+    /// Always keep every finalist and the baseline. Use a larger disjoint
+    /// range and replace, never pool, the previous estimates. Call after
+    /// persisting ranking(). The optional policy belongs to the caller.
+    pub fn confirm(mut self, groups: usize) -> Result<Self, Failure> {
+        if groups <= self.groups() {
+            return Err(Error::Stats.into());
+        }
+        let seed =
+            Stream::following_seed(self.origin, self.reserved, groups).ok_or(Error::Stats)?;
+        self.reserved = self.reserved.checked_add(groups).ok_or(Error::Overflow)?;
+        self.config = Comparison {
+            groups,
+            seed,
+            ..self.config
+        };
+        self.ranking = evaluate(&self.finalists, self.config, self.width)?;
+        Ok(self)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{
+        armor::Armor,
+        fury::{
+            priority::Branch,
+            rotation::{hybrid::SlayerTiming, Grid},
+            Fury,
+        },
+    };
+
+    const HAND: Weapon = Weapon {
+        min: 300.,
+        max: 420.,
+        speed: 3.6,
+        dps: 100.,
+    };
+    fn base(build: &Fury) -> Candidate<'_> {
+        Candidate {
+            build,
+            race: "pandaren",
+            items: &[],
+            full_plate: true,
+            weapons: [&HAND; 2],
+            target: Armor::RAID_90.into(),
+            resolution: Grid::Exact.into(),
+        }
+    }
+    fn config(branch: Branch) -> Comparison {
+        Comparison {
+            branch,
+            timing: SlayerTiming::M70,
+            duration_us: 25_000_000,
+            seed: 57_339,
+            groups: 32,
+            workers: 3,
+            batch_size: 2,
+        }
+    }
+    fn gear(row: &[ItemStats; 1]) -> Result<Equipment<'_>, Failure> {
+        Ok(Equipment {
+            items: row,
+            full_plate: true,
+            weapons: [&HAND; 2],
+        })
+    }
+
+    #[test]
+    fn both_branches_keep_market_indices_and_match_exhaustive_checks() {
+        let options = [5., 85., 60., 45., 1., 90., 10., 70.].map(|v| {
+            [ItemStats {
+                strength: v,
+                ..Default::default()
+            }]
+        });
+        for (branch, hero) in [(Branch::Thane, 117400), (Branch::Slayer, 117411)] {
+            let build = Fury::new(&[(112261, 1), (112265, 1), (112277, 1), (hero, 1)]).unwrap();
+            let equipped = base(&build);
+            let mut all = vec![equipped];
+            all.extend(options.iter().map(|items| Candidate { items, ..equipped }));
+            let screen = equipped.screen_gear(&options, 4, gear).unwrap();
+            let predictions = screen.predictions().map(|r| r.0).collect::<Vec<_>>();
+            assert_eq!(predictions, [6, 2, 8, 3, 4]);
+            let cfg = config(branch);
+            let mut check = screen.verify(cfg, 2.).unwrap();
+            for (groups, reserved) in [(32, 0), (64, 32), (128, 96)] {
+                if reserved != 0 {
+                    check = check.confirm(groups).unwrap();
+                }
+                let seed = Stream::following_seed(cfg.seed, reserved, groups).unwrap();
+                assert_eq!((check.seed(), check.groups()), (seed, groups));
+                let exhaustive = Comparison {
+                    groups,
+                    seed,
+                    workers: 1,
+                    batch_size: all.len(),
+                    ..cfg
+                }
+                .compare(&all)
+                .unwrap();
+                let mut ids = Vec::new();
+                for r in check.ranking() {
+                    let i = r.standing.index;
+                    ids.push(i);
+                    assert_eq!(r.score, exhaustive[i]);
+                    assert_eq!(r.standing.gain_pct, r.score.gain.percent);
+                }
+                ids.sort();
+                assert_eq!(ids, [0, 2, 3, 4, 6, 8]);
+            }
+        }
+    }
+
+    #[test]
+    fn keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors() {
+        let build = Fury::new(&[(112261, 1), (112265, 1), (112277, 1), (117400, 1)]).unwrap();
+        let equipped = base(&build);
+        let mut options = [[ItemStats::default()]; 8];
+        let cfg = config(Branch::Thane);
+        let verify = || {
+            equipped
+                .screen_gear(&options, 1, gear)
+                .unwrap()
+                .verify(cfg, 2.)
+                .unwrap()
+        };
+        let tied = verify();
+        assert_eq!(
+            tied.ranking()
+                .iter()
+                .map(|r| r.standing.index)
+                .collect::<Vec<_>>(),
+            [0, 1, 2, 3, 4, 5]
+        );
+        assert!(tied.is_close());
+        assert!(tied.confirm(cfg.groups).is_err());
+        assert!(verify().confirm(u32::MAX as usize).is_err());
+        assert!(equipped
+            .screen_gear(&options, 1, gear)
+            .unwrap()
+            .verify(cfg, f64::NAN)
+            .is_err());
+        let none = equipped
+            .screen_gear(&options[..0], 1, gear)
+            .unwrap()
+            .verify(cfg, 2.)
+            .unwrap();
+        assert_eq!(none.ranking().len(), 1);
+        assert!(!none.is_close());
+        options[6][0].strength = -1.;
+        assert!(matches!(
+            equipped.screen_gear(&options, 3, gear),
+            Err(selection::Error::Candidate { index: 6, .. })
+        ));
+    }
+}

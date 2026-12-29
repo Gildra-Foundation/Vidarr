@@ -1,0 +1,4 @@
+running 2 tests
+test fury::rotation::hybrid::gear::tests::keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors ... ok
+test fury::rotation::hybrid::gear::tests::both_branches_keep_market_indices_and_match_exhaustive_checks ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 460 filtered out; finished in 1.71s
