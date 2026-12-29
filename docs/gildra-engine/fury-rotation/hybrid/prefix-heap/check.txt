@@ -1,0 +1,23 @@
+processes 96 pairs 48 rows_per_pass 18432
+workers shape pairs method models vector_groups peak_MiB rss_MiB cpu_median_s wall_median_s
+1 alternating 6 shared 33 8448 14.998 23.301 2.638 2.639
+1 alternating 6 split 66 12672 14.958 23.266 4.311 4.326
+cpu_ns paired_saving_pct_min_median_max 34.08 40.89 44.68 faster 6 / 6
+wall_ns paired_saving_pct_min_median_max 31.98 40.93 52.88 faster 6 / 6
+1 halves 6 shared 33 7808 14.985 23.289 2.893 2.944
+1 halves 6 split 56 10752 13.624 23.262 3.873 3.925
+cpu_ns paired_saving_pct_min_median_max 13.40 22.65 31.29 faster 6 / 6
+wall_ns paired_saving_pct_min_median_max 12.20 19.57 30.89 faster 6 / 6
+2 alternating 18 shared 33 8448 15.380 24.062 3.578 2.343
+2 alternating 18 split 66 12672 15.352 24.160 5.292 3.241
+cpu_ns paired_saving_pct_min_median_max 24.67 33.38 38.31 faster 18 / 18
+wall_ns paired_saving_pct_min_median_max 2.00 26.93 50.42 faster 18 / 18
+2 halves 18 shared 33 7808 15.370 24.688 3.190 1.910
+2 halves 18 split 56 10752 14.020 23.992 4.348 2.744
+cpu_ns paired_saving_pct_min_median_max 18.93 28.71 46.02 faster 18 / 18
+wall_ns paired_saving_pct_min_median_max 1.60 25.72 55.58 faster 18 / 18
+shared pilot_peak 16099520 confirm_peak 16126656 rss_kib 25280 headroom_bytes 17427776
+split pilot_peak 16099520 confirm_peak 16098080 rss_kib 24740 headroom_bytes 17454912
+Elkardia two_workers_total_shared_split_s 20.955 31.417 17.082 23.827
+MID1 two_workers_total_shared_split_s 42.515 62.245 31.178 43.354
+MID2 two_workers_total_shared_split_s 42.687 61.378 31.783 44.094
