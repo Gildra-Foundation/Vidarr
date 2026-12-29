@@ -6,7 +6,10 @@ use retail_formulas::{
         profile::StaticProfile,
         rotation::hybrid::{Comparison, GearCheck, GearRow, GearScreen, SlayerTiming},
     },
-    selection::{partition, precision::confirmation, requests},
+    selection::{
+        partition, requests,
+        rounds::{Plan, Round},
+    },
 };
 use retail_market::{
     catalog::{Catalog, Wearer},
@@ -131,6 +134,7 @@ struct Shared<'a> {
     grouped: bool,
     seed: u64,
     groups: usize,
+    precision: Option<Plan>,
 }
 
 enum Outcome<'a> {
@@ -139,15 +143,10 @@ enum Outcome<'a> {
     Pending(&'a Market<'a>, GearCheck<'a>, usize),
 }
 
-// At most 15 unordered pairs from six finalists, at most two looks.
-// At 3.2 standard errors the two-sided normal tail is below 0.00138.
-// This is an asymptotic noise diagnostic, not a simultaneous guarantee.
-const DIRECT_WIDTH: f64 = 3.2;
-
-fn checked_details(m: &Market<'_>, check: &GearCheck<'_>) -> Result<(Value, bool)> {
+fn checked_details(m: &Market<'_>, check: &GearCheck<'_>, width: f64) -> Result<(Value, bool)> {
     let rows = check.ranking();
     let mut report = details(m, rows, check.seed(), check.groups());
-    let unresolved = check.directly_close(DIRECT_WIDTH).map_err(debug)?;
+    let unresolved = check.directly_close(width).map_err(debug)?;
     for (row, data) in rows.iter().zip(report["ranking"].as_array_mut().unwrap()) {
         if let Some(g) = row.against_leader {
             data["vs_leader"] =
@@ -157,7 +156,7 @@ fn checked_details(m: &Market<'_>, check: &GearCheck<'_>) -> Result<(Value, bool
         }
     }
     report["contrasts"] = json!({
-        "width_se":DIRECT_WIDTH,
+        "width_se":width,
         "pair_count":rows.len()*(rows.len()-1)/2,
         "unresolved":unresolved,
         "fixed_reference_unresolved":check.unresolved()
@@ -165,9 +164,9 @@ fn checked_details(m: &Market<'_>, check: &GearCheck<'_>) -> Result<(Value, bool
     Ok((report, unresolved))
 }
 
-fn summary(m: &Market<'_>, check: &GearCheck<'_>, refined: bool, unresolved: bool) -> Value {
+fn summary(m: &Market<'_>, check: &GearCheck<'_>, stage: &str, unresolved: bool) -> Value {
     let leader = check.ranking()[0].standing.index;
-    json!({"stage":if refined {"refined"} else {"checked"},"unresolved":unresolved,
+    json!({"stage":stage,"unresolved":unresolved,
         "leader":m.id(leader),"no_purchase":leader==0})
 }
 
@@ -331,7 +330,10 @@ impl Shared<'_> {
             return Ok(Outcome::Frozen(m, screen, config));
         }
         let check = screen.verify_paired(config, 2.).map_err(debug)?;
-        checked(m, check, path)
+        let plan = self
+            .precision
+            .ok_or_else(|| Error::other("missing confirmation plan"))?;
+        finish(m, check, path, Round::Check, plan)
     }
 
     fn freeze<'a>(
@@ -348,49 +350,58 @@ impl Shared<'_> {
                 json!({"index":m.id(i),"lots":cart.lots,"price":cart.price,"priority":priority})
             })
             .collect::<Vec<_>>();
-        save(
-            path,
-            "frozen.json",
-            &json!({
-                "feasible":m.feasible,"unique":m.unique,"predictions":predictions,
-                "seed":self.seed,"groups":self.groups,"duration_us":config.duration_us,
-                "width_se":2,"batch_size":config.batch_size
-            }),
-        )?;
+        let mut frozen = json!({
+            "feasible":m.feasible,"unique":m.unique,"predictions":predictions,
+            "seed":self.seed,"groups":self.groups,"duration_us":config.duration_us,
+            "width_se":2,"batch_size":config.batch_size
+        });
+        if let Some(plan) = self.precision.filter(|p| p.final_groups().is_some()) {
+            frozen["final_groups"] = json!(plan.final_groups());
+            frozen["final_offset"] = json!(5 * plan.initial());
+            frozen["direct_width_se"] = json!(plan.width());
+        }
+        save(path, "frozen.json", &frozen)?;
         Ok(screen)
     }
 }
 
-fn checked<'a>(m: &'a Market<'a>, check: GearCheck<'a>, path: &Path) -> Result<Outcome<'a>> {
-    let (mut report, close) = checked_details(m, &check)?;
-    // checked_details rejects missing contrasts. Use every challenger,
-    // including the baseline, before scheduling any fresh observations.
+fn finish<'a>(
+    m: &'a Market<'a>,
+    check: GearCheck<'a>,
+    path: &Path,
+    round: Round,
+    plan: Plan,
+) -> Result<Outcome<'a>> {
+    let (mut report, close) = checked_details(m, &check, plan.width())?;
+    // A leader can change after any fresh sample. Rebuild all margins
+    // including the baseline, using only observations from this round.
     let margins = check
         .ranking()
         .iter()
         .skip(1)
         .filter_map(|row| row.against_leader.map(|g| (-g.delta_dps, g.standard_error)));
-    let next = confirmation(check.groups(), DIRECT_WIDTH, margins).map_err(debug)?;
-    if close != next.is_some() {
+    let decision = plan.decide(round, check.groups(), margins).map_err(debug)?;
+    if close != decision.unresolved {
         return Err(Error::other("inconsistent confirmation decision"));
     }
-    report["contrasts"]["next_groups"] = json!(next);
-    save(path, "checked.json", &report)?;
-    if let Some(groups) = next {
+    let stage = match round {
+        Round::Check => "checked",
+        Round::Refine => "refined",
+        Round::Final => "final",
+    };
+    if round == Round::Check || (round == Round::Refine && plan.final_groups().is_some()) {
+        report["contrasts"]["next_groups"] = json!(decision.next_groups);
+    }
+    save(path, &format!("{stage}.json"), &report)?;
+    if let Some(groups) = decision.next_groups {
         Ok(Outcome::Pending(m, check, groups))
     } else {
-        Ok(Outcome::Done(summary(m, &check, false, false)))
+        Ok(Outcome::Done(summary(m, &check, stage, close)))
     }
 }
 
 // Count exact alternatives. Every partition pays once for equipped.
 const ALTERNATIVES: usize = 32;
-
-#[derive(Clone, Copy)]
-enum Round {
-    Check,
-    Refine,
-}
 
 struct Batch<'a> {
     rows: Vec<(usize, &'a Market<'a>)>,
@@ -416,7 +427,7 @@ impl<'a> Batch<'a> {
                 self.screens.push(screen);
                 self.config = Some(options);
             }
-            (Round::Refine, Outcome::Pending(m, check, next)) => {
+            (Round::Refine | Round::Final, Outcome::Pending(m, check, next)) => {
                 self.rows.push((i, m));
                 self.pending.push((check, next));
             }
@@ -428,6 +439,7 @@ impl<'a> Batch<'a> {
     fn evaluate(
         self,
         round: Round,
+        plan: Plan,
         share: usize,
         out: &Path,
     ) -> Result<(Vec<(usize, Outcome<'a>)>, usize, usize, usize)> {
@@ -452,6 +464,21 @@ impl<'a> Batch<'a> {
                     GearCheck::confirm_prefixes(self.pending, share).map_err(debug)?,
                 )
             }
+            Round::Final => {
+                let groups = plan
+                    .final_groups()
+                    .ok_or_else(|| Error::other("missing final budget"))?;
+                if self.pending.iter().any(|(_, n)| *n != groups) {
+                    return Err(Error::other("inconsistent final budget"));
+                }
+                let before = self.pending.iter().map(|(c, _)| c.ranking().len()).sum();
+                let checks = self.pending.into_iter().map(|(c, _)| c).collect();
+                (
+                    before,
+                    GearCheck::confirm_aligned(checks, plan.initial(), groups, share)
+                        .map_err(debug)?,
+                )
+            }
         };
         if checks.len() != self.rows.len() {
             return Err(Error::other("missing gear checks"));
@@ -459,14 +486,7 @@ impl<'a> Batch<'a> {
         let mut done = Vec::with_capacity(self.rows.len());
         for ((i, m), check) in self.rows.into_iter().zip(checks) {
             let path = out.join(i.to_string());
-            let result = match round {
-                Round::Check => checked(m, check, &path)?,
-                Round::Refine => {
-                    let (report, unresolved) = checked_details(m, &check)?;
-                    save(&path, "refined.json", &report)?;
-                    Outcome::Done(summary(m, &check, true, unresolved))
-                }
-            };
+            let result = finish(m, check, &path, round, plan)?;
             done.push((i, result));
         }
         Ok((done, before, unique, work))
@@ -487,6 +507,7 @@ impl Queue<'_> {
         outcomes: &mut [Outcome<'a>],
         round: Round,
         grants: &mut [usize],
+        plan: Plan,
     ) -> Result<Vec<Value>> {
         let Self {
             profiles,
@@ -504,8 +525,10 @@ impl Queue<'_> {
             for i in (actor..outcomes.len()).step_by(profiles) {
                 let alternatives = match (round, &outcomes[i]) {
                     (Round::Check, Outcome::Frozen(_, screen, _)) => screen.plate_keys(),
-                    (Round::Refine, Outcome::Pending(_, check, _)) => check.plate_keys(),
-                    (Round::Refine, Outcome::Done(_)) => continue,
+                    (Round::Refine | Round::Final, Outcome::Pending(_, check, _)) => {
+                        check.plate_keys()
+                    }
+                    (Round::Refine | Round::Final, Outcome::Done(_)) => continue,
                     _ => return Err(Error::other("unexpected shortlist stage")),
                 };
                 keys.push(alternatives.map_err(debug)?);
@@ -555,7 +578,7 @@ impl Queue<'_> {
                     .map_err(debug)?
                     .take()
                     .ok_or_else(|| Error::other("repeated batch"))?;
-                let (done, before, unique, work) = batch.evaluate(round, share, out)?;
+                let (done, before, unique, work) = batch.evaluate(round, plan, share, out)?;
                 let report = json!({
                     "jobs":done.iter().map(|(i,_)|*i).collect::<Vec<_>>(),
                     "workers":share,"before":before,"candidates":unique,
@@ -573,13 +596,16 @@ impl Queue<'_> {
                     Round::Refine => {
                         eprintln!("batch {slot} refined workers {share} elapsed_ms {ms:.3}")
                     }
+                    Round::Final => {
+                        eprintln!("batch {slot} final workers {share} elapsed_ms {ms:.3}")
+                    }
                 }
                 Ok::<_, Error>((done, share, report))
             },
             |_, (done, share, report)| {
                 for (i, result) in done {
                     outcomes[i] = result;
-                    if matches!(round, Round::Refine) {
+                    if round != Round::Check {
                         grants[i] = share;
                     }
                 }
@@ -600,7 +626,7 @@ fn main() -> Result<()> {
     let [mode, data, fixtures, profile, workers, resident, seed, groups, out, jobs @ ..] =
         args.as_slice()
     else {
-        return Err(Error::other("audit|plate|control DATA FIXTURES PROFILE WORKERS RESIDENT SEED GROUPS OUT [--exclude-omnium] [--memory-mib N] [--also PROFILE]... SNAPSHOT/REALM/COPPER ..."));
+        return Err(Error::other("audit|plate|control DATA FIXTURES PROFILE WORKERS RESIDENT SEED GROUPS OUT [--exclude-omnium] [--memory-mib N] [--final-groups N] [--also PROFILE]... SNAPSHOT/REALM/COPPER ..."));
     };
     let mode = match mode.as_str() {
         "audit" => Mode::Audit,
@@ -622,6 +648,7 @@ fn main() -> Result<()> {
     }
     let mut profiles = vec![profile];
     let mut mib = None;
+    let mut final_groups = None;
     let mut exclude_omnium = false;
     let mut pending = jobs;
     while pending.first().is_some_and(|s| s.starts_with("--")) {
@@ -635,11 +662,18 @@ fn main() -> Result<()> {
         };
         match flag.as_str() {
             "--also" => profiles.push(value),
+            "--final-groups" if mode == Mode::Plate && final_groups.is_none() => {
+                final_groups = Some(number::<usize>(value)?)
+            }
             "--memory-mib" if mib.is_none() => mib = Some(number::<usize>(value)?),
             _ => return Err(Error::other("unknown or repeated option")),
         }
         pending = rest;
     }
+    let precision = (mode == Mode::Plate)
+        .then(|| Plan::new(groups, final_groups))
+        .transpose()
+        .map_err(|why| Error::other(format!("invalid confirmation budget: {why:?}")))?;
     let limit = mib
         .unwrap_or(256)
         .checked_mul(1024 * 1024)
@@ -711,6 +745,7 @@ fn main() -> Result<()> {
             .collect(),
         mode,
         grouped: mode == Mode::Plate && jobs.len() > 1,
+        precision,
         seed,
         groups,
     };
@@ -783,16 +818,25 @@ fn main() -> Result<()> {
         out,
     };
     let mut refinement_workers = vec![0; n];
-    let verification_batches = if grouped {
-        queue.check_batches(&mut outcomes, Round::Check, &mut refinement_workers)?
-    } else {
-        Vec::new()
-    };
-    let refinement_batches = if outcomes.iter().any(|o| matches!(o, Outcome::Pending(..))) {
-        queue.check_batches(&mut outcomes, Round::Refine, &mut refinement_workers)?
-    } else {
-        Vec::new()
-    };
+    let mut verification_batches = Vec::new();
+    let mut refinement_batches = Vec::new();
+    let mut final_stage = None;
+    if let Some(plan) = precision {
+        if grouped {
+            verification_batches =
+                queue.check_batches(&mut outcomes, Round::Check, &mut refinement_workers, plan)?;
+        }
+        if outcomes.iter().any(|o| matches!(o, Outcome::Pending(..))) {
+            refinement_batches =
+                queue.check_batches(&mut outcomes, Round::Refine, &mut refinement_workers, plan)?;
+        }
+        if plan.final_groups().is_some() {
+            let mut final_workers = vec![0; n];
+            let batches =
+                queue.check_batches(&mut outcomes, Round::Final, &mut final_workers, plan)?;
+            final_stage = Some((batches, final_workers));
+        }
+    }
     let results = outcomes
         .into_iter()
         .map(|o| match o {
@@ -803,17 +847,18 @@ fn main() -> Result<()> {
     if results.len() != n || results.iter().any(Value::is_null) {
         return Err(Error::other("incomplete confirmation"));
     }
-    save(
-        out,
-        "resources.json",
-        &json!({
-            "profiles":count, "markets":plan.markets(), "captures":plan.captures(),
-            "preparations":preparations, "wearer_views":views, "prepared_bytes":retained,
-            "reserved_prepared_bytes":plan.prepared_bytes(), "shared_bytes":memory.shared_bytes,
-            "request_bytes":memory.request_bytes, "limit_bytes":memory.limit_bytes,
-            "verification_batches":verification_batches, "refinement_batches":refinement_batches, "workers":grants, "refinement_workers":refinement_workers
-        }),
-    )?;
+    let mut resources = json!({
+        "profiles":count, "markets":plan.markets(), "captures":plan.captures(),
+        "preparations":preparations, "wearer_views":views, "prepared_bytes":retained,
+        "reserved_prepared_bytes":plan.prepared_bytes(), "shared_bytes":memory.shared_bytes,
+        "request_bytes":memory.request_bytes, "limit_bytes":memory.limit_bytes,
+        "verification_batches":verification_batches, "refinement_batches":refinement_batches, "workers":grants, "refinement_workers":refinement_workers
+    });
+    if let Some((batches, grants)) = final_stage {
+        resources["final_batches"] = json!(batches);
+        resources["final_workers"] = json!(grants);
+    }
+    save(out, "resources.json", &resources)?;
     let scope = if actors.iter().all(|a| a.scope() == actors[0].scope()) {
         actors[0].scope()
     } else {

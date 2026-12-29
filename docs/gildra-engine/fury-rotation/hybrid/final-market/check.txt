@@ -1,0 +1,5 @@
+Release 756 formula tests, 81 market tests, 1 separate census
+final-budget 19 caught
+aligned-confirmation 19 caught
+final-market 15 caught
+Rust mutants 53
