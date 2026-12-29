@@ -1,7 +1,7 @@
 //! Resolve every eligible physical variant once and retain each lot's price.
 //! Only plain plate in the two supported slots reaches the shortlist.
 use crate::{
-    catalog::{Catalog, Eligible},
+    catalog::{Catalog, Eligible, Wearer},
     dbc::Tables,
     levels::Levels,
     snapshot::{Auction, Item, Receipt},
@@ -94,16 +94,17 @@ fn resolve(
     item: &Item,
     rule: Eligible,
     conversion: NativeConversion,
+    player_level: u8,
 ) -> Resolution {
-    let (b, s, g) = db.resolve(item)?;
+    let (b, s, g) = db.resolve_for(item, player_level)?;
     if [b.class, b.subclass, b.inventory] != rule.kind {
         return Err("catalog_mismatch");
     }
     let level = b.scaling.level;
-    if !(1..=1000).contains(&level) || b.scaling.required > 81 {
+    if !(1..=1000).contains(&level) || b.scaling.required > player_level {
         return Err("required_level");
     }
-    levels.check(item, i32::from(level))?;
+    levels.check_for(item, i32::from(level), player_level)?;
     let values = s.applied(conversion).ok_or("stat_conversion")?;
     plain(rule, level, s.socket, g, values, b.weapon)
 }
@@ -118,7 +119,6 @@ fn count_slots(mask: u16, counts: &mut [usize; 16]) {
 struct State {
     audit: Audit,
     slots: Slots,
-    variants: HashMap<Item, Resolution>,
 }
 impl State {
     fn record(&mut self, a: &Auction, rule: Eligible, item: Plain) -> &'static str {
@@ -150,52 +150,147 @@ pub fn collect(
     budget: u64,
     db: &Tables,
     levels: &Levels,
+    trace: impl FnMut(&Auction, u16, &'static str, Option<Plain>),
+) -> Result<Intake, String> {
+    collect_for(
+        catalog,
+        realm,
+        budget,
+        db,
+        levels,
+        Wearer::BloodElf81,
+        trace,
+    )
+}
+
+pub fn collect_for(
+    catalog: &Catalog,
+    realm: u32,
+    budget: u64,
+    db: &Tables,
+    levels: &Levels,
+    wearer: Wearer,
     mut trace: impl FnMut(&Auction, u16, &'static str, Option<Plain>),
 ) -> Result<Intake, String> {
+    let mut result = collect_many(
+        catalog,
+        realm,
+        budget,
+        db,
+        levels,
+        &[wearer],
+        |_, a, mask, why, item| trace(a, mask, why, item),
+    )?;
+    Ok(result.pop().unwrap().1)
+}
+
+// After race and faction checks the same physical variant has the same
+// stat allocation for every Fury build at one character level. Store failures
+// as well as successes, but charge each wearer's distinct count only once.
+struct Cached {
+    result: Resolution,
+    seen: u8,
+}
+
+#[derive(Default)]
+struct Variants(HashMap<Item, Cached>);
+impl Variants {
+    fn lookup(
+        &mut self,
+        item: &Item,
+        wearer: Wearer,
+        audit: &mut Audit,
+        resolve: impl FnOnce() -> Resolution,
+    ) -> Resolution {
+        let c = match self.0.get_mut(item) {
+            Some(c) => c,
+            None => self.0.entry(item.clone()).or_insert_with(|| Cached {
+                result: resolve(),
+                seen: 0,
+            }),
+        };
+        let bit = 1 << wearer.index();
+        if c.seen & bit == 0 {
+            c.seen |= bit;
+            audit.distinct_inputs += 1;
+        }
+        c.result
+    }
+}
+
+/// One authenticated auction stream per (capture, realm, budget). Classify
+/// each wearer separately. No trace or market may be published as complete
+/// until the entire input and all accounting totals have passed.
+pub(crate) fn collect_many(
+    catalog: &Catalog,
+    realm: u32,
+    budget: u64,
+    db: &Tables,
+    levels: &Levels,
+    wearers: &[Wearer],
+    mut trace: impl FnMut(Wearer, &Auction, u16, &'static str, Option<Plain>),
+) -> Result<Vec<(Wearer, Intake)>, String> {
     if budget > MAX_COPPER {
         return Err("price exceeds variant coverage".into());
     }
     let conversion = NativeConversion::for_spec(72).ok_or("unknown spec")?;
-    let (receipt, state) = catalog.collect(realm, budget, State::default(), |state, a, rule| {
-        let mask = rule.map_or(0, |r| r.slots);
-        let mut allocation = None;
-        let status = match rule {
-            Err(why) => why,
-            Ok(rule) => {
-                count_slots(mask, &mut state.audit.eligible);
-                let result = if let Some(&known) = state.variants.get(&a.item) {
-                    known
-                } else {
-                    let result = resolve(db, levels, &a.item, rule, conversion);
-                    state.variants.insert(a.item.clone(), result);
-                    result
-                };
-                match result {
-                    Err(why) => why,
-                    Ok(item) => {
-                        allocation = Some(item);
-                        state.record(&a, rule, item)
+    let mut caches = BTreeMap::new();
+    let active = Wearer::ALL
+        .into_iter()
+        .filter(|w| wearers.contains(w))
+        .map(|wearer| {
+            caches
+                .entry(wearer.level())
+                .or_insert_with(Variants::default);
+            (wearer, State::default())
+        })
+        .collect::<Vec<_>>();
+    if active.is_empty() {
+        return Err("missing wearer".into());
+    }
+    let (receipt, states) = catalog.collect_all(realm, budget, active, |states, a, rules| {
+        for (wearer, state) in states.iter_mut() {
+            let rule = rules[wearer.index()];
+            let mask = rule.map_or(0, |r| r.slots);
+            let mut allocation = None;
+            let status = match rule {
+                Err(why) => why,
+                Ok(rule) => {
+                    count_slots(mask, &mut state.audit.eligible);
+                    let level = wearer.level();
+                    let variants = caches.get_mut(&level).unwrap();
+                    let result = variants.lookup(&a.item, *wearer, &mut state.audit, || {
+                        resolve(db, levels, &a.item, rule, conversion, level)
+                    });
+                    match result {
+                        Err(why) => why,
+                        Ok(item) => {
+                            allocation = Some(item);
+                            state.record(&a, rule, item)
+                        }
                     }
                 }
-            }
-        };
-        *state.audit.reasons.entry(status).or_default() += 1;
-        trace(&a, mask, status, allocation);
+            };
+            *state.audit.reasons.entry(status).or_default() += 1;
+            trace(*wearer, &a, mask, status, allocation);
+        }
     })?;
-    let State {
-        mut audit,
-        slots,
-        variants,
-    } = state;
-    audit.distinct_inputs = variants.len();
-    if audit.reasons.values().sum::<usize>() != receipt.rows {
-        return Err("incomplete accounting".into());
-    }
-    Ok(Intake {
-        receipt,
-        audit,
-        slots,
-    })
+    states
+        .into_iter()
+        .map(|(wearer, State { audit, slots })| {
+            if audit.reasons.values().sum::<usize>() != receipt.rows {
+                return Err("incomplete accounting".into());
+            }
+            Ok((
+                wearer,
+                Intake {
+                    receipt: receipt.clone(),
+                    audit,
+                    slots,
+                },
+            ))
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -331,6 +426,187 @@ mod tests {
         let mut counts = [0; 16];
         count_slots((3 << 14) | (3 << 9), &mut counts);
         assert_eq!(counts, [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1]);
+    }
+
+    #[test]
+    fn one_lookup_per_physical_variant_but_counts_are_per_wearer() {
+        let mut cache = Variants::default();
+        let mut audits: [Audit; 3] = std::array::from_fn(|_| Audit::default());
+        let mut seen: [std::collections::HashSet<_>; 3] =
+            std::array::from_fn(|_| Default::default());
+        let mut calls = 0;
+        for i in 0..2048 {
+            let item = Item {
+                id: 121004,
+                context: i % 7,
+                bonus_lists: vec![6654, 1719 + (i % 11)],
+                ..Item::default()
+            };
+            for wearer in [Wearer::Dwarf90, Wearer::Pandaren90] {
+                let k = wearer.index();
+                if (wearer == Wearer::Dwarf90 && i % 7 == 3)
+                    || (wearer == Wearer::Pandaren90 && i % 11 == 8)
+                {
+                    continue;
+                }
+                let expected = if item.context == 1 {
+                    Err("unsupported")
+                } else {
+                    Ok(Plain {
+                        level: 42,
+                        stats: [item.bonus_lists[1] as u32; 6],
+                        weapon: None,
+                    })
+                };
+                let actual = cache.lookup(&item, wearer, &mut audits[k], || {
+                    calls += 1;
+                    expected
+                });
+                assert_eq!(actual.map(|p| p.stats), expected.map(|p| p.stats));
+                seen[k].insert(item.clone());
+                assert_eq!(audits[k].distinct_inputs, seen[k].len());
+            }
+        }
+        assert_eq!(calls, 76);
+        assert_eq!(audits.map(|a| a.distinct_inputs), [0, 70, 66]);
+    }
+
+    #[test]
+    fn level_requirement_is_checked_before_stat_effects() {
+        let db = dbc::load(Path::new("data")).unwrap();
+        let levels = levels::load(Path::new("data")).unwrap();
+        let rule = Eligible {
+            kind: [4, 0, 12],
+            slots: 3 << 11,
+            ..HEAD
+        };
+        let item = Item {
+            id: 245750,
+            ..Item::default()
+        };
+        let check = |p| {
+            resolve(
+                &db,
+                &levels,
+                &item,
+                rule,
+                NativeConversion::for_spec(72).unwrap(),
+                p,
+            )
+            .unwrap_err()
+        };
+        assert_eq!(check(81), "required_level");
+        assert_ne!(check(90), "required_level");
+        assert_eq!(check(0), "unsupported_player_level");
+        assert_eq!(check(91), "unsupported_player_level");
+    }
+
+    #[test]
+    #[cfg_attr(debug_assertions, ignore = "use release for the archived lot pass")]
+    fn raw_mixed_intake() {
+        use sha2::{Digest, Sha256};
+        let db = dbc::load(Path::new("data")).unwrap();
+        let checks = levels::load(Path::new("data")).unwrap();
+        let root = Path::new("../../apps/web/tests/auction/completion/fixtures");
+        let snapshots: BTreeMap<String, serde_json::Value> =
+            serde_json::from_str(include_str!("../captures.json")).unwrap();
+        let mut counts = [0usize; 3];
+        let mut rows = 0;
+        let mut cases = 0;
+        for name in snapshots.keys() {
+            let catalog = Catalog::load(root, name).unwrap();
+            let manifest: serde_json::Value = serde_json::from_slice(
+                &std::fs::read(root.join(name).join("manifest.json")).unwrap(),
+            )
+            .unwrap();
+            for entry in manifest["files"].as_array().unwrap() {
+                let Some(id) = entry["id"].as_u64() else {
+                    continue;
+                };
+                let realm = u32::try_from(id).unwrap();
+                let mut digests: [Sha256; 3] = std::array::from_fn(|_| Sha256::new());
+                let mut processed = [0usize; 3];
+                let mut wearers = Wearer::ALL.to_vec();
+                wearers.reverse();
+                wearers.push(Wearer::Pandaren90);
+                let mixed = collect_many(
+                    &catalog,
+                    realm,
+                    MAX_COPPER,
+                    &db,
+                    &checks,
+                    &wearers,
+                    |w, a, mask, why, p| {
+                        processed[w.index()] += 1;
+                        serde_json::to_writer(&mut digests[w.index()], &(a.id, mask, why, p))
+                            .unwrap();
+                    },
+                )
+                .unwrap();
+                assert_eq!(mixed.len(), 3);
+                rows += mixed[0].1.receipt.rows;
+                cases += 1;
+                for (w, input) in mixed {
+                    let k = w.index();
+                    let mut digest = Sha256::new();
+                    let mut single = State::default();
+                    let mut known = std::collections::HashSet::new();
+                    let conversion = NativeConversion::for_spec(72).unwrap();
+                    let (receipt, ()) = catalog
+                        .collect_for(w, realm, MAX_COPPER, (), |_, a, r| {
+                            let mut plain = None;
+                            let why = match r {
+                                Err(reason) => reason,
+                                Ok(rule) => {
+                                    known.insert(a.item.clone());
+                                    match resolve(
+                                        &db,
+                                        &checks,
+                                        &a.item,
+                                        rule,
+                                        conversion,
+                                        w.level(),
+                                    ) {
+                                        Err(reason) => reason,
+                                        Ok(item) => {
+                                            plain = Some(item);
+                                            single.record(&a, rule, item)
+                                        }
+                                    }
+                                }
+                            };
+                            serde_json::to_writer(
+                                &mut digest,
+                                &(a.id, r.map_or(0, |t| t.slots), why, plain),
+                            )
+                            .unwrap();
+                        })
+                        .unwrap();
+                    assert_eq!(input.receipt, receipt);
+                    assert_eq!(processed[k], receipt.rows);
+                    assert_eq!(input.audit.distinct_inputs, known.len());
+                    let hash = digest.finalize();
+                    assert_eq!(digests[k].clone().finalize(), hash);
+                    let heads = input.slots[0].len();
+                    let chests = input.slots[1].len();
+                    counts[k] += heads + chests;
+                    let req = input
+                        .audit
+                        .reasons
+                        .get("required_level")
+                        .copied()
+                        .unwrap_or(0);
+                    println!(
+                        "row,{name},{realm},{w:?},{},{},{req},{heads},{chests},{hash:x}",
+                        receipt.rows,
+                        known.len()
+                    );
+                }
+            }
+        }
+        assert_eq!((cases, rows), (14, 428022));
+        assert_eq!(counts[0], 1350);
+        assert!(counts[1] > counts[0] && counts[2] > counts[0], "{counts:?}");
     }
 
     #[test]

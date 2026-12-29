@@ -1,0 +1,12 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,4,
+fixed_cap,required > player_level,required > 81,101,killed,4,level_requirement_is_checked_before_stat_effects
+ignore_requirement,b.scaling.required > player_level,false,101,killed,4,level_requirement_is_checked_before_stat_effects
+exclude_equal,required > player_level,required >= player_level,101,killed,4,level_requirement_is_checked_before_stat_effects
+wrong_actor,"db.resolve_for(item, player_level)","db.resolve_for(item, 81)",101,killed,4,level_requirement_is_checked_before_stat_effects
+always_count,if c.seen & bit == 0,if true,101,killed,4,one_lookup_per_physical_variant_but_counts_are_per_wearer
+share_count,let bit = 1 << wearer.index(),let bit = 1,101,killed,4,one_lookup_per_physical_variant_but_counts_are_per_wearer
+forget_first,c.seen |= bit,c.seen = bit,101,killed,4,one_lookup_per_physical_variant_but_counts_are_per_wearer
+no_cache,"Some(c) => c,","Some(c) => {c.result = resolve(); c},",101,killed,4,one_lookup_per_physical_variant_but_counts_are_per_wearer
+omit_failures,if c.seen & bit == 0,if c.result.is_ok() && c.seen & bit == 0,101,killed,4,one_lookup_per_physical_variant_but_counts_are_per_wearer
+restored,,,0,clean,4,

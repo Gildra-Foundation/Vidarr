@@ -1,0 +1,6 @@
+test intake::tests::every_stat_channel_is_preserved_or_explicitly_checked ... ok
+test intake::tests::level_requirement_is_checked_before_stat_effects ... ok
+test intake::tests::never_split_stacks_or_merge_lots_with_the_same_stats ... ok
+test intake::tests::one_lookup_per_physical_variant_but_counts_are_per_wearer ... ok
+test intake::tests::raw_intake ... ok
+test intake::tests::raw_mixed_intake ... ok
