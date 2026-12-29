@@ -1,0 +1,12 @@
+test_choose_rejects_missing_or_misaddressed_markets (__main__.Checks.test_choose_rejects_missing_or_misaddressed_markets) ... ok
+test_choose_uses_first_eligible_market_with_inclusive_limits (__main__.Checks.test_choose_uses_first_eligible_market_with_inclusive_limits) ... ok
+test_invalid_outside_purchase_and_control_stream_are_rejected (__main__.Checks.test_invalid_outside_purchase_and_control_stream_are_rejected) ... ok
+test_no_outsiders_and_required_refinement (__main__.Checks.test_no_outsiders_and_required_refinement) ... ok
+test_outside_winner_is_counted_even_if_equipped_wins_the_shortlist (__main__.Checks.test_outside_winner_is_counted_even_if_equipped_wins_the_shortlist) ... ok
+test_receipt_must_match_scout_even_when_row_totals_agree (__main__.Checks.test_receipt_must_match_scout_even_when_row_totals_agree) ... ok
+test_stock_and_total_price_come_from_physical_lots (__main__.Checks.test_stock_and_total_price_come_from_physical_lots) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.745s
+
+OK
