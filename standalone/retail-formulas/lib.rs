@@ -18,6 +18,7 @@ pub mod market_weapon;
 pub mod raid;
 pub mod ratings;
 pub mod roster;
+pub mod selection;
 pub mod sockets;
 pub mod stock;
 pub mod tier;

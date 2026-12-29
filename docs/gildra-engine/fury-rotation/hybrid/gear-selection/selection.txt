@@ -1,0 +1,5 @@
+running 2 tests
+test selection::tests::partial_rankings_do_not_hide_invalid_options_or_misreport_their_index ... ok
+test selection::tests::generated_objectives_agree_with_full_stable_sort ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 458 filtered out; finished in 0.18s
