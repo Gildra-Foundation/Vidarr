@@ -60,7 +60,11 @@ impl Wearer {
         actor: &retail_formulas::fury::profile::StaticProfile,
     ) -> Result<Self, String> {
         let c = actor.candidate();
-        match (c.race, c.build.level()) {
+        Self::for_identity(c.race, c.build.level())
+    }
+
+    pub(crate) fn for_identity(race: &str, level: u8) -> Result<Self, String> {
+        match (race, level) {
             ("blood_elf", 81) => Ok(Self::BloodElf81),
             ("pandaren", 90) => Ok(Self::Pandaren90),
             ("dwarf", 90) => Ok(Self::Dwarf90),

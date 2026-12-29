@@ -1,0 +1,6 @@
+running 3 tests
+test equipment::tests::all_sixteen_slots_and_both_hands_survive_two_source_scans ... ok
+test equipment::tests::canonical_references_only_and_no_implicit_effect_exclusion ... ok
+test equipment::tests::every_resolved_row_and_wearer_must_pass ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 42 filtered out; finished in 2.13s

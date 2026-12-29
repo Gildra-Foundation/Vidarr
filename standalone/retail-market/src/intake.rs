@@ -46,9 +46,9 @@ pub struct Audit {
 #[derive(Clone, Copy, Debug, Serialize)]
 pub struct Plain {
     level: u16,
-    stats: [u32; 6],
+    pub(crate) stats: [u32; 6],
     /// Minimum, maximum, seconds per swing and unrounded combat DPS.
-    weapon: Option<(u32, u32, f64, f64)>,
+    pub(crate) weapon: Option<(u32, u32, f64, f64)>,
 }
 
 pub struct Intake {
@@ -88,7 +88,7 @@ fn plain(
     })
 }
 
-fn resolve(
+pub(crate) fn resolve(
     db: &Tables,
     levels: &Levels,
     item: &Item,

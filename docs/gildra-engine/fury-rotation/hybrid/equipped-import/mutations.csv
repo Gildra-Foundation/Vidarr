@@ -1,0 +1,14 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,3,
+accept_suffix,"format!(""variant/{name}/{realm}/{lot}"") != text",false,101,killed,3,canonical_references_only_and_no_implicit_effect_exclusion
+zero_lot,|| lot == 0,,101,killed,3,canonical_references_only_and_no_implicit_effect_exclusion
+implicit_omnium,&& !exclude_omnium,&& false,101,killed,3,canonical_references_only_and_no_implicit_effect_exclusion
+changed_flag,!self.keys.is_empty(),false,101,killed,3,canonical_references_only_and_no_implicit_effect_exclusion
+drop_stats,stats: self.plain.stats,stats: [0; 6],101,killed,3,all_sixteen_slots_and_both_hands_survive_two_source_scans
+tooltip,"                dps,","                dps: (min + max) as f64 / (2. * speed),",101,killed,3,all_sixteen_slots_and_both_hands_survive_two_source_scans
+wrong_slot,rule.slots & (1 << bit) == 0,false,101,killed,3,every_resolved_row_and_wearer_must_pass
+wrong_level,"conversion, wearer.level()","conversion, 90",101,killed,3,every_resolved_row_and_wearer_must_pass
+same_profile,let wearer = requests[i].wearer;,let wearer = requests[0].wearer;,101,killed,3,every_resolved_row_and_wearer_must_pass
+lost_provenance,digest: receipt.digest.clone(),digest: String::new(),101,killed,3,all_sixteen_slots_and_both_hands_survive_two_source_scans
+duplicate_stock,!seen.insert,false && !seen.insert,101,killed,3,every_resolved_row_and_wearer_must_pass
+restored,,,0,clean,3,
