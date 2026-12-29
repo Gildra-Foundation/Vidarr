@@ -1,0 +1,133 @@
+tree	node	entry	rank	name	probe_profiles	Elkardia_case	Elkardia_removed	Elkardia_observed	Elkardia_gain_pct	Elkardia_gain_se_pp	MID1_case	MID1_removed	MID1_observed	MID1_gain_pct	MID1_gain_se_pp	MID2_case	MID2_removed	MID2_observed	MID2_gain_pct	MID2_gain_se_pp
+Warrior	90325	112182	1	Berserker Stance	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90326	112183	1	Impending Victory	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90328	112185	1	War Machine	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90331	112188	1	Rallying Cry	1	add	-	zero	0	0.00000000000000011796215495905048	base	-	-	-	-	base	-	-	-	-
+Warrior	90332	112190	1	Second Wind	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90337	112198	1	Storm Bolt	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90343	112205	1	Thunder Clap	3	add	-	changed	0.25259508375886214	0.09638386786107078	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Warrior	90344	112206	1	Fast Footwork	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90346	112208	1	Heroic Leap	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90347	112209	1	Barbaric Training	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90348	112211	1	Berserker Shout	2	base	-	-	-	-	choice	112210@1	zero	0	0.00000000000000012906016363760644	choice	112210@1	zero	0	0.00000000000000008455010141829888
+Warrior	90348	112210	1	Fearless	1	choice	112211@1	zero	0	0.00000000000000011796215495905048	base	-	-	-	-	base	-	-	-	-
+Warrior	90351	112215	1	Wrecking Throw	2	base	-	-	-	-	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Warrior	90351	112214	1	Shattering Throw	3	choice	112215@1	zero	0	0.00000000000000011796215495905048	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Warrior	90352	112216	1	Frothing Berserker	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90353	112217	1	Pain and Gain	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90355	112219	1	Bounding Stride	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90360	112224	1	Wild Strikes	3	add	-	changed	3.0508169230425852	0.11579378786616286	rank	112224@2	changed	-2.4763118360272656	0.08089187116997439	rank	112224@2	changed	-2.5136221424668475	0.08320943072560849
+Warrior	90360	112224	2	Wild Strikes	1	add	-	changed	5.343164319620581	0.12188770609118278	base	-	-	-	-	base	-	-	-	-
+Warrior	90366	112233	1	Armored to the Teeth	3	rank	112233@2	changed	-3.9031313003987997	0.00018137123491967743	rank	112233@2	changed	-4.266758940785538	0.000037277827947435514	rank	112233@2	changed	-4.132349672297613	0.00007392098345329906
+Warrior	90366	112233	2	Armored to the Teeth	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90368	112235	1	Reinforced Plates	3	rank	112235@2	changed	-0.6526982848855394	0.00010048269882703907	rank	112235@2	changed	-0.7695414680960836	0.00003237169808960672	rank	112235@2	changed	-0.7384150189815342	0.000024127559605560643
+Warrior	90368	112235	2	Reinforced Plates	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90371	112238	1	Leeching Strikes	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90373	112240	1	Dual Wield Specialization	3	rank	112240@2	changed	-2.8298625387432796	0.00000032974054109288885	rank	112240@2	changed	-2.8300231968627982	0.00000013869932775384904	rank	112240@2	changed	-2.83002670084958	0.00000013493433431712583
+Warrior	90373	112240	2	Dual Wield Specialization	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90374	112241	1	Rumbling Earth	3	add	-	zero	0	0.00000000000000011796215495905048	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Warrior	90375	112242	1	Shockwave	2	base	-	-	-	-	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Warrior	90378	112245	1	Overwhelming Rage	1	add	-	changed	0.19467680294547768	0.04259950991326335	base	-	-	-	-	base	-	-	-	-
+Warrior	90380	112247	1	Champion's Spear	2	base	-	-	-	-	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Warrior	90381	112248	1	Cruel Strikes	3	rank	112248@2	changed	-0.8762374924730957	0.010289529076952174	rank	112248@2	changed	-0.9966214177999868	0.042628743127466916	rank	112248@2	changed	-0.9404054784398446	0.03877076164555697
+Warrior	90381	112248	2	Cruel Strikes	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90382	112249	1	Double Time	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	90385	112253	1	Spell Reflection	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	92538	114644	1	Defensive Stance	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	95956	118850	1	Honed Reflexes	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	95959	118853	1	Crackling Thunder	3	add	-	zero	0	0.00000000000000011796215495905048	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Warrior	108542	134031	1	Stance Mastery	1	add	-	changed	0.49634365831060606	0.0941827906631353	base	-	-	-	-	base	-	-	-	-
+Warrior	108543	134032	1	Anger Management	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	108544	134033	1	Battlefield Commander	1	add	-	changed	3.0244403105657316	0.00007130255357487023	base	-	-	-	-	base	-	-	-	-
+Warrior	108674	134214	1	Intervene	3	add	-	zero	0	0.00000000000000011796215495905048	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Warrior	108674	134213	1	Interpose	3	add	-	zero	0	0.00000000000000011796215495905048	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Warrior	108685	134225	1	Resonant Voice	1	add	-	zero	0	0.00000000000000011796215495905048	base	-	-	-	-	base	-	-	-	-
+Warrior	108686	134226	1	Crushing Force	3	add	-	changed	1.421231932767795	0.0025214386275508945	add	-	changed	0.2557100579917166	0.0009900677401482607	add	-	changed	0.25459547107090447	0.001029264926724792
+Warrior	108705	134254	1	Intimidating Shout	2	base	-	-	-	-	choice	136627@1	zero	0	0.00000000000000012906016363760644	choice	136627@1	zero	0	0.00000000000000008455010141829888
+Warrior	108705	136627	1	Piercing Howl	1	choice	134254@1	zero	0	0.00000000000000011796215495905048	base	-	-	-	-	base	-	-	-	-
+Warrior	110118	136625	1	Javelineer	2	base	-	-	-	-	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Warrior	110119	136626	1	Field Dressing	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Warrior	110654	137472	1	Storm of Blood	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90387	112255	1	Wrath and Fury	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90388	119139	1	Reckless Abandon	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90390	112259	1	Improved Raging Blow	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90391	112260	1	Rampaging Ruin	2	base	-	-	-	-	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Fury	90392	112261	1	Bloodthirst	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90394	112263	1	Warpaint	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90395	112264	1	Enraged Regeneration	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90396	112265	1	Raging Blow	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90397	112266	1	Spite	3	rank	112266@2	changed	-1.5450112375803646	0.0017366378668544219	rank	112266@2	changed	-0.8785443152294778	0.0014968407215026893	rank	112266@2	changed	-0.9161626669518247	0.001595152073526669
+Fury	90397	112266	2	Spite	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90398	112267	1	Frenzied Enrage	1	choice	119112@1	changed	2.2513424616320243	0.11080757845773818	base	-	-	-	-	base	-	-	-	-
+Fury	90398	119112	1	Powerful Enrage	2	base	-	-	-	-	choice	112267@1	changed	-2.7609234200133037	0.08752005977240487	choice	112267@1	changed	-2.8174227534759786	0.0850103488129571
+Fury	90399	112268	1	Fresh Meat	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90401	112270	1	Bloodborne	1	add	-	changed	1.5576057067457987	0.0038075655478682345	base	-	-	-	-	base	-	-	-	-
+Fury	90402	112271	1	Cold Steel, Hot Blood	1	add	-	changed	3.853477864148543	0.11551134582353205	base	-	-	-	-	base	-	-	-	-
+Fury	90403	112272	1	Focus in Chaos	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90405	112274	1	Bloodcraze	3	add	-	changed	0.9775757394792476	0.002672799074784271	add	-	changed	0.3380638434116092	0.0022302296737938083	add	-	changed	0.33828657171763377	0.002188506073505871
+Fury	90406	112275	1	Frenzy	1	add	-	changed	6.070038284208058	0.12201628267708968	base	-	-	-	-	base	-	-	-	-
+Fury	90407	112276	1	Hack and Slash	1	add	-	changed	5.370253849852276	0.10918877228715505	base	-	-	-	-	base	-	-	-	-
+Fury	90408	112277	1	Rampage	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90410	112279	1	Massacre	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90412	112281	1	Recklessness	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90415	112285	1	Avatar	3	add	-	changed	9.892894385381881	0.08621685822001897	choice	112284@1	changed	-12.886472565538979	0.08113752751760446	choice	112284@1	changed	-13.243344270861693	0.07682697160483527
+Fury	90415	112284	1	Bladestorm	1	add	-	zero	0	0.00000000000000011796215495905048	base	-	-	-	-	base	-	-	-	-
+Fury	90421	112292	1	Deft Experience	3	rank	112292@2	changed	-2.3075734774923347	0.07241572467231439	add	-	changed	0.5487565498272495	0.05056904630654448	add	-	changed	0.588878649582039	0.05625480540387816
+Fury	90421	112292	2	Deft Experience	2	base	-	-	-	-	add	-	changed	1.0922303679135592	0.06191026244019452	add	-	changed	1.0453202695096113	0.060250843408819914
+Fury	90425	112296	1	Critical Thinking	2	base	-	-	-	-	rank	112296@2	changed	-1.3173040714092599	0.0030724498029102796	rank	112296@2	changed	-1.3338259394199323	0.0032102139795045885
+Fury	90425	112296	2	Critical Thinking	1	rank	112296@1	changed	1.1647162755660712	0.003027582411850647	base	-	-	-	-	base	-	-	-	-
+Fury	90427	112298	1	Improved Whirlwind	2	base	-	-	-	-	add	-	changed	0.1638119872667435	0.03716707929187277	add	-	changed	0.11218511428228461	0.03638805389400353
+Fury	90428	112299	1	Cruelty	3	rank	112299@2	changed	-2.121855046640841	0.002797238861131772	rank	112299@2	changed	-1.2560147141690392	0.002077860493064889	rank	112299@2	changed	-1.2615812724496682	0.0021431292569320456
+Fury	90428	112299	2	Cruelty	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90429	112300	1	Improved Execute	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	90430	112301	1	Sudden Death	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	109962	136447	1	Ragedrinker	2	base	-	-	-	-	add	-	changed	0.22275921306170202	0.0032735949925193574	add	-	changed	0.2716101071097394	0.0032210468281307063
+Fury	109963	136448	1	Vicious Contempt	3	add	-	changed	2.3855981690462578	0.009254432855630847	add	-	changed	0.4716953352524574	0.003394751946956805	add	-	changed	0.47428754042543886	0.003668520631000957
+Fury	109964	136449	1	Surge of Adrenaline	1	add	-	changed	2.822282730971037	0.1147996026808584	base	-	-	-	-	base	-	-	-	-
+Fury	109965	136450	1	Kill or Be Killed	3	add	-	zero	0	0.00000000000000011796215495905048	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Fury	109966	136451	1	Deep Wounds	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	109967	136452	1	Meat Cleaver	3	choice	137487@1	zero	0	0.00000000000000011796215495905048	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Fury	109967	137487	1	Carving Blades	2	base	-	-	-	-	add	-	changed	0.17720338712293252	0.0039261968545001805	add	-	changed	0.18100838179539797	0.003971437454842152
+Fury	109968	136453	1	Executioner's Wrath	1	add	-	changed	0.8871675880062923	0.06946645054788478	base	-	-	-	-	base	-	-	-	-
+Fury	109969	136454	1	Scent of Blood	2	base	-	-	-	-	add	-	changed	0.49858317852230927	0.0029833450814687906	add	-	changed	0.49958465673719626	0.0029966121392135097
+Fury	110203	136735	1	Odyn's Fury	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	110330	136890	1	Invigorating Fury	2	base	-	-	-	-	add	-	zero	0	0.00000000000000012906016363760644	add	-	zero	0	0.00000000000000008455010141829888
+Fury	110412	137004	1	Rampaging Berserker	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	110412	137003	1	Rampaging Berserker	3	linked_rank	137003@2,137002@1	changed	-7.76282094482169	0.12209180745255871	linked_rank	137003@2,137002@1	changed	-7.934248264722911	0.0879094464650374	linked_rank	137003@2,137002@1	changed	-7.5722920877977815	0.09019545157149125
+Fury	110412	137003	2	Rampaging Berserker	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Fury	110412	137002	1	Rampaging Berserker	0	base	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94784	117381	1	Show No Mercy	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94786	117383	1	Culling Cyclone	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94786	123409	1	Brutal Finish	2	outside	-	-	-	-	choice	117383@1	changed	-0.8516203229708449	0.003808498342203936	choice	117383@1	changed	-0.8584878232748018	0.004006072913542132
+Slayer	94787	117384	1	Fierce Followthrough	2	outside	-	-	-	-	choice	123770@1	changed	-0.49145545558763654	0.006126627546895383	choice	123770@1	changed	-0.4555428961601409	0.006544161632818381
+Slayer	94787	123770	1	Opportunist	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94788	117385	1	Imminent Demise	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94795	117392	1	Relentless Pursuit	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94795	123408	1	Vicious Agility	2	outside	-	-	-	-	choice	117392@1	zero	0	0.00000000000000012906016363760644	choice	117392@1	zero	0	0.00000000000000008455010141829888
+Slayer	94801	117398	1	Slayer's Malice	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94809	117406	1	Reap the Storm	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94810	117407	1	Overwhelming Blades	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94813	117410	1	Death Drive	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94814	117411	1	Slayer's Dominance	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	94820	117417	1	Unrelenting Onslaught	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	109815	136074	1	Unhinged	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	109816	136075	1	Deadly Focus	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Slayer	109817	136076	1	Violent Euphoria	0	outside	-	-	-	-	base	-	-	-	-	base	-	-	-	-
+Mountain Thane	94785	117382	1	Thunder Blast	1	add	-	zero	0	0.00000000000000011796215495905048	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94792	117389	1	Gathering Clouds	1	choice	118834@1	changed	-4.550220965270976	0.10331156990193775	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94792	118834	1	Thorim's Might	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94797	117394	1	Flashing Skies	1	add	-	zero	0	0.00000000000000011796215495905048	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94797	118833	1	Snap Induction	1	add	-	zero	0	0.00000000000000011796215495905048	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94798	117395	1	Keep Your Feet on the Ground	1	choice	118836@1	zero	0	0.00000000000000011796215495905048	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94798	118836	1	Steadfast as the Peaks	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94800	117397	1	Ground Current	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94803	117400	1	Lightning Strikes	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94805	117402	1	Avatar of the Storm	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94807	117404	1	Burst of Power	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94808	117405	1	Strength of the Mountain	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94816	117413	1	Crashing Thunder	1	add	-	changed	0.17405077736046382	0.0002995643981081345	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94817	117414	1	Storm Bolts	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	94817	118835	1	Storm Shield	1	choice	117414@1	zero	0	0.00000000000000011796215495905048	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	109809	136068	1	Capacitance	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	109810	136069	1	Conductivity	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
+Mountain Thane	109811	136070	1	Storm Surge	0	base	-	-	-	-	outside	-	-	-	-	outside	-	-	-	-
