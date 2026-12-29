@@ -1,0 +1,35 @@
+branch,role,name,spell,effect,type,subtype,school,flag,bit
+both,opening,Charge,126664,160971,2,0,1,93,0
+both,direct,Bloodthirst,23881,14120,2,0,1,93,0
+both,direct,Bloodbath,335096,831435,2,0,1,93,0
+both,direct,Raging Blow,96103,101983,2,0,1,93,0
+both,direct,Raging Blow,85384,86555,2,0,1,93,0
+both,direct,Crushing Blow,335098,831441,2,0,1,93,0
+both,direct,Crushing Blow,335100,831443,2,0,1,93,0
+both,direct,Execute,280849,738696,2,0,1,93,0
+both,direct,Execute Off-Hand,163558,230085,2,0,1,93,0
+both,direct,Rampage,184707,267757,2,0,1,93,0
+both,direct,Rampage,184709,267761,2,0,1,93,0
+both,direct,Rampage,201364,296644,2,0,1,93,0
+both,direct,Rampage,201363,296642,2,0,1,93,0
+both,direct,Odyn's Fury,385060,1018080,2,0,1,93,0
+both,direct,Odyn's Fury Off-Hand,385061,1018083,2,0,1,93,0
+both,direct,Odyn's Fury,385062,1018088,2,0,1,93,0
+both,direct,Odyn's Fury Off-Hand,385061,1018083,2,0,1,93,0
+both,periodic,Odyn's Fury,385060,1018081,6,3,1,265,1
+both,periodic,Bloodbath,113344,126202,6,3,1,265,1
+both,periodic,Deep Wounds,262115,623125,6,3,1,265,1
+both,periodic,Gushing Wound,385042,1018044,6,53,1,265,1
+both,periodic,Rend,388539,1024287,6,3,1,265,1
+slayer,direct,Whirlwind,199667,293819,2,0,1,93,0
+slayer,direct,Whirlwind Off-Hand,44949,36871,2,0,1,93,0
+slayer,direct,Whirlwind,199852,294129,2,0,1,93,0
+slayer,direct,Whirlwind Off-Hand,199851,294127,2,0,1,93,0
+slayer,tick,Bladestorm,50622,42845,2,0,1,93,0
+slayer,tick,Bladestorm Off-Hand,95738,101423,2,0,1,93,0
+slayer,direct,Storm Bolt,107570,118383,2,0,1,93,0
+slayer,background,Slayer's Strike,445579,1142515,2,0,1,93,0
+slayer,background,Reap the Storm,446005,1143165,2,0,1,93,0
+thane,direct,Thunder Clap,6343,2203,2,0,1,93,0
+thane,direct,Thunder Blast,435222,1125684,2,0,9,93,0
+thane,background,Lightning Strike,435791,1126722,2,0,8,93,0

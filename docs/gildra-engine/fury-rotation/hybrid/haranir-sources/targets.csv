@@ -1,0 +1,16 @@
+ordinal,creature,multiplier
+1,beast,1.01
+2,dragonkin,1.0
+3,demon,1.0
+4,elemental,1.01
+5,giant,1.0
+6,undead,1.0
+7,humanoid,1.0
+8,critter,1.0
+9,mechanical,1.0
+10,not_specified,1.0
+11,totem,1.0
+12,non_combat_pet,1.0
+13,gas_cloud,1.0
+14,wild_pet,1.0
+15,aberration,1.01

@@ -1,0 +1,13 @@
+baseline ok 13320
+miss_after_crit killed target=1 p=82 miss=19 bonus=100 got=1.66286400 wanted=1.65256200
+independent_white_roll killed target=1 p=1 miss=19 bonus=100 got=0.82644462 wanted=0.82840200
+crit_chance killed target=1 p=0 miss=0 bonus=100 got=1.02030200 wanted=1.01000000
+crit_bonus_only killed target=1 p=1 miss=0 bonus=100 got=1.02020100 wanted=1.02030200
+dwarf killed target=1 p=1 miss=0 bonus=100 got=1.02050400 wanted=1.02030200
+wrong_order killed target=1 p=1 miss=0 bonus=105 got=1.02081205 wanted=1.02081710
+offset killed target=1 p=0 miss=0 bonus=100 got=1.00000000 wanted=1.01000000
+all_targets killed target=2 p=0 miss=0 bonus=100 got=1.01000000 wanted=1.00000000
+experience killed target=1 p=0 miss=0 bonus=100 got=1.10000000 wanted=1.01000000
+wrong_mask killed target=15 p=0 miss=0 bonus=100 got=1.00000000 wanted=1.01000000
+unsupported_target killed target=16
+restored ok 13320
