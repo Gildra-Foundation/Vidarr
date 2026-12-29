@@ -1,0 +1,16 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,3,
+manifest,sha256(raw) != trusted,false,101,killed,3,reject_invalid_manifest_and_size_overrun
+source_time,file.source_updated_at != manifest.files[0].source_updated_at,false,101,killed,3,reject_invalid_manifest_and_size_overrun
+source_id,!ids.insert(file.id),(!ids.insert(file.id) && false),101,killed,3,reject_invalid_manifest_and_size_overrun
+limit,as u64 > limit,as u64 >= limit,101,killed,3,reject_invalid_manifest_and_size_overrun
+realm,sha256(&bytes) != info.digest,false,101,killed,3,generated_late_failures_publish_nothing_and_preserve_bonus_order
+count,auctions.len() != info.rows,false,101,killed,3,generated_late_failures_publish_nothing_and_preserve_bonus_order
+unique,!seen.insert(row.id),(!seen.insert(row.id) && false),101,killed,3,generated_late_failures_publish_nothing_and_preserve_bonus_order
+quantity,self.quantity > 0,true,101,killed,3,generated_late_failures_publish_nothing_and_preserve_bonus_order
+buyout,self.buyout != Some(0),true,101,killed,3,generated_late_failures_publish_nothing_and_preserve_bonus_order
+item,i.id > 0,true,101,killed,3,generated_late_failures_publish_nothing_and_preserve_bonus_order
+bonus,(1..=1_000_000),(0..=1_000_000),101,killed,3,generated_late_failures_publish_nothing_and_preserve_bonus_order
+modifier,m.value >= 0,true,101,killed,3,generated_late_failures_publish_nothing_and_preserve_bonus_order
+filter,for auction in auctions {,for auction in auctions.into_iter().skip(1) {,101,killed,3,generated_late_failures_publish_nothing_and_preserve_bonus_order replay_every_pinned_realm_without_filtering
+restored,,,0,clean,3,
