@@ -1,0 +1,12 @@
+time rejected
+region rejected
+seed rejected
+incomplete rejected
+unresolved rejected
+priority rejected
+price rejected
+gain rejected
+reference rejected
+sample rejected
+resource rejected
+outsider rejected

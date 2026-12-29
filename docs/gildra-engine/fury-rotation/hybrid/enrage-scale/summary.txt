@@ -1,0 +1,19 @@
+region method wall_median_s min_s max_s CPU_median_s peak_MiB wall_ratio cpu_ratio
+eu control 99.1764 99.1764 99.1764 435.0382 93.4844 1.0000 1.0000
+eu fixed 3.8862 3.3392 4.1405 12.3555 80.2227 25.5203 35.2099
+eu enrage 3.6129 3.0344 3.8237 12.4006 80.4688 27.4510 35.0820
+us control 20.1136 20.1136 20.1136 74.6440 88.5547 1.0000 1.0000
+us fixed 5.9682 5.2432 6.0833 24.6587 84.5469 3.3701 3.0271
+us enrage 6.6000 5.2320 6.8798 24.7839 71.4336 3.0475 3.0118
+fixed unique 7314
+unresolved 2
+hit 3
+purchase_hit 3
+match 2
+mean and max abs pp 0.09076732109226181 0.2990099744298391
+enrage unique 7314
+unresolved 2
+hit 3
+purchase_hit 3
+match 2
+mean and max abs pp 0.09605524618333142 0.2990099744298391
