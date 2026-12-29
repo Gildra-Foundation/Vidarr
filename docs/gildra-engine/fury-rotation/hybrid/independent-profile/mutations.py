@@ -7,6 +7,15 @@ INPUT = "fury/profile/input.rs"
 m.SUITES["independent"] = (
     ("fury::profile::",),
     [
+        *[
+            (
+                f"copy_{slot}",
+                CORE,
+                f"Hand::Borrowed(weapon({i})?)",
+                f"{{ let w = weapon({i})?; Hand::Owned(Weapon {{ min: w.min, max: w.max, speed: w.speed, dps: w.dps }}) }}",
+            )
+            for slot, i in [("main_hand", 14), ("off_hand", 15)]
+        ],
         ("impersonate_control", CORE, "Control::named(name).is_some()", "false"),
         ("wrong_mask", CORE, '("goblin", 9)', '("goblin", 8)'),
         ("race_fallback", CORE, "race_record(text).map", 'race_record("human").map'),
@@ -21,8 +30,18 @@ m.SUITES["independent"] = (
             "verified(slot, &text).ok_or(Issue::Mismatch(slot))?",
             "match verified(slot,&text){Some(x)=>x,None=>continue}",
         ),
-        ("main_to_off", INPUT, "hands[0] = Some(w)", "hands[1] = Some(w)"),
-        ("off_to_main", INPUT, "hands[1] = Some(w)", "hands[0] = Some(w)"),
+        (
+            "main_to_off",
+            INPUT,
+            "hands[0] = Some(Hand::Owned(w))",
+            "hands[1] = Some(Hand::Owned(w))",
+        ),
+        (
+            "off_to_main",
+            INPUT,
+            "hands[1] = Some(Hand::Owned(w))",
+            "hands[0] = Some(Hand::Owned(w))",
+        ),
         (
             "residual",
             INPUT,

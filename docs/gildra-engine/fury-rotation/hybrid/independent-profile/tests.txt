@@ -1,4 +1,8 @@
-running 11 tests
+Debug
+
+running 12 tests
+test fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items ... ok
+test fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly ... ok
 test fury::profile::independent::head_and_chest_purchases_remove_only_the_resolved_copies ... ok
 test fury::profile::independent::independent_headers_slots_and_talent_exclusions_are_mandatory ... ok
 test fury::profile::independent::independent_names_do_not_select_or_override_a_control ... ok
@@ -9,6 +13,13 @@ test fury::profile::input::tests::arbitrary_subsets_reconstruct_every_slot_and_s
 test fury::profile::tests::every_required_field_is_checked_even_on_a_named_character ... ok
 test fury::profile::tests::preserve_ranks_hands_and_exclusions ... ok
 test fury::profile::tests::report_independent_blockers_in_one_pass ... ok
-test fury::profile::independent::every_race_level_and_optional_slot_subset_reconstructs_exactly ... ok
 
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 537 filtered out; finished in 1.70s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 536 filtered out; finished in 9.80s
+
+
+Release
+
+running 1 test
+test fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 547 filtered out; finished in 1.85s

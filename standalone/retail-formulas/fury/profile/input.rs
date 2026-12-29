@@ -1,6 +1,6 @@
 //! An unresolved loadout cannot be scored. An importer supplies one checked
 //! piece per changed slot, without changing the level, talents or race.
-use super::{Character, Gear, Issue, ItemStats, StaticProfile, Weapon, SLOT_NAMES};
+use super::{Character, Gear, Hand, Issue, ItemStats, StaticProfile, Weapon, SLOT_NAMES};
 
 /// The importer verifies eligibility, armor type, handedness, independent
 /// stock and absence of effects. An ordinary piece replaces the entire old
@@ -68,8 +68,8 @@ impl ProfileInput {
                 allocations[i].ok_or(Issue::Mismatch(slot))?
             };
             match (slot, item.weapon) {
-                ("main_hand", Some(w)) => hands[0] = Some(w),
-                ("off_hand", Some(w)) => hands[1] = Some(w),
+                ("main_hand", Some(w)) => hands[0] = Some(Hand::Owned(w)),
+                ("off_hand", Some(w)) => hands[1] = Some(Hand::Owned(w)),
                 ("main_hand" | "off_hand", None) | (_, Some(_)) => {
                     return Err(Issue::Mismatch(slot))
                 }
@@ -287,6 +287,13 @@ mod tests {
                     "{name} {mask:x}"
                 );
                 assert_eq!(c.weapons.map(|w| w.min), hands);
+                for (i, weapon) in (14..16).zip(c.weapons) {
+                    assert_eq!(
+                        std::ptr::eq(weapon, stock.items[i].weapon.as_ref().unwrap()),
+                        mask & (1 << i) == 0,
+                        "{name} {mask:x} hand {i}"
+                    );
+                }
                 assert_eq!(new.plain_slot("legs").is_some(), mask & (1 << 8) != 0);
             }
         }

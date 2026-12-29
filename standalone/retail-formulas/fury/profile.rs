@@ -74,23 +74,33 @@ struct Character {
     omnium: Vec<(u32, u8)>,
 }
 
+// Keep unchanged control weapons at their original addresses. A replacement
+// or a hand from an independent profile belongs to that profile alone.
+enum Hand {
+    Borrowed(&'static Weapon),
+    Owned(Weapon),
+}
+
+impl Hand {
+    fn weapon(&self) -> &Weapon {
+        match self {
+            Self::Borrowed(w) => w,
+            Self::Owned(w) => w,
+        }
+    }
+}
+
 struct Gear {
     // Strength, armor, four ratings, bonus armor. Preserve the last
     // column even though incoming ordinary pieces cannot grant it.
     allocations: [Option<[u32; 7]>; 16],
     stats: [ItemStats; 1],
     full_plate: bool,
-    weapons: [Weapon; 2],
+    weapons: [Hand; 2],
 }
 
 impl Gear {
     fn resolve(control: Control) -> Result<(Self, [&'static str; 16]), Error> {
-        let copy = |w: &Weapon| Weapon {
-            min: w.min,
-            max: w.max,
-            speed: w.speed,
-            dps: w.dps,
-        };
         if control == Control::Elkardia {
             // The original actor and the stock export use different slot orders.
             let mut rows = [""; 16];
@@ -113,7 +123,10 @@ impl Gear {
                     allocations,
                     stats: elkardia::GEAR,
                     full_plate: true,
-                    weapons: [copy(&elkardia::MAIN), copy(&elkardia::OFF)],
+                    weapons: [
+                        Hand::Borrowed(&elkardia::MAIN),
+                        Hand::Borrowed(&elkardia::OFF),
+                    ],
                 },
                 rows,
             ));
@@ -151,7 +164,7 @@ impl Gear {
                     .iter()
                     .filter(|item| matches!(item.slot, 0 | 2 | 4..=9))
                     .all(|item| (item.class, item.subclass) == (4, 4)),
-                weapons: [copy(weapon(14)?), copy(weapon(15)?)],
+                weapons: [Hand::Borrowed(weapon(14)?), Hand::Borrowed(weapon(15)?)],
             },
             std::array::from_fn(|i| stock.items[i].encoded),
         ))
@@ -394,7 +407,7 @@ impl ProfileInput {
                     race,
                     &gear.stats,
                     gear.full_plate,
-                    gear.weapons.each_ref(),
+                    gear.weapons.each_ref().map(Hand::weapon),
                 ) {
                     issues.push(Issue::Mechanics(e));
                 }
@@ -443,7 +456,7 @@ impl StaticProfile {
             race: self.character.race,
             items: &self.gear.stats,
             full_plate: self.gear.full_plate,
-            weapons: self.gear.weapons.each_ref(),
+            weapons: self.gear.weapons.each_ref().map(Hand::weapon),
             target: if self.character.build.level() == 81 {
                 Armor::RAID_81
             } else {

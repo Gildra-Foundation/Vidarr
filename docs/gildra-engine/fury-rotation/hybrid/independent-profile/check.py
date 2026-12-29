@@ -44,7 +44,7 @@ for score in scores:
 print("scores", len(scores))
 
 edits = read("mutations.csv")
-require(len({edit["mutation"] for edit in edits}) == len(edits) == 20, "mutants")
+require(len({edit["mutation"] for edit in edits}) == len(edits) == 22, "mutants")
 for i, edit in enumerate(edits):
     control = i in (0, len(edits) - 1)
     if control:
@@ -53,6 +53,12 @@ for i, edit in enumerate(edits):
     require(edit["status"] == ("clean" if control else "killed"), "status")
     require(edit["exit"] == ("0" if control else "101"), "exit")
     require(bool(edit["failed"]) != control, "failed")
+for slot in ("main_hand", "off_hand"):
+    copy = next(row for row in edits if row["mutation"] == "copy_" + slot)
+    require(
+        "arbitrary_subsets_reconstruct_every_slot_and_stat_column" in copy["failed"],
+        "weapon identity",
+    )
 print("mutants caught", len(edits) - 2)
 
 times = read("time.csv")
