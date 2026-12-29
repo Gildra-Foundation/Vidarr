@@ -17,7 +17,7 @@ use super::{Action, Candidate, Error, Failure, Reward, Slayer, Storm, Terms};
 use crate::{
     fury::{
         auto_attacks::{
-            wild::{Impact as White, Law as WhiteLaw},
+            wild::{Edge as WhiteEdge, Impact as White, Law as WhiteLaw},
             Active,
         },
         haste::{self, Speed, Trigger},
@@ -70,6 +70,8 @@ struct Point {
     last_charge: bool,
     frenzy_pending: u64,
     hands: [u64; 2],
+    // Older assignment wins a tied deadline (event_manager.cpp:145).
+    off_first: bool,
     speed: haste::Timers,
     auras: auras::Timers,
     sd: Dynamic,
@@ -393,7 +395,14 @@ impl Law {
         if old.swing_time == new.swing_time && old.attack_haste == new.attack_haste {
             return Ok(());
         }
+        let before = x.hands;
         self.timing.rescale(x, old, new, self.recharge)?;
+        // player.cpp:14485–14500 reschedules the main hand first.
+        // An unchanged off hand retains its older assignment.
+        x.off_first = self.timing.whole_ms
+            && x.hands[0] == x.hands[1]
+            && before[1] == x.hands[1]
+            && (x.off_first || before[0] != x.hands[0]);
         Ok(())
     }
 
@@ -402,6 +411,79 @@ impl Law {
         let i = 2 * (2 * level + usize::from(x.s.enrage > 0))
             + usize::from(self.speed.wild_ready(&x.speed));
         &self.white[i][idx]
+    }
+
+    // Only the two-hit, eligible pair merges outcomes with different
+    // swing deadlines. Refine that one edge using the same ticket. Its
+    // damage was integrated above the branch and its rage stays fixed.
+    fn contacts<'a>(
+        &'a self,
+        x: &Point,
+        index: usize,
+        draw: &mut Option<Ticket>,
+    ) -> impl Iterator<Item = (&'a WhiteEdge, f64, bool)> {
+        let edges = self.white(x, index).edges();
+        let mut p = weights::<7>(
+            std::array::from_fn(|i| edges.get(i).map_or(0., |e| e.probability)),
+            draw,
+        );
+        let mut late = [false; 7];
+        let mut split = None;
+        if index == 2 && self.timing.whole_ms && self.speed.wild_ready(&x.speed) {
+            let first = usize::from(x.off_first);
+            for (i, e) in edges.iter().enumerate() {
+                if p[i] == 0. || !e.trigger {
+                    continue;
+                }
+                let hit = [e.main_hit, e.off_hit];
+                if !hit[first] {
+                    late[i] = true;
+                } else if hit[1 - first] {
+                    let ordinary = self
+                        .white(x, first)
+                        .edges()
+                        .iter()
+                        .filter(|a| !a.trigger && (a.main_hit || a.off_hit))
+                        .map(|a| a.probability)
+                        .sum::<f64>();
+                    let crit = self
+                        .white(x, 1 - first)
+                        .edges()
+                        .iter()
+                        .filter(|b| b.trigger)
+                        .map(|b| b.probability)
+                        .sum::<f64>();
+                    let q = ordinary * crit / e.probability;
+                    let [early, second] = weights([1. - q, q], draw);
+                    split = Some((e, p[i] * second, true));
+                    p[i] *= early;
+                }
+            }
+        }
+        edges
+            .iter()
+            .zip(p)
+            .zip(late)
+            .map(|((e, p), b)| (e, p, b))
+            .chain(split)
+    }
+
+    fn period(&self, i: usize, speed: Speed) -> Result<u64, Failure> {
+        let period = (self.periods[i] * speed.swing_time).round() as u64 * 3000;
+        if period == 0 {
+            return Err(Error::Stats.into());
+        }
+        Ok(period)
+    }
+
+    // M70 action.cpp:236,2010 and attack.cpp:335–364. On a crit
+    // from the second hand the first has already started a rounded swing.
+    fn contact(&self, x: &mut Point, old: Speed, trigger: bool, late: bool) -> Result<(), Failure> {
+        if late {
+            let i = usize::from(x.off_first);
+            x.hands[i] = self.period(i, old)?;
+        }
+        self.repeat(x, old, trigger)
     }
 
     // A repeating swing is scheduled after its crit trigger. Only an
@@ -418,14 +500,15 @@ impl Law {
         } else {
             old
         };
-        for ((hand, ms), fired) in x.hands.iter_mut().zip(self.periods).zip(due) {
+        for (i, fired) in due.into_iter().enumerate() {
             if fired {
-                *hand = (ms * speed.swing_time).round() as u64 * 3000;
-                if *hand == 0 {
-                    return Err(Error::Stats.into());
-                }
+                x.hands[i] = self.period(i, speed)?;
             }
         }
+        // A newly started swing follows an already scheduled one at a
+        // tie. If both restarted together their original order persists.
+        x.off_first =
+            self.timing.whole_ms && x.hands[0] == x.hands[1] && due[0] && (x.off_first || !due[1]);
         Ok(())
     }
 }
@@ -497,12 +580,8 @@ impl<'a> View<'a> {
         x.s.fresh_meat = self.h.base.fresh_meat;
         let model = self.model(&x);
         let speed = self.law.speed(&x);
-        let law = self.law.white(&x, if off_us == 0 { 2 } else { 0 });
-        let p = weights::<7>(
-            std::array::from_fn(|i| law.edges().get(i).map_or(0., |e| e.probability)),
-            draw,
-        );
-        for (edge, q) in law.edges().iter().zip(p) {
+        let idx = if off_us == 0 { 2 } else { 0 };
+        for (edge, q, late) in self.law.contacts(&x, idx, draw) {
             if q == 0. {
                 continue;
             }
@@ -519,7 +598,7 @@ impl<'a> View<'a> {
                 _initial.audit.wasted_rage += q * (_white.points() + _charge.points());
             }
             y.hands = [0, 3 * delay];
-            self.law.repeat(&mut y, speed, edge.trigger)?;
+            self.law.contact(&mut y, speed, edge.trigger, late)?;
             emit(y, q);
         }
         Ok(())
@@ -962,3 +1041,6 @@ mod tests {
         assert!((mass - 2.).abs() < 1e-10);
     }
 }
+
+#[cfg(test)]
+mod sync;

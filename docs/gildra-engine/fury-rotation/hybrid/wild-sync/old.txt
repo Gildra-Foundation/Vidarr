@@ -1,0 +1,20 @@
+running 1 test
+test fury::rotation::hybrid::horizon::slayer::dynamic::sync::opening_tracks_the_already_running_main_hand_on_an_off_hand_crit ... FAILED
+
+failures:
+
+---- fury::rotation::hybrid::horizon::slayer::dynamic::sync::opening_tracks_the_already_running_main_hand_on_an_off_hand_crit stdout ----
+
+thread 'fury::rotation::hybrid::horizon::slayer::dynamic::sync::opening_tracks_the_already_running_main_hand_on_an_off_hand_crit' panicked at fury/rotation/hybrid/horizon/slayer/dynamic/sync.rs:44:5:
+assertion `left == right` failed: {([9723000, 9723000], Rage(64), true): 0.009500000000000001, ([9723000, 9723000], Rage(126), true): 0.009500000000000001, ([9723000, 9723000], Rage(190), true): 0.07850000000000001, ([10695000, 10695000], Rage(0), false): 0.0361, ([10695000, 10695000], Rage(64), false): 0.1444, ([10695000, 10695000], Rage(126), false): 0.1444, ([10695000, 10695000], Rage(190), false): 0.5776} expected {([9720000, 9723000], Rage(64), true): 0.009500000000000001, ([9720000, 9723000], Rage(190), true): 0.038000000000000006, ([9723000, 9723000], Rage(126), true): 0.009500000000000001, ([9723000, 9723000], Rage(190), true): 0.04050000000000001, ([10695000, 10695000], Rage(0), false): 0.0361, ([10695000, 10695000], Rage(64), false): 0.1444, ([10695000, 10695000], Rage(126), false): 0.1444, ([10695000, 10695000], Rage(190), false): 0.5776}
+  left: 7
+ right: 8
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    fury::rotation::hybrid::horizon::slayer::dynamic::sync::opening_tracks_the_already_running_main_hand_on_an_off_hand_crit
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 516 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--lib`

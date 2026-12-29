@@ -37,18 +37,14 @@ impl View<'_> {
                         * m.physical
                         * if m.avatar { self.law.avatar_white } else { 1. },
                 );
-                let p = weights::<7>(
-                    std::array::from_fn(|i| white.edges().get(i).map_or(0., |e| e.probability)),
-                    draw,
-                );
-                for (e, q) in white.edges().iter().zip(p) {
+                for (e, q, late) in self.law.contacts(x, idx, draw) {
                     if q == 0. {
                         continue;
                     }
                     let mut scratch = None;
                     let l = lane.child(q, draw, &mut scratch);
                     l.r.gain(&mut l.x, m, Rage::default(), e.rage)?;
-                    self.law.repeat(&mut l.x, speed, e.trigger)?;
+                    self.law.contact(&mut l.x, speed, e.trigger, late)?;
                     // A unit edge is the sole successor. Continue in
                     // place without retaining the parent on the stack.
                     if draw.is_some() {
