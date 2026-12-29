@@ -1,0 +1,19 @@
+exports 450 accepted 240 rejected 210
+single node edits 885 agreements 885
+isolated starter cases 12
+budget_boundary 240
+unlimited 31
+selector_cost 230
+cap 124
+accept_full_partial 1
+accept_partial_zero 17
+skip_grants 6
+accept_paid_grant 13
+accept_missing_parent 53
+allow_partial_parent 8
+all_parents 240
+missing_thunder_clap 4
+include_own_tier 29
+gate_boundary 244
+swap_branches 244
+killed 15 survived 0
