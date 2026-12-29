@@ -1,0 +1,663 @@
+control	case	stage	branch_or_reason	groups	dps	se
+Elkardia	reference-81	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	remove-81-90325	tree	Path(MissingGrant(90325))	0	-	-
+Elkardia	grant-81-90325	tree	Talents(Invalid(Entry))	0	-	-
+Elkardia	remove-81-90326	tree	Path(Parent(90332))	0	-	-
+Elkardia	remove-81-90328	tree	Path(Parent(90346))	0	-	-
+Elkardia	grant-81-90328	tree	Talents(Invalid(Entry))	0	-	-
+Elkardia	remove-81-90332	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90337	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90344	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90346	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90347	scored	Thane	4	7847.469992256131	47.79968694747625
+Elkardia	leaf-81-90347-90331	scored	Thane	4	7847.469992256131	47.79968694747625
+Elkardia	leaf-81-90347-90343	scored	Thane	4	7949.7658749841685	221.3279744742718
+Elkardia	leaf-81-90347-90374	scored	Thane	4	7847.469992256131	47.79968694747625
+Elkardia	leaf-81-90347-90378	scored	Thane	4	7891.868489527565	19.14549672012732
+Elkardia	leaf-81-90347-108542	scored	Thane	4	7980.3879259993655	118.86535619242017
+Elkardia	leaf-81-90347-108674	scored	Thane	4	7847.469992256131	47.79968694747625
+Elkardia	leaf-81-90347-108685	scored	Thane	4	7847.469992256131	47.79968694747625
+Elkardia	leaf-81-90347-108686	scored	Thane	4	7958.302802783513	46.906680978384216
+Elkardia	remove-81-90348	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	choice-81-90348	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	remove-81-90351	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	choice-81-90351	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	remove-81-90352	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90353	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90355	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90366	tree	Path(Gate { node: 90347, required: 23, prior: 21 })	0	-	-
+Elkardia	rank-81-90366-0	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	rank-81-90366-1	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90368	tree	Path(Gate { node: 90347, required: 23, prior: 21 })	0	-	-
+Elkardia	rank-81-90368-0	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	rank-81-90368-1	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90371	tree	Path(Parent(90337))	0	-	-
+Elkardia	remove-81-90373	scored	Thane	4	7593.5500899186245	50.926857969615
+Elkardia	rank-81-90373-0	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	rank-81-90373-1	scored	Thane	4	7821.325853212382	52.45466370870428
+Elkardia	remove-81-90375	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90380	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-90380-90331	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-90380-90343	scored	Thane	4	8140.396172084122	230.80105133126705
+Elkardia	leaf-81-90380-90374	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-90380-90378	scored	Thane	4	8090.748218688092	25.869870820205726
+Elkardia	leaf-81-90380-108542	scored	Thane	4	8173.804018949492	122.85711628362819
+Elkardia	leaf-81-90380-108674	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-90380-108685	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-90380-108686	scored	Thane	4	8159.934427033513	52.64660999946052
+Elkardia	remove-81-90381	tree	Path(Parent(108543))	0	-	-
+Elkardia	rank-81-90381-0	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	rank-81-90381-1	tree	Path(Parent(108543))	0	-	-
+Elkardia	remove-81-90382	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90385	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-90387	tree	Path(Parent(90425))	0	-	-
+Elkardia	remove-81-90388	scored	Thane	4	7715.6389340890855	252.48256224280593
+Elkardia	leaf-81-90388-90402	scored	Thane	4	7585.712559950649	136.3470723218045
+Elkardia	leaf-81-90388-90405	scored	Thane	4	7801.974014811028	257.801079753637
+Elkardia	leaf-81-90388-90406	scored	Thane	4	7702.113944742494	128.61615020907325
+Elkardia	leaf-81-90388-90407	scored	Thane	4	7956.214150080137	105.64085852367097
+Elkardia	leaf-81-90388-109963	scored	Thane	4	7908.795393285314	249.78386326185077
+Elkardia	leaf-81-90388-109965	scored	Thane	4	7715.6389340890855	252.48256224280593
+Elkardia	leaf-81-90388-109968	scored	Thane	4	7690.042930046886	281.8390181553803
+Elkardia	remove-81-90390	tree	Path(Parent(90428))	0	-	-
+Elkardia	remove-81-90391	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-90391-90402	scored	Thane	4	8551.1898477877	117.37514549776434
+Elkardia	leaf-81-90391-90405	scored	Thane	4	8143.498885027089	56.41030966347205
+Elkardia	leaf-81-90391-90406	scored	Thane	4	8574.09089780587	101.57022749006454
+Elkardia	leaf-81-90391-90407	scored	Thane	4	8731.075791593246	79.7853615294595
+Elkardia	leaf-81-90391-109963	scored	Thane	4	8252.307084484475	51.208092377514085
+Elkardia	leaf-81-90391-109965	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-90391-109968	scored	Thane	4	8248.92199237651	102.89753949996978
+Elkardia	remove-81-90392	tree	Path(Parent(90396))	0	-	-
+Elkardia	grant-81-90392	tree	Talents(Invalid(Entry))	0	-	-
+Elkardia	remove-81-90394	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-90394-90402	scored	Thane	4	8551.1898477877	117.37514549776434
+Elkardia	leaf-81-90394-90405	scored	Thane	4	8143.498885027089	56.41030966347205
+Elkardia	leaf-81-90394-90406	scored	Thane	4	8574.09089780587	101.57022749006454
+Elkardia	leaf-81-90394-90407	scored	Thane	4	8731.075791593246	79.7853615294595
+Elkardia	leaf-81-90394-109963	scored	Thane	4	8252.307084484475	51.208092377514085
+Elkardia	leaf-81-90394-109965	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-90394-109968	scored	Thane	4	8248.92199237651	102.89753949996978
+Elkardia	remove-81-90395	tree	Path(Parent(110330))	0	-	-
+Elkardia	remove-81-90396	tree	Path(Parent(90398))	0	-	-
+Elkardia	remove-81-90397	scored	Thane	4	7788.694606472191	51.68800602396197
+Elkardia	rank-81-90397-0	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	rank-81-90397-1	scored	Thane	4	7918.089414276113	52.81372260003158
+Elkardia	remove-81-90398	scored	Thane	4	7007.478161077582	44.24451512668965
+Elkardia	choice-81-90398	scored	Thane	4	8245.101317230614	103.77934078359112
+Elkardia	leaf-81-90398-90402	scored	Thane	4	7439.46116225454	100.7860761516336
+Elkardia	leaf-81-90398-90405	scored	Thane	4	7089.999239341075	46.620927892386476
+Elkardia	leaf-81-90398-90406	scored	Thane	4	7460.829145311601	84.77182904998108
+Elkardia	leaf-81-90398-90407	scored	Thane	4	7605.743009755705	70.41607669370468
+Elkardia	leaf-81-90398-109963	scored	Thane	4	7184.737453174971	40.31701848658442
+Elkardia	leaf-81-90398-109965	scored	Thane	4	7007.478161077582	44.24451512668965
+Elkardia	leaf-81-90398-109968	scored	Thane	4	7182.555645537455	90.61375430977552
+Elkardia	remove-81-90399	tree	Path(Parent(90397))	0	-	-
+Elkardia	remove-81-90403	tree	Path(Parent(90410))	0	-	-
+Elkardia	remove-81-90408	tree	Path(Parent(109969))	0	-	-
+Elkardia	remove-81-90410	scored	Thane	4	7649.380071118769	142.1393966547385
+Elkardia	leaf-81-90410-90402	scored	Thane	4	8202.58770200318	215.42424451369598
+Elkardia	leaf-81-90410-90405	scored	Thane	4	7747.808350164731	143.8060246482833
+Elkardia	leaf-81-90410-90406	scored	Thane	4	8305.698152857914	176.65158518154428
+Elkardia	leaf-81-90410-90407	scored	Thane	4	8475.519063105943	82.05339251260288
+Elkardia	leaf-81-90410-109963	scored	Thane	4	7852.126620463786	156.90163165321684
+Elkardia	leaf-81-90410-109965	scored	Thane	4	7649.380071118769	142.1393966547385
+Elkardia	leaf-81-90410-109968	scored	Thane	4	7772.234098441689	175.20702881849635
+Elkardia	remove-81-90412	scored	Thane	4	7134.455723891795	182.35125761269802
+Elkardia	leaf-81-90412-90402	scored	Thane	4	7326.364173200773	78.99860906888497
+Elkardia	leaf-81-90412-90405	scored	Thane	4	7213.9989336088665	183.14142022743047
+Elkardia	leaf-81-90412-90406	scored	Thane	4	7232.447135402208	142.29622285772868
+Elkardia	leaf-81-90412-90407	scored	Thane	4	7622.216674021945	128.16278686536924
+Elkardia	leaf-81-90412-109963	scored	Thane	4	7314.971841048516	185.3941989423226
+Elkardia	leaf-81-90412-109965	scored	Thane	4	7134.455723891795	182.35125761269802
+Elkardia	leaf-81-90412-109968	scored	Thane	4	7189.293150726522	157.1778898354194
+Elkardia	remove-81-90421	tree	Path(Parent(110203))	0	-	-
+Elkardia	rank-81-90421-0	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	rank-81-90421-1	tree	Path(Parent(110203))	0	-	-
+Elkardia	remove-81-90425	scored	Thane	4	7944.94429020495	50.64065159778811
+Elkardia	rank-81-90425-0	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	remove-81-90427	tree	Path(Parent(90391))	0	-	-
+Elkardia	remove-81-90428	tree	Path(Parent(90387))	0	-	-
+Elkardia	rank-81-90428-0	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	rank-81-90428-1	tree	Path(Parent(90387))	0	-	-
+Elkardia	remove-81-90429	tree	Path(Parent(90427))	0	-	-
+Elkardia	remove-81-90430	tree	Path(Parent(90403))	0	-	-
+Elkardia	remove-81-92538	tree	Path(MissingGrant(92538))	0	-	-
+Elkardia	grant-81-92538	tree	Talents(Invalid(Entry))	0	-	-
+Elkardia	remove-81-94792	scored	Thane	4	7691.850728412393	81.76769193968785
+Elkardia	choice-81-94792	scored	Thane	4	7294.443146082884	66.84517420284946
+Elkardia	remove-81-94798	tree	Path(Parent(94807))	0	-	-
+Elkardia	choice-81-94798	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	remove-81-94800	tree	Path(Parent(94817))	0	-	-
+Elkardia	remove-81-94803	tree	Path(MissingGrant(94803))	0	-	-
+Elkardia	grant-81-94803	tree	Talents(Invalid(Entry))	0	-	-
+Elkardia	remove-81-94805	scored	Thane	4	8038.327980928123	63.60667945435081
+Elkardia	remove-81-94807	scored	Thane	4	8036.681983801329	75.56393391407013
+Elkardia	remove-81-94808	tree	Path(Parent(94798))	0	-	-
+Elkardia	remove-81-94814	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	grant-81-94814	tree	Talents(Invalid(Entry))	0	-	-
+Elkardia	remove-81-94817	tree	Path(Parent(94792))	0	-	-
+Elkardia	choice-81-94817	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	remove-81-95956	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-99852	tree	Path(Selector)	0	-	-
+Elkardia	grant-81-99852	tree	Talents(Invalid(Entry))	0	-	-
+Elkardia	remove-81-108543	scored	Thane	4	7885.093637802997	48.33266096350938
+Elkardia	leaf-81-108543-90331	scored	Thane	4	7885.093637802997	48.33266096350938
+Elkardia	leaf-81-108543-90343	scored	Thane	4	7974.0882510226265	189.92090508392616
+Elkardia	leaf-81-108543-90374	scored	Thane	4	7885.093637802997	48.33266096350938
+Elkardia	leaf-81-108543-90378	scored	Thane	4	7836.112981075866	107.36042881640097
+Elkardia	leaf-81-108543-108542	scored	Thane	4	7949.552328824638	112.33058095969594
+Elkardia	leaf-81-108543-108674	scored	Thane	4	7885.093637802997	48.33266096350938
+Elkardia	leaf-81-108543-108685	scored	Thane	4	7885.093637802997	48.33266096350938
+Elkardia	leaf-81-108543-108686	scored	Thane	4	7994.929203672144	46.93742668692516
+Elkardia	remove-81-108705	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	choice-81-108705	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	remove-81-109809	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	remove-81-109810	tree	Path(Parent(109809))	0	-	-
+Elkardia	remove-81-109811	tree	Path(Parent(109810))	0	-	-
+Elkardia	remove-81-109962	tree	Path(Parent(90421))	0	-	-
+Elkardia	remove-81-109966	scored	Thane	4	7767.864639111133	80.70718992226124
+Elkardia	leaf-81-109966-90402	scored	Thane	4	8097.751316572404	54.948267484870435
+Elkardia	leaf-81-109966-90405	scored	Thane	4	7867.52273753169	83.6845399244703
+Elkardia	leaf-81-109966-90406	scored	Thane	4	8221.592578704707	30.149312317147615
+Elkardia	leaf-81-109966-90407	scored	Thane	4	8430.145892261244	98.5269199629591
+Elkardia	leaf-81-109966-109963	scored	Thane	4	7970.752018877858	78.00029027839001
+Elkardia	leaf-81-109966-109965	scored	Thane	4	7767.864639111133	80.70718992226124
+Elkardia	leaf-81-109966-109968	scored	Thane	4	7979.56634407511	125.79489679727745
+Elkardia	remove-81-109967	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	choice-81-109967	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-109967-90402	scored	Thane	4	8551.1898477877	117.37514549776434
+Elkardia	leaf-81-109967-90405	scored	Thane	4	8143.498885027089	56.41030966347205
+Elkardia	leaf-81-109967-90406	scored	Thane	4	8574.09089780587	101.57022749006454
+Elkardia	leaf-81-109967-90407	scored	Thane	4	8731.075791593246	79.7853615294595
+Elkardia	leaf-81-109967-109963	scored	Thane	4	8252.307084484475	51.208092377514085
+Elkardia	leaf-81-109967-109965	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-109967-109968	scored	Thane	4	8248.92199237651	102.89753949996978
+Elkardia	remove-81-109969	tree	Path(Parent(90412))	0	-	-
+Elkardia	remove-81-110118	tree	Path(Parent(90373))	0	-	-
+Elkardia	remove-81-110119	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	remove-81-110203	tree	Path(Parent(90388))	0	-	-
+Elkardia	remove-81-110330	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-110330-90402	scored	Thane	4	8551.1898477877	117.37514549776434
+Elkardia	leaf-81-110330-90405	scored	Thane	4	8143.498885027089	56.41030966347205
+Elkardia	leaf-81-110330-90406	scored	Thane	4	8574.09089780587	101.57022749006454
+Elkardia	leaf-81-110330-90407	scored	Thane	4	8731.075791593246	79.7853615294595
+Elkardia	leaf-81-110330-109963	scored	Thane	4	8252.307084484475	51.208092377514085
+Elkardia	leaf-81-110330-109965	scored	Thane	4	8049.101616506133	53.982469447791495
+Elkardia	leaf-81-110330-109968	scored	Thane	4	8248.92199237651	102.89753949996978
+Elkardia	remove-81-110412	scored	Thane	4	7679.354379791213	49.43072956164076
+Elkardia	rank-81-110412-0	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	rank-81-110412-1	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	rank-81-110412-2	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	rank-81-110412-3	tree	Talents(Invalid(Rank))	0	-	-
+Elkardia	leaf-81-110412-90402	scored	Thane	4	8142.621681783525	110.9163829846753
+Elkardia	leaf-81-110412-90405	scored	Thane	4	7770.687041149739	51.685421178706854
+Elkardia	leaf-81-110412-90406	scored	Thane	4	8175.8054846947625	94.07116451307094
+Elkardia	leaf-81-110412-90407	scored	Thane	4	8315.942820573347	73.0129672107781
+Elkardia	leaf-81-110412-109963	scored	Thane	4	7875.708724106278	46.698381240225864
+Elkardia	leaf-81-110412-109965	scored	Thane	4	7679.354379791213	49.43072956164076
+Elkardia	leaf-81-110412-109968	scored	Thane	4	7853.879879737552	96.52063609635334
+Elkardia	remove-81-110654	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Elkardia	over-81-90331	tree	Path(Budget { spent: Points { class: 32, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-90343	tree	Path(Budget { spent: Points { class: 32, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-90360	tree	Path(Budget { spent: Points { class: 33, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-90374	tree	Path(Budget { spent: Points { class: 32, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-90378	tree	Path(Budget { spent: Points { class: 32, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-90401	tree	Path(Budget { spent: Points { class: 31, spec: 32, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-90402	tree	Path(Budget { spent: Points { class: 31, spec: 32, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-90405	tree	Path(Budget { spent: Points { class: 31, spec: 32, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-90406	tree	Path(Budget { spent: Points { class: 31, spec: 32, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-90407	tree	Path(Budget { spent: Points { class: 31, spec: 32, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-90415	tree	Path(Budget { spent: Points { class: 31, spec: 32, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-94785	tree	Path(Budget { spent: Points { class: 31, spec: 31, hero: 11 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-94797	tree	Path(Budget { spent: Points { class: 31, spec: 31, hero: 11 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-94816	tree	Path(Budget { spent: Points { class: 31, spec: 31, hero: 11 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-95959	tree	Path(Budget { spent: Points { class: 32, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-108542	tree	Path(Budget { spent: Points { class: 32, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-108544	tree	Path(Budget { spent: Points { class: 32, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-108674	tree	Path(Budget { spent: Points { class: 32, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-108685	tree	Path(Budget { spent: Points { class: 32, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-108686	tree	Path(Budget { spent: Points { class: 32, spec: 31, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-109963	tree	Path(Budget { spent: Points { class: 31, spec: 32, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-109964	tree	Path(Budget { spent: Points { class: 31, spec: 32, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-109965	tree	Path(Budget { spent: Points { class: 31, spec: 32, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	over-81-109968	tree	Path(Budget { spent: Points { class: 31, spec: 32, hero: 10 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	gate-81-90331	tree	Path(Gate { node: 90331, required: 8, prior: 3 })	0	-	-
+Elkardia	gate-81-90347	tree	Path(Gate { node: 90331, required: 8, prior: 3 })	0	-	-
+Elkardia	gate-81-90397	tree	Path(Gate { node: 90397, required: 8, prior: 4 })	0	-	-
+Elkardia	gate-81-110412	tree	Path(Gate { node: 110412, required: 20, prior: 0 })	0	-	-
+Elkardia	no-clap-81-94792	tree	Path(Requires { node: 94816, prerequisite: 90343 })	0	-	-
+Elkardia	with-clap-81-94792	scored	Thane	4	7822.989162124196	29.421211635822626
+Elkardia	extra-hero-81-94792	tree	Path(Budget { spent: Points { class: 31, spec: 31, hero: 11 }, limit: Points { class: 31, spec: 31, hero: 10 } })	0	-	-
+Elkardia	no-clap-81-94805	tree	Path(Requires { node: 94816, prerequisite: 90343 })	0	-	-
+Elkardia	with-clap-81-94805	scored	Thane	4	8176.112900312605	56.45495805712955
+Elkardia	no-clap-81-94807	tree	Path(Requires { node: 94816, prerequisite: 90343 })	0	-	-
+Elkardia	with-clap-81-94807	scored	Thane	4	8167.260664056213	65.32669163264838
+Elkardia	no-clap-81-109809	tree	Path(Requires { node: 94816, prerequisite: 90343 })	0	-	-
+Elkardia	with-clap-81-109809	scored	Thane	4	8232.381807613381	72.15878698603977
+Elkardia	branch-81	scored	Slayer	4	9336.202027893063	156.5179470688283
+Elkardia	missing-branch-81	tree	Path(Selector)	0	-	-
+Mid1	reference-90	scored	Slayer	4	73585.34052276888	1599.6107156032779
+Mid1	remove-90-90325	tree	Path(MissingGrant(90325))	0	-	-
+Mid1	grant-90-90325	tree	Talents(Invalid(Entry))	0	-	-
+Mid1	remove-90-90326	tree	Path(Parent(90332))	0	-	-
+Mid1	remove-90-90328	tree	Path(Parent(90346))	0	-	-
+Mid1	grant-90-90328	tree	Talents(Invalid(Entry))	0	-	-
+Mid1	remove-90-90331	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90332	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90337	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90344	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90346	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90347	tree	Path(Parent(90381))	0	-	-
+Mid1	remove-90-90348	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	choice-90-90348	scored	Slayer	4	73585.34052276888	1599.6107156032779
+Mid1	remove-90-90352	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90353	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90355	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90360	tree	Path(Parent(108544))	0	-	-
+Mid1	rank-90-90360-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid1	rank-90-90360-1	tree	Path(Parent(108544))	0	-	-
+Mid1	remove-90-90366	tree	Path(Gate { node: 90347, required: 23, prior: 21 })	0	-	-
+Mid1	rank-90-90366-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid1	rank-90-90366-1	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90368	tree	Path(Gate { node: 90347, required: 23, prior: 21 })	0	-	-
+Mid1	rank-90-90368-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid1	rank-90-90368-1	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90371	tree	Path(Parent(90337))	0	-	-
+Mid1	remove-90-90373	scored	Slayer	4	69420.3815859488	1509.0667128332816
+Mid1	rank-90-90373-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid1	rank-90-90373-1	scored	Slayer	4	71502.86105435881	1554.3387142182794
+Mid1	remove-90-90378	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90381	tree	Path(Parent(108543))	0	-	-
+Mid1	rank-90-90381-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid1	rank-90-90381-1	tree	Path(Parent(108543))	0	-	-
+Mid1	remove-90-90382	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90385	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-90387	tree	Path(Parent(90425))	0	-	-
+Mid1	remove-90-90388	scored	Slayer	4	71829.99447308946	818.6185731897664
+Mid1	leaf-90-90388-90405	scored	Slayer	4	72152.40430448994	818.099853718975
+Mid1	leaf-90-90388-90427	scored	Slayer	4	71907.42822665941	880.1823608687772
+Mid1	leaf-90-90388-109962	scored	Slayer	4	71877.60481372653	825.541054708814
+Mid1	leaf-90-90388-109965	scored	Slayer	4	71829.99447308946	818.6185731897664
+Mid1	leaf-90-90388-109967	scored	Slayer	4	71829.99447308946	818.6185731897664
+Mid1	leaf-90-90388-109969	scored	Slayer	4	72229.57697931702	824.3463051667663
+Mid1	leaf-90-90388-110330	scored	Slayer	4	71829.99447308946	818.6185731897664
+Mid1	remove-90-90390	tree	Path(Parent(90428))	0	-	-
+Mid1	remove-90-90392	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid1	grant-90-90392	tree	Talents(Invalid(Entry))	0	-	-
+Mid1	remove-90-90394	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid1	remove-90-90395	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid1	remove-90-90396	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid1	remove-90-90397	tree	Path(Gate { node: 90388, required: 20, prior: 19 })	0	-	-
+Mid1	rank-90-90397-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid1	rank-90-90397-1	tree	Path(Parent(90402))	0	-	-
+Mid1	remove-90-90398	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid1	choice-90-90398	scored	Slayer	4	71044.5075347086	741.1640677440048
+Mid1	remove-90-90399	tree	Path(Parent(90397))	0	-	-
+Mid1	remove-90-90401	scored	Slayer	4	73135.26780769306	1600.2965752784908
+Mid1	leaf-90-90401-90405	scored	Slayer	4	73438.92683164465	1613.5901638977061
+Mid1	leaf-90-90401-90427	scored	Slayer	4	74200.30383096174	871.3300559825967
+Mid1	leaf-90-90401-109962	scored	Slayer	4	73294.17503430022	1595.9037753050916
+Mid1	leaf-90-90401-109965	scored	Slayer	4	73135.26780769306	1600.2965752784908
+Mid1	leaf-90-90401-109967	scored	Slayer	4	73135.26780769306	1600.2965752784908
+Mid1	leaf-90-90401-109969	scored	Slayer	4	73571.51717160408	1583.3990238414028
+Mid1	leaf-90-90401-110330	scored	Slayer	4	73135.26780769306	1600.2965752784908
+Mid1	remove-90-90402	scored	Slayer	4	72996.9646687362	881.4926930565438
+Mid1	leaf-90-90402-90405	scored	Slayer	4	73297.4598117226	900.6515768127753
+Mid1	leaf-90-90402-90427	scored	Slayer	4	73455.21981176104	773.0861453744632
+Mid1	leaf-90-90402-109962	scored	Slayer	4	73153.87370277234	891.727161704517
+Mid1	leaf-90-90402-109965	scored	Slayer	4	72996.9646687362	881.4926930565438
+Mid1	leaf-90-90402-109967	scored	Slayer	4	72996.9646687362	881.4926930565438
+Mid1	leaf-90-90402-109969	scored	Slayer	4	73442.76481873493	900.7294771943954
+Mid1	leaf-90-90402-110330	scored	Slayer	4	72996.9646687362	881.4926930565438
+Mid1	remove-90-90403	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid1	remove-90-90406	tree	Path(Parent(110203))	0	-	-
+Mid1	remove-90-90407	tree	Path(Parent(90412))	0	-	-
+Mid1	remove-90-90408	tree	Path(Parent(90407))	0	-	-
+Mid1	remove-90-90410	scored	Slayer	4	72777.57946929998	1552.306003356732
+Mid1	leaf-90-90410-90405	scored	Slayer	4	73106.65938060686	1549.138475166067
+Mid1	leaf-90-90410-90427	scored	Slayer	4	74013.82736616218	931.8867994479731
+Mid1	leaf-90-90410-109962	scored	Slayer	4	72951.11305388255	1546.0604465024885
+Mid1	leaf-90-90410-109965	scored	Slayer	4	72777.57946929998	1552.306003356732
+Mid1	leaf-90-90410-109967	scored	Slayer	4	72777.57946929998	1552.306003356732
+Mid1	leaf-90-90410-109969	scored	Slayer	4	73243.98596541285	1545.8097293301912
+Mid1	leaf-90-90410-110330	scored	Slayer	4	72777.57946929998	1552.306003356732
+Mid1	remove-90-90412	tree	Path(Parent(90406))	0	-	-
+Mid1	remove-90-90415	scored	Slayer	4	65426.10681073018	735.0583602211184
+Mid1	choice-90-90415	scored	Slayer	4	65426.10681073018	735.0583602211184
+Mid1	leaf-90-90415-90405	scored	Slayer	4	65646.64174483287	742.7541148562409
+Mid1	leaf-90-90415-90427	scored	Slayer	4	65205.47451558518	614.0858349474615
+Mid1	leaf-90-90415-109962	scored	Slayer	4	65459.7042669538	739.0608298186784
+Mid1	leaf-90-90415-109965	scored	Slayer	4	65426.10681073018	735.0583602211184
+Mid1	leaf-90-90415-109967	scored	Slayer	4	65426.10681073018	735.0583602211184
+Mid1	leaf-90-90415-109969	scored	Slayer	4	65635.50717913781	737.6089753643748
+Mid1	leaf-90-90415-110330	scored	Slayer	4	65426.10681073018	735.0583602211184
+Mid1	remove-90-90425	tree	Path(Parent(109964))	0	-	-
+Mid1	rank-90-90425-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid1	rank-90-90425-1	tree	Path(Parent(109964))	0	-	-
+Mid1	remove-90-90428	tree	Path(Parent(90387))	0	-	-
+Mid1	rank-90-90428-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid1	rank-90-90428-1	tree	Path(Parent(90387))	0	-	-
+Mid1	remove-90-90429	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid1	remove-90-90430	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid1	remove-90-92538	tree	Path(MissingGrant(92538))	0	-	-
+Mid1	grant-90-92538	tree	Talents(Invalid(Entry))	0	-	-
+Mid1	remove-90-94784	scored	Slayer	4	73012.56532870785	1559.7142974540745
+Mid1	remove-90-94786	tree	Path(Parent(94809))	0	-	-
+Mid1	choice-90-94786	scored	Slayer	4	72921.97567349716	1543.638830542002
+Mid1	remove-90-94787	tree	Path(Parent(94801))	0	-	-
+Mid1	choice-90-94787	scored	Slayer	4	73238.61952180661	1608.4509605733006
+Mid1	remove-90-94788	tree	Path(Parent(94813))	0	-	-
+Mid1	remove-90-94795	tree	Path(Parent(94787))	0	-	-
+Mid1	choice-90-94795	scored	Slayer	4	73585.34052276888	1599.6107156032779
+Mid1	remove-90-94801	scored	Slayer	4	70630.51194892266	1575.0603135175547
+Mid1	remove-90-94803	scored	Slayer	4	73585.34052276888	1599.6107156032779
+Mid1	grant-90-94803	tree	Talents(Invalid(Entry))	0	-	-
+Mid1	remove-90-94809	scored	Slayer	4	69502.29644015897	1113.1261536360414
+Mid1	remove-90-94810	tree	Path(Parent(94786))	0	-	-
+Mid1	remove-90-94813	tree	Path(Parent(94784))	0	-	-
+Mid1	remove-90-94814	tree	Path(MissingGrant(94814))	0	-	-
+Mid1	grant-90-94814	tree	Talents(Invalid(Entry))	0	-	-
+Mid1	remove-90-94820	scored	Slayer	4	68056.89614257134	393.0155628215427
+Mid1	remove-90-95956	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-99852	tree	Path(Selector)	0	-	-
+Mid1	grant-90-99852	tree	Talents(Invalid(Entry))	0	-	-
+Mid1	remove-90-108542	scored	Slayer	4	72988.39755604534	936.2176798302912
+Mid1	leaf-90-108542-90343	scored	Slayer	4	72988.39755604534	936.2176798302912
+Mid1	leaf-90-108542-90351	scored	Slayer	4	72988.39755604534	936.2176798302912
+Mid1	leaf-90-108542-90375	scored	Slayer	4	72988.39755604534	936.2176798302912
+Mid1	leaf-90-108542-90380	scored	Slayer	4	72988.39755604534	936.2176798302912
+Mid1	leaf-90-108542-108674	scored	Slayer	4	72988.39755604534	936.2176798302912
+Mid1	leaf-90-108542-108686	scored	Slayer	4	73185.63319936366	932.4550814462668
+Mid1	leaf-90-108542-110118	scored	Slayer	4	72988.39755604534	936.2176798302912
+Mid1	remove-90-108543	scored	Slayer	4	63895.24380564444	990.975421529555
+Mid1	leaf-90-108543-90343	scored	Slayer	4	63895.24380564444	990.975421529555
+Mid1	leaf-90-108543-90351	scored	Slayer	4	63895.24380564444	990.975421529555
+Mid1	leaf-90-108543-90375	scored	Slayer	4	63895.24380564444	990.975421529555
+Mid1	leaf-90-108543-90380	scored	Slayer	4	63895.24380564444	990.975421529555
+Mid1	leaf-90-108543-108674	scored	Slayer	4	63895.24380564444	990.975421529555
+Mid1	leaf-90-108543-108686	scored	Slayer	4	64072.99604385298	996.3279451850087
+Mid1	leaf-90-108543-110118	scored	Slayer	4	63895.24380564444	990.975421529555
+Mid1	remove-90-108544	scored	Slayer	4	71440.87685060136	1553.1339594947772
+Mid1	leaf-90-108544-90343	scored	Slayer	4	71440.87685060136	1553.1339594947772
+Mid1	leaf-90-108544-90351	scored	Slayer	4	71440.87685060136	1553.1339594947772
+Mid1	leaf-90-108544-90375	scored	Slayer	4	71440.87685060136	1553.1339594947772
+Mid1	leaf-90-108544-90380	scored	Slayer	4	71440.87685060136	1553.1339594947772
+Mid1	leaf-90-108544-108674	scored	Slayer	4	71440.87685060136	1553.1339594947772
+Mid1	leaf-90-108544-108686	scored	Slayer	4	71648.11811164102	1555.1470187294606
+Mid1	leaf-90-108544-110118	scored	Slayer	4	71440.87685060136	1553.1339594947772
+Mid1	remove-90-108685	tree	Path(Parent(90360))	0	-	-
+Mid1	remove-90-108705	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	choice-90-108705	scored	Slayer	4	73585.34052276888	1599.6107156032779
+Mid1	remove-90-109815	scored	Slayer	4	68165.73005179354	800.1065539652894
+Mid1	remove-90-109816	tree	Path(Parent(109815))	0	-	-
+Mid1	remove-90-109817	tree	Path(Parent(109816))	0	-	-
+Mid1	remove-90-109964	scored	Slayer	4	70482.61777534784	623.0310835576886
+Mid1	leaf-90-109964-90405	scored	Slayer	4	70739.84740351352	612.3502102025199
+Mid1	leaf-90-109964-90427	scored	Slayer	4	71057.76647619168	751.3874126196133
+Mid1	leaf-90-109964-109962	scored	Slayer	4	70674.67226244017	607.9213179351046
+Mid1	leaf-90-109964-109965	scored	Slayer	4	70482.61777534784	623.0310835576886
+Mid1	leaf-90-109964-109967	scored	Slayer	4	70482.61777534784	623.0310835576886
+Mid1	leaf-90-109964-109969	scored	Slayer	4	70880.56727768532	600.1621794993464
+Mid1	leaf-90-109964-110330	scored	Slayer	4	70482.61777534784	623.0310835576886
+Mid1	remove-90-109966	scored	Slayer	4	71980.72951723046	1459.39791935039
+Mid1	leaf-90-109966-90405	scored	Slayer	4	72284.38854118204	1473.1377757381476
+Mid1	leaf-90-109966-90427	scored	Slayer	4	73014.50987853976	754.2907233177842
+Mid1	leaf-90-109966-109962	scored	Slayer	4	72139.6367438376	1456.3844451971777
+Mid1	leaf-90-109966-109965	scored	Slayer	4	71980.72951723046	1459.39791935039
+Mid1	leaf-90-109966-109967	scored	Slayer	4	71980.72951723046	1459.39791935039
+Mid1	leaf-90-109966-109969	scored	Slayer	4	72416.97888114146	1442.7362114947002
+Mid1	leaf-90-109966-110330	scored	Slayer	4	71980.72951723046	1459.39791935039
+Mid1	remove-90-109968	scored	Slayer	4	72120.36764813532	667.0442286848191
+Mid1	leaf-90-109968-90405	scored	Slayer	4	72388.66544564978	677.7865972550861
+Mid1	leaf-90-109968-90427	scored	Slayer	4	73131.33373341727	893.2522834856599
+Mid1	leaf-90-109968-109962	scored	Slayer	4	72274.28647254783	679.9766154141835
+Mid1	leaf-90-109968-109965	scored	Slayer	4	72120.36764813532	667.0442286848191
+Mid1	leaf-90-109968-109967	scored	Slayer	4	72120.36764813532	667.0442286848191
+Mid1	leaf-90-109968-109969	scored	Slayer	4	72479.54815639788	668.9299915633786
+Mid1	leaf-90-109968-110330	scored	Slayer	4	72120.36764813532	667.0442286848191
+Mid1	remove-90-110119	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	remove-90-110203	tree	Path(Parent(109968))	0	-	-
+Mid1	remove-90-110412	scored	Slayer	4	63803.840747507275	508.9833154128903
+Mid1	rank-90-110412-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid1	rank-90-110412-1	scored	Slayer	4	67914.24638620118	580.9976657618334
+Mid1	rank-90-110412-2	scored	Slayer	4	66709.23698165009	525.1658637626853
+Mid1	rank-90-110412-3	scored	Slayer	4	68640.12698895326	975.6290706408311
+Mid1	remove-90-110654	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid1	over-90-90343	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-90351	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-90374	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-90375	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-90380	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-90391	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-90405	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-90421	tree	Path(Budget { spent: Points { class: 34, spec: 36, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-90427	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-95959	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-108674	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-108686	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-109962	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-109963	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-109965	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-109967	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-109969	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-110118	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	over-90-110330	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid1	gate-90-90331	tree	Path(Gate { node: 90331, required: 8, prior: 3 })	0	-	-
+Mid1	gate-90-90347	tree	Path(Gate { node: 90331, required: 8, prior: 3 })	0	-	-
+Mid1	gate-90-90397	tree	Path(Gate { node: 90397, required: 8, prior: 4 })	0	-	-
+Mid1	gate-90-110412	tree	Path(Gate { node: 110412, required: 20, prior: 0 })	0	-	-
+Mid1	branch-90	scored	Thane	4	54390.01209417948	193.13936937899007
+Mid1	missing-branch-90	tree	Path(Selector)	0	-	-
+Mid2	reference-90	scored	Slayer	4	121566.5620282603	767.2014386027944
+Mid2	remove-90-90325	tree	Path(MissingGrant(90325))	0	-	-
+Mid2	grant-90-90325	tree	Talents(Invalid(Entry))	0	-	-
+Mid2	remove-90-90326	tree	Path(Parent(90332))	0	-	-
+Mid2	remove-90-90328	tree	Path(Parent(90346))	0	-	-
+Mid2	grant-90-90328	tree	Talents(Invalid(Entry))	0	-	-
+Mid2	remove-90-90331	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90332	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90337	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90344	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90346	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90347	tree	Path(Parent(90381))	0	-	-
+Mid2	remove-90-90348	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	choice-90-90348	scored	Slayer	4	121566.5620282603	767.2014386027944
+Mid2	remove-90-90352	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90353	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90355	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90360	tree	Path(Parent(108544))	0	-	-
+Mid2	rank-90-90360-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid2	rank-90-90360-1	tree	Path(Parent(108544))	0	-	-
+Mid2	remove-90-90366	tree	Path(Gate { node: 90347, required: 23, prior: 21 })	0	-	-
+Mid2	rank-90-90366-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid2	rank-90-90366-1	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90368	tree	Path(Gate { node: 90347, required: 23, prior: 21 })	0	-	-
+Mid2	rank-90-90368-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid2	rank-90-90368-1	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90371	tree	Path(Parent(90337))	0	-	-
+Mid2	remove-90-90373	scored	Slayer	4	114685.83519218139	723.7749420781132
+Mid2	rank-90-90373-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid2	rank-90-90373-1	scored	Slayer	4	118126.19861022088	745.4881903404553
+Mid2	remove-90-90378	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90381	tree	Path(Parent(108543))	0	-	-
+Mid2	rank-90-90381-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid2	rank-90-90381-1	tree	Path(Parent(108543))	0	-	-
+Mid2	remove-90-90382	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90385	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-90387	tree	Path(Parent(90425))	0	-	-
+Mid2	remove-90-90388	scored	Slayer	4	115138.44596616212	2582.2557868278964
+Mid2	leaf-90-90388-90405	scored	Slayer	4	115659.11563502591	2589.5463805050945
+Mid2	leaf-90-90388-90427	scored	Slayer	4	117130.08425286539	2186.5985883184812
+Mid2	leaf-90-90388-109962	scored	Slayer	4	115386.40379318068	2604.0513911408716
+Mid2	leaf-90-90388-109965	scored	Slayer	4	115138.44596616212	2582.2557868278964
+Mid2	leaf-90-90388-109967	scored	Slayer	4	115138.44596616212	2582.2557868278964
+Mid2	leaf-90-90388-109969	scored	Slayer	4	115777.64432289754	2569.05968120412
+Mid2	leaf-90-90388-110330	scored	Slayer	4	115138.44596616212	2582.2557868278964
+Mid2	remove-90-90390	tree	Path(Parent(90428))	0	-	-
+Mid2	remove-90-90392	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid2	grant-90-90392	tree	Talents(Invalid(Entry))	0	-	-
+Mid2	remove-90-90394	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid2	remove-90-90395	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid2	remove-90-90396	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid2	remove-90-90397	tree	Path(Gate { node: 90388, required: 20, prior: 19 })	0	-	-
+Mid2	rank-90-90397-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid2	rank-90-90397-1	tree	Path(Parent(90402))	0	-	-
+Mid2	remove-90-90398	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid2	choice-90-90398	scored	Slayer	4	117474.18904876828	956.8096122438907
+Mid2	remove-90-90399	tree	Path(Parent(90397))	0	-	-
+Mid2	remove-90-90401	scored	Slayer	4	120912.35624188102	812.107447689525
+Mid2	leaf-90-90401-90405	scored	Slayer	4	121358.1972403885	804.3749475122894
+Mid2	leaf-90-90401-90427	scored	Slayer	4	120390.8314647927	905.9208446544984
+Mid2	leaf-90-90401-109962	scored	Slayer	4	121219.30400643588	857.3067424876086
+Mid2	leaf-90-90401-109965	scored	Slayer	4	120912.35624188102	812.107447689525
+Mid2	leaf-90-90401-109967	scored	Slayer	4	120912.35624188102	812.107447689525
+Mid2	leaf-90-90401-109969	scored	Slayer	4	121526.49604641373	805.9644837504037
+Mid2	leaf-90-90401-110330	scored	Slayer	4	120912.35624188102	812.107447689525
+Mid2	remove-90-90402	scored	Slayer	4	120413.09780654883	1072.1193718784812
+Mid2	leaf-90-90402-90405	scored	Slayer	4	120902.86767683731	1048.489387120938
+Mid2	leaf-90-90402-90427	scored	Slayer	4	120413.09780654883	1072.1193718784812
+Mid2	leaf-90-90402-109962	scored	Slayer	4	120726.8006143053	1104.0127904210342
+Mid2	leaf-90-90402-109965	scored	Slayer	4	120413.09780654883	1072.1193718784812
+Mid2	leaf-90-90402-109967	scored	Slayer	4	120413.09780654883	1072.1193718784812
+Mid2	leaf-90-90402-109969	scored	Slayer	4	121048.67228958903	1062.0209929985742
+Mid2	leaf-90-90402-110330	scored	Slayer	4	120413.09780654883	1072.1193718784812
+Mid2	remove-90-90403	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid2	remove-90-90406	tree	Path(Parent(110203))	0	-	-
+Mid2	remove-90-90407	tree	Path(Parent(90412))	0	-	-
+Mid2	remove-90-90408	tree	Path(Parent(90407))	0	-	-
+Mid2	remove-90-90410	scored	Slayer	4	120186.44048024023	912.24058435473
+Mid2	leaf-90-90410-90405	scored	Slayer	4	120622.36192305917	913.3470061444035
+Mid2	leaf-90-90410-90427	scored	Slayer	4	120031.76590744389	958.6803146583533
+Mid2	leaf-90-90410-109962	scored	Slayer	4	120548.85437138673	972.289394079467
+Mid2	leaf-90-90410-109965	scored	Slayer	4	120186.44048024023	912.24058435473
+Mid2	leaf-90-90410-109967	scored	Slayer	4	120186.44048024023	912.24058435473
+Mid2	leaf-90-90410-109969	scored	Slayer	4	120850.4239276639	906.9863594882966
+Mid2	leaf-90-90410-110330	scored	Slayer	4	120186.44048024023	912.24058435473
+Mid2	remove-90-90412	tree	Path(Parent(90406))	0	-	-
+Mid2	remove-90-90415	scored	Slayer	4	105912.12365143612	1015.944203661562
+Mid2	choice-90-90415	scored	Slayer	4	105912.12365143612	1015.944203661562
+Mid2	leaf-90-90415-90405	scored	Slayer	4	106163.48886296086	1024.6323709993312
+Mid2	leaf-90-90415-90427	scored	Slayer	4	105920.74812138973	1167.8676490563887
+Mid2	leaf-90-90415-109962	scored	Slayer	4	105950.03446612423	1011.6847665436487
+Mid2	leaf-90-90415-109965	scored	Slayer	4	105912.12365143612	1015.944203661562
+Mid2	leaf-90-90415-109967	scored	Slayer	4	105912.12365143612	1015.944203661562
+Mid2	leaf-90-90415-109969	scored	Slayer	4	106198.23868479229	1005.0980420346439
+Mid2	leaf-90-90415-110330	scored	Slayer	4	105912.12365143612	1015.944203661562
+Mid2	remove-90-90425	tree	Path(Parent(109964))	0	-	-
+Mid2	rank-90-90425-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid2	rank-90-90425-1	tree	Path(Parent(109964))	0	-	-
+Mid2	remove-90-90428	tree	Path(Parent(90387))	0	-	-
+Mid2	rank-90-90428-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid2	rank-90-90428-1	tree	Path(Parent(90387))	0	-	-
+Mid2	remove-90-90429	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid2	remove-90-90430	tree	Path(Gate { node: 90387, required: 8, prior: 7 })	0	-	-
+Mid2	remove-90-92538	tree	Path(MissingGrant(92538))	0	-	-
+Mid2	grant-90-92538	tree	Talents(Invalid(Entry))	0	-	-
+Mid2	remove-90-94784	scored	Slayer	4	120539.01376581368	733.2000580261932
+Mid2	remove-90-94786	tree	Path(Parent(94809))	0	-	-
+Mid2	choice-90-94786	scored	Slayer	4	120513.81186356512	730.4447409890594
+Mid2	remove-90-94787	tree	Path(Parent(94801))	0	-	-
+Mid2	choice-90-94787	scored	Slayer	4	121045.03630320122	930.53510476966
+Mid2	remove-90-94788	tree	Path(Parent(94813))	0	-	-
+Mid2	remove-90-94795	tree	Path(Parent(94787))	0	-	-
+Mid2	choice-90-94795	scored	Slayer	4	121566.5620282603	767.2014386027944
+Mid2	remove-90-94801	scored	Slayer	4	116443.10817857689	735.0058354805254
+Mid2	remove-90-94803	scored	Slayer	4	121566.5620282603	767.2014386027944
+Mid2	grant-90-94803	tree	Talents(Invalid(Entry))	0	-	-
+Mid2	remove-90-94809	scored	Slayer	4	114793.12964586877	879.8751890924284
+Mid2	remove-90-94810	tree	Path(Parent(94786))	0	-	-
+Mid2	remove-90-94813	tree	Path(Parent(94784))	0	-	-
+Mid2	remove-90-94814	tree	Path(MissingGrant(94814))	0	-	-
+Mid2	grant-90-94814	tree	Talents(Invalid(Entry))	0	-	-
+Mid2	remove-90-94820	scored	Slayer	4	114667.26217792147	1090.0387187454469
+Mid2	remove-90-95956	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-99852	tree	Path(Selector)	0	-	-
+Mid2	grant-90-99852	tree	Talents(Invalid(Entry))	0	-	-
+Mid2	remove-90-108542	scored	Slayer	4	120823.4903699722	985.4545363222348
+Mid2	leaf-90-108542-90343	scored	Slayer	4	120823.4903699722	985.4545363222348
+Mid2	leaf-90-108542-90351	scored	Slayer	4	120823.4903699722	985.4545363222348
+Mid2	leaf-90-108542-90375	scored	Slayer	4	120823.4903699722	985.4545363222348
+Mid2	leaf-90-108542-90380	scored	Slayer	4	120823.4903699722	985.4545363222348
+Mid2	leaf-90-108542-108674	scored	Slayer	4	120823.4903699722	985.4545363222348
+Mid2	leaf-90-108542-108686	scored	Slayer	4	121140.76107077346	984.4913851719648
+Mid2	leaf-90-108542-110118	scored	Slayer	4	120823.4903699722	985.4545363222348
+Mid2	remove-90-108543	scored	Slayer	4	106992.06268307302	1132.7235199132788
+Mid2	leaf-90-108543-90343	scored	Slayer	4	106992.06268307302	1132.7235199132788
+Mid2	leaf-90-108543-90351	scored	Slayer	4	106992.06268307302	1132.7235199132788
+Mid2	leaf-90-108543-90375	scored	Slayer	4	106992.06268307302	1132.7235199132788
+Mid2	leaf-90-108543-90380	scored	Slayer	4	106992.06268307302	1132.7235199132788
+Mid2	leaf-90-108543-108674	scored	Slayer	4	106992.06268307302	1132.7235199132788
+Mid2	leaf-90-108543-108686	scored	Slayer	4	107255.960995332	1144.0288514495282
+Mid2	leaf-90-108543-110118	scored	Slayer	4	106992.06268307302	1132.7235199132788
+Mid2	remove-90-108544	scored	Slayer	4	118029.1263577803	744.9289998119067
+Mid2	leaf-90-108544-90343	scored	Slayer	4	118029.1263577803	744.9289998119067
+Mid2	leaf-90-108544-90351	scored	Slayer	4	118029.1263577803	744.9289998119067
+Mid2	leaf-90-108544-90375	scored	Slayer	4	118029.1263577803	744.9289998119067
+Mid2	leaf-90-108544-90380	scored	Slayer	4	118029.1263577803	744.9289998119067
+Mid2	leaf-90-108544-108674	scored	Slayer	4	118029.1263577803	744.9289998119067
+Mid2	leaf-90-108544-108686	scored	Slayer	4	118326.5073279453	752.4506694320219
+Mid2	leaf-90-108544-110118	scored	Slayer	4	118029.1263577803	744.9289998119067
+Mid2	remove-90-108685	tree	Path(Parent(90360))	0	-	-
+Mid2	remove-90-108705	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	choice-90-108705	scored	Slayer	4	121566.5620282603	767.2014386027944
+Mid2	remove-90-109815	scored	Slayer	4	113518.90895527788	97.95096487043875
+Mid2	remove-90-109816	tree	Path(Parent(109815))	0	-	-
+Mid2	remove-90-109817	tree	Path(Parent(109816))	0	-	-
+Mid2	remove-90-109964	scored	Slayer	4	119048.50173994622	1593.8330849667434
+Mid2	leaf-90-109964-90405	scored	Slayer	4	119501.6190861114	1583.297823522988
+Mid2	leaf-90-109964-90427	scored	Slayer	4	117978.92606704033	693.5075121156223
+Mid2	leaf-90-109964-109962	scored	Slayer	4	119272.6029243858	1559.700119253555
+Mid2	leaf-90-109964-109965	scored	Slayer	4	119048.50173994622	1593.8330849667434
+Mid2	leaf-90-109964-109967	scored	Slayer	4	119048.50173994622	1593.8330849667434
+Mid2	leaf-90-109964-109969	scored	Slayer	4	119652.11381568083	1585.9874064805351
+Mid2	leaf-90-109964-110330	scored	Slayer	4	119048.50173994622	1593.8330849667434
+Mid2	remove-90-109966	scored	Slayer	4	118977.41576922538	734.6416994679842
+Mid2	leaf-90-109966-90405	scored	Slayer	4	119423.25676773283	733.6026509797376
+Mid2	leaf-90-109966-90427	scored	Slayer	4	118483.3410240945	807.1154090594565
+Mid2	leaf-90-109966-109962	scored	Slayer	4	119284.36353378021	778.5400282563472
+Mid2	leaf-90-109966-109965	scored	Slayer	4	118977.41576922538	734.6416994679842
+Mid2	leaf-90-109966-109967	scored	Slayer	4	118977.41576922538	734.6416994679842
+Mid2	leaf-90-109966-109969	scored	Slayer	4	119591.55557375804	732.6097600413663
+Mid2	leaf-90-109966-110330	scored	Slayer	4	118977.41576922538	734.6416994679842
+Mid2	remove-90-109968	scored	Slayer	4	120028.75268844525	969.9744249972083
+Mid2	leaf-90-109968-90405	scored	Slayer	4	120491.12659612103	988.4620348916342
+Mid2	leaf-90-109968-90427	scored	Slayer	4	120213.1756624485	707.1415041329543
+Mid2	leaf-90-109968-109962	scored	Slayer	4	120365.73140236734	1040.8072044393846
+Mid2	leaf-90-109968-109965	scored	Slayer	4	120028.75268844525	969.9744249972083
+Mid2	leaf-90-109968-109967	scored	Slayer	4	120028.75268844525	969.9744249972083
+Mid2	leaf-90-109968-109969	scored	Slayer	4	120663.36605293439	991.1582096720209
+Mid2	leaf-90-109968-110330	scored	Slayer	4	120028.75268844525	969.9744249972083
+Mid2	remove-90-110119	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	remove-90-110203	tree	Path(Parent(109968))	0	-	-
+Mid2	remove-90-110412	scored	Slayer	4	105683.37442087613	500.61680220667716
+Mid2	rank-90-110412-0	tree	Talents(Invalid(Rank))	0	-	-
+Mid2	rank-90-110412-1	scored	Slayer	4	112522.90811918332	553.5726941601949
+Mid2	rank-90-110412-2	scored	Slayer	4	112723.50419938327	1891.0965303719174
+Mid2	rank-90-110412-3	scored	Slayer	4	111788.8545714686	1386.4253275697713
+Mid2	remove-90-110654	tree	Path(Gate { node: 90347, required: 23, prior: 22 })	0	-	-
+Mid2	over-90-90343	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-90351	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-90374	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-90375	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-90380	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-90391	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-90405	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-90421	tree	Path(Budget { spent: Points { class: 34, spec: 36, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-90427	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-95959	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-108674	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-108686	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-109962	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-109963	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-109965	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-109967	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-109969	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-110118	tree	Path(Budget { spent: Points { class: 35, spec: 34, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	over-90-110330	tree	Path(Budget { spent: Points { class: 34, spec: 35, hero: 13 }, limit: Points { class: 34, spec: 34, hero: 13 } })	0	-	-
+Mid2	gate-90-90331	tree	Path(Gate { node: 90331, required: 8, prior: 3 })	0	-	-
+Mid2	gate-90-90347	tree	Path(Gate { node: 90331, required: 8, prior: 3 })	0	-	-
+Mid2	gate-90-90397	tree	Path(Gate { node: 90397, required: 8, prior: 4 })	0	-	-
+Mid2	gate-90-110412	tree	Path(Gate { node: 110412, required: 20, prior: 0 })	0	-	-
+Mid2	branch-90	scored	Thane	4	89588.1492947939	674.0308417855995
+Mid2	missing-branch-90	tree	Path(Selector)	0	-	-
