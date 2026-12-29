@@ -1,0 +1,10 @@
+rejected pair_count 14
+rejected width_se 1.96
+rejected unresolved False
+rejected fixed_reference_unresolved False
+rejected index -1
+rejected se_dps -1
+rejected se_dps 1000000000.0
+rejected delta_dps 10
+rejected leader_se 0.0001
+rejected drop None

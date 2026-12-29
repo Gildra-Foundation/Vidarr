@@ -1,0 +1,26 @@
+approx_normal_union 0.041228
+27 127 Elkardia before refined 0 now checked 0 leader 83 83 gap 13.39368 se 4.06581
+pinned before refined 1 unresolved 0
+pinned now refined 0 unresolved 0
+same_winners 42
+controls 3 of 3 purchases 15 mae_pp 0.057822
+wall 44.303 CPU 170.182 peak_MiB 114.957
+0 1925 Elkardia before checked 0 now refined 0 leader 104 104 gap 10.636532 se 0.672241
+3 1403 Elkardia before refined 1 now refined 1 leader 4137 4137 gap 1.140677 se 0.445686
+5 1403 MID2 before checked 0 now refined 0 leader 499 499 gap 124.30605 se 21.95547
+6 1925 Elkardia before checked 0 now refined 0 leader 104 104 gap 10.636532 se 0.672241
+9 1403 Elkardia before refined 1 now refined 1 leader 4142 4142 gap 1.140677 se 0.445686
+11 1403 MID2 before checked 0 now refined 0 leader 499 499 gap 124.30605 se 21.95547
+12 1925 Elkardia before checked 0 now refined 0 leader 118 118 gap 10.636532 se 0.672241
+15 1403 Elkardia before refined 1 now refined 1 leader 3927 3927 gap 1.140677 se 0.445686
+17 1403 MID2 before checked 0 now refined 0 leader 466 466 gap 124.30605 se 21.95547
+18 127 Elkardia before refined 0 now refined 1 leader 107 107 gap 3.79186 se 1.480742
+20 127 MID2 before checked 0 now refined 0 leader 385 385 gap 158.729559 se 18.881769
+27 127 Elkardia before refined 1 now refined 1 leader 108 108 gap 1.475599 se 2.033372
+29 127 MID2 before checked 0 now refined 0 leader 355 355 gap 158.729559 se 18.881769
+39 3676 Elkardia before refined 1 now refined 1 leader 186 186 gap 3.440367 se 1.674165
+equipped before refined 13 unresolved 5
+equipped now refined 21 unresolved 6
+same_winners 42
+controls 3 of 3 purchases 15 mae_pp 0.030663
+wall 196.232 CPU 553.433 peak_MiB 109.180

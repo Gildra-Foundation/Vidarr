@@ -32,7 +32,38 @@ def inventory(name):
     return index
 
 
-def check_bands(rows, pick, width, unresolved, key):
+def check_direct(rows, report, key):
+    """Check all reported margins and independent bounds on the paired SE."""
+    n = len(rows)
+    require(
+        report["pair_count"] == n * (n - 1) // 2 <= 15 and report["width_se"] == 3.2,
+        key,
+    )
+    leader = rows[0]
+    close = False
+    for i, row in enumerate(rows):
+        comparison = row["vs_leader"]
+        error = comparison["se_dps"]
+        require(comparison["index"] == leader["index"], key)
+        require(
+            isclose(comparison["delta_dps"], row["dps"] - leader["dps"], abs_tol=1e-8),
+            key,
+        )
+        # Triangle and reverse triangle on the centered group vectors.
+        require(
+            0 <= error <= row["se"] + leader["se"] + 1e-8
+            and abs(row["se"] - leader["se"]) <= error + 1e-8,
+            key,
+        )
+        if i == 0:
+            require(comparison["delta_dps"] == 0 and error == 0, key)
+        else:
+            close |= comparison["delta_dps"] + report["width_se"] * error >= 0
+    require(report["unresolved"] is close, key)
+    return close
+
+
+def check_bands(rows, pick, width, unresolved, key, direct=None):
     """Reconstruct the Rust one-place standings and the extra work decision."""
     threshold = max(r["gain_pct"] - width * r["se_pp"] for r in rows)
     for i, row in enumerate(rows):
@@ -59,6 +90,11 @@ def check_bands(rows, pick, width, unresolved, key):
         )
     else:
         close = any(t["contender"] for t in rows[1:])
+    if direct is not None:
+        require(direct["fixed_reference_unresolved"] is close, key)
+        close = check_direct(rows, direct, key)
+    else:
+        require(all("vs_leader" not in row for row in rows), key)
     require(unresolved is close, key)
 
 
@@ -168,6 +204,7 @@ def verify_row(
             forecast["width_se"],
             True if step != stage else meta.get("unresolved"),
             key,
+            result.get("contrasts"),
         )
     return r[stage]["ranking"]
 

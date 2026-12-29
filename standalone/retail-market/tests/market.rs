@@ -283,6 +283,32 @@ fn parallel_and_serial_rankings_match_including_the_independent_refinement() {
     assert_eq!(last["groups"], 128);
     assert_ne!(first["seed"], last["seed"]);
     for rows in [&first, &last] {
+        let diagnostics = &rows["contrasts"];
+        assert_eq!(diagnostics["width_se"], 3.2);
+        assert_eq!(diagnostics["pair_count"], 15);
+        assert!(diagnostics["fixed_reference_unresolved"].is_boolean());
+        let ranking = rows["ranking"].as_array().unwrap();
+        let top = &ranking[0];
+        let mut close = false;
+        for (i, entry) in ranking.iter().enumerate() {
+            let comparison = &entry["vs_leader"];
+            assert_eq!(comparison["index"], top["index"]);
+            let difference = entry["dps"].as_f64().unwrap() - top["dps"].as_f64().unwrap();
+            assert!((comparison["delta_dps"].as_f64().unwrap() - difference).abs() < 1e-8);
+            let error = comparison["se_dps"].as_f64().unwrap();
+            assert!(error.is_finite() && error >= 0.);
+            if i == 0 {
+                assert_eq!(error, 0.);
+            } else {
+                close |= difference + 3.2 * error >= 0.;
+            }
+        }
+        assert_eq!(diagnostics["unresolved"], close);
+        if rows == &first {
+            assert!(close);
+        } else {
+            assert_eq!(summary["jobs"][0]["unresolved"], close);
+        }
         let mut actual = rows["ranking"]
             .as_array()
             .unwrap()

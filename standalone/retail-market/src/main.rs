@@ -138,9 +138,35 @@ enum Outcome<'a> {
     Pending(&'a Market<'a>, GearCheck<'a>),
 }
 
-fn summary(m: &Market<'_>, check: &GearCheck<'_>, refined: bool) -> Value {
+// At most 15 unordered pairs from six finalists, at most two looks.
+// At 3.2 standard errors the two-sided normal tail is below 0.00138.
+// This is an asymptotic noise diagnostic, not a simultaneous guarantee.
+const DIRECT_WIDTH: f64 = 3.2;
+
+fn checked_details(m: &Market<'_>, check: &GearCheck<'_>) -> Result<(Value, bool)> {
+    let rows = check.ranking();
+    let mut report = details(m, rows, check.seed(), check.groups());
+    let unresolved = check.directly_close(DIRECT_WIDTH).map_err(debug)?;
+    for (row, data) in rows.iter().zip(report["ranking"].as_array_mut().unwrap()) {
+        if let Some(g) = row.against_leader {
+            data["vs_leader"] =
+                json!({"index":m.id(g.leader),"delta_dps":g.delta_dps,"se_dps":g.standard_error});
+        } else if rows.len() > 1 {
+            return Err(Error::other("missing finalist contrast"));
+        }
+    }
+    report["contrasts"] = json!({
+        "width_se":DIRECT_WIDTH,
+        "pair_count":rows.len()*(rows.len()-1)/2,
+        "unresolved":unresolved,
+        "fixed_reference_unresolved":check.unresolved()
+    });
+    Ok((report, unresolved))
+}
+
+fn summary(m: &Market<'_>, check: &GearCheck<'_>, refined: bool, unresolved: bool) -> Value {
     let leader = check.ranking()[0].standing.index;
-    json!({"stage":if refined {"refined"} else {"checked"},"unresolved":check.unresolved(),
+    json!({"stage":if refined {"refined"} else {"checked"},"unresolved":unresolved,
         "leader":m.id(leader),"no_purchase":leader==0})
 }
 
@@ -326,16 +352,12 @@ impl Shared<'_> {
 }
 
 fn checked<'a>(m: &'a Market<'a>, check: GearCheck<'a>, path: &Path) -> Result<Outcome<'a>> {
-    save(
-        path,
-        "checked.json",
-        &details(m, check.ranking(), check.seed(), check.groups()),
-    )?;
-    let refined = check.unresolved();
+    let (report, refined) = checked_details(m, &check)?;
+    save(path, "checked.json", &report)?;
     if refined {
         Ok(Outcome::Pending(m, check))
     } else {
-        Ok(Outcome::Done(summary(m, &check, false)))
+        Ok(Outcome::Done(summary(m, &check, false, false)))
     }
 }
 
@@ -417,12 +439,9 @@ impl<'a> Batch<'a> {
             let result = match round {
                 Round::Check => checked(m, check, &path)?,
                 Round::Refine(_) => {
-                    save(
-                        &path,
-                        "refined.json",
-                        &details(m, check.ranking(), check.seed(), check.groups()),
-                    )?;
-                    Outcome::Done(summary(m, &check, true))
+                    let (report, unresolved) = checked_details(m, &check)?;
+                    save(&path, "refined.json", &report)?;
+                    Outcome::Done(summary(m, &check, true, unresolved))
                 }
             };
             done.push((i, result));
