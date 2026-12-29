@@ -1,0 +1,26 @@
+recheck plate MATCH wall 7.936983287 CPU 15.92116 MiB 84.1719
+recheck control MATCH wall 15.543400359 CPU 36.35547 MiB 102.5547
+profiles 4 unique 93
+top5_purchase 4
+leader_match 4
+outside_contenders 0
+unresolved 1
+deep_unresolved 1
+same leader on both deep seeds and control 4
+plate_control 20 MAE 0.056191 max 0.125362 over_0.2 0 outside_95 0
+deep_a_b 20 MAE 0.029262 max 0.078637 over_0.2 0 outside_95 0
+plate 8 3 wall min med max 9.12457 9.85953 13.09259 median CPU 16.03267 peak MiB 83.0039
+control 8 1 wall min med max 26.91842 26.91842 26.91842 median CPU 37.37918 peak MiB 102.7852
+plate 1 3 wall min med max 20.61657 27.21633 27.69817 median CPU 16.37235 peak MiB 72.0703
+deep_a 8 1 wall min med max 33.93861 33.93861 33.93861 median CPU 57.51017 peak MiB 82.7852
+deep_b 8 1 wall min med max 24.67735 24.67735 24.67735 median CPU 57.30032 peak MiB 81.3086
+primary plate_control 15 MAE 0.053192 max 0.125362 over_0.2 0 outside_95 0
+primary deep_a_b 15 MAE 0.032363 max 0.078637 over_0.2 0 outside_95 0
+additional plate_control 5 MAE 0.065188 max 0.120848 over_0.2 0 outside_95 0
+additional deep_a_b 5 MAE 0.019957 max 0.046407 over_0.2 0 outside_95 0
+initial plate_control 20 MAE 0.058506 max 0.125362 over_0.2 0 outside_95 0
+initial deep_a_b 20 MAE 0.038846 max 0.150517 over_0.2 0 outside_95 0
+eu81 minimum gap 2 pairs {'crit+haste': 4, 'crit+vers': 3, 'haste+vers': 12}
+eu90 minimum gap 0 pairs {'crit+vers': 3, 'crit+mastery': 16, 'crit+haste': 10, 'ambiguous': 1}
+us90 minimum gap 2 pairs {'crit+haste': 14, 'crit+mastery': 11}
+refused eu90 Mag'har on ambiguous purchase, audit plate control

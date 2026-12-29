@@ -1,0 +1,30 @@
+REJECTED decisions
+REJECTED duplicate_offer
+REJECTED quantity
+REJECTED price
+REJECTED slot
+REJECTED rejected_profile
+REJECTED cutoff
+REJECTED prior_predictions
+REJECTED refusal_reason
+REJECTED refused_index
+REJECTED partial_success
+PASS original audit
+KILLED ignore budget
+KILLED prefer expensive duplicates
+KILLED omit chest
+KILLED wrong cutoff
+KILLED change prior groups
+PASS 256 rating orders
+REJECTED race
+REJECTED level
+REJECTED reuse_seed
+REJECTED priority
+REJECTED price
+REJECTED missing
+REJECTED profile
+REJECTED frozen
+REJECTED views
+REJECTED memory
+REJECTED leader
+REJECTED gain
