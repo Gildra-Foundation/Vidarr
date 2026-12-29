@@ -1,0 +1,14 @@
+control pair count
+Elkardia CH 56
+Elkardia CM 200
+Mid1 HM 256
+Mid2 CH 32
+Mid2 HM 224
+mode max_relative_residual
+enrage_dark_iron_dwarf 2.22e-16
+enrage_maghar_orc 2.22e-16
+static_dark_iron_dwarf 2.22e-16
+static_maghar_orc 2.22e-16
+maghar_orc max_single_draw_sd_pct
+enrage 0.253289
+static 0.072781

@@ -1,0 +1,28 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,9,
+duration,fury/static_priority.rs,as f64 / 120_000.,as f64 / 100_000.,101,killed,9,"fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings,fury::static_priority::windows::berserking_uses_recklessness_and_rebuilds_the_timer_law,fury::static_priority::windows::fireblood_matches_strength_before_plate_and_berserk,fury::static_priority::windows::flat_ap_matches_two_independent_strength_controls"
+fireblood_ms,fury/racial.rs,"Self::Fireblood => 8_000,","Self::Fireblood => 15_000,",101,killed,9,fury::static_priority::windows::fireblood_matches_strength_before_plate_and_berserk
+first_only,fury/static_priority.rs,1..=outcomes,1..=1,101,killed,9,"fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings,fury::static_priority::windows::ancestral_call_rejects_an_ambiguous_pair_or_a_failed_second_outcome"
+repeat_first,fury/static_priority.rs,"full_plate, 0, slot)?","full_plate, 0, 1)?",101,killed,9,fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings
+sum_bonuses,fury/static_priority.rs,value / outcomes as f64,value,101,killed,9,fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings
+haste_ignored,fury/static_priority.rs,"score(&active, &strikes, &rampage, thorim)?
+                }","score(&stats, &strikes, &rampage, thorim)?
+                }",101,killed,9,fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings
+stale_clock,fury/static_priority/enrage.rs,if cycle == prior,if true,101,killed,9,"fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings,fury::static_priority::windows::berserking_uses_recklessness_and_rebuilds_the_timer_law"
+stale_crit,fury/static_priority/enrage.rs,if cycle == prior,"if cycle == (EnrageCycle { bt_crit: cycle.bt_crit, ..prior })",101,killed,9,fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings
+boosted_strength_floor,fury/static_priority.rs,"terms(&active, raw)?","terms(&active, active.strength)?",101,killed,9,"fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings,fury::static_priority::windows::fireblood_matches_strength_before_plate_and_berserk"
+ignore_second_failure,fury/static_priority.rs,"score(&active, &direct, &hits, thorim)?
+                }
+                RacialAction::None","score(&active, &direct, &hits, thorim).unwrap_or(normal)
+                }
+                RacialAction::None",101,killed,9,"fury::static_priority::windows::a_failed_window_never_becomes_an_unbuffed_score,fury::static_priority::windows::ancestral_call_rejects_an_ambiguous_pair_or_a_failed_second_outcome"
+base_white,fury/static_priority.rs,"terms(&active, raw)?;
+                    score(&active, &direct, &hits, thorim)?","terms(&active, raw)?;
+                    score(&stats, &direct, &hits, thorim)?",101,killed,9,"fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings,fury::static_priority::windows::fireblood_matches_strength_before_plate_and_berserk"
+base_strikes,fury/static_priority.rs,"terms(&active, raw)?;
+                    score(&active, &direct, &hits, thorim)?","terms(&active, raw)?;
+                    score(&active, &strikes, &hits, thorim)?",101,killed,9,"fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings,fury::static_priority::windows::fireblood_matches_strength_before_plate_and_berserk"
+base_rampage,fury/static_priority.rs,"terms(&active, raw)?;
+                    score(&active, &direct, &hits, thorim)?","terms(&active, raw)?;
+                    score(&active, &direct, &rampage, thorim)?",101,killed,9,"fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings,fury::static_priority::windows::fireblood_matches_strength_before_plate_and_berserk"
+restored,,,,0,clean,9,

@@ -1,4 +1,4 @@
-//! Independent properties of the two-snapshot priority, before confirmation.
+//! Independent properties of the racial priority, before confirmation.
 
 use super::*;
 use crate::{
@@ -180,7 +180,7 @@ fn blood_fury_follows_stack_strength_and_precedes_the_ap_multiplier() {
 #[test]
 fn a_failed_window_never_becomes_an_unbuffed_score() {
     let f = build(90, &[112281]);
-    for race in ["orc", "troll"] {
+    for race in ["orc", "troll", "dark_iron_dwarf"] {
         let mut calls = 0;
         let result = f.window_priority(race, &[], true, HANDS, |_, _, _, _| {
             calls += 1;
@@ -207,7 +207,7 @@ fn mixed_windows_keep_scalar_values_with_different_worker_counts() {
         .iter()
         .enumerate()
         .map(|(i, row)| Candidate {
-            race: ["troll", "orc", "pandaren"][i % 3],
+            race: ["troll", "orc", "pandaren", "dark_iron_dwarf", "maghar_orc"][i % 5],
             build: &f,
             items: row,
             full_plate: true,
@@ -230,4 +230,97 @@ fn mixed_windows_keep_scalar_values_with_different_worker_counts() {
             );
         }
     }
+}
+
+#[test]
+fn fireblood_matches_strength_before_plate_and_berserk() {
+    // At either level M70 gives Dark Iron two more points than Pandaren.
+    // Switch on plate and the later Rampage stack independently.
+    let mut seed = 0x696901;
+    for (level, bonus) in [(81, 78.), (90, 252.)] {
+        for extra in [&[][..], &[137004, 134033, 117400, 118834]] {
+            let f = build(level, extra);
+            for k in 0..64 {
+                let mut item = gear(&mut seed);
+                item.strength += 0.25;
+                let compare = |race: &str, gain| {
+                    let gear = [ItemStats {
+                        strength: item.strength + gain,
+                        ..item
+                    }];
+                    let plate = k % 2 == 0;
+                    [
+                        f.static_priority(race, &gear, plate, HANDS).unwrap(),
+                        f.enrage_priority(race, &gear, plate, HANDS).unwrap(),
+                    ]
+                };
+                let base = compare("pandaren", 2.);
+                let active = compare("pandaren", 2. + bonus);
+                let actual = compare("dark_iron_dwarf", 0.);
+                for i in 0..2 {
+                    assert!(active[i] > actual[i] && actual[i] > base[i]);
+                    close(actual[i], (112. * base[i] + 8. * active[i]) / 120.);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn ancestral_call_matches_two_separate_equipped_ratings() {
+    // Force all twelve ordered pairs, also cover an unambiguous tie for
+    // first place. Use separate controls to keep rounding, DR, both weapon
+    // periods and Deft Experience's crit-dependent extension independent.
+    let mut seed = 0x696902;
+    for (level, bonus) in [(81, 69.), (90, 224.)] {
+        let f = build(level, &[137004, 134033, 117400, 118834]);
+        for a in 0..4 {
+            for b in (0..4).filter(|&b| b != a) {
+                for k in 0..16 {
+                    let mut item = gear(&mut seed);
+                    let lead = 800. + k as f64 * 70.;
+                    item.ratings[b] = lead;
+                    item.ratings[a] = lead + (k % 4) as f64;
+                    let actual = scores(&f, "maghar_orc", item);
+                    item.strength += 3.;
+                    let base = scores(&f, "pandaren", item);
+                    let [first, second] = [a, b].map(|index| {
+                        let mut active = item;
+                        active.ratings[index] += bonus;
+                        scores(&f, "pandaren", active)
+                    });
+                    for i in 0..2 {
+                        close(actual[i], (14. * base[i] + first[i] + second[i]) / 16.);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn ancestral_call_rejects_an_ambiguous_pair_or_a_failed_second_outcome() {
+    let f = build(90, &[137004]);
+    let mut items = [ItemStats {
+        ratings: [100., 50., 50., 25.],
+        ..Default::default()
+    }];
+    for result in [
+        f.static_priority("maghar_orc", &items, true, HANDS),
+        f.enrage_priority("maghar_orc", &items, true, HANDS),
+    ] {
+        assert!(matches!(result, Err(Failure::Formula(Error::Stats))));
+    }
+    items[0].ratings[2] += 1.;
+    let mut calls = 0;
+    let result = f.window_priority("maghar_orc", &items, true, HANDS, |_, _, _, _| {
+        calls += 1;
+        if calls < 3 {
+            Ok(1.)
+        } else {
+            Err(Error::Overflow.into())
+        }
+    });
+    assert_eq!(calls, 3);
+    assert!(matches!(result, Err(Failure::Formula(Error::Overflow))));
 }

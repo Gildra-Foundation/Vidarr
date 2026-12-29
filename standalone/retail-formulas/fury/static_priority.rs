@@ -24,7 +24,7 @@ fn rates(gcds: f64, white: f64, blood: f64, blow: f64, cost: f64) -> [f64; 3] {
 
 impl Fury {
     // Keep the 120 s screening assumption separate from actual rotation time.
-    // Approximate a single early activation with two constant exposures.
+    // One early activation. Each mutually exclusive effect lasts the full window.
     // These are means of the *scores*. Averaging AP or haste first can change
     // integer hit damage, both swing periods and the Enrage timer distribution.
     fn window_priority(
@@ -44,17 +44,21 @@ impl Fury {
         let (stats, raw) = self.precombat_with_berserk(race, items, full_plate, 0)?;
         let critical = self.racial_critical(race)?;
         let dps = weapons.map(|w| w.dps);
-        let strikes = self.strike_terms(race, &stats, dps)?;
-        let rampage = self.rampage(
-            &stats,
-            dps,
-            critical,
-            RampageState {
-                strength_before_floor: Some(raw),
-                ..Default::default()
-            },
-        )?;
-        // Thorim's physical multiplier is independent of AP, haste and Enrage.
+        let terms = |stats: &Precombat, raw| -> Result<_, Failure> {
+            let strikes = self.strike_terms(race, stats, dps)?;
+            let hits = self.rampage(
+                stats,
+                dps,
+                critical,
+                RampageState {
+                    strength_before_floor: Some(raw),
+                    ..Default::default()
+                },
+            )?;
+            Ok((strikes, hits))
+        };
+        let (strikes, rampage) = terms(&stats, raw)?;
+        // Thorim's physical multiplier is independent of the racial snapshot.
         let thorim = if self.entry(118834).is_some() {
             self.lightning_strikes(&stats, dps, critical, ThunderState::default())?
                 .raging_blow_multiplier
@@ -63,36 +67,50 @@ impl Fury {
         };
         let normal = score(&stats, &strikes, &rampage, thorim)?;
         let racial = RacialAction::for_race(race);
-        let boosted = match racial {
-            RacialAction::None => return Ok(normal),
-            RacialAction::Fireblood | RacialAction::AncestralCall => {
-                return Err(Error::Entry.into())
-            }
-            RacialAction::Berserking => {
-                if self.entry(112281).is_none() {
-                    return Ok(normal);
+        let outcomes = racial.outcomes();
+        if outcomes == 0 || (racial == RacialAction::Berserking && self.entry(112281).is_none()) {
+            return Ok(normal);
+        }
+        let mut boosted = 0.;
+        for slot in 1..=outcomes {
+            let (active, raw) = self.precombat_effect(race, items, full_plate, 0, slot)?;
+            let value = match racial {
+                // Both haste effects leave per-hit damage unchanged. The scorer
+                // rebuilds GCD and swing intervals from the active snapshot.
+                RacialAction::Berserking => score(&active, &strikes, &rampage, thorim)?,
+                RacialAction::AncestralCall if active.attack_haste != stats.attack_haste => {
+                    score(&active, &strikes, &rampage, thorim)?
                 }
-                // The two scores read the unhasted base GCD from StrikeTerms.
-                // Recompute swing and GCD rounding using the active haste.
-                let (fast, _) = self.precombat_window(race, items, full_plate, 0, true)?;
-                score(&fast, &strikes, &rampage, thorim)?
-            }
-            RacialAction::BloodFury => {
-                let (active, _) = self.precombat_window(race, items, full_plate, 0, true)?;
-                let direct = self.strike_terms(race, &active, dps)?;
-                let mut hits =
-                    self.rampage_terms(&active, dps, critical, RampageState::default(), true)?;
-                if self.entry(137004).is_some() {
-                    // Only strength gets the stack after the first strike.
-                    // Blood Fury adds flat AP after strength, before 134033.
-                    let (stack, _) = self.precombat_window(race, items, full_plate, 1, true)?;
-                    let later =
-                        self.rampage_terms(&stack, dps, critical, RampageState::default(), true)?;
-                    hits.damage[1..].copy_from_slice(&later.damage[1..]);
+                RacialAction::BloodFury => {
+                    let direct = self.strike_terms(race, &active, dps)?;
+                    let mut hits =
+                        self.rampage_terms(&active, dps, critical, RampageState::default(), true)?;
+                    if self.entry(137004).is_some() {
+                        // Only strength gets the stack after the first strike.
+                        // Blood Fury adds flat AP after strength, before 134033.
+                        let (stack, _) = self.precombat_effect(race, items, full_plate, 1, slot)?;
+                        let later = self.rampage_terms(
+                            &stack,
+                            dps,
+                            critical,
+                            RampageState::default(),
+                            true,
+                        )?;
+                        hits.damage[1..].copy_from_slice(&later.damage[1..]);
+                    }
+                    score(&active, &direct, &hits, thorim)?
                 }
-                score(&active, &direct, &hits, thorim)?
-            }
-        };
+                RacialAction::Fireblood | RacialAction::AncestralCall => {
+                    // Fireblood strength participates in plate and Berserk.
+                    // Crit, mastery and versatility also affect Rampage itself.
+                    let (direct, hits) = terms(&active, raw)?;
+                    score(&active, &direct, &hits, thorim)?
+                }
+                RacialAction::None => return Err(Error::Entry.into()),
+            };
+            // Ancestral Call chooses one of two ratings with equal probability.
+            boosted += value / outcomes as f64;
+        }
         Ok(normal + (boosted - normal) * (racial.duration_ms() as f64 / 120_000.))
     }
 

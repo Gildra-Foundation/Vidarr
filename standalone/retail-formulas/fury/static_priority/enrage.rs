@@ -130,9 +130,10 @@ impl Fury {
         full_plate: bool,
         weapons: [&Weapon; 2],
     ) -> Result<f64, Failure> {
-        // A flat AP increase affects rewards only. Reuse an identical fixed
-        // point within this candidate. Re-solve when either hand or GCD changes.
-        let mut previous = None;
+        // Retain the unbuffed solution even if the first Ancestral Call
+        // outcome changes the clocks or Bloodthirst crit. The other rating
+        // may only change damage. Keep the cache local to this candidate.
+        let mut base = None;
         self.window_priority(
             race,
             items,
@@ -169,11 +170,11 @@ impl Fury {
                     rb_rage: rage.strike(Strike::RagingBlow)?.points(),
                     net_cost: rampage.cost - rampage.refund_chance * rampage.refund,
                 };
-                let (exposure, q) = match previous {
+                let (exposure, q) = match base {
                     Some((prior, solution)) if cycle == prior => solution,
                     _ => {
                         let solution = cycle.solve()?;
-                        previous = Some((cycle, solution));
+                        base.get_or_insert((cycle, solution));
                         solution
                     }
                 };

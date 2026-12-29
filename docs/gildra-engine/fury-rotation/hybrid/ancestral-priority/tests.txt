@@ -1,0 +1,20 @@
+running 18 tests
+test fury::static_priority::enrage::enrage_tests::both_enrage_talents_keep_candidate_order_across_worker_counts ... ok
+test fury::static_priority::enrage::enrage_tests::coupled_solution_matches_full_stationary_equations_and_resource_balance ... ok
+test fury::static_priority::enrage::enrage_tests::fixed_clock_matches_last_refresh_law_at_and_between_expiries ... ok
+test fury::static_priority::enrage::enrage_tests::score_reconstructs_both_hands_and_yellow_damage_from_the_closed_form ... ok
+test fury::static_priority::enrage::enrage_tests::uncontrolled_extension_is_rejected ... ok
+test fury::static_priority::tests::implied_rampage_count_balances_a_three_gcd_block ... ok
+test fury::static_priority::tests::main_and_off_hand_upgrades_are_distinct_and_invalid_inputs_fail ... ok
+test fury::static_priority::tests::marginal_cost_balances_generators_and_caps_spenders ... ok
+test fury::static_priority::tests::racial_versatility_and_rating_conversion_apply_once ... ok
+test fury::static_priority::windows::a_failed_window_never_becomes_an_unbuffed_score ... ok
+test fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings ... ok
+test fury::static_priority::windows::ancestral_call_rejects_an_ambiguous_pair_or_a_failed_second_outcome ... ok
+test fury::static_priority::windows::berserking_uses_recklessness_and_rebuilds_the_timer_law ... ok
+test fury::static_priority::windows::blood_fury_follows_stack_strength_and_precedes_the_ap_multiplier ... ok
+test fury::static_priority::windows::fireblood_matches_strength_before_plate_and_berserk ... ok
+test fury::static_priority::windows::flat_ap_matches_two_independent_strength_controls ... ok
+test fury::static_priority::windows::mixed_windows_keep_scalar_values_with_different_worker_counts ... ok
+test fury::static_priority::windows::the_half_millisecond_boundary_uses_sequential_division ... ok
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured
