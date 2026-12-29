@@ -1,0 +1,24 @@
+m70,race,client,client_word,client_bit,faction,str_offset,base81,base90,count,reviewed_spells,action,group
+2,orc,2,0,1,horde,3,195,623,3,20572,blood_fury,action
+4,night_elf,4,0,3,alliance,-2,190,618,5,154748,,mode
+5,undead,5,0,4,horde,2,194,622,4,5227,,proc
+7,gnome,7,0,6,alliance,-3,189,617,5,92680 154746,,resource
+8,troll,8,0,7,horde,1,193,621,4,20557 26297,berserking,action
+11,draenei,11,0,10,alliance,1,193,621,4,6562,,constant
+12,dark_iron_dwarf,34,0,33,alliance,2,194,622,5,265221,fireblood,action
+13,vulpera,35,0,34,horde,-3,189,617,7,312411,bag_of_tricks,action
+14,maghar_orc,36,0,35,horde,3,195,623,4,274738,ancestral_call,action
+15,mechagnome,37,0,36,alliance,-2,190,618,5,312923,,proc
+16,dracthyr_horde,70,1,5,horde,0,192,620,12,365575,,constant
+17,dracthyr_alliance,52,0,51,alliance,0,192,620,12,365575,,constant
+18,earthen_horde,84,1,19,horde,0,192,620,6,436340 436341,,gear
+19,earthen_alliance,85,1,20,alliance,0,192,620,6,436340 436341,,gear
+20,haranir_horde,91,1,26,horde,0,192,620,6,1238623 1238677,,target
+21,haranir_alliance,86,1,21,alliance,0,192,620,6,1238623 1238677,,target
+25,pandaren_alliance,25,0,24,alliance,0,192,620,5,107072,,reuse
+26,pandaren_horde,26,0,25,horde,0,192,620,5,107072,,reuse
+27,nightborne,27,0,26,horde,-2,190,618,5,255665,,school
+29,void_elf,29,0,28,alliance,-3,189,617,5,255669,,proc
+30,lightforged_draenei,30,0,29,alliance,0,192,620,6,255647,lights_judgment,action
+31,zandalari_troll,31,0,30,horde,1,193,621,5,292751 292752,,proc
+32,kul_tiran,32,0,31,alliance,1,193,621,5,291628,,reuse
