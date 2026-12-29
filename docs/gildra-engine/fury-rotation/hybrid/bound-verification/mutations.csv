@@ -1,0 +1,9 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,3,
+skip_hash,loadout.rs,candidate.hash != expected,false,101,killed,3,loadout::tests::pin_checks_every_tree_bit_and_leaves_selections_intact
+accept_unknown,loadout.rs,expected == [0; 16],false,101,killed,3,loadout::tests::zero_pin_is_not_a_wildcard
+reject_archive,loadout.rs,if text == reference,if false,101,killed,3,loadout::tests::zero_pin_is_not_a_wildcard
+legacy_padding,loadout.rs,"parse_bound(candidate, false, limit)","parse_bound(candidate, true, limit)",101,killed,3,loadout::tests::pin_requires_canonical_exports_on_both_sides
+equal_padding,loadout.rs,"parse_bound(h, false, limit)","parse_bound(h, true, limit)",101,killed,3,loadout::tests::pin_requires_canonical_exports_on_both_sides
+reference_padding,loadout.rs,"parse(source, false)","parse(source, true)",101,killed,3,loadout::tests::pin_requires_canonical_exports_on_both_sides
+restored,,,,0,clean,3,

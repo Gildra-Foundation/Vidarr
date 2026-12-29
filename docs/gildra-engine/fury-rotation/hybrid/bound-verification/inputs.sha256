@@ -1,0 +1,10 @@
+de5d045d9debc2e49c4082315f22cfe51f1b49b10df01eec61f01f066c5c82bc  loadout.rs
+cfe04d327a061653c7560daf6d62889e5ca083b524e5bf0d4f1cb633b19fceb7  ../fury-poc/hero.simc
+b11a0da7f9ec02bb385b928e0ff93916d3e87989fb62d77a6bb71cc35c56372d  Cargo.lock
+ccc988b8f34fed56ae3a2092574dfaa45f72eb9e6b5eb4c91a13593fdc3a133f  mutate_fury.py
+170aaa788404e9194d8b6a004095eda7ba006438ae3d3632d3ba1f12178a5109  verify_fury_reports.py
+2d8a571d5f32073b77d4d89c641f3fc2940be11123e4264996a9e709f163492b  ../../docs/gildra-engine/fury-rotation/hybrid/tree-hash/mutations.csv
+e67aed4261c95b3711e1830d034fe5bbf0b12fbdab41249b4d812b3a0ba45d43  ../../docs/gildra-engine/fury-rotation/hybrid/intake/evidence.txt
+d2fbffac715b1c6a78126e0dc5e52c95bdff6345993dea5a10c1d9e5552fe137  ../../docs/gildra-engine/fury-rotation/hybrid/bound-verification/mutations.csv
+4f99d48c12822e0b3163a04b66a9e2e5b52eb6fc18775d6af302861decb84ae5  ../../docs/gildra-engine/fury-rotation/hybrid/bound-verification/mutations.py
+4057d4327de897ff61892ae256da867e583c59b0e28feba98d8d5b755ee2a2b4  ../../docs/gildra-engine/fury-rotation/hybrid/bound-verification/test_bound_verification.py

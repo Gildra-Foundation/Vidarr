@@ -25,10 +25,44 @@ from mutate_fury import ROOT, SUITES, replace
 
 REPORTS = coverage.HYBRID
 MUTANTS = REPORTS / "mutations"
+PIN_FILTERS = ("loadout::tests::",)
+# Level-specific rank bounds moved the candidate parser into decode_bound.
+# Keep the original campaign immutable and bind its edits to named live sites.
+PIN_GUARDS = (
+    ("skip_hash", "loadout.rs", "candidate.hash != expected", "false"),
+    ("accept_unknown", "loadout.rs", "expected == [0; 16]", "false"),
+    ("reject_archive", "loadout.rs", "if text == reference", "if false"),
+)
+ARCHIVED_PADDING = (
+    "legacy_padding",
+    "loadout.rs",
+    "parse(candidate, false)",
+    "parse(candidate, true)",
+)
+BOUND_PADDING = (
+    "legacy_padding",
+    "loadout.rs",
+    "parse_bound(candidate, false, limit)",
+    "parse_bound(candidate, true, limit)",
+)
+BOUND_PIN = (
+    *PIN_GUARDS,
+    BOUND_PADDING,
+    (
+        "equal_padding",
+        "loadout.rs",
+        "parse_bound(h, false, limit)",
+        "parse_bound(h, true, limit)",
+    ),
+    ("reference_padding", "loadout.rs", "parse(source, false)", "parse(source, true)"),
+)
 
 
 def mutation_counts(report, suite):
-    prefixes, changes = SUITES[suite]
+    return check_mutations(report, *SUITES[suite])
+
+
+def check_mutations(report, prefixes, changes, *, migrated=None):
     cases = [("baseline", "", "", ""), *changes, ("restored", "", "", "")]
     total = None
     detected = 0
@@ -41,7 +75,8 @@ def mutation_counts(report, suite):
         )
         for expected, row in zip(cases, reader, strict=True):
             require(len(row) == 8 and tuple(row[:4]) == expected, (report, expected))
-            _, path, before, after = expected
+            # Match the entire archived edit before translating a known site.
+            _, path, before, after = (migrated or {}).get(expected, expected)
             code, status, count, failed = row[4:]
             if total is None:
                 total = int(count)
@@ -94,10 +129,25 @@ def parallel_controls():
     return len(keys)
 
 
+def pin_mutations():
+    archive = REPORTS / "tree-hash/mutations.csv"
+    replay = REPORTS / "bound-verification/mutations.csv"
+    previous = check_mutations(
+        archive,
+        PIN_FILTERS,
+        (*PIN_GUARDS, ARCHIVED_PADDING),
+        migrated={ARCHIVED_PADDING: BOUND_PADDING},
+    )
+    require(previous == (4, 4), archive)
+    current = check_mutations(replay, PIN_FILTERS, BOUND_PIN)
+    require(current == (6, 6), replay)
+    return previous[0], current[0]
+
+
 def intake_mutations():
-    # The newer campaigns use three harnesses. Check their native evidence
-    # without running commands from the report tree.
-    counts = {"tree-hash": 4, "preflight": 5, "profile": 9, "stream": 6, "combined": 5}
+    # Keep the archived count separate from the current replay.
+    archived, _ = pin_mutations()
+    counts = {"preflight": 5, "profile": 9, "stream": 6, "combined": 5}
     for suite, count in counts.items():
         with (REPORTS / suite / "mutations.csv").open() as f:
             rows = list(csv.DictReader(f))
@@ -134,7 +184,7 @@ def intake_mutations():
             "pairs",
         )
         replace((ROOT / "selection/pairs.rs").read_text(), r["before"], r["after"])
-    return sum(counts.values()) + len(rows)
+    return archived + sum(counts.values()) + len(rows)
 
 
 def intake():
