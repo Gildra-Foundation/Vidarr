@@ -389,6 +389,43 @@ mod tests {
     }
 
     #[test]
+    fn paired_refinement_includes_ties_and_uses_the_error_of_the_challenger() {
+        let build = Fury::new(&[(112261, 1), (112265, 1), (112277, 1), (117400, 1)]).unwrap();
+        let equipped = base(&build);
+        let options = [[ItemStats {
+            strength: 90.,
+            ..Default::default()
+        }]; 2];
+        let paired = |count, width| {
+            equipped
+                .screen_gear(&options[..count], 1, gear)
+                .unwrap()
+                .verify_paired(config(Branch::Thane), width)
+                .unwrap()
+        };
+        // A tie with the equipped baseline would change the leader and
+        // short-circuit the comparison. Tie two winning purchases instead.
+        let tied = paired(2, 0.);
+        assert_eq!(tied.ranking()[0].standing.index, 1);
+        assert_eq!(tied.ranking()[1].standing.index, 2);
+        let (id, gain) = tied.ranking()[1].against_pick.unwrap();
+        assert_eq!((id, gain.percent), (1, 0.));
+        assert!(gain.standard_error_pp.abs() < 1e-12);
+        assert!(tied.needs_refinement());
+
+        let clear = paired(1, 0.);
+        assert_eq!(clear.ranking()[0].standing.index, 1);
+        assert!(!clear.needs_refinement());
+        let (_, g) = clear.ranking()[1].against_pick.unwrap();
+        assert!(g.percent < 0. && g.standard_error_pp > 0.);
+        // At fixed samples, moving the upper edge across zero must change
+        // the decision even though the gain itself remains negative.
+        let crossing = -g.percent / g.standard_error_pp;
+        assert!(!paired(1, 0.9 * crossing).needs_refinement());
+        assert!(paired(1, 1.1 * crossing).needs_refinement());
+    }
+
+    #[test]
     fn keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors() {
         let build = Fury::new(&[(112261, 1), (112265, 1), (112277, 1), (117400, 1)]).unwrap();
         let equipped = base(&build);

@@ -1,0 +1,15 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,5,
+ties,selection.rs,prev.priority >= choice.priority,prev.priority > choice.priority,101,killed,5,"fury::rotation::hybrid::gear::tests::keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors,selection::tests::generated_objectives_agree_with_full_stable_sort"
+unbounded,selection.rs,LIMIT: usize = 5,LIMIT: usize = usize::MAX,101,killed,5,"fury::rotation::hybrid::gear::tests::both_branches_keep_market_indices_and_match_exhaustive_checks,fury::rotation::hybrid::gear::tests::direct_pairs_match_a_separate_run_with_the_frozen_pick_equipped,fury::rotation::hybrid::gear::tests::keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors,selection::tests::generated_objectives_agree_with_full_stable_sort"
+infinite_score,selection.rs,!priority.is_finite(),priority.is_nan(),101,killed,5,selection::tests::partial_rankings_do_not_hide_invalid_options_or_misreport_their_index
+market_id,fury/rotation/hybrid/gear.rs,finalists[row.standing.index].0,row.standing.index,101,killed,5,"fury::rotation::hybrid::gear::tests::both_branches_keep_market_indices_and_match_exhaustive_checks,fury::rotation::hybrid::gear::tests::direct_pairs_match_a_separate_run_with_the_frozen_pick_equipped"
+reference_id,fury/rotation/hybrid/gear.rs,*id = finalists[*id].0;,*id += 0;,101,killed,5,fury::rotation::hybrid::gear::tests::direct_pairs_match_a_separate_run_with_the_frozen_pick_equipped
+pair_score,fury/rotation/hybrid/gear.rs,pairs[standing.index],pairs[0],101,killed,5,fury::rotation::hybrid::gear::tests::direct_pairs_match_a_separate_run_with_the_frozen_pick_equipped
+batch_limit,fury/rotation/hybrid/gear.rs,"self.compare_to_pick(inputs, slot)?","Comparison { batch_size: inputs.len(), ..*self }.compare_to_pick(inputs, slot)?",101,killed,5,fury::rotation::hybrid::gear::tests::direct_pairs_match_a_separate_run_with_the_frozen_pick_equipped
+repeat_seed,fury/rotation/hybrid/gear.rs,"Stream::following_seed(self.origin, self.reserved, groups)","Stream::following_seed(self.origin, self.reserved, groups).map(|_| self.origin)",101,killed,5,fury::rotation::hybrid::gear::tests::both_branches_keep_market_indices_and_match_exhaustive_checks
+same_count,fury/rotation/hybrid/gear.rs,groups <= self.groups(),groups < self.groups(),101,killed,5,fury::rotation::hybrid::gear::tests::keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors
+zero_width,fury/rotation/hybrid/gear.rs,width < 0.,width <= 0.,0,survived,5,
+strict_tie,fury/rotation/hybrid/gear.rs,gain.standard_error_pp >= 0.,gain.standard_error_pp > 0.,0,survived,5,
+ignore_error,fury/rotation/hybrid/gear.rs,gain.percent + self.width * gain.standard_error_pp,gain.percent,0,survived,5,
+restored,,,,0,clean,5,
