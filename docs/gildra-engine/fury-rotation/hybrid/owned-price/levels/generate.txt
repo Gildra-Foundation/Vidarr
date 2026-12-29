@@ -1,0 +1,18 @@
+eu-20261224 1925 {'total': 15140, 'extra': 2682, 'priced': 2884, 'overlap': 676}
+eu-20261224 1403 {'total': 60178, 'extra': 18765, 'priced': 18909, 'overlap': 1251}
+eu-20261225-0022 1925 {'total': 15112, 'extra': 2696, 'priced': 2857, 'overlap': 681}
+eu-20261225-0022 1403 {'total': 60802, 'extra': 18856, 'priced': 19006, 'overlap': 1279}
+eu-20261225-0622 1925 {'total': 14446, 'extra': 2563, 'overlap': 646, 'priced': 2798}
+eu-20261225-0622 1403 {'total': 57644, 'priced': 18699, 'extra': 17612, 'overlap': 1214}
+us-20261225 127 {'total': 24215, 'extra': 6513, 'priced': 5873, 'overlap': 981}
+us-20261225 3693 {'total': 19309, 'priced': 1125, 'extra': 8446, 'overlap': 1273}
+us-20261225 1151 {'total': 10265, 'priced': 1050, 'extra': 3704, 'overlap': 693}
+us-20261225-0018 127 {'total': 22894, 'priced': 5645, 'extra': 5732, 'overlap': 932}
+us-20261225-0018 3693 {'total': 18971, 'priced': 1141, 'overlap': 1239, 'extra': 8258}
+us-20261225-0018 1151 {'total': 10258, 'priced': 1054, 'extra': 3699, 'overlap': 686}
+us-20261225-0018 11 {'total': 41593, 'extra': 19375, 'priced': 6330, 'overlap': 2088}
+us-20261225-0018 3676 {'total': 57195, 'overlap': 2868, 'extra': 23503, 'priced': 11890}
+totals {'total': 428022, 'extra': 142404, 'priced': 99261, 'overlap': 16507} unique 88981 original 31781
+supplement 57200 {'confirmed': 57200, 'legacy_correction': 924}
+raw 2654743 f52b21c3237e14932e7e63a51615c2a8853a6584f87088ad380284b8bbdb6405
+packed 288639 595ac4362a0b9f3d47f0cc780f3912c772a1967d07a49048472ae5fb1c6524f6
