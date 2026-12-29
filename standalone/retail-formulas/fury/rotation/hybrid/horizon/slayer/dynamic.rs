@@ -44,6 +44,7 @@ pub(in crate::fury::rotation::hybrid::horizon) struct Law {
     layout: impact::Layout,
     sd: Option<SuddenDeath>,
     rates: Vec<Speed>,
+    haste_slot: Option<bool>,
     periods: [f64; 2],
     damage: Damage,
     boost: Vec<Projection>,
@@ -207,13 +208,27 @@ impl Law {
         let speed = b.haste_rules()?;
         // Four independent switches and one additive stack count. A missing
         // talent can never set its switch, so its two rows are identical.
-        let troll = racial == crate::fury::racial::RacialAction::Berserking
-            && phase.phases.cast().is_some();
-        let fast = troll
-            .then(|| b.precombat_effect(c.race, c.items, c.full_plate, 0, 1))
-            .transpose()?;
-        let mut rates =
-            Vec::with_capacity(16 * (1 + usize::from(speed.frenzy_max)) * (1 + usize::from(troll)));
+        // Only one outcome can change haste. Avoid duplicate speed
+        // tables for crit, mastery, versatility and pure strength grants.
+        use crate::fury::racial::RacialAction;
+        let mut fast = None;
+        let mut haste_slot = None;
+        if racial == RacialAction::AncestralCall
+            || (racial == RacialAction::Berserking && phase.phases.cast().is_some())
+        {
+            for slot in 1..=racial.outcomes() {
+                let active = b.precombat_effect(c.race, c.items, c.full_plate, 0, slot)?;
+                if active.0.attack_haste != base.attack_haste {
+                    if fast.replace(active).is_some() {
+                        return Err(Error::Entry.into());
+                    }
+                    haste_slot = Some(slot == 2);
+                }
+            }
+        }
+        let mut rates = Vec::with_capacity(
+            16 * (1 + usize::from(speed.frenzy_max)) * (1 + usize::from(fast.is_some())),
+        );
         for stats in std::iter::once(&base).chain(fast.as_ref().map(|(s, _)| s)) {
             for frenzy in 0..=speed.frenzy_max {
                 for mask in 0..16 {
@@ -339,6 +354,7 @@ impl Law {
             )
             .map_err(|_| Error::Overflow)?,
             rates,
+            haste_slot,
             racial,
             damage,
             boost,
@@ -436,14 +452,22 @@ impl Law {
     }
 
     #[inline]
+    fn fast_remaining(&self, x: &Point) -> u64 {
+        if self.haste_slot == Some(x.racial.second) {
+            x.racial.live(self.racial)
+        } else {
+            0
+        }
+    }
+
+    #[inline]
     fn speed(&self, x: &Point) -> Speed {
         let buffs = x.speed.buffs();
         let mask = usize::from(x.s.enrage > 0)
             | usize::from(x.speed.active(Active::default()).wild_strikes) << 1
             | usize::from(buffs.violent_euphoria) << 2
             | usize::from(buffs.surge_of_adrenaline) << 3;
-        let active = self.racial == crate::fury::racial::RacialAction::Berserking
-            && x.racial.live(self.racial) != 0;
+        let active = self.fast_remaining(x) != 0;
         let level = usize::from(buffs.frenzy)
             + usize::from(active) * (1 + usize::from(self.speed.frenzy_max));
         self.rates[level * 16 + mask]
@@ -476,7 +500,7 @@ impl Law {
     #[inline]
     fn active_power(&self, x: &Point) -> Option<&Projection> {
         self.boost
-            .first()
+            .get(usize::from(x.racial.second))
             .filter(|_| x.racial.live(self.racial) > 0)
     }
 

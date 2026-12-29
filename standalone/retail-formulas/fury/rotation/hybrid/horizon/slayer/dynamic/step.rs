@@ -115,6 +115,31 @@ impl View<'_> {
         draw: &mut Option<Ticket>,
         emit: &mut Emit<'_>,
     ) -> Result<(), Failure> {
+        if self.choose_rating(&lane.x) {
+            // Refine this row's single ticket only at actual activation.
+            // Both the foreground choice and all subsequent contacts read
+            // the same rating. Exact evaluation keeps both successors.
+            for (i, p) in weights([0.5, 0.5], draw).into_iter().enumerate() {
+                if p == 0. {
+                    continue;
+                }
+                let mut scratch = None;
+                let branch = lane.child(p, draw, &mut scratch);
+                branch.x.racial.second = i == 1;
+                self.resolved(branch, draw, emit, true)?;
+            }
+            return Ok(());
+        }
+        self.resolved(lane, draw, emit, false)
+    }
+
+    fn resolved(
+        &self,
+        lane: &mut Lane,
+        draw: &mut Option<Ticket>,
+        emit: &mut Emit<'_>,
+        selected: bool,
+    ) -> Result<(), Failure> {
         lane.r = Reward {
             decisions: 1.,
             ..Default::default()
@@ -123,6 +148,11 @@ impl View<'_> {
         lane.pair = false;
         let x = &mut lane.x;
         let (action, duration) = self.decide(x, &mut lane.r)?;
+        if self.law.racial == crate::fury::racial::RacialAction::AncestralCall
+            && selected != (lane.r.racial_casts == 1.)
+        {
+            return Err(markov::Error::InvalidLaw.into());
+        }
         let mode = self.law.timing.poll;
         // Unqueued waits include an invalidated spell on either tree,
         // along with Thane idle time and the Bladestorm lock. A spell

@@ -64,13 +64,9 @@ impl View<'_> {
         for t in [
             queue(x.cooldown),
             queue(x.racial.next(self.law.racial, x.reck)),
-            // Blood Fury expiry only changes damage. The sweep prices
-            // contacts there without adding a decision or a new draw.
-            if self.law.racial == crate::fury::racial::RacialAction::Berserking {
-                x.racial.live(self.law.racial)
-            } else {
-                0
-            },
+            // Only a speed change can move a readiness deadline.
+            // Damage-only boundaries stay inside the current interval.
+            self.law.fast_remaining(x),
             queue(x.thunder.avatar_cd),
             if self.model(x).thunder_ready(x.s) {
                 queue(x.thunder.clap)

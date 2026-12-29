@@ -9,6 +9,7 @@ const MS: u64 = 3000;
 pub(super) struct Timer {
     remaining: u32,
     pub queued: bool,
+    pub second: bool,
 }
 
 impl Timer {
@@ -23,6 +24,11 @@ impl Timer {
 
     pub fn advance(&mut self, dt: u64) {
         self.remaining = u64::from(self.remaining).saturating_sub(dt) as u32;
+        // Only Ancestral Call can set this bit. Forget it at the exact
+        // expiry to merge otherwise identical successor states.
+        if self.second && self.live(RacialAction::AncestralCall) == 0 {
+            self.second = false;
+        }
     }
 
     pub fn next(self, action: RacialAction, reck: u64) -> u64 {
@@ -34,6 +40,20 @@ impl Timer {
 }
 
 impl View<'_> {
+    // A queued ordinary GCD resolves before the next list scan. A ready
+    // zero-GCD spell returns to the common list at this same timestamp.
+    pub(super) fn choose_rating(&self, x: &Point) -> bool {
+        self.law.racial == RacialAction::AncestralCall
+            && x.racial.remaining == 0
+            && x.spin.remaining == 0
+            && match x.queued {
+                None => true,
+                Some(super::Action::Recklessness) => x.cooldown == 0,
+                Some(super::Action::Avatar) => x.thunder.avatar_cd == 0,
+                _ => false,
+            }
+    }
+
     /// The common list precedes both hero lists. A zero-GCD Recklessness
     /// allows a new check at the same timestamp. A previously selected
     /// spell keeps its appointment even if the enabling buff then expires.
@@ -109,6 +129,8 @@ mod tests {
         for (action, cd, duration) in [
             (RacialAction::Berserking, 180000, 12000),
             (RacialAction::BloodFury, 120000, 15000),
+            (RacialAction::AncestralCall, 120000, 15000),
+            (RacialAction::Fireblood, 120000, 8000),
         ] {
             for i in 0..4096 {
                 seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
@@ -123,6 +145,7 @@ mod tests {
                 let mut timer = Timer {
                     remaining: (cd * MS) as u32,
                     queued: false,
+                    second: false,
                 };
                 timer.advance(elapsed / 2);
                 timer.advance(elapsed - elapsed / 2);
@@ -130,7 +153,7 @@ mod tests {
                 assert_eq!(timer.next(action, 1), (cd * MS).saturating_sub(elapsed));
                 assert_eq!(
                     timer.next(action, 0),
-                    if action == RacialAction::BloodFury {
+                    if action != RacialAction::Berserking {
                         timer.next(action, 1)
                     } else {
                         0

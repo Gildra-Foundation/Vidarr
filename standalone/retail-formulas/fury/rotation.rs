@@ -1795,8 +1795,7 @@ impl Fury {
         // Temporary racials require a solver with a live buff clock.
         let racial = super::racial::RacialAction::for_race(race);
         let variable = mode != TableMode::Fixed;
-        if racial == super::racial::RacialAction::AncestralCall
-            || mode.slot() > racial.damage_tables()
+        if mode.slot() > racial.damage_tables()
             || (!variable && racial != super::racial::RacialAction::None)
         {
             return Err(Error::Entry.into());
