@@ -1,0 +1,11 @@
+532010eb52bf36f87dc39b68ed97a97b000647c00f4ddb4092b1030370dd1e8b  data/talents.jsonl
+cfe04d327a061653c7560daf6d62889e5ca083b524e5bf0d4f1cb633b19fceb7  ../fury-poc/hero.simc
+316c5db19899d44f35a9725733f5cee71a3cf0c60e931cfdfa8166a7ca19bdee  ../fury-poc/inputs/MID1.simc
+366bb8e75fe623aaaad8e1ea42e3ed50a709fdae05b671d6184d9f9c64bf10a5  ../../docs/gildra-engine/fury-rotation/hybrid/graph-cases/corpus.py
+1fb29d9f6a3dc2e2d937db9c9cd154b77164553c1ca3e0071dce9077f7d5613b  ../../docs/gildra-engine/fury-rotation/hybrid/graph-cases/test_corpus.py
+6dde913ad91f8c012f2e34118023cfebcdca6db2399034ef7b6511dd886c509d  ../../docs/gildra-engine/fury-rotation/hybrid/graph-cases/cases.tsv
+9864f9c875e0a48d4e2ff0231e34bbf514bd072e1a7213c3b990203dcecf1bb1  ../../docs/gildra-engine/fury-rotation/hybrid/path-coverage/audit.py
+0d0256eb842c28b6c9455ee6e4677f50b864176b76484b5f690e98f88676e425  ../../docs/gildra-engine/fury-rotation/hybrid/path-coverage/ranks.csv
+dd751ff9fedec96e24eb8d46c88800682bdf8b7248fca80e2bf636e9ecc7b751  ../../docs/gildra-engine/fury-rotation/hybrid/rank-paths/generate.py
+02a72edb45a306813768ec7988ce3646f8ec70e2251cfed5f6c7010aa3e7492c  ../../docs/gildra-engine/fury-rotation/hybrid/rank-paths/check.py
+f3126d6de14cf7f7b03aaeca2f6e530447e3b893192995c17a7e79096c012dc1  ../../docs/gildra-engine/fury-rotation/hybrid/rank-paths/cases.tsv

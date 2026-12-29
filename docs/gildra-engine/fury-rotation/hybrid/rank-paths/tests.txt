@@ -1,0 +1,5 @@
+Python 3.11.2
+full budgets (34, 34, 13) level 90 Thane 13 Slayer 12
+new exports with full budgets and exact branch/entry/rank 25
+paired Thane combinations differing only at 90415 and 94797 4
+rejected without Bloodthirst 25 without Thunder Clap 13
