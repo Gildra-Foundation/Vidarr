@@ -11,7 +11,6 @@ use super::{
 };
 use crate::fury::bloodbath::Bleed;
 use crate::{
-    critical::CriticalDamage,
     fury::{
         dominance::{Dominance, DominanceOutcome, DominanceState},
         executioner::StackTerms,
@@ -173,11 +172,7 @@ impl Slayer {
     pub fn new(c: &Candidate<'_>, phase: &Storm, variable: bool) -> Result<Self, Failure> {
         let b = c.build;
         let dps = c.weapons.map(|w| w.dps);
-        let crit = if c.race == "dwarf" {
-            CriticalDamage::mountain()
-        } else {
-            CriticalDamage::default()
-        };
+        let crit = b.racial_critical(c.race)?;
         let mut levels = Vec::new();
         // One table per attainable strength and Recklessness state.
         // Health affects the priority, never these two damage terms.

@@ -33,7 +33,12 @@ MUTATIONS = [
     ("thorim", PRIORITY, "* thorim + p", "+ p"),
     ("double_auto", PRIORITY, "white.dps() + b", "2. * white.dps() + b"),
     ("haste", PRIORITY, "* speed.attack_haste", "/ speed.attack_haste"),
-    ("race_crit", PRIORITY, "CriticalDamage::mountain()", "CriticalDamage::default()"),
+    (
+        "race_crit",
+        PRIORITY,
+        "self.racial_critical(race)?",
+        "crate::critical::CriticalDamage::default()",
+    ),
     ("exact_remaining", PROJECTION, "[(remaining, 1.)", "[(Rage::default(), 1.)"),
     (
         "uniform",

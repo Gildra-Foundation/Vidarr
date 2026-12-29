@@ -1,0 +1,17 @@
+race,spell,name,scope,effect,aura,base,misc
+human,458619,No Place Like Home,outside_target_dps,,,,
+human,20598,The Human Spirit,ratings,11597,405,2.0,1913521920
+human,59752,Will to Survive,not_in_fury_apl,,,,
+dwarf,92682,Explorer,outside_target_dps,,,,
+dwarf,20596,Frost Resistance,outside_target_dps,,,,
+dwarf,59224,Might of the Mountain,critical_damage,257022,163,2.0,127
+dwarf,20594,Stoneform,not_in_fury_apl,,,,
+blood_elf,154742,Arcane Acuity,critical_chance,214749,290,1.0,127
+blood_elf,28877,Arcane Affinity,outside_target_dps,,,,
+blood_elf,822,Arcane Resistance,outside_target_dps,,,,
+blood_elf,69179,Arcane Torrent,not_in_fury_apl,71863,0,150.0,1
+pandaren,107076,Bouncy,outside_target_dps,,,,
+pandaren,107072,Epicurean,food_disabled,117661,0,100.0,0
+pandaren,107073,Gourmand,outside_target_dps,,,,
+pandaren,107074,Inner Peace,outside_target_dps,,,,
+pandaren,107079,Quaking Palm,not_in_fury_apl,,,,

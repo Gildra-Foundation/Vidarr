@@ -2,7 +2,7 @@
 //! triggers Enrage, and strikes with both weapons twice. Only 385060
 //! applies the bleed. The rotation owns deadlines, armor and Bloodborne.
 use super::{bloodbath::Bleed, equipped::Precombat, rage::Rage, Fury};
-use crate::{critical::CriticalDamage, shared_modifier, spell, Error, Ms, Op, Stats, Value};
+use crate::{shared_modifier, spell, Error, Ms, Op, Stats, Value};
 
 const CAST: u32 = 385059;
 const HITS: [u32; 4] = [385060, 385061, 385062, 385061];
@@ -72,11 +72,7 @@ impl Fury {
         else {
             return Err(Error::Entry);
         };
-        let critical = if self.race_id(race)? == 3 {
-            CriticalDamage::mountain()
-        } else {
-            CriticalDamage::default()
-        };
+        let critical = self.racial_critical(race)?;
         let mut crit = stats.crit;
         if recklessness {
             let reck = self.entry(112281).ok_or(Error::Entry)?;

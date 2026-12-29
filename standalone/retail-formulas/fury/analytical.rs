@@ -7,7 +7,7 @@ use super::{
     equipped::{ItemStats, Precombat},
     Fury, Strike, StrikePlan,
 };
-use crate::{critical::CriticalDamage, markov, shared_modifier, spell, Error, Lifetime, Ms};
+use crate::{markov, shared_modifier, spell, Error, Lifetime, Ms};
 
 #[derive(Debug, PartialEq)]
 pub enum Failure {
@@ -159,11 +159,7 @@ impl Fury {
         } else {
             1.
         };
-        let critical = if race == "dwarf" {
-            CriticalDamage::mountain()
-        } else {
-            CriticalDamage::default()
-        };
+        let critical = self.racial_critical(race)?;
         // player_t::composite_weapon_attack_power_by_type, Live 18428cd.
         let factor = self.power_factor();
         let [mh, oh] =
@@ -444,6 +440,7 @@ impl StrikeTerms {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::critical::CriticalDamage;
 
     fn close(x: f64, expected: f64) {
         assert!(

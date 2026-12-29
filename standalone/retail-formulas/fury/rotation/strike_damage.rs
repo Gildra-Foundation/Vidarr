@@ -6,7 +6,7 @@
 //! each Whirlwind hit. A changed hit rate, proc, cost, cooldown or
 //! non-uniform ratio must not be evaluated through this API.
 use super::{
-    storm, Action, Branch, CriticalDamage, Effect, Error, Failure, Fury, ItemStats, Model,
+    storm, Action, Branch, Effect, Error, Failure, Fury, ItemStats, Model,
     Resolution, RotationRates, State, Target, ThunderState, Weapon, WhirlwindState,
 };
 
@@ -103,11 +103,7 @@ impl Fury {
         let enhanced = Self::at_level(&selected, self.level())?;
         let stats = self.precombat(race, items, full_plate)?;
         let dps = weapons.map(|w| w.dps);
-        let crit = if race == "dwarf" {
-            CriticalDamage::mountain()
-        } else {
-            CriticalDamage::default()
-        };
+        let crit = self.racial_critical(race)?;
         let a = self.strike_terms(race, &stats, dps)?;
         let mut b = enhanced.strike_terms(race, &stats, dps)?;
         let bt = factor(std::array::from_fn::<_, 2, _>(|i| {

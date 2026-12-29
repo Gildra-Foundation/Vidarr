@@ -1,7 +1,7 @@
 //! Single opening Charge from behind against a +3 target, Live 18428cd.
 //! The caller owns opening order, armor and the cap on combined rage.
 use super::{equipped::Precombat, rage::Rage, Fury};
-use crate::{critical::CriticalDamage, spell, Error, Op, Stats, Value};
+use crate::{spell, Error, Op, Stats, Value};
 
 const CAST: u32 = 100;
 const IMPACT: u32 = 126664;
@@ -27,10 +27,7 @@ impl Fury {
         {
             return Err(Error::Stats);
         }
-        let critical = match self.race_id(race)? {
-            3 => CriticalDamage::mountain(),
-            _ => CriticalDamage::default(),
-        };
+        let critical = self.racial_critical(race)?;
 
         // sc_warrior.cpp:3363-3395. Both actions use spell 100. Only the
         // child's AP coefficient comes from 126664. Direct modifiers use

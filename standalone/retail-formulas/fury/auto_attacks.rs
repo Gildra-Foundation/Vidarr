@@ -4,7 +4,7 @@
 //! The caller owns buff state, including any later Wild Strikes proc on a crit.
 pub mod wild;
 use super::{equipped::Precombat, haste::Buffs, raw, Fury};
-use crate::{critical::CriticalDamage, spell, stock::Weapon, Error, Op, Stats, Value};
+use crate::{spell, stock::Weapon, Error, Op, Stats, Value};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Active {
@@ -148,10 +148,7 @@ impl Fury {
         active: Active,
         buffs: Buffs,
     ) -> Result<AutoAttacks, Error> {
-        let critical = match self.race_id(race)? {
-            3 => CriticalDamage::mountain(),
-            _ => CriticalDamage::default(),
-        };
+        let critical = self.racial_critical(race)?;
         if [
             stats.strength,
             stats.attack_power,

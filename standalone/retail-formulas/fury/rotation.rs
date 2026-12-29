@@ -39,7 +39,6 @@ use super::{
 };
 use crate::{
     armor::Armor,
-    critical::CriticalDamage,
     markov::{self, Outcome},
     spell,
     stock::Weapon,
@@ -1783,11 +1782,7 @@ impl Fury {
         }
         let dps = weapons.map(|w| w.dps);
 
-        let critical = if race == "dwarf" {
-            CriticalDamage::mountain()
-        } else {
-            CriticalDamage::default()
-        };
+        let critical = self.racial_critical(race)?;
         Ok(move |recklessness, avatar, stacks| {
             let (stats, _) = self.precombat_with_berserk(race, items, full_plate, stacks)?;
             let bleed = if self.entry(119139).is_some() && self.entry(112281).is_some() {
@@ -2109,11 +2104,7 @@ impl Fury {
         let stats = self.precombat(race, items, full_plate)?;
         let dps = weapons.map(|w| w.dps);
 
-        let critical = if race == "dwarf" {
-            CriticalDamage::mountain()
-        } else {
-            CriticalDamage::default()
-        };
+        let critical = self.racial_critical(race)?;
         let dominance = if self.entry(117411).is_some() {
             let terms = |enraged| {
                 self.dominance(

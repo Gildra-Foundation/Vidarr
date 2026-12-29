@@ -5,7 +5,7 @@ use super::{
     analytical::Failure, auto_attacks::Active, equipped::ItemStats, rampage::RampageState,
     thunder::ThunderState, Fury, Strike,
 };
-use crate::{critical::CriticalDamage, stock::Weapon, Error};
+use crate::{stock::Weapon, Error};
 
 // One Bloodthirst every three GCDs. Rampage displaces one Raging Blow,
 // so its marginal cost includes the rage that displaced strike would earn.
@@ -36,11 +36,7 @@ impl Fury {
             return Err(Error::Entry.into());
         }
         let (stats, raw) = self.precombat_with_berserk(race, items, full_plate, 0)?;
-        let critical = if self.race_id(race)? == 3 {
-            CriticalDamage::mountain()
-        } else {
-            CriticalDamage::default()
-        };
+        let critical = self.racial_critical(race)?;
         let active = Active {
             enraged: true,
             berserker_stance: self.entry(112182).is_some(),
@@ -122,6 +118,7 @@ impl super::rotation::hybrid::Candidate<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::critical::CriticalDamage;
 
     const HAND: Weapon = Weapon {
         min: 300.,

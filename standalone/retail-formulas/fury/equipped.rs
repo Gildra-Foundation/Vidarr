@@ -2,6 +2,7 @@
 //! imported items, set bonuses, action list, race or Omnium runes.
 use super::{raw, Fury};
 use crate::{
+    critical::CriticalDamage,
     ratings::{Attributes, Ratings, Scale},
     Error, Op,
 };
@@ -41,6 +42,17 @@ impl Fury {
             (90, "human") => Ok(1),
             (90, "pandaren") => Ok(24),
             (90, "dwarf") => Ok(3),
+            _ => Err(Error::Entry),
+        }
+    }
+
+    /// One policy for direct, periodic and weapon critical damage. Arcane
+    /// Acuity changes chance in precombat, never the damage of a critical.
+    /// No gear effects are implied by this stat-only racial multiplier.
+    pub(super) fn racial_critical(&self, race: &str) -> Result<CriticalDamage, Error> {
+        match self.race_id(race)? {
+            3 => Ok(CriticalDamage::mountain()),
+            1 | 10 | 24 => Ok(CriticalDamage::default()),
             _ => Err(Error::Entry),
         }
     }
@@ -322,3 +334,6 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod racial;

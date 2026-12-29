@@ -3,7 +3,7 @@
 //! No other GCDs, buffs changing attack speed, item effects or target armor.
 //! This is an isolated balance check, never the DPS of a complete build.
 use super::{analytical::Failure, auto_attacks::Active, equipped::ItemStats, rage::Rage, Fury};
-use crate::{critical::CriticalDamage, markov, spell, stock::Weapon, Error, Ms};
+use crate::{markov, spell, stock::Weapon, Error, Ms};
 
 #[derive(Debug)]
 pub struct Sustain {
@@ -68,11 +68,7 @@ impl Fury {
         {
             return Err(Error::Stats.into());
         }
-        let crit = if race == "dwarf" {
-            CriticalDamage::mountain()
-        } else {
-            CriticalDamage::default()
-        };
+        let crit = self.racial_critical(race)?;
         let rampage = self.rampage(&stats, weapons.map(|w| w.dps), crit, Default::default())?;
         let rules = self.rage_rules(false)?;
         let zero = Rage::default();

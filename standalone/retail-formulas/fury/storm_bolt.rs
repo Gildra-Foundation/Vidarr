@@ -1,7 +1,7 @@
 //! Slayer Storm Bolt on one target (Live 18428cd). The caller schedules
 //! the cast, the ordinary Sudden Death check and the projectile impact.
 use super::{equipped::Precombat, raw, Fury};
-use crate::{critical::CriticalDamage, spell, Error, Ms, Op, Stats, Value};
+use crate::{spell, Error, Ms, Op, Stats, Value};
 
 const CAST: u32 = 107570;
 
@@ -109,11 +109,7 @@ impl Fury {
             return Err(Error::Entry);
         };
 
-        let critical = if self.race_id(race)? == 3 {
-            CriticalDamage::mountain()
-        } else {
-            CriticalDamage::default()
-        };
+        let critical = self.racial_critical(race)?;
         let mut crit = stats.crit;
         if recklessness {
             crit += self

@@ -1,0 +1,9 @@
+exact DPS and SE matches in previous run: 6
+control branch original replacement original_dps new_dps change_pct se_pp
+Mid1 Slayer pandaren dwarf 75098.99 75891.19 +1.054881 0.000418
+Mid1 Thane pandaren dwarf 65723.06 66365.14 +0.976949 0.000497
+Mid2 Slayer dwarf pandaren 123446.29 121930.13 -1.228196 0.000394
+Mid2 Thane dwarf pandaren 107785.97 106540.21 -1.155769 0.000440
+compiled mutations killed: 15
+1 workers: median 1.291s [1.267, 1.363], CPU 1.290s, max RSS 16.58 MiB
+2 workers: median 0.871s [0.769, 1.035], CPU 1.646s, max RSS 16.58 MiB

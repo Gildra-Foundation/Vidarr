@@ -4,7 +4,7 @@
 //! rolls remaining tick weight into the refreshed bleed instead. The
 //! caller supplies the tick-time stats and handles each refresh law.
 use super::{equipped::Precombat, Fury};
-use crate::{critical::CriticalDamage, spell, Error, Lifetime, Op, Stats, Value};
+use crate::{spell, Error, Lifetime, Op, Stats, Value};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Bleed {
@@ -143,10 +143,7 @@ impl Fury {
         };
         // These physical bleeds have attribute 265 (action.cpp:669,2069). Recklessness #4
         // raises tick crit. Neither Spite nor #13 targets these bleeds.
-        let critical = match self.race_id(race)? {
-            3 => CriticalDamage::mountain(),
-            _ => CriticalDamage::default(),
-        };
+        let critical = self.racial_critical(race)?;
         let mut crit = stats.crit;
         if recklessness {
             crit += self
