@@ -1,0 +1,13 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,3,
+slots,0..16,0..15,101,killed,3,wire_slots_and_dual_wield_proficiencies
+spec,"1., 72., slot as f64","1., 71., slot as f64",101,killed,3,wire_slots_and_dual_wield_proficiencies
+inventory,field(13)? != inv,false,101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+skill,"field(3)?,","0.,",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+race,"10.,","9.,",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+limit,limited: field(10)? != 0.,limited: false,101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+set,set: field(11)? != 0.,set: false,101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+digest,"format!(""{:x}"", Sha256::digest(&bytes)) != pin",false,101,killed,3,binding_and_price_boundary
+realm,self.sources != info.sources,false,101,killed,3,binding_and_price_boundary
+budget,price > budget,price >= budget,101,killed,3,binding_and_price_boundary
+restored,,,0,clean,3,
