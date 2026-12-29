@@ -1,0 +1,17 @@
+plate 0+1+2+3+4+5+6+7+8+9+10+11+12+13 3 n 1 wall 86.764691 [86.764691,86.764691] cpu 370.070134 peak_MiB 228.270
+plate 8 3 n 1 wall 5.993368 [5.993368,5.993368] cpu 24.741005 peak_MiB 64.566
+plate 10 3 n 1 wall 5.229681 [5.229681,5.229681] cpu 23.602171 peak_MiB 66.391
+plate 4 3 n 1 wall 5.691697 [5.691697,5.691697] cpu 24.284411 peak_MiB 65.383
+control 8 3 n 1 wall 24.819020 [24.819020,24.819020] cpu 107.980262 peak_MiB 66.688
+control 10 3 n 1 wall 63.768438 [63.768438,63.768438] cpu 280.085382 peak_MiB 79.902
+control 4 3 n 1 wall 168.282078 [168.282078,168.282078] cpu 744.198872 peak_MiB 92.957
+plate 5 1 n 3 wall 5.536783 [5.382380,5.973966] cpu 27.140532 peak_MiB 67.512
+plate 5 3 n 3 wall 5.299172 [5.291501,6.191151] cpu 26.101187 peak_MiB 76.645
+Elkardia buy 12 refined 1 unresolved 0
+MID1 buy 0 refined 0 unresolved 0
+MID2 buy 0 refined 0 unresolved 0
+us-20261225/1151/12500000 speedup 4.141
+us-20261225-0018/3693/12500000 speedup 12.194
+eu-20261225-0622/1925/12500000 speedup 29.566
+full 815 positive_winners 2 same_decision 9 best_buy_in_five 9 same_best_buy 9
+purchases 45 mae_pp 0.064554 max_pp 0.178361

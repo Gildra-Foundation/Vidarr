@@ -1,0 +1,8 @@
+test_control_requires_all_the_losers_on_a_different_seed (__main__.Evidence.test_control_requires_all_the_losers_on_a_different_seed) ... ok
+test_paired_check_requires_equipped_and_frozen_candidates (__main__.Evidence.test_paired_check_requires_equipped_and_frozen_candidates) ... ok
+test_refinement_must_change_both_seed_and_work (__main__.Evidence.test_refinement_must_change_both_seed_and_work) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.026s
+
+OK

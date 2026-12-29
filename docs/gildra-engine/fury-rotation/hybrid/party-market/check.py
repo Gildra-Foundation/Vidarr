@@ -1,0 +1,295 @@
+"""Audit archived output without a solver or network. Run from retail-market."""
+
+import csv
+from hashlib import sha256
+import json
+from math import isclose, isfinite
+from pathlib import Path
+from statistics import mean, median
+import sys
+
+from record import CONTROLS, GROUPS, HERE, JOBS, PROFILES, SEEDS, schedule
+
+NAMES = ["Elkardia", "MID1", "MID2"]
+WEARERS = ["BloodElf81", "Pandaren90", "Dwarf90"]
+OMNIUM = [[136822, 1], [136823, 1], [136817, 1], [136818, 1], [136814, 1]]
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def table(file):
+    with file.open() as f:
+        return list(csv.DictReader(f))
+
+
+def inventory(name):
+    rows = table(HERE.parent / name)
+    index = {(r["snapshot"], r["realm"], r["wearer"]): r for r in rows}
+    require(len(rows) == len(index) == 42, name)
+    return index
+
+
+def verify_row(r, i, j, mode, trace, caps):
+    name, realm, budget = JOBS[i].split("/")
+    key = (name, realm, WEARERS[j])
+    facts, shape = trace[key], caps[key]
+    actor, a, forecast, meta = (r[x] for x in ["actor", "audit", "frozen", "summary"])
+    digest = sha256(PROFILES[j].read_bytes()).hexdigest()
+    require(a["profile_sha256"] == digest == actor["profile_sha256"], key)
+    require(
+        (actor["level"], actor["race"], actor["branch"])
+        == [
+            (81, "blood_elf", "Thane"),
+            (90, "pandaren", "Slayer"),
+            (90, "dwarf", "Slayer"),
+        ][j],
+        key,
+    )
+    require(actor["excluded_omnium"] == (OMNIUM if j == 2 else []), key)
+    require(
+        not actor["gear_effects"] and not actor["preserve_replaced_enhancements"], key
+    )
+    require(
+        not a["complete_market"]
+        and (a["snapshot"], a["realm"], a["budget"]) == (name, int(realm), int(budget)),
+        key,
+    )
+    audit = a["audit"]
+    require(sum(audit["reasons"].values()) == a["rows"] == int(facts["rows"]), key)
+    require(audit["distinct_inputs"] == int(facts["variants"]), key)
+    for reason in ["required_level", "head", "chest"]:
+        require(audit["reasons"].get(reason, 0) == int(facts[reason]), key)
+    require(
+        forecast["seed"] == SEEDS[mode]
+        and forecast["groups"] == GROUPS
+        and forecast["duration_us"] == 120_000_000,
+        key,
+    )
+    for field in ("unique", "feasible"):
+        require(forecast[field] == int(shape[field]), key)
+    ids = {x["index"] for x in forecast["predictions"]}
+    require(
+        len(ids) == len(forecast["predictions"]) == 5
+        and all(0 < x < forecast["unique"] for x in ids),
+        key,
+    )
+    stage = meta["stage"]
+    if mode == "control":
+        require(stage == "control", key)
+    else:
+        require(
+            stage in {"checked", "refined"}
+            and (stage == "refined") == ("refined" in r),
+            key,
+        )
+        require(
+            meta["leader"] == r[stage]["ranking"][0]["index"]
+            and meta["no_purchase"] == (meta["leader"] == 0),
+            key,
+        )
+    for step in (["checked", "refined"] if stage == "refined" else [stage]):
+        result = r[step]
+        if step == "refined":
+            require(
+                result["seed"] not in SEEDS.values() and result["groups"] == 4 * GROUPS,
+                key,
+            )
+        else:
+            require(result["seed"] == SEEDS[mode] and result["groups"] == GROUPS, key)
+        rows = result["ranking"]
+        index = {v["index"]: v for v in rows}
+        require(
+            len(index) == len(rows)
+            and index.keys()
+            == (set(range(forecast["unique"])) if mode == "control" else ids | {0}),
+            key,
+        )
+        require(index[0]["lots"] == [0, 0] and index[0]["price"] == 0, key)
+        require(all(x["dps"] >= y["dps"] for x, y in zip(rows, rows[1:])), key)
+        for t in rows:
+            require(
+                0 < t["dps"] < float("inf")
+                and isfinite(t["se_pp"])
+                and t["se_pp"] >= 0
+                and 0 <= t["price"] <= int(budget),
+                key,
+            )
+            require(
+                isclose(
+                    t["gain_pct"], 100 * (t["dps"] / index[0]["dps"] - 1), abs_tol=1e-8
+                ),
+                key,
+            )
+        for x in forecast["predictions"]:
+            require(all(x[f] == index[x["index"]][f] for f in ["price", "lots"]), key)
+    return r[stage]["ranking"]
+
+
+def check(root, out):
+    trace = inventory("party-intake/rows.csv")
+    caps = inventory("party-prepared/markets.csv")
+    times = table(root / "time.csv")
+    costs = [
+        json.loads(line) for line in (root / "resources.jsonl").read_text().splitlines()
+    ]
+    clocks = {}
+    actors = {}
+    full = {}
+    for run, ((mode, jobs, active), timing, cost) in enumerate(
+        zip(schedule(), times, costs, strict=True)
+    ):
+        ids = "+".join(map(str, jobs))
+        require(
+            (
+                int(timing["run"]),
+                timing["mode"],
+                timing["jobs"],
+                int(timing["resident"]),
+            )
+            == (run, mode, ids, active),
+            run,
+        )
+        path = root / f"{mode}-{ids}.json"
+        data = path.read_bytes()
+        require(sha256(data).hexdigest() == timing["digest"], path)
+        series = json.loads(data)
+        memory = cost["resources"]
+        require(
+            cost["run"] == run
+            and memory["preparations"] == memory["markets"] == len(jobs),
+            run,
+        )
+        require(memory["wearer_views"] == len(series) == 3 * len(jobs), run)
+        require(memory["prepared_bytes"] <= memory["reserved_prepared_bytes"], run)
+        require(
+            memory["shared_bytes"] + max(memory["request_bytes"])
+            <= memory["limit_bytes"],
+            run,
+        )
+        require(
+            not cost["complete"]["complete_market"]
+            and cost["complete"]["jobs"] == [r["summary"] for r in series],
+            run,
+        )
+        clocks.setdefault((mode, ids, active), []).append(
+            (
+                float(timing["wall_s"]),
+                float(timing["user_s"]) + float(timing["sys_s"]),
+                int(timing["rss_kib"]) / 1024,
+            )
+        )
+        for k, r in enumerate(series):
+            i, j = jobs[k // 3], k % 3
+            verify_row(r, i, j, mode, trace, caps)
+            if mode == "plate":
+                require(actors.setdefault((i, j), r) == r, (i, j, "changed result"))
+            else:
+                p = actors[i, j]
+                require(
+                    p["actor"] == r["actor"]
+                    and p["audit"] == r["audit"]
+                    and p["frozen"] == {**r["frozen"], "seed": SEEDS["plate"]},
+                    (i, j, "changed inputs"),
+                )
+                full[i, j] = r["control"]["ranking"]
+    for key, series in clocks.items():
+        wall, cpu, rss = zip(*series)
+        print(
+            *key,
+            "n",
+            len(wall),
+            f"wall {median(wall):.6f} [{min(wall):.6f},{max(wall):.6f}] cpu {median(cpu):.6f} peak_MiB {max(rss):.3f}",
+        )
+    for j in range(3):
+        counts = [actors[i, j]["summary"] for i in range(14)]
+        print(
+            NAMES[j],
+            "buy",
+            sum(not s["no_purchase"] for s in counts),
+            "refined",
+            sum(s["stage"] == "refined" for s in counts),
+            "unresolved",
+            sum(s["unresolved"] for s in counts),
+        )
+    require(len(actors) == 42 and len(full) == 9, "coverage")
+    diffs = []
+    decisions = hits = positive = total = best_agreements = 0
+    with out.open("w") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(
+            "job profile count predicted winner best_purchase rank_in_five gain_pct gain_se_pp best_outside_pct positive gain_mae_pp max_abs_pp regret_pp".split()
+        )
+        for i in CONTROLS:
+            plate, control = (clocks[m, str(i), 3][0][0] for m in SEEDS)
+            print(JOBS[i], f"speedup {control/plate:.3f}")
+            for j in range(3):
+                p = actors[i, j]
+                ranked = p[p["summary"]["stage"]]["ranking"]
+                predicted = p["summary"]["leader"]
+                ids = [r["index"] for r in p["frozen"]["predictions"]]
+                control_rows = full[i, j]
+                lookup = {r["index"]: r for r in control_rows}
+                actual = control_rows[0]["index"]
+                best = next(r for r in control_rows if r["index"])
+                position = (
+                    ids.index(best["index"]) + 1 if best["index"] in ids else None
+                )
+                outside = next(
+                    r for r in control_rows if r["index"] and r["index"] not in ids
+                )
+                for r in ranked:
+                    require(
+                        all(lookup[r["index"]][k] == r[k] for k in ["lots", "price"]),
+                        (i, j, "cart"),
+                    )
+                errors = [
+                    abs(r["gain_pct"] - lookup[r["index"]]["gain_pct"])
+                    for r in ranked
+                    if r["index"]
+                ]
+                diffs.extend(errors)
+                total += len(lookup)
+                decisions += predicted == actual
+                hits += position is not None
+                positive += actual != 0
+                best_agreements += best["index"] == next(
+                    r["index"] for r in ranked if r["index"]
+                )
+                writer.writerow(
+                    [
+                        i,
+                        NAMES[j],
+                        len(lookup),
+                        predicted,
+                        actual,
+                        best["index"],
+                        position,
+                        best["gain_pct"],
+                        best["se_pp"],
+                        outside["gain_pct"],
+                        sum(r["gain_pct"] > 0 for r in control_rows),
+                        mean(errors),
+                        max(errors),
+                        lookup[actual]["gain_pct"] - lookup[predicted]["gain_pct"],
+                    ]
+                )
+    print(
+        "full",
+        total,
+        "positive_winners",
+        positive,
+        "same_decision",
+        decisions,
+        "best_buy_in_five",
+        hits,
+        "same_best_buy",
+        best_agreements,
+    )
+    print("purchases", len(diffs), f"mae_pp {mean(diffs):.6f} max_pp {max(diffs):.6f}")
+
+
+if __name__ == "__main__":
+    check(Path(sys.argv[1]), Path(sys.argv[2]))
