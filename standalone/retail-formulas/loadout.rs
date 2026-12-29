@@ -63,8 +63,24 @@ pub fn tree_hash(id: u16, text: &str) -> Result<[u8; 16], Error> {
 /// revision. A zero identifier only permits the exact archived string.
 /// This checks neither talent path legality nor combat support.
 pub fn decode_pinned(id: u16, text: &str, reference: &str) -> Result<Loadout, PinError> {
+    decode_bound(id, text, reference, None)
+}
+
+/// Bound each selected node to the legal maximum at the actor's level.
+/// The boolean marks a grant and checks the serialized purchase flag.
+/// Unbound archive reads intentionally retain the original table maximum.
+pub(crate) type NodeLimit<'a> = &'a dyn Fn(u32, u8) -> Result<(u8, bool), Error>;
+
+pub(crate) fn decode_bound(
+    id: u16,
+    text: &str,
+    reference: &str,
+    limit: Option<NodeLimit<'_>>,
+) -> Result<Loadout, PinError> {
     if text == reference {
-        return decode(id, reference).map_err(PinError::Reference);
+        return header(id, reference)
+            .and_then(|h| parse_bound(h, false, limit))
+            .map_err(PinError::Reference);
     }
     let expected = tree_hash(id, reference).map_err(PinError::Reference)?;
     let candidate = header(id, text).map_err(PinError::Invalid)?;
@@ -74,7 +90,7 @@ pub fn decode_pinned(id: u16, text: &str, reference: &str) -> Result<Loadout, Pi
     if expected == [0; 16] {
         return Err(PinError::UnverifiedVariant);
     }
-    parse(candidate, false).map_err(PinError::Invalid)
+    parse_bound(candidate, false, limit).map_err(PinError::Invalid)
 }
 
 struct Header {
@@ -119,6 +135,14 @@ fn header(id: u16, text: &str) -> Result<Header, Error> {
 }
 
 fn parse(source: Header, legacy: bool) -> Result<Loadout, Error> {
+    parse_bound(source, legacy, None)
+}
+
+fn parse_bound(
+    source: Header,
+    legacy: bool,
+    limit: Option<NodeLimit<'_>>,
+) -> Result<Loadout, Error> {
     let Header {
         class, mut bits, ..
     } = source;
@@ -146,7 +170,21 @@ fn parse(source: Header, legacy: bool) -> Result<Loadout, Error> {
         };
         let mut index = 0;
         let mut rank = 1;
-        if bits.read(1)? != 0 {
+        let paid = bits.read(1)? != 0;
+        let max = if let Some(limit) = limit {
+            let (allowed, free) = limit(first.node, max)?;
+            if free == paid {
+                return Err(Error::Entry);
+            }
+            if allowed == 0 || allowed > max {
+                return Err(Error::Rank);
+            }
+            allowed
+        } else {
+            max
+        };
+        if paid {
+            // FULL uses the current node maximum before splitting a tiered node.
             rank = max;
             if bits.read(1)? != 0 {
                 rank = bits.read(6)? as u8;
@@ -154,7 +192,11 @@ fn parse(source: Header, legacy: bool) -> Result<Loadout, Error> {
                     return Err(Error::Rank);
                 }
             }
-            if bits.read(1)? != 0 {
+            let has_choice = bits.read(1)? != 0;
+            if limit.is_some() && has_choice != choice {
+                return Err(Error::Choice);
+            }
+            if has_choice {
                 if !choice {
                     return Err(Error::Choice);
                 }

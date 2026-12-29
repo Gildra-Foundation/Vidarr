@@ -1,0 +1,9 @@
+running 3 tests
+test fury::tree::tests::all_fury_entries_match_the_rank_table_and_visible_rules ... ok
+test fury::tree::tests::full_rank_uses_level_before_tier_expansion ... level=81 hero=61 spent=(31, 31, 10) apex=[(137004, 1)]
+level=90 hero=60 spent=(34, 34, 13) apex=[(137004, 1), (137003, 2), (137002, 1)]
+ok
+test fury::tree::tests::independent_exports_check_gates_grants_and_paths ... 450 cases, 240 accepted, 0 differences, {"branch": 2, "budget_1": 20, "budget_2": 20, "budget_3": 4, "choice": 15, "gate_1_23": 36, "gate_1_8": 4, "gate_2_20": 3, "gate_2_8": 10, "grant_flag": 14, "leaf": 171, "missing_grant": 6, "parent": 54, "partial_parent": 10, "partial_rank": 21, "rank": 6, "reference": 2, "remove": 40, "selector": 4, "thunder_clap": 4, "with": 4}
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 484 filtered out; finished in 0.29s

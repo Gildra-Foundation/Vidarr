@@ -1,0 +1,21 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,3,
+max_level,fury/tree.rs,level >= *min,90 >= *min,101,killed,3,"fury::tree::tests::full_rank_uses_level_before_tier_expansion,fury::tree::tests::independent_exports_check_gates_grants_and_paths"
+tier_start,fury/tree.rs,level >= *min,level > *min,101,killed,3,"fury::tree::tests::full_rank_uses_level_before_tier_expansion,fury::tree::tests::independent_exports_check_gates_grants_and_paths"
+class_cap,fury/tree.rs,(extra + 1) / 3,(extra + 2) / 3,101,killed,3,"fury::tree::tests::full_rank_uses_level_before_tier_expansion,fury::tree::tests::independent_exports_check_gates_grants_and_paths"
+hero_cap,fury/tree.rs,10 + extra / 3,11 + extra / 3,101,killed,3,"fury::tree::tests::full_rank_uses_level_before_tier_expansion,fury::tree::tests::independent_exports_check_gates_grants_and_paths"
+class,fury/tree.rs,class > limit.class,false,101,killed,3,fury::tree::tests::independent_exports_check_gates_grants_and_paths
+spec,fury/tree.rs,spec > limit.spec,false,101,killed,3,fury::tree::tests::independent_exports_check_gates_grants_and_paths
+hero,fury/tree.rs,hero_points > limit.hero,false,101,killed,3,fury::tree::tests::independent_exports_check_gates_grants_and_paths
+missing_grant,fury/tree.rs,RULES[i].free && ranks[i] == 0,false,101,killed,3,fury::tree::tests::independent_exports_check_gates_grants_and_paths
+free,fury/tree.rs,|| rule.free || trees[i],|| trees[i],101,killed,3,"fury::tree::tests::full_rank_uses_level_before_tier_expansion,fury::tree::tests::independent_exports_check_gates_grants_and_paths"
+prior_gate,fury/tree.rs,r.gate < rule.gate,r.gate <= rule.gate,101,killed,3,fury::tree::tests::independent_exports_check_gates_grants_and_paths
+paid_gate,fury/tree.rs,&& !r.free &&,&&,101,killed,3,fury::tree::tests::independent_exports_check_gates_grants_and_paths
+gate,fury/tree.rs,prior < rule.gate,prior <= rule.gate,101,killed,3,"fury::tree::tests::full_rank_uses_level_before_tier_expansion,fury::tree::tests::independent_exports_check_gates_grants_and_paths"
+all,fury/tree.rs,rule.parents.iter().any,rule.parents.iter().all,101,killed,3,"fury::tree::tests::full_rank_uses_level_before_tier_expansion,fury::tree::tests::independent_exports_check_gates_grants_and_paths"
+partial,fury/tree.rs,ranks[j] == RULES[j].cap(level),ranks[j] != 0,101,killed,3,fury::tree::tests::independent_exports_check_gates_grants_and_paths
+clap,fury/tree.rs,rule.need != 0,false,101,killed,3,fury::tree::tests::independent_exports_check_gates_grants_and_paths
+purchased,loadout.rs,if free == paid,if false,101,killed,3,fury::tree::tests::independent_exports_check_gates_grants_and_paths
+explicit,loadout.rs,rank >= max || choice,rank > max || choice,101,killed,3,fury::tree::tests::independent_exports_check_gates_grants_and_paths
+full,loadout.rs,rank = max;,rank = first.ranks;,101,killed,3,"fury::tree::tests::full_rank_uses_level_before_tier_expansion,fury::tree::tests::independent_exports_check_gates_grants_and_paths"
+restored,,,,0,clean,3,
