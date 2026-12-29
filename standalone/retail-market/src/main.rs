@@ -3,19 +3,20 @@
 use retail_formulas::{
     fury::{
         plate::{self, Market},
+        priority::Branch,
         profile::{Control, StaticProfile},
         rotation::hybrid::{Comparison, GearRow, SlayerTiming},
     },
     selection::requests,
 };
-use retail_market::{catalog::Catalog, dbc, intake, levels};
+use retail_market::{catalog::Catalog, dbc, intake, levels, prepared::Prepared, reservations};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
     collections::HashMap,
     env,
     fs::{self, File},
-    io::{BufWriter, Error, Result, Write},
+    io::{BufWriter, Error, Read, Result, Write},
     path::Path,
     sync::OnceLock,
     time::Instant,
@@ -87,52 +88,113 @@ fn details(m: &Market<'_>, rows: &[GearRow], seed: u64, groups: usize) -> Value 
     json!({"seed":seed,"groups":groups,"ranking":ranking})
 }
 
-struct Shared {
-    db: dbc::Tables,
-    levels: levels::Levels,
+struct Actor {
     actor: StaticProfile,
     profile_sha256: String,
+}
+impl Actor {
+    fn load(path: &str) -> Result<Self> {
+        const MAX: u64 = 64 * 1024;
+        let mut profile = String::new();
+        File::open(path)?
+            .take(MAX + 1)
+            .read_to_string(&mut profile)?;
+        if profile.len() as u64 > MAX {
+            return Err(Error::other("profile exceeds 64 KiB"));
+        }
+        let actor = Control::Elkardia.load_static(&profile).map_err(debug)?;
+        if !actor.excluded_omnium().is_empty() || actor.branch() != Branch::Thane {
+            return Err(Error::other("requires Mountain Thane without Omnium"));
+        }
+        Ok(Self {
+            profile_sha256: format!("{:x}", Sha256::digest(profile.as_bytes())),
+            actor,
+        })
+    }
+}
+
+type MarketKey<'a> = (&'a str, u32, u64);
+struct Shared<'a> {
+    db: dbc::Tables,
+    levels: levels::Levels,
+    markets: HashMap<MarketKey<'a>, OnceLock<std::result::Result<Prepared, String>>>,
     mode: Mode,
     seed: u64,
     groups: usize,
 }
 
-impl Shared {
-    fn run(&self, job: &Job<'_>, catalog: &Catalog, workers: usize, path: &Path) -> Result<Value> {
-        fs::create_dir(path)?;
-        let mut trace = if self.mode == Mode::Audit {
-            Some(BufWriter::new(File::create_new(path.join("lots.jsonl"))?))
-        } else {
-            None
-        };
+impl Shared<'_> {
+    fn traced(&self, job: &Job<'_>, catalog: &Catalog, path: &Path) -> Result<intake::Intake> {
+        let mut writer = BufWriter::new(File::create_new(path.join("lots.jsonl"))?);
         let mut status = Ok(());
-        let intake::Intake {
-            receipt,
-            audit,
-            slots,
-        } = intake::collect(
+        let input = intake::collect(
             catalog,
             job.realm,
             job.budget,
             &self.db,
             &self.levels,
             |a, mask, why, plain| {
-                if let Some(writer) = trace.as_mut() {
-                    if status.is_ok() {
-                        status = serde_json::to_writer(
-                            &mut *writer,
-                            &(a.id, a.item.id, a.buyout, a.quantity, mask, why, plain),
-                        )
-                        .map_err(Error::other)
-                        .and_then(|_| writeln!(writer));
-                    }
+                if status.is_ok() {
+                    status = serde_json::to_writer(
+                        &mut writer,
+                        &(a.id, a.item.id, a.buyout, a.quantity, mask, why, plain),
+                    )
+                    .map_err(Error::other)
+                    .and_then(|_| writeln!(writer));
                 }
             },
         )
         .map_err(Error::other)?;
         status?;
-        if let Some(mut f) = trace {
-            f.flush()?;
+        writer.flush()?;
+        Ok(input)
+    }
+
+    fn run(
+        &self,
+        job: &Job<'_>,
+        catalog: &Catalog,
+        input: &Actor,
+        workers: usize,
+        path: &Path,
+    ) -> Result<Value> {
+        fs::create_dir(path)?;
+        let actor = &input.actor;
+        let (offers, sums) = reservations::bounds(job.snapshot, job.realm).map_err(Error::other)?;
+        let check_offers = |audit: &intake::Audit| {
+            if audit.ordinary[0] + audit.ordinary[3] > offers {
+                return Err("more offers than reserved".to_string());
+            }
+            Ok(())
+        };
+        let traced;
+        let (receipt, audit, m) = if self.mode == Mode::Audit {
+            traced = self.traced(job, catalog, path)?;
+            check_offers(&traced.audit).map_err(Error::other)?;
+            let m = plate::streamed(actor, traced.slots, job.budget, workers);
+            (&traced.receipt, traced.audit, m)
+        } else {
+            // Share only the immutable offers. Build-specific totals, predictions
+            // and paired samples are private to each request.
+            let market = self.markets[&(job.snapshot, job.realm, job.budget)]
+                .get_or_init(|| {
+                    let market =
+                        Prepared::load(catalog, job.realm, job.budget, &self.db, &self.levels)?;
+                    check_offers(&market.audit())?;
+                    Ok(market)
+                })
+                .as_ref()
+                .map_err(|e| Error::other(e.clone()))?;
+            let m = if self.mode == Mode::Control {
+                market.exhaustive(actor, workers)
+            } else {
+                market.streamed(actor, workers)
+            };
+            (market.receipt(), market.audit(), m)
+        };
+        let m = m.map_err(debug)?;
+        if m.unique > sums {
+            return Err(Error::other("market exceeds reserved dimensions"));
         }
         save(
             path,
@@ -141,15 +203,9 @@ impl Shared {
                 "scope":"elkardia_plain_head_chest","complete_market":false,
                 "snapshot":job.snapshot,"realm":job.realm,"region":receipt.region,"budget":job.budget,
                 "digest":receipt.digest,"rows":receipt.rows,"slot_names":intake::SLOT_NAMES,"audit":audit,
-                "profile_sha256":self.profile_sha256
+                "profile_sha256":input.profile_sha256
             }),
         )?;
-        let m = if self.mode == Mode::Control {
-            plate::exhaustive(&self.actor, slots, job.budget, workers)
-        } else {
-            plate::streamed(&self.actor, slots, job.budget, workers)
-        }
-        .map_err(debug)?;
         let screen = m.screen().map_err(debug)?;
         let predictions = screen
             .predictions()
@@ -159,7 +215,7 @@ impl Shared {
             })
             .collect::<Vec<_>>();
         let config = Comparison {
-            branch: self.actor.branch(),
+            branch: actor.branch(),
             timing: SlayerTiming::M70,
             duration_us: 120_000_000,
             seed: self.seed,
@@ -227,7 +283,7 @@ fn main() -> Result<()> {
     let [mode, data, fixtures, profile, workers, resident, seed, groups, out, jobs @ ..] =
         args.as_slice()
     else {
-        return Err(Error::other("audit|plate|control DATA FIXTURES PROFILE WORKERS RESIDENT SEED GROUPS OUT SNAPSHOT/REALM/COPPER ..."));
+        return Err(Error::other("audit|plate|control DATA FIXTURES PROFILE WORKERS RESIDENT SEED GROUPS OUT [--memory-mib N] [--also PROFILE]... SNAPSHOT/REALM/COPPER ..."));
     };
     let mode = match mode.as_str() {
         "audit" => Mode::Audit,
@@ -239,27 +295,62 @@ fn main() -> Result<()> {
     let resident = number(resident)?;
     let seed = number(seed)?;
     let groups = number(groups)?;
-    if jobs.is_empty() || workers == 0 || resident == 0 || groups < 2 || groups > usize::MAX / 4 {
+    // Reserve all disjoint sample blocks before starting a possibly long
+    // request. Plate confirmation can consume four more groups per group.
+    let max_groups = u32::MAX as usize / if mode == Mode::Plate { 5 } else { 1 };
+    if jobs.is_empty() || workers == 0 || resident == 0 || groups < 2 || groups > max_groups {
         return Err(Error::other(
             "invalid jobs, workers, resident limit or groups",
         ));
     }
-    let jobs = jobs
+    let mut profiles = vec![profile];
+    let mut mib = None;
+    let mut pending = jobs;
+    while pending.first().is_some_and(|s| s.starts_with("--")) {
+        let [flag, value, rest @ ..] = pending else {
+            return Err(Error::other("missing option value"));
+        };
+        match flag.as_str() {
+            "--also" => profiles.push(value),
+            "--memory-mib" if mib.is_none() => mib = Some(number::<usize>(value)?),
+            _ => return Err(Error::other("unknown or repeated option")),
+        }
+        pending = rest;
+    }
+    let limit = mib
+        .unwrap_or(256)
+        .checked_mul(1024 * 1024)
+        .ok_or_else(|| Error::other("memory size overflow"))?;
+    let count = profiles.len();
+    let jobs = pending
         .iter()
         .map(|s| Job::parse(s))
         .collect::<Result<Vec<_>>>()?;
+    let n = jobs
+        .len()
+        .checked_mul(count)
+        .filter(|&n| n <= limit / (16 * 1024) && n > 0)
+        .ok_or_else(|| Error::other("empty or oversized queue"))?;
+    let keys: Vec<_> = jobs
+        .iter()
+        .flat_map(|j| std::iter::repeat_n((j.snapshot, j.realm, j.budget), count))
+        .collect();
+    let plan = reservations::Plan::new(&keys, count, mode == Mode::Control, workers, limit)
+        .map_err(Error::other)?;
+    let memory = plan.memory();
     let data = Path::new(data);
     let out = Path::new(out);
-    let profile = fs::read_to_string(profile)?;
-    let actor = Control::Elkardia.load_static(&profile).map_err(debug)?;
-    if !actor.excluded_omnium().is_empty() {
-        return Err(Error::other("unverified Omnium"));
-    }
+    let actors = profiles
+        .iter()
+        .map(|s| Actor::load(s))
+        .collect::<Result<Vec<_>>>()?;
     let shared = Shared {
         db: dbc::load(data).map_err(Error::other)?,
         levels: levels::load(data).map_err(Error::other)?,
-        profile_sha256: format!("{:x}", Sha256::digest(profile.as_bytes())),
-        actor,
+        markets: jobs
+            .iter()
+            .map(|j| ((j.snapshot, j.realm, j.budget), OnceLock::new()))
+            .collect(),
         mode,
         seed,
         groups,
@@ -269,28 +360,59 @@ fn main() -> Result<()> {
         .map(|job| (job.snapshot, OnceLock::new()))
         .collect();
     fs::create_dir(out)?;
-    let mut results = Vec::new();
-    requests::ordered(
-        jobs.len(),
+    let mut results = Vec::with_capacity(n);
+    let mut grants = Vec::with_capacity(n);
+    requests::bounded(
+        memory,
         workers,
         resident,
         |i, share| {
             let start = Instant::now();
-            let job = &jobs[i];
+            let job = &jobs[i / count];
             let catalog = catalogs[job.snapshot]
                 .get_or_init(|| Catalog::load(Path::new(fixtures), job.snapshot))
                 .as_ref()
                 .map_err(|e| Error::other(e.clone()))?;
-            let result = shared.run(job, catalog, share, &out.join(i.to_string()))?;
+            let result = shared.run(
+                job,
+                catalog,
+                &actors[i % count],
+                share,
+                &out.join(i.to_string()),
+            )?;
             eprintln!(
                 "job {i} workers {share} elapsed_ms {:.3}",
                 start.elapsed().as_secs_f64() * 1000.
             );
-            Ok::<_, Error>(result)
+            Ok::<_, Error>((share, result))
         },
-        |_, result| results.push(result),
+        |_, (share, result)| {
+            grants.push(share);
+            results.push(result);
+        },
     )
     .map_err(debug)?;
+    let mut preparations = 0;
+    let mut retained = 0;
+    for cell in shared.markets.values() {
+        if let Some(Ok(prepared)) = cell.get() {
+            preparations += 1;
+            retained += prepared.retained_bytes();
+        }
+    }
+    if retained > plan.prepared_bytes() || (mode != Mode::Audit && preparations != plan.markets()) {
+        return Err(Error::other("prepared market reservation mismatch"));
+    }
+    save(
+        out,
+        "resources.json",
+        &json!({
+            "profiles":count, "markets":plan.markets(), "captures":plan.captures(),
+            "preparations":preparations, "prepared_bytes":retained,
+            "reserved_prepared_bytes":plan.prepared_bytes(), "shared_bytes":memory.shared_bytes,
+            "request_bytes":memory.request_bytes, "limit_bytes":memory.limit_bytes, "workers":grants
+        }),
+    )?;
     save(
         out,
         "complete.json",

@@ -1,0 +1,13 @@
+running 3 tests
+test invalid_requests_cannot_publish_or_overwrite_a_batch ... ok
+test parallel_and_serial_rankings_match_including_the_independent_refinement ... ok
+test trace_only_mode_and_exhaustive_control_agree_on_the_frozen_screen ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.98s
+running 5 tests
+test audit_records_all_lots_without_populating_a_shared_market ... ok
+test exact_repeated_key_is_shared_but_other_budgets_realms_and_captures_are_distinct ... ok
+test invalid_options_profiles_and_late_overcommit_fail_before_output ... ok
+test memory_changes_parallelism_without_changing_the_four_build_results ... limit_mib=128 grants=[8, 8, 8, 8] shared_bytes=70339200
+limit_mib=256 grants=[2, 2, 2, 2] shared_bytes=70339200
+test reserve_confirmation_stream_before_opening_any_profile ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.54s
