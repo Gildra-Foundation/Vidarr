@@ -65,6 +65,9 @@ impl Fury {
         let racial = RacialAction::for_race(race);
         let boosted = match racial {
             RacialAction::None => return Ok(normal),
+            RacialAction::Fireblood | RacialAction::AncestralCall => {
+                return Err(Error::Entry.into())
+            }
             RacialAction::Berserking => {
                 if self.entry(112281).is_none() {
                     return Ok(normal);

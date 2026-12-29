@@ -53,6 +53,8 @@ enum Racial {
     Goblin = 9,
     BloodElf = 10,
     Draenei = 11,
+    DarkIronDwarf = 12,
+    MagharOrc = 14,
     DracthyrHorde = 16,
     DracthyrAlliance = 17,
     Worgen = 22,
@@ -79,6 +81,8 @@ impl Fury {
             "goblin" => Racial::Goblin,
             "blood_elf" => Racial::BloodElf,
             "draenei" => Racial::Draenei,
+            "dark_iron_dwarf" => Racial::DarkIronDwarf,
+            "maghar_orc" => Racial::MagharOrc,
             "dracthyr_horde" => Racial::DracthyrHorde,
             "dracthyr_alliance" => Racial::DracthyrAlliance,
             "worgen" => Racial::Worgen,
@@ -112,6 +116,8 @@ impl Fury {
             | Racial::Highmountain
             | Racial::PandarenAlliance
             | Racial::PandarenHorde
+            | Racial::DarkIronDwarf
+            | Racial::MagharOrc
             | Racial::Draenei
             | Racial::DracthyrAlliance
             | Racial::DracthyrHorde
@@ -139,6 +145,17 @@ impl Fury {
         items: &[ItemStats],
         full_plate: bool,
         stacks: u8,
+    ) -> Result<(Precombat, f64), Error> {
+        self.precombat_effect(race, items, full_plate, stacks, 0)
+    }
+
+    pub(super) fn project_stats(
+        &self,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        stacks: u8,
+        slot: usize,
     ) -> Result<(Precombat, f64), Error> {
         let racial = self.racial(race)?;
         let base = Attributes::base_at(72, racial as u8, self.level())?;
@@ -180,6 +197,9 @@ impl Fury {
             for (v, extra) in totals.ratings.iter_mut().zip(item.ratings) {
                 *v += extra;
             }
+        }
+        if slot != 0 {
+            self.add_racial_stats(race, slot, &mut totals)?;
         }
         // M70 20598#1 (11597), player.cpp:5822–5887. The Human Spirit
         // multiplies each summed rating before rounding and diminishing returns.

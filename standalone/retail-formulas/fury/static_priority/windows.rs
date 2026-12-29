@@ -192,7 +192,7 @@ fn a_failed_window_never_becomes_an_unbuffed_score() {
         });
         assert!(matches!(result, Err(Failure::Formula(Error::Overflow))));
     }
-    for race in ["troll ", "zandalari_troll", "maghar_orc"] {
+    for race in ["troll ", "zandalari_troll", "vulpera"] {
         assert!(f.static_priority(race, &[], true, HANDS).is_err());
         assert!(f.enrage_priority(race, &[], true, HANDS).is_err());
     }

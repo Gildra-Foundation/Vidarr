@@ -13,6 +13,8 @@ pub(super) enum RacialAction {
     None,
     BloodFury,
     Berserking,
+    Fireblood,
+    AncestralCall,
 }
 
 impl RacialAction {
@@ -21,14 +23,25 @@ impl RacialAction {
         match race {
             "orc" => Self::BloodFury,
             "troll" => Self::Berserking,
+            "dark_iron_dwarf" => Self::Fireblood,
+            "maghar_orc" => Self::AncestralCall,
             _ => Self::None,
+        }
+    }
+
+    pub(super) fn outcomes(self) -> usize {
+        match self {
+            Self::None => 0,
+            Self::AncestralCall => 2,
+            _ => 1,
         }
     }
 
     pub(super) fn duration_ms(self) -> u64 {
         match self {
             Self::None => 0,
-            Self::BloodFury => 15_000,
+            Self::BloodFury | Self::AncestralCall => 15_000,
+            Self::Fireblood => 8_000,
             Self::Berserking => 12_000,
         }
     }
@@ -36,17 +49,55 @@ impl RacialAction {
     pub(super) fn cooldown_ms(self) -> u64 {
         match self {
             Self::None => 0,
-            Self::BloodFury => 120_000,
+            Self::BloodFury | Self::AncestralCall | Self::Fireblood => 120_000,
             Self::Berserking => 180_000,
         }
     }
 }
 
+fn fireblood(scale: f64) -> f64 {
+    (3. * 0.643087 * scale + 0.001).trunc()
+}
+
 impl Fury {
+    /// 265221 grants three stacks of 265226#1. Only the aggregate is
+    /// truncated. 274738 grants one rounded-down rating bonus before DR.
+    pub(super) fn add_racial_stats(
+        &self,
+        race: &str,
+        slot: usize,
+        totals: &mut ItemStats,
+    ) -> Result<(), Error> {
+        let action = RacialAction::for_race(race);
+        if !(1..=action.outcomes()).contains(&slot) {
+            return Err(Error::Entry);
+        }
+        let scale = crate::market_set::item_scale(usize::from(self.level()))?;
+        match action {
+            RacialAction::Fireblood => {
+                totals.strength += fireblood(scale);
+            }
+            RacialAction::AncestralCall => {
+                // In the stat-only domain there are no other temporary
+                // ratings or multipliers for Mag'har. Percentage buffs
+                // do not reorder the ratings. Exclude ambiguous cutoffs.
+                let rating = totals.ratings.map(f64::round);
+                let mut rank = [0, 1, 2, 3];
+                rank.sort_by(|&a, &b| rating[b].total_cmp(&rating[a]));
+                if rating[rank[1]] == rating[rank[2]] {
+                    return Err(Error::Stats);
+                }
+                totals.ratings[rank[slot - 1]] += (1.716 * scale + 0.001).trunc();
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
     /// Internal projection for attack formulas only. At one AP per strength
     /// the pre-multiplier operand also carries flat AP. Never expose it as a
     /// character sheet or feed it back into a strength multiplier. The second
-    /// value stays the original, unrounded strength for subsequent stacks.
+    /// value includes strength grants and excludes flat AP.
     pub(super) fn precombat_window(
         &self,
         race: &str,
@@ -55,8 +106,19 @@ impl Fury {
         stacks: u8,
         active: bool,
     ) -> Result<(Precombat, f64), Error> {
-        let (mut stats, raw) = self.precombat_with_berserk(race, items, full_plate, stacks)?;
-        if active {
+        self.precombat_effect(race, items, full_plate, stacks, usize::from(active))
+    }
+
+    pub(super) fn precombat_effect(
+        &self,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        stacks: u8,
+        slot: usize,
+    ) -> Result<(Precombat, f64), Error> {
+        let (mut stats, raw) = self.project_stats(race, items, full_plate, stacks, slot)?;
+        if slot != 0 {
             match RacialAction::for_race(race) {
                 RacialAction::None => return Err(Error::Entry),
                 RacialAction::BloodFury => {
@@ -67,6 +129,7 @@ impl Fury {
                     stats.attack_power = (stats.strength * self.power_factor()).floor();
                 }
                 RacialAction::Berserking => stats.attack_haste /= TROLL_HASTE,
+                RacialAction::Fireblood | RacialAction::AncestralCall => {}
             }
         }
         Ok((stats, raw))
@@ -74,15 +137,19 @@ impl Fury {
 }
 
 #[cfg(test)]
+mod grants;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn only_the_two_list_actions_have_windows() {
+    fn only_supported_list_actions_have_windows() {
         for (race, duration, cooldown) in [
             ("orc", 15_000, 120_000),
             ("troll", 12_000, 180_000),
-            ("maghar_orc", 0, 0),
+            ("dark_iron_dwarf", 8_000, 120_000),
+            ("maghar_orc", 15_000, 120_000),
             ("zandalari_troll", 0, 0),
             ("human", 0, 0),
         ] {

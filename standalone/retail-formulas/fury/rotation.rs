@@ -1789,7 +1789,10 @@ impl Fury {
         let racial = super::racial::RacialAction::for_race(race);
         let variable = mode != TableMode::Fixed;
         let boosted = mode == TableMode::BloodFury;
-        if (boosted && racial != super::racial::RacialAction::BloodFury)
+        if matches!(
+            racial,
+            super::racial::RacialAction::Fireblood | super::racial::RacialAction::AncestralCall
+        ) || (boosted && racial != super::racial::RacialAction::BloodFury)
             || (!variable && racial != super::racial::RacialAction::None)
         {
             return Err(Error::Entry.into());

@@ -1,0 +1,11 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,5,
+one_stack,fury/racial.rs,3. * 0.643087,1. * 0.643087,101,killed,5,"fury::racial::grants::aggregate_before_truncating_the_three_stacks,fury::racial::grants::scaled_grants_equal_matching_gear_before_rounding_and_multipliers"
+truncate_each,fury/racial.rs,(3. * 0.643087 * scale + 0.001).trunc(),3. * (0.643087 * scale + 0.001).trunc(),101,killed,5,fury::racial::grants::aggregate_before_truncating_the_three_stacks
+rounded_rating,fury/racial.rs,(1.716 * scale + 0.001).trunc(),(1.716 * scale + 0.001).round(),101,killed,5,fury::racial::grants::scaled_grants_equal_matching_gear_before_rounding_and_multipliers
+pick_low,fury/racial.rs,rating[b].total_cmp(&rating[a]),rating[a].total_cmp(&rating[b]),101,killed,5,"fury::racial::grants::rank_rounded_totals_and_reject_an_ambiguous_second_rating,fury::racial::grants::scaled_grants_equal_matching_gear_before_rounding_and_multipliers"
+always_top,fury/racial.rs,rank[slot - 1],rank[0],101,killed,5,"fury::racial::grants::rank_rounded_totals_and_reject_an_ambiguous_second_rating,fury::racial::grants::scaled_grants_equal_matching_gear_before_rounding_and_multipliers"
+raw_cutoff,fury/racial.rs,totals.ratings.map(f64::round),totals.ratings,101,killed,5,fury::racial::grants::rank_rounded_totals_and_reject_an_ambiguous_second_rating
+allow_ties,fury/racial.rs,rating[rank[1]] == rating[rank[2]],false,101,killed,5,fury::racial::grants::rank_rounded_totals_and_reject_an_ambiguous_second_rating
+short_window,fury/racial.rs,Self::Fireblood => 8_000,Self::Fireblood => 7_000,101,killed,5,fury::racial::tests::only_supported_list_actions_have_windows
+restored,,,,0,clean,5,
