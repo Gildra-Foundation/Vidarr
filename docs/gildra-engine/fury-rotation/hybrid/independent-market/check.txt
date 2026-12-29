@@ -1,0 +1,7 @@
+Release 749 formula tests, 78 market tests, 1 separate census
+independent-profile 20 caught
+market-identities 15 caught
+independent-bounds 16 caught
+independent-gear 14 caught
+independent-market 12 caught
+Rust mutants 77

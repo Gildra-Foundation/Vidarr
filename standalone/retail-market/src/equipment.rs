@@ -61,16 +61,22 @@ impl Key {
 
 pub struct Request {
     input: ProfileInput,
+    independent: bool,
     wearer: Wearer,
     keys: BTreeMap<&'static str, Key>,
 }
 
 impl Request {
     pub fn parse(source: &str, exclude_omnium: bool) -> Result<Self, String> {
-        let control = Control::identify(source).ok_or("unknown or ambiguous profile")?;
-        let input = control
-            .prepare_profile(source)
-            .map_err(|why| format!("{why:?}"))?;
+        // A named control may retain verified export rows. An independent
+        // profile must authenticate every nonempty slot against an archive.
+        // Never retry a rejected control as a new profile.
+        let control = Control::identify(source);
+        let input = match control {
+            Some(control) => control.prepare_profile(source),
+            None => ProfileInput::parse_independent(source),
+        }
+        .map_err(|why| format!("{why:?}"))?;
         if !input.excluded_omnium().is_empty() && !exclude_omnium {
             return Err(
                 "unsupported Omnium effects, use --exclude-omnium for a stat-only comparison"
@@ -88,6 +94,7 @@ impl Request {
         }
         Ok(Self {
             input,
+            independent: control.is_none(),
             wearer,
             keys,
         })
@@ -112,6 +119,10 @@ pub struct Source {
 }
 
 impl Source {
+    pub fn slot(&self) -> &'static str {
+        self.slot
+    }
+
     fn piece(&self) -> Piece {
         Piece {
             stats: self.plain.stats,
@@ -126,6 +137,7 @@ impl Source {
 }
 
 pub struct Resolved {
+    pub independent: bool,
     pub actor: StaticProfile,
     pub sources: Vec<Source>,
 }
@@ -249,6 +261,7 @@ pub fn resolve_all(
                 return Err("equipped wearer changed".into());
             }
             Ok(Resolved {
+                independent: request.independent,
                 actor,
                 sources: by_slot.into_values().collect(),
             })

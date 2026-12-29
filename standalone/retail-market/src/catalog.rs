@@ -769,6 +769,9 @@ mod identities {
 
     #[test]
     fn each_identity_is_unique_and_round_trips() {
+        for (name, id, _) in RACES {
+            assert_eq!(retail_formulas::fury::profile::race_id(name), Some(id));
+        }
         let mut pairs = BTreeSet::new();
         for (i, w) in Wearer::SUPPORTED.into_iter().enumerate() {
             assert_eq!(i, w.index());

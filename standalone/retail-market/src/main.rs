@@ -93,6 +93,7 @@ fn details(m: &Market<'_>, rows: &[GearRow], seed: u64, groups: usize) -> Value 
 }
 
 struct Actor {
+    independent: bool,
     actor: StaticProfile,
     wearer: Wearer,
     profile_sha256: String,
@@ -100,7 +101,7 @@ struct Actor {
 }
 impl Actor {
     fn scope(&self) -> &'static str {
-        if self.wearer == Wearer::BloodElf81 {
+        if !self.independent && self.wearer == Wearer::BloodElf81 {
             "elkardia_plain_head_chest"
         } else {
             "fury_plain_head_chest"
@@ -237,6 +238,15 @@ impl Shared<'_> {
             "equipped_stats":candidate.items.iter().map(|s|[s.strength,s.armor,s.bonus_armor,s.ratings[0],s.ratings[1],s.ratings[2],s.ratings[3]]).collect::<Vec<_>>(),
             "weapon_dps":candidate.weapons.map(|w|w.dps)
         });
+        if input.independent {
+            metadata["independent_profile"] = json!(true);
+            metadata["full_plate"] = json!(candidate.full_plate);
+            metadata["weapons"] = json!(candidate.weapons.map(|w| [w.min, w.max, w.speed, w.dps]));
+            metadata["empty_slots"] = json!(intake::SLOT_NAMES
+                .into_iter()
+                .filter(|s| { !input.sources.iter().any(|source| source.slot() == *s) })
+                .collect::<Vec<_>>());
+        }
         if !input.sources.is_empty() {
             metadata["owned_variants"] = json!(input.sources);
             metadata["consumes_market_stock"] = json!(false);
@@ -684,6 +694,7 @@ fn main() -> Result<()> {
         .zip(hashes)
         .enumerate()
         .map(|(i, (r, profile_sha256))| Actor {
+            independent: r.independent,
             actor: r.actor,
             wearer: wearers[i],
             profile_sha256,
@@ -803,7 +814,7 @@ fn main() -> Result<()> {
             "verification_batches":verification_batches, "refinement_batches":refinement_batches, "workers":grants, "refinement_workers":refinement_workers
         }),
     )?;
-    let scope = if actors.iter().all(|a| a.wearer == Wearer::BloodElf81) {
+    let scope = if actors.iter().all(|a| a.scope() == actors[0].scope()) {
         actors[0].scope()
     } else {
         "fury_plain_head_chest"
