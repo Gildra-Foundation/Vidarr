@@ -1,0 +1,14 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,6,
+wrong_horizon,fury/static_priority.rs,as f64 / 120_000.,as f64 / 150_000.,101,killed,6,"fury::static_priority::windows::berserking_uses_recklessness_and_rebuilds_the_timer_law,fury::static_priority::windows::flat_ap_matches_two_independent_strength_controls"
+no_orc,fury/static_priority.rs,"score(&active, &direct, &hits, thorim)?",normal,101,killed,6,"fury::static_priority::windows::a_failed_window_never_becomes_an_unbuffed_score,fury::static_priority::windows::blood_fury_follows_stack_strength_and_precedes_the_ap_multiplier,fury::static_priority::windows::flat_ap_matches_two_independent_strength_controls"
+base_spells,fury/static_priority.rs,"score(&active, &direct, &hits, thorim)?","score(&active, &strikes, &hits, thorim)?",101,killed,6,fury::static_priority::windows::flat_ap_matches_two_independent_strength_controls
+base_white,fury/static_priority.rs,"score(&active, &direct, &hits, thorim)?","score(&stats, &direct, &hits, thorim)?",101,killed,6,"fury::static_priority::windows::blood_fury_follows_stack_strength_and_precedes_the_ap_multiplier,fury::static_priority::windows::flat_ap_matches_two_independent_strength_controls"
+base_hits,fury/static_priority.rs,"score(&active, &direct, &hits, thorim)?","score(&active, &direct, &rampage, thorim)?",101,killed,6,"fury::static_priority::windows::blood_fury_follows_stack_strength_and_precedes_the_ap_multiplier,fury::static_priority::windows::flat_ap_matches_two_independent_strength_controls"
+skip_stack,fury/static_priority.rs,if self.entry(137004).is_some(),if false,101,killed,6,fury::static_priority::windows::blood_fury_follows_stack_strength_and_precedes_the_ap_multiplier
+early_stack,fury/static_priority.rs,hits.damage[1..].copy_from_slice(&later.damage[1..]);,hits.damage = later.damage;,101,killed,6,fury::static_priority::windows::blood_fury_follows_stack_strength_and_precedes_the_ap_multiplier
+no_reck_gate,fury/static_priority.rs,if self.entry(112281).is_none(),if false,101,killed,6,fury::static_priority::windows::berserking_uses_recklessness_and_rebuilds_the_timer_law
+no_troll,fury/static_priority.rs,"score(&fast, &strikes, &rampage, thorim)?","score(&stats, &strikes, &rampage, thorim)?",101,killed,6,"fury::static_priority::windows::berserking_uses_recklessness_and_rebuilds_the_timer_law,fury::static_priority::windows::the_half_millisecond_boundary_uses_sequential_division"
+ignore_error,fury/static_priority.rs,"score(&fast, &strikes, &rampage, thorim)?","score(&fast, &strikes, &rampage, thorim).unwrap_or(normal)",101,killed,6,fury::static_priority::windows::a_failed_window_never_becomes_an_unbuffed_score
+stale_clock,fury/static_priority/enrage.rs,if cycle == prior,if true,101,killed,6,fury::static_priority::windows::berserking_uses_recklessness_and_rebuilds_the_timer_law
+restored,,,,0,clean,6,

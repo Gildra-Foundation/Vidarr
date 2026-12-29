@@ -1,7 +1,7 @@
 //! Periodic Enrage timer distribution for the BT / free / free screening policy.
 use super::*;
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 struct EnrageCycle {
     gcd_us: [u64; 2],
     bt_chance: f64,
@@ -15,7 +15,7 @@ struct EnrageCycle {
     net_cost: f64,
 }
 
-#[derive(Default, Debug)]
+#[derive(Default, Debug, Clone, Copy)]
 struct EnrageExposure {
     // At cast start. Bloodthirst deals damage before its own Enrage roll.
     active: [f64; 3],
@@ -121,8 +121,8 @@ impl Fury {
     /// Pre-armor screening score only. Compared with static_priority this
     /// allows Enrage to expire and feeds white rage back into Rampage usage.
     /// The two free slots use the same marginal spend probability, independent
-    /// of the current timer. No resource cap, charge limits, opener, temporary
-    /// cooldowns, other attacks, bleeds or item effects. Recheck finalists.
+    /// of the current timer. Includes racial exposures. No resource cap, charge
+    /// limits, opener, other attacks, bleeds or item effects. Recheck finalists.
     pub fn enrage_priority(
         &self,
         race: &str,
@@ -130,79 +130,72 @@ impl Fury {
         full_plate: bool,
         weapons: [&Weapon; 2],
     ) -> Result<f64, Failure> {
-        if [112261, 112265, 112277]
-            .iter()
-            .any(|&id| self.entry(id).is_none())
-        {
-            return Err(Error::Entry.into());
-        }
-        let (stats, raw) = self.precombat_with_berserk(race, items, full_plate, 0)?;
-        let critical = self.racial_critical(race)?;
-        let dps = weapons.map(|w| w.dps);
-        let strikes = self.strike_terms(race, &stats, dps)?;
-        let rampage = self.rampage(
-            &stats,
-            dps,
-            critical,
-            RampageState {
-                strength_before_floor: Some(raw),
-                ..Default::default()
+        // A flat AP increase affects rewards only. Reuse an identical fixed
+        // point within this candidate. Re-solve when either hand or GCD changes.
+        let mut previous = None;
+        self.window_priority(
+            race,
+            items,
+            full_plate,
+            weapons,
+            |stats, strikes, rampage, thorim| {
+                let haste = self.haste_rules()?;
+                let mut gcd_us = [0; 2];
+                let mut white_rage = [0.; 2];
+                let mut white_dps = [0.; 2];
+                for (i, enraged) in [false, true].into_iter().enumerate() {
+                    let active = Active {
+                        enraged,
+                        berserker_stance: self.entry(112182).is_some(),
+                        ..Default::default()
+                    };
+                    let white = self.auto_attacks(race, stats, weapons, active)?;
+                    white_rage[i] = white.rage_per_second();
+                    white_dps[i] = white.dps();
+                    let speed = haste.speed(stats, active, Default::default())?;
+                    gcd_us[i] =
+                        (strikes.gcd_ms as f64 * speed.attack_haste).max(750.) as u64 * 1000;
+                }
+                let rage = self.rage_rules(false)?;
+                let cycle = EnrageCycle {
+                    gcd_us,
+                    bt_chance: strikes.enrage,
+                    bt_crit: strikes.bt_crit,
+                    extension_us: strikes.extension_us,
+                    bt_duration_us: strikes.duration_us,
+                    rampage_duration_us: rampage.enrage_ms * 1000,
+                    white_rage,
+                    bt_rage: rage.strike(Strike::Bloodthirst)?.points(),
+                    rb_rage: rage.strike(Strike::RagingBlow)?.points(),
+                    net_cost: rampage.cost - rampage.refund_chance * rampage.refund,
+                };
+                let (exposure, q) = match previous {
+                    Some((prior, solution)) if cycle == prior => solution,
+                    _ => {
+                        let solution = cycle.solve()?;
+                        previous = Some((cycle, solution));
+                        solution
+                    }
+                };
+                let [down, up] = exposure.seconds;
+                let [blood, first, second] = exposure.active;
+                let mix = |[a, b]: [f64; 2], p: f64| (1. - p) * a + p * b;
+                let bt = mix(strikes.bt_hit, blood)
+                    * (1. + strikes.bt_crit * (strikes.bt_critical_factor - 1.));
+                let rb = thorim * (mix(strikes.rb_mean, first) + mix(strikes.rb_mean, second));
+                // Every Rampage hit already includes Enrage and its critical mean.
+                let damage = down * white_dps[0]
+                    + up * white_dps[1]
+                    + bt
+                    + (1. - q) * rb
+                    + 2. * q * rampage.expected_damage();
+                let score = damage / (down + up);
+                if !score.is_finite() || score <= 0. {
+                    return Err(Error::Stats.into());
+                }
+                Ok(score)
             },
-        )?;
-        // Thorim's physical multiplier is independent of the Enrage state.
-        let thorim = if self.entry(118834).is_some() {
-            self.lightning_strikes(&stats, dps, critical, ThunderState::default())?
-                .raging_blow_multiplier
-        } else {
-            1.
-        };
-        let haste = self.haste_rules()?;
-        let mut gcd_us = [0; 2];
-        let mut white_rage = [0.; 2];
-        let mut white_dps = [0.; 2];
-        for (i, enraged) in [false, true].into_iter().enumerate() {
-            let active = Active {
-                enraged,
-                berserker_stance: self.entry(112182).is_some(),
-                ..Default::default()
-            };
-            let white = self.auto_attacks(race, &stats, weapons, active)?;
-            white_rage[i] = white.rage_per_second();
-            white_dps[i] = white.dps();
-            let speed = haste.speed(&stats, active, Default::default())?;
-            gcd_us[i] = (strikes.gcd_ms as f64 * speed.attack_haste).max(750.) as u64 * 1000;
-        }
-        let rage = self.rage_rules(false)?;
-        let (exposure, q) = EnrageCycle {
-            gcd_us,
-            bt_chance: strikes.enrage,
-            bt_crit: strikes.bt_crit,
-            extension_us: strikes.extension_us,
-            bt_duration_us: strikes.duration_us,
-            rampage_duration_us: rampage.enrage_ms * 1000,
-            white_rage,
-            bt_rage: rage.strike(Strike::Bloodthirst)?.points(),
-            rb_rage: rage.strike(Strike::RagingBlow)?.points(),
-            net_cost: rampage.cost - rampage.refund_chance * rampage.refund,
-        }
-        .solve()?;
-        let [down, up] = exposure.seconds;
-        let [blood, first, second] = exposure.active;
-        let mix = |[a, b]: [f64; 2], p: f64| (1. - p) * a + p * b;
-        let bt =
-            mix(strikes.bt_hit, blood) * (1. + strikes.bt_crit * (strikes.bt_critical_factor - 1.));
-        let rb = thorim * (mix(strikes.rb_mean, first) + mix(strikes.rb_mean, second));
-        // Every Rampage hit already includes Enrage and its critical mean.
-        let damage = down * white_dps[0]
-            + up * white_dps[1]
-            + bt
-            + (1. - q) * rb
-            + 2. * q * rampage.expected_damage();
-        let score = damage / (down + up);
-        if !score.is_finite() || score <= 0. {
-            return Err(Error::Stats.into());
-        }
-        Ok(score)
+        )
     }
 }
 

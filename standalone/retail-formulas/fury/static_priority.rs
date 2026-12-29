@@ -1,9 +1,13 @@
 //! Deterministic ordering for static gear at a fixed build and target.
-//! A single Enrage snapshot and a continuous rage balance avoid constructing
-//! any rotation tables or sampling group outcomes.
+//! Both estimators weight known racial windows without sampling trajectories.
 use super::{
-    analytical::Failure, auto_attacks::Active, equipped::ItemStats, rampage::RampageState,
-    thunder::ThunderState, Fury, Strike,
+    analytical::{Failure, StrikeTerms},
+    auto_attacks::Active,
+    equipped::{ItemStats, Precombat},
+    racial::RacialAction,
+    rampage::{Rampage, RampageState},
+    thunder::ThunderState,
+    Fury, Strike,
 };
 use crate::{stock::Weapon, Error};
 
@@ -19,17 +23,17 @@ fn rates(gcds: f64, white: f64, blood: f64, blow: f64, cost: f64) -> [f64; 3] {
 }
 
 impl Fury {
-    /// Higher scores get earlier consideration. This is a pre-armor ordering
-    /// heuristic, never a DPS prediction, a pruning bound or a legality check.
-    /// Assumes Enrage and sufficient Blow charges. Keeps the expected Rampage
-    /// refund, omits rage overflow, temporary procs, cooldown windows, bleeds,
-    /// other attacks and item effects. Recheck finalists with the full model.
-    pub fn static_priority(
+    // Keep the 120 s screening assumption separate from actual rotation time.
+    // Approximate a single early activation with two constant exposures.
+    // These are means of the *scores*. Averaging AP or haste first can change
+    // integer hit damage, both swing periods and the Enrage timer distribution.
+    fn window_priority(
         &self,
         race: &str,
         items: &[ItemStats],
         full_plate: bool,
         weapons: [&Weapon; 2],
+        mut score: impl FnMut(&Precombat, &StrikeTerms, &Rampage, f64) -> Result<f64, Failure>,
     ) -> Result<f64, Failure> {
         if [112261, 112265, 112277]
             .iter()
@@ -39,12 +43,6 @@ impl Fury {
         }
         let (stats, raw) = self.precombat_with_berserk(race, items, full_plate, 0)?;
         let critical = self.racial_critical(race)?;
-        let active = Active {
-            enraged: true,
-            berserker_stance: self.entry(112182).is_some(),
-            ..Default::default()
-        };
-        let white = self.auto_attacks(race, &stats, weapons, active)?;
         let dps = weapons.map(|w| w.dps);
         let strikes = self.strike_terms(race, &stats, dps)?;
         let rampage = self.rampage(
@@ -56,43 +54,95 @@ impl Fury {
                 ..Default::default()
             },
         )?;
-        // Thorim's Might buffs both physical hands even when no bolt procs.
+        // Thorim's physical multiplier is independent of AP, haste and Enrage.
         let thorim = if self.entry(118834).is_some() {
-            self.lightning_strikes(
-                &stats,
-                dps,
-                critical,
-                ThunderState {
-                    enraged: true,
-                    ..Default::default()
-                },
-            )?
-            .raging_blow_multiplier
+            self.lightning_strikes(&stats, dps, critical, ThunderState::default())?
+                .raging_blow_multiplier
         } else {
             1.
         };
-        let speed = self
-            .haste_rules()?
-            .speed(&stats, active, Default::default())?;
-        let gcd_ms = (strikes.gcd_ms as f64 * speed.attack_haste)
-            .max(750.)
-            .trunc();
-        let rage = self.rage_rules(false)?;
-        let [b, r, p] = rates(
-            1000. / gcd_ms,
-            white.rage_per_second(),
-            rage.strike(Strike::Bloodthirst)?.points(),
-            rage.strike(Strike::RagingBlow)?.points(),
-            rampage.cost - rampage.refund_chance * rampage.refund,
-        );
-        // rb_mean and the Rampage hits already include their critical means.
-        let bt = strikes.bt_hit[1] * (1. + strikes.bt_crit * (strikes.bt_critical_factor - 1.));
-        let score =
-            white.dps() + b * bt + r * strikes.rb_mean[1] * thorim + p * rampage.expected_damage();
-        if !score.is_finite() || score <= 0. {
-            return Err(Error::Stats.into());
-        }
-        Ok(score)
+        let normal = score(&stats, &strikes, &rampage, thorim)?;
+        let racial = RacialAction::for_race(race);
+        let boosted = match racial {
+            RacialAction::None => return Ok(normal),
+            RacialAction::Berserking => {
+                if self.entry(112281).is_none() {
+                    return Ok(normal);
+                }
+                // The two scores read the unhasted base GCD from StrikeTerms.
+                // Recompute swing and GCD rounding using the active haste.
+                let (fast, _) = self.precombat_window(race, items, full_plate, 0, true)?;
+                score(&fast, &strikes, &rampage, thorim)?
+            }
+            RacialAction::BloodFury => {
+                let (active, _) = self.precombat_window(race, items, full_plate, 0, true)?;
+                let direct = self.strike_terms(race, &active, dps)?;
+                let mut hits =
+                    self.rampage_terms(&active, dps, critical, RampageState::default(), true)?;
+                if self.entry(137004).is_some() {
+                    // Only strength gets the stack after the first strike.
+                    // Blood Fury adds flat AP after strength, before 134033.
+                    let (stack, _) = self.precombat_window(race, items, full_plate, 1, true)?;
+                    let later =
+                        self.rampage_terms(&stack, dps, critical, RampageState::default(), true)?;
+                    hits.damage[1..].copy_from_slice(&later.damage[1..]);
+                }
+                score(&active, &direct, &hits, thorim)?
+            }
+        };
+        Ok(normal + (boosted - normal) * (racial.duration_ms() as f64 / 120_000.))
+    }
+
+    /// Higher scores get earlier consideration. This is a pre-armor ordering
+    /// heuristic, never a DPS prediction, a pruning bound or a legality check.
+    /// Assumes Enrage and sufficient Blow charges. Keeps the expected Rampage
+    /// refund and racial exposures. Omits overflow, temporary procs, bleeds,
+    /// other attacks and item effects. Recheck finalists with the full model.
+    pub fn static_priority(
+        &self,
+        race: &str,
+        items: &[ItemStats],
+        full_plate: bool,
+        weapons: [&Weapon; 2],
+    ) -> Result<f64, Failure> {
+        self.window_priority(
+            race,
+            items,
+            full_plate,
+            weapons,
+            |stats, strikes, rampage, thorim| {
+                let active = Active {
+                    enraged: true,
+                    berserker_stance: self.entry(112182).is_some(),
+                    ..Default::default()
+                };
+                let white = self.auto_attacks(race, stats, weapons, active)?;
+                let speed = self
+                    .haste_rules()?
+                    .speed(stats, active, Default::default())?;
+                let gcd_ms = (strikes.gcd_ms as f64 * speed.attack_haste)
+                    .max(750.)
+                    .trunc();
+                let rage = self.rage_rules(false)?;
+                let [b, r, p] = rates(
+                    1000. / gcd_ms,
+                    white.rage_per_second(),
+                    rage.strike(Strike::Bloodthirst)?.points(),
+                    rage.strike(Strike::RagingBlow)?.points(),
+                    rampage.cost - rampage.refund_chance * rampage.refund,
+                );
+                // rb_mean and the Rampage hits already include their critical means.
+                let bt =
+                    strikes.bt_hit[1] * (1. + strikes.bt_crit * (strikes.bt_critical_factor - 1.));
+                let rb = strikes.rb_mean[1];
+                let spender = rampage.expected_damage();
+                let score = white.dps() + b * bt + r * rb * thorim + p * spender;
+                if !score.is_finite() || score <= 0. {
+                    return Err(Error::Stats.into());
+                }
+                Ok(score)
+            },
+        )
     }
 }
 
@@ -116,6 +166,9 @@ impl super::rotation::hybrid::Candidate<'_> {
         Ok(scores)
     }
 }
+
+#[cfg(test)]
+mod windows;
 
 #[cfg(test)]
 mod tests {
@@ -292,7 +345,9 @@ mod tests {
         assert!(f
             .static_priority("dwarf", &[], false, [&HAND, &bad])
             .is_err());
-        assert!(f.static_priority("vulpera", &[], false, [&HAND; 2]).is_err());
+        assert!(f
+            .static_priority("vulpera", &[], false, [&HAND; 2])
+            .is_err());
         let bad_stats = ItemStats {
             strength: -1.,
             ..Default::default()
