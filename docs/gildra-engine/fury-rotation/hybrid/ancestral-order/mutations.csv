@@ -1,0 +1,9 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,5,
+swap_0,fury/racial.rs,"mut rank = [0, 1, 2, 3]","mut rank = [1, 0, 2, 3]",101,killed,5,fury::racial::grants::tied_ratings_keep_the_m70_spell_order_after_rounding
+swap_1,fury/racial.rs,"mut rank = [0, 1, 2, 3]","mut rank = [0, 2, 1, 3]",101,killed,5,fury::racial::grants::tied_ratings_keep_the_m70_spell_order_after_rounding
+swap_2,fury/racial.rs,"mut rank = [0, 1, 2, 3]","mut rank = [0, 1, 3, 2]",101,killed,5,"fury::racial::grants::tied_ratings_keep_the_m70_spell_order_after_rounding,fury::static_priority::windows::ancestral_call_prices_tied_gear_and_propagates_a_failed_second_outcome"
+unsummed_rounding,fury/racial.rs,totals.ratings.map(f64::round),totals.ratings,101,killed,5,fury::racial::grants::tied_ratings_keep_the_m70_spell_order_after_rounding
+deny_ties,fury/racial.rs,totals.ratings[rank[slot - 1]] +=,if rating[rank[1]] == rating[rank[2]] { return Err(Error::Stats); } totals.ratings[rank[slot - 1]] +=,101,killed,5,"fury::racial::grants::tied_ratings_keep_the_m70_spell_order_after_rounding,fury::static_priority::windows::ancestral_call_prices_tied_gear_and_propagates_a_failed_second_outcome"
+lowest,fury/racial.rs,rating[b].total_cmp(&rating[a]),rating[a].total_cmp(&rating[b]),101,killed,5,"fury::racial::grants::scaled_grants_equal_matching_gear_before_rounding_and_multipliers,fury::racial::grants::tied_ratings_keep_the_m70_spell_order_after_rounding,fury::static_priority::windows::ancestral_call_matches_two_separate_equipped_ratings,fury::static_priority::windows::ancestral_call_prices_tied_gear_and_propagates_a_failed_second_outcome"
+restored,,,,0,clean,5,

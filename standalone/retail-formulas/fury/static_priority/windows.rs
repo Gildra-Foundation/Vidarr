@@ -299,19 +299,25 @@ fn ancestral_call_matches_two_separate_equipped_ratings() {
 }
 
 #[test]
-fn ancestral_call_rejects_an_ambiguous_pair_or_a_failed_second_outcome() {
+fn ancestral_call_prices_tied_gear_and_propagates_a_failed_second_outcome() {
     let f = build(90, &[137004]);
-    let mut items = [ItemStats {
-        ratings: [100., 50., 50., 25.],
+    let items = [ItemStats {
+        ratings: [445., 226., 275., 275.],
         ..Default::default()
     }];
-    for result in [
-        f.static_priority("maghar_orc", &items, true, HANDS),
-        f.enrage_priority("maghar_orc", &items, true, HANDS),
-    ] {
-        assert!(matches!(result, Err(Failure::Formula(Error::Stats))));
+    let active = scores(&f, "maghar_orc", items[0]);
+    let control = |stat: Option<usize>| {
+        let mut item = items[0];
+        item.strength += 3.;
+        if let Some(i) = stat {
+            item.ratings[i] += 224.;
+        }
+        scores(&f, "pandaren", item)
+    };
+    let [base, crit, mastery] = [None, Some(0), Some(2)].map(control);
+    for i in 0..2 {
+        close(active[i], (14. * base[i] + crit[i] + mastery[i]) / 16.);
     }
-    items[0].ratings[2] += 1.;
     let mut calls = 0;
     let result = f.window_priority("maghar_orc", &items, true, HANDS, |_, _, _, _| {
         calls += 1;

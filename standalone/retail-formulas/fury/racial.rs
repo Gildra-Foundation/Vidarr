@@ -87,15 +87,13 @@ impl Fury {
                 totals.strength += fireblood(scale);
             }
             RacialAction::AncestralCall => {
-                // In the stat-only domain there are no other temporary
-                // ratings or multipliers for Mag'har. Percentage buffs
-                // do not reorder the ratings. Exclude ambiguous cutoffs.
+                // The pinned M70 Linux build uses insertion sort on four
+                // entries, preserving spell order on ties. In the static
+                // domain every recast sees the same ranking. Temporary
+                // rating buffs would require carrying the previous order.
                 let rating = totals.ratings.map(f64::round);
-                let mut rank = [0, 1, 2, 3];
+                let mut rank = [0, 1, 2, 3]; // crit, haste, mastery, versatility
                 rank.sort_by(|&a, &b| rating[b].total_cmp(&rating[a]));
-                if rating[rank[1]] == rating[rank[2]] {
-                    return Err(Error::Stats);
-                }
                 totals.ratings[rank[slot - 1]] += (1.716 * scale + 0.001).trunc();
             }
             _ => {}

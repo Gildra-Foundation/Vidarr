@@ -72,7 +72,7 @@ fn scaled_grants_equal_matching_gear_before_rounding_and_multipliers() {
 }
 
 #[test]
-fn rank_rounded_totals_and_reject_an_ambiguous_second_rating() {
+fn tied_ratings_keep_the_m70_spell_order_after_rounding() {
     let f = Fury::new(&[]).unwrap();
     let project = |ratings, slot| {
         f.precombat_effect(
@@ -86,11 +86,31 @@ fn rank_rounded_totals_and_reject_an_ambiguous_second_rating() {
             slot,
         )
     };
-    for ratings in [[0.; 4], [50., 40.25, 40., 0.], [1., 2., 3., 1.5]] {
-        assert!(project(ratings, 0).is_ok());
-        for slot in 1..=2 {
-            assert!(matches!(project(ratings, slot), Err(Error::Stats)));
+    // Resolve each rank independently by counting strict predecessors
+    // and earlier equally rated spells. Include ties created by rounding
+    // and the actual helmet 1860761620 from US 1151.
+    for ratings in (0..256)
+        .map(|key| std::array::from_fn(|i| ((key >> (2 * i)) & 3) as f64 + (i as f64) * 0.125))
+        .chain([[0.; 4], [445., 226., 275., 275.], [1., 2., 3., 1.5]])
+    {
+        let rounded = ratings.map(f64::round);
+        for i in 0..4 {
+            let before = (0..4)
+                .filter(|&j| rounded[j] > rounded[i] || (rounded[j] == rounded[i] && j < i))
+                .count();
+            if before < 2 {
+                let mut expected = ratings;
+                expected[i] += 224.;
+                assert_eq!(
+                    fields(project(ratings, before + 1).unwrap()),
+                    fields(project(expected, 0).unwrap()),
+                    "{ratings:?} stat {i}"
+                );
+            }
         }
+    }
+    for invalid in [f64::NAN, f64::INFINITY, -1.] {
+        assert!(matches!(project([invalid; 4], 1), Err(Error::Stats)));
     }
     let top = [40., 40.25, 39., 20.];
     let (a, _) = project(top, 1).unwrap();
