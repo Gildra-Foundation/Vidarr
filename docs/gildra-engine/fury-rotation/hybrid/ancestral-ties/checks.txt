@@ -1,0 +1,10 @@
+baseline ok
+ctor_order killed wrong order (0, 0, 0, 0) (0, 1, 2, 3) (0, 2, 1, 3)
+reset_on_press killed wrong order (0, 0, 0, 0) (0, 1, 3, 2) (0, 1, 2, 3)
+front_equal killed wrong order (0, 0, 0, 0) (0, 1, 2, 3) (3, 2, 1, 0)
+inner_equal killed wrong order (0, 0, 0, 0) (0, 1, 2, 3) (3, 2, 1, 0)
+reverse killed unreachable history
+drop_versatility killed unreachable history
+bias_first killed invalid cutoff
+forget_history killed table mismatch
+restored ok

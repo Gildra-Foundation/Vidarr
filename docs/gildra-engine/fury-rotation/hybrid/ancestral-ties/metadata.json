@@ -1,0 +1,85 @@
+{
+  "commit": "18428cd3902412abc8ee274d19567d603e674e66",
+  "local_source_sha256": {
+    "util/generic.hpp": "5810137099bac4fcd6cbc93f2bce4fcc381df589c60a27101f13b6165968cfca",
+    "util/util.cpp": "30737d317fa5d312985952fa2945093c523b583033b75d855dcf104141c14e4d",
+    "util/rng.hpp": "ba361be06e145504d24450cc8e6adff83f07ffdf3015d88c4bea5267542111ca",
+    "player/player.cpp": "418e3a629bc9889f9b9e8e2bf8bbd6ec56a891c3c4b037142650bfcf33fb42ce",
+    "player/player.d": "bf4f1c4e88c71a559478d530731d1e5504d5d32d9e0510c686702a899a6ea18d"
+  },
+  "compiler_packages": {
+    "g++-12": "12.2.0-14+deb12u1",
+    "libstdc++-12-dev:amd64": "12.2.0-14+deb12u1",
+    "libstdc++6:amd64": "12.2.0-14+deb12u1"
+  },
+  "headers_sha256": {
+    "algorithm": "a35ae530ef337c8874f95738c4ea6415a6636f138c20f43270cfef51c224ace1",
+    "bits/predefined_ops.h": "e67ac9691867a88377d1955fa99a6d8879264ba5cd2c9ff1cd51fae92e566733",
+    "bits/stl_algo.h": "158de131d5588c1ab836c6e3c34f6a0836527d10bd20057d5d140b94cf9bb8f0"
+  },
+  "build_id": "38a5427d558958c76d8cbc1e1a24992a3d3d4398",
+  "elf_sha256": "8296b7d978824772d3c218d36038adc358403fb8df8103028395d29e1b815e8e",
+  "player_o_sha256": "36ba15bd0e39bc50ff2fcd5b7edd9c61ace413da06c6ec609b5588aa72e1d113",
+  "spell_ids": [
+    274739,
+    274740,
+    274741,
+    274742
+  ],
+  "elf_symbols": {
+    "__insertion_sort": {
+      "address": "0x2167400",
+      "size": 211
+    },
+    "__introsort_loop": {
+      "address": "0x216c680",
+      "size": 821
+    },
+    "execute": {
+      "address": "0x216c9c0",
+      "size": 520
+    },
+    "spell_ids": {
+      "address": "0x3914890",
+      "size": 16
+    }
+  },
+  "player_o_symbols": {
+    "__insertion_sort": {
+      "address": "0x4d10",
+      "size": 211
+    },
+    "__introsort_loop": {
+      "address": "0x9f90",
+      "size": 821
+    },
+    "execute": {
+      "address": "0xa2d0",
+      "size": 520
+    },
+    "spell_ids": {
+      "address": "0x3550",
+      "size": 16
+    }
+  },
+  "verified_addresses": [
+    "216c9f7",
+    "216c9fb",
+    "216ca00",
+    "216ca34",
+    "216ca4c",
+    "216c686",
+    "216c689",
+    "216c68f",
+    "216c9b4",
+    "216ca51",
+    "216ca58",
+    "216cbbe",
+    "216742f",
+    "2167437",
+    "2167499",
+    "216749d",
+    "21674bf",
+    "21674c3"
+  ]
+}

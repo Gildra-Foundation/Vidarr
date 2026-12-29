@@ -1,0 +1,9 @@
+rating_vectors 256
+cutoff_ties 100
+distinct_weak_orders 75
+histories_with_fixed_and_repeated_ratings 6144
+ordered_two_press_inputs 65536
+changed_membership_after_prior_order 11880
+all_equal CHMV
+cutoff_from_initial CHMV
+cutoff_after CMHV CMHV
