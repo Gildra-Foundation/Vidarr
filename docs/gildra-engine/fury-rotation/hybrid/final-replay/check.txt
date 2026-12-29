@@ -1,0 +1,20 @@
+holdout 4
+unresolved_before 3
+unresolved 2
+hit 3
+match 3
+final 3
+mean and max abs pp 0.04913402401423547 0.24786193606319173
+max control regret pp 0.0026227476911984127
+1151 48
+unresolved_before 3
+unresolved 0
+hit 48
+match 48
+final 3
+mean and max abs pp 0.06394583982034728 0.3349069535617488
+max control regret pp 0.0
+mode wall_median_s min_s max_s CPU_median_s peak_MiB
+default 7.4044 6.8673 8.1114 18.8400 89.9609
+extended 10.4537 9.9662 10.5863 28.1297 89.0977
+holdout 2 regions, 1 process each 8.8145 8.2603 9.3687 22.6598 81.8281
