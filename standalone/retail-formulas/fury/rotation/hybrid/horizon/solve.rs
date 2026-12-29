@@ -59,6 +59,8 @@ pub struct Forecast {
     pub wounds_dps: f64,
     pub bloodbath_dot_dps: f64,
     pub reck_seconds: f64,
+    pub racial_seconds: f64,
+    pub racial_casts: f64,
     pub reck_casts: f64,
     pub execute_casts: f64,
     pub rampage_casts: f64,
@@ -110,6 +112,8 @@ impl Reward {
         self.wounds += p * r.wounds;
         self.bath += p * r.bath;
         self.reck_time += p * r.reck_time;
+        self.racial_time += p * r.racial_time;
+        self.racial_casts += p * r.racial_casts;
         self.casts += p * r.casts;
         self.executes += p * r.executes;
         self.rampages += p * r.rampages;
@@ -186,6 +190,8 @@ impl Reward {
             self.wounds,
             self.bath,
             self.reck_time,
+            self.racial_time,
+            self.racial_casts,
             self.final_damage,
             se,
         ]
@@ -193,6 +199,7 @@ impl Reward {
         .all(|v| v.is_finite() && *v >= 0.)
             || self.avatar_time > seconds * n * (1. + 1e-10)
             || self.reck_time > seconds * n * (1. + 1e-10)
+            || self.racial_time > seconds * n * (1. + 1e-10)
             || self.rend
                 + self.gushing
                 + self.slayer
@@ -254,6 +261,8 @@ impl Reward {
             wounds_dps: self.wounds / time,
             bloodbath_dot_dps: self.bath / time,
             reck_seconds: self.reck_time / n,
+            racial_seconds: self.racial_time / n,
+            racial_casts: self.racial_casts / n,
             reck_casts: self.casts / n,
             execute_casts: self.executes / n,
             rampage_casts: self.rampages / n,

@@ -2,13 +2,12 @@
 //! contract only the joint successors carrying feedback. Exact and
 //! conditional evaluation share the entire transition function.
 mod auras;
-#[cfg(test)]
-mod choices;
 mod dots;
 mod impact;
 mod poll;
 pub use poll::SlayerPoll;
 mod queue;
+mod racial;
 mod step;
 mod timing;
 mod thunder;
@@ -41,6 +40,7 @@ pub(in crate::fury::rotation::hybrid::horizon) struct Law {
     thunder: thunder::Rules,
     auras: auras::Rules,
     speed: haste::Rules,
+    racial: crate::fury::racial::RacialAction,
     layout: impact::Layout,
     sd: Option<SuddenDeath>,
     rates: Vec<Speed>,
@@ -73,6 +73,7 @@ struct Point {
     // Older assignment wins a tied deadline (event_manager.cpp:145).
     off_first: bool,
     speed: haste::Timers,
+    racial: racial::Timer,
     auras: auras::Timers,
     sd: Dynamic,
     dots: dots::Dots,
@@ -185,27 +186,36 @@ impl Law {
     ) -> Result<Self, Failure> {
         let phase = &phases[0];
         let b = c.build;
+        let racial = crate::fury::racial::RacialAction::for_race(c.race);
         let base = b.precombat(c.race, c.items, c.full_plate)?;
         let stance = b.entry(112182).is_some();
         let auras = auras::Rules::new(b)?;
         let speed = b.haste_rules()?;
         // Four independent switches and one additive stack count. A missing
         // talent can never set its switch, so its two rows are identical.
-        let mut rates = Vec::with_capacity(16 * (1 + usize::from(speed.frenzy_max)));
-        for frenzy in 0..=speed.frenzy_max {
-            for mask in 0..16 {
-                let active = Active {
-                    enraged: mask & 1 != 0,
-                    berserker_stance: stance,
-                    wild_strikes: mask & 2 != 0 && speed.wild_ms != 0,
-                    ..Default::default()
-                };
-                let buffs = haste::Buffs {
-                    frenzy,
-                    violent_euphoria: mask & 4 != 0 && speed.euphoria_ms != 0,
-                    surge_of_adrenaline: mask & 8 != 0 && speed.surge_ms != 0,
-                };
-                rates.push(speed.speed(&base, active, buffs)?);
+        let troll = racial == crate::fury::racial::RacialAction::Berserking
+            && phase.phases.cast().is_some();
+        let fast = troll
+            .then(|| b.precombat_window(c.race, c.items, c.full_plate, 0, true))
+            .transpose()?;
+        let mut rates =
+            Vec::with_capacity(16 * (1 + usize::from(speed.frenzy_max)) * (1 + usize::from(troll)));
+        for stats in std::iter::once(&base).chain(fast.as_ref().map(|(s, _)| s)) {
+            for frenzy in 0..=speed.frenzy_max {
+                for mask in 0..16 {
+                    let active = Active {
+                        enraged: mask & 1 != 0,
+                        berserker_stance: stance,
+                        wild_strikes: mask & 2 != 0 && speed.wild_ms != 0,
+                        ..Default::default()
+                    };
+                    let buffs = haste::Buffs {
+                        frenzy,
+                        violent_euphoria: mask & 4 != 0 && speed.euphoria_ms != 0,
+                        surge_of_adrenaline: mask & 8 != 0 && speed.surge_ms != 0,
+                    };
+                    rates.push(speed.speed(stats, active, buffs)?);
+                }
             }
         }
         let levels = phase.stacks.as_ref().map_or(0, |t| t.clock.levels());
@@ -284,6 +294,7 @@ impl Law {
             )
             .map_err(|_| Error::Overflow)?,
             rates,
+            racial,
             snapshots,
             white_modes,
             auras,
@@ -387,7 +398,11 @@ impl Law {
             | usize::from(x.speed.active(Active::default()).wild_strikes) << 1
             | usize::from(buffs.violent_euphoria) << 2
             | usize::from(buffs.surge_of_adrenaline) << 3;
-        self.rates[usize::from(buffs.frenzy) * 16 + mask]
+        let active = self.racial == crate::fury::racial::RacialAction::Berserking
+            && x.racial.live(self.racial) != 0;
+        let level = usize::from(buffs.frenzy)
+            + usize::from(active) * (1 + usize::from(self.speed.frenzy_max));
+        self.rates[level * 16 + mask]
     }
 
     fn rescale(&self, x: &mut Point, old: Speed) -> Result<(), Failure> {
@@ -1044,3 +1059,6 @@ mod tests {
 
 #[cfg(test)]
 mod sync;
+
+#[cfg(test)]
+mod choices;

@@ -129,6 +129,7 @@ impl View<'_> {
         // still in the queue waits for readiness without a retry.
         if action.is_none()
             && x.queued.is_none()
+            && !x.racial.queued
             && matches!(mode, SlayerPoll::Distributed | SlayerPoll::Mean)
         {
             return poll::visit(

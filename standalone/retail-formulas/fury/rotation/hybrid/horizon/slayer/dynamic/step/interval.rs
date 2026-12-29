@@ -184,6 +184,7 @@ impl View<'_> {
             let (left, bonus) = self.borne(x);
             let change = [
                 x.auras.next_change().unwrap_or(0),
+                x.racial.live(self.law.racial),
                 x.speed.next_change().unwrap_or(0),
                 x.frenzy_pending,
                 x.s.enrage_thirds(),
@@ -305,6 +306,7 @@ impl View<'_> {
             }
         }
         r.reck_time += dt.min(x.reck) as f64 / 3e6;
+        r.racial_time += dt.min(x.racial.live(self.law.racial)) as f64 / 3e6;
         r.locked_seconds += dt.min(x.spin.remaining) as f64 / 3e6;
         r.overwhelmed_seconds += dt.min(x.spin.target_left) as f64 / 3e6;
         x.s.blood = self
@@ -312,6 +314,7 @@ impl View<'_> {
             .blood
             .advance_fixed(x.s.blood, None, false, dt, self.h.unit)?;
         x.elapsed += dt;
+        x.racial.advance(dt);
         for t in [
             &mut x.reck,
             &mut x.cooldown,

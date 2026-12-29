@@ -186,6 +186,8 @@ struct Reward {
     wounds: f64,
     bath: f64,
     reck_time: f64,
+    racial_time: f64,
+    racial_casts: f64,
     casts: f64,
     executes: f64,
     rampages: f64,

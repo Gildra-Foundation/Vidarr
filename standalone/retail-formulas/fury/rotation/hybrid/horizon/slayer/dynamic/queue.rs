@@ -63,6 +63,8 @@ impl View<'_> {
         // rescales recharge there. Don't redraw a retry just for that boundary.
         for t in [
             queue(x.cooldown),
+            queue(x.racial.next(self.law.racial, x.reck)),
+            x.racial.live(self.law.racial),
             queue(x.thunder.avatar_cd),
             if self.model(x).thunder_ready(x.s) {
                 queue(x.thunder.clap)
@@ -133,6 +135,11 @@ impl View<'_> {
                 return Ok((None, retry.max(MS)));
             }
         }
+        if queued.is_none() {
+            if let Some(wait) = self.racial(x, r, window)? {
+                return Ok((None, wait));
+            }
+        }
         let queued = queued.filter(|a| *a != Action::Recklessness);
         if queued.is_none() && x.cooldown <= window && x.spin.remaining == 0 {
             let phase = self.phases(x);
@@ -154,6 +161,9 @@ impl View<'_> {
                 }
                 x.auras.manual(&self.law.auras)?;
                 r.casts = 1.;
+                if let Some(wait) = self.racial(x, r, window)? {
+                    return Ok((None, wait));
+                }
             }
         }
         // Thane checks Recklessness before Avatar, both at zero GCD.
@@ -168,6 +178,9 @@ impl View<'_> {
                 r.gain(x, self.model(x), Default::default(), cast.rage)?;
                 self.law.thunder.activate(x, cast, timing)?;
                 r.avatars = 1.;
+                if let Some(wait) = self.racial(x, r, window)? {
+                    return Ok((None, wait));
+                }
             }
         }
         let m = self.model(x);

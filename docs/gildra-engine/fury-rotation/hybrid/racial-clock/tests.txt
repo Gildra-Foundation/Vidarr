@@ -1,0 +1,5 @@
+test fury::rotation::hybrid::horizon::slayer::dynamic::racial::tests::both_solvers_clip_the_first_window_and_only_rearm_with_reck ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::racial::tests::expiry_rescales_remaining_swings_and_a_running_cooldown_without_restarting_gcd ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::racial::tests::one_clock_decodes_all_boundaries_and_saturates ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::racial::tests::recklessness_unlocks_berserking_before_first_gcd_on_both_trees ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::racial::tests::waits_for_deadline_even_when_reck_expires_in_queue ... ok
