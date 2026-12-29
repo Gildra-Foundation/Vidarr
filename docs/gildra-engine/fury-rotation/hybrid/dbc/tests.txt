@@ -1,0 +1,8 @@
+
+running 4 tests
+test dbc::tests::modifier_domain_and_uniqueness ... ok
+test dbc::tests::plate_crafted_ratings_weapon_and_effect_descriptors ... ok
+test dbc::tests::unknown_inputs_never_yield_partial_stats ... ok
+test dbc::tests::verifies_exact_length_digest_and_gzip_trailer ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.47s

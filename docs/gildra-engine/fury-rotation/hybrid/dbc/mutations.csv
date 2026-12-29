@@ -1,0 +1,18 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,4,
+digest,!= digest,== digest,101,killed,4,plate_crafted_ratings_weapon_and_effect_descriptors unknown_inputs_never_yield_partial_stats verifies_exact_length_digest_and_gzip_trailer
+size,text.len() != bytes,false,101,killed,4,verifies_exact_length_digest_and_gzip_trailer
+gzip,bytes as u64 + 1,bytes as u64,101,killed,4,verifies_exact_length_digest_and_gzip_trailer
+level,player_level: 81,player_level: 90,101,killed,4,modifier_domain_and_uniqueness
+bonus,bonuses: &item.bonus_lists,bonuses: &[],101,killed,4,modifier_domain_and_uniqueness plate_crafted_ratings_weapon_and_effect_descriptors unknown_inputs_never_yield_partial_stats
+drop,level.drop_level = value,level.drop_level = 0,101,killed,4,modifier_domain_and_uniqueness plate_crafted_ratings_weapon_and_effect_descriptors
+tuning,level.tuning = value,level.tuning = 0,101,killed,4,modifier_domain_and_uniqueness unknown_inputs_never_yield_partial_stats
+redirect,stats.redirect = value,stats.redirect = 0,101,killed,4,modifier_domain_and_uniqueness unknown_inputs_never_yield_partial_stats
+craft,m.kind - 29,30 - m.kind,101,killed,4,modifier_domain_and_uniqueness
+duplicate,seen & bit != 0,false,101,killed,4,modifier_domain_and_uniqueness unknown_inputs_never_yield_partial_stats
+modifier_range,38..=51,38..=52,101,killed,4,modifier_domain_and_uniqueness unknown_inputs_never_yield_partial_stats
+provenance,0..=10_000_000,0..10_000_000,101,killed,4,modifier_domain_and_uniqueness
+context,0..=10_000),0..=10_001),101,killed,4,unknown_inputs_never_yield_partial_stats
+pets,item.is_pet(),false,101,killed,4,unknown_inputs_never_yield_partial_stats
+count,item.bonus_lists.len() > 20,false,101,killed,4,unknown_inputs_never_yield_partial_stats
+restored,,,0,clean,4,

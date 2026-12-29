@@ -1,2 +1,3 @@
 pub mod snapshot;
 pub mod catalog;
+pub mod dbc;
