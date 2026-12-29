@@ -1,7 +1,14 @@
 import unittest
-from measure_fury_static_screen import fixed_purchases
-
-from measure_fury_static_screen import FIXTURE, US, eligible, read, thresholds, jobs
+from measure_fury_static_screen import (
+    FIXTURE,
+    US,
+    eligible,
+    fixed_purchases,
+    jobs,
+    purchase_predictions,
+    read,
+    thresholds,
+)
 
 
 class StaticScreen(unittest.TestCase):
@@ -81,4 +88,25 @@ class StaticScreen(unittest.TestCase):
         self.assertEqual(
             thresholds(carts, formula, full),
             (4, 3, 1, [(0, 0, 0), (5, 1, 2), (11, 1, 6)]),
+        )
+
+    def test_equipped_is_always_checked_and_never_uses_a_purchase_slot(self):
+        carts = [(0, 0, 0)] + [(10, 0, i) for i in range(1, 7)]
+
+        def ranking(order):
+            return {k: {"rank": str(i + 1)} for i, k in enumerate(order)}
+
+        baseline_first = ranking([0, 1, 2, 3, 4, 5, 6])
+        fifth_wins = ranking([5, 4, 3, 2, 1, 0, 6])
+        baseline_last = ranking([1, 2, 3, 4, 5, 6, 0])
+        self.assertEqual(purchase_predictions(baseline_first), ranking([1, 2, 3, 4, 5]))
+        self.assertEqual(purchase_predictions(ranking([2, 0, 1])), ranking([2, 1]))
+        self.assertEqual(purchase_predictions(ranking([0])), {})
+        self.assertEqual(
+            thresholds(carts, baseline_first, fifth_wins),
+            (2, 2, 1, [(0, 0, 0), (10, 0, 5)]),
+        )
+        self.assertEqual(
+            thresholds(carts, baseline_last, baseline_first),
+            (2, 2, 1, [(0, 0, 0), (10, 1, 0)]),
         )

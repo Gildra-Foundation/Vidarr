@@ -3,7 +3,7 @@
 import argparse
 import csv
 from hashlib import sha256
-from itertools import groupby, product
+from itertools import groupby, islice, product
 from math import isclose, isfinite
 from pathlib import Path
 from statistics import median, mean
@@ -148,7 +148,8 @@ def fixed_purchases(pairs, slot, priority, full):
 def read(data, carts, realm=REALM):
     lines = iter(data.decode().splitlines())
     require(
-        next(lines).split("\t") == ["market", str(BUDGET), *map(str, MARKETS[realm][2])]
+        next(lines, "").split("\t")
+        == ["market", str(BUDGET), *map(str, MARKETS[realm][2])]
         and len(carts) == MARKETS[realm][2][-1],
         "market",
     )
@@ -194,6 +195,9 @@ def read(data, carts, realm=REALM):
             require(
                 row["dps"] > 0 and row["se"] >= 0 and row["gain_se_pp"] >= 0, "estimate"
             )
+    if "full" in result:
+        # All indices are unique and in range, so matching length is exhaustive.
+        require(len(result) == 1 and len(result["full"]) == len(carts), "full coverage")
     for stage, rows in result.items():
         key = "priority" if stage == "static" else "gain_pct"
         require(
@@ -221,6 +225,12 @@ def read(data, carts, realm=REALM):
     return result
 
 
+def purchase_predictions(priority):
+    """Rust ranks the purchases separately and always verifies index zero."""
+    purchases = islice((i for i in priority if i != 0), 5)
+    return {i: dict(priority[i], rank=str(rank)) for rank, i in enumerate(purchases, 1)}
+
+
 def thresholds(carts, priority, full):
     leaders = []
     trials = hits = won = 0
@@ -228,27 +238,26 @@ def thresholds(carts, priority, full):
     winner = None
     for price, indices in groupby(range(len(carts)), key=lambda i: carts[i][0]):
         ids = list(indices)
-        top = sorted(top + ids, key=lambda i: int(priority[i]["rank"]))[:5]
+        # Keep the diagnostic first choice over *all* options, but test
+        # coverage on the same five purchases plus baseline as GearScreen.
+        top = sorted(
+            top + [i for i in ids if i != 0], key=lambda i: int(priority[i]["rank"])
+        )[:5]
+        first = min([0, *top], key=lambda i: int(priority[i]["rank"]))
         winner = min(
             ids + ([] if winner is None else [winner]),
             key=lambda i: int(full[i]["rank"]),
         )
         trials += 1
-        hits += winner in top
-        won += winner == top[0]
-        if not leaders or leaders[-1][1:] != (top[0], winner):
-            leaders.append((price, top[0], winner))
+        hits += winner == 0 or winner in top
+        won += winner == first
+        if not leaders or leaders[-1][1:] != (first, winner):
+            leaders.append((price, first, winner))
     return trials, hits, won, leaders
 
 
-def check(folder, realm=REALM):
-    carts, pairs = candidates(realm)
-    curve = read((folder / "curve.tsv").read_bytes(), carts, realm)
-    require(set(curve) == {"static"} and len(curve["static"]) == len(carts), "curve")
-    priorities = curve["static"]
-    first = dict(list(priorities.items())[:5])
-    results = {}
-    costs = {}
+def measurements(folder, realm):
+    manifest = {}
     with (folder / "runs.csv").open() as src:
         reader = csv.reader(src)
         require(next(reader) == HEADER, "header")
@@ -264,24 +273,34 @@ def check(folder, realm=REALM):
                 and min(wall, user + sys_cpu, rss) > 0,
                 job,
             )
-            costs[job] = wall, user + sys_cpu, rss / 1024
-            data = (folder / f"{job}.tsv").read_bytes()
-            require(sha256(data).hexdigest() == row[-1], job)
-            phases = read(data, carts, realm)
-            require(
-                list(phases)
-                == {"static": ["static"], "pick": ["static", "pick"], "full": ["full"]}[
-                    mode
-                ],
-                job,
-            )
-            if mode != "full":
-                require(phases["static"] == first, job)
-            if mode == "pick":
-                require(set(phases["pick"]) == set(first) | {0}, job)
-            if mode == "full":
-                require(len(phases["full"]) == len(carts), job)
-            results[job] = phases[mode]
+            manifest[job] = mode, (wall, user + sys_cpu, rss / 1024), row[-1]
+    return manifest
+
+
+def check(folder, realm=REALM):
+    carts, pairs = candidates(realm)
+    curve = read((folder / "curve.tsv").read_bytes(), carts, realm)
+    require(set(curve) == {"static"} and len(curve["static"]) == len(carts), "curve")
+    priorities = curve["static"]
+    first = purchase_predictions(priorities)
+    results = {}
+    costs = {}
+    for job, (mode, cost, digest) in measurements(folder, realm).items():
+        costs[job] = cost
+        data = checked(folder / f"{job}.tsv", digest)
+        phases = read(data, carts, realm)
+        require(
+            list(phases)
+            == {"static": ["static"], "pick": ["static", "pick"], "full": ["full"]}[
+                mode
+            ],
+            job,
+        )
+        if mode != "full":
+            require(phases["static"] == first, job)
+        if mode == "pick":
+            require(set(phases["pick"]) == set(first) | {0}, job)
+        results[job] = phases[mode]
     for name in ("static", "pick", "serial", "check", "full"):
         wall, cpu, rss = zip(*(v for k, v in costs.items() if k.startswith(name)))
         print(name, "wall, CPU, peak MiB", median(wall), median(cpu), max(rss))
