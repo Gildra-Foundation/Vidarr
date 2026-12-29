@@ -1,0 +1,5 @@
+control,branch,race,status,ms,seed,groups,rows,dps,se,casts,seconds,base_dps,base_se,gain_pct,gain_se_pp,ratings
+Elkardia,Thane,dark_iron_dwarf,ok,1300,0,0,6,7867.041830206017,0,1,1.2999999999999998,,,,,327/208/236/31
+Elkardia,Thane,maghar_orc,ok,1300,0,0,10,7257.260909755209,0,1,1.3000000000000003,,,,,327/208/236/31
+Elkardia,Slayer,dark_iron_dwarf,ok,1300,0,0,18,7405.809546035903,0,1.0000000000000002,1.2999999999999998,,,,,327/208/236/31
+Elkardia,Slayer,maghar_orc,ok,1300,0,0,34,6830.672597804377,0,1,1.3000000000000003,,,,,327/208/236/31
