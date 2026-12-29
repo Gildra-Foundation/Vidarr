@@ -1,4 +1,4 @@
-use serde_json::Value;
+use serde_json::{json, Value};
 use std::{
     fs,
     path::{Path, PathBuf},
@@ -60,6 +60,35 @@ fn run(
     result.status.success()
 }
 
+fn check_grants(out: &Path, checks: &[usize], confirmations: &[usize]) {
+    let resources = read(&out.join("resources.json"));
+    assert_eq!(resources["workers"], json!(checks), "{out:?}");
+    assert_eq!(
+        resources["refinement_workers"],
+        json!(confirmations),
+        "{out:?}"
+    );
+}
+
+fn same_job(serial: &Path, source: usize, batch: &Path, index: usize) {
+    let summary = read(&serial.join("complete.json"));
+    let expected = &summary["jobs"][source];
+    assert_eq!(expected, &read(&batch.join("complete.json"))["jobs"][index]);
+    for file in ["audit.json", "frozen.json", "checked.json", "refined.json"] {
+        let actual = batch.join(index.to_string()).join(file);
+        if file == "refined.json" && expected["stage"] != "refined" {
+            assert!(!serial.join(source.to_string()).join(file).exists());
+            assert!(!actual.exists());
+        } else {
+            assert_eq!(
+                fs::read(serial.join(source.to_string()).join(file)).unwrap(),
+                fs::read(&actual).unwrap(),
+                "{actual:?}"
+            );
+        }
+    }
+}
+
 #[test]
 fn invalid_requests_cannot_publish_or_overwrite_a_batch() {
     let work = Scratch::new("fail");
@@ -90,10 +119,13 @@ fn invalid_requests_cannot_publish_or_overwrite_a_batch() {
         "2",
         "1",
         &out,
-        &[ZERO, "us-20261225/1403/0", US]
+        &[US, "us-20261225/1403/0", ZERO]
     ));
+    // US requires confirmation. The failed next check must prevent it.
     assert!(out.join("0/checked.json").is_file());
+    assert!(!out.join("0/refined.json").exists());
     assert!(!out.join("complete.json").exists());
+    assert!(!out.join("resources.json").exists());
     assert!(!out.join("2").exists());
     assert!(!run("audit", HERO, "1", "1", &out, &[ZERO]));
     assert!(!out.join("complete.json").exists());
@@ -106,21 +138,80 @@ fn parallel_and_serial_rankings_match_including_the_independent_refinement() {
     let parallel = work.0.join("parallel");
     assert!(run("plate", HERO, "1", "1", &serial, &[US, ZERO]));
     assert!(run("plate", HERO, "4", "2", &parallel, &[US, ZERO]));
-    for file in [
-        "complete.json",
-        "0/audit.json",
-        "0/frozen.json",
-        "0/checked.json",
-        "0/refined.json",
-        "1/audit.json",
-        "1/frozen.json",
-        "1/checked.json",
-    ] {
-        assert_eq!(
-            fs::read(serial.join(file)).unwrap(),
-            fs::read(parallel.join(file)).unwrap(),
-            "{file}"
-        );
+    let cap = std::thread::available_parallelism()
+        .map_or(1, usize::from)
+        .min(4);
+    let pair = [cap.div_ceil(2), (cap / 2).max(1)];
+    check_grants(&serial, &[1, 1], &[1, 0]);
+    check_grants(&parallel, &pair, &[cap, 0]);
+    assert_eq!(
+        fs::read(serial.join("complete.json")).unwrap(),
+        fs::read(parallel.join("complete.json")).unwrap()
+    );
+    for i in 0..2 {
+        same_job(&serial, i, &parallel, i);
+    }
+
+    // The middle job has no alternative. Redistribute its share to the two
+    // confirmations while keeping their original result indices.
+    let wide = work.0.join("wide");
+    let narrow = work.0.join("narrow");
+    assert!(run("plate", HERO, "4", "3", &wide, &[US, ZERO, US]));
+    assert!(run(
+        "plate",
+        HERO,
+        "4",
+        "3",
+        &narrow,
+        &["--memory-mib", "104", US, ZERO, US],
+    ));
+    let triple = match cap {
+        4 => [2, 1, 1],
+        2 => [1, 1, 2],
+        _ => [1, 1, 1],
+    };
+    check_grants(&wide, &triple, &[pair[0], 0, pair[1]]);
+    check_grants(&narrow, &[cap; 3], &[cap, 0, cap]);
+    for out in [&wide, &narrow] {
+        let resources = read(&out.join("resources.json"));
+        assert_eq!(resources["preparations"], 2);
+        for (i, source) in [0, 1, 0].into_iter().enumerate() {
+            same_job(&serial, source, out, i);
+        }
+    }
+
+    // A prepared market may be shared across profiles. An intervening
+    // build must not change either copy of the original profile's results.
+    let profiles = work.0.join("profiles");
+    // Change the Enrage choice in the known level-81 profile.
+    let other = work.0.join("frenzied.simc");
+    fs::write(
+        &other,
+        fs::read_to_string(HERO)
+            .unwrap()
+            .replace("ZmZmZ2GGMz", "ZmZmZWGGMz"),
+    )
+    .unwrap();
+    let other = other.to_str().unwrap();
+    assert!(run(
+        "plate",
+        HERO,
+        "4",
+        "3",
+        &profiles,
+        &["--also", other, "--also", HERO, US],
+    ));
+    assert_eq!(read(&profiles.join("resources.json"))["preparations"], 1);
+    assert_ne!(
+        read(&profiles.join("0/audit.json"))["profile_sha256"],
+        read(&profiles.join("1/audit.json"))["profile_sha256"]
+    );
+    assert_ne!(
+        read(&profiles.join("0/checked.json"))["ranking"],
+        read(&profiles.join("1/checked.json"))["ranking"]
+    );
+    for i in [0, 2] {
+        same_job(&serial, 0, &profiles, i);
     }
     let summary = read(&serial.join("complete.json"));
     assert_eq!(summary["complete_market"], false);
@@ -169,6 +260,12 @@ fn trace_only_mode_and_exhaustive_control_agree_on_the_frozen_screen() {
     let jobs = ["us-20261225/1151/12500000"];
     assert!(run("audit", HERO, "2", "1", &audit, &jobs));
     assert!(run("control", HERO, "2", "1", &control, &jobs));
+    for out in [&audit, &control] {
+        assert_eq!(
+            read(&out.join("resources.json"))["refinement_workers"],
+            json!([0])
+        );
+    }
     assert!(!audit.join("0/checked.json").exists());
     assert!(!audit.join("0/control.json").exists());
     assert_eq!(

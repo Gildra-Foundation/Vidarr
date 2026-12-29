@@ -77,7 +77,8 @@ def record(exe, dest):
                     path.write_text(raw)
                     return sha256(raw.encode()).hexdigest()
 
-                hashes = [retain(f"{name}.json", (out / "resources.json").read_text())]
+                key = f"{name}-{i}.json" if name == "separate" else f"{name}.json"
+                hashes = [retain(key, (out / "resources.json").read_text())]
                 for ix, j in enumerate(batch):
                     data = {
                         p.stem: json.loads(p.read_bytes())
@@ -91,7 +92,7 @@ def record(exe, dest):
                 stream.flush()
 
 
-def check(dest):
+def check(dest, redistributed=False):
     records = list(csv.DictReader((dest / "runs.csv").read_text().splitlines()))
     timings = {}
     for row, (iteration, name, i, mib, batch) in zip(records, schedule(), strict=True):
@@ -101,7 +102,12 @@ def check(dest):
             str(i),
         ):
             raise ValueError("schedule")
-        files = [dest / f"{name}.json", *[dest / f"build-{j}.json" for j in batch]]
+        key = (
+            f"{name}-{i}.json"
+            if redistributed and name == "separate"
+            else f"{name}.json"
+        )
+        files = [dest / key, *[dest / f"build-{j}.json" for j in batch]]
         if row["fingerprints"].split() != [
             sha256(p.read_bytes()).hexdigest() for p in files
         ]:
@@ -120,6 +126,12 @@ def check(dest):
             or not 0 < res["prepared_bytes"] <= res["reserved_prepared_bytes"]
         ):
             raise ValueError("bad workers")
+        if redistributed:
+            if res["refinement_workers"] != [8 if j == 1 else 0 for j in batch]:
+                raise ValueError("confirmation grant")
+            for path in files[1:]:
+                if path.read_bytes() != (BASE / "results" / path.name).read_bytes():
+                    raise ValueError("ranking changed after redistribution")
         n = 4 if name == "parallel" else 1
         if res["shared_bytes"] + sum(res["request_bytes"][:n]) > res["limit_bytes"]:
             raise ValueError("overcommitted")
@@ -167,6 +179,8 @@ def check(dest):
 if __name__ == "__main__":
     if len(sys.argv) == 3:
         record(Path(sys.argv[1]).resolve(), Path(sys.argv[2]))
-        check(Path(sys.argv[2]))
+        check(Path(sys.argv[2]), True)
+    elif len(sys.argv) == 2:
+        check(Path(sys.argv[1]), True)
     else:
         check(BASE / "results")

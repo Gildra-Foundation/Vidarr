@@ -1,0 +1,43 @@
+test catalog::retail_equip::tier_thresholds ... ok
+test catalog::tests::wire_slots_and_dual_wield_proficiencies ... ok
+test dbc::tests::modifier_domain_and_uniqueness ... ok
+test intake::tests::every_stat_channel_is_preserved_or_explicitly_checked ... ok
+test intake::tests::never_split_stacks_or_merge_lots_with_the_same_stats ... ok
+test dbc::tests::verifies_exact_length_digest_and_gzip_trailer ... ok
+test levels::tests::duplicate_or_unpinned_sources_are_rejected ... ok
+test catalog::tests::eligibility_matches_generated_class_race_and_faction_masks ... ok
+test levels::tests::no_variant_fallback_or_reordering ... ok
+test levels::tests::exact_lookup_and_adjacent_rejection_for_all_pinned_variants ... ok
+test prepared::tests::prepared_offers_cannot_bypass_actor_or_worker_checks ... ok
+test prepared::tests::generated_jobs_keep_exact_receipts_costs_offers_and_rankings ... ok
+test catalog::tests::binding_and_price_boundary ... ok
+test dbc::tests::unknown_inputs_never_yield_partial_stats ... ok
+test dbc::tests::plate_crafted_ratings_weapon_and_effect_descriptors ... ok
+test reservations::tests::concurrent_admission_respects_the_reserved_peak ... ok
+test reservations::tests::generated_plans_agree_with_distinct_keys_and_plain_accumulation ... ok
+test reservations::tests::preflight_checks_every_reservation_and_all_input_limits ... ok
+test levels::tests::all_dbc_levels_before_slot_restrictions ... ok
+test reservations::tests::variable_budgets_reserve_different_market_payloads_but_share_catalogs ... ok
+test snapshot::tests::generated_late_failures_publish_nothing_and_preserve_bonus_order ... ok
+test snapshot::tests::reject_invalid_manifest_and_size_overrun ... ok
+test intake::tests::raw_intake ... ok
+test prepared::tests::raw_reused_parallel ... ok
+test prepared::tests::raw_budget_boundary_and_unknown_realm ... ok
+test snapshot::tests::replay_every_pinned_realm_without_filtering ... ok
+test catalog::tests::account_for_every_realm_before_modifier_and_level_checks ... ok
+test prepared::tests::raw_independent_parallel ... ok
+test reservations::tests::raw_caps_cover_all_realms_and_maximum_allowed_prices ... ok
+test prepared::tests::raw_reused_and_independent_builds_match_across_worker_counts ... ok
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.96s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test trace_only_mode_and_exhaustive_control_agree_on_the_frozen_screen ... ok
+test invalid_requests_cannot_publish_or_overwrite_a_batch ... ok
+test parallel_and_serial_rankings_match_including_the_independent_refinement ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.29s
+test reserve_confirmation_stream_before_opening_any_profile ... ok
+test invalid_options_profiles_and_late_overcommit_fail_before_output ... ok
+test audit_records_all_lots_without_populating_a_shared_market ... ok
+test exact_repeated_key_is_shared_but_other_budgets_realms_and_captures_are_distinct ... ok
+test memory_changes_parallelism_without_changing_the_four_build_results ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

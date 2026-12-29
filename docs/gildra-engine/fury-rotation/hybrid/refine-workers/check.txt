@@ -1,0 +1,7 @@
+serial wall=7.866337 [7.786677,8.668912] cpu=42.603211 peak_MiB=65.383
+parallel wall=7.496945 [7.250919,8.158996] cpu=42.488810 peak_MiB=68.844
+separate wall=9.489246 [9.042489,9.541392] cpu=44.571612 peak_MiB=65.230
+hero.simc groups=4096 equipped=8108.038 pick=3568 gain=7.240841 se_pp=0.047164 unresolved=False
+build1.simc groups=16384 equipped=8233.754 pick=3570 gain=7.174301 se_pp=0.022328 unresolved=False
+thane-spec.simc groups=4096 equipped=7873.569 pick=3568 gain=7.085293 se_pp=0.051943 unresolved=False
+thane-class-hero.simc groups=4096 equipped=7852.568 pick=3568 gain=7.286850 se_pp=0.026775 unresolved=False

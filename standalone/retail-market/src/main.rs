@@ -5,7 +5,7 @@ use retail_formulas::{
         plate::{self, Market},
         priority::Branch,
         profile::{Control, StaticProfile},
-        rotation::hybrid::{Comparison, GearRow, SlayerTiming},
+        rotation::hybrid::{Comparison, GearCheck, GearRow, GearScreen, SlayerTiming},
     },
     selection::requests,
 };
@@ -18,7 +18,7 @@ use std::{
     fs::{self, File},
     io::{BufWriter, Error, Read, Result, Write},
     path::Path,
-    sync::OnceLock,
+    sync::{Mutex, OnceLock},
     time::Instant,
 };
 
@@ -123,6 +123,17 @@ struct Shared<'a> {
     groups: usize,
 }
 
+enum Outcome<'a> {
+    Done(Value),
+    Pending(&'a Market<'a>, GearCheck<'a>),
+}
+
+fn summary(m: &Market<'_>, check: &GearCheck<'_>, refined: bool) -> Value {
+    let leader = check.ranking()[0].standing.index;
+    json!({"stage":if refined {"refined"} else {"checked"},"unresolved":check.unresolved(),
+        "leader":m.id(leader),"no_purchase":leader==0})
+}
+
 impl Shared<'_> {
     fn traced(&self, job: &Job<'_>, catalog: &Catalog, path: &Path) -> Result<intake::Intake> {
         let mut writer = BufWriter::new(File::create_new(path.join("lots.jsonl"))?);
@@ -150,14 +161,15 @@ impl Shared<'_> {
         Ok(input)
     }
 
-    fn run(
+    fn run<'a>(
         &self,
         job: &Job<'_>,
         catalog: &Catalog,
-        input: &Actor,
+        input: &'a Actor,
+        retained: &'a OnceLock<Market<'a>>,
         workers: usize,
         path: &Path,
-    ) -> Result<Value> {
+    ) -> Result<Outcome<'a>> {
         fs::create_dir(path)?;
         let actor = &input.actor;
         let (offers, sums) = reservations::bounds(job.snapshot, job.realm).map_err(Error::other)?;
@@ -206,14 +218,6 @@ impl Shared<'_> {
                 "profile_sha256":input.profile_sha256
             }),
         )?;
-        let screen = m.screen().map_err(debug)?;
-        let predictions = screen
-            .predictions()
-            .map(|(i, priority)| {
-                let cart = m.cart(i);
-                json!({"index":m.id(i),"lots":cart.lots,"price":cart.price,"priority":priority})
-            })
-            .collect::<Vec<_>>();
         let config = Comparison {
             branch: actor.branch(),
             timing: SlayerTiming::M70,
@@ -223,6 +227,53 @@ impl Shared<'_> {
             workers,
             batch_size: 32,
         };
+        // Full controls never outlive their private memory reservation.
+        if self.mode != Mode::Plate {
+            self.freeze(&m, config, path)?;
+            if self.mode == Mode::Audit {
+                return Ok(Outcome::Done(json!({"stage":"frozen"})));
+            }
+            let rows = config.rank(&m.candidates(), 2.).map_err(debug)?;
+            save(
+                path,
+                "control.json",
+                &details(&m, &rows, self.seed, self.groups),
+            )?;
+            return Ok(Outcome::Done(json!({"stage":"control"})));
+        }
+
+        // At most six carts, already covered by the per-job output budget.
+        // Keep their addresses stable for a possible second worker grant.
+        let m = retained.get_or_init(|| m);
+        let screen = self.freeze(m, config, path)?;
+        let check = screen.verify_paired(config, 2.).map_err(debug)?;
+        save(
+            path,
+            "checked.json",
+            &details(m, check.ranking(), check.seed(), check.groups()),
+        )?;
+        let refined = check.unresolved();
+        if refined {
+            Ok(Outcome::Pending(m, check))
+        } else {
+            Ok(Outcome::Done(summary(m, &check, false)))
+        }
+    }
+
+    fn freeze<'a>(
+        &self,
+        m: &'a Market<'_>,
+        config: Comparison,
+        path: &Path,
+    ) -> Result<GearScreen<'a>> {
+        let screen = m.screen().map_err(debug)?;
+        let predictions = screen
+            .predictions()
+            .map(|(i, priority)| {
+                let cart = m.cart(i);
+                json!({"index":m.id(i),"lots":cart.lots,"price":cart.price,"priority":priority})
+            })
+            .collect::<Vec<_>>();
         save(
             path,
             "frozen.json",
@@ -232,45 +283,7 @@ impl Shared<'_> {
                 "width_se":2,"batch_size":config.batch_size
             }),
         )?;
-        if self.mode == Mode::Audit {
-            return Ok(json!({"stage":"frozen"}));
-        }
-        if self.mode == Mode::Control {
-            // Diagnostics only. Never feed an exhaustive winner into the shortlist.
-            let rows = config.rank(&m.candidates(), 2.).map_err(debug)?;
-            save(
-                path,
-                "control.json",
-                &details(&m, &rows, self.seed, self.groups),
-            )?;
-            return Ok(json!({"stage":"control"}));
-        }
-        let mut check = screen.verify_paired(config, 2.).map_err(debug)?;
-        save(
-            path,
-            "checked.json",
-            &details(&m, check.ranking(), check.seed(), check.groups()),
-        )?;
-        let refined = check.unresolved();
-        if refined {
-            check = check
-                .confirm(
-                    self.groups
-                        .checked_mul(4)
-                        .ok_or_else(|| Error::other("too many groups"))?,
-                )
-                .map_err(debug)?;
-            save(
-                path,
-                "refined.json",
-                &details(&m, check.ranking(), check.seed(), check.groups()),
-            )?;
-        }
-        let leader = check.ranking()[0].standing.index;
-        Ok(
-            json!({"stage":if refined {"refined"} else {"checked"},"unresolved":check.unresolved(),
-            "leader":m.id(leader),"no_purchase":leader==0}),
-        )
+        Ok(screen)
     }
 }
 
@@ -362,6 +375,8 @@ fn main() -> Result<()> {
     fs::create_dir(out)?;
     let mut results = Vec::with_capacity(n);
     let mut grants = Vec::with_capacity(n);
+    let retained = (0..n).map(|_| OnceLock::new()).collect::<Vec<_>>();
+    let mut pending = Vec::new();
     requests::bounded(
         memory,
         workers,
@@ -377,22 +392,74 @@ fn main() -> Result<()> {
                 job,
                 catalog,
                 &actors[i % count],
+                &retained[i],
                 share,
                 &out.join(i.to_string()),
             )?;
             eprintln!(
-                "job {i} workers {share} elapsed_ms {:.3}",
+                "job {i} check_workers {share} elapsed_ms {:.3}",
                 start.elapsed().as_secs_f64() * 1000.
             );
             Ok::<_, Error>((share, result))
         },
-        |_, (share, result)| {
+        |i, (share, result)| {
             grants.push(share);
-            results.push(result);
+            results.push(match result {
+                Outcome::Done(value) => value,
+                Outcome::Pending(m, check) => {
+                    pending.push((i, m, Mutex::new(Some(check))));
+                    Value::Null
+                }
+            });
         },
     )
     .map_err(debug)?;
+    // Only unresolved checks enter the next queue. Reserve the same
+    // scratch bounds and distribute the entire CPU allowance again.
+    let mut refinement_workers = vec![0; n];
+    if !pending.is_empty() {
+        let charges = pending
+            .iter()
+            .map(|(i, _, _)| memory.request_bytes[*i])
+            .collect::<Vec<_>>();
+        let next = groups
+            .checked_mul(4)
+            .ok_or_else(|| Error::other("too many groups"))?;
+        requests::bounded(
+            requests::Memory {
+                request_bytes: &charges,
+                ..memory
+            },
+            workers,
+            resident,
+            |slot, share| {
+                let (i, m, held) = &pending[slot];
+                // An indexed parallel callback borrows the queue. Transfer
+                // ownership once, releasing the lock before the calculation.
+                let check = held
+                    .lock()
+                    .map_err(debug)?
+                    .take()
+                    .ok_or_else(|| Error::other("repeated confirmation"))?;
+                let check = check.confirm_with_workers(next, share).map_err(debug)?;
+                save(
+                    &out.join(i.to_string()),
+                    "refined.json",
+                    &details(m, check.ranking(), check.seed(), check.groups()),
+                )?;
+                Ok::<_, Error>((*i, share, summary(m, &check, true)))
+            },
+            |_, (i, share, value)| {
+                refinement_workers[i] = share;
+                results[i] = value;
+            },
+        )
+        .map_err(debug)?;
+    }
     let mut preparations = 0;
+    if results.len() != n || results.iter().any(Value::is_null) {
+        return Err(Error::other("incomplete confirmation"));
+    }
     let mut retained = 0;
     for cell in shared.markets.values() {
         if let Some(Ok(prepared)) = cell.get() {
@@ -410,7 +477,7 @@ fn main() -> Result<()> {
             "profiles":count, "markets":plan.markets(), "captures":plan.captures(),
             "preparations":preparations, "prepared_bytes":retained,
             "reserved_prepared_bytes":plan.prepared_bytes(), "shared_bytes":memory.shared_bytes,
-            "request_bytes":memory.request_bytes, "limit_bytes":memory.limit_bytes, "workers":grants
+            "request_bytes":memory.request_bytes, "limit_bytes":memory.limit_bytes, "workers":grants, "refinement_workers":refinement_workers
         }),
     )?;
     save(
