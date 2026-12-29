@@ -838,6 +838,7 @@ mod tests {
     #[test]
     fn raw_caps_cover_every_supported_identity_and_unrelated_gear() {
         use crate::{catalog::Catalog, dbc, intake, levels};
+        use sha2::{Digest, Sha256};
         let root = Path::new("../../apps/web/tests/auction/completion/fixtures");
         let db = dbc::load(Path::new("data")).unwrap();
         let levels = levels::load(Path::new("data")).unwrap();
@@ -845,6 +846,11 @@ mod tests {
         let mut total = 0;
         for &(name, realm, rows, _, limits) in SHAPES {
             let mut observed = [(0usize, 0usize); 2];
+            // Capture the same per-lot decisions as the three independent
+            // intake controls. Keep a streaming digest per wearer only.
+            let mut digests: [Sha256; Wearer::SUPPORTED.len()] =
+                std::array::from_fn(|_| Sha256::new());
+            let mut visited = [0usize; Wearer::SUPPORTED.len()];
             let inputs = intake::collect_many(
                 &Catalog::load(root, name).unwrap(),
                 realm,
@@ -852,12 +858,29 @@ mod tests {
                 &db,
                 &levels,
                 &party,
-                |_, _, _, _, _| {},
+                |w, a, mask, why, plain| {
+                    visited[w.index()] += 1;
+                    serde_json::to_writer(&mut digests[w.index()], &(a.id, mask, why, plain))
+                        .unwrap();
+                },
             )
             .unwrap();
             assert_eq!(inputs.len(), party.len());
+            assert_eq!(visited, [rows; Wearer::SUPPORTED.len()]);
+            let hashes = digests.map(|digest| digest.finalize());
+            for level in [81, 90] {
+                for (race, peer) in [("dark_iron_dwarf", "human"), ("maghar_orc", "orc")] {
+                    let i = Wearer::for_identity(race, level).unwrap().index();
+                    let j = Wearer::for_identity(peer, level).unwrap().index();
+                    assert_eq!(hashes[i], hashes[j], "{name} {realm} {race} {level}");
+                }
+            }
             for ((w, input), expected) in inputs.into_iter().zip(party) {
                 assert_eq!(w, expected);
+                println!(
+                    "decisions,{name},{realm},{w:?},{rows},{:x}",
+                    hashes[w.index()]
+                );
                 assert_eq!(input.receipt.rows, rows);
                 assert_eq!(input.audit.reasons.values().sum::<usize>(), rows);
                 let [head, chest] = input.slots;

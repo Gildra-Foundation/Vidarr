@@ -99,6 +99,9 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
     // Change only name and race in a complete independent source. Keep
     // both factions on identical gear and talents to isolate their effects.
     for level in ["81", "90"] {
+        // With the EU level-90 kit, one head makes Mag'har ranks two and
+        // three equal. The joint success case uses the US kit at that level.
+        let allied_source = if level == "81" { "human" } else { "tauren" };
         for (race, id, source) in [
             ("draenei", 11, "human"),
             ("dracthyr_horde", 16, "tauren"),
@@ -109,6 +112,8 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
             ("gnome", 7, "human"),
             ("orc", 2, "human"),
             ("troll", 8, "human"),
+            ("dark_iron_dwarf", 12, allied_source),
+            ("maghar_orc", 14, allied_source),
             ("night_elf_day", 4, "human"),
             ("night_elf_night", 4, "human"),
         ] {
@@ -217,6 +222,8 @@ fn all_races_and_levels_keep_their_own_slots_weapons_and_predictions() {
         assert_eq!(scores("kul_tiran"), scores("highmountain_tauren"));
         assert_ne!(scores("draenei"), scores("human"));
         assert_ne!(scores("orc"), scores("troll"));
+        assert_ne!(scores("maghar_orc"), scores("orc"));
+        assert_ne!(scores("dark_iron_dwarf"), scores("maghar_orc"));
         assert_ne!(scores("troll"), scores("draenei"));
         assert_ne!(scores("night_elf_day"), scores("night_elf_night"));
         assert_ne!(scores("dracthyr_horde"), scores("tauren"));
@@ -321,6 +328,8 @@ fn incomplete_or_unverified_gear_rejects_the_whole_batch_before_output() {
         s.replace("race=human", "race=orcish"),
         s.replace("race=human", "race=orc\ntime_of_day=day"),
         s.replace("race=human", "race=troll\ntime_of_day=night"),
+        s.replace("race=human", "race=dark_iron_dwarf\ntime_of_day=day"),
+        s.replace("race=human", "race=maghar_orc\ntime_of_day=night"),
         s.replace("race=human", "race=night_elf"),
         s.replace("race=human", "race=night_elf\ntime_of_day=dawn"),
         s.replace("race=human", "race=night_elf_day"),
@@ -347,18 +356,20 @@ fn incomplete_or_unverified_gear_rejects_the_whole_batch_before_output() {
     // Real faction-locked chest lots have no supported stat conversion.
     // Only the matching faction may reach conversion. Opposite and
     // unspecified factions must stop at the racial mask first.
-    for (lot, permitted, forbidden, horde_check) in [
+    for (lot, permitted, forbidden, horde_check, alliance_check) in [
         (
             "us-20261225-0018/1151/1860690583",
             "dracthyr_alliance",
             "dracthyr_horde",
             "race",
+            "stat_conversion",
         ),
         (
             "eu-20261224/1403/1288355815",
             "pandaren_horde",
             "pandaren_alliance",
             "stat_conversion",
+            "race",
         ),
     ] {
         for (race, reason) in [
@@ -366,6 +377,8 @@ fn incomplete_or_unverified_gear_rejects_the_whole_batch_before_output() {
             (forbidden, "race"),
             ("orc", horde_check),
             ("troll", horde_check),
+            ("maghar_orc", horde_check),
+            ("dark_iron_dwarf", alliance_check),
             ("pandaren", "race"),
         ] {
             let file = root.0.join(format!("{race}.simc"));

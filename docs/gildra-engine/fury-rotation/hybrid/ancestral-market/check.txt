@@ -1,0 +1,17 @@
+14 markets, 428022 rows per identity and level, 504 unchanged, 56 added
+42 archived decision hashes matched, all 56 new hashes matched same-faction peers
+DarkIronDwarf 81 max lots 282 max pairs 4437
+DarkIronDwarf 90 max lots 351 max pairs 5921
+MagharOrc 81 max lots 280 max pairs 4433
+MagharOrc 90 max lots 349 max pairs 5913
+dark_iron_dwarf eligible masks 12 lost with client ID 0 other-side client bits 0
+maghar_orc eligible masks 31 lost with client ID 31 other-side client bits 12
+36 views, wall min/median/max 6.1157 6.6678 6.6828 median CPU 5.0252 peak MiB 69.043
+prepare_live MiB 2.58
+reserved MiB 6.001
+peak preparation MiB 30.077
+40 views, wall min/median/max 7.2732 8.7019 10.5329 median CPU 5.346 peak MiB 71.824
+prepare_live MiB 2.867
+reserved MiB 6.667
+peak preparation MiB 30.077
+13 compiled mutants detected, two clean controls

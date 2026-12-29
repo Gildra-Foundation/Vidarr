@@ -1,0 +1,18 @@
+case,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,5,
+dark_iron_dwarf_faction,catalog,"(""dark_iron_dwarf"", 12, 2)","(""dark_iron_dwarf"", 12, 1)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+dark_iron_dwarf_client,catalog,"(""dark_iron_dwarf"", 12, 2)","(""dark_iron_dwarf"", 34, 2)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+dark_iron_dwarf_off_by_one,catalog,"(""dark_iron_dwarf"", 12, 2)","(""dark_iron_dwarf"", 13, 2)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+dark_iron_dwarf_wire_client,catalog,"check(race.into(), side.into(), wearer)","check(if race == 12 { 34. } else { race.into() }, side.into(), wearer)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+maghar_orc_faction,catalog,"(""maghar_orc"", 14, 1)","(""maghar_orc"", 14, 2)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+maghar_orc_client,catalog,"(""maghar_orc"", 14, 1)","(""maghar_orc"", 36, 1)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+maghar_orc_off_by_one,catalog,"(""maghar_orc"", 14, 1)","(""maghar_orc"", 15, 1)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+maghar_orc_wire_client,catalog,"check(race.into(), side.into(), wearer)","check(if race == 14 { 36. } else { race.into() }, side.into(), wearer)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+previous_stride,catalog,self.index() % RACES.len(),self.index() % 18,101,killed,5,catalog::identities::each_identity_is_unique_and_round_trips
+crossed_90,catalog,"        Self::DarkIronDwarf90,
+        Self::MagharOrc90,","        Self::MagharOrc90,
+        Self::DarkIronDwarf90,",101,killed,5,catalog::identities::each_identity_is_unique_and_round_trips
+wrap_cache,intake,1u64 << wearer.index(),1u64 << (wearer.index() % 16),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+wrap_cache_36,intake,1u64 << wearer.index(),1u64 << (wearer.index() % 36),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+last_alias,intake,1u64 << wearer.index(),1u64 << wearer.index().min(38),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+restored,,,,0,clean,5,

@@ -105,7 +105,8 @@ fn independent_headers_slots_and_talent_exclusions_are_mandatory() {
         assert_eq!(duplicate, [Issue::Duplicate(key.into())]);
     }
     for bad in [
-        normal.replace("blood_elf", "maghar_orc"),
+        normal.replace("blood_elf", "mag_har_orc"),
+        normal.replace("blood_elf", "darkiron_dwarf"),
         normal.replace("blood_elf", "zandalari_troll"),
         normal.replace("blood_elf", "Dwarf"),
         normal.replace("level=81", "level=83"),
@@ -190,9 +191,10 @@ fn verify_every_equipped_piece_and_weapon_before_scoring() {
 fn every_race_level_and_optional_slot_subset_reconstructs_exactly() {
     assert_eq!(
         RACES.map(|pair| pair.1),
-        [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 16, 17, 22, 24, 25, 26, 28, 32]
+        [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 22, 24, 25, 26, 28, 32]
     );
-    assert_eq!(race_id("maghar_orc"), None);
+    assert_eq!(race_id("dark_iron_dwarf"), Some(12));
+    assert_eq!(race_id("maghar_orc"), Some(14));
     assert_eq!(race_id("zandalari_troll"), None);
     for (race, id) in RACES
         .into_iter()

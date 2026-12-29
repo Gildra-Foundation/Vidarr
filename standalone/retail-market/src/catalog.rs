@@ -56,6 +56,8 @@ pub enum Wearer {
     Gnome81,
     Orc81,
     Troll81,
+    DarkIronDwarf81,
+    MagharOrc81,
     BloodElf90,
     Pandaren81,
     Dwarf81,
@@ -74,12 +76,14 @@ pub enum Wearer {
     Gnome90,
     Orc90,
     Troll90,
+    DarkIronDwarf90,
+    MagharOrc90,
 }
 
 // The two halves of SUPPORTED differ only in level. The wire rule below
 // never uses a drop level in place of the exact variant's required level.
 // These are the M70 race ID and faction (1 Horde, 2 Alliance, 0 unknown).
-const RACES: [(&str, u8, u8); 18] = [
+const RACES: [(&str, u8, u8); 20] = [
     ("blood_elf", 10, 1),
     ("pandaren", 24, 0),
     ("dwarf", 3, 2),
@@ -98,6 +102,10 @@ const RACES: [(&str, u8, u8); 18] = [
     ("gnome", 7, 2),
     ("orc", 2, 1),
     ("troll", 8, 1),
+    // Both pinned ItemSparse catalogs use compact race bits 11 and 13.
+    // ChrRaces IDs 34 and 36 would address unrelated bits in that field.
+    ("dark_iron_dwarf", 12, 2),
+    ("maghar_orc", 14, 1),
 ];
 
 impl Wearer {
@@ -122,6 +130,8 @@ impl Wearer {
         Self::Gnome81,
         Self::Orc81,
         Self::Troll81,
+        Self::DarkIronDwarf81,
+        Self::MagharOrc81,
         Self::BloodElf90,
         Self::Pandaren81,
         Self::Dwarf81,
@@ -140,6 +150,8 @@ impl Wearer {
         Self::Gnome90,
         Self::Orc90,
         Self::Troll90,
+        Self::DarkIronDwarf90,
+        Self::MagharOrc90,
     ];
 
     pub const fn index(self) -> usize {
@@ -173,7 +185,9 @@ impl Wearer {
             | Self::NightElf81
             | Self::Gnome81
             | Self::Orc81
-            | Self::Troll81 => 81,
+            | Self::Troll81
+            | Self::DarkIronDwarf81
+            | Self::MagharOrc81 => 81,
             Self::BloodElf90
             | Self::Pandaren90
             | Self::Dwarf90
@@ -191,7 +205,9 @@ impl Wearer {
             | Self::NightElf90
             | Self::Gnome90
             | Self::Orc90
-            | Self::Troll90 => 90,
+            | Self::Troll90
+            | Self::DarkIronDwarf90
+            | Self::MagharOrc90 => 90,
         }
     }
 
@@ -685,6 +701,79 @@ mod tests {
     }
 
     #[test]
+    fn allied_race_masks_match_flags_in_both_pinned_builds() {
+        let pins: BTreeMap<String, [String; 3]> =
+            serde_json::from_str(include_str!("../captures.json")).unwrap();
+        let mut counts = [0; 3];
+        for (snapshot, [_, _, hash]) in pins {
+            let catalog = Catalog::load(Path::new(ROOT), &snapshot).unwrap();
+            let req: Records<[String; 14]> =
+                read(&catalog.path.join("requirements.json.gz"), &hash).unwrap();
+            for (id, pair) in BTreeMap::from_iter(req.items) {
+                let [Some(a), Some(b)] = pair else { continue };
+                if a != b || matches!((a[1].as_str(), a[2].as_str()), ("0", "0") | ("-1", "-1")) {
+                    continue;
+                }
+                let side = a[9].parse::<u32>().unwrap() & 3;
+                let low = a[1].parse::<i64>().unwrap();
+                // Flags_1 gives an independent faction label for every restricted
+                // item in these captures, including items a Warrior cannot wear.
+                assert!(matches!(side, 1 | 2));
+                assert_eq!(low & (1 << 11) != 0, side == 2);
+                assert_eq!(low & (1 << 13) != 0, side == 1);
+                let rules = &catalog.decisions[&id];
+                let wrong_slot = rules.decision(Wearer::Dwarf90) == Err("wrong_slot");
+                for (wearer, faction) in [
+                    (Wearer::DarkIronDwarf81, 2),
+                    (Wearer::DarkIronDwarf90, 2),
+                    (Wearer::MagharOrc81, 1),
+                    (Wearer::MagharOrc90, 1),
+                ] {
+                    let expected = if wrong_slot {
+                        Some("wrong_slot")
+                    } else if side == faction {
+                        None
+                    } else {
+                        Some("race")
+                    };
+                    assert_eq!(
+                        rules.decision(wearer).err(),
+                        expected,
+                        "{snapshot} {id} {wearer:?}"
+                    );
+                }
+                counts[if wrong_slot { 0 } else { side as usize }] += 1;
+                println!(
+                    "faction_mask,{snapshot},{id},{},{},{side},{wrong_slot}",
+                    a[1], a[2]
+                );
+            }
+        }
+        assert_eq!(counts, [100, 31, 12]);
+    }
+
+    #[test]
+    fn one_bit_masks_distinguish_compact_ids_from_client_ids() {
+        for bit in 0..128 {
+            let mask = 1u128 << bit;
+            let mut f = fields(1);
+            f[1] = (mask as i64).to_string();
+            f[2] = ((mask >> 64) as i64).to_string();
+            let rules = super::classify([4, 4, 1], &f).unwrap();
+            for level in [81, 90] {
+                for (name, expected) in [("dark_iron_dwarf", 11), ("maghar_orc", 13)] {
+                    let w = Wearer::for_identity(name, level).unwrap();
+                    assert_eq!(
+                        rules.decision(w).is_ok(),
+                        bit == expected,
+                        "{w:?} bit {bit}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
     fn binding_and_price_boundary() {
         profile_bindings();
         check_catalog_limits();
@@ -865,6 +954,8 @@ mod identities {
             "gnome",
             "orc",
             "troll",
+            "dark_iron_dwarf",
+            "maghar_orc",
             "worgen",
             "dwarf",
             "pandaren",
@@ -910,6 +1001,8 @@ mod identities {
                 2 => 1 << 27,
                 3 => 1 << 21,
                 4 => 7 << 23,
+                5 => 1 << 11,
+                6 => 1 << 13,
                 _ => draw(),
             };
             let high = if i % 3 == 0 { 0 } else { u32::MAX };
@@ -943,6 +1036,8 @@ mod identities {
                     "gnome" => (1 << 6, 1),
                     "orc" => (1 << 1, 2),
                     "troll" => (1 << 7, 2),
+                    "dark_iron_dwarf" => (1 << 11, 1),
+                    "maghar_orc" => (1 << 13, 2),
                     name => panic!("{name}"),
                 };
                 let expected = if class == 2 {
