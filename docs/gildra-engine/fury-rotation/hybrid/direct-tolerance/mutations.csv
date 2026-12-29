@@ -1,0 +1,14 @@
+mutation,status,tests,failed
+baseline,clean,3,
+width,killed,3,test_integer_oracle
+relative_to_leader,killed,3,test_integer_oracle
+runner_up,killed,3,test_integer_oracle
+subset,killed,3,test_integer_oracle
+bad_se,killed,3,test_reject_invalid_inputs
+wrong_id,killed,3,test_reject_invalid_inputs
+wrong_seed,killed,3,test_reject_invalid_inputs
+boundary,killed,3,test_exact_bound
+strict,killed,3,test_exact_bound
+reused_winner,killed,3,test_exact_bound
+count_twice,killed,3,test_exact_bound
+restored,clean,3,
