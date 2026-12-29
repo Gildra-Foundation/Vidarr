@@ -1,7 +1,8 @@
 //! Multiple frozen shortlists for a single actor. Group samples never
 //! leave the reducer. Only unique stat vectors and requested contrasts do.
-use super::super::paired::Differences;
+use super::super::paired::{Differences, Prefix};
 use super::{reindex, Candidate, Comparison, Error, Failure, GearCheck, GearScreen, Weapon};
+use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
 
 fn vector(base: Candidate<'_>, row: Candidate<'_>) -> Result<[u64; 7], Failure> {
@@ -77,15 +78,17 @@ impl<'a> GearScreen<'a> {
             config,
             width,
             origin: config.seed,
-            reserved: config.groups,
+            prior: 0,
         };
-        round.evaluate(
-            base,
-            screens.into_iter().map(|screen| {
-                let pick = screen.best.first().map(|r| r.index + 1);
-                (screen.finalists(), pick)
-            }),
-        )
+        round
+            .evaluate(
+                base,
+                screens.into_iter().map(|screen| {
+                    let pick = screen.best.first().map(|r| r.index + 1);
+                    (screen.finalists(), pick, config.groups)
+                }),
+            )
+            .map(|(checks, unique, _)| (checks, unique))
     }
 }
 
@@ -106,9 +109,23 @@ impl<'a> GearCheck<'a> {
         groups: usize,
         workers: usize,
     ) -> Result<(Vec<Self>, usize), Failure> {
-        let first = checks.first().ok_or(Error::Stats)?;
-        if checks.iter().skip(1).any(|c| {
-            c.origin != first.origin
+        Self::confirm_prefixes(checks.into_iter().map(|c| (c, groups)).collect(), workers)
+            .map(|(checks, unique, _)| (checks, unique))
+    }
+
+    /// Check all original finalists on one or two predeclared lengths.
+    /// Each length has its own equipped baseline, gains and paired errors.
+    /// Shared inputs are prepared once and use a common fresh group range.
+    /// Returns checks in input order, distinct inputs including equipped,
+    /// and the sum of maximum requested groups per distinct input.
+    pub fn confirm_prefixes(
+        checks: Vec<(Self, usize)>,
+        workers: usize,
+    ) -> Result<(Vec<Self>, usize, usize), Failure> {
+        let first = &checks.first().ok_or(Error::Stats)?.0;
+        if checks.iter().any(|(c, groups)| {
+            *groups <= c.groups()
+                || c.origin != first.origin
                 || c.reserved != first.reserved
                 || c.width.to_bits() != first.width.to_bits()
                 || c.config.seed != first.config.seed
@@ -121,16 +138,20 @@ impl<'a> GearCheck<'a> {
             return Err(Error::Stats.into());
         }
         let base = first.finalists.first().ok_or(Error::Stats)?.1;
-        let (config, reserved) = first.next_round(groups, workers)?;
+        let longest = checks.iter().map(|p| p.1).max().ok_or(Error::Stats)?;
+        let (config, _) = first.next_round(longest, workers)?;
         let round = Round {
             config,
             width: first.width,
             origin: first.origin,
-            reserved,
+            prior: first.reserved,
         };
         // Discard the previous scores. Reuse only the frozen candidates
         // and their formula references, never the observed winners.
-        round.evaluate(base, checks.into_iter().map(|c| (c.finalists, c.pick)))
+        round.evaluate(
+            base,
+            checks.into_iter().map(|(c, n)| (c.finalists, c.pick, n)),
+        )
     }
 }
 
@@ -138,20 +159,27 @@ struct Round {
     config: Comparison,
     width: f64,
     origin: u64,
-    reserved: usize,
+    prior: usize,
+}
+
+#[derive(Default)]
+struct ListGroup {
+    models: Vec<usize>,
+    edges: BTreeSet<(usize, usize)>,
+    differences: BTreeSet<(usize, usize)>,
 }
 
 impl Round {
     fn evaluate<'a>(
         self,
         base: Candidate<'a>,
-        lists: impl ExactSizeIterator<Item = (Vec<(usize, Candidate<'a>)>, Option<usize>)>,
-    ) -> Result<(Vec<GearCheck<'a>>, usize), Failure> {
+        lists: impl ExactSizeIterator<Item = (Vec<(usize, Candidate<'a>)>, Option<usize>, usize)>,
+    ) -> Result<(Vec<GearCheck<'a>>, usize, usize), Failure> {
         let Self {
             config,
             width,
             origin,
-            reserved,
+            prior,
         } = self;
         if !width.is_finite() || width < 0. {
             return Err(Error::Stats.into());
@@ -159,10 +187,14 @@ impl Round {
         base.build.check_variable_talents(config.branch)?;
         let mut inputs = vec![base];
         let mut keys = BTreeMap::from([(vector(base, base)?, 0)]);
-        let mut edges = BTreeSet::new();
-        let mut contrasts = BTreeSet::new();
+        let mut groups = BTreeMap::<Reverse<usize>, ListGroup>::new();
+        let mut lengths = vec![0usize];
         let mut plans = Vec::with_capacity(lists.len());
-        for (finalists, pick) in lists {
+        for (finalists, pick, n) in lists {
+            if groups.len() == 2 && !groups.contains_key(&Reverse(n)) {
+                return Err(Error::Stats.into());
+            }
+            let group = groups.entry(Reverse(n)).or_default();
             if finalists.is_empty() || finalists.len() - 1 > config.batch_size {
                 return Err(Error::Stats.into());
             }
@@ -171,31 +203,60 @@ impl Round {
                 let key = vector(base, row)?;
                 let id = *keys.entry(key).or_insert_with(|| {
                     inputs.push(row);
+                    lengths.push(0);
                     inputs.len() - 1
                 });
                 if (local == 0 && id != 0) || id > config.batch_size {
                     return Err(Error::Stats.into());
                 }
+                lengths[id] = lengths[id].max(n);
+                let id = group
+                    .models
+                    .iter()
+                    .position(|m| *m == id)
+                    .unwrap_or_else(|| {
+                        group.models.push(id);
+                        group.models.len() - 1
+                    });
                 if local != 0 && id == 0 {
                     // A purchase equivalent to equipped still has a paired
                     // estimate, including the nonzero unpaired uncertainty.
-                    edges.insert((0, 0));
+                    group.edges.insert((0, 0));
                 }
                 ids.push(id);
             }
             let slot = super::pick_slot(&finalists, pick)?;
             if let Some(i) = slot {
-                edges.extend(ids.iter().map(|&id| (ids[i], id)));
-                Differences::plan(&ids, &mut contrasts);
+                group.edges.extend(ids.iter().map(|&id| (ids[i], id)));
+                Differences::plan(&ids, &mut group.differences);
             }
-            plans.push((finalists, ids, slot, pick));
+            plans.push((finalists, ids, slot, pick, n));
         }
-
-        let (scores, gains, errors) =
-            config.compare_edges(&inputs, edges.iter().copied().collect(), contrasts)?;
-        let paired: BTreeMap<_, _> = edges.into_iter().zip(gains).collect();
+        let work = lengths
+            .into_iter()
+            .try_fold(0usize, usize::checked_add)
+            .ok_or(Error::Overflow)?;
+        let prefixes = groups
+            .iter_mut()
+            .map(|(&Reverse(n), group)| Prefix {
+                groups: n,
+                models: std::mem::take(&mut group.models),
+                edges: group.edges.iter().copied().collect(),
+                differences: std::mem::take(&mut group.differences),
+            })
+            .collect();
+        let scores = config.compare_prefixes(&inputs, prefixes)?;
+        let outputs = groups
+            .into_iter()
+            .zip(scores)
+            .map(|((Reverse(n), group), (scores, gains, errors))| {
+                let paired: BTreeMap<_, _> = group.edges.into_iter().zip(gains).collect();
+                (n, (scores, paired, errors))
+            })
+            .collect::<BTreeMap<_, _>>();
         let mut checks = Vec::with_capacity(plans.len());
-        for (finalists, ids, slot, pick) in plans {
+        for (finalists, ids, slot, pick, groups) in plans {
+            let (scores, paired, errors) = outputs.get(&groups).ok_or(Error::Stats)?;
             let mut local = Vec::with_capacity(ids.len());
             let mut pairs = Vec::with_capacity(ids.len());
             for (position, &id) in ids.iter().enumerate() {
@@ -208,19 +269,18 @@ impl Round {
                     pairs.push(paired[&(ids[i], id)]);
                 }
             }
-            let ranked =
-                Comparison::order_scores(&local, &pairs, slot, width, |i| ids[i], &errors)?;
+            let ranked = Comparison::order_scores(&local, &pairs, slot, width, |i| ids[i], errors)?;
             checks.push(GearCheck {
                 ranking: reindex(ranked, &finalists),
                 finalists,
-                config,
+                config: Comparison { groups, ..config },
                 width,
                 pick,
                 origin,
-                reserved,
+                reserved: prior.checked_add(groups).ok_or(Error::Overflow)?,
             });
         }
-        Ok((checks, inputs.len()))
+        Ok((checks, inputs.len(), work))
     }
 }
 
@@ -235,6 +295,41 @@ mod tests {
 
     fn build(hero: u32) -> Fury {
         Fury::new(&[(112261, 1), (112265, 1), (112277, 1), (hero, 1)]).unwrap()
+    }
+
+    #[test]
+    fn prefixes_reject_missing_baselines_invalid_spans_and_edges() {
+        let build = build(117400);
+        let inputs = [base(&build); 2];
+        let cfg = config(Branch::Thane);
+        let plan = |groups, models, edges| Prefix {
+            groups,
+            models,
+            edges,
+            differences: BTreeSet::new(),
+        };
+        let full = || plan(cfg.groups, vec![0, 1], vec![(0, 1)]);
+        assert!(cfg.compare_prefixes(&inputs, vec![]).is_err());
+        assert!(cfg
+            .compare_prefixes(&inputs, vec![full(), full(), full()])
+            .is_err());
+        assert!(cfg
+            .compare_prefixes(&inputs, vec![plan(16, vec![0], vec![])])
+            .is_err());
+        for malformed in [
+            plan(1, vec![0], vec![]),
+            plan(33, vec![0], vec![]),
+            plan(16, vec![0, 1, 0], vec![]),
+            plan(16, vec![1, 0], vec![]),
+            plan(16, vec![], vec![]),
+            plan(16, vec![0, 2], vec![]),
+            plan(16, vec![0], vec![(1, 0)]),
+            plan(16, vec![0], vec![(0, 1)]),
+        ] {
+            assert!(cfg
+                .compare_prefixes(&inputs, vec![full(), malformed])
+                .is_err());
+        }
     }
 
     fn item(strength: f64) -> [ItemStats; 1] {
@@ -607,5 +702,179 @@ mod tests {
         let mut mixed = actor.screen_gear(&options, 1, gear).unwrap();
         mixed.best[0].value.weapons = [&weapon, &HAND];
         assert!(GearScreen::verify_many(vec![mixed], cfg, 2.).is_err());
+    }
+    #[test]
+    fn prefixes_match_standalone_checks_for_both_branches_and_same_seed() {
+        let baseline = item(35.);
+        let mut options = [35., 40., 65., 65., 90., 110.].map(item);
+        options[2][0].ratings[0] = 45.;
+        options[3][0].ratings[1] = 90.;
+        for (branch, hero) in [(Branch::Thane, 117400), (Branch::Slayer, 117411)] {
+            let build = build(hero);
+            let actor = Candidate {
+                items: &baseline,
+                ..base(&build)
+            };
+            let cfg = Comparison {
+                groups: 3,
+                batch_size: 5,
+                workers: 1,
+                ..config(branch)
+            };
+            let rows = [
+                &options[1..4],
+                &options[..3],
+                &options[3..],
+                &options[2..3],
+                &options[..0],
+            ];
+            let (initial, n) = GearScreen::verify_many(
+                rows.iter()
+                    .map(|list| actor.screen_gear(list, 1, gear).unwrap())
+                    .collect(),
+                cfg,
+                2.,
+            )
+            .unwrap();
+            assert_eq!(n, 6);
+            let lengths = [7, 13, 7, 13, 7];
+            // Only 35,40 and the crit alternative at 65 need 13 groups.
+            let expected: Vec<_> = initial
+                .iter()
+                .zip(lengths)
+                .map(|(c, n)| copy_check(c).confirm_with_workers(n, 1).unwrap())
+                .collect();
+            for (workers, order) in [
+                (1, [0, 1, 2, 3, 4]),
+                (3, [3, 1, 2, 0, 4]),
+                (2, [4, 2, 1, 3, 0]),
+            ] {
+                let jobs = order.map(|i| (copy_check(&initial[i]), lengths[i]));
+                let (actual, unique, work) =
+                    GearCheck::confirm_prefixes(Vec::from(jobs), workers).unwrap();
+                assert_eq!((actual.len(), unique, work), (5, 6, 3 * 13 + 3 * 7));
+                for (i, c) in order.into_iter().zip(actual) {
+                    let reference = &expected[i];
+                    assert_eq!(c.ranking(), reference.ranking());
+                    assert_eq!(c.seed(), reference.seed());
+                    assert_ne!(c.seed(), initial[i].seed());
+                    assert_eq!(c.groups(), lengths[i]);
+                    assert_eq!(c.reserved, cfg.groups + lengths[i]);
+                    assert_eq!(c.pick, reference.pick);
+                    assert_eq!(c.config.workers, workers);
+                    assert_eq!(
+                        c.next_round(17, 1).unwrap().0.seed,
+                        reference.next_round(17, 1).unwrap().0.seed
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn prefixes_reject_excess_lengths_unfunded_unions_and_short_passes() {
+        let baseline = item(35.);
+        let options = [40., 80., 90.].map(item);
+        let b = build(117411);
+        let actor = Candidate {
+            items: &baseline,
+            ..base(&b)
+        };
+        let cfg = Comparison {
+            groups: 2,
+            batch_size: 2,
+            workers: 1,
+            ..config(Branch::Slayer)
+        };
+        let checks = options.each_ref().map(|row| {
+            actor
+                .screen_gear(std::slice::from_ref(row), 1, gear)
+                .unwrap()
+                .verify_paired(cfg, 2.)
+                .unwrap()
+        });
+        for lengths in [
+            [2, 4, 4],
+            [4, 2, 4],
+            [3, 4, 5],
+            [5, 4, 3],
+            [5, 5, usize::MAX],
+        ] {
+            let jobs = lengths.map(|n| (copy_check(&checks[0]), n));
+            assert!(GearCheck::confirm_prefixes(Vec::from(jobs), 1).is_err());
+        }
+        let jobs = checks.into_iter().zip([6, 3, 3]).collect();
+        assert!(GearCheck::confirm_prefixes(jobs, 1).is_err());
+        assert!(GearCheck::confirm_prefixes(Vec::new(), 1).is_err());
+    }
+
+    #[test]
+    fn prefixes_count_overlapping_inputs_at_their_longest_length() {
+        let baseline = item(15.);
+        let b = build(117400);
+        let actor = Candidate {
+            items: &baseline,
+            ..base(&b)
+        };
+        let cfg = Comparison {
+            groups: 2,
+            batch_size: 5,
+            workers: 1,
+            ..config(Branch::Thane)
+        };
+        let pool = [15., 30., 50., 75., 100., 150.].map(item);
+        let mut state = 0x5bad2211_u32;
+        let mut draw = || {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            state as usize
+        };
+        let lists: Vec<_> = (0..12)
+            .map(|_| {
+                (0..draw() % 6)
+                    .map(|_| pool[draw() % pool.len()])
+                    .collect::<Vec<_>>()
+            })
+            .collect();
+        let initial = GearScreen::verify_many(
+            lists
+                .iter()
+                .map(|l| actor.screen_gear(l, 1, gear).unwrap())
+                .collect(),
+            cfg,
+            2.,
+        )
+        .unwrap()
+        .0;
+        let run = |lengths: &[usize]| {
+            GearCheck::confirm_prefixes(
+                initial
+                    .iter()
+                    .zip(lengths)
+                    .map(|(c, &n)| (copy_check(c), n))
+                    .collect(),
+                1,
+            )
+            .unwrap()
+        };
+        let short = run(&[3; 12]).0;
+        let long = run(&[6; 12]).0;
+        for _ in 0..8 {
+            let lengths: [usize; 12] =
+                std::array::from_fn(|_| if draw() & 128 == 0 { 3 } else { 6 });
+            let mut work = BTreeMap::new();
+            for (list, n) in lists.iter().zip(lengths) {
+                for row in list.iter().chain(std::iter::once(&baseline)) {
+                    let len = work.entry(row[0].strength.to_bits()).or_insert(0);
+                    *len = (*len).max(n);
+                }
+            }
+            let (results, unique, samples) = run(&lengths);
+            assert_eq!(unique, work.len());
+            assert_eq!(samples, work.values().sum::<usize>());
+            for (i, n) in lengths.into_iter().enumerate() {
+                let reference = if n == 3 { &short[i] } else { &long[i] };
+                assert_eq!(results[i].ranking(), reference.ranking());
+            }
+        }
     }
 }

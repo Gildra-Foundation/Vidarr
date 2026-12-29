@@ -4,6 +4,15 @@
 mod differences;
 pub(super) use differences::{Differences, Errors};
 
+/// Local columns and requested edges for one predeclared prefix.
+/// Column zero is always the equipped model from the shared input.
+pub(super) struct Prefix {
+    pub groups: usize,
+    pub models: Vec<usize>,
+    pub edges: Vec<(usize, usize)>,
+    pub differences: std::collections::BTreeSet<(usize, usize)>,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Gain {
     pub percent: f64,

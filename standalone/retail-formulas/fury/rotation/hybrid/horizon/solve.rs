@@ -324,7 +324,7 @@ impl Horizon {
                 retry,
                 &counts,
                 workers,
-                None,
+                &mut [],
             )?;
             for (j, &i) in indices.iter().enumerate().skip(1) {
                 result.seeds[i] = retry;
@@ -367,7 +367,7 @@ impl Horizon {
             estimates,
             references,
             gains,
-        } = Self::reduce(models.iter(), duration_us, next, &counts, workers, None)?;
+        } = Self::reduce(models.iter(), duration_us, next, &counts, workers, &mut [])?;
         let met = gains
             .iter()
             .all(|g| g.standard_error_pp <= goal.target_se_pp);
@@ -606,7 +606,7 @@ impl Horizon {
             seed,
             &vec![groups; models.len()],
             workers,
-            None,
+            &mut [],
         )?;
         Ok((r.estimates, r.gains))
     }
@@ -617,17 +617,17 @@ impl Horizon {
         seed: u64,
         counts: &[usize],
         workers: usize,
-        mut leader: Option<&mut shortlist::Leader>,
+        leaders: &mut [shortlist::Leader],
     ) -> Result<Results, Failure> {
         let workers = NonZeroUsize::new(workers).ok_or(Error::Stats)?;
         if counts.is_empty()
             || counts.len() != models.len()
-            || (leader.is_some() && counts.iter().any(|&n| n != counts[0]))
             || counts[0] > u32::MAX as usize
             || counts.iter().any(|&n| n < 2 || n > counts[0])
         {
             return Err(Error::Stats.into());
         }
+        let routes = shortlist::routes(leaders, counts)?;
         let mut laws: Vec<Law<'_>> = Vec::new();
         let mut by_key = reuse::Representatives::default();
         for (i, model) in models.enumerate() {
@@ -753,8 +753,8 @@ impl Horizon {
                     sample.damage += sample.lightning * (q - 1.);
                     sample.lightning *= q;
                     sample.final_damage += sample.final_lightning * (q - 1.);
-                    if let Some(l) = leader.as_deref_mut() {
-                        l.observe(index, sample.damage, time);
+                    if let Some(&(list, local)) = routes.get(index) {
+                        leaders[list].observe(local, sample.damage, time);
                     }
                     if index == 0 {
                         base = sample.damage;

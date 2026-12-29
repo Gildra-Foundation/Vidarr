@@ -1,0 +1,23 @@
+running 20 tests
+test fury::rotation::hybrid::gear::gaps::displaced_pick_never_supplies_the_new_leaders_error ... ok
+test fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids ... ok
+test fury::rotation::hybrid::gear::many::tests::confirmation_matches_separate_disjoint_rounds_with_or_without_a_pick ... ok
+test fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs ... ok
+test fury::rotation::hybrid::gear::many::tests::both_branches_preserve_local_picks_and_independent_confirmation ... ok
+test fury::rotation::hybrid::gear::many::tests::equality_uses_exact_columns_and_caps_the_union_before_sampling ... ok
+test fury::rotation::hybrid::gear::many::tests::prefixes_count_overlapping_inputs_at_their_longest_length ... ok
+test fury::rotation::hybrid::gear::many::tests::prefixes_reject_excess_lengths_unfunded_unions_and_short_passes ... ok
+test fury::rotation::hybrid::gear::many::tests::prefixes_reject_missing_baselines_invalid_spans_and_edges ... ok
+test fury::rotation::hybrid::gear::many::tests::reject_mixed_profiles_including_weapon_order_and_resolution ... ok
+test fury::rotation::hybrid::gear::many::tests::prefixes_match_standalone_checks_for_both_branches_and_same_seed ... ok
+test fury::rotation::hybrid::gear::tests::direct_pairs_match_a_separate_run_with_the_frozen_pick_equipped ... ok
+test fury::rotation::hybrid::gear::tests::both_branches_keep_market_indices_and_match_exhaustive_checks ... ok
+test fury::rotation::hybrid::gear::tests::paired_refinement_includes_ties_and_uses_the_error_of_the_challenger ... ok
+test fury::rotation::hybrid::gear::tests::keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors ... ok
+test fury::rotation::hybrid::horizon::solve::shortlist::tests::loss_uses_other_rows_and_the_winners_lower_band ... ok
+test fury::rotation::hybrid::horizon::solve::shortlist::tests::paired_leader_uses_the_second_stream_after_index_filtering ... ok
+test fury::rotation::hybrid::horizon::solve::shortlist::tests::prefixes_require_dense_equal_length_observations_per_list ... ok
+test fury::rotation::hybrid::horizon::solve::shortlist::tests::retaining_leaders_never_drops_a_wide_outsider_or_the_baseline ... ok
+test fury::rotation::hybrid::horizon::solve::bounded::tests::bounded_and_joint_comparisons_agree_with_repeated_and_ragged_inputs ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 520 filtered out; finished in 7.01s

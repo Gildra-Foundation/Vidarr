@@ -14,6 +14,31 @@ pub(super) struct Leader {
     pub(super) differences: paired::Differences,
 }
 
+/// Every list needs complete observations for each of its own groups.
+pub(super) fn routes(lists: &[Leader], counts: &[usize]) -> Result<Vec<(usize, usize)>, Failure> {
+    if lists.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut routes = Vec::with_capacity(counts.len());
+    for (index, list) in lists.iter().enumerate() {
+        let start = routes.len();
+        let size = list.damage.len();
+        if size == 0
+            || size > counts.len() - start
+            || counts[start..start + size]
+                .iter()
+                .any(|&n| n != counts[start])
+        {
+            return Err(Error::Stats.into());
+        }
+        routes.extend((0..size).map(|local| (index, local)));
+    }
+    if routes.len() != counts.len() {
+        return Err(Error::Stats.into());
+    }
+    Ok(routes)
+}
+
 impl Leader {
     pub(super) fn new(slot: usize, n: usize) -> Self {
         Self::for_edges(n, (0..n).map(|i| (slot, i)).collect())
@@ -96,7 +121,7 @@ fn rank(
         seed,
         &vec![groups; indices.len()],
         workers,
-        leader,
+        leader.map_or(&mut [], std::slice::from_mut),
     )?;
     let order = Horizon::standings(results.estimates[0].dps, &results.gains, top, width)?;
     let mut rows: Vec<_> = order
@@ -276,6 +301,25 @@ mod tests {
     use super::*;
 
     #[test]
+    fn prefixes_require_dense_equal_length_observations_per_list() {
+        let sets = [Leader::new(0, 2), Leader::new(0, 3)];
+        assert_eq!(
+            routes(&sets, &[11, 11, 7, 7, 7]).unwrap(),
+            vec![(0, 0), (0, 1), (1, 0), (1, 1), (1, 2)]
+        );
+        for invalid in [
+            &[11, 7, 7, 7, 7][..],
+            &[11, 11, 7, 7, 1],
+            &[11, 11, 7],
+            &[11, 11, 7, 7, 7, 7],
+        ] {
+            assert!(routes(&sets, invalid).is_err());
+        }
+        assert!(routes(&[Leader::new(0, 0)], &[]).is_err());
+        assert!(routes(&[], &[11, 7, 7]).unwrap().is_empty());
+    }
+
+    #[test]
     fn paired_leader_uses_the_second_stream_after_index_filtering() {
         let models = models(&[&[], &[], &[136069], &[], &[136069]]);
         let pilot = || {
@@ -302,7 +346,7 @@ mod tests {
             seed,
             &[128; 5],
             1,
-            None,
+            &mut [],
         )
         .unwrap();
         // Reordering a shared law reverses the Lightning multiplier.

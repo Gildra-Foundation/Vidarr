@@ -2,7 +2,7 @@
 //! Each batch uses the same baseline, seed and group indices, so a change
 //! in the memory limit does not change the paired estimator.
 use super::{
-    paired::{Differences, Errors},
+    paired::{Differences, Errors, Prefix},
     shortlist::Leader,
     Error, Failure, Gain, Horizon,
 };
@@ -47,7 +47,7 @@ impl Comparison {
     /// The equipped actor is input zero. Results retain all original positions.
     /// No sorting or elimination is performed inside a batch.
     pub fn compare(&self, inputs: &[Candidate<'_>]) -> Result<Vec<Score>, Failure> {
-        self.batches(inputs, None)
+        self.batches(inputs)
     }
 
     /// The second reference must be chosen before the first draw. Retain
@@ -78,24 +78,97 @@ impl Comparison {
         edges: Vec<(usize, usize)>,
         contrasts: BTreeSet<(usize, usize)>,
     ) -> Result<Contrasts, Failure> {
-        let n = inputs.len();
-        if n == 0 || n - 1 > self.batch_size || edges.iter().any(|&(a, b)| a >= n || b >= n) {
-            return Err(Error::Stats.into());
-        }
-        let mut pairs = Leader::for_edges(n, edges);
-        pairs.differences = Differences::new(n, contrasts).ok_or(Error::Stats)?;
-        let scores = self.batches(inputs, Some(&mut pairs))?;
-        let errors = std::mem::take(&mut pairs.differences)
-            .finish(self.groups, self.duration_us as f64 / 1e6)
-            .ok_or(Error::Stats)?;
-        Ok((scores, pairs.finish()?, errors))
+        let prefix = Prefix {
+            groups: self.groups,
+            models: (0..inputs.len()).collect(),
+            edges,
+            differences: contrasts,
+        };
+        self.compare_prefixes(inputs, vec![prefix])?
+            .pop()
+            .ok_or(Error::Stats.into())
     }
 
-    fn batches(
+    /// One prepared model per distinct input. The ordered reducer emits
+    /// separate running statistics for each requested prefix, yet evaluates
+    /// a shared model only up to the longest prefix requesting it.
+    pub(in crate::fury::rotation::hybrid) fn compare_prefixes(
         &self,
         inputs: &[Candidate<'_>],
-        mut pairs: Option<&mut Leader>,
-    ) -> Result<Vec<Score>, Failure> {
+        plans: Vec<Prefix>,
+    ) -> Result<Vec<Contrasts>, Failure> {
+        if inputs.is_empty()
+            || inputs.len() - 1 > self.batch_size
+            || self.batch_size == 0
+            || !(1..=2).contains(&plans.len())
+            || self.workers == 0
+            || self.duration_us == 0
+            || plans[0].groups != self.groups
+            || self.groups > u32::MAX as usize
+        {
+            return Err(Error::Stats.into());
+        }
+        let mut columns = Vec::new();
+        let mut counts = Vec::new();
+        let mut leaders = Vec::new();
+        let mut sizes = Vec::new();
+        for plan in plans {
+            let n = plan.models.len();
+            if plan.groups < 2
+                || plan.groups > self.groups
+                || n > inputs.len()
+                || plan.models.first() != Some(&0)
+                || plan.models.iter().any(|&i| i >= inputs.len())
+                || plan.edges.iter().any(|&(a, b)| a >= n || b >= n)
+            {
+                return Err(Error::Stats.into());
+            }
+            let mut leader = Leader::for_edges(n, plan.edges);
+            leader.differences = Differences::new(n, plan.differences).ok_or(Error::Stats)?;
+            leaders.push(leader);
+            columns.extend(plan.models);
+            counts.extend(std::iter::repeat_n(plan.groups, n));
+            sizes.push((n, plan.groups));
+        }
+        let models = self.prepare(inputs)?;
+        let result = Horizon::reduce(
+            columns.iter().map(|&i| &models[i]),
+            self.duration_us,
+            self.seed,
+            &counts,
+            self.workers,
+            &mut leaders,
+        )?;
+        let mut start = 0;
+        let mut outputs = Vec::new();
+        for (mut leader, (n, groups)) in leaders.into_iter().zip(sizes) {
+            let errors = std::mem::take(&mut leader.differences)
+                .finish(groups, self.duration_us as f64 / 1e6)
+                .ok_or(Error::Stats)?;
+            // Each column was compared to column zero over its own
+            // prefix. The repeated baseline itself always has zero gain.
+            let scores = (start..start + n)
+                .map(|i| Score {
+                    dps: result.estimates[i].dps,
+                    standard_error: result.estimates[i].standard_error,
+                    gain: if i == start {
+                        Gain {
+                            percent: 0.,
+                            standard_error_pp: 0.,
+                            unpaired_error_pp: 0.,
+                        }
+                    } else {
+                        result.gains[i - 1]
+                    },
+                })
+                .collect();
+            outputs.push((scores, leader.finish()?, errors));
+            start += n;
+        }
+        Ok(outputs)
+    }
+
+    fn batches(&self, inputs: &[Candidate<'_>]) -> Result<Vec<Score>, Failure> {
         if inputs.is_empty()
             || self.batch_size == 0
             || self.workers == 0
@@ -123,7 +196,7 @@ impl Comparison {
                 self.seed,
                 &counts,
                 self.workers,
-                pairs.take(),
+                &mut [],
             )?;
             let baseline = Score {
                 dps: result.estimates[0].dps,
