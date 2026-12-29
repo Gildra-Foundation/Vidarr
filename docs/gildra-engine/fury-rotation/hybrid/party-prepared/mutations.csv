@@ -1,0 +1,20 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,3,
+accept_everyone,Wearer::from_profile(actor) != Ok(self.wearer),false,101,killed,3,prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+ignore_race,Wearer::from_profile(actor) != Ok(self.wearer),actor.candidate().build.level() != self.wearer.level(),101,killed,3,prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+wrong_tag,"self.wearer
+","Wearer::BloodElf81
+",101,killed,3,prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+streamed,"self.check(actor)?;
+        plate::streamed(actor,","plate::streamed(actor,",101,killed,3,prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+exhaustive,"self.check(actor)?;
+        plate::exhaustive(actor,","plate::exhaustive(actor,",101,killed,3,prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+streamed_stat_only,"self.check(actor)?;
+        plate::streamed_stat_only(actor,","plate::streamed_stat_only(actor,",101,killed,3,prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+exhaustive_stat_only,"self.check(actor)?;
+        plate::exhaustive_stat_only(actor,","plate::exhaustive_stat_only(actor,",101,killed,3,prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+streamed_unreported,"plate::streamed(actor,","plate::streamed_stat_only(actor,",101,killed,3,prepared_offers_cannot_bypass_actor_or_worker_checks prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+streamed_blocked,"plate::streamed_stat_only(actor,","plate::streamed(actor,",101,killed,3,prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+exhaustive_unreported,"plate::exhaustive(actor,","plate::exhaustive_stat_only(actor,",101,killed,3,prepared_offers_cannot_bypass_actor_or_worker_checks prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+exhaustive_blocked,"plate::exhaustive_stat_only(actor,","plate::exhaustive(actor,",101,killed,3,prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases
+restored,,,0,clean,3,

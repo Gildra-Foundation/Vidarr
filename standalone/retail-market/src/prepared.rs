@@ -2,7 +2,7 @@
 //! offers. The caller owns its lifetime and can discard it after one wave.
 //! Eligibility and first-rejection counts are specific to the exact budget.
 use crate::{
-    catalog::Catalog,
+    catalog::{Catalog, Wearer},
     dbc::Tables,
     intake::{self, Audit, Intake},
     levels::Levels,
@@ -18,6 +18,7 @@ use retail_formulas::{
 use std::mem::{size_of, size_of_val};
 
 pub struct Prepared {
+    wearer: Wearer,
     realm: u32,
     budget: u64,
     receipt: Receipt,
@@ -39,16 +40,53 @@ impl Prepared {
         levels: &Levels,
     ) -> Result<Self, String> {
         let input = intake::collect(catalog, realm, budget, db, levels, |_, _, _, _| {})?;
-        Ok(Self::freeze(input, realm, budget))
+        Ok(Self::freeze(input, realm, budget, Wearer::BloodElf81))
     }
 
-    fn freeze(input: Intake, realm: u32, budget: u64) -> Self {
+    /// The archive is verified once even when eligibility differs by race or
+    /// level. Only the matching actor can use each resulting view.
+    pub fn load_many(
+        catalog: &Catalog,
+        realm: u32,
+        budget: u64,
+        db: &Tables,
+        levels: &Levels,
+        wearers: &[Wearer],
+    ) -> Result<Box<[Self]>, String> {
+        let inputs = intake::collect_many(
+            catalog,
+            realm,
+            budget,
+            db,
+            levels,
+            wearers,
+            |_, _, _, _, _| {},
+        )?;
+        Ok(inputs
+            .into_iter()
+            .map(|(wearer, input)| Self::freeze(input, realm, budget, wearer))
+            .collect())
+    }
+
+    pub fn wearer(&self) -> Wearer {
+        self.wearer
+    }
+
+    fn check(&self, actor: &StaticProfile) -> Result<(), plate::Error> {
+        if Wearer::from_profile(actor) != Ok(self.wearer) {
+            return Err(plate::Error::UnsupportedProfile);
+        }
+        Ok(())
+    }
+
+    fn freeze(input: Intake, realm: u32, budget: u64, wearer: Wearer) -> Self {
         let Intake {
             receipt,
             audit,
             slots,
         } = input;
         Self {
+            wearer,
             realm,
             budget,
             receipt,
@@ -114,6 +152,7 @@ impl Prepared {
         actor: &'a StaticProfile,
         workers: usize,
     ) -> Result<Market<'a>, plate::Error> {
+        self.check(actor)?;
         plate::streamed(actor, self.offers(), self.budget, workers)
     }
 
@@ -123,7 +162,27 @@ impl Prepared {
         actor: &'a StaticProfile,
         workers: usize,
     ) -> Result<Market<'a>, plate::Error> {
+        self.check(actor)?;
         plate::exhaustive(actor, self.offers(), self.budget, workers)
+    }
+
+    /// Explicit stat-only comparison. Caller must publish all excluded runes.
+    pub fn streamed_stat_only<'a>(
+        &self,
+        actor: &'a StaticProfile,
+        workers: usize,
+    ) -> Result<Market<'a>, plate::Error> {
+        self.check(actor)?;
+        plate::streamed_stat_only(actor, self.offers(), self.budget, workers)
+    }
+
+    pub fn exhaustive_stat_only<'a>(
+        &self,
+        actor: &'a StaticProfile,
+        workers: usize,
+    ) -> Result<Market<'a>, plate::Error> {
+        self.check(actor)?;
+        plate::exhaustive_stat_only(actor, self.offers(), self.budget, workers)
     }
 }
 
@@ -151,6 +210,106 @@ mod tests {
             .predictions()
             .map(|(i, x)| (m.id(i), m.cart(i), x.to_bits()))
             .collect()
+    }
+
+    fn assert_equipped(m: &Market<'_>, actor: &StaticProfile) {
+        let c = m.candidates()[0];
+        let expected = actor.candidate();
+        assert_eq!(c.items.len(), 1);
+        let stats = |s: retail_formulas::fury::equipped::ItemStats| {
+            (s.strength, s.armor, s.bonus_armor, s.ratings)
+        };
+        assert_eq!(stats(c.items[0]), stats(expected.items[0]));
+        assert_eq!(c.race, expected.race);
+        assert!(std::ptr::eq(c.build, expected.build));
+        for hand in 0..2 {
+            assert!(std::ptr::eq(c.weapons[hand], expected.weapons[hand]));
+        }
+    }
+
+    fn actors() -> [StaticProfile; 3] {
+        [
+            Control::Elkardia.load_static(HERO).unwrap(),
+            Control::Mid1
+                .load_static(include_str!("../../fury-poc/inputs/MID1.simc"))
+                .unwrap(),
+            Control::Mid2
+                .load_static(include_str!("../../fury-poc/inputs/MID2.simc"))
+                .unwrap(),
+        ]
+    }
+
+    #[test]
+    fn prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases() {
+        let actors = actors();
+        for wearer in Wearer::ALL {
+            let input = synthetic(Slots::default());
+            let market = Prepared::freeze(input, 1, 0, wearer);
+            assert_eq!(market.wearer(), wearer);
+            for (i, actor) in actors.iter().enumerate() {
+                for compute in [Prepared::streamed, Prepared::exhaustive] {
+                    assert_eq!(
+                        compute(&market, actor, 1).is_ok(),
+                        i == wearer.index() && i != 2
+                    );
+                }
+                for compute in [Prepared::streamed_stat_only, Prepared::exhaustive_stat_only] {
+                    let result = compute(&market, actor, 1);
+                    if i == wearer.index() {
+                        let m = result.unwrap();
+                        assert_eq!((m.feasible, m.unique, m.cart(0).lots), (1, 1, [0, 0]));
+                        assert_equipped(&m, actor);
+                    } else {
+                        assert_eq!(result.err(), Some(plate::Error::UnsupportedProfile));
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    #[cfg_attr(debug_assertions, ignore = "use release for the full input inventory")]
+    fn raw_profile_market_dimensions() {
+        let db = dbc::load(Path::new("data")).unwrap();
+        let levels = levels::load(Path::new("data")).unwrap();
+        let root = Path::new(FIXTURES);
+        let actors = actors();
+        let snapshots: std::collections::BTreeMap<String, Value> =
+            serde_json::from_str(include_str!("../captures.json")).unwrap();
+        let mut count = 0;
+        for name in snapshots.keys() {
+            let catalog = Catalog::load(root, name).unwrap();
+            let manifest: Value =
+                serde_json::from_slice(&fs::read(root.join(name).join("manifest.json")).unwrap())
+                    .unwrap();
+            for entry in manifest["files"].as_array().unwrap() {
+                let Some(id) = entry["id"].as_u64() else {
+                    continue;
+                };
+                let realm = u32::try_from(id).unwrap();
+                let markets =
+                    Prepared::load_many(&catalog, realm, MAX_COPPER, &db, &levels, &Wearer::ALL)
+                        .unwrap();
+                assert_eq!(markets.len(), 3);
+                for (market, actor) in markets.iter().zip(&actors) {
+                    let w = market.wearer();
+                    let offers = market.slots.iter().map(|x| x.len()).sum::<usize>();
+                    let full = market.exhaustive_stat_only(actor, 1).unwrap();
+                    let short = market.streamed_stat_only(actor, 3).unwrap();
+                    assert_eq!((full.unique, full.feasible), (short.unique, short.feasible));
+                    assert_eq!(picks(&short), picks(&full));
+                    assert_equipped(&full, actor);
+                    println!(
+                        "shape,{name},{realm},{w:?},{offers},{},{},{}",
+                        full.feasible,
+                        full.unique,
+                        market.retained_bytes()
+                    );
+                    count += 1;
+                }
+            }
+        }
+        assert_eq!(count, 42);
     }
 
     fn synthetic(slots: Slots) -> Intake {
@@ -220,7 +379,7 @@ mod tests {
                 + input.receipt.digest.capacity()
                 + input.receipt.region.capacity()
                 + input.receipt.sources[0].capacity();
-            let prepared = Prepared::freeze(input, realm, budget);
+            let prepared = Prepared::freeze(input, realm, budget, Wearer::BloodElf81);
             assert_eq!(prepared.receipt(), &receipt);
             assert_eq!((prepared.realm(), prepared.budget()), (realm, budget));
             assert_eq!(serde_json::to_value(prepared.audit()).unwrap(), audit);
@@ -245,7 +404,7 @@ mod tests {
 
     #[test]
     fn prepared_offers_cannot_bypass_actor_or_worker_checks() {
-        let p = Prepared::freeze(synthetic(Slots::default()), 1, 0);
+        let p = Prepared::freeze(synthetic(Slots::default()), 1, 0, Wearer::BloodElf81);
         let actor = Control::Elkardia.load_static(HERO).unwrap();
         let blocked = Control::Elkardia
             .load_static(&format!("{HERO}\nomnium_talents=136822/136823:1"))
