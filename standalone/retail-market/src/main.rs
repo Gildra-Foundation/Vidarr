@@ -3,14 +3,14 @@
 use retail_formulas::{
     fury::{
         plate::{self, Market},
-        profile::{Control, StaticProfile},
+        profile::StaticProfile,
         rotation::hybrid::{Comparison, GearCheck, GearRow, GearScreen, SlayerTiming},
     },
     selection::requests,
 };
 use retail_market::{
     catalog::{Catalog, Wearer},
-    dbc, intake, levels,
+    dbc, equipment, intake, levels,
     prepared::Prepared,
     reservations,
 };
@@ -96,6 +96,7 @@ struct Actor {
     actor: StaticProfile,
     wearer: Wearer,
     profile_sha256: String,
+    sources: Vec<equipment::Source>,
 }
 impl Actor {
     fn scope(&self) -> &'static str {
@@ -105,7 +106,7 @@ impl Actor {
             "fury_plain_head_chest"
         }
     }
-    fn load(path: &str, exclude_omnium: bool) -> Result<Self> {
+    fn request(path: &str, exclude_omnium: bool) -> Result<(equipment::Request, String)> {
         const MAX: u64 = 64 * 1024;
         let mut profile = String::new();
         File::open(path)?
@@ -114,20 +115,8 @@ impl Actor {
         if profile.len() as u64 > MAX {
             return Err(Error::other("profile exceeds 64 KiB"));
         }
-        let control = Control::identify(&profile)
-            .ok_or_else(|| Error::other("unknown or ambiguous profile"))?;
-        let actor = control.load_static(&profile).map_err(debug)?;
-        if !actor.excluded_omnium().is_empty() && !exclude_omnium {
-            return Err(Error::other(
-                "unsupported Omnium effects, use --exclude-omnium for a stat-only comparison",
-            ));
-        }
-        let wearer = Wearer::from_profile(&actor).map_err(Error::other)?;
-        Ok(Self {
-            wearer,
-            profile_sha256: format!("{:x}", Sha256::digest(profile.as_bytes())),
-            actor,
-        })
+        let request = equipment::Request::parse(&profile, exclude_omnium).map_err(Error::other)?;
+        Ok((request, format!("{:x}", Sha256::digest(profile.as_bytes()))))
     }
 }
 
@@ -200,8 +189,13 @@ impl Shared<'_> {
     ) -> Result<Outcome<'a>> {
         fs::create_dir(path)?;
         let actor = &input.actor;
-        let (offers, sums) = reservations::bounds_for(job.snapshot, job.realm, input.wearer)
-            .map_err(Error::other)?;
+        let (offers, sums) = reservations::bounds_with_equipment(
+            job.snapshot,
+            job.realm,
+            input.wearer,
+            !input.sources.is_empty(),
+        )
+        .map_err(Error::other)?;
         let check_offers = |audit: &intake::Audit| {
             if audit.ordinary[0] + audit.ordinary[3] > offers {
                 return Err("more offers than reserved".to_string());
@@ -209,18 +203,19 @@ impl Shared<'_> {
             Ok(())
         };
         let candidate = actor.candidate();
-        save(
-            path,
-            "actor.json",
-            &json!({
-                "profile_sha256":input.profile_sha256,
-                "race":candidate.race,"level":candidate.build.level(),"branch":format!("{:?}",actor.branch()),
-                "excluded_omnium":actor.excluded_omnium(),"gear_effects":false,
-                "preserve_replaced_enhancements":false,
-                "equipped_stats":candidate.items.iter().map(|s|[s.strength,s.armor,s.bonus_armor,s.ratings[0],s.ratings[1],s.ratings[2],s.ratings[3]]).collect::<Vec<_>>(),
-                "weapon_dps":candidate.weapons.map(|w|w.dps)
-            }),
-        )?;
+        let mut metadata = json!({
+            "profile_sha256":input.profile_sha256,
+            "race":candidate.race,"level":candidate.build.level(),"branch":format!("{:?}",actor.branch()),
+            "excluded_omnium":actor.excluded_omnium(),"gear_effects":false,
+            "preserve_replaced_enhancements":false,
+            "equipped_stats":candidate.items.iter().map(|s|[s.strength,s.armor,s.bonus_armor,s.ratings[0],s.ratings[1],s.ratings[2],s.ratings[3]]).collect::<Vec<_>>(),
+            "weapon_dps":candidate.weapons.map(|w|w.dps)
+        });
+        if !input.sources.is_empty() {
+            metadata["owned_variants"] = json!(input.sources);
+            metadata["consumes_market_stock"] = json!(false);
+        }
+        save(path, "actor.json", &metadata)?;
         let traced;
         let (receipt, audit, m) = if self.mode == Mode::Audit {
             traced = self.traced(job, catalog, input.wearer, path)?;
@@ -505,19 +500,49 @@ fn main() -> Result<()> {
     reservations::Plan::check_profiles(count, limit).map_err(Error::other)?;
     let data = Path::new(data);
     let out = Path::new(out);
-    let actors = profiles
+    let (requests, hashes): (Vec<_>, Vec<_>) = profiles
         .iter()
-        .map(|s| Actor::load(s, exclude_omnium))
-        .collect::<Result<Vec<_>>>()?;
-    let wearers = actors.iter().map(|a| a.wearer).collect::<Vec<_>>();
-    let plan =
-        reservations::Plan::for_party(&keys, &wearers, mode == Mode::Control, workers, limit)
-            .map_err(Error::other)?;
+        .map(|s| Actor::request(s, exclude_omnium))
+        .collect::<Result<Vec<_>>>()?
+        .into_iter()
+        .unzip();
+    let wearers = requests
+        .iter()
+        .map(equipment::Request::wearer)
+        .collect::<Vec<_>>();
+    let changes = requests
+        .iter()
+        .map(equipment::Request::changed)
+        .collect::<Vec<_>>();
+    let plan = reservations::Plan::for_equipment(
+        &keys,
+        &wearers,
+        &changes,
+        mode == Mode::Control,
+        workers,
+        limit,
+    )
+    .map_err(Error::other)?;
     let memory = plan.memory();
+    let db = dbc::load(data).map_err(Error::other)?;
+    let levels = levels::load(data).map_err(Error::other)?;
+    let resolved = equipment::resolve_all(requests, Path::new(fixtures), &db, &levels, &plan)
+        .map_err(Error::other)?;
+    let actors = resolved
+        .into_iter()
+        .zip(hashes)
+        .enumerate()
+        .map(|(i, (r, profile_sha256))| Actor {
+            actor: r.actor,
+            wearer: wearers[i],
+            profile_sha256,
+            sources: r.sources,
+        })
+        .collect::<Vec<_>>();
     let shared = Shared {
         wearers,
-        db: dbc::load(data).map_err(Error::other)?,
-        levels: levels::load(data).map_err(Error::other)?,
+        db,
+        levels,
         markets: jobs
             .iter()
             .map(|j| ((j.snapshot, j.realm, j.budget), OnceLock::new()))
