@@ -1,0 +1,17 @@
+mutation,exit,tests,failed
+baseline,0,3,
+race,101,3,tests::requirements_must_be_unconditional_on_both_rows
+faction,101,3,tests::requirements_must_be_unconditional_on_both_rows
+missing_skill,101,3,tests::requirements_must_be_unconditional_on_both_rows
+set,101,3,tests::requirements_must_be_unconditional_on_both_rows
+class_versions,101,3,tests::requirements_must_be_unconditional_on_both_rows
+field_versions,101,3,tests::requirements_must_be_unconditional_on_both_rows
+stack,101,3,tests::plate_and_two_handed_strength_weapons_only
+plate,101,3,tests::plate_and_two_handed_strength_weapons_only
+one_hand,101,3,tests::plate_and_two_handed_strength_weapons_only
+no_strength,101,3,tests::plate_and_two_handed_strength_weapons_only
+repeated_id,101,3,tests::paired_slots_cannot_reuse_lots_or_item_ids_and_order_is_stable
+double_stock,101,3,tests::paired_slots_cannot_reuse_lots_or_item_ids_and_order_is_stable
+unstable,101,3,tests::paired_slots_cannot_reuse_lots_or_item_ids_and_order_is_stable
+wrong_priority,101,3,tests::paired_slots_cannot_reuse_lots_or_item_ids_and_order_is_stable
+restored,0,3,

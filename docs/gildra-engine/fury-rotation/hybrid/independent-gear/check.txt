@@ -1,0 +1,9 @@
+eu81 16 lots 16 distinct IDs 88351600 copper 0 above cap
+eu81b 16 lots 16 distinct IDs 25337800 copper 0 above cap
+us81 16 lots 16 distinct IDs 520332300 copper 2 above cap
+eu90 16 lots 16 distinct IDs 80160900 copper 0 above cap
+eu90b 16 lots 16 distinct IDs 24077900 copper 0 above cap
+us90 16 lots 16 distinct IDs 526279100 copper 2 above cap
+1 workers wall median [min,max] CPU median RSS peak MiB 16.919 [15.509,20.053] 13.123 104.480
+2 workers wall median [min,max] CPU median RSS peak MiB 10.953 [7.523,11.485] 13.674 163.605
+Rust audit driver mutations caught 14
