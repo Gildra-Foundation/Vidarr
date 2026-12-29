@@ -1,0 +1,14 @@
+results verified
+extra verified
+wrong_seed rejected
+groups rejected
+order rejected
+wrong_price rejected
+wrong_slot rejected
+wrong_ratings rejected
+dropped_rival rejected
+inverted_gap rejected
+paired_se rejected
+ambiguous rejected
+results restored
+extra restored

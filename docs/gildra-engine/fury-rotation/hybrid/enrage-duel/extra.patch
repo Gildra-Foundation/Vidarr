@@ -1,0 +1,26 @@
+--- check.rs
++++ extra.rs
+@@ -1,2 +1,2 @@
+-//! Diagnostic only. Use a held-out market winner as the paired reference,
+-//! then recheck it with all five original purchases on a fresh stream.
++//! Compare the six-way leader with the remaining contender and equipped gear.
++//! Keep the same groups so the shared leader can be reconciled exactly.
+@@ -20 +20 @@
+-const CASES: [usize; 6] = [66, 103, 118, 2735, 34, 337];
++const CASES: [usize; 3] = [0, 118, 68];
+@@ -73,3 +73,3 @@
+-    assert_eq!(&order[..5], &CASES[1..]);
+-    assert_eq!(order[5], CASES[0]);
+-    // The existing screen accepts exactly five alternatives. Its static
++    assert_eq!(order[1], CASES[1]);
++    assert_eq!(order[6], CASES[2]);
++    // The existing screen accepts up to five alternatives. Its static
+@@ -91 +91 @@
+-    assert_eq!(predictions.len(), 5);
++    assert_eq!(predictions.len(), 2);
+@@ -96 +96 @@
+-            "id":i, "price":cart.price, "lots":cart.lots,"priority":priorities.iter().find(|r|r.0==i).unwrap().1,
++            "id":i, "price":cart.price, "lots":cart.lots,"priority":priorities.iter().find(|r|r.0==i).map(|p|p.1),
+@@ -131 +131 @@
+-                "vs_66_pp":standing.gain_pct,"se_pp":standing.standard_error_pp,
++                "vs_0_pp":standing.gain_pct,"se_pp":standing.standard_error_pp,
