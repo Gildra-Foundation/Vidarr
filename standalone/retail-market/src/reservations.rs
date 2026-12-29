@@ -87,6 +87,10 @@ fn archive_bytes(rows: usize, raw: usize) -> usize {
 
 #[derive(Debug)]
 pub struct Plan {
+    profiles: usize,
+    // The legacy constructor reserves N copies of one unchanged elf.
+    // The party constructors store one ordered entry per profile.
+    profile_pattern: Box<[(Wearer, bool)]>,
     source_shared_bytes: usize,
     limit_bytes: usize,
     shared_bytes: usize,
@@ -169,6 +173,23 @@ impl Plan {
             workers,
             limit_bytes,
         )
+    }
+
+    /// Validate the profile allowance, the prepared wearer views and each
+    /// job's baseline flag before allocating a source index. Repeated jobs
+    /// for the same profiles do not reserve additional profiles.
+    pub(crate) fn check_equipment(
+        &self,
+        supplied: impl ExactSizeIterator<Item = (Wearer, bool)>,
+    ) -> Result<(), &'static str> {
+        if supplied.len() != self.profiles
+            || !supplied
+                .enumerate()
+                .all(|(i, entry)| self.profile_pattern[i % self.profile_pattern.len()] == entry)
+        {
+            return Err("equipment requests do not match reserved profiles");
+        }
+        Ok(())
     }
 
     /// Preflight one serial source scan before loading any market catalogs
@@ -283,6 +304,12 @@ impl Plan {
             request_bytes.push(SCRATCH.max(intake + extra_cache) + extra);
         }
         let plan = Self {
+            profiles,
+            profile_pattern: wearers
+                .iter()
+                .enumerate()
+                .map(|(i, &wearer)| (wearer, changed.is_some_and(|flags| flags[i])))
+                .collect(),
             source_shared_bytes,
             limit_bytes,
             shared_bytes: shared_bytes

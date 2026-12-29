@@ -1,0 +1,15 @@
+case,module,before,after,exit,status,tests,failed
+baseline,,,,0,clean,3,
+skip_gate,equipment,"plan.check_equipment(requests.iter().map(|r| (r.wearer(), r.changed())))?;",,101,killed,3,mismatches_stop_before_source_checks_and_fixture_access
+lost_change,equipment,r.changed(),false,101,killed,3,mismatches_stop_before_source_checks_and_fixture_access
+lost_wearer,equipment,r.wearer(),Wearer::Dwarf90,101,killed,3,mismatches_stop_before_source_checks_and_fixture_access
+extra_profiles,reservations,supplied.len() != self.profiles,supplied.len() < self.profiles,101,killed,3,every_funded_order_rejects_all_single_position_changes_and_wrong_lengths legacy_reservations_support_only_the_funded_unchanged_profiles mismatches_stop_before_source_checks_and_fixture_access
+missing_profiles,reservations,supplied.len() != self.profiles,supplied.len() > self.profiles,101,killed,3,every_funded_order_rejects_all_single_position_changes_and_wrong_lengths mismatches_stop_before_source_checks_and_fixture_access
+wrong_order,reservations,self.profile_pattern[i % self.profile_pattern.len()],self.profile_pattern[0],101,killed,3,every_funded_order_rejects_all_single_position_changes_and_wrong_lengths legacy_reservations_support_only_the_funded_unchanged_profiles mismatches_stop_before_source_checks_and_fixture_access
+ignore_flags,reservations,self.profile_pattern[i % self.profile_pattern.len()] == entry,self.profile_pattern[i % self.profile_pattern.len()].0 == entry.0,101,killed,3,every_funded_order_rejects_all_single_position_changes_and_wrong_lengths legacy_reservations_support_only_the_funded_unchanged_profiles mismatches_stop_before_source_checks_and_fixture_access
+ignore_wearer,reservations,self.profile_pattern[i % self.profile_pattern.len()] == entry,self.profile_pattern[i % self.profile_pattern.len()].1 == entry.1,101,killed,3,every_funded_order_rejects_all_single_position_changes_and_wrong_lengths legacy_reservations_support_only_the_funded_unchanged_profiles mismatches_stop_before_source_checks_and_fixture_access
+first_flag,reservations,|flags| flags[i],|flags| flags[0],101,killed,3,every_funded_order_rejects_all_single_position_changes_and_wrong_lengths mismatches_stop_before_source_checks_and_fixture_access
+jobs_as_profiles,reservations,"profiles,
+            profile_pattern:","profiles: jobs.len(),
+            profile_pattern:",101,killed,3,every_funded_order_rejects_all_single_position_changes_and_wrong_lengths legacy_reservations_support_only_the_funded_unchanged_profiles mismatches_stop_before_source_checks_and_fixture_access
+restored,,,,0,clean,3,

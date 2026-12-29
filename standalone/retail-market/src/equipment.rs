@@ -163,6 +163,7 @@ pub fn resolve_all(
     levels: &Levels,
     plan: &Plan,
 ) -> Result<Vec<Resolved>, String> {
+    plan.check_equipment(requests.iter().map(|r| (r.wearer(), r.changed())))?;
     let mut scans = BTreeMap::new();
     for (i, request) in requests.iter().enumerate() {
         for (&slot, key) in &request.keys {
@@ -419,5 +420,109 @@ mod tests {
                 ]
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod contract {
+    use super::*;
+    use crate::{dbc, levels};
+    use Wearer::{BloodElf81, Dwarf90, Pandaren90};
+
+    const JOB: (&str, u32, u64) = ("us-20261225", 1151, 0);
+    const LIMIT: usize = 160 << 20;
+    const HERO: &str = include_str!("../../fury-poc/hero.simc");
+    const MID: &str = include_str!("../../fury-poc/inputs/MID1.simc");
+
+    #[test]
+    fn every_funded_order_rejects_all_single_position_changes_and_wrong_lengths() {
+        let entry = |n: usize| (Wearer::ALL[n / 2], n % 2 == 1);
+        let mut totals = [0; 3];
+        for n in 1..=4 {
+            let jobs = vec![JOB; 2 * n];
+            for mut key in 0..6usize.pow(n as u32) {
+                let mut shape = (0..n)
+                    .map(|_| {
+                        let row = entry(key % 6);
+                        key /= 6;
+                        row
+                    })
+                    .collect::<Vec<_>>();
+                let (party, flags): (Vec<_>, Vec<_>) = shape.iter().copied().unzip();
+                let plan = Plan::for_equipment(&jobs, &party, &flags, true, 2, LIMIT).unwrap();
+                let accepted =
+                    |r: &[(Wearer, bool)]| plan.check_equipment(r.iter().copied()).is_ok();
+                assert!(accepted(&shape));
+                totals[0] += 1;
+                for i in 0..n {
+                    let before = shape[i];
+                    for replacement in (0..6).map(entry).filter(|x| *x != before) {
+                        shape[i] = replacement;
+                        assert!(!accepted(&shape));
+                        totals[1] += 1;
+                    }
+                    shape[i] = before;
+                }
+                assert!(!accepted(&shape[1..]));
+                shape.push(shape[0]);
+                assert!(!accepted(&shape));
+                totals[2] += 2;
+            }
+        }
+        assert_eq!(totals, [1554, 29550, 3108]);
+    }
+
+    #[test]
+    fn legacy_reservations_support_only_the_funded_unchanged_profiles() {
+        let elf = (BloodElf81, false);
+        let legacy = Plan::new(&[JOB; 4], 2, false, 1, LIMIT).unwrap();
+        legacy.check_equipment([elf, elf].into_iter()).unwrap();
+        assert!(legacy.check_equipment([elf; 4].into_iter()).is_err());
+        assert!(legacy
+            .check_equipment([elf, (BloodElf81, true)].into_iter())
+            .is_err());
+        let party = Plan::for_party(&[JOB; 4], &[Dwarf90, Pandaren90], true, 1, LIMIT).unwrap();
+        let dwarf = (Dwarf90, false);
+        let panda = (Pandaren90, false);
+        party.check_equipment([dwarf, panda].into_iter()).unwrap();
+        assert!(party.check_equipment([panda, dwarf].into_iter()).is_err());
+        assert!(party
+            .check_equipment([dwarf, (Pandaren90, true)].into_iter())
+            .is_err());
+    }
+
+    #[test]
+    fn mismatches_stop_before_source_checks_and_fixture_access() {
+        let data = Path::new("data");
+        let db = dbc::load(data).unwrap();
+        let levels = levels::load(data).unwrap();
+        let run = |plan: &Plan, rows: &[&str]| {
+            let requests = rows
+                .iter()
+                .map(|s| Request::parse(s, false).unwrap())
+                .collect();
+            resolve_all(requests, Path::new("missing-fixtures"), &db, &levels, plan)
+                .map(|v| v.len())
+        };
+        let plan = |wearers: &[Wearer], flags: &[bool]| {
+            Plan::for_equipment(&[JOB; 2], wearers, flags, true, 1, LIMIT).unwrap()
+        };
+        let base = plan(&[BloodElf81], &[false]);
+        let changed = plan(&[BloodElf81], &[true]);
+        let both = plan(&[BloodElf81; 2], &[true, false]);
+        let old = HERO.lines().find(|line| line.starts_with("head=")).unwrap();
+        let alternate = HERO.replace(old, "head=variant/unknown/1151/1859362742");
+        let mismatch = Err("equipment requests do not match reserved profiles".to_owned());
+        assert_eq!(run(&base, &[HERO]), Ok(1));
+        assert_eq!(run(&base, &[]), mismatch);
+        assert_eq!(run(&base, &[HERO, HERO]), mismatch);
+        assert_eq!(run(&base, &[MID]), mismatch);
+        assert_eq!(run(&base, &[&alternate]), mismatch);
+        assert_eq!(run(&changed, &[HERO]), mismatch);
+        assert_eq!(run(&both, &[HERO, &alternate]), mismatch);
+        assert_eq!(
+            run(&both, &[&alternate, HERO]),
+            Err("unknown equipment source unknown/1151".into())
+        );
     }
 }
