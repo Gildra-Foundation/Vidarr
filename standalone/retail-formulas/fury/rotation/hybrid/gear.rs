@@ -51,6 +51,7 @@ pub struct GearCheck<'a> {
     ranking: Vec<GearRow>,
     pick: Option<usize>,
     origin: u64,
+    pilot: usize,
     reserved: usize,
 }
 
@@ -134,6 +135,7 @@ impl<'a> GearScreen<'a> {
             ranking,
             pick,
             origin: config.seed,
+            pilot: config.groups,
             reserved: config.groups,
         })
     }

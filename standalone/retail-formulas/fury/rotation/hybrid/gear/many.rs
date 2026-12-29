@@ -78,6 +78,7 @@ impl<'a> GearScreen<'a> {
             config,
             width,
             origin: config.seed,
+            pilot: config.groups,
             prior: 0,
         };
         round
@@ -125,15 +126,10 @@ impl<'a> GearCheck<'a> {
         let first = &checks.first().ok_or(Error::Stats)?.0;
         if checks.iter().any(|(c, groups)| {
             *groups <= c.groups()
-                || c.origin != first.origin
+                || !c.compatible(first)
                 || c.reserved != first.reserved
-                || c.width.to_bits() != first.width.to_bits()
                 || c.config.seed != first.config.seed
                 || c.config.groups != first.config.groups
-                || c.config.branch != first.config.branch
-                || c.config.timing != first.config.timing
-                || c.config.duration_us != first.config.duration_us
-                || c.config.batch_size != first.config.batch_size
         }) {
             return Err(Error::Stats.into());
         }
@@ -144,6 +140,7 @@ impl<'a> GearCheck<'a> {
             config,
             width: first.width,
             origin: first.origin,
+            pilot: first.pilot,
             prior: first.reserved,
         };
         // Discard the previous scores. Reuse only the frozen candidates
@@ -153,12 +150,72 @@ impl<'a> GearCheck<'a> {
             checks.into_iter().map(|(c, n)| (c.finalists, c.pick, n)),
         )
     }
+
+    fn compatible(&self, first: &Self) -> bool {
+        self.origin == first.origin
+            && self.pilot == first.pilot
+            && self.width.to_bits() == first.width.to_bits()
+            && self.config.branch == first.config.branch
+            && self.config.timing == first.config.timing
+            && self.config.duration_us == first.config.duration_us
+            && self.config.batch_size == first.config.batch_size
+    }
+
+    /// Final pass after a pilot of n groups and a confirmation of 2n or
+    /// 4n groups. Every list starts at 5n even when evaluated on its own.
+    /// The unused suffix of a shorter confirmation is never sampled here.
+    /// As in confirm_prefixes, return local checks, unique vectors and work.
+    pub fn confirm_aligned(
+        checks: Vec<Self>,
+        initial_groups: usize,
+        groups: usize,
+        workers: usize,
+    ) -> Result<(Vec<Self>, usize, usize), Failure> {
+        let first = checks.first().ok_or(Error::Stats)?;
+        let base = first.finalists.first().ok_or(Error::Stats)?.1;
+        let round = first.aligned_round(initial_groups, groups, workers)?;
+        if checks.iter().any(|c| {
+            !c.compatible(first)
+                || c.groups() != 2 * initial_groups && c.groups() != 4 * initial_groups
+                || c.reserved != initial_groups + c.groups()
+                || Some(c.seed())
+                    != super::Stream::following_seed(c.origin, initial_groups, c.groups())
+        }) {
+            return Err(Error::Stats.into());
+        }
+        round.evaluate(
+            base,
+            checks.into_iter().map(|c| (c.finalists, c.pick, groups)),
+        )
+    }
+
+    fn aligned_round(&self, n: usize, groups: usize, workers: usize) -> Result<Round, Failure> {
+        let prior = n.checked_mul(5).ok_or(Error::Overflow)?;
+        let end = prior.checked_add(groups).ok_or(Error::Overflow)?;
+        if n < 2 || n != self.pilot || groups <= 4 * n || workers == 0 || end > u32::MAX as usize {
+            return Err(Error::Stats.into());
+        }
+        let seed = super::Stream::following_seed(self.origin, prior, groups).ok_or(Error::Stats)?;
+        Ok(Round {
+            config: Comparison {
+                groups,
+                seed,
+                workers,
+                ..self.config
+            },
+            width: self.width,
+            origin: self.origin,
+            pilot: n,
+            prior,
+        })
+    }
 }
 
 struct Round {
     config: Comparison,
     width: f64,
     origin: u64,
+    pilot: usize,
     prior: usize,
 }
 
@@ -179,6 +236,7 @@ impl Round {
             config,
             width,
             origin,
+            pilot,
             prior,
         } = self;
         if !width.is_finite() || width < 0. {
@@ -277,6 +335,7 @@ impl Round {
                 width,
                 pick,
                 origin,
+                pilot,
                 reserved: prior.checked_add(groups).ok_or(Error::Overflow)?,
             });
         }
@@ -347,7 +406,190 @@ mod tests {
             ranking: c.ranking.clone(),
             pick: c.pick,
             origin: c.origin,
+            pilot: c.pilot,
             reserved: c.reserved,
+        }
+    }
+
+    #[test]
+    fn aligned_mixed_lengths_match_a_fresh_direct_check_at_fixed_offset() {
+        let baseline = item(35.);
+        let mut items = [35., 40., 65., 80.].map(item);
+        items[1][0].ratings[0] = 45.;
+        items[2][0].ratings[1] = 90.;
+        let lists = [&items[..3], &items[1..], &items[..0]];
+        for (branch, hero) in [(Branch::Thane, 117400), (Branch::Slayer, 117411)] {
+            let build = build(hero);
+            let actor = Candidate {
+                items: &baseline,
+                ..base(&build)
+            };
+            let cfg = Comparison {
+                groups: 2,
+                workers: 1,
+                batch_size: 3,
+                ..config(branch)
+            };
+            let screen = |i: usize| actor.screen_gear(lists[i], 1, gear).unwrap();
+            let (initial, _) =
+                GearScreen::verify_many((0..lists.len()).map(screen).collect(), cfg, 2.).unwrap();
+            let confirm = |groups| {
+                GearCheck::confirm_many(initial.iter().map(copy_check).collect(), groups, 1)
+                    .unwrap()
+                    .0
+            };
+            let short = confirm(4);
+            let long = confirm(8);
+            let mixed = || vec![copy_check(&short[0]), copy_check(&long[1])];
+            assert!(GearCheck::confirm_many(mixed(), 11, 1).is_err());
+            // Compute the reference stream directly from the block increment.
+            let expected = Comparison {
+                seed: cfg
+                    .seed
+                    .wrapping_add((0x9e37_79b9_7f4a_7c15u64 << 32).wrapping_mul(10)),
+                groups: 11,
+                ..cfg
+            };
+            let singles = lists.map(|list| {
+                actor
+                    .screen_gear(list, 1, gear)
+                    .unwrap()
+                    .verify_paired(expected, 2.)
+                    .unwrap()
+            });
+            for mask in 0..8 {
+                let jobs = |i: usize| {
+                    copy_check(if mask & (1 << i) == 0 {
+                        &short[i]
+                    } else {
+                        &long[i]
+                    })
+                };
+                let order = if mask & 1 == 0 { [0, 1, 2] } else { [2, 1, 0] };
+                let workers = 1 + mask % 3;
+                let (actual, unique, work) =
+                    GearCheck::confirm_aligned(order.map(jobs).into(), 2, 11, workers).unwrap();
+                assert_eq!((actual.len(), unique, work), (3, 4, 44));
+                for (i, c) in order.into_iter().zip(actual) {
+                    assert_eq!(c.ranking(), singles[i].ranking());
+                    assert_eq!(c.pick, singles[i].pick);
+                    assert_eq!(c.config.workers, workers);
+                    assert_eq!((c.seed(), c.groups()), (expected.seed, 11));
+                    assert_eq!((c.pilot, c.reserved, c.origin), (2, 21, cfg.seed));
+                    assert!(GearCheck::confirm_aligned(vec![c], 2, 16, 1).is_err());
+                }
+            }
+            let (solo, unique, work) =
+                GearCheck::confirm_aligned(vec![copy_check(&short[0])], 2, 11, 1).unwrap();
+            assert_eq!(solo[0].ranking(), singles[0].ranking());
+            assert_eq!((unique, work), (3, 33));
+        }
+    }
+
+    #[test]
+    fn aligned_rejects_relabelled_history_settings_and_ranges() {
+        let build = build(117400);
+        let baseline = item(35.);
+        let items = [40., 80.].map(item);
+        let actor = Candidate {
+            items: &baseline,
+            ..base(&build)
+        };
+        let check = |groups| {
+            actor
+                .screen_gear(&items, 1, gear)
+                .unwrap()
+                .verify_paired(
+                    Comparison {
+                        groups,
+                        workers: 1,
+                        ..config(Branch::Thane)
+                    },
+                    2.,
+                )
+                .unwrap()
+        };
+        let short = check(5).confirm(10).unwrap();
+        let reject = |wrong| {
+            assert!(GearCheck::confirm_aligned(vec![copy_check(&short), wrong], 5, 21, 1).is_err())
+        };
+        reject(check(5));
+        reject(check(5).confirm(15).unwrap());
+        // Same start, seed and reservation as 5 + 10, but a different pilot.
+        let staged = check(2).confirm(3).unwrap().confirm(10).unwrap();
+        assert_eq!(
+            (staged.seed(), staged.reserved),
+            (short.seed(), short.reserved)
+        );
+        assert!(GearCheck::confirm_aligned(vec![copy_check(&staged)], 5, 21, 1).is_err());
+        reject(staged);
+        assert!(GearCheck::confirm_aligned(Vec::new(), 5, 21, 1).is_err());
+        for (n, m, w) in [
+            (5, 20, 1),
+            (5, 19, 1),
+            (5, 21, 0),
+            (5, usize::MAX, 1),
+            (usize::MAX, 21, 1),
+        ] {
+            assert!(GearCheck::confirm_aligned(vec![copy_check(&short)], n, m, w).is_err());
+        }
+        let edits: [fn(&mut GearCheck<'_>); 12] = [
+            |c| {
+                c.origin += 1;
+                c.config.seed += 1;
+            },
+            |c| c.reserved += 1,
+            |c| c.width = 2.0_f64.next_up(),
+            |c| c.config.seed += 1,
+            |c| c.config.branch = Branch::Slayer,
+            |c| c.config.timing.queue_ms ^= 1,
+            |c| c.config.duration_us += 1,
+            |c| c.config.batch_size += 1,
+            |c| c.finalists[0].1.race = "dwarf",
+            |c| c.finalists[1].1.full_plate = false,
+            |c| c.pick = Some(999),
+            |c| c.pilot += 1,
+        ];
+        for edit in edits {
+            let mut wrong = copy_check(&short);
+            edit(&mut wrong);
+            reject(wrong);
+        }
+    }
+
+    #[test]
+    fn aligned_budget_covers_exactly_the_available_u32_blocks() {
+        let build = build(117411);
+        let baseline = item(35.);
+        let actor = Candidate {
+            items: &baseline,
+            ..base(&build)
+        };
+        let mut c = actor
+            .screen_gear(&[], 1, gear)
+            .unwrap()
+            .verify_paired(config(Branch::Slayer), 2.)
+            .unwrap();
+        let mut state = 0x9c01a4b7u32;
+        for _ in 0..2048 {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            let n = 2 + state as usize / 10;
+            c.pilot = n;
+            let cap = u32::MAX as usize - 5 * n;
+            assert!(c.aligned_round(n, 4 * n, 1).is_err());
+            assert!(c.aligned_round(n, cap + 1, 1).is_err());
+            let round = c.aligned_round(n, cap, 1).unwrap();
+            assert_eq!(round.prior, 5 * n);
+            assert_eq!(round.config.groups, cap);
+            assert_eq!(
+                round.config.seed,
+                c.origin
+                    .wrapping_add((0x9e37_79b9_7f4a_7c15u64 << 32).wrapping_mul(5 * n as u64))
+            );
+        }
+        for n in [0, 1] {
+            c.pilot = n;
+            assert!(c.aligned_round(n, 8, 1).is_err());
         }
     }
 

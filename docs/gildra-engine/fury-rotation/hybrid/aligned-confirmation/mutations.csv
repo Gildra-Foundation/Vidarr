@@ -1,0 +1,24 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,3,
+accept_any_pilot,fury/rotation/hybrid/gear/many.rs,n != self.pilot,false,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+accept_other_pilot,fury/rotation/hybrid/gear/many.rs,self.pilot == first.pilot,true,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+accept_other_origin,fury/rotation/hybrid/gear/many.rs,self.origin == first.origin,true,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+accept_other_width,fury/rotation/hybrid/gear/many.rs,self.width.to_bits() == first.width.to_bits(),true,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+accept_other_branch,fury/rotation/hybrid/gear/many.rs,self.config.branch == first.config.branch,true,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+accept_other_timing,fury/rotation/hybrid/gear/many.rs,self.config.timing == first.config.timing,true,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+accept_other_duration,fury/rotation/hybrid/gear/many.rs,self.config.duration_us == first.config.duration_us,true,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+accept_other_limit,fury/rotation/hybrid/gear/many.rs,self.config.batch_size == first.config.batch_size,true,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+accept_middle_pass,fury/rotation/hybrid/gear/many.rs,c.groups() != 2 * initial_groups,false,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+accept_wrong_end,fury/rotation/hybrid/gear/many.rs,c.reserved != initial_groups + c.groups(),false,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+trust_previous_seed,fury/rotation/hybrid/gear/many.rs,Some(c.seed()),"super::Stream::following_seed(c.origin, initial_groups, c.groups())",101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges
+start_too_soon,fury/rotation/hybrid/gear/many.rs,n.checked_mul(5),n.checked_mul(3),101,killed,3,"fury::rotation::hybrid::gear::many::tests::aligned_budget_covers_exactly_the_available_u32_blocks,fury::rotation::hybrid::gear::many::tests::aligned_mixed_lengths_match_a_fresh_direct_check_at_fixed_offset"
+allow_small_pilot,fury/rotation/hybrid/gear/many.rs,n < 2,n < 1,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_budget_covers_exactly_the_available_u32_blocks
+not_deeper,fury/rotation/hybrid/gear/many.rs,groups <= 4 * n,groups < 4 * n,101,killed,3,"fury::rotation::hybrid::gear::many::tests::aligned_budget_covers_exactly_the_available_u32_blocks,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges"
+one_extra_block,fury/rotation/hybrid/gear/many.rs,end > u32::MAX as usize,false,101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_budget_covers_exactly_the_available_u32_blocks
+follow_short_pass,fury/rotation/hybrid/gear/many.rs,"following_seed(self.origin, prior, groups)","following_seed(self.origin, self.reserved, groups)",101,killed,3,"fury::rotation::hybrid::gear::many::tests::aligned_budget_covers_exactly_the_available_u32_blocks,fury::rotation::hybrid::gear::many::tests::aligned_mixed_lengths_match_a_fresh_direct_check_at_fixed_offset"
+forget_gap,fury/rotation/hybrid/gear/many.rs,"pilot: n,
+            prior,","pilot: n,
+            prior: self.reserved,",101,killed,3,"fury::rotation::hybrid::gear::many::tests::aligned_budget_covers_exactly_the_available_u32_blocks,fury::rotation::hybrid::gear::many::tests::aligned_mixed_lengths_match_a_fresh_direct_check_at_fixed_offset"
+lose_local_leader,fury/rotation/hybrid/gear/many.rs,"(c.finalists, c.pick, groups)","(c.finalists, None, groups)",101,killed,3,"fury::rotation::hybrid::gear::many::tests::aligned_mixed_lengths_match_a_fresh_direct_check_at_fixed_offset,fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges"
+reverse_jobs,fury/rotation/hybrid/gear/many.rs,"checks.into_iter().map(|c| (c.finalists, c.pick, groups))","checks.into_iter().rev().map(|c| (c.finalists, c.pick, groups))",101,killed,3,fury::rotation::hybrid::gear::many::tests::aligned_mixed_lengths_match_a_fresh_direct_check_at_fixed_offset
+restored,,,,0,clean,3,
