@@ -17,26 +17,28 @@ const RECEIPT: usize = 8 * KIB;
 const SCRATCH: usize = 32 * MIB;
 const CONTROL_ROW: usize = 4 * KIB; // Full diagnostic rows, including JSON values.
 
-// (capture, realm, raw rows, decoded bytes, [(offers, sums); 3]).
-// Wearer::ALL order. Each pair comes from the Rust resolver at MAX_COPPER, including
-// the equipped baseline in the sums. Tightening the price cap cannot add a
-// new offer or sum. No prices, combat results or selection scores are used.
+// (capture, realm, raw rows, decoded bytes, [(offers, sums); 5]).
+// The first three entries retain the exact pinned sets in Wearer::ALL order,
+// including their baseline. The last two hold maxima across all eight races
+// at levels 81 and 90. Those count only two-purchase sums because there is
+// no known baseline. The complete census runs in tests, never on a request.
+// Tightening MAX_COPPER cannot introduce another offer or pair.
 #[rustfmt::skip]
-const SHAPES: &[(&str,u32,usize,usize,[(usize,usize); 3])] = &[
-    ("eu-20261224",      1925, 15140,  2721864, [( 36,  128), ( 40,  182), ( 40,  182)]),
-    ("eu-20261224",      1403, 60178, 11152095, [(275, 4589), (342, 6018), (344, 6028)]),
-    ("eu-20261225-0022", 1925, 15112,  2710559, [( 36,  128), ( 40,  182), ( 40,  182)]),
-    ("eu-20261225-0022", 1403, 60802, 11299741, [(280, 4589), (349, 6092), (351, 6102)]),
-    ("eu-20261225-0622", 1925, 14446,  2560230, [( 38,  158), ( 41,  189), ( 41,  189)]),
-    ("eu-20261225-0622", 1403, 57644, 10636584, [(272, 4301), (341, 5730), (343, 5740)]),
-    ("us-20261225",       127, 24215,  4416160, [( 77,  589), ( 85,  673), ( 85,  673)]),
-    ("us-20261225",      3693, 19309,  3668500, [( 17,   61), ( 20,   85), ( 20,   85)]),
-    ("us-20261225",      1151, 10265,  1826310, [( 12,   19), ( 16,   30), ( 16,   30)]),
-    ("us-20261225-0018",  127, 22894,  4145619, [( 74,  543), ( 82,  625), ( 82,  625)]),
-    ("us-20261225-0018", 3693, 18971,  3617399, [( 16,   52), ( 19,   74), ( 19,   74)]),
-    ("us-20261225-0018", 1151, 10258,  1808138, [( 12,   19), ( 16,   30), ( 16,   30)]),
-    ("us-20261225-0018",   11, 41593,  7437647, [( 73,  429), ( 85,  541), ( 85,  541)]),
-    ("us-20261225-0018", 3676, 57195, 10401877, [(132,  758), (162, 1123), (162, 1123)]),
+const SHAPES: &[(&str,u32,usize,usize,[(usize,usize); 5])] = &[
+    ("eu-20261224",      1925, 15140,  2721864, [( 36,  128), ( 40,  182), ( 40,  182), ( 36,  103), ( 40,  153)]),
+    ("eu-20261224",      1403, 60178, 11152095, [(275, 4589), (342, 6018), (344, 6028), (277, 4437), (344, 5848)]),
+    ("eu-20261225-0022", 1925, 15112,  2710559, [( 36,  128), ( 40,  182), ( 40,  182), ( 36,  103), ( 40,  153)]),
+    ("eu-20261225-0022", 1403, 60802, 11299741, [(280, 4589), (349, 6092), (351, 6102), (282, 4437), (351, 5921)]),
+    ("eu-20261225-0622", 1925, 14446,  2560230, [( 38,  158), ( 41,  189), ( 41,  189), ( 38,  131), ( 41,  159)]),
+    ("eu-20261225-0622", 1403, 57644, 10636584, [(272, 4301), (341, 5730), (343, 5740), (274, 4154), (343, 5565)]),
+    ("us-20261225",       127, 24215,  4416160, [( 77,  589), ( 85,  673), ( 85,  673), ( 77,  535), ( 88,  704)]),
+    ("us-20261225",      3693, 19309,  3668500, [( 17,   61), ( 20,   85), ( 20,   85), ( 17,   43), ( 20,   64)]),
+    ("us-20261225",      1151, 10265,  1826310, [( 12,   19), ( 16,   30), ( 16,   30), ( 12,   10), ( 16,   18)]),
+    ("us-20261225-0018",  127, 22894,  4145619, [( 74,  543), ( 82,  625), ( 82,  625), ( 74,  491), ( 85,  655)]),
+    ("us-20261225-0018", 3693, 18971,  3617399, [( 16,   52), ( 19,   74), ( 19,   74), ( 16,   35), ( 19,   54)]),
+    ("us-20261225-0018", 1151, 10258,  1808138, [( 12,   19), ( 16,   30), ( 16,   30), ( 12,   10), ( 16,   18)]),
+    ("us-20261225-0018",   11, 41593,  7437647, [( 73,  429), ( 85,  541), ( 85,  541), ( 73,  374), ( 85,  478)]),
+    ("us-20261225-0018", 3676, 57195, 10401877, [(132,  758), (162, 1123), (162, 1123), (132,  674), (162, 1025)]),
 ];
 
 fn shape(capture: &str, realm: u32, wearer: Wearer) -> Option<(usize, usize, usize, usize)> {
@@ -44,7 +46,16 @@ fn shape(capture: &str, realm: u32, wearer: Wearer) -> Option<(usize, usize, usi
         .iter()
         .find(|r| (r.0, r.1) == (capture, realm))
         .and_then(|r| {
-            let &(offers, sums) = r.4.get(wearer.index())?;
+            let index = if Wearer::ALL.contains(&wearer) {
+                wearer.index()
+            } else {
+                match wearer.level() {
+                    81 => 3,
+                    90 => 4,
+                    _ => return None,
+                }
+            };
+            let &(offers, sums) = r.4.get(index)?;
             Some((r.2, r.3, offers, sums))
         })
 }
@@ -58,12 +69,14 @@ pub fn bounds_for(capture: &str, realm: u32, wearer: Wearer) -> Result<(usize, u
     bounds_with_equipment(capture, realm, wearer, false)
 }
 
-// All affordable two-purchase sums already occur in the pinned enumeration.
+// Every affordable pair is covered by the pinned or per-level count.
 // Replacing the baseline adds at most one sum per single purchase, plus the
 // new baseline itself. Neither a smaller budget nor removing owned lots can
 // enlarge the two-purchase set. Only valid for these two independent slots.
-fn sum_cap(offers: usize, sums: usize, changed: bool) -> usize {
-    if changed {
+fn sum_cap(wearer: Wearer, offers: usize, sums: usize, changed: bool) -> usize {
+    // An independent wearer never has a pinned baseline. Fund all possible
+    // singles even when a caller uses bounds_for or for_party without flags.
+    if changed || !Wearer::ALL.contains(&wearer) {
         sums + offers + 1
     } else {
         sums
@@ -77,7 +90,7 @@ pub fn bounds_with_equipment(
     changed: bool,
 ) -> Result<(usize, usize), String> {
     shape(capture, realm, wearer)
-        .map(|(_, _, offers, sums)| (offers, sum_cap(offers, sums, changed)))
+        .map(|(_, _, offers, sums)| (offers, sum_cap(wearer, offers, sums, changed)))
         .ok_or_else(|| format!("no reserved dimensions for {capture}/{realm}"))
 }
 
@@ -270,15 +283,11 @@ impl Plan {
                 65536,
                 16 * MIB,
                 512,
-                if wearer == Wearer::BloodElf81 {
-                    4608
-                } else {
-                    6144
-                },
+                if wearer.level() == 81 { 4608 } else { 6144 },
             );
             let (rows, raw, offers, sums) = shape(name, realm, wearer).unwrap_or(fallback);
             let modified = changed.is_some_and(|flags| flags[i % wearers.len()]);
-            let sums = sum_cap(offers, sums, modified);
+            let sums = sum_cap(wearer, offers, sums, modified);
             if captures.insert(name) {
                 shared_bytes = shared_bytes
                     .checked_add(CATALOG)
@@ -641,7 +650,10 @@ mod tests {
         };
         assert_eq!(sums([1, 10]), 6);
         assert_eq!(sums([100, 1000]), 12);
-        assert_eq!(sum_cap(5, sums([1, 10]), true), sums([100, 1000]));
+        assert_eq!(
+            sum_cap(Wearer::BloodElf81, 5, sums([1, 10]), true),
+            sums([100, 1000])
+        );
     }
 
     #[test]
@@ -821,5 +833,172 @@ mod tests {
             }
         }
         assert_eq!(checked.len(), SHAPES.len());
+    }
+
+    #[test]
+    fn raw_caps_cover_every_supported_identity_and_unrelated_gear() {
+        use crate::{catalog::Catalog, dbc, intake, levels};
+        let root = Path::new("../../apps/web/tests/auction/completion/fixtures");
+        let db = dbc::load(Path::new("data")).unwrap();
+        let levels = levels::load(Path::new("data")).unwrap();
+        let party = Wearer::SUPPORTED;
+        let mut total = 0;
+        for &(name, realm, rows, _, limits) in SHAPES {
+            let mut observed = [(0usize, 0usize); 2];
+            let inputs = intake::collect_many(
+                &Catalog::load(root, name).unwrap(),
+                realm,
+                MAX_COPPER,
+                &db,
+                &levels,
+                &party,
+                |_, _, _, _, _| {},
+            )
+            .unwrap();
+            assert_eq!(inputs.len(), party.len());
+            for ((w, input), expected) in inputs.into_iter().zip(party) {
+                assert_eq!(w, expected);
+                assert_eq!(input.receipt.rows, rows);
+                assert_eq!(input.audit.reasons.values().sum::<usize>(), rows);
+                let [head, chest] = input.slots;
+                let lots = head.len() + chest.len();
+                assert_eq!(lots, input.audit.ordinary[0] + input.audit.ordinary[3]);
+                let mut sums = HashSet::new();
+                for a in &head {
+                    for b in &chest {
+                        assert_ne!(a.lot, b.lot);
+                        if a.price + b.price <= MAX_COPPER {
+                            let key: [u64; 6] = std::array::from_fn(|i| {
+                                u64::from(a.stats[i]) + u64::from(b.stats[i])
+                            });
+                            sums.insert(key);
+                        }
+                    }
+                }
+                let pairs = sums.len();
+                let max = &mut observed[usize::from(w.level() == 90)];
+                max.0 = max.0.max(lots);
+                max.1 = max.1.max(pairs);
+                let (offers, limit) = bounds_with_equipment(name, realm, w, true).unwrap();
+                println!(
+                    "support,{name},{realm},{w:?},{},{rows},{},{},{pairs},{offers},{limit}",
+                    w.level(),
+                    head.len(),
+                    chest.len()
+                );
+                assert!(lots <= offers);
+                // Any independent equipment can add at most one new vector
+                // per single purchase, and one for declining all purchases.
+                assert!(pairs + lots + 1 <= limit);
+                total += 1;
+            }
+            assert_eq!(observed, limits[3..], "{name}/{realm}");
+        }
+        assert_eq!(total, 224);
+    }
+
+    #[test]
+    fn supplies_for_independent_profiles_include_every_single_and_no_purchase() {
+        for w in Wearer::SUPPORTED {
+            let at_81 = w.level() == 81;
+            let (offers, pairs) = if at_81 { (274, 4154) } else { (343, 5565) };
+            assert!(bounds_for(EU.0, US.1, w).is_err());
+            if !Wearer::ALL.contains(&w) {
+                assert_eq!(bounds_for(EU.0, EU.1, w), Ok((offers, pairs + offers + 1)));
+                let us = bounds_for("us-20261225", 127, w).unwrap();
+                assert_eq!(us, if at_81 { (77, 613) } else { (88, 793) });
+                for changed in [false, true] {
+                    let p =
+                        Plan::for_equipment(&[EU], &[w], &[changed], true, 3, 128 * MIB).unwrap();
+                    assert_eq!(
+                        p.memory().request_bytes[0],
+                        42 * MIB + (pairs + offers + 1) * 4096
+                    );
+                    assert_eq!(p.prepared_bytes(), 8192 + size_of::<Offer<6>>() * offers);
+                }
+            }
+            // Unknown captures reserve fallback scratch only, then fail
+            // catalog validation even if the request can afford the reserve.
+            let p = Plan::for_party(&[("unknown", EU.1, 0)], &[w], true, 3, 128 * MIB).unwrap();
+            assert!(p.check_source("unknown", EU.1).is_err());
+            let mut rows = if at_81 { 4608 } else { 6144 };
+            if !Wearer::ALL.contains(&w) {
+                rows += 513;
+            }
+            assert_eq!(p.memory().request_bytes[0], 42 * MIB + rows * 4096);
+        }
+    }
+
+    #[test]
+    fn generated_profile_lists_reserve_unique_races_and_share_level_caches() {
+        let party = Wearer::SUPPORTED;
+        let mut state = 0x7a51dca8u32;
+        let mut draw = || {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            (state >> 8) as usize
+        };
+        for round in 0..512 {
+            let n = 1 + draw() % 35;
+            let identities = if round == 0 {
+                party.to_vec()
+            } else {
+                (0..n).map(|_| party[draw() % 16]).collect::<Vec<_>>()
+            };
+            let full = round % 2 == 0;
+            let workers = 1 + draw() % 8;
+            let flags = identities
+                .iter()
+                .map(|_| draw() % 2 == 0)
+                .collect::<Vec<_>>();
+            let mut jobs = Vec::new();
+            let mut private = Vec::new();
+            let mut views = HashSet::new();
+            let mut captures = HashSet::new();
+            let mut prepared = 0;
+            let levels = identities
+                .iter()
+                .map(|w| w.level())
+                .collect::<HashSet<_>>()
+                .len();
+            for _ in 0..(1 + draw() % 8) {
+                let (name, realm, rows, raw, sizes) = SHAPES[draw() % SHAPES.len()];
+                let budget = MAX_COPPER - (draw() % 2) as u64;
+                captures.insert(name);
+                let scratch =
+                    (2 * MIB + raw.next_power_of_two() + 384 * levels * rows.next_power_of_two())
+                        .max(32 * MIB);
+                for (i, &w) in identities.iter().enumerate() {
+                    let index = Wearer::ALL.iter().position(|&x| x == w);
+                    let size = sizes[index.unwrap_or(if w.level() == 81 { 3 } else { 4 })];
+                    if views.insert((name, realm, budget, w)) {
+                        prepared += 8192 + size_of::<Offer<6>>() * size.0;
+                    }
+                    let singles = if index.is_some() && !flags[i] {
+                        0
+                    } else {
+                        size.0 + 1
+                    };
+                    let limit = size.1 + singles;
+                    assert_eq!(
+                        bounds_with_equipment(name, realm, w, flags[i]),
+                        Ok((size.0, limit))
+                    );
+                    jobs.push((name, realm, budget));
+                    private.push(scratch + if full { 4096 * limit } else { 0 });
+                }
+            }
+            let shared = (48 + 2 * workers + 2 * captures.len()) * MIB
+                + 262144 * identities.len()
+                + 16384 * jobs.len()
+                + prepared;
+            let exact = shared + private.iter().max().unwrap();
+            let build =
+                |limit| Plan::for_equipment(&jobs, &identities, &flags, full, workers, limit);
+            let plan = build(exact).unwrap();
+            assert_eq!(plan.prepared_bytes(), prepared);
+            assert_eq!(plan.memory().shared_bytes, shared);
+            assert_eq!(plan.memory().request_bytes, private);
+            assert!(build(exact - 1).is_err());
+        }
     }
 }

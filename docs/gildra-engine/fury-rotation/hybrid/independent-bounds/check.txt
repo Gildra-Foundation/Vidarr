@@ -1,0 +1,13 @@
+cover 224 views 28 level maxima 42 unchanged controls
+retained 1202464 reserved 2795968 peak_prepare 31521690
+timing.csv
+wall_s 6.331 [5.531,6.426]
+cpu_s 4.318 [4.233,4.319]
+rss_MiB 69.844 [69.805,69.883]
+preflight_us 76.868 [74.164,143.622]
+timing-replay.csv
+wall_s 3.921 [3.617,3.959]
+cpu_s 3.549 [3.387,3.694]
+rss_MiB 69.871 [69.773,69.941]
+preflight_us 43.771 [35.153,46.953]
+mutations 16 caught

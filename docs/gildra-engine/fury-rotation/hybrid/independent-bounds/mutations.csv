@@ -1,0 +1,19 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,11,
+legacy_only,let distinct = Wearer::SUPPORTED,let distinct = Wearer::ALL,101,killed,11,generated_profile_lists_reserve_unique_races_and_share_level_caches supplies_for_independent_profiles_include_every_single_and_no_purchase
+borrow_first,wearer.index(),0,101,killed,11,equipment_flags_match_actors_and_fund_every_diagnostic_row generated_profile_lists_reserve_unique_races_and_share_level_caches mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+omit_extra_81,"81 => 3,","81 => 0,",101,killed,11,generated_profile_lists_reserve_unique_races_and_share_level_caches supplies_for_independent_profiles_include_every_single_and_no_purchase
+omit_extra_90,"90 => 4,","90 => 2,",101,killed,11,generated_profile_lists_reserve_unique_races_and_share_level_caches supplies_for_independent_profiles_include_every_single_and_no_purchase
+all_high,"81 => 3,","81 => 4,",101,killed,11,generated_profile_lists_reserve_unique_races_and_share_level_caches supplies_for_independent_profiles_include_every_single_and_no_purchase
+all_low,"90 => 4,","90 => 3,",101,killed,11,generated_profile_lists_reserve_unique_races_and_share_level_caches supplies_for_independent_profiles_include_every_single_and_no_purchase
+skip_unpinned,if changed || !Wearer::ALL.contains(&wearer),if changed,101,killed,11,generated_profile_lists_reserve_unique_races_and_share_level_caches supplies_for_independent_profiles_include_every_single_and_no_purchase
+skip_baseline,sums + offers + 1,sums + offers,101,killed,11,equipment_flags_match_actors_and_fund_every_diagnostic_row generated_equipment_orders_preserve_shared_views_and_streaming_cost generated_profile_lists_reserve_unique_races_and_share_level_caches supplies_for_independent_profiles_include_every_single_and_no_purchase two_slot_bound_is_attainable_when_both_original_items_are_offered
+truncate_single,sums + offers + 1,sums + 1,101,killed,11,equipment_flags_match_actors_and_fund_every_diagnostic_row generated_equipment_orders_preserve_shared_views_and_streaming_cost generated_profile_lists_reserve_unique_races_and_share_level_caches supplies_for_independent_profiles_include_every_single_and_no_purchase two_slot_bound_is_attainable_when_both_original_items_are_offered
+ignore_flags,"sum_cap(wearer, offers, sums, modified)","sum_cap(wearer, offers, sums, false)",101,killed,11,equipment_flags_match_actors_and_fund_every_diagnostic_row generated_equipment_orders_preserve_shared_views_and_streaming_cost generated_profile_lists_reserve_unique_races_and_share_level_caches
+race_instead_of_level,if wearer.level() == 81,if wearer == Wearer::BloodElf81,101,killed,11,supplies_for_independent_profiles_include_every_single_and_no_purchase
+wrong_81_offers,"(274, 4154)","(272, 4154)",101,killed,11,supplies_for_independent_profiles_include_every_single_and_no_purchase
+wrong_90_pairs,"( 88,  704)","( 88,  614)",101,killed,11,supplies_for_independent_profiles_include_every_single_and_no_purchase
+wrong_90_offers,"( 88,  704)","( 85,  704)",101,killed,11,supplies_for_independent_profiles_include_every_single_and_no_purchase
+ignore_level_cache,extra_levels * rows.next_power_of_two(),0 * rows.next_power_of_two(),101,killed,11,generated_profile_lists_reserve_unique_races_and_share_level_caches mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+only_first_view,for &w in &distinct,for &w in &distinct[..1],101,killed,11,generated_profile_lists_reserve_unique_races_and_share_level_caches mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+restored,,,0,clean,11,
