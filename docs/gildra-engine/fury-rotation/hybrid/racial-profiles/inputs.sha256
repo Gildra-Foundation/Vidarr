@@ -1,0 +1,10 @@
+7f8c37de3f46a633860fa8d739eaebadf03ee1e5947fc06e85488aa348feb8c1  ../../docs/gildra-engine/fury-rotation/hybrid/racial-idle/verify.rs
+425c82275f3d14b0c70ec20d6a3581db6f85a5efc30672e6a78caee3b968ba85  ../../docs/gildra-engine/fury-rotation/hybrid/racial-idle/inputs.sha256
+1d2b02d0caacec362a79588cdb58aed101f29f3bbb13ded266f0efe8fa89d913  ../../docs/gildra-engine/fury-rotation/hybrid/racial-idle/edge-confirm.tsv
+b8d84d450caf78e2e1385c92efdd02ab7bb8ae869a2041eab0dfe90f111197e7  ../../docs/gildra-engine/fury-rotation/hybrid/racial-idle/edge-scores.tsv
+f22dcc3995f0dbc406ac9fd3cc77bb3c0a23b9ed65d86c211032c8d482e6a286  measure_hybrid_scaling.py
+9867bf6860586859d6d624c622b5db603be2339d65441bf3bec58ba4c34b006a  ../../docs/gildra-engine/fury-rotation/hybrid/racial-profiles/confirm.tsv
+586383c0b0659261a45212b8826b77b0c1ce9c44d7545ff4d893520355e71916  ../../docs/gildra-engine/fury-rotation/hybrid/racial-profiles/scores.tsv
+feb6e17dbf6c4a3d049c486656e07a18d8d0beaccbfe75297089a1fbf50cd968  ../../docs/gildra-engine/fury-rotation/hybrid/racial-profiles/time.csv
+e84e65063d20c9e27c9ed7435a35079552caf33ec2994154556b7fd2a72f88a2  ../../docs/gildra-engine/fury-rotation/hybrid/racial-profiles/check.py
+63be027cd61ab72500a8192f5fa127beeea3976f9acc12b6d373ca36af5c82be  ../../docs/gildra-engine/fury-rotation/hybrid/racial-profiles/check.txt
