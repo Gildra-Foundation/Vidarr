@@ -1,0 +1,18 @@
+worst 0.36069127065331585 Independent-81-haranir_horde.simc 4 [0, 1860918173] -11.693121407366732 -11.332430136713416
+plate_leader 10 10 0 0
+control_leader 10 10 0 0
+top5_purchase 1 1 1 1
+unresolved 0 0 0 0
+unique 19 19 30 30
+outside_contenders 0 0 0 0
+outsiders 13 13 24 24
+regret_pp 0.0 0.0 0.0 0.0
+control_purchase 10 10 10 10
+final_groups 1024 1024 1024 1024
+mae_pp 0.13408702841748887 0.1479900419763894 0.050260943980868514 0.050240053945472415
+purchase MAE pp 0.09564451708005481
+plate 8 workers 3 runs seconds min/median/max 8.239682782 8.392594267 11.296780576 CPU median 9.206109 peak KiB 84900
+control 8 workers 3 runs seconds min/median/max 22.311714994 32.146749211 37.372319923 CPU median 36.398835 peak KiB 91448
+plate 1 workers 1 runs seconds min/median/max 19.856966997 19.856966997 19.856966997 CPU median 9.234670000000001 peak KiB 70004
+plate seconds 8.239682782 CPU 9.129409 RSS KiB 75272
+control seconds 37.372319923 CPU 36.398835 RSS KiB 86012

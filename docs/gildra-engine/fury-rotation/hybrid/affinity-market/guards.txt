@@ -1,0 +1,10 @@
+baseline clean
+other-profile detected Independent-81-nightborne.simc
+remove-pick detected Independent-81-haranir_horde.simc
+another-price detected Independent-81-haranir_horde.simc
+slot-mask detected eu90
+drop-offer detected eu90
+trace detected Independent-90-haranir_horde.simc
+worker-budget detected plate
+control-digest detected control
+restored clean
