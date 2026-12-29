@@ -49,6 +49,7 @@ pub(in crate::fury::rotation::hybrid::horizon) struct Law {
     snapshots: Vec<[Arc<Model>; 4]>,
     periods: [f64; 2],
     // Per strength, Recklessness, Enrage, ready/locked ICD and hand mask.
+    white_modes: usize,
     white: Vec<[WhiteLaw; 3]>,
 }
 
@@ -216,7 +217,10 @@ impl Law {
             return Err(Error::Entry.into());
         }
         let mut snapshots = Vec::with_capacity(4 * (1 + usize::from(levels)));
-        let mut white = Vec::new();
+        // The snapshot array aliases a missing buff. The white table
+        // stores only reachable rows, so its physical stride can differ.
+        let white_modes = 1 + usize::from(phase.phases.cast().is_some());
+        let mut white = Vec::with_capacity(4 * white_modes * (1 + usize::from(levels)));
         for level in 0..=levels {
             let (stats, _) = b.precombat_with_berserk(c.race, c.items, c.full_plate, level)?;
             for recklessness in [false, true] {
@@ -279,6 +283,7 @@ impl Law {
             .map_err(|_| Error::Overflow)?,
             rates,
             snapshots,
+            white_modes,
             auras,
             white,
             layout: impact::Layout::new(m.rampage_delay, m.ww_delay)?,
@@ -393,7 +398,8 @@ impl Law {
     }
 
     fn white(&self, x: &Point, idx: usize) -> &WhiteLaw {
-        let i = 2 * (2 * x.level() + usize::from(x.s.enrage > 0))
+        let level = self.white_modes * usize::from(x.auras.berserk()) + usize::from(x.reck > 0);
+        let i = 2 * (2 * level + usize::from(x.s.enrage > 0))
             + usize::from(self.speed.wild_ready(&x.speed));
         &self.white[i][idx]
     }
@@ -599,11 +605,110 @@ mod tests {
     }
 
     #[test]
+    fn passive_berserk_rows_match_both_hands_without_a_manual_cast() {
+        use crate::fury::Fury;
+        for avatar in [false, true] {
+            let ids = [112261, 112265, 112277, 117400, 119139, 134032, 137004]
+                .into_iter()
+                .chain(avatar.then_some(117402))
+                .map(|id| (id, 1))
+                .collect::<Vec<_>>();
+            let build = Fury::new(&ids).unwrap();
+            let c = candidate(&build);
+            let h = Horizon::prepare_thane_variable_charge(&[c], 1)
+                .unwrap()
+                .pop()
+                .unwrap();
+            let law = h.variable.as_ref().unwrap();
+            assert_eq!(law.white_modes, 1);
+            assert_eq!(law.auras.levels(), 10);
+            let mut x = Point::default();
+            x.auras.manual(&law.auras).unwrap();
+            let mut first = None;
+            for k in 0..=10 {
+                assert_eq!(x.auras.berserk(), k);
+                for phase in &h.phases {
+                    let p = phase.stacks.as_ref().unwrap().level(&phase.phases, k);
+                    assert!(p.cast().is_none());
+                    assert!(p.up.bleed.is_none() && !p.up.replaced);
+                    assert_eq!(p.up.avatar, avatar);
+                }
+                let (stats, _) = build
+                    .precombat_with_berserk(c.race, c.items, c.full_plate, k)
+                    .unwrap();
+                for enraged in [false, true] {
+                    x.s.enrage = u64::from(enraged);
+                    let direct = build
+                        .auto_attacks(
+                            c.race,
+                            &stats,
+                            c.weapons,
+                            Active {
+                                enraged,
+                                ..Default::default()
+                            },
+                        )
+                        .unwrap();
+                    for (i, hand) in [White::Main, White::Off, White::Both]
+                        .into_iter()
+                        .enumerate()
+                    {
+                        let fresh = direct.wild(hand, law.speed.wild_ready(&x.speed)).unwrap();
+                        let cached = law.white(&x, i);
+                        assert_eq!(cached.damage, fresh.damage);
+                        assert_eq!(cached.edges().len(), fresh.edges().len());
+                        for (a, b) in cached.edges().iter().zip(fresh.edges()) {
+                            assert_eq!(
+                                (a.rage, a.damage, a.probability),
+                                (b.rage, b.damage, b.probability)
+                            );
+                        }
+                    }
+                }
+                let damage = law.white(&x, 2).damage;
+                if k == 0 {
+                    first = Some(damage);
+                }
+                if k == 10 {
+                    assert!(damage > first.unwrap());
+                    break;
+                }
+                x.auras.rampage(&law.auras).unwrap();
+                x.auras.advance(&law.auras, 3 * 750_000).unwrap();
+            }
+            x.auras.advance(&law.auras, 3 * 8_000_000).unwrap();
+            assert_eq!(x.auras.berserk(), 0);
+            assert_eq!(law.white(&x, 2).damage, first.unwrap());
+        }
+    }
+
+    #[test]
+    fn passive_berserk_changes_damage_and_unused_modifiers_do_not() {
+        for seed in [107, 1187] {
+            let evaluate = |extra: &[u32]| {
+                let h = thane(extra);
+                let (rows, _) = Horizon::compare(&[h], 120_000_000, seed, 32, 1).unwrap();
+                (rows[0].dps, rows[0].rampage_casts)
+            };
+            let base = evaluate(&[]);
+            let passive = evaluate(&[137004]);
+            let unused = evaluate(&[137004, 119139, 134032]);
+            assert_eq!(passive, unused);
+            assert!(passive.0 > base.0);
+            assert_eq!(passive.1, base.1);
+            let active = evaluate(&[137004, 112281]);
+            let replaced = evaluate(&[137004, 112281, 119139]);
+            assert_ne!(active, replaced);
+            println!("seed={seed} base={base:?} passive={passive:?} unused={unused:?} active={active:?} replaced={replaced:?}");
+        }
+    }
+
+    #[test]
     fn only_equivalent_thane_phases_share_preparation_and_draws() {
         use crate::fury::Fury;
         use std::sync::Arc;
         let inputs = [
-            0, 112188, 112284, 117394, 136069, 112224, 112271, 117404, 119139,
+            0, 112188, 112284, 117394, 136069, 112224, 112271, 117404, 136822,
         ]
         .map(|extra| {
             let ids = [112261, 112265, 112277, 117400, 117402, extra]
@@ -616,7 +721,7 @@ mod tests {
         let candidates = inputs.each_ref().map(candidate);
         assert!(matches!(
             Horizon::prepare_thane_variable_charge(&candidates, 2),
-            Err(Failure::UnsupportedTalent(119139))
+            Err(Failure::UnsupportedTalent(136822))
         ));
         let m = Horizon::prepare_thane_variable_charge(&candidates[..8], 2).unwrap();
         for (i, h) in m.iter().enumerate() {

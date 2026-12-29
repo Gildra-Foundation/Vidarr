@@ -39,8 +39,8 @@ impl Table {
         prepare: &impl Fn(bool, bool, u8) -> Result<Model, Failure>,
         minimum_us: u64,
     ) -> Result<Self, Failure> {
-        let cast = base.cast().ok_or(Error::Entry)?;
-        let clock = Clock::new(minimum_us, cast.berserk_stacks)?;
+        let cast = base.cast();
+        let clock = Clock::new(minimum_us, cast.map_or(0, |c| c.berserk_stacks))?;
         if base.down.rampage_delay[0] != 0
             || base.down.rampage_delay[1..].iter().any(|&us| us <= 1000)
             || (!base.down.variable && (base.down.clap.is_some() || base.down.blast.is_some()))
@@ -51,22 +51,26 @@ impl Table {
         let limit = clock.levels();
         let mut levels = Vec::with_capacity(limit.into());
         for k in 1..=limit {
-            let terms = if !base.up.avatar {
-                Phases::without_avatar(
-                    prepare(false, false, k)?,
-                    Some((prepare(true, false, k)?, cast)),
-                )?
-            } else {
-                Phases::timed(
-                    prepare(false, false, k)?,
+            // Build only the reachable buff combinations for this count.
+            let down = prepare(false, false, k)?;
+            let proc_ms = base.proc_us / 1000;
+            let terms = match (base.up.avatar, cast) {
+                (false, None) => Phases::without_avatar(down, None)?,
+                (false, Some(c)) => {
+                    Phases::without_avatar(down, Some((prepare(true, false, k)?, c)))?
+                }
+                (true, None) => Phases::new(down, prepare(false, true, k)?, proc_ms, 0)?,
+                (true, Some(c)) => Phases::timed(
+                    down,
                     prepare(false, true, k)?,
                     prepare(true, false, k)?,
                     prepare(true, true, k)?,
-                    base.proc_us / 1000,
-                    cast,
-                )?
+                    proc_ms,
+                    c,
+                )?,
             };
-            if terms.up.strikes.gcd_us != base.up.strikes.gcd_us
+            if terms.proc_us != base.proc_us
+                || terms.up.strikes.gcd_us != base.up.strikes.gcd_us
                 || terms.wounds.is_some() != base.wounds.is_some()
                 || terms.odyn.is_some() != base.odyn.is_some()
                 || terms

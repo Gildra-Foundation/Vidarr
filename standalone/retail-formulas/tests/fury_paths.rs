@@ -1,7 +1,6 @@
 //! Exercise the real static profile boundary with independently labelled
 //! version-2 exports. An unsupported mechanic must not mask a broken path.
 use retail_formulas::fury::{
-    analytical::Failure,
     priority::Branch,
     profile::{Control, Issue},
     tree,
@@ -59,14 +58,6 @@ fn matching_levels_check_tree_before_mechanics() {
                         totals[0] += 1;
                         ("tree", format!("{why:?}"))
                     }
-                    [Issue::Mechanics(why)] => {
-                        // The legal paths that keep Reckless Abandon but
-                        // drop Recklessness still require solver support.
-                        assert_eq!(why, &Failure::UnsupportedTalent(119139));
-                        assert!(name == "remove-81-90412" || name.starts_with("leaf-81-90412-"));
-                        totals[1] += 1;
-                        ("mechanics", format!("{why:?}"))
-                    }
                     _ => panic!("{control:?} {name} unexpected {issues:?}"),
                 },
             };
@@ -76,7 +67,7 @@ fn matching_levels_check_tree_before_mechanics() {
         assert_eq!(
             totals,
             if level == 81 {
-                [107, 8, 123]
+                [107, 0, 131]
             } else {
                 [103, 0, 109]
             }

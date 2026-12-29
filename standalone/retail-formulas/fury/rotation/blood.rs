@@ -227,9 +227,10 @@ impl Terms {
     pub(super) fn new(fury: &Fury, gcd_us: u64) -> Result<Self, Error> {
         // Only retain the timestamp when periodic rewards are possible.
         // Add other periodic sources here as the rotation gains them.
-        let borne = if [119139, 136451, 137472, 136735]
-            .into_iter()
-            .any(|id| fury.entry(id).is_some())
+        let borne = if (fury.entry(119139).is_some() && fury.entry(112281).is_some())
+            || [136451, 137472, 136735]
+                .into_iter()
+                .any(|id| fury.entry(id).is_some())
         {
             modifier(
                 fury,

@@ -1,0 +1,7 @@
+test fury::rotation::hybrid::horizon::slayer::dynamic::tests::passive_berserk_rows_match_both_hands_without_a_manual_cast ... ok
+seed=107 base=(2606.5140662800213, 5.96875) passive=(2655.3329304013564, 5.96875) unused=(2655.3329304013564, 5.96875) active=(2802.9705357026824, 6.875) replaced=(3086.846618913601, 8.0)
+seed=1187 base=(2620.149068756101, 6.0625) passive=(2670.00297775633, 6.0625) unused=(2670.00297775633, 6.0625) active=(2813.497862671797, 6.96875) replaced=(3078.023492702507, 7.90625)
+test fury::rotation::hybrid::horizon::slayer::dynamic::tests::passive_berserk_changes_damage_and_unused_modifiers_do_not ... ok
+test result: ok. 488 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 13.14s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s

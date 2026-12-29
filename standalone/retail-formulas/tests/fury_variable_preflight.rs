@@ -61,6 +61,15 @@ fn the_guard_and_preparation_reject_the_same_incomplete_builds() {
             (vec![(root, 1), (136822, 1), (136823, 1)], 136822),
             (vec![(root, 1), (136823, 1), (136822, 1)], 136823),
         ] {
+            if blocker == 119139 && branch == Thane {
+                // Inactive on the variable Thane path without a cast.
+                let mut valid = entries;
+                valid.extend([(112261, 1), (112265, 1), (112277, 1)]);
+                let b = thane::control(&valid, 0);
+                assert_eq!(b.check_variable_talents(branch), Ok(()));
+                assert!(Horizon::prepare_thane_variable_charge(&[thane::candidate(&b)], 1).is_ok());
+                continue;
+            }
             let b = thane::control(&entries, 0);
             let guard = b.check_variable_talents(branch);
             assert_eq!(guard, Err(Failure::UnsupportedTalent(blocker)));

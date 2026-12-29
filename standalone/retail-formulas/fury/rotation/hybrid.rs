@@ -831,12 +831,10 @@ impl Fury {
                     // Variable readiness distinguishes each source of stacks.
                     117402 | 136068 | 136070 | 112281 | 112285 | 117382 | 137472 | 136735
                     | 118833 => variable,
-                    134032 => {
-                        variable && (self.entry(112281).is_some() || self.entry(112285).is_some())
-                    }
-                    137002..=137004 => {
-                        variable && self.entry(112281).is_some() && self.berserker_rank().is_ok()
-                    }
+                    // Without a manual cast there is no replacement or
+                    // cooldown to reduce. Rampage still grants strength.
+                    134032 | 119139 => variable,
+                    137002..=137004 => variable && self.berserker_rank().is_ok(),
                     // M70 apl_warrior.cpp:96–115. Thane never casts Bladestorm
                     // or Storm Bolt here, even with both spells selected.
                     112284 | 112198 | 118850 => true,

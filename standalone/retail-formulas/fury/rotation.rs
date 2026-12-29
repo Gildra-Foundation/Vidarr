@@ -1790,7 +1790,7 @@ impl Fury {
         };
         Ok(move |recklessness, avatar, stacks| {
             let (stats, _) = self.precombat_with_berserk(race, items, full_plate, stacks)?;
-            let bleed = if self.entry(119139).is_some() {
+            let bleed = if self.entry(119139).is_some() && self.entry(112281).is_some() {
                 Some(self.bloodbath_bleed(race, &stats, dps, recklessness, avatar)?)
             } else {
                 None
