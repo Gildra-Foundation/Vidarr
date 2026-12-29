@@ -1,0 +1,4 @@
+frozen 42 wave_maxima_s 2.279973
+checked 9 wave_maxima_s 30.084339
+refined 1 wave_maxima_s 3.493027
+wall_s 36.202606 outside_s 0.345267 CPU_s 186.873712 peak_MiB 112.914

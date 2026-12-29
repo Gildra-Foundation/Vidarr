@@ -48,7 +48,38 @@ fn run(
         .args(jobs)
         .output()
         .unwrap();
-    if !result.status.success() {
+    if result.status.success() {
+        let grants = read(&out.join("resources.json"));
+        let batches = grants["verification_batches"].as_array().unwrap();
+        let stage = match mode {
+            "plate" if batches.is_empty() => "checked",
+            "plate" => "frozen",
+            _ => mode,
+        };
+        let mut expected = Vec::new();
+        for (i, share) in grants["workers"].as_array().unwrap().iter().enumerate() {
+            expected.push(format!("job {i} {stage} workers {share}"));
+            let extra = &grants["refinement_workers"][i];
+            if extra != 0 {
+                expected.push(format!("job {i} refined workers {extra}"));
+            }
+        }
+        for (i, batch) in batches.iter().enumerate() {
+            expected.push(format!("batch {i} checked workers {}", batch["workers"]));
+        }
+        let mut actual = String::from_utf8_lossy(&result.stderr)
+            .lines()
+            .map(|line| {
+                let (name, ms) = line.split_once(" elapsed_ms ").unwrap();
+                let ms: f64 = ms.parse().unwrap();
+                assert!(ms.is_finite() && ms >= 0.);
+                name.to_owned()
+            })
+            .collect::<Vec<_>>();
+        expected.sort();
+        actual.sort();
+        assert_eq!(actual, expected);
+    } else {
         assert!(
             String::from_utf8_lossy(&result.stderr)
                 .lines()

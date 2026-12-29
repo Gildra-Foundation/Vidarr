@@ -394,6 +394,7 @@ fn check_batches<'a>(
         workers,
         resident,
         |slot, share| {
+            let start = Instant::now();
             let (rows, screens, mut config) = batches[slot]
                 .lock()
                 .map_err(debug)?
@@ -417,6 +418,10 @@ fn check_batches<'a>(
                 "workers":share,"before":before,"candidates":unique,
                 "reserved_bytes":charges[slot]
             });
+            eprintln!(
+                "batch {slot} checked workers {share} elapsed_ms {:.3}",
+                start.elapsed().as_secs_f64() * 1000.
+            );
             Ok::<_, Error>((done, report))
         },
         |_, (done, report)| {
@@ -549,8 +554,14 @@ fn main() -> Result<()> {
                 share,
                 &out.join(i.to_string()),
             )?;
+            let stage = match mode {
+                Mode::Audit => "audit",
+                Mode::Control => "control",
+                Mode::Plate if shared.grouped => "frozen",
+                Mode::Plate => "checked",
+            };
             eprintln!(
-                "job {i} workers {share} elapsed_ms {:.3}",
+                "job {i} {stage} workers {share} elapsed_ms {:.3}",
                 start.elapsed().as_secs_f64() * 1000.
             );
             Ok::<_, Error>((share, result))
@@ -613,6 +624,7 @@ fn main() -> Result<()> {
             workers,
             resident,
             |slot, share| {
+                let start = Instant::now();
                 let (i, m, held) = &pending[slot];
                 // An indexed parallel callback borrows the queue. Transfer
                 // ownership once, releasing the lock before the calculation.
@@ -627,6 +639,10 @@ fn main() -> Result<()> {
                     "refined.json",
                     &details(m, check.ranking(), check.seed(), check.groups()),
                 )?;
+                eprintln!(
+                    "job {i} refined workers {share} elapsed_ms {:.3}",
+                    start.elapsed().as_secs_f64() * 1000.
+                );
                 Ok::<_, Error>((*i, share, summary(m, &check, true)))
             },
             |_, (i, share, value)| {
