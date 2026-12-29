@@ -1,0 +1,85 @@
+ranks 132 substitution targets 63
+parallel replay digests 8
+fury detected/total before (10, 19) after (19, 19)
+gear detected/total before (9, 12) after (12, 12)
+static wall, CPU, peak MiB 0.020521617 0.095222 16.77734375
+pick wall, CPU, peak MiB 0.811867008 5.042668 16.92578125
+serial wall, CPU, peak MiB 0.066669555 0.06641999999999999 16.77734375
+check wall, CPU, peak MiB 3.867231851 19.634844 16.87890625
+full wall, CPU, peak MiB 546.484481747 3004.971569 31.86328125
+full leader 3568 {'stage': 'full', 'rank': '1', 'index': '3568', 'head_lot': '0', 'chest_lot': '1291160973', 'price_copper': '9990000', 'priority': '', 'dps': 9563.170002310431, 'se': 5.138144536774086, 'gain_pct': 7.861165423373888, 'gain_se_pp': 0.0610537956457118, 'contender': '1'}
+higher precision within picks 3568
+screen rank of full leader 1
+full ranks of five [1, 2, 3, 4, 7]
+contenders 1
+budget thresholds, hits, wins and changes (1441, 1441, 1441, [(0, 0, 0), (742500, 14, 14), (9990000, 3568, 3568)])
+fixed head groups, wins, top five, worst rank, max loss pp at 1 and 5 (79, 79, 79, 1, 0.0, 0.0)
+fixed chest groups, wins, top five, worst rank, max loss pp at 1 and 5 (78, 20, 78, 3, 0.349629970222193, 0.0)
+verified leaders [3568, 3568, 3568]
+mean and max abs gain delta pp 0.06286130898607917 0.20307441683207728
+full / median pick 673.1206913965397
+static wall, CPU, peak MiB 0.006066941 0.016599 18.03125
+pick wall, CPU, peak MiB 0.737313854 4.9825230000000005 18.03125
+serial wall, CPU, peak MiB 0.011482073 0.011333 18.03125
+check wall, CPU, peak MiB 3.332868756 19.715408 18.03125
+full wall, CPU, peak MiB 67.657727657 390.79506299999997 29.984375
+full leader 187 {'stage': 'full', 'rank': '1', 'index': '187', 'head_lot': '0', 'chest_lot': '1861303933', 'price_copper': '6981400', 'priority': '', 'dps': 9560.520817143986, 'se': 5.206487661387007, 'gain_pct': 7.732674875264413, 'gain_se_pp': 0.06340207952033299, 'contender': '1'}
+higher precision within picks 187
+screen rank of full leader 1
+full ranks of five [1, 3, 2, 4, 5]
+contenders 2
+budget thresholds, hits, wins and changes (270, 270, 270, [(0, 0, 0), (6801800, 170, 170), (6981200, 186, 186), (6981400, 187, 187)])
+fixed head groups, wins, top five, worst rank, max loss pp at 1 and 5 (23, 14, 23, 4, 0.5712528861891535, 0.0)
+fixed chest groups, wins, top five, worst rank, max loss pp at 1 and 5 (31, 29, 31, 2, 0.16078845975711076, 0.0)
+verified leaders [187, 187, 187]
+mean and max abs gain delta pp 0.050257651627243285 0.15565721120981113
+full / median pick 91.76245270579167
+1403-adaptive-1.tsv pick winner 3568 gain_pct 7.709345135053848 contenders 1 control 3568 in_finalists True same_winner True
+1403-confirm-1.tsv refined winner 3568 gain_pct 7.674441922540656 contenders 1 control 3568 in_finalists True same_winner True
+3676-adaptive-1.tsv refined winner 187 gain_pct 7.723574152809038 contenders 1 control 187 in_finalists True same_winner True
+3676-confirm-1.tsv refined winner 187 gain_pct 7.723574152809038 contenders 1 control 187 in_finalists True same_winner True
+1403-adaptive-2.tsv pick winner 3568 gain_pct 7.65809100654181 contenders 1 control 3568 in_finalists True same_winner True
+1403-confirm-2.tsv refined winner 3568 gain_pct 7.728007517774732 contenders 1 control 3568 in_finalists True same_winner True
+3676-adaptive-2.tsv refined winner 187 gain_pct 7.7155236034275445 contenders 1 control 187 in_finalists True same_winner True
+3676-confirm-2.tsv refined winner 187 gain_pct 7.7155236034275445 contenders 1 control 187 in_finalists True same_winner True
+1403-adaptive-3.tsv pick winner 3568 gain_pct 7.692793433467966 contenders 1 control 3568 in_finalists True same_winner True
+1403-confirm-3.tsv refined winner 3568 gain_pct 7.730232236594349 contenders 1 control 3568 in_finalists True same_winner True
+3676-adaptive-3.tsv refined winner 187 gain_pct 7.7615413174913535 contenders 1 control 187 in_finalists True same_winner True
+3676-confirm-3.tsv refined winner 187 gain_pct 7.7615413174913535 contenders 1 control 187 in_finalists True same_winner True
+(1403, 'adaptive') seconds, CPU seconds, peak MiB 1.162135112 5.06903 18.4296875
+(1403, 'confirm') seconds, CPU seconds, peak MiB 4.697780863 24.752544999999998 18.4296875
+(3676, 'adaptive') seconds, CPU seconds, peak MiB 4.423260232 24.861909 18.4296875
+(3676, 'confirm') seconds, CPU seconds, peak MiB 4.61793757 24.869625 18.4296875
+1403-paired-1.tsv repeat False agrees with confirmation True
+3676-paired-1.tsv repeat False agrees with confirmation True
+1403-paired-2.tsv repeat False agrees with confirmation True
+3676-paired-2.tsv repeat False agrees with confirmation True
+1403-paired-3.tsv repeat False agrees with confirmation True
+3676-paired-3.tsv repeat False agrees with confirmation True
+(1403, 'paired') seconds, CPU seconds, peak MiB 0.957106755 5.056576 18.22265625
+(1403, 'adaptive') seconds, CPU seconds, peak MiB 0.856000779 5.0604190000000004 18.22265625
+(3676, 'paired') seconds, CPU seconds, peak MiB 0.867699781 5.021784 18.22265625
+(3676, 'adaptive') seconds, CPU seconds, peak MiB 4.253533427 24.842717999999998 18.22265625
+profile and streaming mutations detected 38
+Elkardia 8891.700778885635 8.989850095825261 matched
+MID1 75239.82159643355 63.062378818683236 matched
+MID2 123262.26045683664 102.68228036796813 matched
+build1 9091.883414081954 7.916819765544819 choice
+build2 8487.10874587562 8.446783651745855 choice
+build3 8679.201401123755 7.639232795836819 choice
+build1 3676 paired leader 187 adaptive leader 187
+build2 3676 paired leader 187 adaptive leader 187
+build3 3676 paired leader 187 adaptive leader 187
+build1 3676 outside contenders [] rank 3 verified 187 full 187 gain MAE pp 0.052049 max 0.0738 full/paired wall 15.54
+build2 3676 outside contenders [] rank 1 verified 187 full 187 gain MAE pp 0.015551 max 0.027994 full/paired wall 92.73
+build3 3676 outside contenders [] rank 3 verified 187 full 187 gain MAE pp 0.012181 max 0.021331 full/paired wall 16.51
+verified purchases 15 gain MAE pp 0.026594
+Elkardia 1403 confirmed 3568 verified [3568, 3568, 3568] refined 0
+Elkardia 3676 confirmed 187 verified [187, 187, 187] refined 0
+build1 1403 confirmed 3568 verified [3568, 3568, 3568] refined 0
+build1 3676 confirmed 187 verified [187, 187, 187] refined 1
+build2 1403 confirmed 3568 verified [3568, 3568, 3568] refined 0
+build2 3676 confirmed 187 verified [187, 187, 187] refined 0
+build3 1403 confirmed 3568 verified [3568, 3568, 3568] refined 0
+build3 3676 confirmed 187 verified [187, 187, 187] refined 0
+matches 24 of 24 refined 1 median wall 1.0671 range 0.904872529 4.776554735 median CPU 5.3534 peak KiB 18748

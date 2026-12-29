@@ -56,10 +56,64 @@ BOUND_PIN = (
     ),
     ("reference_padding", "loadout.rs", "parse(source, false)", "parse(source, true)"),
 )
+# The priority formula now obtains the same dwarf multiplier through Fury's
+# checked racial policy. Both archived campaigns predate that change.
+ARCHIVED_RACE = (
+    "race_crit",
+    "fury/static_priority.rs",
+    "CriticalDamage::mountain()",
+    "CriticalDamage::default()",
+)
+BOUND_RACE = (
+    "race_crit",
+    "fury/static_priority.rs",
+    "self.racial_critical(race)?",
+    "crate::critical::CriticalDamage::default()",
+)
+# Gear validation moved out of the generic field checker. Its old comparison
+# still exists for metadata, where mutating it would no longer test an item.
+PROFILE_BINDINGS = {
+    "optional_slot": (
+        ("check(key, value, true)", "check(key, value, false)"),
+        ("None => issues.push(Issue::Missing(key)),", "None => (),"),
+    ),
+    "partial_variant": (
+        ("value != expected", "!value.starts_with(expected)"),
+        (
+            "Some(actual) if actual == value",
+            "Some(actual) if actual.starts_with(value)",
+        ),
+    ),
+    "hide_omnium": (
+        ("omnium,\n                });", "omnium: vec![],\n                });"),
+        ("omnium,\n                    },", "omnium: vec![],\n                    },"),
+    ),
+}
 
 
 def mutation_counts(report, suite):
-    return check_mutations(report, *SUITES[suite])
+    prefixes, changes = SUITES[suite]
+    if suite != "fury":
+        return check_mutations(report, prefixes, changes)
+    require([c for c in changes if c[0] == "race_crit"] == [BOUND_RACE], "race_crit")
+    archived = [ARCHIVED_RACE if c == BOUND_RACE else c for c in changes]
+    return check_mutations(
+        report, prefixes, archived, migrated={ARCHIVED_RACE: BOUND_RACE}
+    )
+
+
+def check_replay(report, archive, suite):
+    expected = archive.read_bytes()
+    if suite == "fury":
+        # These four unquoted CSV fields form a unique line prefix. Preserve
+        # every byte of the recorded exit code, verdict and test identities.
+        old, new = (
+            ("\n" + ",".join(edit) + ",").encode()
+            for edit in (ARCHIVED_RACE, BOUND_RACE)
+        )
+        require(expected.count(old) == 1, archive)
+        expected = expected.replace(old, new)
+    require(report.read_bytes() == expected, f"mutation drift: {suite}")
 
 
 def check_mutations(report, prefixes, changes, *, migrated=None):
@@ -155,6 +209,8 @@ def intake_mutations():
             len(rows) == count + 2 and len({r["mutation"] for r in rows}) == len(rows),
             suite,
         )
+        if suite == "profile":
+            require(PROFILE_BINDINGS.keys() <= {r["mutation"] for r in rows}, suite)
         require(
             len({r["tests"] for r in rows}) == 1 and int(rows[0]["tests"]) > 0, suite
         )
@@ -171,7 +227,15 @@ def intake_mutations():
             require(
                 r["exit"] == "101" and r["status"] == "killed" and r["failed"], suite
             )
-            if "source" in r:
+            if suite == "profile" and r["mutation"] in PROFILE_BINDINGS:
+                previous, current = PROFILE_BINDINGS[r["mutation"]]
+                require(
+                    (r.get("source"), r.get("before"), r.get("after"))
+                    == ("fury/profile.rs", *previous),
+                    r,
+                )
+                replace((ROOT / "fury/profile.rs").read_text(), *current)
+            elif "source" in r:
                 replace((ROOT / r["source"]).read_text(), r["before"], r["after"])
     with (REPORTS / "pairs/after.csv").open() as f:
         rows = list(csv.DictReader(f))
@@ -242,10 +306,7 @@ def verify(rebuild):
                     ],
                     check=True,
                 )
-                require(
-                    report.read_bytes() == (directory / "after.csv").read_bytes(),
-                    f"mutation drift: {name}",
-                )
+                check_replay(report, directory / "after.csv", name)
     for realm, (fixture, *_) in MARKETS.items():
         check_market(fixture.parent, realm)
     check_pairs(REPORTS / "gear-selection/pairs")

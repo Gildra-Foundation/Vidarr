@@ -1,0 +1,14 @@
+b87dadb1e3cc9c8ad41ee453484835b8ea213779043b3498abae793c6d9fd49c  verify_fury_reports.py
+aadfe208ca6b2e45975b0bca396dd5151575211ef3b10139c28192cd08f0f551  test_verify_fury_reports.py
+92cc3fe9322fb2c30df8305903ba2863efc0488f985de8007012c6b330274eff  mutate_fury.py
+a00a3198f54742f23ee53e82c81cca494593a74bfe698a713675edd064d3a8a0  fury/static_priority.rs
+df4f78b96a6f6ef24142bea0b3275240e46602bdca955dcf6d0ae89d12e7dc2c  fury/equipped.rs
+48c1a4800a62e38d7be38ccbc04e489cee9edb6e469a6368960082a99d3e9479  fury/profile.rs
+e2a02fecb30151822b4f618ecc7de31c4b60475d5f7f0878215aed4a744dbdec  ../../docs/gildra-engine/fury-rotation/hybrid/mutations/before.csv
+8f816d46b5ee44df6d07b8724dce161b9f95e6973687dc800d230e881dbb9dd8  ../../docs/gildra-engine/fury-rotation/hybrid/mutations/after.csv
+b14faa637d7233a9964e4b75202d4615586672650ad4fa122bcfcb8b1ab54a7b  ../../docs/gildra-engine/fury-rotation/hybrid/mutations/gear/before.csv
+92e83fc2962ba2312fc361bd4192fc121bb5881e6a392924d4eabf0342a5cc21  ../../docs/gildra-engine/fury-rotation/hybrid/mutations/gear/after.csv
+f3d4417cc3c6ee2aacd3bd4860c7e349d3a7ae6a2d7b32e4f38f9f0775e49d14  ../../docs/gildra-engine/fury-rotation/hybrid/racial-paths/mutations.csv
+2270667599de12d191413dcc4806a86a2f7cd93d6fddab07641c02a6b78a6a2f  ../../docs/gildra-engine/fury-rotation/hybrid/profile/mutations.csv
+17dc3e8f45797f5a3fb3c5d92afe5fe9af1cd90cd578ae80864759677f91c97a  ../../docs/gildra-engine/fury-rotation/hybrid/intake/evidence.sha256
+e67aed4261c95b3711e1830d034fe5bbf0b12fbdab41249b4d812b3a0ba45d43  ../../docs/gildra-engine/fury-rotation/hybrid/intake/evidence.txt
