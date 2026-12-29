@@ -672,9 +672,10 @@ impl Horizon {
                     // switches which direct rewards belong to the other side.
                     law.alternative = Some(if rend { law.model } else { model });
                 }
-                if rend {
-                    // Compute the superset even when the first or
-                    // longest recipient omits Storm of Blood.
+                if rend && model.slayer.is_some() {
+                    // Slayer can share with a recipient missing Storm of Blood.
+                    // Thane already keys on Thunder Rend. Keep its original
+                    // denominator for every accumulated Conductivity ratio.
                     law.model = model;
                 }
                 law.outputs.push(Output {

@@ -1,0 +1,2 @@
+test fury::rotation::hybrid::horizon::slayer::dynamic::rend_sharing::thunder_rend_keeps_the_original_conductivity_denominator ... FAILED
+orc false 737 0 lightning 283.80683547680167 vs 256.7834358040859

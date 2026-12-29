@@ -1,0 +1,1 @@
+test fury::rotation::hybrid::horizon::slayer::dynamic::rend_sharing::thunder_rend_keeps_the_original_conductivity_denominator ... ok

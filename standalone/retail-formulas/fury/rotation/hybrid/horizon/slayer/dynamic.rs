@@ -1132,3 +1132,6 @@ mod choices;
 
 #[cfg(test)]
 mod blood_fury;
+
+#[cfg(test)]
+mod rend_sharing;
