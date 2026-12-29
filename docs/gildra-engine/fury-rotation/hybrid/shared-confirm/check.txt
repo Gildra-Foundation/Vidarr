@@ -1,0 +1,7 @@
+Elkardia unresolved 0 of 6
+Mid1 unresolved 4 of 6
+Mid2 unresolved 4 of 6
+markets 18 inputs 108 distinct 27 seed 16811799557704588953
+separate wall_s=3.041763 [2.894631,3.114010] cpu_s=5.197103 peak_kib=17576
+shared wall_s=0.948130 [0.918082,0.961739] cpu_s=1.524274 peak_kib=17988
+speedup 3.208

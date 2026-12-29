@@ -1,0 +1,16 @@
+cfe04d327a061653c7560daf6d62889e5ca083b524e5bf0d4f1cb633b19fceb7  ../fury-poc/hero.simc
+316c5db19899d44f35a9725733f5cee71a3cf0c60e931cfdfa8166a7ca19bdee  ../fury-poc/inputs/MID1.simc
+ec6efee81850c5c01ff9faa707dec78836b08fa873939ea5b2bd5486a41f6f45  ../fury-poc/inputs/MID2.simc
+ff9238bf810c24245ac4c9d1996f28cb1a95f97a113cffddd7c10c4190f87ead  data/stock_items.tsv
+a33b3e7bb2cb087effeb569a8865b7b1136cee060560d048df303571a33ef46e  fury/elkardia.rs
+efcfbd45d1d9d67320c0de9c851b2e1fcb3ca999b68c8449a131da150cf30bfa  fury/rotation/hybrid/gear.rs
+493b3be6dffe778af3452381df11ec8289998f732be77b807b22f5ab2658eddc  fury/rotation/hybrid/gear/many.rs
+dedc7038cba77dd3072210060c440bd533769297443447293953cf8113fad421  fury/rotation/hybrid/horizon/solve/bounded.rs
+c3ad71d93a1b5ceab6d10089e971e4b4bfcb082424d68243ec0efed28acf6332  fury/rotation/hybrid/horizon/solve/shortlist.rs
+dafd09875c9459db8b73d003d630aaeb5689f3245831b971a9ca7cf3ef750f9f  markov/sample.rs
+849914dbbcb63719caeef9c6de3a4b88a9ac9c50d2edbc6cc7b81ec8bc19c03b  ../../docs/gildra-engine/fury-rotation/hybrid/shared-confirm/measure.py
+8ce2631887e87065862a90b3b1fda0c5844da01ebd56c896a21832f648be4b40  ../../docs/gildra-engine/fury-rotation/hybrid/shared-confirm/verify.rs
+2c253bd54a30eb2a3106867dff4fbf1d893b8972ab86f826f20cfc7261f52c8e  ../../docs/gildra-engine/fury-rotation/hybrid/shared-confirm/mutations.py
+f22dcc3995f0dbc406ac9fd3cc77bb3c0a23b9ed65d86c211032c8d482e6a286  measure_hybrid_scaling.py
+92cc3fe9322fb2c30df8305903ba2863efc0488f985de8007012c6b330274eff  mutate_fury.py
+ee431a5e94789293058cf74f93f440131be5c0adb4311e313a097ff97f115809  ../../docs/gildra-engine/fury-rotation/hybrid/shared-confirm/check.py

@@ -259,20 +259,27 @@ impl GearCheck<'_> {
     /// The second pass may have fewer active requests. Change only the
     /// allocated workers, retaining the original finalists and stream.
     pub fn confirm_with_workers(mut self, groups: usize, workers: usize) -> Result<Self, Failure> {
+        (self.config, self.reserved) = self.next_round(groups, workers)?;
+        self.ranking = evaluate(&self.finalists, self.config, self.width, self.pick)?;
+        Ok(self)
+    }
+
+    fn next_round(&self, groups: usize, workers: usize) -> Result<(Comparison, usize), Failure> {
         if workers == 0 || groups <= self.groups() {
             return Err(Error::Stats.into());
         }
         let seed =
             Stream::following_seed(self.origin, self.reserved, groups).ok_or(Error::Stats)?;
-        self.reserved = self.reserved.checked_add(groups).ok_or(Error::Overflow)?;
-        self.config = Comparison {
-            groups,
-            seed,
-            workers,
-            ..self.config
-        };
-        self.ranking = evaluate(&self.finalists, self.config, self.width, self.pick)?;
-        Ok(self)
+        let reserved = self.reserved.checked_add(groups).ok_or(Error::Overflow)?;
+        Ok((
+            Comparison {
+                groups,
+                seed,
+                workers,
+                ..self.config
+            },
+            reserved,
+        ))
     }
 }
 

@@ -1,0 +1,22 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,2,
+origin,fury/rotation/hybrid/gear/many.rs,c.origin != first.origin,false,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs
+reserved,fury/rotation/hybrid/gear/many.rs,c.reserved != first.reserved,false,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs
+width.to_bits(),fury/rotation/hybrid/gear/many.rs,c.width.to_bits() != first.width.to_bits(),false,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs
+config.seed,fury/rotation/hybrid/gear/many.rs,c.config.seed != first.config.seed,false,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs
+config.groups,fury/rotation/hybrid/gear/many.rs,c.config.groups != first.config.groups,false,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs
+config.branch,fury/rotation/hybrid/gear/many.rs,c.config.branch != first.config.branch,false,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs
+config.timing,fury/rotation/hybrid/gear/many.rs,c.config.timing != first.config.timing,false,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs
+config.duration_us,fury/rotation/hybrid/gear/many.rs,c.config.duration_us != first.config.duration_us,false,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs
+config.batch_size,fury/rotation/hybrid/gear/many.rs,c.config.batch_size != first.config.batch_size,false,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs
+overlap,fury/rotation/hybrid/gear.rs,"self.origin, self.reserved, groups","self.origin, 0, groups",101,killed,2,"fury::rotation::hybrid::gear::many::tests::confirmation_matches_separate_disjoint_rounds_with_or_without_a_pick,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs"
+repeat_size,fury/rotation/hybrid/gear.rs,groups <= self.groups(),groups < self.groups(),101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs
+overwrite_origin,fury/rotation/hybrid/gear/many.rs,origin: first.origin,origin: first.config.seed,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_matches_separate_disjoint_rounds_with_or_without_a_pick
+drop_history,fury/rotation/hybrid/gear/many.rs,"origin: first.origin,
+            reserved,","origin: first.origin,
+            reserved: groups,",101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_matches_separate_disjoint_rounds_with_or_without_a_pick
+ignore_grant,fury/rotation/hybrid/gear/many.rs,"first.next_round(groups, workers)","first.next_round(groups, first.config.workers)",101,killed,2,"fury::rotation::hybrid::gear::many::tests::confirmation_matches_separate_disjoint_rounds_with_or_without_a_pick,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs"
+drop_pick,fury/rotation/hybrid/gear/many.rs,"(c.finalists, c.pick)","(c.finalists, None)",101,killed,2,"fury::rotation::hybrid::gear::many::tests::confirmation_matches_separate_disjoint_rounds_with_or_without_a_pick,fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs"
+reverse,fury/rotation/hybrid/gear/many.rs,checks.into_iter().map,checks.into_iter().rev().map,101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_matches_separate_disjoint_rounds_with_or_without_a_pick
+round_width,fury/rotation/hybrid/gear/many.rs,width: first.width,width: first.width.round(),101,killed,2,fury::rotation::hybrid::gear::many::tests::confirmation_matches_separate_disjoint_rounds_with_or_without_a_pick
+restored,,,,0,clean,2,

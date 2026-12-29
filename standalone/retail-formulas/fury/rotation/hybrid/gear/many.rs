@@ -50,6 +50,79 @@ impl<'a> GearScreen<'a> {
         width: f64,
     ) -> Result<(Vec<GearCheck<'a>>, usize), Failure> {
         let base = screens.first().ok_or(Error::Stats)?.equipped;
+        let round = Round {
+            config,
+            width,
+            origin: config.seed,
+            reserved: config.groups,
+        };
+        round.evaluate(
+            base,
+            screens.into_iter().map(|screen| {
+                let pick = screen.best.first().map(|r| r.index + 1);
+                (screen.finalists(), pick)
+            }),
+        )
+    }
+}
+
+impl<'a> GearCheck<'a> {
+    /// Confirm persisted shortlists with one fresh, larger group range.
+    /// The original leaders (including no leader) and local IDs stay fixed.
+    /// Only the previous worker grants may differ between the comparisons.
+    /// As for verify_many, equipped is included in the unique count.
+    pub fn confirm_many(
+        checks: Vec<Self>,
+        groups: usize,
+        workers: usize,
+    ) -> Result<(Vec<Self>, usize), Failure> {
+        let first = checks.first().ok_or(Error::Stats)?;
+        if checks.iter().skip(1).any(|c| {
+            c.origin != first.origin
+                || c.reserved != first.reserved
+                || c.width.to_bits() != first.width.to_bits()
+                || c.config.seed != first.config.seed
+                || c.config.groups != first.config.groups
+                || c.config.branch != first.config.branch
+                || c.config.timing != first.config.timing
+                || c.config.duration_us != first.config.duration_us
+                || c.config.batch_size != first.config.batch_size
+        }) {
+            return Err(Error::Stats.into());
+        }
+        let base = first.finalists.first().ok_or(Error::Stats)?.1;
+        let (config, reserved) = first.next_round(groups, workers)?;
+        let round = Round {
+            config,
+            width: first.width,
+            origin: first.origin,
+            reserved,
+        };
+        // Discard the previous scores. Reuse only the frozen candidates
+        // and their formula references, never the observed winners.
+        round.evaluate(base, checks.into_iter().map(|c| (c.finalists, c.pick)))
+    }
+}
+
+struct Round {
+    config: Comparison,
+    width: f64,
+    origin: u64,
+    reserved: usize,
+}
+
+impl Round {
+    fn evaluate<'a>(
+        self,
+        base: Candidate<'a>,
+        lists: impl ExactSizeIterator<Item = (Vec<(usize, Candidate<'a>)>, Option<usize>)>,
+    ) -> Result<(Vec<GearCheck<'a>>, usize), Failure> {
+        let Self {
+            config,
+            width,
+            origin,
+            reserved,
+        } = self;
         if !width.is_finite() || width < 0. {
             return Err(Error::Stats.into());
         }
@@ -57,13 +130,11 @@ impl<'a> GearScreen<'a> {
         let mut inputs = vec![base];
         let mut keys = BTreeMap::from([(vector(base, base)?, 0)]);
         let mut edges = BTreeSet::new();
-        let mut plans = Vec::with_capacity(screens.len());
-        for screen in screens {
-            if screen.best.len() > config.batch_size {
+        let mut plans = Vec::with_capacity(lists.len());
+        for (finalists, pick) in lists {
+            if finalists.is_empty() || finalists.len() - 1 > config.batch_size {
                 return Err(Error::Stats.into());
             }
-            let pick = screen.best.first().map(|r| r.index + 1);
-            let finalists = screen.finalists();
             let mut ids = Vec::with_capacity(finalists.len());
             for &(local, row) in &finalists {
                 let key = vector(base, row)?;
@@ -111,8 +182,8 @@ impl<'a> GearScreen<'a> {
                 config,
                 width,
                 pick,
-                origin: config.seed,
-                reserved: config.groups,
+                origin,
+                reserved,
             });
         }
         Ok((checks, inputs.len()))
@@ -137,6 +208,170 @@ mod tests {
             strength,
             ..Default::default()
         }]
+    }
+
+    fn copy_check<'a>(c: &GearCheck<'a>) -> GearCheck<'a> {
+        GearCheck {
+            finalists: c.finalists.clone(),
+            config: c.config,
+            width: c.width,
+            ranking: c.ranking.clone(),
+            pick: c.pick,
+            origin: c.origin,
+            reserved: c.reserved,
+        }
+    }
+
+    #[test]
+    fn confirmation_matches_separate_disjoint_rounds_with_or_without_a_pick() {
+        use super::super::{GearRow, Stream};
+        let bits = |row: &GearRow| {
+            let score = row.score;
+            let s = row.standing;
+            (
+                [
+                    s.paired_dps,
+                    s.gain_pct,
+                    s.standard_error_pp,
+                    score.dps,
+                    score.standard_error,
+                    score.gain.percent,
+                    score.gain.standard_error_pp,
+                    score.gain.unpaired_error_pp,
+                ]
+                .map(f64::to_bits),
+                row.against_pick.map(|(_, g)| {
+                    [g.percent, g.standard_error_pp, g.unpaired_error_pp].map(f64::to_bits)
+                }),
+            )
+        };
+        let equipped = item(35.);
+        let first = [35., 40., 90., 1., 80., 85.].map(item);
+        let other = [35., 85., 40.].map(item);
+        for (branch, hero) in [(Branch::Thane, 117400), (Branch::Slayer, 117411)] {
+            let b = build(hero);
+            let actor = Candidate {
+                items: &equipped,
+                ..base(&b)
+            };
+            let cfg = Comparison {
+                batch_size: 5,
+                groups: 4,
+                workers: 1,
+                ..config(branch)
+            };
+            let screen = |rows| actor.screen_gear(rows, 1, gear).unwrap();
+            let (mut joined, n) = GearScreen::verify_many(
+                vec![screen(&first), screen(&other), screen(&[])],
+                cfg,
+                1.5,
+            )
+            .unwrap();
+            assert_eq!(n, 5);
+            joined.push(
+                screen(&other)
+                    .verify(Comparison { workers: 2, ..cfg }, 1.5)
+                    .unwrap(),
+            );
+            joined.push(screen(&first[..1]).verify_paired(cfg, 1.5).unwrap());
+            let mut single = joined.iter().map(copy_check).collect::<Vec<_>>();
+            let mut used = cfg.groups;
+            for (groups, workers) in [(8, 2), (16, 1)] {
+                let (next, count) = GearCheck::confirm_many(joined, groups, workers).unwrap();
+                joined = next;
+                assert_eq!((joined.len(), count), (5, 5));
+                single = single
+                    .into_iter()
+                    .map(|one| one.confirm_with_workers(groups, 1).unwrap())
+                    .collect();
+                for (i, (c, reference)) in joined.iter().zip(&single).enumerate() {
+                    assert_eq!(c.pick, [Some(3), Some(2), None, None, Some(1)][i]);
+                    assert_eq!(c.config.workers, workers);
+                    assert_eq!(c.width, 1.5);
+                    assert_eq!(c.origin, cfg.seed);
+                    assert_eq!(c.reserved, used + groups);
+                    assert_eq!(c.groups(), groups);
+                    assert_eq!(
+                        c.seed(),
+                        Stream::following_seed(cfg.seed, used, groups).unwrap()
+                    );
+                    assert_eq!(c.ranking(), reference.ranking());
+                    assert!(c
+                        .ranking()
+                        .iter()
+                        .map(bits)
+                        .eq(reference.ranking().iter().map(bits)));
+                    assert_eq!(c.unresolved(), reference.unresolved());
+                    assert_eq!(c.needs_refinement(), reference.needs_refinement());
+                }
+                used += groups;
+            }
+            // Exercise the standalone path after more than one shared range.
+            let unpaired = joined.remove(3).confirm(32).unwrap();
+            assert_eq!(
+                unpaired.ranking(),
+                single.remove(3).confirm(32).unwrap().ranking()
+            );
+            assert!(unpaired.ranking().iter().all(|r| r.against_pick.is_none()));
+        }
+    }
+
+    #[test]
+    fn confirmation_rejects_mismatched_history_settings_and_inputs() {
+        let b = build(117400);
+        let equipped = item(35.);
+        let options = [item(40.), item(45.), item(55.)];
+        let actor = Candidate {
+            items: &equipped,
+            ..base(&b)
+        };
+        let cfg = Comparison {
+            groups: 3,
+            ..config(Branch::Thane)
+        };
+        let check = actor
+            .screen_gear(&options[..2], 1, gear)
+            .unwrap()
+            .verify_paired(cfg, 2.)
+            .unwrap();
+        let other = actor
+            .screen_gear(&options[1..], 1, gear)
+            .unwrap()
+            .verify_paired(cfg, 2.)
+            .unwrap();
+        assert!(GearCheck::confirm_many(vec![copy_check(&check), other], 4, 1).is_err());
+        assert!(GearCheck::confirm_many(Vec::new(), 4, 1).is_err());
+        for (groups, workers) in [(4, 0), (2, 1), (3, 1), (usize::MAX, 1)] {
+            assert!(GearCheck::confirm_many(vec![copy_check(&check)], groups, workers).is_err());
+        }
+        let mut exhausted = copy_check(&check);
+        exhausted.reserved = u32::MAX as usize - 1;
+        assert!(GearCheck::confirm_many(vec![exhausted], 4, 1).is_err());
+        let reject = |wrong| {
+            assert!(GearCheck::confirm_many(vec![copy_check(&check), wrong], 4, 1).is_err());
+        };
+        let edits: [fn(&mut GearCheck<'_>); 12] = [
+            |c| c.origin += 1,
+            |c| c.reserved += 1,
+            |c| c.width = 2.0_f64.next_up(),
+            |c| c.config.seed += 1,
+            |c| c.config.groups -= 1,
+            |c| c.config.branch = Branch::Slayer,
+            |c| c.config.timing.queue_ms ^= 1,
+            |c| c.config.duration_us += 1,
+            |c| c.config.batch_size += 1,
+            |c| c.finalists[0].1.race = "dwarf",
+            |c| c.finalists[1].1.full_plate = false,
+            |c| c.pick = Some(999),
+        ];
+        for edit in edits {
+            let mut wrong = copy_check(&check);
+            edit(&mut wrong);
+            reject(wrong);
+        }
+        let mut wrong = copy_check(&check);
+        wrong.finalists[0].1.items = &options[0];
+        reject(wrong);
     }
 
     #[test]
