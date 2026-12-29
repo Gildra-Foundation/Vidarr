@@ -1,4 +1,4 @@
-//! Immutable item data for the level-81 market. Loading is independent of
+//! Immutable item data for the retail market. Loading is independent of
 //! the character, auction snapshot and any combat calculation.
 use crate::snapshot::Item;
 use flate2::read::MultiGzDecoder;
@@ -81,9 +81,19 @@ pub fn load(dir: &Path) -> Result<Tables, String> {
 }
 
 pub(crate) fn inputs(item: &Item) -> Result<(LevelInput<'_>, StatModifiers), &'static str> {
+    inputs_for(item, 81)
+}
+
+pub(crate) fn inputs_for(
+    item: &Item,
+    player_level: u8,
+) -> Result<(LevelInput<'_>, StatModifiers), &'static str> {
+    if !(1..=90).contains(&player_level) {
+        return Err("unsupported_player_level");
+    }
     let mut level = LevelInput {
         item: item.id,
-        player_level: 81,
+        player_level: i32::from(player_level),
         drop_level: 0,
         tuning: 0,
         crafted_or_redirected: false,
@@ -126,6 +136,16 @@ impl Tables {
     /// Resolution supplies the raw item, including all constraints, sockets
     /// and effect descriptors. It never grants eligibility or evaluates procs.
     pub fn resolve(&self, item: &Item) -> Result<(BareBudget, BareItem, Equipment), &'static str> {
+        self.resolve_for(item, 81)
+    }
+
+    /// Character level affects scaling curves, independently of the level
+    /// on the auction and the level required to equip the resolved item.
+    pub fn resolve_for(
+        &self,
+        item: &Item,
+        player_level: u8,
+    ) -> Result<(BareBudget, BareItem, Equipment), &'static str> {
         if item.id <= 0
             || item.is_pet()
             || !(0..=10_000).contains(&item.context)
@@ -137,7 +157,7 @@ impl Tables {
         {
             return Err("invalid_item");
         }
-        let (level, stats) = inputs(item)?;
+        let (level, stats) = inputs_for(item, player_level)?;
         self.gear
             .resolve(&self.levels, &self.weapons, &self.stats, level, stats)
             .map_err(|why| match why {
@@ -248,6 +268,49 @@ mod tests {
             );
             assert_eq!((stats.crafted, stats.redirect), ([40, stat], 21));
         }
+    }
+
+    #[test]
+    fn scaling_is_bound_to_the_actor_and_never_replaces_drop_or_required_level() {
+        let real = item(121004, &[6654, 1719], &[(9, 70), (28, 2949)]);
+        for actor in 1..=90 {
+            let (level, _) = inputs_for(&real, actor).unwrap();
+            assert_eq!(level.player_level, i32::from(actor));
+            assert_eq!((level.drop_level, level.tuning), (70, 2949));
+        }
+        let db = tables();
+        let base = db.resolve(&real).unwrap().0.scaling;
+        assert_eq!(base, db.resolve_for(&real, 81).unwrap().0.scaling);
+        assert_eq!(base, db.resolve_for(&real, 90).unwrap().0.scaling);
+        assert_eq!(base.required, 40);
+        for actor in [0, 91, 255] {
+            assert_eq!(
+                db.resolve_for(&real, actor).unwrap_err(),
+                "unsupported_player_level"
+            );
+        }
+
+        // Exercise the player-level path even when every archived lot
+        // is on a flat part of its curve. Only the level table is synthetic.
+        let mut fixture = load(Path::new("data")).unwrap();
+        fixture.levels = LevelTables::parse(
+            "levels-v3 12.1.0.69587
+i 121004 44 901 0 40 2 4 4 1
+p 92181 44 44
+p 901 1 11
+p 901 90 100",
+        )
+        .unwrap();
+        let plain = item(121004, &[], &[]);
+        for actor in 1..=90 {
+            assert_eq!(inputs_for(&plain, actor).unwrap().0.drop_level, 0);
+            let (budget, row, _) = fixture.resolve_for(&plain, actor).unwrap();
+            let expected = 10 + u16::from(actor);
+            assert_eq!(budget.scaling.level, expected);
+            assert_eq!(row.armor.level, u32::from(expected));
+            assert_eq!(budget.scaling.required, 40);
+        }
+        assert_eq!(fixture.resolve(&plain).unwrap().0.scaling.level, 91);
     }
 
     #[test]

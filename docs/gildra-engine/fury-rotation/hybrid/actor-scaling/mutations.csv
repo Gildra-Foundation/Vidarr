@@ -1,0 +1,12 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,5,
+default,"self.resolve_for(item, 81)","self.resolve_for(item, 90)",101,killed,5,scaling_is_bound_to_the_actor_and_never_replaces_drop_or_required_level
+legacy_inputs,"inputs_for(item, 81)","inputs_for(item, 90)",101,killed,5,modifier_domain_and_uniqueness
+ignore_level,"inputs_for(item, player_level)?","inputs_for(item, 81)?",101,killed,5,scaling_is_bound_to_the_actor_and_never_replaces_drop_or_required_level
+fixed_level,player_level: i32::from(player_level),player_level: 90,101,killed,5,modifier_domain_and_uniqueness scaling_is_bound_to_the_actor_and_never_replaces_drop_or_required_level
+admit_zero,1..=90).contains(&player_level),0..=90).contains(&player_level),101,killed,5,scaling_is_bound_to_the_actor_and_never_replaces_drop_or_required_level
+drop_max,1..=90).contains(&player_level),1..90).contains(&player_level),101,killed,5,scaling_is_bound_to_the_actor_and_never_replaces_drop_or_required_level
+admit_91,1..=90).contains(&player_level),1..=91).contains(&player_level),101,killed,5,scaling_is_bound_to_the_actor_and_never_replaces_drop_or_required_level
+drop,level.drop_level = value,level.drop_level = i32::from(player_level),101,killed,5,modifier_domain_and_uniqueness plate_crafted_ratings_weapon_and_effect_descriptors scaling_is_bound_to_the_actor_and_never_replaces_drop_or_required_level
+supply_drop,drop_level: 0,drop_level: 90,101,killed,5,scaling_is_bound_to_the_actor_and_never_replaces_drop_or_required_level
+restored,,,0,clean,5,
