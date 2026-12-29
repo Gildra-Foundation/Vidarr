@@ -32,12 +32,12 @@ def inventory(name):
     return index
 
 
-def verify_row(r, i, j, mode, trace, caps):
+def verify_row(r, i, j, mode, trace, caps, *, profiles=PROFILES, seeds=SEEDS):
     name, realm, budget = JOBS[i].split("/")
     key = (name, realm, WEARERS[j])
     facts, shape = trace[key], caps[key]
     actor, a, forecast, meta = (r[x] for x in ["actor", "audit", "frozen", "summary"])
-    digest = sha256(PROFILES[j].read_bytes()).hexdigest()
+    digest = sha256(profiles[j].read_bytes()).hexdigest()
     require(a["profile_sha256"] == digest == actor["profile_sha256"], key)
     require(
         (actor["level"], actor["race"], actor["branch"])
@@ -63,7 +63,7 @@ def verify_row(r, i, j, mode, trace, caps):
     for reason in ["required_level", "head", "chest"]:
         require(audit["reasons"].get(reason, 0) == int(facts[reason]), key)
     require(
-        forecast["seed"] == SEEDS[mode]
+        forecast["seed"] == seeds[mode]
         and forecast["groups"] == GROUPS
         and forecast["duration_us"] == 120_000_000,
         key,
@@ -94,11 +94,11 @@ def verify_row(r, i, j, mode, trace, caps):
         result = r[step]
         if step == "refined":
             require(
-                result["seed"] not in SEEDS.values() and result["groups"] == 4 * GROUPS,
+                result["seed"] not in seeds.values() and result["groups"] == 4 * GROUPS,
                 key,
             )
         else:
-            require(result["seed"] == SEEDS[mode] and result["groups"] == GROUPS, key)
+            require(result["seed"] == seeds[mode] and result["groups"] == GROUPS, key)
         rows = result["ranking"]
         index = {v["index"]: v for v in rows}
         require(
@@ -128,9 +128,19 @@ def verify_row(r, i, j, mode, trace, caps):
     return r[stage]["ranking"]
 
 
-def check(root, out):
+def check(
+    root,
+    out,
+    *,
+    profiles=PROFILES,
+    series=schedule,
+    seeds=SEEDS,
+    controls=CONTROLS,
+    caps=None,
+):
     trace = inventory("party-intake/rows.csv")
-    caps = inventory("party-prepared/markets.csv")
+    if caps is None:
+        caps = inventory("party-prepared/markets.csv")
     times = table(root / "time.csv")
     costs = [
         json.loads(line) for line in (root / "resources.jsonl").read_text().splitlines()
@@ -139,7 +149,7 @@ def check(root, out):
     actors = {}
     full = {}
     for run, ((mode, jobs, active), timing, cost) in enumerate(
-        zip(schedule(), times, costs, strict=True)
+        zip(series(), times, costs, strict=True)
     ):
         ids = "+".join(map(str, jobs))
         require(
@@ -155,14 +165,14 @@ def check(root, out):
         path = root / f"{mode}-{ids}.json"
         data = path.read_bytes()
         require(sha256(data).hexdigest() == timing["digest"], path)
-        series = json.loads(data)
+        rows = json.loads(data)
         memory = cost["resources"]
         require(
             cost["run"] == run
             and memory["preparations"] == memory["markets"] == len(jobs),
             run,
         )
-        require(memory["wearer_views"] == len(series) == 3 * len(jobs), run)
+        require(memory["wearer_views"] == len(rows) == 3 * len(jobs), run)
         require(memory["prepared_bytes"] <= memory["reserved_prepared_bytes"], run)
         require(
             memory["shared_bytes"] + max(memory["request_bytes"])
@@ -171,7 +181,7 @@ def check(root, out):
         )
         require(
             not cost["complete"]["complete_market"]
-            and cost["complete"]["jobs"] == [r["summary"] for r in series],
+            and cost["complete"]["jobs"] == [r["summary"] for r in rows],
             run,
         )
         clocks.setdefault((mode, ids, active), []).append(
@@ -181,9 +191,9 @@ def check(root, out):
                 int(timing["rss_kib"]) / 1024,
             )
         )
-        for k, r in enumerate(series):
+        for k, r in enumerate(rows):
             i, j = jobs[k // 3], k % 3
-            verify_row(r, i, j, mode, trace, caps)
+            verify_row(r, i, j, mode, trace, caps, profiles=profiles, seeds=seeds)
             if mode == "plate":
                 require(actors.setdefault((i, j), r) == r, (i, j, "changed result"))
             else:
@@ -191,7 +201,7 @@ def check(root, out):
                 require(
                     p["actor"] == r["actor"]
                     and p["audit"] == r["audit"]
-                    and p["frozen"] == {**r["frozen"], "seed": SEEDS["plate"]},
+                    and p["frozen"] == {**r["frozen"], "seed": seeds["plate"]},
                     (i, j, "changed inputs"),
                 )
                 full[i, j] = r["control"]["ranking"]
@@ -222,8 +232,8 @@ def check(root, out):
         writer.writerow(
             "job profile count predicted winner best_purchase rank_in_five gain_pct gain_se_pp best_outside_pct positive gain_mae_pp max_abs_pp regret_pp".split()
         )
-        for i in CONTROLS:
-            plate, control = (clocks[m, str(i), 3][0][0] for m in SEEDS)
+        for i in controls:
+            plate, control = (clocks[m, str(i), 3][0][0] for m in ("plate", "control"))
             print(JOBS[i], f"speedup {control/plate:.3f}")
             for j in range(3):
                 p = actors[i, j]

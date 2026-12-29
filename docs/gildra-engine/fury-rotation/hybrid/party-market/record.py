@@ -32,14 +32,14 @@ def encode(data):
     return json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
-def record(exe, output):
+def record(exe, output, *, profiles=PROFILES, series=schedule, seeds=SEEDS):
     output.mkdir()
     with (output / "time.csv").open("x") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(
             "run mode jobs resident wall_s user_s sys_s rss_kib digest".split()
         )
-        for run, (mode, jobs, active) in enumerate(schedule()):
+        for run, (mode, jobs, active) in enumerate(series()):
             ids = "+".join(map(str, jobs))
             print(run, mode, ids, active, flush=True)
             with tempfile.TemporaryDirectory() as root:
@@ -50,17 +50,17 @@ def record(exe, output):
                         mode,
                         str(DATA),
                         str(FIX),
-                        str(PROFILE),
+                        str(profiles[0]),
                         "8",
                         str(active),
-                        str(SEEDS[mode]),
+                        str(seeds[mode]),
                         str(GROUPS),
                         str(folder),
                         "--exclude-omnium",
                         "--also",
-                        str(PROFILES[1]),
+                        str(profiles[1]),
                         "--also",
-                        str(PROFILES[2]),
+                        str(profiles[2]),
                         *[JOBS[i] for i in jobs],
                     ]
                 )

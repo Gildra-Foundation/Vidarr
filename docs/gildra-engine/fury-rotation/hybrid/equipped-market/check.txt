@@ -1,0 +1,30 @@
+plate 0+1+2+3+4+5+6+7+8+9+10+11+12+13 3 n 3 wall 148.045468 [118.401480,188.473861] cpu 595.191817 peak_MiB 203.137
+plate 11 3 n 1 wall 5.739606 [5.739606,5.739606] cpu 23.696375 peak_MiB 71.121
+plate 7 3 n 1 wall 5.650066 [5.650066,5.650066] cpu 23.304955 peak_MiB 70.160
+plate 0 3 n 1 wall 20.410467 [20.410467,20.410467] cpu 106.896241 peak_MiB 70.828
+control 11 3 n 1 wall 17.192743 [17.192743,17.192743] cpu 74.810957 peak_MiB 77.742
+control 7 3 n 1 wall 73.918017 [73.918017,73.918017] cpu 322.572045 peak_MiB 87.906
+control 0 3 n 1 wall 168.855166 [168.855166,168.855166] cpu 702.237947 peak_MiB 93.160
+Elkardia buy 12 refined 6 unresolved 5
+MID1 buy 14 refined 4 unresolved 0
+MID2 buy 14 refined 3 unresolved 0
+us-20261225-0018/1151/12500000 speedup 2.995
+us-20261225/3693/12500000 speedup 13.083
+eu-20261224/1925/12500000 speedup 8.273
+full 777 positive_winners 8 same_decision 9 best_buy_in_five 9 same_best_buy 9
+purchases 45 mae_pp 0.040267 max_pp 0.124585
+uncertain 3 1403 4137 4323 gap_pp 0.014963
+uncertain 9 1403 4142 4322 gap_pp 0.014963
+uncertain 15 1403 3927 4094 gap_pp 0.014963
+uncertain 27 127 108 103 gap_pp 0.019356
+uncertain 39 3676 186 294 gap_pp 0.045129
+changed_sums 59476 feasible 186011
+control 11 Elkardia stage checked groups 4096 full_groups 4096 uncertain 0
+control 11 MID1 stage checked groups 4096 full_groups 4096 uncertain 0
+control 11 MID2 stage checked groups 4096 full_groups 4096 uncertain 0
+control 7 Elkardia stage checked groups 4096 full_groups 4096 uncertain 0
+control 7 MID1 stage checked groups 4096 full_groups 4096 uncertain 0
+control 7 MID2 stage checked groups 4096 full_groups 4096 uncertain 0
+control 0 Elkardia stage checked groups 4096 full_groups 4096 uncertain 0
+control 0 MID1 stage refined groups 16384 full_groups 4096 uncertain 0
+control 0 MID2 stage refined groups 16384 full_groups 4096 uncertain 0
