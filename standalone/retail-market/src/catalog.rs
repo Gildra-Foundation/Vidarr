@@ -1,4 +1,4 @@
-//! Trusted auction catalogs for the level-81 Blood Elf Fury control.
+//! One trusted auction catalog for the supported Fury profiles.
 //! Check both DB2 versions before admitting a physical item to any slot.
 use crate::snapshot::{self, Auction, Receipt};
 use flate2::read::MultiGzDecoder;
@@ -32,7 +32,44 @@ pub struct Eligible {
     pub limited: bool,
     pub set: bool,
 }
-type Decision = std::result::Result<Eligible, &'static str>;
+
+/// Only race and level affect this stage for the three pinned Fury profiles.
+/// Generic Pandaren must be eligible independently of faction.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+pub enum Wearer {
+    BloodElf81,
+    Pandaren90,
+    Dwarf90,
+}
+
+impl Wearer {
+    pub const ALL: [Self; 3] = [Self::BloodElf81, Self::Pandaren90, Self::Dwarf90];
+
+    pub const fn index(self) -> usize {
+        self as usize
+    }
+
+    pub const fn level(self) -> u8 {
+        match self {
+            Self::BloodElf81 => 81,
+            Self::Pandaren90 | Self::Dwarf90 => 90,
+        }
+    }
+
+    pub fn from_profile(
+        actor: &retail_formulas::fury::profile::StaticProfile,
+    ) -> Result<Self, String> {
+        let c = actor.candidate();
+        match (c.race, c.build.level()) {
+            ("blood_elf", 81) => Ok(Self::BloodElf81),
+            ("pandaren", 90) => Ok(Self::Pandaren90),
+            ("dwarf", 90) => Ok(Self::Dwarf90),
+            _ => Err("unsupported wearer".into()),
+        }
+    }
+}
+
+pub type Decision = std::result::Result<Eligible, &'static str>;
 
 // Adapt the existing Retail wire functions without importing the web scorer.
 #[allow(dead_code)]
@@ -51,7 +88,23 @@ fn index(x: f64) -> Result<usize> {
     integer(x)?.try_into().map_err(|_| ())
 }
 
-fn classify(kind: [u32; 3], fields: &[String; 14]) -> Decision {
+// Even the largest capture fits in a single map. Store three decisions
+// only for items where restrictions actually give different outcomes.
+enum Rules {
+    Common(Decision),
+    Different(Box<[Decision; 3]>),
+}
+
+impl Rules {
+    fn all(&self) -> [Decision; 3] {
+        match self {
+            Self::Common(value) => [*value; 3],
+            Self::Different(values) => **values,
+        }
+    }
+}
+
+fn classify(kind: [u32; 3], fields: &[String; 14]) -> Result<Rules, &'static str> {
     let [class, sub, inv] = kind.map(f64::from);
     let mut slots = 0u16;
     let mut out = [0.; 6];
@@ -78,13 +131,13 @@ fn classify(kind: [u32; 3], fields: &[String; 14]) -> Decision {
         .iter()
         .flat_map(|x| x.bytes().map(f64::from))
         .collect();
-    // Blood Elf, Horde, no profession evidence. Required player level is
-    // resolved from the actual bonus list later, never from a base item.
-    let args = [
+    // Check required level only after resolving the exact variant.
+    // None of the controls proves a profession or a skill rank.
+    let mut args = [
         fields[0].len() as f64,
         fields[1].len() as f64,
         1.,
-        10.,
+        0., // Race
         field(3)?,
         field(4)?,
         0.,
@@ -95,23 +148,52 @@ fn classify(kind: [u32; 3], fields: &[String; 14]) -> Decision {
         field(6)?,
         field(7)?,
         field(9)?,
-        1.,
+        0., // Faction
         0.,
-        81.,
+        0., // Player level
     ];
-    if retail_equip::restrictions(&data, &args, &mut out).map_err(|_| "invalid_requirement")? != 0 {
-        return Err(match out[0] as u8 {
-            1 => "class",
-            2 => "race",
-            5 => "faction",
-            _ => "unverified_requirement",
-        });
-    }
-    Ok(Eligible {
+    let item = Eligible {
         kind,
         slots,
         limited: field(10)? != 0.,
         set: field(11)? != 0.,
+    };
+    let unrestricted = args[13] as u32 & 3 == 0 && fields[1] == "-1" && fields[2] == "-1";
+    let mut check = |race: f64, side: f64, wearer: Wearer| -> Decision {
+        args[3] = race;
+        args[14] = side;
+        args[16] = f64::from(wearer.level());
+        if retail_equip::restrictions(&data, &args, &mut out).map_err(|_| "invalid_requirement")?
+            != 0
+        {
+            return Err(match out[0] as u8 {
+                1 => "class",
+                2 => "race",
+                5 => "faction",
+                _ => "unverified_requirement",
+            });
+        }
+        Ok(item)
+    };
+    let elf = check(10., 1., Wearer::BloodElf81);
+    if unrestricted {
+        return Ok(Rules::Common(elf));
+    }
+    // A generic Pandaren profile does not select the neutral, Alliance
+    // or Horde DB2 row. Require all three and no faction restriction.
+    let codes = [24., 25., 26.].map(|id| check(id, 0., Wearer::Pandaren90));
+    // The race mask precedes skill/faction in the wire rule. Only race can
+    // differ across the three calls, so preserve that order for the union.
+    let panda = if codes.contains(&Err("race")) {
+        Err("race")
+    } else {
+        codes[0]
+    };
+    let dwarf = check(3., 2., Wearer::Dwarf90);
+    Ok(if elf == panda && elf == dwarf {
+        Rules::Common(elf)
+    } else {
+        Rules::Different(Box::new([elf, panda, dwarf]))
     })
 }
 
@@ -141,7 +223,7 @@ pub struct Catalog {
     path: std::path::PathBuf,
     manifest: String,
     sources: Vec<String>,
-    decisions: HashMap<i32, Decision>,
+    decisions: HashMap<i32, Rules>,
 }
 
 impl Catalog {
@@ -173,7 +255,7 @@ impl Catalog {
                     }
                     _ => Err("catalog_incomplete"),
                 };
-                (id, rule)
+                (id, rule.unwrap_or_else(|e| Rules::Common(Err(e))))
             })
             .collect();
         Ok(Self {
@@ -190,19 +272,44 @@ impl Catalog {
         &self,
         realm: u32,
         budget: u64,
-        mut state: T,
+        state: T,
+        visit: impl FnMut(&mut T, Auction, Decision),
+    ) -> Result<(Receipt, T), String> {
+        self.collect_for(Wearer::BloodElf81, realm, budget, state, visit)
+    }
+
+    pub fn collect_for<T>(
+        &self,
+        wearer: Wearer,
+        realm: u32,
+        budget: u64,
+        state: T,
         mut visit: impl FnMut(&mut T, Auction, Decision),
+    ) -> Result<(Receipt, T), String> {
+        self.collect_all(realm, budget, state, |s, a, rules| {
+            visit(s, a, rules[wearer.index()])
+        })
+    }
+
+    /// One verified pass in Wearer::ALL order. The caller must still check
+    /// the item variant and its level against the individual wearer.
+    pub fn collect_all<T>(
+        &self,
+        realm: u32,
+        budget: u64,
+        mut state: T,
+        mut visit: impl FnMut(&mut T, Auction, [Decision; 3]),
     ) -> Result<(Receipt, T), String> {
         let info = snapshot::read(&self.path, realm, &self.manifest, |a| {
             let rule = match a.buyout {
-                _ if a.item.is_pet() => Err("pet"),
-                None => Err("bid_only"),
-                Some(price) if price > budget => Err("over_budget"),
+                _ if a.item.is_pet() => [Err("pet"); 3],
+                None => [Err("bid_only"); 3],
+                Some(price) if price > budget => [Err("over_budget"); 3],
                 Some(_) => self
                     .decisions
                     .get(&a.item.id)
-                    .copied()
-                    .unwrap_or(Err("catalog_missing")),
+                    .map(Rules::all)
+                    .unwrap_or([Err("catalog_missing"); 3]),
             };
             visit(&mut state, a, rule);
         })?;
@@ -217,6 +324,10 @@ impl Catalog {
 mod tests {
     use super::*;
     use std::collections::BTreeMap;
+
+    fn classify(kind: [u32; 3], fields: &[String; 14]) -> Decision {
+        super::classify(kind, fields)?.all()[Wearer::BloodElf81.index()]
+    }
 
     fn fields(inv: u32) -> [String; 14] {
         let mut f = std::array::from_fn(|_| "0".into());
@@ -274,7 +385,42 @@ mod tests {
             } else {
                 None
             };
-            assert_eq!(classify([4, 4, 1], &f).err(), reason);
+            let all = super::classify([4, 4, 1], &f).unwrap().all();
+            assert_eq!(all[0].err(), reason);
+            let panda = 7 << 23;
+            for (decision, bits, denied) in [(all[1], panda, 3), (all[2], 4, 1)] {
+                let reason = if class != 0 && class & 1 == 0 {
+                    Some("class")
+                } else if race != 0 && race & bits != bits {
+                    Some("race")
+                } else if flags & denied != 0 {
+                    Some("faction")
+                } else {
+                    None
+                };
+                assert_eq!(decision.err(), reason);
+            }
+        }
+        // Exhaust all relevant combinations, including the common-rule
+        // shortcut and a nonzero high word with no permitted low races.
+        let mut f = fields(1);
+        for race in [-1, 0, 4, 512, i32::MAX]
+            .into_iter()
+            .chain((0..8).map(|p| (p << 23) | 1))
+        {
+            for high in [0, -1] {
+                for flags in 0..4 {
+                    f[1] = race.to_string();
+                    f[2] = high.to_string();
+                    f[9] = flags.to_string();
+                    let all = super::classify([4, 4, 1], &f).unwrap().all();
+                    for (i, bits, denied) in [(0, 512, 2), (1, 7 << 23, 3), (2, 4, 1)] {
+                        let permitted = ((race == 0 && high == 0) || race & bits == bits)
+                            && flags & denied == 0;
+                        assert_eq!(all[i].is_ok(), permitted, "{i} {race} {high} {flags}");
+                    }
+                }
+            }
         }
         for i in [3, 5, 6, 7] {
             let mut f = fields(1);
@@ -315,8 +461,43 @@ mod tests {
         fs::remove_file(path).unwrap();
     }
 
+    fn profile_bindings() {
+        use retail_formulas::fury::profile::Control;
+        for (i, (kind, source, expected, level)) in [
+            (
+                Control::Elkardia,
+                include_str!("../../fury-poc/hero.simc"),
+                Wearer::BloodElf81,
+                81,
+            ),
+            (
+                Control::Mid1,
+                include_str!("../../fury-poc/inputs/MID1.simc"),
+                Wearer::Pandaren90,
+                90,
+            ),
+            (
+                Control::Mid2,
+                include_str!("../../fury-poc/inputs/MID2.simc"),
+                Wearer::Dwarf90,
+                90,
+            ),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let actor = kind.load_static(source).unwrap();
+            let wearer = Wearer::from_profile(&actor).unwrap();
+            assert_eq!(wearer, expected);
+            assert_eq!(Wearer::ALL[i], expected);
+            assert_eq!(wearer.index(), i);
+            assert_eq!(wearer.level(), level);
+        }
+    }
+
     #[test]
     fn binding_and_price_boundary() {
+        profile_bindings();
         check_catalog_limits();
         let root = Path::new(ROOT);
         assert!(Catalog::load(root, "../eu-20261224").is_err());
@@ -341,6 +522,29 @@ mod tests {
                 .unwrap();
             assert_eq!(accepted, Some(budget == price));
         }
+        // Inject an item with three distinct reasons to ensure that the
+        // single-wearer adapter selects the corresponding joint decision.
+        let (_, id) = db
+            .collect(1151, price, 0, |id, a, _| {
+                if a.id == lot {
+                    *id = a.item.id;
+                }
+            })
+            .unwrap();
+        assert_ne!(id, 0);
+        let decisions = [Err("blood_elf"), Err("pandaren"), Err("dwarf")];
+        db.decisions
+            .insert(id, Rules::Different(Box::new(decisions)));
+        for (i, wearer) in Wearer::ALL.into_iter().enumerate() {
+            let (_, actual) = db
+                .collect_for(wearer, 1151, price, None, |value, a, r| {
+                    if a.id == lot {
+                        *value = Some(r);
+                    }
+                })
+                .unwrap();
+            assert_eq!(actual, Some(decisions[i]));
+        }
         db.sources.reverse();
         assert!(db.collect(1151, 0, (), |_, _, _| {}).is_err());
     }
@@ -348,6 +552,7 @@ mod tests {
     #[test]
     fn account_for_every_realm_before_modifier_and_level_checks() {
         let mut total = 0;
+        let mut admitted = [0; 8];
         for (name, realms) in [
             ("eu-20261224", &[1925, 1403][..]),
             ("eu-20261225-0022", &[1925, 1403]),
@@ -358,7 +563,13 @@ mod tests {
             let catalog = Catalog::load(Path::new(ROOT), name).unwrap();
             for &realm in realms {
                 let (receipt, counts) = catalog
-                    .collect(realm, 12_500_000, BTreeMap::new(), |counts, a, r| {
+                    .collect_all(realm, 12_500_000, BTreeMap::new(), |counts, a, rules| {
+                        let mask = rules
+                            .iter()
+                            .enumerate()
+                            .fold(0, |m, (i, r)| m | (usize::from(r.is_ok()) << i));
+                        admitted[mask] += 1;
+                        let r = rules[0];
                         if let Ok(rule) = r {
                             assert!(
                                 rule.slots != 0
@@ -381,5 +592,10 @@ mod tests {
             }
         }
         assert_eq!(total, 428_022);
+        println!("wearer masks {admitted:?}");
+        assert_eq!(admitted.iter().sum::<usize>(), total);
+        // Pinned input, before variant-specific checks. Only the elf and
+        // dwarf have any qualifying offers outside the common pool.
+        assert_eq!(admitted, [393_668, 205, 0, 0, 79, 0, 0, 34_070]);
     }
 }

@@ -1,0 +1,20 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,3,
+race_from_actor,"(""dwarf"", 90) => Ok(Self::Dwarf90)","(""dwarf"", 90) => Ok(Self::Pandaren90)",101,killed,3,binding_and_price_boundary
+wrong_player_level,Self::Pandaren90 | Self::Dwarf90 => 90,Self::Pandaren90 | Self::Dwarf90 => 81,101,killed,3,binding_and_price_boundary
+wrong_profile_order,"[Self::BloodElf81, Self::Pandaren90, Self::Dwarf90]","[Self::BloodElf81, Self::Dwarf90, Self::Pandaren90]",101,killed,3,binding_and_price_boundary
+wrong_index,self as usize,0,101,killed,3,binding_and_price_boundary
+elf_side,"check(10., 1.,","check(10., 2.,",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+dwarf_side,"check(3., 2.,","check(3., 1.,",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+dwarf_race,"check(3., 2.,","check(4., 2.,",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+pandaren_side,"check(id, 0.,","check(id, 1.,",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+pandaren_neutral,"[24., 25., 26.]","[25., 26.]",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+pandaren_alliance,"[24., 25., 26.]","[24., 26.]",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+pandaren_horde,"[24., 25., 26.]","[24., 25.]",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+ignore_faction,args[13] as u32 & 3 == 0,true,101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+omit_race,"fields[1] == ""-1"" && fields[2] == ""-1""",true,101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+faction_error,"5 => ""faction""","5 => ""race""",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+coalesce,elf == panda && elf == dwarf,elf == panda,101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+swap_decisions,"[elf, panda, dwarf]","[elf, dwarf, panda]",101,killed,3,eligibility_matches_generated_class_race_and_faction_masks
+force_first,rules[wearer.index()],rules[0],101,killed,3,binding_and_price_boundary
+restored,,,0,clean,3,

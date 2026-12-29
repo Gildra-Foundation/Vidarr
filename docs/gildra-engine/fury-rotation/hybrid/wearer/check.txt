@@ -1,0 +1,8 @@
+BloodElf81 428022 34275 0 79
+Pandaren90 428022 34070 5 279
+Dwarf90 428022 34149 5 200
+peak 20479222 retained 1092544
+shared 2.509 [2.241, 2.838] CPU 2.346 RSS 32.74 MiB
+separate 5.922 [5.278, 6.148] CPU 5.631 RSS 32.72 MiB
+speedup 2.360
+detected 17

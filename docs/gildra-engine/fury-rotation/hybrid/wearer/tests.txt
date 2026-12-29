@@ -1,0 +1,22 @@
+running 4 tests
+test catalog::tests::account_for_every_realm_before_modifier_and_level_checks ... eu-20261224 1925 15140 {"eligible":1015,"faction":9,"not_equipment":2698,"over_budget":6822,"pet":2736,"unverified_requirement":14,"wrong_slot":1846}
+eu-20261224 1403 60178 {"catalog_incomplete":40,"class":269,"eligible":6518,"faction":14,"not_equipment":5587,"over_budget":28272,"pet":7370,"unverified_requirement":38,"wrong_slot":12070}
+eu-20261225-0022 1925 15112 {"eligible":986,"faction":9,"not_equipment":2678,"over_budget":6790,"pet":2787,"unverified_requirement":14,"wrong_slot":1848}
+eu-20261225-0022 1403 60802 {"catalog_incomplete":41,"class":273,"eligible":6549,"faction":14,"not_equipment":5749,"over_budget":28524,"pet":7482,"unverified_requirement":36,"wrong_slot":12134}
+eu-20261225-0622 1925 14446 {"eligible":956,"faction":10,"not_equipment":2654,"over_budget":6443,"pet":2551,"unverified_requirement":14,"wrong_slot":1818}
+eu-20261225-0622 1403 57644 {"catalog_incomplete":36,"class":221,"eligible":6422,"faction":15,"not_equipment":5241,"over_budget":26452,"pet":7216,"unverified_requirement":35,"wrong_slot":12006}
+us-20261225 127 24215 {"eligible":1963,"faction":2,"not_equipment":4078,"over_budget":11696,"pet":2568,"unverified_requirement":11,"wrong_slot":3897}
+us-20261225 3693 19309 {"eligible":383,"not_equipment":1302,"over_budget":15062,"pet":1820,"unverified_requirement":5,"wrong_slot":737}
+us-20261225 1151 10265 {"eligible":325,"not_equipment":929,"over_budget":7117,"pet":1169,"unverified_requirement":3,"wrong_slot":722}
+us-20261225-0018 127 22894 {"eligible":1907,"faction":2,"not_equipment":4055,"over_budget":10659,"pet":2535,"unverified_requirement":11,"wrong_slot":3725}
+us-20261225-0018 3693 18971 {"eligible":395,"not_equipment":1294,"over_budget":14703,"pet":1833,"unverified_requirement":5,"wrong_slot":741}
+us-20261225-0018 1151 10258 {"eligible":330,"not_equipment":892,"over_budget":7121,"pet":1191,"unverified_requirement":3,"wrong_slot":721}
+us-20261225-0018 11 41593 {"catalog_incomplete":5,"class":3,"eligible":2065,"not_equipment":3747,"over_budget":28408,"pet":3103,"unverified_requirement":6,"wrong_slot":4256}
+us-20261225-0018 3676 57195 {"class":14,"eligible":4461,"faction":4,"not_equipment":5513,"over_budget":36302,"pet":3490,"unverified_requirement":42,"wrong_slot":7369}
+wearer masks [393668, 205, 0, 0, 79, 0, 0, 34070]
+ok
+test catalog::tests::binding_and_price_boundary ... ok
+test catalog::tests::eligibility_matches_generated_class_race_and_faction_masks ... ok
+test catalog::tests::wire_slots_and_dual_wield_proficiencies ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 4.18s
