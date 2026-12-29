@@ -14,6 +14,7 @@ pub enum Round {
 pub struct Plan {
     initial: usize,
     last: Option<usize>,
+    focus: bool,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -37,7 +38,11 @@ impl Plan {
         }
         let total = offset.checked_add(last.unwrap_or(0)).ok_or(Overflow)?;
         u32::try_from(total).map_err(|_| Overflow)?;
-        Ok(Self { initial, last })
+        Ok(Self {
+            initial,
+            last,
+            focus: false,
+        })
     }
 
     pub fn initial(self) -> usize {
@@ -57,6 +62,32 @@ impl Plan {
         } else {
             3.2
         }
+    }
+
+    /// Permit elimination only after the second full comparison. Even
+    /// with fewer participants the original simultaneous width is kept.
+    pub fn with_final_focus(self) -> Result<Self, PrecisionError> {
+        if self.last.is_none() {
+            return Err(PrecisionError::InvalidInput);
+        }
+        Ok(Self {
+            focus: true,
+            ..self
+        })
+    }
+
+    pub fn focuses_final(self) -> bool {
+        self.focus
+    }
+
+    /// The caller also keeps mandatory references, including the current
+    /// leader. A challenger can leave only after strict paired separation.
+    /// Use the same rule as decide, even on a tie with zero variance.
+    pub fn keep_for_final(self, lead: f64, se: f64) -> Result<bool, PrecisionError> {
+        if !self.focus {
+            return Err(PrecisionError::InvalidInput);
+        }
+        Ok(confirmation(self.initial, self.width(), [(lead, se)])?.is_some())
     }
 
     pub fn decide(
@@ -187,6 +218,53 @@ mod tests {
                 next_groups: None
             })
         );
+    }
+
+    #[test]
+    fn elimination_needs_a_declared_third_block_and_valid_margins() {
+        let two = Plan::new(4, None).unwrap();
+        let all = Plan::new(4, Some(17)).unwrap();
+        assert_eq!(two.with_final_focus(), Err(InvalidInput));
+        for plan in [two, all] {
+            assert!(!plan.focuses_final());
+            assert_eq!(plan.keep_for_final(0., 0.), Err(InvalidInput));
+        }
+        let plan = all.with_final_focus().unwrap();
+        assert!(plan.focuses_final());
+        assert_eq!(plan.final_groups(), Some(17));
+        assert_eq!(plan.initial(), 4);
+        assert_eq!(plan.width(), all.width());
+        for v in [-1., f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            assert_eq!(plan.keep_for_final(v, 1.), Err(InvalidInput));
+            assert_eq!(plan.keep_for_final(1., v), Err(InvalidInput));
+        }
+        assert_eq!(plan.keep_for_final(1., f64::MAX), Err(Overflow));
+        assert_eq!(plan.keep_for_final(0., 0.), Ok(true));
+        assert_eq!(plan.keep_for_final(f64::MIN_POSITIVE, 0.), Ok(false));
+        assert_eq!(plan.keep_for_final(3.3, 1.), Ok(true));
+        assert_eq!(plan.keep_for_final(3.3_f64.next_up(), 1.), Ok(false));
+    }
+
+    #[test]
+    fn focus_retains_exactly_the_unresolved_pairs_in_any_units() {
+        for lead in 0..128 {
+            for se in 0..64 {
+                let plan = Plan::new(2 + lead, Some(600))
+                    .unwrap()
+                    .with_final_focus()
+                    .unwrap();
+                let expected = 10 * lead <= 33 * se;
+                for scale in [0.125, 1., 1024.] {
+                    let d = lead as f64 * scale;
+                    let s = se as f64 * scale;
+                    assert_eq!(plan.keep_for_final(d, s), Ok(expected));
+                    for n in [2 * plan.initial(), 4 * plan.initial()] {
+                        let outcome = plan.decide(Refine, n, [(d, s)]).unwrap();
+                        assert_eq!(outcome.next_groups, expected.then_some(600));
+                    }
+                }
+            }
+        }
     }
 
     #[test]

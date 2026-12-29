@@ -1,0 +1,11 @@
+running 9 tests
+test precision::tests::both_cutoffs_require_strict_separation ... ok
+test precision::tests::hardest_pair_controls_the_budget_in_any_order_or_units ... ok
+test precision::tests::reject_invalid_inputs_even_after_a_tie ... ok
+test rounds::tests::elimination_needs_a_declared_third_block_and_valid_margins ... ok
+test rounds::tests::exact_boundaries_and_preflight ... ok
+test rounds::tests::focus_retains_exactly_the_unresolved_pairs_in_any_units ... ok
+test rounds::tests::outcome_depends_on_the_declared_number_of_looks ... ok
+test rounds::tests::rejects_wrong_depth_and_invalid_challengers_at_every_look ... ok
+test rounds::tests::squared_integer_margins_match_all_three_looks ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
