@@ -1,0 +1,13 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,5,
+profile_limit,count > limit_bytes / PROFILE,count >= limit_bytes / PROFILE,101,killed,5,mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+partial_market,!jobs.len().is_multiple_of(wearers.len()),false,101,killed,5,mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+order,key != &block[0],false,101,killed,5,mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+always_first,wearers[i % wearers.len()],wearers[0],101,killed,5,mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+only_first_view,for &w in &distinct,for &w in &distinct[..1],101,killed,5,mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+fixed_limits,r.4[wearer.index()],r.4[0],101,killed,5,mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+no_extra,extra_levels * rows.next_power_of_two(),0 * rows.next_power_of_two(),101,killed,5,mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+extra_per_actor,extra_levels * rows.next_power_of_two(),(profiles - 1) * rows.next_power_of_two(),101,killed,5,concurrent_admission_respects_the_reserved_peak generated_plans_agree_with_distinct_keys_and_plain_accumulation mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows variable_budgets_reserve_different_market_payloads_but_share_catalogs
+wrong_sums,"(343, 5740)","(343, 5730)",101,killed,5,mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+wrong_offers,"(341, 5730)","(340, 5730)",101,killed,5,mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows
+restored,,,0,clean,5,
