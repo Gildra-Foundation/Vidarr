@@ -89,9 +89,22 @@ mod tests {
     }
 
     #[test]
+    fn cached_uniform_grid_matches_direct_projection_at_every_balance() {
+        for grid in [Grid::One, Grid::Two, Grid::Five] {
+            for cap in [rage(100.), rage(130.)] {
+                let table = Projection::new(grid, cap, rage(80.), None, None).unwrap();
+                for t in 0..=cap.units() {
+                    let r = Rage::from_units(t);
+                    assert_eq!(table.project(r), grid.uniform(r).unwrap());
+                }
+            }
+        }
+    }
+
+    #[test]
     fn expectations_affordability_and_strict_comparisons_survive_projection() {
         for cap in [100., 130.] {
-            for (minimum, maximum) in [(20., 40.), (0., 20.), (17.5, 35.)] {
+            for (minimum, maximum) in [(20., 40.), (0., 20.), (17.5, 35.), (12.5, 37.5)] {
                 let grid = Projection::new(
                     Grid::Thresholds,
                     rage(cap),

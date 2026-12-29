@@ -139,6 +139,81 @@ mod tests {
     }
 
     #[test]
+    fn implied_rampage_count_balances_a_three_gcd_block() {
+        // With no Frenzied Enrage or temporary haste the strike clock is
+        // the hasted GCD. Invert the score instead of repeating rates().
+        let f = Fury::new(&[
+            (112261, 1),
+            (112265, 1),
+            (112277, 1),
+            (112216, 1),
+            (117400, 1),
+            (118834, 1),
+        ])
+        .unwrap();
+        let rage = f.rage_rules(false).unwrap();
+        let crit = CriticalDamage::mountain();
+        let dps = [HAND.dps; 2];
+        for haste in [0., 50., 180., 350.] {
+            let items = [ItemStats {
+                strength: 205.,
+                ratings: [120., haste, 160., 50.],
+                ..Default::default()
+            }];
+            let stats = f.precombat("dwarf", &items, true).unwrap();
+            let strikes = f.strike_terms("dwarf", &stats, dps).unwrap();
+            let seconds = 3. * strikes.hasted_gcd_ms as f64 / 1000.;
+            let autos = f
+                .auto_attacks(
+                    "dwarf",
+                    &stats,
+                    [&HAND; 2],
+                    Active {
+                        enraged: true,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            let bt = strikes.bt_hit[1] * (1. - strikes.bt_crit)
+                + strikes.bt_hit[1] * strikes.bt_critical_factor * strikes.bt_crit;
+            let thorim = f
+                .lightning_strikes(
+                    &stats,
+                    dps,
+                    crit,
+                    ThunderState {
+                        enraged: true,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            let rb = strikes.rb_mean[1] * thorim.raging_blow_multiplier;
+            let rampage = f
+                .rampage(&stats, dps, crit, RampageState::default())
+                .unwrap();
+            let score = f
+                .static_priority("dwarf", &items, true, [&HAND; 2])
+                .unwrap();
+            let net = seconds * (score - autos.main.dps() - autos.off.dps()) - bt;
+            // Each Rampage replaces exactly one of two Raging Blows.
+            let count = (net - 2. * rb) / (rampage.damage.iter().sum::<f64>() - rb);
+            assert!(0. < count && count < 2.);
+            let produced = seconds * autos.rage_per_second()
+                + rage.strike(Strike::Bloodthirst).unwrap().points()
+                + (2. - count) * rage.strike(Strike::RagingBlow).unwrap().points();
+            let spent = rampage
+                .outcomes()
+                .iter()
+                .map(|o| count * o.probability * (rampage.cost - o.refund))
+                .sum::<f64>();
+            assert!(
+                (produced - spent).abs() < 1e-9,
+                "{haste}: {produced} != {spent}"
+            );
+        }
+    }
+
+    #[test]
     fn all_four_races_use_their_own_rating_conversion_once() {
         for (race, level) in [
             ("blood_elf", 81),
