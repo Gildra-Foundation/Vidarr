@@ -1,0 +1,11 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,4,
+pin,"source != format!(""{pins:x}"")",false,101,killed,4,duplicate_or_unpinned_sources_are_rejected
+duplicate,key() >=,key() >,101,killed,4,duplicate_or_unpinned_sources_are_rejected
+pet,item.is_pet(),false,101,killed,4,no_variant_fallback_or_reordering
+context,"item.id, item.context,","item.id, context,",101,killed,4,all_dbc_levels_before_slot_restrictions exact_lookup_and_adjacent_rejection_for_all_pinned_variants no_variant_fallback_or_reordering
+bonus,item.bonus_lists.as_slice(),bonuses,101,killed,4,all_dbc_levels_before_slot_restrictions exact_lookup_and_adjacent_rejection_for_all_pinned_variants no_variant_fallback_or_reordering
+modifier,mods.iter(),mods.iter().take(0),101,killed,4,all_dbc_levels_before_slot_restrictions exact_lookup_and_adjacent_rejection_for_all_pinned_variants no_variant_fallback_or_reordering
+level,expected == level,expected <= level,101,killed,4,all_dbc_levels_before_slot_restrictions exact_lookup_and_adjacent_rejection_for_all_pinned_variants
+dispute,"_ => Err(""level_disagreement"")",_ => Ok(()),101,killed,4,all_dbc_levels_before_slot_restrictions exact_lookup_and_adjacent_rejection_for_all_pinned_variants
+restored,,,0,clean,4,
