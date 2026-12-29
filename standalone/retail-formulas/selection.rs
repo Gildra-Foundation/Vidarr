@@ -2,6 +2,8 @@
 //! options in canonical order (e.g. total price, then stable offer IDs).
 //! The objective is maximized. Costs can be supplied as negative values.
 //! There is no combat, sampling, or baseline convention at this layer.
+pub mod pairs;
+
 use crate::markov::parallel;
 use std::num::NonZeroUsize;
 

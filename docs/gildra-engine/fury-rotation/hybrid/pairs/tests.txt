@@ -1,0 +1,9 @@
+running 2 tests
+test selection::pairs::tests::exact_budget_boundary_never_wraps_prices_or_stats ... ok
+test selection::pairs::tests::generated_pairs_agree_with_exhaustive_search_under_reordering ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 464 filtered out; finished in 0.06s
+running 3 tests
+test tests::duplicate_lots_or_corrupted_equipped_rows_cannot_enter_the_search ... ok
+test tests::lower_budgets_reproduce_the_same_prefix_and_parallel_scores ... ok
+test tests::only_cheapest_equivalent_cart_survives_after_budget_and_stock_checks ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s

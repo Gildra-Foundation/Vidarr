@@ -9,30 +9,16 @@ use retail_formulas::fury::{
     priority::Branch,
     rotation::hybrid::{Candidate, Comparison, Equipment, GearRow, SlayerTiming},
 };
+use retail_formulas::selection::pairs::{self, Cart, Offer};
 use std::{
-    collections::{BTreeMap, BTreeSet},
+    collections::BTreeSet,
     io::{self, Write},
 };
 
 const HEADER: &str =
     "slot\tlot\titem\tprice_copper\tquantity\tstrength\tarmor\tcrit\thaste\tmastery\tversatility";
-type Stats = [u32; 6];
 
-#[derive(Clone, Copy)]
-struct Offer {
-    lot: u64,
-    price: u64,
-    stats: Stats,
-}
-
-#[derive(Clone, Copy, PartialOrd, Ord, PartialEq, Eq, Debug)]
-struct Cart {
-    price: u64,
-    head: u64,
-    chest: u64,
-}
-
-fn offers(text: &str) -> [Vec<Offer>; 2] {
+fn offers(text: &str) -> [Vec<Offer<6>>; 2] {
     let mut lines = text.lines();
     assert_eq!(lines.next(), Some(HEADER));
     let mut seen = BTreeSet::new();
@@ -63,32 +49,7 @@ fn offers(text: &str) -> [Vec<Offer>; 2] {
     slots
 }
 
-fn combinations(slots: &[Vec<Offer>; 2], budget: u64) -> (usize, Vec<(Cart, [ItemStats; 1])>) {
-    let mut count = 0;
-    let mut cheapest = BTreeMap::<Stats, Cart>::new();
-    for h in &slots[0] {
-        if h.price > budget {
-            continue;
-        }
-        for c in &slots[1] {
-            if c.price > budget - h.price {
-                continue;
-            }
-            let key = std::array::from_fn(|i| h.stats[i].checked_add(c.stats[i]).unwrap());
-            let cart = Cart {
-                price: h.price + c.price,
-                head: h.lot,
-                chest: c.lot,
-            };
-            count += 1;
-            // Both slots have already been assigned. No future choices can
-            // compete for stock. Equal totals share all damage terms here.
-            cheapest
-                .entry(key)
-                .and_modify(|v| *v = cart.min(*v))
-                .or_insert(cart);
-        }
-    }
+fn combinations(slots: &[Vec<Offer<6>>; 2], budget: u64) -> (u128, Vec<(Cart, [ItemStats; 1])>) {
     let mut fixed = [0u32; 6];
     for (i, (_, row)) in thane::elkardia::SLOTS.iter().enumerate() {
         if i != 0 && i != 3 {
@@ -97,13 +58,14 @@ fn combinations(slots: &[Vec<Offer>; 2], budget: u64) -> (usize, Vec<(Cart, [Ite
             }
         }
     }
-    let mut result = cheapest
-        .into_iter()
-        .map(|(stats, cart)| {
+    let mut count = 0u128;
+    let mut result = pairs::disjoint(&slots[0], &slots[1], budget)
+        .map(|group| {
+            count += group.count;
             let [strength, armor, c, h, m, v] =
-                std::array::from_fn(|i| f64::from(stats[i]) + f64::from(fixed[i]));
+                std::array::from_fn(|i| group.stats[i] as f64 + f64::from(fixed[i]));
             (
-                cart,
+                group.cheapest,
                 [ItemStats {
                     strength,
                     armor,
@@ -166,7 +128,7 @@ fn main() -> io::Result<()> {
         writeln!(
             out,
             "static\t{rank}\t{id}\t{}\t{}\t{}\t{priority}\t-\t-\t-\t-\t-{empty}",
-            c.head, c.chest, c.price
+            c.lots[0], c.lots[1], c.price
         )
     };
     if mode == "curve" {
@@ -235,8 +197,8 @@ fn main() -> io::Result<()> {
                 out,
                 "{stage}\t{}\t{id}\t{}\t{}\t{}\t\t{}\t{}\t{}\t{}\t{}{suffix}{pair}",
                 i + 1,
-                c.head,
-                c.chest,
+                c.lots[0],
+                c.lots[1],
                 c.price,
                 row.score.dps,
                 row.score.standard_error,
