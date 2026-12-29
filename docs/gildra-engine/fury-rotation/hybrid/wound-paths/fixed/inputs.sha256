@@ -1,0 +1,12 @@
+2549bf61f3fb7a49c1b53f5b79a9f6c76ac03fe18d1c20a978643954b9b0ce50  ../../docs/gildra-engine/fury-rotation/hybrid/wound-paths/fixed/low.rs
+2ab93e898bc31af7a996ce61366d5ca6c5d8212674735b3083a7820b5a564952  ../../docs/gildra-engine/fury-rotation/hybrid/wound-paths/fixed/build.py
+e41485fa0e7449a0899060ec1c0d92d8ba4ad30107342e150e1a76e5aa3b491e  ../../docs/gildra-engine/fury-rotation/hybrid/wound-paths/fixed/measure.py
+cd614cf17d5a43f6a40749ee9e9976389fc42ae540abd707da1330aca9191c12  fury/rotation/hybrid/health.rs
+10faa9dadb523f2d2a14ade7bcdeb7141ac749b9ef2fb17f895582df8693cb17  fury/rotation/hybrid/horizon/slayer/dynamic/timing.rs
+1619952b1841632ec71e54d734327dd842c1e2ae68e7411361f35ef310222794  fury/rotation/hybrid/horizon/slayer/dynamic/poll.rs
+6c3da7851c85e84a6a393b9d02f82a5d94c7a48e7b43ab22d7fa3a2f3b70f027  fury/rotation/hybrid/horizon/solve.rs
+a7b642c24e689c2dbc457cb50e5471c2e1840855438d7c738bb13319692c04ed  verify_fury_rotation.py
+bfdea39c6e67e2f54c989aed292296056137f8d1050365af974f7305e3266937  verify_fury_cold.py
+fd4c0c9601b19e074a0d36d8dd88fb633e40e9d54b8f241787495fd4dc2f4fdc  check_fury_cold_pairs.py
+a251a139aaade6f5f1c64ee55dac07bf6de7756d5f0ebe508a106d0604da72a3  ../../docs/gildra-engine/fury-rotation/cold/paired/sample.csv
+afaf8cb371b53c252ebce5574bff7e4a222ee4c9c612b40231e950950d32002a  ../../docs/gildra-engine/fury-rotation/cold/ticks/resolution/cold-2-2-15.csv
