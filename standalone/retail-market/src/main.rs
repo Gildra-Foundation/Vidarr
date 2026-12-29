@@ -366,6 +366,9 @@ impl Shared<'_> {
             frozen["final_groups"] = json!(plan.final_groups());
             frozen["final_offset"] = json!(5 * plan.initial());
             frozen["direct_width_se"] = json!(plan.width());
+            if plan.focuses_final() {
+                frozen["focus_final"] = json!(true);
+            }
         }
         if self.priority == Priority::Enrage {
             frozen["priority_model"] = json!("enrage");
@@ -402,11 +405,46 @@ fn finish<'a>(
     if round == Round::Check || (round == Round::Refine && plan.final_groups().is_some()) {
         report["contrasts"]["next_groups"] = json!(decision.next_groups);
     }
+    if round == Round::Final && plan.focuses_final() {
+        // Earlier scores and pairwise errors belong only to refined.json.
+        report["scope"] = json!("retained_finalists");
+    }
     save(path, &format!("{stage}.json"), &report)?;
     if let Some(groups) = decision.next_groups {
+        let check = if round == Round::Refine && plan.focuses_final() {
+            let focused = check.focus_final(plan).map_err(debug)?;
+            let retained = focused
+                .finalist_indices()
+                .map(|i| m.id(i))
+                .collect::<Vec<_>>();
+            let excluded = focused
+                .ranking()
+                .iter()
+                .map(|r| m.id(r.standing.index))
+                .filter(|id| !retained.contains(id))
+                .collect::<Vec<_>>();
+            // Fix the subset before partitioning or sampling the final range.
+            // Full direct contrasts vs this leader are in refined.json.
+            save(
+                path,
+                "focus.json",
+                &json!({
+                    "leader":m.id(focused.ranking()[0].standing.index),
+                    "retained":retained,"excluded":excluded,"width_se":plan.width(),
+                    "groups":groups
+                }),
+            )?;
+            focused
+        } else {
+            check
+        };
         Ok(Outcome::Pending(m, check, groups))
     } else {
-        Ok(Outcome::Done(summary(m, &check, stage, close)))
+        let mut outcome = summary(m, &check, stage, close);
+        if round == Round::Final && plan.focuses_final() {
+            outcome["retained_count"] = json!(check.ranking().len());
+        }
+        Ok(Outcome::Done(outcome))
     }
 }
 
@@ -481,7 +519,11 @@ impl<'a> Batch<'a> {
                 if self.pending.iter().any(|(_, n)| *n != groups) {
                     return Err(Error::other("inconsistent final budget"));
                 }
-                let before = self.pending.iter().map(|(c, _)| c.ranking().len()).sum();
+                let before = self
+                    .pending
+                    .iter()
+                    .map(|(c, _)| c.finalist_indices().len())
+                    .sum();
                 let checks = self.pending.into_iter().map(|(c, _)| c).collect();
                 (
                     before,
@@ -636,7 +678,7 @@ fn main() -> Result<()> {
     let [mode, data, fixtures, profile, workers, resident, seed, groups, out, jobs @ ..] =
         args.as_slice()
     else {
-        return Err(Error::other("audit|plate|control DATA FIXTURES PROFILE WORKERS RESIDENT SEED GROUPS OUT [--exclude-omnium] [--memory-mib N] [--final-groups N] [--priority fixed|enrage] [--also PROFILE]... SNAPSHOT/REALM/COPPER ..."));
+        return Err(Error::other("audit|plate|control DATA FIXTURES PROFILE WORKERS RESIDENT SEED GROUPS OUT [--exclude-omnium] [--memory-mib N] [--final-groups N [--focus-final]] [--priority fixed|enrage] [--also PROFILE]... SNAPSHOT/REALM/COPPER ..."));
     };
     let mode = match mode.as_str() {
         "audit" => Mode::Audit,
@@ -659,10 +701,21 @@ fn main() -> Result<()> {
     let mut profiles = vec![profile];
     let mut mib = None;
     let mut final_groups = None;
+    let mut focus = false;
     let mut priority = None;
     let mut exclude_omnium = false;
     let mut pending = jobs;
     while pending.first().is_some_and(|s| s.starts_with("--")) {
+        if pending[0] == "--focus-final" {
+            if mode != Mode::Plate || focus {
+                return Err(Error::other(
+                    "expected a single --focus-final in plate mode",
+                ));
+            }
+            focus = true;
+            pending = &pending[1..];
+            continue;
+        }
         if pending[0] == "--exclude-omnium" && !exclude_omnium {
             exclude_omnium = true;
             pending = &pending[1..];
@@ -689,7 +742,14 @@ fn main() -> Result<()> {
         pending = rest;
     }
     let precision = (mode == Mode::Plate)
-        .then(|| Plan::new(groups, final_groups))
+        .then(|| {
+            let plan = Plan::new(groups, final_groups)?;
+            if focus {
+                plan.with_final_focus()
+            } else {
+                Ok(plan)
+            }
+        })
         .transpose()
         .map_err(|why| Error::other(format!("invalid confirmation budget: {why:?}")))?;
     let limit = mib

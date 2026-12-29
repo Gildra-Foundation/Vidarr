@@ -181,3 +181,121 @@ fn reject_ambiguous_or_unfunded_final_windows_before_output() {
         assert!(!root.0.join("bad").exists());
     }
 }
+
+#[test]
+fn focus_freezes_only_the_remaining_rivals_after_two_complete_looks() {
+    let w = Work::new("focus");
+    let full = w.run("all", 4, &JOBS);
+    let focus = |name, workers, jobs: &[&str]| {
+        let p = w
+            .command(name, "plate", workers, SEED, 8)
+            .args(["--focus-final", "--final-groups", "64"])
+            .args(jobs)
+            .output()
+            .unwrap();
+        assert!(p.status.success(), "{p:?}");
+        w.0.join(name)
+    };
+    let subset = focus("subset", 4, &JOBS);
+    let costs = read(&subset, "resources.json");
+    let batches = costs["final_batches"].as_array().unwrap();
+    assert_eq!(batches.len(), 1);
+    let batch = &batches[0];
+    assert_eq!(batch["jobs"], json!([0, 2, 3]));
+    assert_eq!(batch["before"], 12);
+    let unique = batch["candidates"].as_u64().unwrap();
+    assert_eq!(unique, 8);
+    assert_eq!(batch["vector_groups"], unique * 64);
+    let meta = read(&subset, "complete.json");
+    for i in 0..4 {
+        let dir = subset.join(i.to_string());
+        let all = full.join(i.to_string());
+        let mut frozen = read(&all, "frozen.json");
+        frozen["focus_final"] = json!(true);
+        assert_eq!(read(&dir, "frozen.json"), frozen);
+        assert_eq!(read(&dir, "checked.json"), read(&all, "checked.json"));
+        if i == 1 {
+            assert!(!dir.join("focus.json").exists());
+            assert!(!dir.join("final.json").exists());
+            assert!(meta["jobs"][i].get("retained_count").is_none());
+            continue;
+        }
+        let prior = read(&dir, "refined.json");
+        assert_eq!(prior, read(&all, "refined.json"));
+        let pick = frozen["predictions"][0]["index"].as_u64().unwrap();
+        let leader = prior["ranking"][0]["index"].as_u64().unwrap();
+        let mut keep = BTreeSet::from([0, leader, pick]);
+        let mut excluded = Vec::new();
+        for r in prior["ranking"].as_array().unwrap() {
+            let id = r["index"].as_u64().unwrap();
+            let gap = &r["vs_leader"];
+            if -gap["delta_dps"].as_f64().unwrap() <= 3.3 * gap["se_dps"].as_f64().unwrap() {
+                keep.insert(id);
+            } else if !keep.contains(&id) {
+                excluded.push(id);
+            }
+        }
+        assert_eq!(keep.len(), if i == 2 { 2 } else { 5 });
+        assert_eq!(
+            read(&dir, "focus.json"),
+            json!({"retained":keep,"excluded":excluded,"leader":leader,"width_se":3.3,"groups":64})
+        );
+        let end = read(&dir, "final.json");
+        let control = read(&all, "final.json");
+        assert_eq!(ids(&end["ranking"]), keep);
+        assert_eq!(end["scope"], "retained_finalists");
+        assert_eq!(end["seed"], seed(40));
+        assert_eq!(end["groups"], 64);
+        assert_eq!(end["contrasts"]["width_se"], 3.3);
+        assert_eq!(
+            end["contrasts"]["pair_count"],
+            keep.len() * (keep.len() - 1) / 2
+        );
+        // Here the unrestricted third pass has the same leader. Every
+        // sampled value and direct contrast must therefore match.
+        let expected = control["ranking"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|r| keep.contains(&r["index"].as_u64().unwrap()))
+            .collect::<Vec<_>>();
+        assert_eq!(end["ranking"], json!(expected));
+        let mut outcome = read(&full, "complete.json")["jobs"][i].clone();
+        outcome["retained_count"] = json!(keep.len());
+        assert_eq!(meta["jobs"][i], outcome);
+    }
+    let one = focus("solo", 1, &JOBS[2..3]);
+    for file in [
+        "frozen.json",
+        "checked.json",
+        "refined.json",
+        "focus.json",
+        "final.json",
+    ] {
+        assert_eq!(
+            fs::read(one.join("0").join(file)).unwrap(),
+            fs::read(subset.join("2").join(file)).unwrap()
+        );
+    }
+}
+
+#[test]
+fn focus_rejects_an_undeclared_or_repeated_final_pass() {
+    let w = Work::new("bad-focus");
+    for (mode, extra) in [
+        ("plate", vec![]),
+        ("audit", vec![]),
+        ("control", vec![]),
+        ("plate", vec!["--final-groups", "64", "--focus-final"]),
+    ] {
+        let p = w
+            .command("out", mode, 1, SEED, 8)
+            .arg("--focus-final")
+            .args(extra)
+            .arg(JOBS[1])
+            .output()
+            .unwrap();
+        assert_eq!(p.status.code(), Some(1), "{p:?}");
+        assert!(!w.0.join("out").exists());
+    }
+}
