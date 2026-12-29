@@ -15,6 +15,7 @@ from measure_fury_static_screen import (
     checked,
     eligible,
     measure,
+    measurements,
     read,
     require,
 )
@@ -57,6 +58,13 @@ def run(binary, folder):
             print(name, stats["wall_s"], flush=True)
 
 
+def full_leader(archive, carts, realm):
+    digest = measurements(archive, realm)["full"][2]
+    control = read(checked(archive / "full.tsv", digest), carts, realm)
+    require(set(control) == {"full"}, "control")
+    return next(iter(control["full"]))
+
+
 def rounds(data, realm, seed, trial, mode, carts):
     header, columns, *lines = data.decode().splitlines()
     require(columns.endswith("\tseed\tgroups"), "columns")
@@ -82,30 +90,40 @@ def rounds(data, realm, seed, trial, mode, carts):
             )
             first.append(content)
     archive = MARKETS[realm][0].parent
+    job = f"pick{trial}"
+    digest = measurements(archive, realm)[job][2]
     original = ("\n".join(first) + "\n").encode()
     require(
-        original == (archive / f"pick{trial}.tsv").read_bytes(),
+        original == checked(archive / f"{job}.tsv", digest),
         "changed forecast or pilot",
     )
-    pilot = read(original, carts, realm)["pick"]
+    pilot_rows = read(original, carts, realm)
+    require(list(pilot_rows) == ["static", "pick"], "pilot stages")
+    pilot = pilot_rows["pick"]
+    purchases = set(pilot_rows["static"])
+    require(
+        0 not in purchases
+        and len(purchases) == min(5, len(carts) - 1)
+        and set(pilot) == purchases | {0},
+        "pilot finalists",
+    )
     close = sum(int(row["contender"]) for row in pilot.values()) > 1
     require(refining == (close or mode == "confirm"), "policy")
     if not refining:
-        return None
+        return "pick", pilot
     again = read("\n".join(second).encode(), carts, realm)
     require(set(again) == {"pick"} and set(again["pick"]) == set(pilot), "finalists")
-    return again["pick"]
+    return "refined", again["pick"]
 
 
 def check(folder):
     carts = {realm: eligible(realm) for realm in MARKETS}
     costs = {}
     repeat = {}
-    for realm, (fixture, *_) in MARKETS.items():
-        full = read((fixture.parent / "full.tsv").read_bytes(), carts[realm], realm)[
-            "full"
-        ]
-        print("control", realm, next(iter(full)))
+    controls = {
+        realm: full_leader(fixture.parent, carts[realm], realm)
+        for realm, (fixture, *_) in MARKETS.items()
+    }
     with (folder / "timings.csv").open() as src:
         reader = csv.reader(src)
         require(next(reader) == HEADER, "header")
@@ -125,23 +143,34 @@ def check(folder):
             )
             data = (folder / name).read_bytes()
             require(sha256(data).hexdigest() == row[-1], name)
-            result = rounds(data, realm, seed, trial, mode, carts[realm])
+            stage, result = rounds(data, realm, seed, trial, mode, carts[realm])
             if mode == "adaptive":
-                repeat[realm, trial] = data if result else None
+                repeat[realm, trial] = data if stage == "refined" else None
             elif repeat[realm, trial]:
                 require(repeat[realm, trial] == data, "different confirmation")
             costs.setdefault((realm, mode), []).append(
                 (wall, user + sys_cpu, kib / 1024)
             )
-            if result:
-                winner = next(iter(result))
-                print(
-                    name,
-                    winner,
-                    result[winner]["gain_pct"],
-                    "contenders",
-                    sum(int(x["contender"]) for x in result.values()),
-                )
+            # A different control winner is a measured outcome, never an
+            # invalid file. Include pilots which did not need refinement.
+            winner = next(iter(result))
+            control = controls[realm]
+            print(
+                name,
+                stage,
+                "winner",
+                winner,
+                "gain_pct",
+                result[winner]["gain_pct"],
+                "contenders",
+                sum(int(x["contender"]) for x in result.values()),
+                "control",
+                control,
+                "in_finalists",
+                control in result,
+                "same_winner",
+                control == winner,
+            )
     for label, rows in costs.items():
         wall, cpu, rss = zip(*rows)
         print(
