@@ -32,7 +32,9 @@ def encode(data):
     return json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
-def record(exe, output, *, profiles=PROFILES, series=schedule, seeds=SEEDS):
+def record(
+    exe, output, *, profiles=PROFILES, series=schedule, seeds=SEEDS, memory_mib=None
+):
     output.mkdir()
     with (output / "time.csv").open("x") as stream:
         writer = csv.writer(stream, lineterminator="\n")
@@ -61,6 +63,11 @@ def record(exe, output, *, profiles=PROFILES, series=schedule, seeds=SEEDS):
                         str(profiles[1]),
                         "--also",
                         str(profiles[2]),
+                        *(
+                            ["--memory-mib", str(memory_mib)]
+                            if memory_mib is not None
+                            else []
+                        ),
                         *[JOBS[i] for i in jobs],
                     ]
                 )

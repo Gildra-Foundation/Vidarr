@@ -103,6 +103,37 @@ fn shared_checks_preserve_every_local_decision_and_grant() {
         }
         let summaries = complete["jobs"].as_array().unwrap();
         assert_eq!(summaries.len(), 24);
+        // Pending rows from nonconsecutive requests (including rows
+        // across the six-list boundary) must share only within an actor.
+        let mut expected = Vec::new();
+        for actor in 0..3 {
+            let jobs: Vec<_> = (actor..summaries.len())
+                .step_by(3)
+                .filter(|&j| summaries[j]["stage"] == "refined")
+                .collect();
+            expected.extend(jobs.chunks(6).map(|p| p.to_vec()));
+        }
+        expected.sort_by_key(|jobs| jobs[0]);
+        let confirmations = resources["refinement_batches"].as_array().unwrap();
+        assert_eq!(confirmations.len(), expected.len());
+        let mut grants = vec![0; summaries.len()];
+        for (batch, ids) in confirmations.iter().zip(expected) {
+            assert_eq!(batch["jobs"], json!(ids));
+            assert_eq!(
+                batch["reserved_bytes"],
+                ids.iter()
+                    .map(|&j| resources["request_bytes"][j].as_u64().unwrap())
+                    .max()
+                    .unwrap()
+            );
+            assert_eq!(batch["before"], ids.len() * 6);
+            let worker = batch["workers"].as_u64().unwrap();
+            assert!((1..=8).contains(&worker));
+            for j in ids {
+                grants[j] = worker;
+            }
+        }
+        assert_eq!(json!(grants), resources["refinement_workers"]);
         for (i, meta) in summaries.iter().enumerate() {
             let single = work.0.join(order[i / 3].to_string());
             let reference = single.join((i % 3).to_string());

@@ -1,0 +1,8 @@
+running 3 tests
+test invalid_requests_cannot_publish_or_overwrite_a_batch ... ok
+test parallel_and_serial_rankings_match_including_the_independent_refinement ... ok
+test trace_only_mode_and_exhaustive_control_agree_on_the_frozen_screen ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.52s
+running 1 test
+test shared_checks_preserve_every_local_decision_and_grant ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.17s

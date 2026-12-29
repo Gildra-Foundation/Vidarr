@@ -343,91 +343,194 @@ fn checked<'a>(m: &'a Market<'a>, check: GearCheck<'a>, path: &Path) -> Result<O
 // fit the existing 32-alternative solver batch, even with no overlap.
 const SCREENS: usize = 6;
 
-fn check_batches<'a>(
-    outcomes: &mut [Outcome<'a>],
-    profiles: usize,
-    memory: requests::Memory<'_>,
-    workers: usize,
-    resident: usize,
-    out: &Path,
-) -> Result<Vec<Value>> {
-    let mut batches = Vec::new();
-    let mut charges = Vec::new();
-    // In each block start one group per profile before moving to the
-    // next block. Neither the file order nor the number of grants can
-    // change the local reference or the seed.
-    for block in (0..outcomes.len()).step_by(SCREENS * profiles) {
-        let end = (block + SCREENS * profiles).min(outcomes.len());
-        for actor in 0..profiles {
-            let mut rows = Vec::new();
-            let mut screens = Vec::new();
-            let mut config = None;
-            let mut charge = 0;
-            for i in (block + actor..end).step_by(profiles) {
-                let Outcome::Frozen(m, screen, options) =
-                    std::mem::replace(&mut outcomes[i], Outcome::Done(Value::Null))
-                else {
-                    return Err(Error::other("expected frozen shortlist"));
-                };
-                rows.push((i, m));
-                screens.push(screen);
-                // One solver invocation, at most the ordinary control batch
-                // size. Keep the highest scratch allowance of its inputs.
-                charge = charge.max(memory.request_bytes[i]);
-                config = Some(options);
-            }
-            batches.push(Mutex::new(Some((rows, screens, config.unwrap()))));
-            charges.push(charge);
+#[derive(Clone, Copy)]
+enum Round {
+    Check,
+    Refine(usize),
+}
+
+struct Batch<'a> {
+    rows: Vec<(usize, &'a Market<'a>)>,
+    screens: Vec<GearScreen<'a>>,
+    config: Option<Comparison>,
+    pending: Vec<GearCheck<'a>>,
+}
+
+impl<'a> Batch<'a> {
+    fn new() -> Self {
+        Self {
+            rows: Vec::new(),
+            screens: Vec::new(),
+            config: None,
+            pending: Vec::new(),
         }
     }
-    let mut stats = Vec::with_capacity(batches.len());
-    requests::bounded(
-        requests::Memory {
-            request_bytes: &charges,
-            ..memory
-        },
-        workers,
-        resident,
-        |slot, share| {
-            let start = Instant::now();
-            let (rows, screens, mut config) = batches[slot]
-                .lock()
-                .map_err(debug)?
-                .take()
-                .ok_or_else(|| Error::other("repeated batch"))?;
-            config.workers = share;
-            let before = screens
-                .iter()
-                .map(|s| 1 + s.predictions().len())
-                .sum::<usize>();
-            let (checks, unique) = GearScreen::verify_many(screens, config, 2.).map_err(debug)?;
-            if checks.len() != rows.len() {
-                return Err(Error::other("missing gear checks"));
+
+    fn take(&mut self, i: usize, outcome: Outcome<'a>, round: Round) -> Result<()> {
+        match (round, outcome) {
+            (Round::Check, Outcome::Frozen(m, screen, options)) => {
+                self.rows.push((i, m));
+                self.screens.push(screen);
+                self.config = Some(options);
             }
-            let mut done = Vec::with_capacity(rows.len());
-            for ((i, market), check) in rows.into_iter().zip(checks) {
-                done.push((i, checked(market, check, &out.join(i.to_string()))?));
+            (Round::Refine(_), Outcome::Pending(m, check)) => {
+                self.rows.push((i, m));
+                self.pending.push(check);
             }
-            let report = json!({
-                "jobs":done.iter().map(|(i,_)| *i).collect::<Vec<_>>(),
-                "workers":share,"before":before,"candidates":unique,
-                "reserved_bytes":charges[slot]
+            _ => return Err(Error::other("unexpected shortlist stage")),
+        }
+        Ok(())
+    }
+
+    fn evaluate(
+        self,
+        round: Round,
+        share: usize,
+        out: &Path,
+    ) -> Result<(Vec<(usize, Outcome<'a>)>, usize, usize)> {
+        let (before, (checks, unique)) = match round {
+            Round::Check => {
+                let mut config = self
+                    .config
+                    .ok_or_else(|| Error::other("missing verification config"))?;
+                config.workers = share;
+                let before = self.screens.iter().map(|s| 1 + s.predictions().len()).sum();
+                (
+                    before,
+                    GearScreen::verify_many(self.screens, config, 2.).map_err(debug)?,
+                )
+            }
+            Round::Refine(next) => {
+                let before = self.pending.iter().map(|c| c.ranking().len()).sum();
+                (
+                    before,
+                    GearCheck::confirm_many(self.pending, next, share).map_err(debug)?,
+                )
+            }
+        };
+        if checks.len() != self.rows.len() {
+            return Err(Error::other("missing gear checks"));
+        }
+        let mut done = Vec::with_capacity(self.rows.len());
+        for ((i, m), check) in self.rows.into_iter().zip(checks) {
+            let path = out.join(i.to_string());
+            let result = match round {
+                Round::Check => checked(m, check, &path)?,
+                Round::Refine(_) => {
+                    save(
+                        &path,
+                        "refined.json",
+                        &details(m, check.ranking(), check.seed(), check.groups()),
+                    )?;
+                    Outcome::Done(summary(m, &check, true))
+                }
+            };
+            done.push((i, result));
+        }
+        Ok((done, before, unique))
+    }
+}
+
+struct Queue<'q> {
+    profiles: usize,
+    memory: requests::Memory<'q>,
+    workers: usize,
+    resident: usize,
+    out: &'q Path,
+}
+
+impl Queue<'_> {
+    fn check_batches<'a>(
+        &self,
+        outcomes: &mut [Outcome<'a>],
+        round: Round,
+        grants: &mut [usize],
+    ) -> Result<Vec<Value>> {
+        let Self {
+            profiles,
+            memory,
+            workers,
+            resident,
+            out,
+        } = *self;
+        // At most one open group per actor. On the second pass, compact only
+        // pending checks so gaps and earlier block boundaries cost no extra solve.
+        let mut batches: Vec<Batch<'a>> = Vec::new();
+        let mut charges: Vec<usize> = Vec::new();
+        let mut open = vec![None::<usize>; profiles];
+        for (i, result) in outcomes.iter_mut().enumerate() {
+            if matches!(round, Round::Refine(_)) && matches!(result, Outcome::Done(_)) {
+                continue;
+            }
+            let actor = i % profiles;
+            let slot = *open[actor].get_or_insert_with(|| {
+                batches.push(Batch::new());
+                charges.push(0);
+                batches.len() - 1
             });
-            eprintln!(
-                "batch {slot} checked workers {share} elapsed_ms {:.3}",
-                start.elapsed().as_secs_f64() * 1000.
-            );
-            Ok::<_, Error>((done, report))
-        },
-        |_, (done, report)| {
-            for (i, outcome) in done {
-                outcomes[i] = outcome;
+            let outcome = std::mem::replace(result, Outcome::Done(Value::Null));
+            batches[slot].take(i, outcome, round)?;
+            charges[slot] = charges[slot].max(memory.request_bytes[i]);
+            if batches[slot].rows.len() == SCREENS {
+                open[actor] = None;
             }
-            stats.push(report);
-        },
-    )
-    .map_err(debug)?;
-    Ok(stats)
+        }
+        if batches.is_empty() {
+            return Ok(Vec::new());
+        }
+        let batches = batches
+            .into_iter()
+            .map(|b| Mutex::new(Some(b)))
+            .collect::<Vec<_>>();
+        let mut stats = Vec::with_capacity(batches.len());
+        requests::bounded(
+            requests::Memory {
+                request_bytes: &charges,
+                ..memory
+            },
+            workers,
+            resident,
+            |slot, share| {
+                let start = Instant::now();
+                let batch = batches[slot]
+                    .lock()
+                    .map_err(debug)?
+                    .take()
+                    .ok_or_else(|| Error::other("repeated batch"))?;
+                let (done, before, unique) = batch.evaluate(round, share, out)?;
+                let report = json!({
+                    "jobs":done.iter().map(|(i,_)|*i).collect::<Vec<_>>(),
+                    "workers":share,"before":before,"candidates":unique,
+                    "reserved_bytes":charges[slot]
+                });
+                let ms = start.elapsed().as_secs_f64() * 1000.;
+                match round {
+                    Round::Check => {
+                        eprintln!("batch {slot} checked workers {share} elapsed_ms {ms:.3}")
+                    }
+                    Round::Refine(_) if done.len() == 1 => eprintln!(
+                        "job {} refined workers {share} elapsed_ms {ms:.3}",
+                        done[0].0
+                    ),
+                    Round::Refine(_) => {
+                        eprintln!("batch {slot} refined workers {share} elapsed_ms {ms:.3}")
+                    }
+                }
+                Ok::<_, Error>((done, share, report))
+            },
+            |_, (done, share, report)| {
+                for (i, result) in done {
+                    outcomes[i] = result;
+                    if matches!(round, Round::Refine(_)) {
+                        grants[i] = share;
+                    }
+                }
+                stats.push(report);
+            },
+        )
+        .map_err(debug)?;
+        Ok(stats)
+    }
 }
 
 fn debug(err: impl std::fmt::Debug) -> Error {
@@ -613,70 +716,34 @@ fn main() -> Result<()> {
     }
     let grouped = shared.grouped;
     drop(shared);
+    let queue = Queue {
+        profiles: count,
+        memory,
+        workers,
+        resident,
+        out,
+    };
+    let mut refinement_workers = vec![0; n];
     let verification_batches = if grouped {
-        check_batches(&mut outcomes, count, memory, workers, resident, out)?
+        queue.check_batches(&mut outcomes, Round::Check, &mut refinement_workers)?
     } else {
         Vec::new()
     };
-    let mut results = Vec::with_capacity(n);
-    let mut pending = Vec::new();
-    for (i, outcome) in outcomes.into_iter().enumerate() {
-        results.push(match outcome {
-            Outcome::Done(value) => value,
-            Outcome::Pending(m, check) => {
-                pending.push((i, m, Mutex::new(Some(check))));
-                Value::Null
-            }
-            Outcome::Frozen(..) => return Err(Error::other("unchecked shortlist")),
-        });
-    }
-    // Only unresolved checks enter the next queue. Reserve the same
-    // scratch bounds and distribute the entire CPU allowance again.
-    let mut refinement_workers = vec![0; n];
-    if !pending.is_empty() {
-        let charges = pending
-            .iter()
-            .map(|(i, _, _)| memory.request_bytes[*i])
-            .collect::<Vec<_>>();
+    let refinement_batches = if outcomes.iter().any(|o| matches!(o, Outcome::Pending(..))) {
         let next = groups
             .checked_mul(4)
             .ok_or_else(|| Error::other("too many groups"))?;
-        requests::bounded(
-            requests::Memory {
-                request_bytes: &charges,
-                ..memory
-            },
-            workers,
-            resident,
-            |slot, share| {
-                let start = Instant::now();
-                let (i, m, held) = &pending[slot];
-                // An indexed parallel callback borrows the queue. Transfer
-                // ownership once, releasing the lock before the calculation.
-                let check = held
-                    .lock()
-                    .map_err(debug)?
-                    .take()
-                    .ok_or_else(|| Error::other("repeated confirmation"))?;
-                let check = check.confirm_with_workers(next, share).map_err(debug)?;
-                save(
-                    &out.join(i.to_string()),
-                    "refined.json",
-                    &details(m, check.ranking(), check.seed(), check.groups()),
-                )?;
-                eprintln!(
-                    "job {i} refined workers {share} elapsed_ms {:.3}",
-                    start.elapsed().as_secs_f64() * 1000.
-                );
-                Ok::<_, Error>((*i, share, summary(m, &check, true)))
-            },
-            |_, (i, share, value)| {
-                refinement_workers[i] = share;
-                results[i] = value;
-            },
-        )
-        .map_err(debug)?;
-    }
+        queue.check_batches(&mut outcomes, Round::Refine(next), &mut refinement_workers)?
+    } else {
+        Vec::new()
+    };
+    let results = outcomes
+        .into_iter()
+        .map(|o| match o {
+            Outcome::Done(value) => Ok(value),
+            _ => Err(Error::other("unchecked shortlist")),
+        })
+        .collect::<Result<Vec<_>>>()?;
     if results.len() != n || results.iter().any(Value::is_null) {
         return Err(Error::other("incomplete confirmation"));
     }
@@ -688,7 +755,7 @@ fn main() -> Result<()> {
             "preparations":preparations, "wearer_views":views, "prepared_bytes":retained,
             "reserved_prepared_bytes":plan.prepared_bytes(), "shared_bytes":memory.shared_bytes,
             "request_bytes":memory.request_bytes, "limit_bytes":memory.limit_bytes,
-            "verification_batches":verification_batches, "workers":grants, "refinement_workers":refinement_workers
+            "verification_batches":verification_batches, "refinement_batches":refinement_batches, "workers":grants, "refinement_workers":refinement_workers
         }),
     )?;
     let scope = if actors.iter().all(|a| a.wearer == Wearer::BloodElf81) {

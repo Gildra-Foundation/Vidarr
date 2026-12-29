@@ -57,10 +57,16 @@ fn run(
             _ => mode,
         };
         let mut expected = Vec::new();
+        let refinements = grants["refinement_batches"].as_array().unwrap();
+        for (slot, group) in refinements.iter().enumerate() {
+            if group["jobs"].as_array().unwrap().len() > 1 {
+                expected.push(format!("batch {slot} refined workers {}", group["workers"]));
+            }
+        }
         for (i, share) in grants["workers"].as_array().unwrap().iter().enumerate() {
             expected.push(format!("job {i} {stage} workers {share}"));
             let extra = &grants["refinement_workers"][i];
-            if extra != 0 {
+            if extra != 0 && refinements.iter().any(|b| b["jobs"] == json!([i])) {
                 expected.push(format!("job {i} refined workers {extra}"));
             }
         }
@@ -184,8 +190,8 @@ fn parallel_and_serial_rankings_match_including_the_independent_refinement() {
         same_job(&serial, i, &parallel, i);
     }
 
-    // The middle job has no alternative. Redistribute its share to the two
-    // confirmations while keeping their original result indices.
+    // The middle job has no alternative. The two confirmations reuse
+    // one calculation, preserving their original result indices.
     let wide = work.0.join("wide");
     let narrow = work.0.join("narrow");
     assert!(run("plate", HERO, "4", "3", &wide, &[US, ZERO, US]));
@@ -202,11 +208,18 @@ fn parallel_and_serial_rankings_match_including_the_independent_refinement() {
         2 => [1, 1, 2],
         _ => [1, 1, 1],
     };
-    check_grants(&wide, &triple, &[pair[0], 0, pair[1]]);
+    check_grants(&wide, &triple, &[cap, 0, cap]);
     check_grants(&narrow, &[cap; 3], &[cap, 0, cap]);
     for out in [&wide, &narrow] {
         let resources = read(&out.join("resources.json"));
         assert_eq!(resources["preparations"], 2);
+        assert_eq!(
+            resources["refinement_batches"],
+            json!([{
+                "jobs":[0,2], "workers":cap, "before":12, "candidates":6,
+                "reserved_bytes":resources["request_bytes"][0]
+            }])
+        );
         for (i, source) in [0, 1, 0].into_iter().enumerate() {
             same_job(&serial, source, out, i);
         }
