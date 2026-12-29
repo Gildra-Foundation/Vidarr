@@ -1,0 +1,11 @@
+test_both_builds_and_character_requirements (__main__.Audit.test_both_builds_and_character_requirements) ... ok
+test_cheapest_tie_price_aggregate_budget_and_no_duplicate_finalists (__main__.Audit.test_cheapest_tie_price_aggregate_budget_and_no_duplicate_finalists) ... ok
+test_do_not_turn_a_stack_into_one_item (__main__.Audit.test_do_not_turn_a_stack_into_one_item) ... ok
+test_exact_budget_bid_only_and_pet (__main__.Audit.test_exact_budget_bid_only_and_pet) ... ok
+test_fury_proficiency_and_shared_slots (__main__.Audit.test_fury_proficiency_and_shared_slots) ... ok
+test_reject_substitutions_including_bonus_reordering (__main__.Audit.test_reject_substitutions_including_bonus_reordering) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
