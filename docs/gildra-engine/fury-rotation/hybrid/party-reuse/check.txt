@@ -1,0 +1,5 @@
+jobs 42 unchanged 5496eb7cc8e2c4b397f44b777ee68228553b1282e086adb7462f0762143a3fc2
+before 252 after 114 batches 10 14 14 19 14 16 8 9 10
+before n=1 wall=86.765 CPU=370.070 peak_MiB=228.270
+limit_MiB=256 n=3 wall=37.716 [37.473,38.092] CPU=176.979 peak_MiB=183.219 speedup=2.300 CPU_ratio=2.091
+limit_MiB=160 n=3 wall=36.817 [36.112,37.260] CPU=188.107 peak_MiB=113.863 speedup=2.357 CPU_ratio=1.967

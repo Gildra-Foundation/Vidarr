@@ -121,8 +121,9 @@ fn invalid_requests_cannot_publish_or_overwrite_a_batch() {
         &out,
         &[US, "us-20261225/1403/0", ZERO]
     ));
-    // US requires confirmation. The failed next check must prevent it.
-    assert!(out.join("0/checked.json").is_file());
+    // Never start joint verification until every market has frozen.
+    assert!(out.join("0/frozen.json").is_file());
+    assert!(!out.join("0/checked.json").exists());
     assert!(!out.join("0/refined.json").exists());
     assert!(!out.join("complete.json").exists());
     assert!(!out.join("resources.json").exists());

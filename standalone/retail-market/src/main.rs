@@ -138,12 +138,14 @@ struct Shared<'a> {
     markets: HashMap<MarketKey<'a>, OnceLock<std::result::Result<Box<[Prepared]>, String>>>,
     wearers: Vec<Wearer>,
     mode: Mode,
+    grouped: bool,
     seed: u64,
     groups: usize,
 }
 
 enum Outcome<'a> {
     Done(Value),
+    Frozen(&'a Market<'a>, GearScreen<'a>, Comparison),
     Pending(&'a Market<'a>, GearCheck<'a>),
 }
 
@@ -226,8 +228,8 @@ impl Shared<'_> {
             let m = plate::streamed_stat_only(actor, traced.slots, job.budget, workers);
             (&traced.receipt, traced.audit, m)
         } else {
-            // Share only the immutable offers. Build-specific totals, predictions
-            // and paired samples are private to each request.
+            // Share the immutable offers. Prices, purchase IDs and the
+            // preliminary ranking remain local to each request.
             let market = self.markets[&(job.snapshot, job.realm, job.budget)]
                 .get_or_init(|| {
                     Prepared::load_many(
@@ -294,18 +296,11 @@ impl Shared<'_> {
         // Keep their addresses stable for a possible second worker grant.
         let m = retained.get_or_init(|| m);
         let screen = self.freeze(m, config, path)?;
-        let check = screen.verify_paired(config, 2.).map_err(debug)?;
-        save(
-            path,
-            "checked.json",
-            &details(m, check.ranking(), check.seed(), check.groups()),
-        )?;
-        let refined = check.unresolved();
-        if refined {
-            Ok(Outcome::Pending(m, check))
-        } else {
-            Ok(Outcome::Done(summary(m, &check, false)))
+        if self.grouped {
+            return Ok(Outcome::Frozen(m, screen, config));
         }
+        let check = screen.verify_paired(config, 2.).map_err(debug)?;
+        checked(m, check, path)
     }
 
     fn freeze<'a>(
@@ -333,6 +328,106 @@ impl Shared<'_> {
         )?;
         Ok(screen)
     }
+}
+
+fn checked<'a>(m: &'a Market<'a>, check: GearCheck<'a>, path: &Path) -> Result<Outcome<'a>> {
+    save(
+        path,
+        "checked.json",
+        &details(m, check.ranking(), check.seed(), check.groups()),
+    )?;
+    let refined = check.unresolved();
+    if refined {
+        Ok(Outcome::Pending(m, check))
+    } else {
+        Ok(Outcome::Done(summary(m, &check, false)))
+    }
+}
+
+// A shortlist holds up to five purchases. Six lists plus equipped always
+// fit the existing 32-alternative solver batch, even with no overlap.
+const SCREENS: usize = 6;
+
+fn check_batches<'a>(
+    outcomes: &mut [Outcome<'a>],
+    profiles: usize,
+    memory: requests::Memory<'_>,
+    workers: usize,
+    resident: usize,
+    out: &Path,
+) -> Result<Vec<Value>> {
+    let mut batches = Vec::new();
+    let mut charges = Vec::new();
+    // In each block start one group per profile before moving to the
+    // next block. Neither the file order nor the number of grants can
+    // change the local reference or the seed.
+    for block in (0..outcomes.len()).step_by(SCREENS * profiles) {
+        let end = (block + SCREENS * profiles).min(outcomes.len());
+        for actor in 0..profiles {
+            let mut rows = Vec::new();
+            let mut screens = Vec::new();
+            let mut config = None;
+            let mut charge = 0;
+            for i in (block + actor..end).step_by(profiles) {
+                let Outcome::Frozen(m, screen, options) =
+                    std::mem::replace(&mut outcomes[i], Outcome::Done(Value::Null))
+                else {
+                    return Err(Error::other("expected frozen shortlist"));
+                };
+                rows.push((i, m));
+                screens.push(screen);
+                // One solver invocation, at most the ordinary control batch
+                // size. Keep the highest scratch allowance of its inputs.
+                charge = charge.max(memory.request_bytes[i]);
+                config = Some(options);
+            }
+            batches.push(Mutex::new(Some((rows, screens, config.unwrap()))));
+            charges.push(charge);
+        }
+    }
+    let mut stats = Vec::with_capacity(batches.len());
+    requests::bounded(
+        requests::Memory {
+            request_bytes: &charges,
+            ..memory
+        },
+        workers,
+        resident,
+        |slot, share| {
+            let (rows, screens, mut config) = batches[slot]
+                .lock()
+                .map_err(debug)?
+                .take()
+                .ok_or_else(|| Error::other("repeated batch"))?;
+            config.workers = share;
+            let before = screens
+                .iter()
+                .map(|s| 1 + s.predictions().len())
+                .sum::<usize>();
+            let (checks, unique) = GearScreen::verify_many(screens, config, 2.).map_err(debug)?;
+            if checks.len() != rows.len() {
+                return Err(Error::other("missing gear checks"));
+            }
+            let mut done = Vec::with_capacity(rows.len());
+            for ((i, market), check) in rows.into_iter().zip(checks) {
+                done.push((i, checked(market, check, &out.join(i.to_string()))?));
+            }
+            let report = json!({
+                "jobs":done.iter().map(|(i,_)| *i).collect::<Vec<_>>(),
+                "workers":share,"before":before,"candidates":unique,
+                "reserved_bytes":charges[slot]
+            });
+            Ok::<_, Error>((done, report))
+        },
+        |_, (done, report)| {
+            for (i, outcome) in done {
+                outcomes[i] = outcome;
+            }
+            stats.push(report);
+        },
+    )
+    .map_err(debug)?;
+    Ok(stats)
 }
 
 fn debug(err: impl std::fmt::Debug) -> Error {
@@ -423,6 +518,7 @@ fn main() -> Result<()> {
             .map(|j| ((j.snapshot, j.realm, j.budget), OnceLock::new()))
             .collect(),
         mode,
+        grouped: mode == Mode::Plate && jobs.len() > 1,
         seed,
         groups,
     };
@@ -431,10 +527,9 @@ fn main() -> Result<()> {
         .map(|job| (job.snapshot, OnceLock::new()))
         .collect();
     fs::create_dir(out)?;
-    let mut results = Vec::with_capacity(n);
+    let mut outcomes = Vec::with_capacity(n);
     let mut grants = Vec::with_capacity(n);
     let retained = (0..n).map(|_| OnceLock::new()).collect::<Vec<_>>();
-    let mut pending = Vec::new();
     requests::bounded(
         memory,
         workers,
@@ -455,23 +550,50 @@ fn main() -> Result<()> {
                 &out.join(i.to_string()),
             )?;
             eprintln!(
-                "job {i} check_workers {share} elapsed_ms {:.3}",
+                "job {i} workers {share} elapsed_ms {:.3}",
                 start.elapsed().as_secs_f64() * 1000.
             );
             Ok::<_, Error>((share, result))
         },
-        |i, (share, result)| {
+        |_, (share, result)| {
             grants.push(share);
-            results.push(match result {
-                Outcome::Done(value) => value,
-                Outcome::Pending(m, check) => {
-                    pending.push((i, m, Mutex::new(Some(check))));
-                    Value::Null
-                }
-            });
+            outcomes.push(result);
         },
     )
     .map_err(debug)?;
+    drop(catalogs);
+    let mut preparations = 0;
+    let mut retained = 0;
+    let mut views = 0;
+    for cell in shared.markets.values() {
+        if let Some(Ok(prepared)) = cell.get() {
+            preparations += 1;
+            views += prepared.len();
+            retained += prepared.iter().map(Prepared::retained_bytes).sum::<usize>();
+        }
+    }
+    if retained > plan.prepared_bytes() || (mode != Mode::Audit && preparations != plan.markets()) {
+        return Err(Error::other("prepared market reservation mismatch"));
+    }
+    let grouped = shared.grouped;
+    drop(shared);
+    let verification_batches = if grouped {
+        check_batches(&mut outcomes, count, memory, workers, resident, out)?
+    } else {
+        Vec::new()
+    };
+    let mut results = Vec::with_capacity(n);
+    let mut pending = Vec::new();
+    for (i, outcome) in outcomes.into_iter().enumerate() {
+        results.push(match outcome {
+            Outcome::Done(value) => value,
+            Outcome::Pending(m, check) => {
+                pending.push((i, m, Mutex::new(Some(check))));
+                Value::Null
+            }
+            Outcome::Frozen(..) => return Err(Error::other("unchecked shortlist")),
+        });
+    }
     // Only unresolved checks enter the next queue. Reserve the same
     // scratch bounds and distribute the entire CPU allowance again.
     let mut refinement_workers = vec![0; n];
@@ -514,21 +636,8 @@ fn main() -> Result<()> {
         )
         .map_err(debug)?;
     }
-    let mut preparations = 0;
     if results.len() != n || results.iter().any(Value::is_null) {
         return Err(Error::other("incomplete confirmation"));
-    }
-    let mut retained = 0;
-    let mut views = 0;
-    for cell in shared.markets.values() {
-        if let Some(Ok(prepared)) = cell.get() {
-            preparations += 1;
-            views += prepared.len();
-            retained += prepared.iter().map(Prepared::retained_bytes).sum::<usize>();
-        }
-    }
-    if retained > plan.prepared_bytes() || (mode != Mode::Audit && preparations != plan.markets()) {
-        return Err(Error::other("prepared market reservation mismatch"));
     }
     save(
         out,
@@ -537,7 +646,8 @@ fn main() -> Result<()> {
             "profiles":count, "markets":plan.markets(), "captures":plan.captures(),
             "preparations":preparations, "wearer_views":views, "prepared_bytes":retained,
             "reserved_prepared_bytes":plan.prepared_bytes(), "shared_bytes":memory.shared_bytes,
-            "request_bytes":memory.request_bytes, "limit_bytes":memory.limit_bytes, "workers":grants, "refinement_workers":refinement_workers
+            "request_bytes":memory.request_bytes, "limit_bytes":memory.limit_bytes,
+            "verification_batches":verification_batches, "workers":grants, "refinement_workers":refinement_workers
         }),
     )?;
     let scope = if actors.iter().all(|a| a.wearer == Wearer::BloodElf81) {
