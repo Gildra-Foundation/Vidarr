@@ -1,0 +1,7 @@
+case,old,new,rows_changed,sha256
+control,,,0,0fb683a1c548f345147c9caf8b776bfca42339dc04299bd9ae78197cb66b039b
+wrong_rank,ratings[1] == ratings[2],ratings[2] == ratings[3],5,c24b2d85bc534494aff781c277e3cf06b6e0e274fcda775366d77fa9ec43105c
+unlimited_budget,if p + q > MAX_COPPER,if false,6,838b7b09ae8469d83761cf5d32b7e2a966e092938148b6c2a052177e7f9216e4
+double_helmet,stats[i] - own_h[i],stats[i],4,b53c6a8fd4328166435942ae31ccfaf3cc2719157ca61df71b49589e9f5114ee
+no_equipped_chest,".chain([(0, 0, *own_c)])",,6,3707c976e1f05ce4a5c313cb81b7d43ed85a70fe80a88dcfd26f853c2095b59f
+restored,,,0,0fb683a1c548f345147c9caf8b776bfca42339dc04299bd9ae78197cb66b039b
