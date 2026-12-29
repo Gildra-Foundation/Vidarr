@@ -1,0 +1,8 @@
+passed 881
+view-boundary 8
+racial-basis 12
+racial-priority 11
+racial-clock 13
+blood-fury 13
+racial-haste-market 10
+killed 67
