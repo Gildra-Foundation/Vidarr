@@ -46,6 +46,12 @@ pub enum Wearer {
     Goblin81,
     Worgen81,
     HighmountainTauren81,
+    Draenei81,
+    DracthyrHorde81,
+    DracthyrAlliance81,
+    PandarenAlliance81,
+    PandarenHorde81,
+    KulTiran81,
     BloodElf90,
     Pandaren81,
     Dwarf81,
@@ -54,12 +60,18 @@ pub enum Wearer {
     Goblin90,
     Worgen90,
     HighmountainTauren90,
+    Draenei90,
+    DracthyrHorde90,
+    DracthyrAlliance90,
+    PandarenAlliance90,
+    PandarenHorde90,
+    KulTiran90,
 }
 
 // The two halves of SUPPORTED differ only in level. The wire rule below
 // never uses a drop level in place of the exact variant's required level.
 // These are the M70 race ID and faction (1 Horde, 2 Alliance, 0 unknown).
-const RACES: [(&str, u8, u8); 8] = [
+const RACES: [(&str, u8, u8); 14] = [
     ("blood_elf", 10, 1),
     ("pandaren", 24, 0),
     ("dwarf", 3, 2),
@@ -68,12 +80,18 @@ const RACES: [(&str, u8, u8); 8] = [
     ("goblin", 9, 1),
     ("worgen", 22, 2),
     ("highmountain_tauren", 28, 1),
+    ("draenei", 11, 2),
+    ("dracthyr_horde", 16, 1),
+    ("dracthyr_alliance", 17, 2),
+    ("pandaren_alliance", 25, 2),
+    ("pandaren_horde", 26, 1),
+    ("kul_tiran", 32, 2),
 ];
 
 impl Wearer {
     /// Legacy control order for collect_all and its archived reports.
     pub const ALL: [Self; 3] = [Self::BloodElf81, Self::Pandaren90, Self::Dwarf90];
-    pub const SUPPORTED: [Self; 16] = [
+    pub const SUPPORTED: [Self; RACES.len() * 2] = [
         Self::BloodElf81,
         Self::Pandaren90,
         Self::Dwarf90,
@@ -82,6 +100,12 @@ impl Wearer {
         Self::Goblin81,
         Self::Worgen81,
         Self::HighmountainTauren81,
+        Self::Draenei81,
+        Self::DracthyrHorde81,
+        Self::DracthyrAlliance81,
+        Self::PandarenAlliance81,
+        Self::PandarenHorde81,
+        Self::KulTiran81,
         Self::BloodElf90,
         Self::Pandaren81,
         Self::Dwarf81,
@@ -90,6 +114,12 @@ impl Wearer {
         Self::Goblin90,
         Self::Worgen90,
         Self::HighmountainTauren90,
+        Self::Draenei90,
+        Self::DracthyrHorde90,
+        Self::DracthyrAlliance90,
+        Self::PandarenAlliance90,
+        Self::PandarenHorde90,
+        Self::KulTiran90,
     ];
 
     pub const fn index(self) -> usize {
@@ -113,7 +143,13 @@ impl Wearer {
             | Self::Tauren81
             | Self::Goblin81
             | Self::Worgen81
-            | Self::HighmountainTauren81 => 81,
+            | Self::HighmountainTauren81
+            | Self::Draenei81
+            | Self::DracthyrHorde81
+            | Self::DracthyrAlliance81
+            | Self::PandarenAlliance81
+            | Self::PandarenHorde81
+            | Self::KulTiran81 => 81,
             Self::BloodElf90
             | Self::Pandaren90
             | Self::Dwarf90
@@ -121,7 +157,13 @@ impl Wearer {
             | Self::Tauren90
             | Self::Goblin90
             | Self::Worgen90
-            | Self::HighmountainTauren90 => 90,
+            | Self::HighmountainTauren90
+            | Self::Draenei90
+            | Self::DracthyrHorde90
+            | Self::DracthyrAlliance90
+            | Self::PandarenAlliance90
+            | Self::PandarenHorde90
+            | Self::KulTiran90 => 90,
         }
     }
 
@@ -769,6 +811,7 @@ mod identities {
 
     #[test]
     fn each_identity_is_unique_and_round_trips() {
+        assert_eq!(RACES.len(), retail_formulas::fury::profile::RACES.len());
         for (name, id, _) in RACES {
             assert_eq!(retail_formulas::fury::profile::race_id(name), Some(id));
         }
@@ -783,6 +826,12 @@ mod identities {
             "tauren",
             "goblin",
             "highmountain_tauren",
+            "draenei",
+            "dracthyr_horde",
+            "dracthyr_alliance",
+            "pandaren_alliance",
+            "pandaren_horde",
+            "kul_tiran",
             "worgen",
             "dwarf",
             "pandaren",
@@ -838,6 +887,12 @@ mod identities {
                     "worgen" => (1 << 21, 1),
                     "pandaren" => (7 << 23, 3),
                     "highmountain_tauren" => (1 << 27, 2),
+                    "draenei" => (1 << 10, 1),
+                    "dracthyr_horde" => (1 << 15, 2),
+                    "dracthyr_alliance" => (1 << 16, 1),
+                    "pandaren_alliance" => (1 << 24, 1),
+                    "pandaren_horde" => (1 << 25, 2),
+                    "kul_tiran" => (1 << 31, 1),
                     name => panic!("{name}"),
                 };
                 let expected = if class == 2 {

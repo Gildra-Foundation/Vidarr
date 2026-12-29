@@ -187,9 +187,10 @@ pub fn collect_for(
 // After race and faction checks the same physical variant has the same
 // stat allocation for every Fury build at one character level. Store failures
 // as well as successes, but charge each wearer's distinct count only once.
+const _: () = assert!(Wearer::SUPPORTED.len() <= u64::BITS as usize);
 struct Cached {
     result: Resolution,
-    seen: u16,
+    seen: u64,
 }
 
 #[derive(Default)]
@@ -209,7 +210,7 @@ impl Variants {
                 seen: 0,
             }),
         };
-        let bit = 1 << wearer.index();
+        let bit = 1u64 << wearer.index();
         if c.seen & bit == 0 {
             c.seen |= bit;
             audit.distinct_inputs += 1;
@@ -668,7 +669,8 @@ mod identities {
     #[test]
     fn shared_resolution_preserves_late_wearer_counts_and_level_keys() {
         let mut caches = BTreeMap::<u8, Variants>::new();
-        let mut counts: [Audit; 16] = std::array::from_fn(|_| Audit::default());
+        let mut counts: [Audit; Wearer::SUPPORTED.len()] =
+            std::array::from_fn(|_| Audit::default());
         let mut calls = 0;
         for iteration in 0..64 {
             for w in Wearer::SUPPORTED.into_iter().rev() {
@@ -718,7 +720,7 @@ mod identities {
         let mut active = Wearer::SUPPORTED.to_vec();
         active.reverse();
         active.push(Wearer::Goblin90);
-        let mut visited = [0; 16];
+        let mut visited = [0; Wearer::SUPPORTED.len()];
         let results = collect_many(
             &catalog,
             1151,
@@ -729,8 +731,8 @@ mod identities {
             |w, _, _, _, _| visited[w.index()] += 1,
         )
         .unwrap();
-        assert_eq!(visited, [10258; 16]);
-        assert_eq!(results.len(), 16);
+        assert_eq!(visited, [10258; Wearer::SUPPORTED.len()]);
+        assert_eq!(results.len(), Wearer::SUPPORTED.len());
         for (i, (w, data)) in results.into_iter().enumerate() {
             assert_eq!(w, Wearer::SUPPORTED[i]);
             assert_eq!(data.audit.reasons.values().sum::<usize>(), 10258);

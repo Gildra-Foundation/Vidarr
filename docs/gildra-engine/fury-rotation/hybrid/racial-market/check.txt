@@ -1,0 +1,7 @@
+428022 raw rows, 14 markets, 224 identical prior views, 168 additional views
+81 largest head+chest pool 282 largest pair set 4437
+90 largest head+chest pool 351 largest pair set 5921
+maximum incremental peak MiB 30.07
+retained views MiB 2.01
+view reservation MiB 4.67
+8 killed mutants

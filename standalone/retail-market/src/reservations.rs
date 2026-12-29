@@ -19,7 +19,7 @@ const CONTROL_ROW: usize = 4 * KIB; // Full diagnostic rows, including JSON valu
 
 // (capture, realm, raw rows, decoded bytes, [(offers, sums); 5]).
 // The first three entries retain the exact pinned sets in Wearer::ALL order,
-// including their baseline. The last two hold maxima across all eight races
+// including their baseline. The last two hold maxima across all supported races
 // at levels 81 and 90. Those count only two-purchase sums because there is
 // no known baseline. The complete census runs in tests, never on a request.
 // Tightening MAX_COPPER cannot introduce another offer or pair.
@@ -894,7 +894,7 @@ mod tests {
             }
             assert_eq!(observed, limits[3..], "{name}/{realm}");
         }
-        assert_eq!(total, 224);
+        assert_eq!(total, SHAPES.len() * party.len());
     }
 
     #[test]
@@ -942,7 +942,9 @@ mod tests {
             let identities = if round == 0 {
                 party.to_vec()
             } else {
-                (0..n).map(|_| party[draw() % 16]).collect::<Vec<_>>()
+                (0..n)
+                    .map(|_| party[draw() % party.len()])
+                    .collect::<Vec<_>>()
             };
             let full = round % 2 == 0;
             let workers = 1 + draw() % 8;

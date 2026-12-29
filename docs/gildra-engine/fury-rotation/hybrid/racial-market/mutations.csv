@@ -1,0 +1,11 @@
+case,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,4,
+wrong_draenei_side,catalog,"(""draenei"", 11, 2)","(""draenei"", 11, 1)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+client_dracthyr,catalog,"(""dracthyr_horde"", 16, 1)","(""dracthyr_horde"", 70, 1)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+alliance_alias,catalog,"(""dracthyr_alliance"", 17, 2)","(""dracthyr_alliance"", 16, 2)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+neutral_alias,catalog,"(""pandaren_alliance"", 25, 2)","(""pandaren_alliance"", 24, 2)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+neutral_horde,catalog,"(""pandaren_horde"", 26, 1)","(""pandaren_horde"", 26, 0)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+lose_sign_bit,catalog,"(""kul_tiran"", 32, 2)","(""kul_tiran"", 31, 2)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+neutral_loose,catalog,"[24., 25., 26.]","[24., 25., 24.]",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+wrap_cache,intake,1u64 << wearer.index(),1u64 << (wearer.index() % 16),101,killed,4,intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+restored,,,,0,clean,4,

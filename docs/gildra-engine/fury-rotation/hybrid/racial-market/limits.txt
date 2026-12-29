@@ -1,0 +1,3 @@
+ns_per_plan=116765
+full=false shared=96250848 prepared=4893664 largest=69206016 exact=165456864
+full=true shared=96250848 prepared=4893664 largest=95641600 exact=191892448
