@@ -116,10 +116,9 @@ impl View<'_> {
         let retry = match timing.poll {
             SlayerPoll::AtDeadline => 0,
             SlayerPoll::FixedMs(ms) => u64::from(ms) * MS,
-            // Thane's unqueued idle rows pass through the retry law.
-            // A cancelled choice requires exactly one new poll.
-            SlayerPoll::Distributed | SlayerPoll::Mean if self.h.slayer.is_none() => MS,
-            SlayerPoll::Distributed | SlayerPoll::Mean => 100 * MS,
+            // Invalidated actions on either tree need exactly one poll.
+            // The first row of the renewal table is the one-poll law.
+            SlayerPoll::Distributed | SlayerPoll::Mean => MS,
         };
         let queued = x.queued.take();
         if let Some(a) = queued {
@@ -362,3 +361,6 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod cancellation;

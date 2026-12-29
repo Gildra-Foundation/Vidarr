@@ -1,0 +1,7 @@
+running 4 tests
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::deterministic_policies_never_split_an_invalidated_action ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::each_invalid_replacement_or_execute_uses_the_unconditional_rounded_normal ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::expiry_during_the_queue_uses_one_poll_only_after_the_original_deadline ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::first_poll_keeps_its_white_contact_and_clips_at_the_terminal_boundary ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 509 filtered out; finished in 0.32s

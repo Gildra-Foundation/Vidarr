@@ -1,0 +1,33 @@
+running 4 tests
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::deterministic_policies_never_split_an_invalidated_action ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::each_invalid_replacement_or_execute_uses_the_unconditional_rounded_normal ... FAILED
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::expiry_during_the_queue_uses_one_poll_only_after_the_original_deadline ... FAILED
+test fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::first_poll_keeps_its_white_contact_and_clips_at_the_terminal_boundary ... FAILED
+
+failures:
+
+---- fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::each_invalid_replacement_or_execute_uses_the_unconditional_rounded_normal stdout ----
+
+thread 'fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::each_invalid_replacement_or_execute_uses_the_unconditional_rounded_normal' panicked at fury/rotation/hybrid/horizon/slayer/dynamic/queue/cancellation.rs:112:17:
+Bloodbath: 0 vs 0.15865525393145707
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::expiry_during_the_queue_uses_one_poll_only_after_the_original_deadline stdout ----
+
+thread 'fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::expiry_during_the_queue_uses_one_poll_only_after_the_original_deadline' panicked at fury/rotation/hybrid/horizon/slayer/dynamic/queue/cancellation.rs:62:21:
+first retry mean 100
+
+---- fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::first_poll_keeps_its_white_contact_and_clips_at_the_terminal_boundary stdout ----
+
+thread 'fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::first_poll_keeps_its_white_contact_and_clips_at_the_terminal_boundary' panicked at fury/rotation/hybrid/horizon/slayer/dynamic/queue/cancellation.rs:158:5:
+assertion failed: (terminal - 0.5).abs() < 1e-10
+
+
+failures:
+    fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::each_invalid_replacement_or_execute_uses_the_unconditional_rounded_normal
+    fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::expiry_during_the_queue_uses_one_poll_only_after_the_original_deadline
+    fury::rotation::hybrid::horizon::slayer::dynamic::queue::cancellation::first_poll_keeps_its_white_contact_and_clips_at_the_terminal_boundary
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 509 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--lib`

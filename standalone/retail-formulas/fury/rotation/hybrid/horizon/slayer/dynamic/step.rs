@@ -124,9 +124,11 @@ impl View<'_> {
         let x = &mut lane.x;
         let (action, duration) = self.decide(x, &mut lane.r)?;
         let mode = self.law.timing.poll;
+        // Unqueued waits include an invalidated spell on either tree,
+        // along with Thane idle time and the Bladestorm lock. A spell
+        // still in the queue waits for readiness without a retry.
         if action.is_none()
             && x.queued.is_none()
-            && (x.spin.remaining > 0 || self.slayer.is_none())
             && matches!(mode, SlayerPoll::Distributed | SlayerPoll::Mean)
         {
             return poll::visit(
