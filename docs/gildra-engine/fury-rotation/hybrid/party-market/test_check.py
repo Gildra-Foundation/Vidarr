@@ -68,6 +68,16 @@ class Evidence(unittest.TestCase):
                 lambda r: r["refined"].update(groups=4096),
                 lambda r: r["refined"].update(seed=r["checked"]["seed"]),
                 lambda r: r.pop("refined"),
+                lambda r: r["refined"].update(seed=r["checked"]["seed"] + 1),
+                lambda r: r["checked"]["ranking"][0]["vs_pick"].update(index=0),
+                lambda r: r["refined"]["ranking"][1]["vs_pick"].update(gap_pct=1),
+                lambda r: r["refined"]["ranking"][2]["vs_pick"].update(se_pp=-1),
+                lambda r: r["checked"]["ranking"][0].update(contender=False),
+                lambda r: r["refined"]["ranking"][1].update(se=float("inf")),
+                lambda r: r["frozen"].update(width_se=3),
+                lambda r: r["summary"].update(
+                    unresolved=not r["summary"]["unresolved"]
+                ),
             ],
         )
 

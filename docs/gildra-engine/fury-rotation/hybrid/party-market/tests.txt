@@ -3,6 +3,6 @@ test_paired_check_requires_equipped_and_frozen_candidates (__main__.Evidence.tes
 test_refinement_must_change_both_seed_and_work (__main__.Evidence.test_refinement_must_change_both_seed_and_work) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.026s
+Ran 3 tests in 0.029s
 
 OK

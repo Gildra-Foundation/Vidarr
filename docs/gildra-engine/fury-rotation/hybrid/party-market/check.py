@@ -32,6 +32,36 @@ def inventory(name):
     return index
 
 
+def check_bands(rows, pick, width, unresolved, key):
+    """Reconstruct the Rust one-place standings and the extra work decision."""
+    threshold = max(r["gain_pct"] - width * r["se_pp"] for r in rows)
+    for i, row in enumerate(rows):
+        eligible = i == 0 or row["gain_pct"] + width * row["se_pp"] >= threshold
+        require(row["contender"] is eligible, key)
+        pair = row["vs_pick"]
+        if pick is None:
+            require(pair is None, key)
+            continue
+        require(pair is not None and pair["index"] == pick["index"], key)
+        require(
+            0 <= pair["se_pp"] < float("inf")
+            and isclose(
+                pair["gap_pct"], 100 * (row["dps"] / pick["dps"] - 1), abs_tol=1e-8
+            ),
+            key,
+        )
+    if pick is None:
+        return
+    if rows[0]["index"] == pick["index"]:
+        close = any(
+            t["vs_pick"]["gap_pct"] + width * t["vs_pick"]["se_pp"] >= 0
+            for t in rows[1:]
+        )
+    else:
+        close = any(t["contender"] for t in rows[1:])
+    require(unresolved is close, key)
+
+
 def verify_row(r, i, j, mode, trace, caps, *, profiles=PROFILES, seeds=SEEDS):
     name, realm, budget = JOBS[i].split("/")
     key = (name, realm, WEARERS[j])
@@ -63,7 +93,8 @@ def verify_row(r, i, j, mode, trace, caps, *, profiles=PROFILES, seeds=SEEDS):
     for reason in ["required_level", "head", "chest"]:
         require(audit["reasons"].get(reason, 0) == int(facts[reason]), key)
     require(
-        forecast["seed"] == seeds[mode]
+        forecast["width_se"] == 2
+        and forecast["seed"] == seeds[mode]
         and forecast["groups"] == GROUPS
         and forecast["duration_us"] == 120_000_000,
         key,
@@ -94,7 +125,10 @@ def verify_row(r, i, j, mode, trace, caps, *, profiles=PROFILES, seeds=SEEDS):
         result = r[step]
         if step == "refined":
             require(
-                result["seed"] not in seeds.values() and result["groups"] == 4 * GROUPS,
+                result["seed"]
+                == (seeds["plate"] + GROUPS * (0x9E3779B97F4A7C15 << 32)) % 2**64
+                and result["seed"] not in seeds.values()
+                and result["groups"] == 4 * GROUPS,
                 key,
             )
         else:
@@ -112,6 +146,7 @@ def verify_row(r, i, j, mode, trace, caps, *, profiles=PROFILES, seeds=SEEDS):
         for t in rows:
             require(
                 0 < t["dps"] < float("inf")
+                and 0 <= t["se"] < float("inf")
                 and isfinite(t["se_pp"])
                 and t["se_pp"] >= 0
                 and 0 <= t["price"] <= int(budget),
@@ -125,6 +160,13 @@ def verify_row(r, i, j, mode, trace, caps, *, profiles=PROFILES, seeds=SEEDS):
             )
         for x in forecast["predictions"]:
             require(all(x[f] == index[x["index"]][f] for f in ["price", "lots"]), key)
+        check_bands(
+            rows,
+            None if step == "control" else index[forecast["predictions"][0]["index"]],
+            forecast["width_se"],
+            True if step != stage else meta.get("unresolved"),
+            key,
+        )
     return r[stage]["ranking"]
 
 
