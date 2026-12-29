@@ -1,0 +1,7 @@
+12039141 leader matches at short depth 16
+12039142 leader matches at short depth 16
+12039143 leader matches at short depth 16
+path median_s min_s max_s median_CPU_s peak_MiB
+plate 4.5132 4.3958 5.0251 17.3789 88.1875
+control 13.8022 12.7513 14.0796 57.9603 98.4531
+median ratio wall CPU 3.0582182626548255 3.3351004602198215

@@ -1,0 +1,37 @@
+seed 12039141 profiles 16 purchases 80
+leader_match 16
+purchase_match 15
+unresolved 1
+top5_purchase 16
+refined 1
+mean and max absolute gain deviation pp 0.06907503775556754 0.28838315517143276
+maximum control regret pp 0.0
+seed 12039142 profiles 16 purchases 80
+leader_match 16
+purchase_match 16
+unresolved 1
+top5_purchase 16
+refined 1
+mean and max absolute gain deviation pp 0.07024117066496471 0.3349069535617488
+maximum control regret pp 0.0
+seed 12039143 profiles 16 purchases 80
+leader_match 16
+purchase_match 14
+unresolved 1
+top5_purchase 16
+refined 1
+mean and max absolute gain deviation pp 0.055082998281223164 0.19028801229669057
+maximum control regret pp 0.0
+seed all profiles 48 purchases 240
+leader_match 48
+purchase_match 45
+unresolved 3
+top5_purchase 48
+refined 3
+mean and max absolute gain deviation pp 0.06479973556725181 0.3349069535617488
+maximum control regret pp 0.0
+schedule count median_s min_s max_s CPU_median_s peak_MiB
+all 3 4.9207 4.4195 4.9707 17.2734 81.5000
+short 3 0.7953 0.7908 0.7992 1.3314 76.2070
+reference 3 1.4554 1.4299 1.6173 5.3797 76.2461
+single depth change wall CPU 1.8299692903434834 4.040701255235154
