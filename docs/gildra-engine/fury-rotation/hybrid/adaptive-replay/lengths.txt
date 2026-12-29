@@ -1,0 +1,18 @@
+fixed n 42 wall 91.930 CPU 482.195 peak_MiB 117.699
+equipped n 42 wall 73.753 CPU 401.645 peak_MiB 107.699
+fixed checked [126976, 69632, 69632, 102400, 102400, 24576] 495616
+fixed refined [311296, 196608, 344064] 851968
+equipped checked [126976, 69632, 69632, 102400, 102400, 24576] 495616
+equipped refined [278528, 155648, 221184] 655360
+pinned n 42 wall 26.778 CPU 132.894 peak_MiB 126.277
+pinned checked [110592, 118784, 122880] 352256
+pinned refined [] 0
+short [0, 1, 5, 6, 7, 11, 12, 17, 20, 29, 41]
+fixed vs adaptive 42 of 42
+unresolved [3, 9, 15, 18, 27, 39] [3, 9, 15, 18, 27, 39]
+independent 32768 unresolved []
+different sets of finalists 7
+8192 leaders 11 of 11 mae_pp 0.028009 max_pp 0.067952
+8192 distinct 25 mae_pp 0.028306 max_abs_z 2.4126
+16384 leaders 11 of 11 mae_pp 0.024629 max_pp 0.05729
+16384 distinct 25 mae_pp 0.024991 max_abs_z 2.0032

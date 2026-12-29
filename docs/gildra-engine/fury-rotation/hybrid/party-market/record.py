@@ -59,10 +59,11 @@ def record(
                         str(GROUPS),
                         str(folder),
                         "--exclude-omnium",
-                        "--also",
-                        str(profiles[1]),
-                        "--also",
-                        str(profiles[2]),
+                        *(
+                            arg
+                            for profile in profiles[1:]
+                            for arg in ("--also", str(profile))
+                        ),
                         *(
                             ["--memory-mib", str(memory_mib)]
                             if memory_mib is not None

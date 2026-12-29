@@ -1,0 +1,138 @@
+0 plate 0+1+2+3+4+5+6+7+8+9+10+11+12+13 3
+job 1 frozen workers 4 elapsed_ms 135.657
+job 0 frozen workers 4 elapsed_ms 135.838
+job 2 frozen workers 8 elapsed_ms 1.446
+job 3 frozen workers 8 elapsed_ms 238.313
+job 4 frozen workers 8 elapsed_ms 23.262
+job 5 frozen workers 8 elapsed_ms 23.656
+job 7 frozen workers 4 elapsed_ms 138.166
+job 6 frozen workers 4 elapsed_ms 138.195
+job 8 frozen workers 8 elapsed_ms 1.665
+job 9 frozen workers 8 elapsed_ms 242.382
+job 10 frozen workers 8 elapsed_ms 47.544
+job 11 frozen workers 8 elapsed_ms 28.672
+job 13 frozen workers 4 elapsed_ms 144.982
+job 12 frozen workers 4 elapsed_ms 145.198
+job 14 frozen workers 8 elapsed_ms 1.520
+job 15 frozen workers 8 elapsed_ms 252.017
+job 16 frozen workers 8 elapsed_ms 29.034
+job 17 frozen workers 8 elapsed_ms 29.887
+job 19 frozen workers 4 elapsed_ms 218.709
+job 18 frozen workers 4 elapsed_ms 219.153
+job 20 frozen workers 4 elapsed_ms 4.857
+job 21 frozen workers 4 elapsed_ms 76.083
+job 23 frozen workers 4 elapsed_ms 1.184
+job 22 frozen workers 4 elapsed_ms 1.616
+job 24 frozen workers 4 elapsed_ms 44.523
+job 25 frozen workers 4 elapsed_ms 44.560
+job 26 frozen workers 4 elapsed_ms 0.747
+job 27 frozen workers 4 elapsed_ms 186.946
+job 28 frozen workers 4 elapsed_ms 5.348
+job 29 frozen workers 4 elapsed_ms 6.545
+job 30 frozen workers 4 elapsed_ms 61.238
+job 31 frozen workers 4 elapsed_ms 61.405
+job 32 frozen workers 4 elapsed_ms 1.034
+job 33 frozen workers 4 elapsed_ms 33.467
+job 35 frozen workers 4 elapsed_ms 0.873
+job 34 frozen workers 4 elapsed_ms 1.102
+job 36 frozen workers 8 elapsed_ms 132.069
+job 37 frozen workers 8 elapsed_ms 2.702
+job 38 frozen workers 8 elapsed_ms 2.632
+job 39 frozen workers 8 elapsed_ms 195.034
+job 40 frozen workers 8 elapsed_ms 5.971
+job 41 frozen workers 8 elapsed_ms 6.675
+batch 0 checked workers 8 elapsed_ms 4188.333
+batch 1 checked workers 8 elapsed_ms 9794.012
+batch 2 checked workers 8 elapsed_ms 10186.425
+1 plate 8 3
+job 0 checked workers 4 elapsed_ms 1796.151
+job 1 checked workers 4 elapsed_ms 2744.023
+job 2 checked workers 8 elapsed_ms 2234.265
+2 plate 8 3
+job 0 checked workers 4 elapsed_ms 1824.230
+job 1 checked workers 4 elapsed_ms 2895.574
+job 2 checked workers 8 elapsed_ms 2162.923
+3 plate 8 3
+job 0 checked workers 4 elapsed_ms 2508.911
+job 1 checked workers 4 elapsed_ms 3831.009
+job 2 checked workers 8 elapsed_ms 2024.100
+4 control 8 3
+job 0 control workers 4 elapsed_ms 6343.350
+job 1 control workers 4 elapsed_ms 13539.074
+job 2 control workers 8 elapsed_ms 9275.816
+0 plate 0+1+2+3+4+5+6+7+8+9+10+11+12+13 3
+job 0 frozen workers 4 elapsed_ms 137.497
+job 1 frozen workers 4 elapsed_ms 137.567
+job 2 frozen workers 8 elapsed_ms 1.359
+job 3 frozen workers 8 elapsed_ms 229.171
+job 4 frozen workers 8 elapsed_ms 23.166
+job 5 frozen workers 8 elapsed_ms 22.988
+job 6 frozen workers 4 elapsed_ms 133.904
+job 7 frozen workers 4 elapsed_ms 134.116
+job 8 frozen workers 8 elapsed_ms 1.814
+job 9 frozen workers 8 elapsed_ms 240.504
+job 10 frozen workers 8 elapsed_ms 29.454
+job 11 frozen workers 8 elapsed_ms 28.124
+job 12 frozen workers 4 elapsed_ms 138.295
+job 13 frozen workers 4 elapsed_ms 138.564
+job 14 frozen workers 8 elapsed_ms 1.723
+job 15 frozen workers 8 elapsed_ms 247.902
+job 16 frozen workers 8 elapsed_ms 27.460
+job 17 frozen workers 8 elapsed_ms 29.855
+job 19 frozen workers 4 elapsed_ms 177.175
+job 18 frozen workers 4 elapsed_ms 177.384
+job 20 frozen workers 4 elapsed_ms 3.832
+job 21 frozen workers 4 elapsed_ms 66.281
+job 22 frozen workers 4 elapsed_ms 1.230
+job 23 frozen workers 4 elapsed_ms 1.348
+job 24 frozen workers 4 elapsed_ms 32.758
+job 25 frozen workers 4 elapsed_ms 32.798
+job 26 frozen workers 4 elapsed_ms 0.687
+job 27 frozen workers 4 elapsed_ms 167.459
+job 29 frozen workers 4 elapsed_ms 4.552
+job 28 frozen workers 4 elapsed_ms 4.969
+job 30 frozen workers 4 elapsed_ms 61.720
+job 31 frozen workers 4 elapsed_ms 61.875
+job 32 frozen workers 4 elapsed_ms 1.169
+job 33 frozen workers 4 elapsed_ms 42.008
+job 34 frozen workers 4 elapsed_ms 0.911
+job 35 frozen workers 4 elapsed_ms 1.061
+job 36 frozen workers 8 elapsed_ms 135.519
+job 37 frozen workers 8 elapsed_ms 2.425
+job 38 frozen workers 8 elapsed_ms 2.422
+job 39 frozen workers 8 elapsed_ms 201.692
+job 40 frozen workers 8 elapsed_ms 4.845
+job 41 frozen workers 8 elapsed_ms 4.861
+batch 0 checked workers 8 elapsed_ms 4798.924
+batch 1 checked workers 8 elapsed_ms 4896.356
+batch 2 checked workers 8 elapsed_ms 5380.181
+batch 3 checked workers 8 elapsed_ms 8841.414
+batch 4 checked workers 8 elapsed_ms 8086.827
+batch 5 checked workers 8 elapsed_ms 1265.340
+batch 0 refined workers 8 elapsed_ms 9453.003
+batch 1 refined workers 8 elapsed_ms 12689.835
+batch 2 refined workers 8 elapsed_ms 15684.091
+1 plate 11 3
+job 0 checked workers 4 elapsed_ms 2223.961
+job 1 checked workers 4 elapsed_ms 3240.918
+job 2 checked workers 8 elapsed_ms 2191.447
+2 plate 11 3
+job 0 checked workers 4 elapsed_ms 1842.959
+job 1 checked workers 4 elapsed_ms 2894.522
+job 2 checked workers 8 elapsed_ms 1790.759
+3 plate 11 3
+job 0 checked workers 4 elapsed_ms 1873.018
+job 1 checked workers 4 elapsed_ms 2730.247
+job 2 checked workers 8 elapsed_ms 1835.422
+4 control 11 3
+job 0 control workers 4 elapsed_ms 3646.331
+job 1 control workers 4 elapsed_ms 8840.689
+job 2 control workers 8 elapsed_ms 6939.401
+pinned batch 1 wall 26.778 [26.778,26.778] CPU 132.894 max_MiB 126.277
+pinned short 3 wall 5.342 [5.277,6.160] CPU 25.693 max_MiB 64.355
+pinned control 1 wall 23.239 [23.239,23.239] CPU 114.069 max_MiB 66.859
+speedup 4.35
+equipped batch 1 wall 73.753 [73.753,73.753] CPU 401.645 max_MiB 107.699
+equipped short 3 wall 5.069 [4.948,5.878] CPU 25.339 max_MiB 76.715
+equipped control 1 wall 16.172 [16.172,16.172] CPU 78.459 max_MiB 73.301
+speedup 3.19

@@ -1,0 +1,8 @@
+fixed wall_s 91.930 [88.415, 100.425]
+fixed cpu_s 482.240 [482.195, 485.364]
+fixed rss_MiB 114.961 [110.785, 117.699]
+adaptive wall_s 74.387 [73.753, 74.941]
+adaptive cpu_s 403.068 [401.645, 403.335]
+adaptive rss_MiB 107.699 [98.098, 119.000]
+wall_s median saving percent 19.08
+cpu_s median saving percent 16.42
