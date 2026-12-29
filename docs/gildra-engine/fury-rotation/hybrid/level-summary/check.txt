@@ -1,0 +1,16 @@
+retail-formulas 689
+retail-market 38
+verified level-verification/check.txt
+verified replay log for 14 jobs
+verified refine-workers/check.txt
+verified intake/evidence.txt
+verified path-coverage/ranks.csv
+verified rank-scores/ranks.csv
+verified thane-grid/check.csv
+tree-validation 18 3
+level-profile 9 3
+no-reck 10 2
+bound-verification 6 3
+confirmation 5 4
+refine-workers 8 3
+extra detected 56
