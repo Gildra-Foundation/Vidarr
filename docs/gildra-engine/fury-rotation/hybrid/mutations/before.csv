@@ -1,0 +1,22 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,5,
+bt_spacing,fury/static_priority.rs,gcds / 3.,gcds / 2.,101,killed,5,fury::static_priority::tests::marginal_cost_balances_generators_and_caps_spenders
+rb_opportunity,fury/static_priority.rs,(cost + blow),cost,101,killed,5,fury::static_priority::tests::marginal_cost_balances_generators_and_caps_spenders
+spender_cap,fury/static_priority.rs,.min(free),.max(free),101,killed,5,fury::static_priority::tests::marginal_cost_balances_generators_and_caps_spenders
+bt_generation,fury/static_priority.rs,white + b * blood,white - b * blood,101,killed,5,fury::static_priority::tests::marginal_cost_balances_generators_and_caps_spenders
+refund,fury/static_priority.rs,cost - rampage.refund_chance,cost + rampage.refund_chance,0,survived,5,
+bt_crit,fury/static_priority.rs,1. + strikes.bt_crit,1. - strikes.bt_crit,0,survived,5,
+rb_enrage,fury/static_priority.rs,strikes.rb_mean[1],strikes.rb_mean[0],0,survived,5,
+thorim,fury/static_priority.rs,* thorim + p,+ p,0,survived,5,
+double_auto,fury/static_priority.rs,white.dps() + b,2. * white.dps() + b,0,survived,5,
+haste,fury/static_priority.rs,* speed.attack_haste,/ speed.attack_haste,0,survived,5,
+race_crit,fury/static_priority.rs,CriticalDamage::mountain(),CriticalDamage::default(),0,survived,5,
+exact_remaining,fury/rotation/projection.rs,"[(remaining, 1.)","[(Rage::default(), 1.)",101,killed,5,fury::rotation::projection::tests::exact_rage_needs_no_table_at_either_cap
+uniform,fury/rotation/projection.rs,grid.uniform(Rage::from_units(t)),Grid::One.uniform(Rage::from_units(t)),0,survived,5,
+table_end,fury/rotation/projection.rs,"table.push([(cap, 1.)","table.push([(cap, 0.)",101,killed,5,fury::rotation::projection::tests::expectations_affordability_and_strict_comparisons_survive_projection
+interpolation,fury/rotation/projection.rs,"lo), 1. - w","lo), 1. + w",101,killed,5,fury::rotation::projection::tests::expectations_affordability_and_strict_comparisons_survive_projection
+strict_cap,fury/rotation/projection.rs,"boundary, boundary + 1","boundary, boundary",101,killed,5,fury::rotation::projection::tests::expectations_affordability_and_strict_comparisons_survive_projection
+execute_max,fury/rotation/projection.rs,execute.into_iter().flatten().map,execute.into_iter().flatten().take(1).map,0,survived,5,
+clap,fury/rotation/projection.rs,.chain(clap.map(Rage::units)),,101,killed,5,fury::rotation::projection::tests::expectations_affordability_and_strict_comparisons_survive_projection
+below_threshold,fury/rotation/projection.rs,"first - 1, first","first, first",101,killed,5,fury::rotation::projection::tests::expectations_affordability_and_strict_comparisons_survive_projection
+restored,,,,0,clean,5,
