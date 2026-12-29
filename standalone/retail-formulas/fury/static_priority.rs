@@ -7,6 +7,8 @@ use super::{
 };
 use crate::{stock::Weapon, Error};
 
+mod enrage;
+
 // One Bloodthirst every three GCDs. Rampage displaces one Raging Blow,
 // so its marginal cost includes the rage that displaced strike would earn.
 fn rates(gcds: f64, white: f64, blood: f64, blow: f64, cost: f64) -> [f64; 3] {

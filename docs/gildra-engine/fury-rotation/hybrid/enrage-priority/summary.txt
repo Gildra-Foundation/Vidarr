@@ -1,0 +1,14 @@
+16 profiles 382 vectors including equipped 4 changed sets
+fixed best including keep 16 purchase 16 purchase first 14 top5 intersection 73 max lost pp 0.0
+chain best including keep 16 purchase 16 purchase first 14 top5 intersection 74 max lost pp 0.0
+4 profiles 414 vectors including equipped 3 changed sets
+fixed best including keep 3 purchase 3 purchase first 3 top5 intersection 17 max lost pp 0.0026227476911984127
+chain best including keep 4 purchase 4 purchase first 3 top5 intersection 20 max lost pp 0.0
+20 profiles 796 vectors including equipped 7 changed sets
+fixed best including keep 19 purchase 19 purchase first 17 top5 intersection 90 max lost pp 0.0026227476911984127
+chain best including keep 20 purchase 20 purchase first 17 top5 intersection 94 max lost pp 0.0
+method workers, priority ms per 20 profiles (median, min, max), process wall s, CPU s, max RSS MiB
+fixed 1 25.4917 17.4174 35.8638 19.1030 13.4884 70.3750
+fixed 8 204.4503 202.3033 306.5165 20.6269 13.8453 70.0703
+chain 1 53.0476 47.5339 79.8104 19.6378 13.6783 71.8164
+chain 8 283.6415 224.5665 336.1945 23.4963 14.1351 70.2227

@@ -1,0 +1,21 @@
+realm,profile,unique,leader,best_purchase,fixed_ids,fixed_rank,fixed_hit,fixed_overlap,fixed_loss_pp,chain_ids,chain_rank,chain_hit,chain_overlap,chain_loss_pp,changed
+1151,Independent-81-human.simc,19,10,10,10 17 1 14 11,1,1,4,0.0,10 17 1 4 14,1,1,5,0.0,1
+1151,Independent-81-dwarf.simc,19,10,10,10 17 11 14 1,1,1,5,0.0,10 17 11 14 1,1,1,5,0.0,0
+1151,Independent-81-tauren.simc,19,0,10,10 17 1 4 2,1,1,5,0.0,10 17 1 4 2,1,1,5,0.0,0
+1151,Independent-81-goblin.simc,19,10,10,10 17 1 14 11,1,1,5,0.0,10 17 1 4 14,1,1,4,0.0,1
+1151,Independent-81-blood_elf.simc,19,10,10,10 17 11 14 1,1,1,5,0.0,10 17 11 14 1,1,1,5,0.0,0
+1151,Independent-81-worgen.simc,19,0,10,10 17 1 4 2,1,1,5,0.0,10 17 1 4 2,1,1,5,0.0,0
+1151,Independent-81-pandaren.simc,19,10,10,10 17 1 14 11,1,1,4,0.0,10 17 1 14 4,1,1,5,0.0,1
+1151,Independent-81-highmountain_tauren.simc,19,10,10,10 17 11 14 1,1,1,5,0.0,10 17 11 14 1,1,1,5,0.0,0
+1151,Independent-90-human.simc,30,0,10,10 22 21 12 26,1,1,5,0.0,10 22 21 12 26,1,1,5,0.0,0
+1151,Independent-90-dwarf.simc,30,10,10,10 11 21 16 19,1,1,4,0.0,10 11 21 16 19,1,1,4,0.0,0
+1151,Independent-90-tauren.simc,25,0,16,17 16 10 21 1,2,1,4,0.0,17 16 10 21 2,2,1,4,0.0,1
+1151,Independent-90-goblin.simc,30,0,10,10 22 21 12 26,1,1,5,0.0,10 22 21 12 26,1,1,5,0.0,0
+1151,Independent-90-blood_elf.simc,30,10,10,10 11 21 16 19,1,1,4,0.0,10 11 21 16 19,1,1,4,0.0,0
+1151,Independent-90-worgen.simc,25,0,16,17 16 10 21 2,2,1,4,0.0,17 16 10 21 2,2,1,4,0.0,0
+1151,Independent-90-pandaren.simc,30,0,10,10 22 21 12 26,1,1,5,0.0,10 22 21 12 26,1,1,5,0.0,0
+1151,Independent-90-highmountain_tauren.simc,30,10,10,10 11 16 21 19,1,1,4,0.0,10 11 16 21 19,1,1,4,0.0,0
+1925,Independent-81-blood_elf.simc,128,93,93,104 91 105 106 92,6,0,4,0.0026227476911984127,106 93 104 91 105,2,1,5,0.0,1
+1925,Independent-90-blood_elf.simc,182,171,171,171 172 173 150 174,1,1,4,0.0,171 173 172 150 144,1,1,5,0.0,1
+3693,Independent-81-pandaren.simc,52,30,30,30 33 37 32 3,1,1,4,0.0,30 37 32 12 33,1,1,5,0.0,1
+3693,Independent-81-tauren.simc,52,30,30,30 3 2 33 32,1,1,5,0.0,30 2 3 32 33,1,1,5,0.0,0

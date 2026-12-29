@@ -1,0 +1,23 @@
+label,old,new,status,failures
+baseline,,,pass,
+timer_zero,remaining > 0,remaining >= 0,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance fixed_clock_matches_last_refresh_law_at_and_between_expiries
+ignore_haste,self.gcd_us[usize::from(up)],self.gcd_us[0],caught,coupled_solution_matches_full_stationary_equations_and_resource_balance
+active_time,duration.min(gcd),gcd,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance fixed_clock_matches_last_refresh_law_at_and_between_expiries
+white_up,mass * active,mass * gcd,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance fixed_clock_matches_last_refresh_law_at_and_between_expiries
+add_prob,weight * p,weight + p,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance fixed_clock_matches_last_refresh_law_at_and_between_expiries
+merge,next[i].1 += mass,next[i].1 = mass,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance fixed_clock_matches_last_refresh_law_at_and_between_expiries
+bt_phase,phase == 0,phase == 1,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance fixed_clock_matches_last_refresh_law_at_and_between_expiries
+crit,self.extension_us[i],self.extension_us[0],caught,coupled_solution_matches_full_stationary_equations_and_resource_balance
+no_extension,remaining + extra,remaining,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance
+create_on_fail,remaining + extra } else { 0,remaining + extra } else { extra,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance
+wrong_reset,"self.rampage_duration_us, q","self.bt_duration_us, q",caught,coupled_solution_matches_full_stationary_equations_and_resource_balance
+no_refresh,"self.rampage_duration_us, q","remaining, q",caught,coupled_solution_matches_full_stationary_equations_and_resource_balance fixed_clock_matches_last_refresh_law_at_and_between_expiries
+extension_guard,>= 3 * self.gcd_us,> 3 * self.gcd_us,caught,uncontrolled_extension_is_rejected
+no_convergence,for _ in 0..128,for _ in 0..1,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance fixed_clock_matches_last_refresh_law_at_and_between_expiries
+early_exit,if residual <= TOL,if true,caught,fixed_clock_matches_last_refresh_law_at_and_between_expiries
+gain_down,down * self.white_rage[0],0.,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance
+gain_up,up * self.white_rage[1],up * self.white_rage[0],caught,coupled_solution_matches_full_stationary_equations_and_resource_balance
+no_displacement,self.net_cost + self.rb_rage,self.net_cost,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance
+lost_generator,2. * self.rb_rage,self.rb_rage,caught,coupled_solution_matches_full_stationary_equations_and_resource_balance
+low_cap,.min(1.);,.min(0.9);,caught,fixed_clock_matches_last_refresh_law_at_and_between_expiries
+restored,,,pass,
