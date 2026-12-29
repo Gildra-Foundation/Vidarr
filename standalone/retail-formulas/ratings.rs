@@ -104,9 +104,13 @@ impl Ratings {
         }
     }
 
-    /// The Human Spirit multiplies only the four secondary ratings.
+    /// At level 90, The Human Spirit multiplies only the four secondary ratings.
     pub fn human(self) -> Result<Bonuses, Error> {
-        self.convert([1. + HUMAN_PERCENT / 100.; 4])
+        self.human_at(&LEVEL_90)
+    }
+
+    pub(crate) fn human_at(self, scale: &Scale) -> Result<Bonuses, Error> {
+        self.convert_at([1. + HUMAN_PERCENT / 100.; 4], scale)
     }
 
     /// Multipliers follow the same order as secondary(). Sum equipment

@@ -1,0 +1,131 @@
+id,race,spell,name
+2,orc,20572,Blood Fury
+2,orc,20573,Hardiness
+2,orc,21563,Command
+4,night_elf,154748,Touch of Elune
+4,night_elf,20582,Quickness
+4,night_elf,20583,Nature Resistance
+4,night_elf,20585,Wisp Spirit
+4,night_elf,58984,Shadowmeld
+5,undead,20577,Cannibalize
+5,undead,20579,Shadow Resistance
+5,undead,5227,Touch of the Grave
+5,undead,7744,Will of the Forsaken
+7,gnome,154746,Expansive Mind
+7,gnome,20589,Escape Artist
+7,gnome,20592,Arcane Resistance
+7,gnome,20593,Engineering Specialization
+7,gnome,92680,Nimble Fingers
+8,troll,20555,Regeneration
+8,troll,20557,Beast Slaying
+8,troll,26297,Berserking
+8,troll,58943,Da Voodoo Shuffle
+11,draenei,28875,Gemcutting
+11,draenei,28880,Gift of the Naaru
+11,draenei,59221,Shadow Resistance
+11,draenei,6562,Heroic Presence
+12,dark_iron_dwarf,265221,Fireblood
+12,dark_iron_dwarf,265222,Mass Production
+12,dark_iron_dwarf,265223,Dungeon Delver
+12,dark_iron_dwarf,265224,Forged in Flames
+12,dark_iron_dwarf,265225,Mole Machine
+13,vulpera,312198,Fire Resistance
+13,vulpera,312215,Nose For Trouble
+13,vulpera,312370,Make Camp
+13,vulpera,312372,Return to Camp
+13,vulpera,312411,Bag of Tricks
+13,vulpera,312425,Rummage Your Bag
+13,vulpera,317795,Alpaca Saddlebags
+14,maghar_orc,273216,Open Skies
+14,maghar_orc,273217,Sympathetic Vigor
+14,maghar_orc,273220,Savage Blood
+14,maghar_orc,274738,Ancestral Call
+15,mechagnome,312890,Skeleton Pinkie
+15,mechagnome,312896,Mastercraft
+15,mechagnome,312916,Emergency Failsafe
+15,mechagnome,312923,Combat Analysis
+15,mechagnome,312924,Hyper Organic Light Originator
+16,dracthyr_horde,351239,Visage
+16,dracthyr_horde,357214,Wing Buffet
+16,dracthyr_horde,358731,Glide
+16,dracthyr_horde,358733,Glide
+16,dracthyr_horde,360009,Familiar Skies
+16,dracthyr_horde,360022,Chosen Identity
+16,dracthyr_horde,365575,Awakened
+16,dracthyr_horde,366489,Discerning Eye
+16,dracthyr_horde,368437,Visage
+16,dracthyr_horde,381451,Principles of Soaring
+16,dracthyr_horde,430846,Empowered Soaring
+16,dracthyr_horde,430935,Expedited Takeoff
+17,dracthyr_alliance,351239,Visage
+17,dracthyr_alliance,357214,Wing Buffet
+17,dracthyr_alliance,358731,Glide
+17,dracthyr_alliance,358733,Glide
+17,dracthyr_alliance,360009,Familiar Skies
+17,dracthyr_alliance,360022,Chosen Identity
+17,dracthyr_alliance,365575,Awakened
+17,dracthyr_alliance,366489,Discerning Eye
+17,dracthyr_alliance,368437,Visage
+17,dracthyr_alliance,381451,Principles of Soaring
+17,dracthyr_alliance,430846,Empowered Soaring
+17,dracthyr_alliance,430935,Expedited Takeoff
+18,earthen_horde,436339,Hyper Productive
+18,earthen_horde,436340,Titan-Wrought Frame
+18,earthen_horde,436341,Ingest Minerals
+18,earthen_horde,436344,Azerite Surge
+18,earthen_horde,448924,Wide-Eyed Wonder
+18,earthen_horde,461063,Quiet Contemplation
+19,earthen_alliance,436339,Hyper Productive
+19,earthen_alliance,436340,Titan-Wrought Frame
+19,earthen_alliance,436341,Ingest Minerals
+19,earthen_alliance,436344,Azerite Surge
+19,earthen_alliance,448924,Wide-Eyed Wonder
+19,earthen_alliance,461063,Quiet Contemplation
+20,haranir_horde,1237885,Thorn Bloom
+20,haranir_horde,1238623,Lash Out
+20,haranir_horde,1238648,One With Nature
+20,haranir_horde,1238677,Subterranean Predator
+20,haranir_horde,1238686,Rootwalking
+20,haranir_horde,1260715,Rootwalker
+21,haranir_alliance,1237885,Thorn Bloom
+21,haranir_alliance,1238623,Lash Out
+21,haranir_alliance,1238648,One With Nature
+21,haranir_alliance,1238677,Subterranean Predator
+21,haranir_alliance,1238686,Rootwalking
+21,haranir_alliance,1260715,Rootwalker
+25,pandaren_alliance,107072,Epicurean
+25,pandaren_alliance,107073,Gourmand
+25,pandaren_alliance,107074,Inner Peace
+25,pandaren_alliance,107076,Bouncy
+25,pandaren_alliance,107079,Quaking Palm
+26,pandaren_horde,107072,Epicurean
+26,pandaren_horde,107073,Gourmand
+26,pandaren_horde,107074,Inner Peace
+26,pandaren_horde,107076,Bouncy
+26,pandaren_horde,107079,Quaking Palm
+27,nightborne,255661,Cantrips
+27,nightborne,255663,Ancient History
+27,nightborne,255664,Arcane Resistance
+27,nightborne,255665,Magical Affinity
+27,nightborne,260364,Arcane Pulse
+29,void_elf,255667,Ethereal Connection
+29,void_elf,255668,Chill of Night
+29,void_elf,255669,Entropic Embrace
+29,void_elf,255670,Preternatural Calm
+29,void_elf,256948,Spatial Rift
+30,lightforged_draenei,255647,Light's Judgment
+30,lightforged_draenei,255650,Forge of Light
+30,lightforged_draenei,255651,Holy Providence
+30,lightforged_draenei,255652,Light's Reckoning
+30,lightforged_draenei,255653,Demonbane
+30,lightforged_draenei,259930,Forge of Light
+31,zandalari_troll,281954,Pterrordax Swoop
+31,zandalari_troll,291619,City of Gold
+31,zandalari_troll,291944,Regeneratin'
+31,zandalari_troll,292751,Embrace of the Loa
+31,zandalari_troll,292752,Embrace of the Loa
+32,kul_tiran,287712,Haymaker
+32,kul_tiran,291417,Rime of the Ancient Mariner
+32,kul_tiran,291442,Jack of All Trades
+32,kul_tiran,291622,Child of the Sea
+32,kul_tiran,291628,Brush It Off

@@ -34,27 +34,56 @@ pub(super) fn plate_factor(full: bool) -> f64 {
     }
 }
 
+// IDs index the same M70 race masks and base attributes used by the
+// rotation cache. These passives are valid for the fixed Fury list with
+// food off. A new profile or gear source still requires its own validation.
+#[derive(Clone, Copy, PartialEq, Eq)]
+#[repr(u8)]
+enum Racial {
+    Human = 1,
+    Dwarf = 3,
+    Tauren = 6,
+    Goblin = 9,
+    BloodElf = 10,
+    Worgen = 22,
+    Pandaren = 24,
+    Highmountain = 28,
+}
+
 impl Fury {
-    /// The static controls cover only these combinations of level and race.
-    pub(super) fn race_id(&self, race: &str) -> Result<u8, Error> {
-        match (self.level(), race) {
-            (81, "blood_elf") => Ok(10),
-            (90, "human") => Ok(1),
-            (90, "pandaren") => Ok(24),
-            (90, "dwarf") => Ok(3),
-            _ => Err(Error::Entry),
+    fn racial(&self, race: &str) -> Result<Racial, Error> {
+        if !matches!(self.level(), 81 | 90) {
+            return Err(Error::Entry);
         }
+        Ok(match race {
+            "human" => Racial::Human,
+            "dwarf" => Racial::Dwarf,
+            "tauren" => Racial::Tauren,
+            "goblin" => Racial::Goblin,
+            "blood_elf" => Racial::BloodElf,
+            "worgen" => Racial::Worgen,
+            "pandaren" => Racial::Pandaren,
+            "highmountain_tauren" => Racial::Highmountain,
+            _ => return Err(Error::Entry),
+        })
     }
 
-    /// One policy for direct, periodic and weapon critical damage. Arcane
-    /// Acuity changes chance in precombat, never the damage of a critical.
-    /// No gear effects are implied by this stat-only racial multiplier.
+    pub(super) fn race_id(&self, race: &str) -> Result<u8, Error> {
+        Ok(self.racial(race)? as u8)
+    }
+
+    /// M70 Might of the Mountain 59224#2 and Brawn 154743#2 are
+    /// identical all-school +2% multipliers (aura 163, school mask 127).
     pub(super) fn racial_critical(&self, race: &str) -> Result<CriticalDamage, Error> {
-        match self.race_id(race)? {
-            3 => Ok(CriticalDamage::mountain()),
-            1 | 10 | 24 => Ok(CriticalDamage::default()),
-            _ => Err(Error::Entry),
-        }
+        Ok(match self.racial(race)? {
+            Racial::Dwarf | Racial::Tauren => CriticalDamage::mountain(),
+            Racial::Human
+            | Racial::Pandaren
+            | Racial::Goblin
+            | Racial::BloodElf
+            | Racial::Worgen
+            | Racial::Highmountain => CriticalDamage::default(),
+        })
     }
 
     /// Attack power here is the displayed value before adding weapon DPS.
@@ -78,11 +107,22 @@ impl Fury {
         full_plate: bool,
         stacks: u8,
     ) -> Result<(Precombat, f64), Error> {
-        let id = self.race_id(race)?;
-        let base = Attributes::base_at(72, id, self.level())?;
-        // M70 sc_spell_data.inc, Arcane Acuity 154742, effect 214749.
-        // Add one percentage point after the rating conversion and DR.
-        let racial_crit = if id == 10 { 0.01 } else { 0. };
+        let racial = self.racial(race)?;
+        let base = Attributes::base_at(72, racial as u8, self.level())?;
+        // Arcane Acuity 154742 and Viciousness 68975 add one percentage
+        // point after conversion. Mountaineer 255658 does so for versatility.
+        // Time is Money 69042 multiplies haste after rating conversion.
+        let racial_crit = if matches!(racial, Racial::BloodElf | Racial::Worgen) {
+            0.01
+        } else {
+            0.
+        };
+        let haste = if racial == Racial::Goblin { 1.01 } else { 1. };
+        let vers = if racial == Racial::Highmountain {
+            0.01
+        } else {
+            0.
+        };
         let mut totals = ItemStats::default();
         for item in items {
             if item
@@ -103,10 +143,11 @@ impl Fury {
         // M70 20598#1 (11597), player.cpp:5822–5887. The Human Spirit
         // multiplies each summed rating before rounding and diminishing returns.
         let ratings = Ratings::secondary(totals.ratings);
-        let bonuses = if id == 1 {
-            ratings.human()?
+        let scale = Scale::for_level(self.level())?;
+        let bonuses = if racial == Racial::Human {
+            ratings.human_at(scale)?
         } else {
-            ratings.convert_at([1.; 4], Scale::for_level(self.level())?)?
+            ratings.convert_at([1.; 4], scale)?
         };
         let (armor, extra) = self.armor_terms(totals.armor + totals.bonus_armor);
         let plate = plate_factor(full_plate);
@@ -126,10 +167,11 @@ impl Fury {
             armor,
             attack_power,
             crit: 0.05 + bonuses.crit + self.raw(112248, 1) / 100. + racial_crit,
-            attack_haste: ((1. + bonuses.haste) * (1. + self.raw(112224, 1) / 100.)).recip(),
+            attack_haste: ((1. + bonuses.haste) * (1. + self.raw(112224, 1) / 100.) * haste)
+                .recip(),
             mastery_points: 8. + bonuses.mastery_points,
             mastery: (8. + bonuses.mastery_points) * mastery / 100.,
-            damage_versatility: bonuses.damage_versatility,
+            damage_versatility: bonuses.damage_versatility + vers,
         };
         Ok((stats, unscaled * plate))
     }
@@ -225,15 +267,14 @@ mod tests {
         let bare = elf.precombat("blood_elf", &[], false).unwrap();
         assert_eq!(bare.strength, 189.);
         assert!((bare.crit - 0.06).abs() < 1e-12);
-        for race in ["dwarf", "pandaren", "human"] {
-            assert!(matches!(elf.precombat(race, &[], false), Err(Error::Entry)));
+        for (race, strength) in [("dwarf", 194.), ("pandaren", 192.), ("human", 192.)] {
+            assert_eq!(elf.precombat(race, &[], false).unwrap().strength, strength);
         }
         for fury in [Fury::new(&[]).unwrap(), Fury::at_level(&[], 90).unwrap()] {
             assert_eq!(fury.level(), 90);
-            assert!(matches!(
-                fury.precombat("blood_elf", &[], false),
-                Err(Error::Entry)
-            ));
+            let b = fury.precombat("blood_elf", &[], false).unwrap();
+            assert_eq!(b.strength, 617.);
+            assert!((b.crit - 0.06).abs() < 1e-12);
             for (race, strength) in [("dwarf", 622.), ("pandaren", 620.), ("human", 620.)] {
                 let stats = fury.precombat(race, &[], false).unwrap();
                 assert_eq!((stats.strength, stats.crit), (strength, 0.05));

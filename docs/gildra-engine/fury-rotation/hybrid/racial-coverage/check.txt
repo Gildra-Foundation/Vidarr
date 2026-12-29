@@ -1,0 +1,4 @@
+Equipped results unchanged from 56937dca: 12
+Mutations killed: 11
+1 workers, wall median [min, max], CPU median (s), peak RSS (MiB) 4.498 4.167 4.517 3.276 16.914
+2 workers, wall median [min, max], CPU median (s), peak RSS (MiB) 2.925 2.723 3.017 3.288 17.531

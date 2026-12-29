@@ -1,0 +1,42 @@
+race,spell,name,scope,effect,aura,base,misc
+human,458619,No Place Like Home,outside_target_dps,,,,
+human,20598,The Human Spirit,ratings,11597,405,2.0,1913521920
+human,59752,Will to Survive,not_in_fury_apl,,,,
+dwarf,92682,Explorer,outside_target_dps,,,,
+dwarf,20596,Frost Resistance,outside_target_dps,,,,
+dwarf,59224,Might of the Mountain,critical_damage,257022,163,2.0,127
+dwarf,20594,Stoneform,not_in_fury_apl,,,,
+tauren,154743,Brawn,critical_damage,254405,163,2.0,127
+tauren,20552,Cultivation,outside_target_dps,,,,
+tauren,20550,Endurance,outside_target_dps,,,,
+tauren,20551,Nature Resistance,outside_target_dps,,,,
+tauren,20549,War Stomp,not_in_fury_apl,,,,
+goblin,69044,Best Deals Anywhere,outside_target_dps,,,,
+goblin,69045,Better Living Through Chemistry,outside_target_dps,,,,
+goblin,69046,Pack Hobgoblin,outside_target_dps,,,,
+goblin,69041,Rocket Barrage,not_in_fury_apl,,,,
+goblin,69070,Rocket Jump,not_in_fury_apl,,,,
+goblin,69042,Time is Money,haste,71798,193,1.0,0
+blood_elf,154742,Arcane Acuity,critical_chance,214749,290,1.0,127
+blood_elf,28877,Arcane Affinity,outside_target_dps,,,,
+blood_elf,822,Arcane Resistance,outside_target_dps,,,,
+blood_elf,69179,Arcane Torrent,not_in_fury_apl,71863,0,150.0,1
+worgen,68976,Aberration,outside_target_dps,,,,
+worgen,94293,Altered Form,outside_target_dps,,,,
+worgen,406087,Calm the Wolf,outside_target_dps,,,,
+worgen,406096,Calm the Wolf,outside_target_dps,,,,
+worgen,68992,Darkflight,not_in_fury_apl,,,,
+worgen,68978,Flayer,outside_target_dps,,,,
+worgen,87840,Running Wild,outside_target_dps,,,,
+worgen,68996,Two Forms,outside_target_dps,,,,
+worgen,68975,Viciousness,critical_chance,71771,290,1.0,127
+pandaren,107076,Bouncy,outside_target_dps,,,,
+pandaren,107072,Epicurean,food_disabled,117661,0,100.0,0
+pandaren,107073,Gourmand,outside_target_dps,,,,
+pandaren,107074,Inner Peace,outside_target_dps,,,,
+pandaren,107079,Quaking Palm,not_in_fury_apl,,,,
+highmountain_tauren,255654,Bull Rush,not_in_fury_apl,,,,
+highmountain_tauren,255658,Mountaineer,versatility,477705,471,1.0,0
+highmountain_tauren,255655,Pride of Ironhorn,outside_target_dps,,,,
+highmountain_tauren,255659,Rugged Tenacity,outside_target_dps,,,,
+highmountain_tauren,255656,"Waste Not, Want Not",outside_target_dps,,,,

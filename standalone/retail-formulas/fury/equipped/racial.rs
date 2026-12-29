@@ -1,4 +1,4 @@
-//! Independent critical-chance and critical-damage checks for the four
+//! Independent critical-chance and critical-damage checks for the
 //! admitted combinations. Item effects and food are disabled.
 use super::{Error, Fury, ItemStats};
 use crate::{
@@ -59,10 +59,11 @@ fn stats_and_chance_follow_the_race_after_rating_conversion() {
 #[test]
 fn unsupported_pairs_cannot_use_an_ordinary_critical_hit() {
     for (level, wrong) in [
-        (81, "dwarf"),
-        (81, "human"),
-        (81, "pandaren"),
-        (90, "blood_elf"),
+        (81, "gnome"),
+        (81, "troll"),
+        (81, "night_elf"),
+        (90, "vulpera"),
+        (90, "lightforged_draenei"),
         (90, ""),
         (90, "Dwarf"),
         (90, "orc"),
@@ -312,6 +313,82 @@ fn guaranteed_crit_models_keep_identical_counts_in_both_hero_branches() {
         } else {
             close(b.slayer_dps / a.slayer_dps, 1.02);
             close(b.bladestorm_dps / a.bladestorm_dps, 1.02);
+        }
+    }
+}
+
+#[test]
+fn generated_racial_properties_hold_on_both_scales() {
+    // M70 class attributes, racial masks, aura effects. Normalize raw
+    // strength before comparing with the food-free Pandaren control.
+    let mut state = 0x705eed_u32;
+    for (level, base) in [(81, 192.), (90, 620.)] {
+        for talents in [&[][..], &[(112224, 1)][..]] {
+            let f = Fury::at_level(talents, level).unwrap();
+            for (race, id, offset) in [
+                ("human", 1, 0.),
+                ("dwarf", 3, 2.),
+                ("tauren", 6, 2.),
+                ("goblin", 9, -3.),
+                ("blood_elf", 10, -3.),
+                ("worgen", 22, 2.),
+                ("pandaren", 24, 0.),
+                ("highmountain_tauren", 28, 1.),
+            ] {
+                assert_eq!(f.race_id(race), Ok(id));
+                close(
+                    f.precombat(race, &[], false).unwrap().strength,
+                    base + offset,
+                );
+                let crit = if matches!(id, 3 | 6) { 2.04 } else { 2. };
+                close(f.racial_critical(race).unwrap().expected(1.), crit);
+                for i in 0..256 {
+                    let totals = std::array::from_fn(|_| {
+                        state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+                        if i == 0 {
+                            25.
+                        } else {
+                            f64::from((state >> 8) % 8001)
+                        }
+                    });
+                    let a = ItemStats {
+                        strength: 200. - offset,
+                        ratings: totals.map(|v| (v / 2.).floor()),
+                        ..Default::default()
+                    };
+                    let b = ItemStats {
+                        ratings: totals.map(|v| (v / 2.).ceil()),
+                        ..Default::default()
+                    };
+                    let expected_item = ItemStats {
+                        strength: 200.,
+                        ratings: if id == 1 {
+                            totals.map(|v| (v * 102. / 100.).round())
+                        } else {
+                            totals
+                        },
+                        ..Default::default()
+                    };
+                    let plate = i % 2 == 1;
+                    let actual = f.precombat(race, &[a, b], plate).unwrap();
+                    let reference = f.precombat("pandaren", &[expected_item], plate).unwrap();
+                    close(actual.strength, reference.strength);
+                    close(actual.attack_power, reference.attack_power);
+                    close(
+                        actual.crit,
+                        reference.crit + if matches!(id, 10 | 22) { 0.01 } else { 0. },
+                    );
+                    close(
+                        actual.attack_haste,
+                        reference.attack_haste / if id == 9 { 1.01 } else { 1. },
+                    );
+                    close(actual.mastery, reference.mastery);
+                    close(
+                        actual.damage_versatility,
+                        reference.damage_versatility + if id == 28 { 0.01 } else { 0. },
+                    );
+                }
+            }
         }
     }
 }

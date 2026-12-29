@@ -211,40 +211,54 @@ mod tests {
     }
 
     #[test]
-    fn all_four_races_use_their_own_rating_conversion_once() {
-        for (race, level) in [
-            ("blood_elf", 81),
-            ("dwarf", 90),
-            ("pandaren", 90),
-            ("human", 90),
-        ] {
-            let f = Fury::at_level(
-                &[
-                    (112261, 1),
-                    (112265, 1),
-                    (112277, 1),
-                    (137004, 1),
-                    (112216, 1),
-                ],
-                level,
-            )
-            .unwrap();
-            let gear = ItemStats {
-                strength: 205.,
-                ratings: [120., 150., 160., 0.],
-                ..Default::default()
-            };
-            let extra = ItemStats {
-                ratings: [0., 0., 0., 250.],
-                ..Default::default()
-            };
-            let score =
-                |items: &[ItemStats]| f.static_priority(race, items, true, [&HAND; 2]).unwrap();
-            let base = score(&[gear]);
-            let boosted = score(&[gear, extra]);
-            let stats = f.precombat(race, &[gear, extra], true).unwrap();
-            assert!(boosted > base);
-            assert!((boosted / base - 1. - stats.damage_versatility).abs() < 1e-12);
+    fn racial_versatility_and_rating_conversion_apply_once() {
+        for level in [81, 90] {
+            for race in [
+                "blood_elf",
+                "dwarf",
+                "pandaren",
+                "human",
+                "worgen",
+                "tauren",
+                "goblin",
+                "highmountain_tauren",
+            ] {
+                let f = Fury::at_level(
+                    &[
+                        (112261, 1),
+                        (112265, 1),
+                        (112277, 1),
+                        (137004, 1),
+                        (112216, 1),
+                    ],
+                    level,
+                )
+                .unwrap();
+                let gear = ItemStats {
+                    strength: 205.,
+                    ratings: [120., 150., 160., 0.],
+                    ..Default::default()
+                };
+                let extra = ItemStats {
+                    ratings: [0., 0., 0., 250.],
+                    ..Default::default()
+                };
+                let score =
+                    |items: &[ItemStats]| f.static_priority(race, items, true, [&HAND; 2]).unwrap();
+                let base = score(&[gear]);
+                let boosted = score(&[gear, extra]);
+                let stats = f.precombat(race, &[gear, extra], true).unwrap();
+                assert!(boosted > base);
+                let intrinsic = if race == "highmountain_tauren" {
+                    0.01
+                } else {
+                    0.
+                };
+                assert!(
+                    (boosted / base - (1. + stats.damage_versatility) / (1. + intrinsic)).abs()
+                        < 1e-12
+                );
+            }
         }
     }
 
@@ -276,9 +290,7 @@ mod tests {
         assert!(f
             .static_priority("dwarf", &[], false, [&HAND, &bad])
             .is_err());
-        assert!(f
-            .static_priority("blood_elf", &[], false, [&HAND; 2])
-            .is_err());
+        assert!(f.static_priority("gnome", &[], false, [&HAND; 2]).is_err());
         let bad_stats = ItemStats {
             strength: -1.,
             ..Default::default()
