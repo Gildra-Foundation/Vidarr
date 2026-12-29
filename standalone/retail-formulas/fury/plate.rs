@@ -121,7 +121,7 @@ pub fn exhaustive_stat_only(
         feasible,
         unique: carts.len(),
         carts,
-        indices: None,
+        shortlist: None,
         template: actor.candidate(),
         workers,
     })
@@ -137,13 +137,14 @@ pub struct Market<'a> {
     template: Candidate<'a>,
     workers: usize,
     carts: Vec<Row>,
-    // Only the shortlist needs a mapping to the global price order.
-    indices: Option<Vec<usize>>,
+    // Global price rank and original priority for up to five purchases.
+    // Includes an unscored placeholder at local zero for the equipped pair.
+    shortlist: Option<Vec<(usize, f64)>>,
 }
 impl Market<'_> {
     /// Zero-based index among all distinct affordable carts in price/lot order.
     pub fn id(&self, local: usize) -> usize {
-        self.indices.as_ref().map_or(local, |ids| ids[local])
+        self.shortlist.as_ref().map_or(local, |ids| ids[local].0)
     }
     pub fn cart(&self, local: usize) -> Cart {
         self.carts[local].0
@@ -163,6 +164,21 @@ impl Market<'_> {
     /// Bind the finalists to this actor. Persist predictions() before calling
     /// verify_paired. If unresolved(), persist that round before confirm().
     pub fn screen(&self) -> Result<GearScreen<'_>, Error> {
+        if let Some(scores) = &self.shortlist {
+            return self
+                .template
+                .screen_choices(self.carts.len() - 1, 1, |i| {
+                    let items = &self.carts[i + 1].1;
+                    Ok((
+                        scores[i + 1].1,
+                        Candidate {
+                            items,
+                            ..self.template
+                        },
+                    ))
+                })
+                .map_err(Error::Selection);
+        }
         self.template
             .screen_gear(&self.carts[1..], self.workers, |(_, items)| {
                 Ok(Equipment {
@@ -190,12 +206,35 @@ pub fn streamed(
 /// listed in [`StaticProfile::excluded_omnium`]. Report those exclusions.
 pub fn streamed_stat_only(
     actor: &StaticProfile,
-    mut slots: Slots,
+    slots: Slots,
     budget: u64,
     workers: usize,
 ) -> Result<Market<'_>, Error> {
+    streamed_with_priority(actor, slots, budget, workers, Priority::Fixed)
+}
+
+/// Formula for ordering purchases only. Neither mode changes verification.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Priority {
+    Fixed,
+    Enrage,
+}
+
+/// Same stat-only scope and exclusion contract as [`streamed_stat_only`].
+/// Select a single ordering rule before consuming any offers.
+pub fn streamed_with_priority(
+    actor: &StaticProfile,
+    mut slots: Slots,
+    budget: u64,
+    workers: usize,
+    priority: Priority,
+) -> Result<Market<'_>, Error> {
     let fixed = prepare(actor, &mut slots, workers)?;
     let template = actor.candidate();
+    let score = match priority {
+        Priority::Fixed => super::Fury::static_priority,
+        Priority::Enrage => super::Fury::enrage_priority,
+    };
     let mut feasible = 0;
     let mut unique = 0;
     let mut equipped = None;
@@ -209,12 +248,13 @@ pub fn streamed_stat_only(
             Some(row)
         }
     });
-    let best = selection::stream::top_five(
+    let mut best = selection::stream::top_five(
         purchases,
         workers,
         |row| row.0,
         |(_, items)| {
-            template.build.static_priority(
+            score(
+                template.build,
                 template.race,
                 items,
                 template.full_plate,
@@ -224,15 +264,18 @@ pub fn streamed_stat_only(
     )
     .map_err(Error::Selection)?;
     let mut carts = vec![equipped.expect("zero-cost equipped pair is always affordable")];
-    carts.extend(best.into_iter().map(|r| r.value));
-    carts.sort_unstable_by_key(|r| r.0);
+    best.sort_unstable_by_key(|r| r.value.0);
+    let mut shortlist = vec![(0, 0.); 1 + best.len()];
+    for (i, pick) in best.into_iter().enumerate() {
+        shortlist[i + 1].1 = pick.priority;
+        carts.push(pick.value);
+    }
 
     // Reconstruct stable IDs with a second merge, without another formula
     // evaluation or a table of all intermediate carts.
-    let mut ids = vec![0; carts.len()];
     for group in pairs::disjoint(&slots[0], &slots[1], budget) {
         for (i, (cart, _)) in carts.iter().enumerate().skip(1) {
-            ids[i] += usize::from(group.cheapest < *cart);
+            shortlist[i].0 += usize::from(group.cheapest < *cart);
         }
     }
     Ok(Market {
@@ -241,7 +284,7 @@ pub fn streamed_stat_only(
         template,
         workers,
         carts,
-        indices: Some(ids),
+        shortlist: Some(shortlist),
     })
 }
 
@@ -346,27 +389,35 @@ mod tests {
             });
             let budget = u64::from(next() % 15);
             let full = exhaustive(&actor, slots.clone(), budget, 1).unwrap();
-            let scores = Candidate::static_priorities(&full.candidates(), 1).unwrap();
-            let mut ids = (1..scores.len()).collect::<Vec<_>>();
-            ids.sort_by(|&a, &b| scores[b].total_cmp(&scores[a]));
-            ids.truncate(5);
             for slot in &mut slots {
                 slot.reverse();
             }
-            let actual = streamed(&actor, slots, budget, 1 + trial % 4).unwrap();
-            assert_eq!(
-                (actual.feasible, actual.unique),
-                (full.feasible, full.unique)
-            );
-            assert_eq!(actual.carts.len(), 1 + ids.len());
-            assert_eq!(actual.id(0), 0);
-            let screen = actual.screen().unwrap();
-            let best: Vec<_> = screen
-                .predictions()
-                .map(|(i, s)| (actual.id(i), actual.cart(i), s))
-                .collect();
-            let expected: Vec<_> = ids.iter().map(|&i| (i, full.cart(i), scores[i])).collect();
-            assert_eq!(best, expected);
+            for priority in [Priority::Fixed, Priority::Enrage] {
+                let scores = match priority {
+                    Priority::Fixed => Candidate::static_priorities(&full.candidates(), 1),
+                    Priority::Enrage => Candidate::enrage_priorities(&full.candidates(), 1),
+                }
+                .unwrap();
+                let mut ids = (1..scores.len()).collect::<Vec<_>>();
+                ids.sort_by(|&a, &b| scores[b].total_cmp(&scores[a]));
+                ids.truncate(5);
+                let actual =
+                    streamed_with_priority(&actor, slots.clone(), budget, 1 + trial % 4, priority)
+                        .unwrap();
+                assert_eq!(
+                    (actual.feasible, actual.unique),
+                    (full.feasible, full.unique)
+                );
+                assert_eq!(actual.carts.len(), 1 + ids.len());
+                assert_eq!(actual.id(0), 0);
+                let screen = actual.screen().unwrap();
+                let best: Vec<_> = screen
+                    .predictions()
+                    .map(|(i, s)| (actual.id(i), actual.cart(i), s))
+                    .collect();
+                let expected: Vec<_> = ids.iter().map(|&i| (i, full.cart(i), scores[i])).collect();
+                assert_eq!(best, expected);
+            }
         }
     }
 

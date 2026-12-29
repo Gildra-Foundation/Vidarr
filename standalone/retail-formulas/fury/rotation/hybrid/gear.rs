@@ -65,7 +65,7 @@ impl<'a> Candidate<'a> {
         workers: usize,
         resolve: impl Fn(&'a T) -> Result<Equipment<'a>, Failure> + Sync,
     ) -> Result<GearScreen<'a>, selection::Error<Failure>> {
-        let best = selection::top_five(purchases.len(), workers, |index| {
+        self.screen_choices(purchases.len(), workers, |index| {
             let Equipment {
                 items,
                 full_plate,
@@ -83,10 +83,20 @@ impl<'a> Candidate<'a> {
                     ..self
                 },
             ))
-        })?;
+        })
+    }
+
+    /// The streamed market has already scored its finalists. Rebind those
+    /// exact scores to this actor without running another priority model.
+    pub(in crate::fury) fn screen_choices(
+        self,
+        count: usize,
+        workers: usize,
+        evaluate: impl Fn(usize) -> Result<(f64, Self), Failure> + Sync,
+    ) -> Result<GearScreen<'a>, selection::Error<Failure>> {
         Ok(GearScreen {
             equipped: self,
-            best,
+            best: selection::top_five(count, workers, evaluate)?,
         })
     }
 }

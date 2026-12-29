@@ -1,0 +1,26 @@
+fixed 20 same-block scores 174
+unresolved 2
+hit 19
+purchase_hit 19
+match 19
+first purchase match 18
+final 4
+mean and max abs pp 0.06289783404690585 0.28838315517143276
+max control loss pp 0.0026227476911984127
+place wall_median_s min_s max_s CPU_median_s peak_MiB
+1151 6.7794 6.2881 6.8529 26.9113 84.6562
+eu 4.1725 3.9364 4.5033 17.7866 77.7930
+us 5.7167 5.4552 5.8197 25.6356 85.8281
+enrage 20 same-block scores 160
+unresolved 3
+hit 20
+purchase_hit 20
+match 19
+first purchase match 18
+final 4
+mean and max abs pp 0.059223996863123185 0.28838315517143276
+max control loss pp 0.0026227476911984127
+place wall_median_s min_s max_s CPU_median_s peak_MiB
+1151 6.9400 6.5632 9.4777 26.9651 83.7109
+eu 4.4817 3.9197 5.0020 18.3490 77.8984
+us 5.7834 5.3665 7.0637 26.0302 75.7539

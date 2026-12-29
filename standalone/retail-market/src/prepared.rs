@@ -172,8 +172,19 @@ impl Prepared {
         actor: &'a StaticProfile,
         workers: usize,
     ) -> Result<Market<'a>, plate::Error> {
+        self.streamed_with_priority(actor, workers, plate::Priority::Fixed)
+    }
+
+    /// Stat-only shortlist with a preselected scoring rule. The prepared
+    /// lot cache is independent of both build and formula.
+    pub fn streamed_with_priority<'a>(
+        &self,
+        actor: &'a StaticProfile,
+        workers: usize,
+        priority: plate::Priority,
+    ) -> Result<Market<'a>, plate::Error> {
         self.check(actor)?;
-        plate::streamed_stat_only(actor, self.offers(), self.budget, workers)
+        plate::streamed_with_priority(actor, self.offers(), self.budget, workers, priority)
     }
 
     pub fn exhaustive_stat_only<'a>(

@@ -1,0 +1,128 @@
+plate
+test fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot ... ok
+test fury::plate::tests::exact_dispatch_still_requires_full_validation ... ok
+test fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items ... ok
+test fury::plate::tests::generated_shortlists_agree_with_full_sort_and_price_ids ... ok
+test fury::plate::tests::paired_rounds_keep_the_frozen_reference_and_equipped ... ok
+test fury::plate::tests::rejects_invalid_lots_even_outside_budget_and_unsupported_runes ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 556 filtered out
+gear
+test fury::rotation::hybrid::gear::gaps::displaced_pick_never_supplies_the_new_leaders_error ... ok
+test fury::rotation::hybrid::gear::many::tests::aligned_budget_covers_exactly_the_available_u32_blocks ... ok
+test fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids ... ok
+test fury::rotation::hybrid::gear::many::tests::aligned_rejects_relabelled_history_settings_and_ranges ... ok
+test fury::rotation::hybrid::gear::many::tests::aligned_mixed_lengths_match_a_fresh_direct_check_at_fixed_offset ... ok
+test fury::rotation::hybrid::gear::many::tests::both_branches_preserve_local_picks_and_independent_confirmation ... ok
+test fury::rotation::hybrid::gear::many::tests::confirmation_rejects_mismatched_history_settings_and_inputs ... ok
+test fury::rotation::hybrid::gear::many::tests::equality_uses_exact_columns_and_caps_the_union_before_sampling ... ok
+test fury::rotation::hybrid::gear::many::tests::confirmation_matches_separate_disjoint_rounds_with_or_without_a_pick ... ok
+test fury::rotation::hybrid::gear::many::tests::prefixes_count_overlapping_inputs_at_their_longest_length ... ok
+test fury::rotation::hybrid::gear::many::tests::prefixes_reject_excess_lengths_unfunded_unions_and_short_passes ... ok
+test fury::rotation::hybrid::gear::many::tests::prefixes_reject_missing_baselines_invalid_spans_and_edges ... ok
+test fury::rotation::hybrid::gear::many::tests::reject_mixed_profiles_including_weapon_order_and_resolution ... ok
+test fury::rotation::hybrid::gear::many::tests::prefixes_match_standalone_checks_for_both_branches_and_same_seed ... ok
+test fury::rotation::hybrid::gear::tests::direct_pairs_match_a_separate_run_with_the_frozen_pick_equipped ... ok
+test fury::rotation::hybrid::gear::tests::keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors ... ok
+test fury::rotation::hybrid::gear::tests::both_branches_keep_market_indices_and_match_exhaustive_checks ... ok
+test fury::rotation::hybrid::gear::tests::paired_refinement_includes_ties_and_uses_the_error_of_the_challenger ... ok
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 544 filtered out
+allmarket
+test catalog::identities::each_identity_is_unique_and_round_trips ... ok
+test catalog::identities::both_levels_use_every_required_bit_and_the_right_faction ... ok
+test catalog::retail_equip::tier_thresholds ... ok
+test catalog::owned_price::only_a_purchase_requires_a_buyout_and_an_affordable_price ... ok
+test catalog::tests::binding_and_price_boundary ... ok
+test catalog::tests::eligibility_matches_generated_class_race_and_faction_masks ... ok
+test catalog::tests::wire_slots_and_dual_wield_proficiencies ... ok
+test dbc::tests::modifier_domain_and_uniqueness ... ok
+test dbc::tests::plate_crafted_ratings_weapon_and_effect_descriptors ... ok
+test dbc::tests::scaling_is_bound_to_the_actor_and_never_replaces_drop_or_required_level ... ok
+test dbc::tests::unknown_inputs_never_yield_partial_stats ... ok
+test dbc::tests::verifies_exact_length_digest_and_gzip_trailer ... ok
+test equipment::contract::every_funded_order_rejects_all_single_position_changes_and_wrong_lengths ... ok
+test equipment::contract::legacy_reservations_support_only_the_funded_unchanged_profiles ... ok
+test equipment::contract::mismatches_stop_before_source_checks_and_fixture_access ... ok
+test equipment::coverage::owned_and_purchase_decisions_for_every_row ... ignored, read all pinned captures twice
+test equipment::owned_price::zero_budget_accepts_owned_armor_and_weapon_and_keeps_real_stock ... ok
+test catalog::tests::account_for_every_realm_before_modifier_and_level_checks ... ok
+test equipment::tests::canonical_references_only_and_no_implicit_effect_exclusion ... ok
+test equipment::tests::all_sixteen_slots_and_both_hands_survive_two_source_scans ... ok
+test intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys ... ok
+test intake::identities::single_raw_capture_serves_every_requested_profile_once ... ok
+test intake::tests::every_stat_channel_is_preserved_or_explicitly_checked ... ok
+test equipment::tests::every_resolved_row_and_wearer_must_pass ... ok
+test intake::tests::never_split_stacks_or_merge_lots_with_the_same_stats ... ok
+test intake::tests::one_lookup_per_physical_variant_but_counts_are_per_wearer ... ok
+test intake::tests::level_requirement_is_checked_before_stat_effects ... ok
+test intake::tests::raw_intake ... ok
+test levels::owned_price::extra_keys_are_disjoint_and_cannot_override_a_level_mismatch ... ok
+test levels::tests::all_dbc_levels_before_slot_restrictions ... ok
+test levels::tests::duplicate_or_unpinned_sources_are_rejected ... ok
+test levels::tests::exact_lookup_and_adjacent_rejection_for_all_pinned_variants ... ok
+test levels::tests::no_variant_fallback_or_reordering ... ok
+test prepared::tests::generated_jobs_keep_exact_receipts_costs_offers_and_rankings ... ok
+test prepared::tests::prepared_offers_cannot_bypass_actor_or_worker_checks ... ok
+test prepared::tests::prevent_cross_wearer_reuse_even_with_the_same_level_or_no_purchases ... ok
+test prepared::tests::raw_budget_boundary_and_unknown_realm ... ok
+test prepared::tests::raw_independent_parallel ... ok
+test intake::tests::raw_mixed_intake ... ok
+test prepared::tests::raw_profile_market_dimensions ... ok
+test prepared::tests::raw_reused_parallel ... ok
+test reservations::tests::concurrent_admission_respects_the_reserved_peak ... ok
+test reservations::tests::equipment_flags_match_actors_and_fund_every_diagnostic_row ... ok
+test reservations::tests::generated_equipment_orders_preserve_shared_views_and_streaming_cost ... ok
+test reservations::tests::generated_plans_agree_with_distinct_keys_and_plain_accumulation ... ok
+test reservations::tests::generated_profile_lists_reserve_unique_races_and_share_level_caches ... ok
+test reservations::tests::mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows ... ok
+test reservations::tests::preflight_checks_every_reservation_and_all_input_limits ... ok
+test prepared::tests::raw_reused_and_independent_builds_match_across_worker_counts ... ok
+test reservations::tests::raw_caps_cover_all_realms_and_maximum_allowed_prices ... ok
+test reservations::tests::raw_caps_cover_every_supported_identity_and_unrelated_gear ... ok
+test reservations::tests::serial_sources_exclude_market_residency_and_fit_exactly ... ok
+test reservations::tests::supplies_for_independent_profiles_include_every_single_and_no_purchase ... ok
+test reservations::tests::two_slot_bound_is_attainable_when_both_original_items_are_offered ... ok
+test reservations::tests::variable_budgets_reserve_different_market_payloads_but_share_catalogs ... ok
+test snapshot::tests::generated_late_failures_publish_nothing_and_preserve_bonus_order ... ok
+test snapshot::tests::reject_invalid_manifest_and_size_overrun ... ok
+test reservations::tests::raw_caps_cover_independent_baselines_on_all_three_wearers ... ok
+test snapshot::tests::replay_every_pinned_realm_without_filtering ... ok
+test result: ok. 58 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test original_purchase_and_reequipped_variant_match_for_every_wearer ... ok
+test unresolved_equipment_prevents_publication_even_after_a_valid_profile ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test no_close_request_never_creates_a_final_batch ... ok
+test reject_ambiguous_or_unfunded_final_windows_before_output ... ok
+test align_short_and_long_histories_and_keep_unresolved_results ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test controls_and_independent_blood_elves_share_only_the_catalog_across_worker_counts ... ok
+test all_races_and_levels_keep_their_own_slots_weapons_and_predictions ... ok
+test optional_slots_and_swapped_hands_are_derived_from_the_remaining_receipts ... ok
+test incomplete_or_unverified_gear_rejects_the_whole_batch_before_output ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test invalid_requests_cannot_publish_or_overwrite_a_batch ... ok
+test trace_only_mode_and_exhaustive_control_agree_on_the_frozen_screen ... ok
+test parallel_and_serial_rankings_match_including_the_independent_refinement ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test audit_records_all_lots_without_populating_a_shared_market ... ok
+test invalid_options_profiles_and_late_overcommit_fail_before_output ... ok
+test exact_repeated_key_is_shared_but_other_budgets_realms_and_captures_are_distinct ... ok
+test reserve_confirmation_stream_before_opening_any_profile ... ok
+test memory_changes_parallelism_without_changing_the_four_build_results ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test omissions_wrong_profiles_and_mixed_overcommit_are_rejected_before_output ... ok
+test audit_and_exhaustive_use_identical_wearers_and_candidate_ids ... ok
+test repeated_profile_does_not_duplicate_preparation_or_reuse_another_race ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test full_short_and_no_confirmation_match_separate_jobs ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test no_silent_fallback_for_invalid_or_inapplicable_models ... ok
+test timer_model_keeps_the_sixth_purchase_and_reuses_the_original_scores ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test identical_lists_still_respect_the_metadata_limit ... ok
+test shared_checks_preserve_every_local_decision_and_grant ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+census
+test equipment::coverage::owned_and_purchase_decisions_for_every_row ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 58 filtered out

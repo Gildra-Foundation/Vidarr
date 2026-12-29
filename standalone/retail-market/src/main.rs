@@ -2,7 +2,7 @@
 //! only when complete.json exists. Partial results aid failure diagnosis.
 use retail_formulas::{
     fury::{
-        plate::{self, Market},
+        plate::{self, Market, Priority},
         profile::StaticProfile,
         rotation::hybrid::{Comparison, GearCheck, GearRow, GearScreen, SlayerTiming},
     },
@@ -135,6 +135,7 @@ struct Shared<'a> {
     seed: u64,
     groups: usize,
     precision: Option<Plan>,
+    priority: Priority,
 }
 
 enum Outcome<'a> {
@@ -255,7 +256,13 @@ impl Shared<'_> {
         let (receipt, audit, m) = if self.mode == Mode::Audit {
             traced = self.traced(job, catalog, input.wearer, path)?;
             check_offers(&traced.audit).map_err(Error::other)?;
-            let m = plate::streamed_stat_only(actor, traced.slots, job.budget, workers);
+            let m = plate::streamed_with_priority(
+                actor,
+                traced.slots,
+                job.budget,
+                workers,
+                self.priority,
+            );
             (&traced.receipt, traced.audit, m)
         } else {
             // Share the immutable offers. Prices, purchase IDs and the
@@ -280,7 +287,7 @@ impl Shared<'_> {
             let m = if self.mode == Mode::Control {
                 market.exhaustive_stat_only(actor, workers)
             } else {
-                market.streamed_stat_only(actor, workers)
+                market.streamed_with_priority(actor, workers, self.priority)
             };
             (market.receipt(), market.audit(), m)
         };
@@ -359,6 +366,9 @@ impl Shared<'_> {
             frozen["final_groups"] = json!(plan.final_groups());
             frozen["final_offset"] = json!(5 * plan.initial());
             frozen["direct_width_se"] = json!(plan.width());
+        }
+        if self.priority == Priority::Enrage {
+            frozen["priority_model"] = json!("enrage");
         }
         save(path, "frozen.json", &frozen)?;
         Ok(screen)
@@ -626,7 +636,7 @@ fn main() -> Result<()> {
     let [mode, data, fixtures, profile, workers, resident, seed, groups, out, jobs @ ..] =
         args.as_slice()
     else {
-        return Err(Error::other("audit|plate|control DATA FIXTURES PROFILE WORKERS RESIDENT SEED GROUPS OUT [--exclude-omnium] [--memory-mib N] [--final-groups N] [--also PROFILE]... SNAPSHOT/REALM/COPPER ..."));
+        return Err(Error::other("audit|plate|control DATA FIXTURES PROFILE WORKERS RESIDENT SEED GROUPS OUT [--exclude-omnium] [--memory-mib N] [--final-groups N] [--priority fixed|enrage] [--also PROFILE]... SNAPSHOT/REALM/COPPER ..."));
     };
     let mode = match mode.as_str() {
         "audit" => Mode::Audit,
@@ -649,6 +659,7 @@ fn main() -> Result<()> {
     let mut profiles = vec![profile];
     let mut mib = None;
     let mut final_groups = None;
+    let mut priority = None;
     let mut exclude_omnium = false;
     let mut pending = jobs;
     while pending.first().is_some_and(|s| s.starts_with("--")) {
@@ -662,6 +673,13 @@ fn main() -> Result<()> {
         };
         match flag.as_str() {
             "--also" => profiles.push(value),
+            "--priority" if mode != Mode::Control && priority.is_none() => {
+                priority = Some(match value.as_str() {
+                    "fixed" => Priority::Fixed,
+                    "enrage" => Priority::Enrage,
+                    _ => return Err(Error::other("expected fixed or enrage priority")),
+                })
+            }
             "--final-groups" if mode == Mode::Plate && final_groups.is_none() => {
                 final_groups = Some(number::<usize>(value)?)
             }
@@ -746,6 +764,7 @@ fn main() -> Result<()> {
         mode,
         grouped: mode == Mode::Plate && jobs.len() > 1,
         precision,
+        priority: priority.unwrap_or(Priority::Fixed),
         seed,
         groups,
     };
