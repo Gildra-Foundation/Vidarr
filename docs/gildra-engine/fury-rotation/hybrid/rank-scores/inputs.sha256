@@ -1,0 +1,8 @@
+316c5db19899d44f35a9725733f5cee71a3cf0c60e931cfdfa8166a7ca19bdee  ../fury-poc/inputs/MID1.simc
+ec6efee81850c5c01ff9faa707dec78836b08fa873939ea5b2bd5486a41f6f45  ../fury-poc/inputs/MID2.simc
+6dde913ad91f8c012f2e34118023cfebcdca6db2399034ef7b6511dd886c509d  ../../docs/gildra-engine/fury-rotation/hybrid/graph-cases/cases.tsv
+f3126d6de14cf7f7b03aaeca2f6e530447e3b893192995c17a7e79096c012dc1  ../../docs/gildra-engine/fury-rotation/hybrid/rank-paths/cases.tsv
+f57101a2572750c74145ccaf8f172c93c2f242bdc375784aa4cea139630d0337  ../../docs/gildra-engine/fury-rotation/hybrid/path-scores/scores.tsv
+9864f9c875e0a48d4e2ff0231e34bbf514bd072e1a7213c3b990203dcecf1bb1  ../../docs/gildra-engine/fury-rotation/hybrid/path-coverage/audit.py
+797fbd1b233f484c3b4629f0dfdf86b9dfdf385ef60c6fd25ff9e0f148eae5b7  tests/fury_rank_paths.rs
+b11a0da7f9ec02bb385b928e0ff93916d3e87989fb62d77a6bb71cc35c56372d  Cargo.lock

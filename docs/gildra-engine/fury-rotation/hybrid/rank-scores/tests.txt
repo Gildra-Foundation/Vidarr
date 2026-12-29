@@ -1,0 +1,7 @@
+running 2 tests
+test each_new_export_targets_an_exact_missing_rank_on_its_own_list ... ok
+test new_full_allocations_score_on_both_mid_profiles ... prior paths plus Mid1 additional paths = 229 exact branch ranks
+prior paths plus Mid2 additional paths = 229 exact branch ranks
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.71s
