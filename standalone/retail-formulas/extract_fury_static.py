@@ -52,7 +52,7 @@ def checked(path, expected, unpack=False):
 
 def equipped(slot):
     # Reuse the per-slot static inputs bound to the exact original profile.
-    src = (HERE / "examples/support/elkardia.rs").read_text()
+    src = (HERE / "fury/elkardia.rs").read_text()
     [(line, item, stats)] = re.findall(
         rf'\("({slot}=[^"]*?,id=(\d+)[^"]*)",\s*\[([\d, ]+)\]\)', src
     )
