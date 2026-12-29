@@ -225,8 +225,15 @@ impl GearCheck<'_> {
     /// Always keep every finalist and the baseline. Use a larger disjoint
     /// range and replace, never pool, the previous estimates. Call after
     /// persisting ranking(). The optional policy belongs to the caller.
-    pub fn confirm(mut self, groups: usize) -> Result<Self, Failure> {
-        if groups <= self.groups() {
+    pub fn confirm(self, groups: usize) -> Result<Self, Failure> {
+        let workers = self.config.workers;
+        self.confirm_with_workers(groups, workers)
+    }
+
+    /// The second pass may have fewer active requests. Change only the
+    /// allocated workers, retaining the original finalists and stream.
+    pub fn confirm_with_workers(mut self, groups: usize, workers: usize) -> Result<Self, Failure> {
+        if workers == 0 || groups <= self.groups() {
             return Err(Error::Stats.into());
         }
         let seed =
@@ -235,6 +242,7 @@ impl GearCheck<'_> {
         self.config = Comparison {
             groups,
             seed,
+            workers,
             ..self.config
         };
         self.ranking = evaluate(&self.finalists, self.config, self.width, self.pick)?;
@@ -481,6 +489,15 @@ mod tests {
         assert!(tied.unresolved());
         assert!(tied.confirm(cfg.groups).is_err());
         assert!(verify().confirm(u32::MAX as usize).is_err());
+        let next = 2 * cfg.groups;
+        assert!(verify().confirm_with_workers(next, 0).is_err());
+        let reference = verify().confirm(next).unwrap();
+        for workers in [1, 2, 4] {
+            let other = verify().confirm_with_workers(next, workers).unwrap();
+            assert_eq!(other.config.workers, workers);
+            assert_eq!(other.seed(), reference.seed());
+            assert_eq!(other.ranking(), reference.ranking());
+        }
         assert!(equipped
             .screen_gear(&options, 1, gear)
             .unwrap()

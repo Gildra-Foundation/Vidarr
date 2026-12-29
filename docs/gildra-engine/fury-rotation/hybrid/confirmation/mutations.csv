@@ -1,0 +1,12 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,4,
+retain_workers,fury/rotation/hybrid/gear.rs,"workers,
+            ..self.config","workers: self.config.workers,
+            ..self.config",101,killed,4,fury::rotation::hybrid::gear::tests::keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors
+fallback,fury/rotation/hybrid/gear.rs,"workers,
+            ..self.config","workers: 1,
+            ..self.config",101,killed,4,fury::rotation::hybrid::gear::tests::keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors
+invalid_fallback,fury/rotation/hybrid/gear.rs,if workers == 0 || groups <= self.groups(),let workers=workers.max(1); if groups <= self.groups(),101,killed,4,fury::rotation::hybrid::gear::tests::keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors
+repeat_seed,fury/rotation/hybrid/gear.rs,"Stream::following_seed(self.origin, self.reserved, groups)","Stream::following_seed(self.origin, self.reserved, groups).map(|_| self.origin)",101,killed,4,fury::rotation::hybrid::gear::tests::both_branches_keep_market_indices_and_match_exhaustive_checks
+same_count,fury/rotation/hybrid/gear.rs,groups <= self.groups(),groups < self.groups(),101,killed,4,fury::rotation::hybrid::gear::tests::keep_all_five_purchases_even_when_equipped_wins_and_report_resolution_errors
+restored,,,,0,clean,4,
