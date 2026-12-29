@@ -1,0 +1,24 @@
+close 12 direct_gap_pct=-0.103151 se_pp=0.000223
+plate 0+1+2+3+4+5+6+7+8+9+10+11+12+13 workers=8 resident=2 n=1 wall=15.464666 [15.464666,15.464666] cpu=71.114378 peak_MiB=152.887
+plate 5 workers=1 resident=1 n=3 wall=3.703426 [3.541349,3.719951] cpu=3.702425 peak_MiB=65.340
+plate 5 workers=4 resident=1 n=3 wall=1.609561 [1.585772,1.738139] cpu=4.494832 peak_MiB=65.355
+plate 5 workers=8 resident=1 n=3 wall=1.497621 [1.455536,1.763494] cpu=5.681318 peak_MiB=65.324
+plate 5+13+4+10 workers=8 resident=1 n=3 wall=5.086748 [4.394768,5.595805] cpu=20.966813 peak_MiB=78.793
+plate 5+13+4+10 workers=8 resident=2 n=3 wall=4.762048 [4.401700,5.289939] cpu=21.003686 peak_MiB=90.594
+plate 5+13+4+10 workers=8 resident=4 n=3 wall=4.570248 [3.815522,4.954720] cpu=20.996092 peak_MiB=109.129
+plate 4 workers=8 resident=1 n=1 wall=1.176738 [1.176738,1.176738] cpu=5.442570 peak_MiB=64.625
+control 4 workers=8 resident=1 n=1 wall=24.901437 [24.901437,24.901437] cpu=133.479084 peak_MiB=70.191
+plate 8 workers=8 resident=1 n=1 wall=1.301229 [1.301229,1.301229] cpu=5.432739 peak_MiB=63.891
+control 8 workers=8 resident=1 n=1 wall=3.697337 [3.697337,3.697337] cpu=16.065142 peak_MiB=63.648
+plate 10 workers=8 resident=1 n=1 wall=1.539129 [1.539129,1.539129] cpu=5.424207 peak_MiB=65.770
+control 10 workers=8 resident=1 n=1 wall=8.767232 [8.767232,8.767232] cpu=44.099092 peak_MiB=67.891
+plate 12 workers=8 resident=1 n=1 wall=1.611146 [1.611146,1.611146] cpu=5.612106 peak_MiB=68.570
+control 12 workers=8 resident=1 n=1 wall=69.163351 [69.163351,69.163351] cpu=364.477520 peak_MiB=82.309
+plate 9 workers=8 resident=1 n=1 wall=1.199676 [1.199676,1.199676] cpu=5.387165 peak_MiB=65.820
+control 9 workers=8 resident=1 n=1 wall=83.266114 [83.266114,83.266114] cpu=456.159386 peak_MiB=75.980
+4 count=158 winner=86 prediction=1 contenders=1 gap_to_second_pp=0.273202 gap_to_best_outside_pp=1.101207 speedup=21.161
+8 count=19 winner=0 prediction=equipped contenders=1 gap_to_second_pp=1.392297 gap_to_best_outside_pp=4.748361 speedup=2.841
+10 count=52 winner=2 prediction=1 contenders=1 gap_to_second_pp=0.175799 gap_to_best_outside_pp=3.780579 speedup=5.696
+12 count=429 winner=251 prediction=1 contenders=2 gap_to_second_pp=0.110690 gap_to_best_outside_pp=1.531158 speedup=42.928
+9 count=543 winner=83 prediction=2 contenders=1 gap_to_second_pp=0.454368 gap_to_best_outside_pp=1.906380 speedup=69.407
+purchases=25 absolute_gap_mean_pp=0.037562 max_pp=0.070372
