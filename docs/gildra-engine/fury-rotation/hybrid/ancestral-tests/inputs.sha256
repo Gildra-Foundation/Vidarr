@@ -1,0 +1,17 @@
+abc1e6bbc260c164dafd2b42d4635d068872712e657b4185ec548fa1cdf7080c  Cargo.lock
+b11a0da7f9ec02bb385b928e0ff93916d3e87989fb62d77a6bb71cc35c56372d  ../retail-formulas/Cargo.lock
+f608e1b4450d48510c89683f3c7a481bfc54468d453d9435831231b01029928e  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-tests/tests.csv
+8bab3050096cec6f4bf2d8c706e1a3f9a3a50853c136362930d1072900be85b6  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-tests/verify.py
+295b0b29c83e6336b784ac72ff8d588ece42c02140d223cc53a172abf5381d58  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-tests/summary.txt
+8702e358c9f8de55b926378e6f2e95bba882ce8db01f443617baea6c179b4a3a  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-tests/replay.txt
+54105862f4c839d49b3a94780a89ee1d1b7e65f57e48a7be22612691fe18c234  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-tests/replay.py
+316658342a372b6623c7897103495f20da03a1108980a06a5022eb23bc61453e  ../../docs/gildra-engine/fury-rotation/hybrid/confirmation-tests/extract.py
+6b4f75a232255fac6647f8be8de1916c1466167fe796d419ca67b2958683e964  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-clock/mutations.csv
+e409b4b21bc4ae2d3b35e3bc9f88fe19160473c69f6f45db25af022a6da41bf7  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-market-cutoffs/mutations.csv
+8b8f39c3f8383874d394229a5d0b82382d71254d32eee31afc13d6fd29097abe  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-market/mutations.csv
+cfdfae9a0c7f54558ddcfc9081783a4d49febca9cca2d3c24124afa4f55bfd5c  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-order/mutations.csv
+4dea3945c1e190151acf7651eff0908c9319658695d74a31a24b429f9c651077  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-priority/mutations.csv
+3bdbb602313695765ac7626536dc315265a216ee9ed015ee3c9fe3f32c390701  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-stats/mutations.csv
+a6df8efb697a80ec6cb37e295c20a541378b4f51937e8096a5a428d0f7122a66  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-tables/mutations.csv
+a18f1d3b392af4e973edd4db4361ed24851e28c1105713ff84cb2997d03dd393  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-sources/checks.txt
+3ce42da427457ff3c12a44193c660d6d94cc55ebe434ebc60f09fd95af420115  ../../docs/gildra-engine/fury-rotation/hybrid/ancestral-ties/checks.txt

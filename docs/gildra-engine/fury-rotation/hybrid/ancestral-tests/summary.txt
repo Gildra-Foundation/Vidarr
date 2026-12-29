@@ -1,0 +1,28 @@
+58816b0c ancestral-stats 11 d1da67fa771f5aef2b68094be10404c3c80c06ad459de3fe26d3c14bfea4a8dd
+d2f720e6 ancestral-tables 9 95b8ef2058c42fa8870db8c956e124f2e12c54092f5d20a9679bfbdb53f37492
+08598a22 ancestral-priority 32 010511b0e6b94f2786b5dd9a64f7f969e7aa1d147ab601d27be5bbae3b320e8b
+b4f51672 ancestral-clock 9 171b014798070299398c9c4f5f79317b5fb0f7d3ea6b74039b29953d8396def8
+5d330471 ancestral-market 51 e50043f4657219aa19328803bb49785fe74a4592d0e717d4e557adafe172189b
+cae53954 ancestral-queue 57 4b03af7bf8ec26b3fd947f9e9748b04bdb1563f1ed21310a2387f96d244f399a
+17df0442 ancestral-market-cutoffs 29 47ed1afba86ea1bf052edcb719ba5baa9492e51fbc62b3a238e066d1123c1e7b
+a7f14623 ancestral-control 33 72417f57034bd240c0ad5b752292c055772c089699d79cacb32f6c5b09fa88de
+6f38131b ancestral-ties 9 0af38a8973a3329441efb9604f8878f667fec91a8926f73a80b197cc62415f6d
+b0d392f1 ancestral-groups 22 061bc123b1fb5aa16f5c4d569e6e6c80c44c517b75ed733b0414dba3c2c56bc8
+0194a21c ancestral-order 8 b7bd98855704649c56f5f484624a054e0bcbad107663f030448f3877e2e9a450
+ee14f468 ancestral-resolution 17 fbb793a18bd68f462237c9b0d7e8623d7297012d0579c694ec9ba363ef63386a
+489bf22f ancestral-market-order 28 c48e0d8e2cb602d90aaa7c3eabf448454a3fe33516bb06b43cc1ae852d2bc055
+6c81c25c ancestral-double 50 6e062ac86197f71c99615d50b82fab9614fb68012173e50f2e3d69d0b29a6f9d
+8af040bd ancestral-helmet 24 6dbafc4db3e8d2bbcd159b6ded8f688327d320319545c30cd2aff8ceffc06980
+verified entries 389
+unchanged forecasts 32
+rust stats 8
+rust tables 7
+rust priority 13
+rust clock 9
+rust market 13
+rust order 6
+killed 56
+independent market enumerator 4
+source checks sources 12
+source checks ties 8
+{'formulas': 803, 'testall': 88, 'ignored': 2} total 893
