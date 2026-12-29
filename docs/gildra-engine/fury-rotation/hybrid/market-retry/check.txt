@@ -1,0 +1,28 @@
+pinned n 42 wall 100.297 CPU 199.330 peak_MiB 117.293
+pinned-control n 3 wall 31.056 CPU 122.132 peak_MiB 64.746
+plate same_summaries 42 same_top 42
+Elkardia rows 90 changed 0 max_DPS 0.00000000 max_pp 0.00000000
+MID1 rows 84 changed 0 max_DPS 0.00000000 max_pp 0.00000000
+MID2 rows 84 changed 59 max_DPS 2.50322483 max_pp 0.00203319
+control same_summaries 3 same_top 3
+Elkardia rows 19 changed 0 max_DPS 0.00000000 max_pp 0.00000000
+MID1 rows 30 changed 0 max_DPS 0.00000000 max_pp 0.00000000
+MID2 rows 30 changed 7 max_DPS 1.74657240 max_pp 0.00136221
+realm 1151 Elkardia winner 0 prediction 0 best_in_five 1
+realm 1151 MID1 winner 0 prediction 0 best_in_five 1
+realm 1151 MID2 winner 0 prediction 0 best_in_five 1
+purchases 15 mae_pp 0.057822 max_pp 0.091736
+equipped n 42 wall 156.752 CPU 416.220 peak_MiB 130.422
+equipped-control n 3 wall 21.161 CPU 83.322 peak_MiB 73.902
+plate same_summaries 42 same_top 42
+Elkardia rows 120 changed 0 max_DPS 0.00000000 max_pp 0.00000000
+MID1 rows 108 changed 7 max_DPS 0.01333417 max_pp 0.00002173
+MID2 rows 102 changed 13 max_DPS 1.00700202 max_pp 0.00102028
+control same_summaries 3 same_top 3
+Elkardia rows 12 changed 0 max_DPS 0.00000000 max_pp 0.00000000
+MID1 rows 21 changed 0 max_DPS 0.00000000 max_pp 0.00000000
+MID2 rows 21 changed 0 max_DPS 0.00000000 max_pp 0.00000000
+realm 1151 Elkardia winner 0 prediction 0 best_in_five 1
+realm 1151 MID1 winner 8 prediction 8 best_in_five 1
+realm 1151 MID2 winner 8 prediction 8 best_in_five 1
+purchases 15 mae_pp 0.030663 max_pp 0.084471
