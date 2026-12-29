@@ -24,3 +24,18 @@ export CARGO_PROFILE_TEST_DEBUG=0
 cargo test --locked --offline --lib -- --test-threads=2 fury::charge:: fury::rotation::hybrid::horizon::slayer::dynamic::blood_fury:: |
     grep '^test .* ok$' | LC_ALL=C sort | diff -u "$q/tests.txt" -
 ```
+
+## Проверка чувствительности к ошибкам
+
+[13 независимых изменений](mutations.csv) в вычислении силы атаки, подборе таблиц для рук, фаз, тиков Rend и способностей, границах времени и условиях активации обнаружены четырьмя проверками Blood Fury. Для каждого изменения Rust успешно компилировался. До изменений и после восстановления все четыре теста прошли. На загруженном сервере первый запуск остановился по таймауту начальной сборки. Его результаты отброшены. Повтор с лимитом 600 с на один процесс завершился полностью.
+
+Сборка для мутаций использовала формулы 8ccd5db0 с открытыми входами профилей, до исправления общего расчёта Conductivity. Тесты сравнивают только варианты с одинаковым набором талантов. Для повторения достаточно текущего коммита с этим дополнением, CPython 3.11.2. Хеши исходников в `inputs.sha256` относятся к самой реализации 8ccd5db0. Файлы данной серии закреплены отдельно.
+
+```bash
+set -euo pipefail
+q=../../docs/gildra-engine/fury-rotation/hybrid/blood-fury
+o=$(mktemp -d)
+sha256sum --quiet -c "$q/mutations.sha256"
+CARGO_BUILD_JOBS=1 CARGO_PROFILE_TEST_DEBUG=0 python3 -B "$q/mutations.py" "$o/out.csv" --suite blood_fury
+diff -u "$q/mutations.csv" "$o/out.csv"
+```
