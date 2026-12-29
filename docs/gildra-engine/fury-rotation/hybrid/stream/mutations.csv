@@ -1,0 +1,9 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,3,
+unstable,selection/stream.rs,*k <= tie,*k < tie,101,killed,3,selection::stream::tests::generated_streams_match_a_full_stable_sort
+reverse_key,selection/stream.rs,*k <= tie,*k >= tie,101,killed,3,selection::stream::tests::generated_streams_match_a_full_stable_sort
+signed_zero,selection/stream.rs,prev.priority == priority,prev.priority.to_bits() == priority.to_bits(),101,killed,3,selection::stream::tests::generated_streams_match_a_full_stable_sort
+local_index,selection/stream.rs,let index = offset + i;,let index = i;,101,killed,3,selection::stream::tests::first_invalid_input_has_a_global_index_and_no_later_window_is_read
+accept_inf,selection/stream.rs,!score.is_finite(),score.is_nan(),101,killed,3,selection::stream::tests::first_invalid_input_has_a_global_index_and_no_later_window_is_read
+overread,selection/stream.rs,.take(WINDOW),.take(WINDOW * 2),101,killed,3,"selection::stream::tests::first_invalid_input_has_a_global_index_and_no_later_window_is_read,selection::stream::tests::memory_is_bounded_even_when_later_rows_keep_winning"
+restored,,,,0,clean,3,

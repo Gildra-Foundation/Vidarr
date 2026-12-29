@@ -3,6 +3,7 @@
 //! The objective is maximized. Costs can be supplied as negative values.
 //! There is no combat, sampling, or baseline convention at this layer.
 pub mod pairs;
+pub mod stream;
 
 use crate::markov::parallel;
 use std::num::NonZeroUsize;
