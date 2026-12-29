@@ -1,0 +1,10 @@
+before,after,compile,exit,failed
+left.len() > right.len(),false,0,101,tests::heap_holds_only_affordable_rows_of_the_shorter_slot
+o.price <= budget,o.price < budget,0,101,tests::generated_pairs_agree_with_exhaustive_search_under_reordering
+budget.checked_sub(row.price)?,budget.wrapping_sub(row.price),0,101,tests::generated_pairs_agree_with_exhaustive_search_under_reordering tests::heap_holds_only_affordable_rows_of_the_shorter_slot
+columns[j].price <= available,columns[j].price < available,0,101,tests::exact_budget_boundary_never_wraps_prices_or_stats tests::generated_pairs_agree_with_exhaustive_search_under_reordering tests::heap_holds_only_affordable_rows_of_the_shorter_slot
+"[col.lot, row.lot]","[row.lot, col.lot]",0,101,tests::exact_budget_boundary_never_wraps_prices_or_stats tests::generated_pairs_agree_with_exhaustive_search_under_reordering
+cheapest.min(cart),cheapest.max(cart),0,101,tests::generated_pairs_agree_with_exhaustive_search_under_reordering
+count += 1,count += 2,0,101,tests::exact_budget_boundary_never_wraps_prices_or_stats tests::generated_pairs_agree_with_exhaustive_search_under_reordering
+current != stats,current[0] != stats[0],0,101,tests::generated_pairs_agree_with_exhaustive_search_under_reordering
+u64::from(row.stats[k]) + u64::from(col.stats[k]),u64::from(row.stats[k].wrapping_add(col.stats[k])),0,101,tests::exact_budget_boundary_never_wraps_prices_or_stats

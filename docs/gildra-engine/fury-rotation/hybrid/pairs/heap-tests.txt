@@ -1,0 +1,5 @@
+running 3 tests
+test tests::exact_budget_boundary_never_wraps_prices_or_stats ... ok
+test tests::generated_pairs_agree_with_exhaustive_search_under_reordering ... ok
+test tests::heap_holds_only_affordable_rows_of_the_shorter_slot ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s

@@ -30,15 +30,18 @@ pub struct Group<const N: usize> {
     pub count: u128,
 }
 
-/// Stream affordable groups in lexicographic stat order. Adding a fixed
-/// row to sorted columns preserves their order, even after skipping costly
-/// columns. Merge with one cursor per row and retain only the current group.
-/// No storage grows with the number of unique pairs or their multiplicity.
-pub fn disjoint<'a, const N: usize>(
+type Cursor<const N: usize> = Reverse<([u64; N], Cart, usize, usize)>;
+
+/// The heap starts with one cursor per affordable row of the shorter
+/// input. During the merge each cursor is only replaced or removed.
+fn streams<'a, const N: usize>(
     left: &'a [Offer<N>],
     right: &'a [Offer<N>],
     budget: u64,
-) -> impl Iterator<Item = Group<N>> + 'a {
+) -> (
+    BinaryHeap<Cursor<N>>,
+    impl Fn(usize, usize) -> Option<Cursor<N>> + 'a,
+) {
     let flipped = left.len() > right.len();
     let (rows, cols) = if flipped {
         (right, left)
@@ -64,7 +67,20 @@ pub fn disjoint<'a, const N: usize>(
         };
         Some(Reverse((stats, cart, i, j)))
     };
-    let mut heap: BinaryHeap<_> = (0..rows.len()).filter_map(|i| cursor(i, 0)).collect();
+    let heap = (0..rows.len()).filter_map(|i| cursor(i, 0)).collect();
+    (heap, cursor)
+}
+
+/// Stream affordable groups in lexicographic stat order. Adding a fixed
+/// row to sorted columns preserves their order, even after skipping costly
+/// columns. Merge with one cursor per row and retain only the current group.
+/// No storage grows with the number of unique pairs or their multiplicity.
+pub fn disjoint<'a, const N: usize>(
+    left: &'a [Offer<N>],
+    right: &'a [Offer<N>],
+    budget: u64,
+) -> impl Iterator<Item = Group<N>> + 'a {
+    let (mut heap, cursor) = streams(left, right, budget);
     iter::from_fn(move || {
         let &Reverse((stats, mut cheapest, ..)) = heap.peek()?;
         let mut count = 0;
@@ -93,6 +109,21 @@ pub fn disjoint<'a, const N: usize>(
 mod tests {
     use super::*;
     use std::collections::BTreeMap;
+
+    #[test]
+    fn heap_holds_only_affordable_rows_of_the_shorter_slot() {
+        let lot = |id, price| Offer {
+            lot: id,
+            price,
+            stats: [id as u32],
+        };
+        let short = [lot(1, 1), lot(2, 2), lot(3, 3)];
+        let long: Vec<_> = (4..4100).map(|id| lot(id, 1)).collect();
+        for (budget, expected) in [(0, 0), (1, 0), (2, 1), (3, 2), (4, 3)] {
+            assert_eq!(streams(&short, &long, budget).0.len(), expected);
+            assert_eq!(streams(&long, &short, budget).0.len(), expected);
+        }
+    }
 
     #[test]
     fn generated_pairs_agree_with_exhaustive_search_under_reordering() {

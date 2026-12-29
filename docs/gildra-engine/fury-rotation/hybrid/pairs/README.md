@@ -53,21 +53,36 @@ for realm, folder, seed in (("1403", "", "56113"), ("3676", "us-3676", "57113"))
 PY
 ```
 
-[Из 9 скомпилированных мутаций](mutations.csv) 8 обнаружены. Замена `left.len() > right.len()` на `false` оставляет тот же порядок сумм и выбор лотов, но всегда строит кучу по первому списку. На асимметричных входах это может увеличить затраты памяти и времени. Сравнение значений не обнаруживает эту потерю оптимизации.
+## Проверка размера кучи
+
+[Первая серия на dc198fd4](mutations.csv) обнаружила 8 из 9 скомпилированных мутаций. Замена `left.len() > right.len()` на `false` сохраняла суммы и выбор лотов, но всегда строила кучу по первому списку.
+
+Теперь проверяем фактическое число элементов в начальной куче. Готовим 3 лота с ценами 1, 2 и 3 и ещё 4 096 лотов с ценой 1 в другом слоте. При бюджетах от 0 до 4 ожидаем соответственно 0, 0, 1, 2 и 3 элемента в обоих порядках входных списков. При бюджете 2 мутация в обратном порядке создаёт 4 096 элементов вместо одного. При дальнейшем обходе каждый элемент кучи только заменяется или удаляется. Тест контролирует число элементов, измерения RSS выше относятся к первой версии.
+
+[Чистая сборка](heap-tests.txt) прошла 3 теста. [Повторная серия](after.csv) обнаружила все 9 мутаций. Команды из `standalone/retail-formulas` на том же Rust 1.100.1.
 
 ```sh
-python3 -B - "$d/pairs/mutations.csv" <<'PY'
+d=../../docs/gildra-engine/fury-rotation/hybrid
+tmp=$(mktemp -d)
+rustc --edition 2021 --test selection/pairs.rs -o "$tmp/pairs"
+"$tmp/pairs" --test-threads=1
+python3 -B - "$d/pairs/mutations.csv" "$d/pairs/after.csv" <<'PY'
 import csv, subprocess, sys, tempfile
 from pathlib import Path
 src = Path("selection/pairs.rs").read_text()
+before, after = [list(csv.DictReader(open(path))) for path in sys.argv[1:]]
+def changes(rows):
+    return [(row["before"], row["after"]) for row in rows]
+assert len(before) == 9 and changes(before) == changes(after)
 with tempfile.TemporaryDirectory() as work:
-    for row in csv.DictReader(open(sys.argv[1])):
+    for row in after:
         old, new = row["before"], row["after"]
         assert src.count(old) == 1
         Path(work, "test.rs").write_text(src.replace(old, new))
         subprocess.run(["rustc", "--edition=2021", "--test", "test.rs"], cwd=work, check=True)
         p = subprocess.run(["./test", "--test-threads=1"], cwd=work, stdout=subprocess.PIPE, text=True, timeout=30)
         failed = [l.split()[1] for l in p.stdout.splitlines() if l.startswith("test tests::") and l.endswith(" FAILED")]
+        assert p.returncode == 101 and failed
         assert (p.returncode, " ".join(failed)) == (int(row["exit"]), row["failed"])
         print(old, p.returncode, *failed)
 PY
