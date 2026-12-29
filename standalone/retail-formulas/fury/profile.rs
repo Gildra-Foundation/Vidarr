@@ -48,6 +48,9 @@ pub struct StaticProfile {
 
 struct Gear {
     rows: [&'static str; 16],
+    // Only contributions representable in a six-column market can be
+    // replaced there. Other slots remain in the full equipped totals.
+    allocations: [Option<[u32; 6]>; 16],
     stats: [ItemStats; 1],
     full_plate: bool,
     weapons: [&'static Weapon; 2],
@@ -58,19 +61,22 @@ impl Gear {
         if control == Control::Elkardia {
             // The original actor and the stock export use different slot orders.
             let mut rows = [""; 16];
-            for (row, _) in elkardia::SLOTS {
+            let mut allocations = [None; 16];
+            for (row, stats) in elkardia::SLOTS {
                 let (slot, encoded) = row.split_once('=').ok_or(Error::Entry)?;
                 let i = SLOT_NAMES
                     .iter()
                     .position(|&s| s == slot)
                     .ok_or(Error::Entry)?;
                 rows[i] = encoded;
+                allocations[i] = Some(stats.map(u32::from));
             }
             if rows.contains(&"") {
                 return Err(Error::Entry);
             }
             return Ok(Self {
                 rows,
+                allocations,
                 stats: elkardia::GEAR,
                 full_plate: true,
                 weapons: [&elkardia::MAIN, &elkardia::OFF],
@@ -85,6 +91,13 @@ impl Gear {
         let weapon = |i: usize| stock.items[i].weapon.as_ref().ok_or(Error::Entry);
         Ok(Self {
             rows: std::array::from_fn(|i| stock.items[i].encoded),
+            allocations: std::array::from_fn(|i| {
+                let v = &stock.items[i].stats;
+                let stats = [0, 36, 27, 28, 29, 30].map(|column| v[column]);
+                // A replaced item's bonus armor cannot be merged into base
+                // armor. Reject such a replacement until offers carry both.
+                (v[37] == 0 && stats.iter().all(|&x| x >= 0)).then(|| stats.map(|x| x as u32))
+            }),
             stats: [ItemStats {
                 strength: totals[0].into(),
                 armor: totals[36].into(),
@@ -113,6 +126,26 @@ impl Control {
             Self::Mid1 => "MID1_Warrior_Fury",
             Self::Mid2 => "MID2_Warrior_Fury",
         }
+    }
+
+    /// Dispatch to the pinned control only. The caller must still check
+    /// the complete profile, including every equipped variant, with load_static.
+    pub fn identify(source: &str) -> Option<Self> {
+        let mut names = source.lines().filter_map(|line| {
+            let (field, value) = line.split('#').next()?.split_once('=')?;
+            (field.trim() == "warrior").then(|| value.trim())
+        });
+        let name = names.next()?;
+        if names.next().is_some() {
+            return None;
+        }
+        let name = name
+            .strip_prefix('"')
+            .and_then(|v| v.strip_suffix('"'))
+            .unwrap_or(name);
+        [Self::Elkardia, Self::Mid1, Self::Mid2]
+            .into_iter()
+            .find(|c| c.name() == name)
     }
 
     /// Talent legality is independent of the combination of mechanics
@@ -238,6 +271,11 @@ impl Control {
 }
 
 impl StaticProfile {
+    /// Resolve named slots in the same order used for profile validation.
+    pub(super) fn plain_slot(&self, name: &str) -> Option<[u32; 6]> {
+        self.gear.allocations[SLOT_NAMES.iter().position(|&s| s == name)?]
+    }
+
     pub fn spent(&self) -> tree::Points {
         self.spent
     }

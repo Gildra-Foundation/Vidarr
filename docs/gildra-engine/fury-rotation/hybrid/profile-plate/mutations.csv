@@ -1,0 +1,24 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,6,
+accept_duplicate,fury/profile.rs,if names.next().is_some(),if false,101,killed,6,fury::plate::tests::exact_dispatch_still_requires_full_validation
+accept_prefix,fury/profile.rs,c.name() == name,name.starts_with(c.name()),101,killed,6,fury::plate::tests::exact_dispatch_still_requires_full_validation
+misroute_mid2,fury/profile.rs,"Self::Mid1, Self::Mid2","Self::Mid1, Self::Mid1",101,killed,6,"fury::plate::tests::exact_dispatch_still_requires_full_validation,fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items"
+bonus_as_ordinary,fury/profile.rs,v[37] == 0,true,101,killed,6,fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items
+swap_crit_haste,fury/profile.rs,"36, 27, 28, 29","36, 28, 27, 29",101,killed,6,fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items
+ignore_runes,fury/plate.rs,!actor.excluded_omnium().is_empty(),false,101,killed,6,fury::plate::tests::rejects_invalid_lots_even_outside_budget_and_unsupported_runes
+swap_equipped,fury/plate.rs,"[""head"", ""chest""]","[""chest"", ""head""]",101,killed,6,"fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot,fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items"
+subtract_back,fury/plate.rs,"[""head"", ""chest""]","[""head"", ""back""]",101,killed,6,"fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot,fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items"
+keep_strength,fury/plate.rs,fixed.strength -=,fixed.strength +=,101,killed,6,"fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot,fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items"
+keep_armor,fury/plate.rs,fixed.armor -=,fixed.armor +=,101,killed,6,"fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot,fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items"
+skip_crit,fury/plate.rs,zip(&stats[2..]),zip(&stats[3..]),101,killed,6,"fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot,fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items"
+forget_bonus,fury/plate.rs,bonus_armor: fixed.bonus_armor,bonus_armor: 0.,101,killed,6,fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items
+swap_ratings,fury/plate.rs,stats[i + 2],stats[5 - i],101,killed,6,"fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot,fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items"
+duplicate_slot,fury/plate.rs,!seen.insert(offer.lot),"!seen.insert((offer.lot,name))",101,killed,6,fury::plate::tests::rejects_invalid_lots_even_outside_budget_and_unsupported_runes
+wrong_global_id,fury/plate.rs,group.cheapest < *cart,group.cheapest <= *cart,101,killed,6,"fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items,fury::plate::tests::generated_shortlists_agree_with_full_sort_and_price_ids,fury::plate::tests::paired_rounds_keep_the_frozen_reference_and_equipped"
+drop_full_count,fury/plate.rs,"feasible += n;
+            row","feasible += 1;
+            row",101,killed,6,fury::plate::tests::generated_shortlists_agree_with_full_sort_and_price_ids
+drop_short_count,fury/plate.rs,"feasible += n;
+        unique","feasible += 1;
+        unique",101,killed,6,fury::plate::tests::generated_shortlists_agree_with_full_sort_and_price_ids
+restored,,,,0,clean,6,

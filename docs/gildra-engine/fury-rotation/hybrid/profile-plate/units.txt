@@ -1,0 +1,12 @@
+running 9 tests
+test fury::plate::tests::each_replacement_subtracts_only_its_equipped_slot ... ok
+test fury::plate::tests::exact_dispatch_still_requires_full_validation ... ok
+test fury::plate::tests::generated_carts_match_fresh_sums_of_all_sixteen_items ... ok
+test fury::plate::tests::generated_shortlists_agree_with_full_sort_and_price_ids ... ok
+test fury::plate::tests::paired_rounds_keep_the_frozen_reference_and_equipped ... ok
+test fury::plate::tests::rejects_invalid_lots_even_outside_budget_and_unsupported_runes ... ok
+test fury::profile::tests::every_required_field_is_checked_even_on_a_named_character ... ok
+test fury::profile::tests::preserve_ranks_hands_and_exclusions ... ok
+test fury::profile::tests::report_independent_blockers_in_one_pass ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 482 filtered out; finished in 6.22s

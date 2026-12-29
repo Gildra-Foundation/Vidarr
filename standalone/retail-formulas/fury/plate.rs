@@ -1,11 +1,9 @@
-//! Head and chest for the checked Elkardia profile. Only independent plate
+//! Head and chest for a checked Fury profile. Only independent plate
 //! offers with no effects, set activations or uniqueness constraints qualify.
 //! Stock, eligibility and realm identity must be checked by the importer.
 use super::{
     analytical::Failure,
-    elkardia,
     equipped::ItemStats,
-    priority::Branch,
     profile::StaticProfile,
     rotation::hybrid::{Candidate, Equipment, GearScreen},
 };
@@ -19,7 +17,7 @@ use std::collections::BTreeSet;
 /// are strength, armor, crit, haste, mastery and versatility.
 pub type Slots = [Vec<Offer<6>>; 2];
 type Row = (Cart, [ItemStats; 1]);
-const EQUIPPED: [usize; 2] = [0, 3];
+const EQUIPPED: [&str; 2] = ["head", "chest"];
 
 #[derive(Debug, PartialEq)]
 pub enum Error {
@@ -28,20 +26,33 @@ pub enum Error {
     Selection(selection::Error<Failure>),
 }
 
-// Every public constructor uses the same pinned slot check as the actor.
-// Lot zero and price zero are reserved for the equipped items.
-fn prepare(actor: &StaticProfile, slots: &mut Slots, workers: usize) -> Result<(), Error> {
-    if actor.candidate().build.level() != elkardia::LEVEL
-        || actor.branch() != Branch::Thane
-        || !actor.excluded_omnium().is_empty()
-    {
+fn reject_omnium(actor: &StaticProfile) -> Result<(), Error> {
+    if !actor.excluded_omnium().is_empty() {
         return Err(Error::UnsupportedProfile);
     }
+    Ok(())
+}
+
+// Keep the unchanged slots, including bonus armor, exactly as imported.
+// Both current slots and both replacements must be plate so that changing
+// either piece preserves the actor's armor specialization.
+fn prepare(actor: &StaticProfile, slots: &mut Slots, workers: usize) -> Result<ItemStats, Error> {
+    let candidate = actor.candidate();
+    if !candidate.full_plate {
+        return Err(Error::UnsupportedProfile);
+    }
+    let mut fixed = candidate.items[0];
     if workers == 0 {
         return Err(Error::Selection(selection::Error::ZeroWorkers));
     }
     let mut seen = BTreeSet::new();
-    for (offers, i) in slots.iter_mut().zip(EQUIPPED) {
+    for (offers, name) in slots.iter_mut().zip(EQUIPPED) {
+        let stats = actor.plain_slot(name).ok_or(Error::UnsupportedProfile)?;
+        fixed.strength -= f64::from(stats[0]);
+        fixed.armor -= f64::from(stats[1]);
+        for (rating, &value) in fixed.ratings.iter_mut().zip(&stats[2..]) {
+            *rating -= f64::from(value);
+        }
         for offer in offers.iter() {
             if offer.lot == 0 || offer.price == 0 || !seen.insert(offer.lot) {
                 return Err(Error::InvalidLot(offer.lot));
@@ -50,33 +61,28 @@ fn prepare(actor: &StaticProfile, slots: &mut Slots, workers: usize) -> Result<(
         offers.push(Offer {
             lot: 0,
             price: 0,
-            stats: elkardia::SLOTS[i].1.map(u32::from),
+            stats,
         });
     }
-    Ok(())
+    Ok(fixed)
 }
 
-fn variants(slots: &Slots, budget: u64) -> impl Iterator<Item = (u128, Row)> + '_ {
-    let mut fixed = [0u32; 6];
-    for (i, (_, row)) in elkardia::SLOTS.iter().enumerate() {
-        if !EQUIPPED.contains(&i) {
-            for (dst, src) in fixed.iter_mut().zip(row) {
-                *dst += u32::from(*src);
-            }
-        }
-    }
+fn variants(
+    slots: &Slots,
+    budget: u64,
+    fixed: ItemStats,
+) -> impl Iterator<Item = (u128, Row)> + '_ {
     pairs::disjoint(&slots[0], &slots[1], budget).map(move |group| {
-        let [strength, armor, c, h, m, v] =
-            std::array::from_fn(|i| group.stats[i] as f64 + f64::from(fixed[i]));
+        let stats = group.stats;
         (
             group.count,
             (
                 group.cheapest,
                 [ItemStats {
-                    strength,
-                    armor,
-                    bonus_armor: 0.,
-                    ratings: [c, h, m, v],
+                    strength: fixed.strength + stats[0] as f64,
+                    armor: fixed.armor + stats[1] as f64,
+                    bonus_armor: fixed.bonus_armor,
+                    ratings: std::array::from_fn(|i| fixed.ratings[i] + stats[i + 2] as f64),
                 }],
             ),
         )
@@ -86,13 +92,25 @@ fn variants(slots: &Slots, budget: u64) -> impl Iterator<Item = (u128, Row)> + '
 /// For diagnostics only. Materializes every distinct affordable stat vector.
 pub fn exhaustive(
     actor: &StaticProfile,
+    slots: Slots,
+    budget: u64,
+    workers: usize,
+) -> Result<Market<'_>, Error> {
+    reject_omnium(actor)?;
+    exhaustive_stat_only(actor, slots, budget, workers)
+}
+
+/// Same as [`exhaustive`] with explicit consent to omit the runes
+/// listed in [`StaticProfile::excluded_omnium`]. Report those exclusions.
+pub fn exhaustive_stat_only(
+    actor: &StaticProfile,
     mut slots: Slots,
     budget: u64,
     workers: usize,
 ) -> Result<Market<'_>, Error> {
-    prepare(actor, &mut slots, workers)?;
+    let fixed = prepare(actor, &mut slots, workers)?;
     let mut feasible = 0;
-    let mut carts = variants(&slots, budget)
+    let mut carts = variants(&slots, budget, fixed)
         .map(|(n, row)| {
             feasible += n;
             row
@@ -160,16 +178,28 @@ impl Market<'_> {
 /// Keep only the best five purchases and the equipped baseline.
 pub fn streamed(
     actor: &StaticProfile,
+    slots: Slots,
+    budget: u64,
+    workers: usize,
+) -> Result<Market<'_>, Error> {
+    reject_omnium(actor)?;
+    streamed_stat_only(actor, slots, budget, workers)
+}
+
+/// Same as [`streamed`] with explicit consent to omit the runes
+/// listed in [`StaticProfile::excluded_omnium`]. Report those exclusions.
+pub fn streamed_stat_only(
+    actor: &StaticProfile,
     mut slots: Slots,
     budget: u64,
     workers: usize,
 ) -> Result<Market<'_>, Error> {
-    prepare(actor, &mut slots, workers)?;
+    let fixed = prepare(actor, &mut slots, workers)?;
     let template = actor.candidate();
     let mut feasible = 0;
     let mut unique = 0;
     let mut equipped = None;
-    let purchases = variants(&slots, budget).filter_map(|(n, row)| {
+    let purchases = variants(&slots, budget, fixed).filter_map(|(n, row)| {
         feasible += n;
         unique += 1;
         if row.0.price == 0 {
@@ -219,6 +249,7 @@ pub fn streamed(
 mod tests {
     use super::*;
     use crate::fury::{
+        elkardia,
         profile::Control,
         rotation::hybrid::{Comparison, SlayerTiming},
     };
@@ -253,6 +284,15 @@ mod tests {
             assert_eq!(
                 run(&other, Slots::default(), 0, 1).err(),
                 Some(Error::UnsupportedProfile)
+            );
+        }
+        for run in [streamed_stat_only, exhaustive_stat_only] {
+            let market = run(&other, Slots::default(), 0, 1).unwrap();
+            assert_eq!(market.unique, 1);
+            assert_eq!(other.excluded_omnium().len(), 2);
+            assert_eq!(
+                run(&other, [vec![good], vec![good]], 0, 1).err(),
+                Some(Error::InvalidLot(1))
             );
         }
     }
@@ -367,6 +407,163 @@ mod tests {
                 .collect();
             ids.sort_unstable();
             assert_eq!(ids, [0, 4, 5, 6, 7, 8]);
+        }
+    }
+
+    #[test]
+    fn exact_dispatch_still_requires_full_validation() {
+        for (name, control) in [
+            ("Fury81", Control::Elkardia),
+            ("MID1_Warrior_Fury", Control::Mid1),
+            ("MID2_Warrior_Fury", Control::Mid2),
+        ] {
+            for field in [
+                format!("warrior={name}"),
+                format!(" warrior = \"{name}\" # warrior=bad"),
+            ] {
+                let source = format!("# warrior=other\r\n{field}\r\n");
+                let selected = Control::identify(&source).unwrap();
+                assert_eq!(selected, control);
+                assert!(selected.load_static(&source).is_err());
+                assert_eq!(Control::identify(&format!("{source}warrior={name}")), None);
+            }
+            for malformed in [
+                format!("warrior={name}1"),
+                format!("other_warrior={name}"),
+                format!("warrior=\"{name}"),
+                format!("warrior={name}\""),
+            ] {
+                assert_eq!(Control::identify(&malformed), None);
+            }
+        }
+        let stale = HERO.replace("id=154029", "id=154030");
+        assert!(Control::identify(&stale)
+            .unwrap()
+            .load_static(&stale)
+            .is_err());
+    }
+
+    #[test]
+    fn generated_carts_match_fresh_sums_of_all_sixteen_items() {
+        use crate::{fury::tree::MID, stock::profile, SLOT_NAMES};
+        use std::{collections::BTreeMap, fmt::Write};
+        let mut seed = 0x9a71_2b6du32;
+        let mut next = || {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            seed >> 8
+        };
+        for (name, race) in [
+            ("MID1_Warrior_Fury", "pandaren"),
+            ("MID2_Warrior_Fury", "dwarf"),
+        ] {
+            let stock = profile(name).unwrap();
+            let mut input =
+                format!("warrior={name}\nlevel=90\nrace={race}\nspec=fury\ntalents={MID}\n");
+            for item in stock.items.iter().rev() {
+                writeln!(input, "{}={}", SLOT_NAMES[item.slot], item.encoded).unwrap();
+            }
+            let actor = Control::identify(&input)
+                .unwrap()
+                .load_static(&input)
+                .unwrap();
+            assert!(actor.plain_slot("legs").is_none()); // carries 27 bonus armor
+            assert!(actor.plain_slot("other").is_none());
+            for trial in 0..48 {
+                let mut lot = 0;
+                let slots: Slots = std::array::from_fn(|_| {
+                    (0..next() % 8)
+                        .map(|_| {
+                            lot += 1;
+                            Offer {
+                                lot,
+                                price: 1 + u64::from(next() % 8),
+                                stats: std::array::from_fn(|_| next() % 310),
+                            }
+                        })
+                        .collect()
+                });
+                let budget = u64::from(next() % 17);
+                let mut feasible = 0;
+                let mut expected = BTreeMap::<[u64; 7], Cart>::new();
+                // Rebuild every affordable loadout from its original stock
+                // rows without consulting profile allocations or stat deltas.
+                for head in std::iter::once(None).chain(slots[0].iter().map(Some)) {
+                    for chest in std::iter::once(None).chain(slots[1].iter().map(Some)) {
+                        let price = [head, chest].into_iter().flatten().map(|o| o.price).sum();
+                        if price > budget {
+                            continue;
+                        }
+                        feasible += 1;
+                        let cart = Cart {
+                            price,
+                            lots: [head, chest].map(|o| o.map_or(0, |v| v.lot)),
+                        };
+                        let mut total = [0; 7];
+                        for item in stock.items {
+                            let replacement = match SLOT_NAMES[item.slot] {
+                                "head" => head,
+                                "chest" => chest,
+                                _ => None,
+                            };
+                            let stats = if let Some(o) = replacement {
+                                let [s, a, c, h, m, v] = o.stats;
+                                [s, a, c, h, m, v, 0].map(u64::from)
+                            } else {
+                                [0, 36, 27, 28, 29, 30, 37]
+                                    .map(|i| u64::try_from(item.stats[i]).unwrap())
+                            };
+                            for (sum, v) in total.iter_mut().zip(stats) {
+                                *sum += v;
+                            }
+                        }
+                        expected
+                            .entry(total)
+                            .and_modify(|v| *v = (*v).min(cart))
+                            .or_insert(cart);
+                    }
+                }
+                let mut rows = expected
+                    .into_iter()
+                    .map(|(stats, cart)| (cart, stats))
+                    .collect::<Vec<_>>();
+                rows.sort_unstable();
+                let full = exhaustive(&actor, slots.clone(), budget, 1).unwrap();
+                let short = streamed(&actor, slots, budget, 1 + trial % 4).unwrap();
+                let scores = Candidate::static_priorities(&full.candidates(), 1).unwrap();
+                let mut ids = (1..scores.len()).collect::<Vec<_>>();
+                ids.sort_by(|&a, &b| scores[b].total_cmp(&scores[a]));
+                ids.truncate(5);
+                assert_eq!(
+                    short
+                        .screen()
+                        .unwrap()
+                        .predictions()
+                        .map(|(i, _)| short.id(i))
+                        .collect::<Vec<_>>(),
+                    ids
+                );
+                for market in [&full, &short] {
+                    assert_eq!((market.feasible, market.unique), (feasible, rows.len()));
+                    for (i, candidate) in market.candidates().into_iter().enumerate() {
+                        let (cart, total) = rows[market.id(i)];
+                        assert_eq!(market.cart(i), cart);
+                        let [item] = candidate.items else { panic!() };
+                        let [c, h, m, v] = item.ratings;
+                        assert_eq!(
+                            [item.strength, item.armor, c, h, m, v, item.bonus_armor],
+                            total.map(|n| n as f64)
+                        );
+                        assert_eq!(candidate.race, race);
+                        assert_eq!(item.bonus_armor, 27.);
+                        for (weapon, index) in candidate.weapons.into_iter().zip([14, 15]) {
+                            assert!(std::ptr::eq(
+                                weapon,
+                                stock.items[index].weapon.as_ref().unwrap()
+                            ));
+                        }
+                    }
+                }
+            }
         }
     }
 }
