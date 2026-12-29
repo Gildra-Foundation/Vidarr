@@ -1,0 +1,6 @@
+test_require_every_test_and_an_actual_failure (test_verify_market.Evidence.test_require_every_test_and_an_actual_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK

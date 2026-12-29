@@ -1,0 +1,26 @@
+running 19 tests
+test catalog::retail_equip::tier_thresholds ... ok
+test catalog::tests::account_for_every_realm_before_modifier_and_level_checks ... ok
+test catalog::tests::binding_and_price_boundary ... ok
+test catalog::tests::eligibility_matches_generated_class_race_and_faction_masks ... ok
+test catalog::tests::wire_slots_and_dual_wield_proficiencies ... ok
+test dbc::tests::modifier_domain_and_uniqueness ... ok
+test dbc::tests::plate_crafted_ratings_weapon_and_effect_descriptors ... ok
+test dbc::tests::unknown_inputs_never_yield_partial_stats ... ok
+test dbc::tests::verifies_exact_length_digest_and_gzip_trailer ... ok
+test intake::tests::every_stat_channel_is_preserved_or_explicitly_checked ... ok
+test intake::tests::never_split_stacks_or_merge_lots_with_the_same_stats ... ok
+test intake::tests::raw_intake ... ok
+test levels::tests::all_dbc_levels_before_slot_restrictions ... ok
+test levels::tests::duplicate_or_unpinned_sources_are_rejected ... ok
+test levels::tests::exact_lookup_and_adjacent_rejection_for_all_pinned_variants ... ok
+test levels::tests::no_variant_fallback_or_reordering ... ok
+test snapshot::tests::generated_late_failures_publish_nothing_and_preserve_bonus_order ... ok
+test snapshot::tests::reject_invalid_manifest_and_size_overrun ... ok
+test snapshot::tests::replay_every_pinned_realm_without_filtering ... ok
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.02s
+running 3 tests
+test invalid_requests_cannot_publish_or_overwrite_a_batch ... ok
+test parallel_and_serial_rankings_match_including_the_independent_refinement ... ok
+test trace_only_mode_and_exhaustive_control_agree_on_the_frozen_screen ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.14s

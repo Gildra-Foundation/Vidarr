@@ -1,0 +1,11 @@
+requests 10 10
+snapshot 13 3
+catalog 10 3
+plate 10 4
+dbc 15 4
+levels 8 4
+market-intake 10 2
+market-cli 9 3
+detected 85
+cold path, 14 requests, 5 exhaustive rankings and 1 close comparison verified
+replayed all raw lots and matched every frozen purchase
