@@ -1,0 +1,13 @@
+Elkardia varied 32 peak_MiB 14.942 15.337
+Elkardia varied 256 peak_MiB 14.942 15.337
+Elkardia tied 32 peak_MiB 14.947 15.341
+Elkardia tied 256 peak_MiB 14.947 15.341
+Mid1 varied 32 peak_MiB 12.721 13.115
+Mid1 varied 256 peak_MiB 12.721 13.115
+Mid1 tied 32 peak_MiB 12.725 13.119
+Mid1 tied 256 peak_MiB 12.725 13.119
+Mid2 varied 32 peak_MiB 12.721 13.115
+Mid2 varied 256 peak_MiB 12.721 13.115
+Mid2 tied 32 peak_MiB 12.725 13.119
+Mid2 tied 256 peak_MiB 12.725 13.119
+peak_bytes 16086288 headroom_bytes 17468144
