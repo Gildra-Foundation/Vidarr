@@ -1,0 +1,14 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,3,
+duplicate,fury/profile.rs,"if fields.insert(key, value).is_some()","if fields.insert(key, value).is_some() && false",101,killed,3,"fury::profile::tests::every_required_field_is_checked_even_on_a_named_character,fury::profile::tests::report_independent_blockers_in_one_pass"
+unknown,fury/profile.rs,issues.extend(fields.keys(),issues.extend(fields.keys().take(0),101,killed,3,fury::profile::tests::report_independent_blockers_in_one_pass
+optional_slot,fury/profile.rs,"check(key, value, true)","check(key, value, false)",101,killed,3,"fury::profile::tests::every_required_field_is_checked_even_on_a_named_character,fury::profile::tests::report_independent_blockers_in_one_pass"
+partial_variant,fury/profile.rs,value != expected,!value.starts_with(expected),101,killed,3,fury::profile::tests::every_required_field_is_checked_even_on_a_named_character
+wrong_hand,fury/profile.rs,"[&elkardia::MAIN, &elkardia::OFF]","[&elkardia::OFF, &elkardia::MAIN]",101,killed,3,fury::profile::tests::preserve_ranks_hands_and_exclusions
+lost_rank,fury/profile.rs,"(t.entry, choice.rank())","(t.entry, 1)",101,killed,3,"fury::profile::tests::every_required_field_is_checked_even_on_a_named_character,fury::profile::tests::preserve_ranks_hands_and_exclusions"
+hide_omnium,fury/profile.rs,"omnium,
+                });","omnium: vec![],
+                });",101,killed,3,fury::profile::tests::preserve_ranks_hands_and_exclusions
+rune_not_checked,fury/profile.rs,"crate::select(72, &entries)?;","let _ = crate::select(72, &entries);",101,killed,3,fury::profile::tests::preserve_ranks_hands_and_exclusions
+optional_role,fury/profile.rs,"check(""role"", ""attack"", false)","check(""role"", ""tank"", false)",101,killed,3,fury::profile::tests::report_independent_blockers_in_one_pass
+restored,,,,0,clean,3,

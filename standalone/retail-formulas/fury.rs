@@ -166,6 +166,7 @@ impl StrikePlan {
 
 pub mod equipped;
 pub mod elkardia;
+pub mod profile;
 mod static_priority;
 pub mod analytical;
 pub mod rage;

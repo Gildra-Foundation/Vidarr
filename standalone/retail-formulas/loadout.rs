@@ -241,19 +241,24 @@ fn parse_profile(
     }
     let mut build = decoder(id, encoded.ok_or(Error::Entry)?)?;
     if let Some(fields) = omnium.filter(|s| !s.is_empty()) {
-        let mut extra = Vec::new();
-        for field in fields.split('/') {
-            let (entry, rank) = field.split_once(':').unwrap_or((field, "1"));
-            let key = entry.parse::<u32>().map_err(|_| Error::Entry)?;
-            if talent(key).ok_or(Error::Entry)?.tree != 6 {
-                return Err(Error::Entry);
-            }
-            extra.push((key, rank.parse::<u8>().map_err(|_| Error::Rank)?));
-        }
+        let extra = omnium_entries(fields)?;
         build.active.extend(crate::select(id, &extra)?);
         build.allocated.extend(extra);
     }
     Ok(build)
+}
+
+pub(crate) fn omnium_entries(fields: &str) -> Result<Vec<(u32, u8)>, Error> {
+    let mut extra = Vec::new();
+    for field in fields.split('/') {
+        let (entry, rank) = field.split_once(':').unwrap_or((field, "1"));
+        let key = entry.parse::<u32>().map_err(|_| Error::Entry)?;
+        if talent(key).ok_or(Error::Entry)?.tree != 6 {
+            return Err(Error::Entry);
+        }
+        extra.push((key, rank.parse::<u8>().map_err(|_| Error::Rank)?));
+    }
+    Ok(extra)
 }
 
 /// Node-level gaps only. Talent interactions and scenario support require separate checks.
