@@ -1,13 +1,13 @@
 //! Two disjoint plate slots with no other effects or uniqueness constraints.
 //! Use only validated offers from extract_fury_static.py, one realm at a time.
-//! static|curve|pick|full MARKET BUDGET_COPPER WORKERS [SEED GROUPS BATCH_SIZE]
+//! static|curve|pick|full|adaptive|confirm MARKET BUDGET_COPPER WORKERS [SEED GROUPS BATCH_SIZE]
 #[path = "support/thane.rs"]
 mod thane;
 
 use retail_formulas::fury::{
     equipped::ItemStats,
     priority::Branch,
-    rotation::hybrid::{Candidate, Comparison, Horizon, SlayerTiming},
+    rotation::hybrid::{Candidate, Comparison, Equipment, GearRow, SlayerTiming},
 };
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -16,7 +16,6 @@ use std::{
 
 const HEADER: &str =
     "slot\tlot\titem\tprice_copper\tquantity\tstrength\tarmor\tcrit\thaste\tmastery\tversatility";
-const N: usize = 5;
 type Stats = [u32; 6];
 
 #[derive(Clone, Copy)]
@@ -122,10 +121,8 @@ fn combinations(slots: &[Vec<Offer>; 2], budget: u64) -> (usize, Vec<(Cart, [Ite
 fn main() -> io::Result<()> {
     let mut args = std::env::args().skip(1);
     let mode = args.next().unwrap();
-    assert!(matches!(
-        mode.as_str(),
-        "static" | "curve" | "pick" | "full"
-    ));
+    let rounds = matches!(mode.as_str(), "adaptive" | "confirm");
+    assert!(rounds || matches!(mode.as_str(), "static" | "curve" | "pick" | "full"));
     let data = std::fs::read_to_string(args.next().unwrap())?;
     let budget = args.next().unwrap().parse().unwrap();
     let workers: usize = args.next().unwrap().parse().unwrap();
@@ -134,51 +131,64 @@ fn main() -> io::Result<()> {
     let (feasible, carts) = combinations(&slots, budget);
     let build = thane::control(&thane::selected(), 0);
     let template = thane::candidate(&build);
-    let inputs = carts
-        .iter()
-        .map(|(_, items)| Candidate { items, ..template })
-        .collect::<Vec<_>>();
+    let inputs = || {
+        carts
+            .iter()
+            .map(|(_, items)| Candidate { items, ..template })
+            .collect::<Vec<_>>()
+    };
     let mut out = io::BufWriter::new(io::stdout().lock());
     writeln!(
         out,
         "market\t{budget}\t{}\t{}\t{feasible}\t{}",
         slots[0].len(),
         slots[1].len(),
-        inputs.len()
+        carts.len()
     )?;
-    writeln!(out,"stage\trank\tindex\thead_lot\tchest_lot\tprice_copper\tpriority\tdps\tse\tgain_pct\tgain_se_pp\tcontender")?;
-    let mut ids: Vec<_> = (0..inputs.len()).collect();
-    if mode != "full" {
-        let scores = Candidate::static_priorities(&inputs, workers).unwrap();
+    let extra = if rounds { "\tseed\tgroups" } else { "" };
+    writeln!(out,"stage\trank\tindex\thead_lot\tchest_lot\tprice_copper\tpriority\tdps\tse\tgain_pct\tgain_se_pp\tcontender{extra}")?;
+    let mut prediction = |rank: usize, id: usize, priority: f64| -> io::Result<()> {
+        let c = carts[id].0;
+        let empty = if rounds { "\t-\t-" } else { "" };
+        writeln!(
+            out,
+            "static\t{rank}\t{id}\t{}\t{}\t{}\t{priority}\t-\t-\t-\t-\t-{empty}",
+            c.head, c.chest, c.price
+        )
+    };
+    if mode == "curve" {
+        assert!(args.next().is_none());
+        let scores = Candidate::static_priorities(&inputs(), workers).unwrap();
+        let mut ids: Vec<_> = (0..scores.len()).collect();
         ids.sort_unstable_by(|&a, &b| scores[b].total_cmp(&scores[a]).then(a.cmp(&b)));
-        // A lower budget only removes a suffix in cart order. Persisting
-        // all priorities lets an offline audit test every such cutoff.
-        if mode != "curve" {
-            ids.truncate(N);
+        for (i, id) in ids.into_iter().enumerate() {
+            prediction(i + 1, id, scores[id])?;
         }
-        for (i, &id) in ids.iter().enumerate() {
-            let cart = carts[id].0;
-            writeln!(
-                out,
-                "static\t{}\t{id}\t{}\t{}\t{}\t{}\t-\t-\t-\t-\t-",
-                i + 1,
-                cart.head,
-                cart.chest,
-                cart.price,
-                scores[id]
-            )?;
+        return out.flush();
+    }
+    let screen = if mode == "full" {
+        None
+    } else {
+        let screen = template
+            .screen_gear(&carts[1..], workers, |(_, items)| {
+                Ok(Equipment {
+                    items,
+                    full_plate: template.full_plate,
+                    weapons: template.weapons,
+                })
+            })
+            .unwrap();
+        for (i, (id, score)) in screen.predictions().enumerate() {
+            prediction(i + 1, id, score)?;
         }
-        // Persist the five predictions before preparing even one rotation.
+        // Persist all predicted purchases before building the first rotation.
         out.flush()?;
-        if mode == "static" || mode == "curve" {
+        if mode == "static" {
             assert!(args.next().is_none());
             return Ok(());
         }
-        if !ids.contains(&0) {
-            ids.push(0);
-        }
-        ids.sort_unstable();
-    }
+        Some(screen)
+    };
     let config = Comparison {
         branch: Branch::Thane,
         timing: SlayerTiming::M70,
@@ -189,29 +199,54 @@ fn main() -> io::Result<()> {
         batch_size: args.next().unwrap().parse().unwrap(),
     };
     assert!(args.next().is_none());
-    let selected = ids.iter().map(|&i| inputs[i]).collect::<Vec<_>>();
-    let rows = config.compare(&selected).unwrap();
-    let gains = rows[1..].iter().map(|s| s.gain).collect::<Vec<_>>();
-    let ranking = Horizon::standings(rows[0].dps, &gains, 1, 2.).unwrap();
-    for (i, r) in ranking.iter().enumerate() {
-        let id = ids[r.index];
-        let cart = carts[id].0;
-        let s = rows[r.index];
-        writeln!(
-            out,
-            "{mode}\t{}\t{id}\t{}\t{}\t{}\t\t{}\t{}\t{}\t{}\t{}",
-            i + 1,
-            cart.head,
-            cart.chest,
-            cart.price,
-            s.dps,
-            s.standard_error,
-            r.gain_pct,
-            r.standard_error_pp,
-            u8::from(r.contender)
-        )?;
+    let mut publish = |stage: &str, rows: &[GearRow], seed: u64, groups: usize| -> io::Result<()> {
+        let suffix = if rounds {
+            format!("\t{seed}\t{groups}")
+        } else {
+            String::new()
+        };
+        for (i, row) in rows.iter().enumerate() {
+            let r = row.standing;
+            let id = r.index;
+            let c = carts[id].0;
+            writeln!(
+                out,
+                "{stage}\t{}\t{id}\t{}\t{}\t{}\t\t{}\t{}\t{}\t{}\t{}{suffix}",
+                i + 1,
+                c.head,
+                c.chest,
+                c.price,
+                row.score.dps,
+                row.score.standard_error,
+                r.gain_pct,
+                r.standard_error_pp,
+                u8::from(r.contender)
+            )?;
+        }
+        out.flush()
+    };
+    if let Some(screen) = screen {
+        let check = screen.verify(config, 2.).unwrap();
+        publish("pick", check.ranking(), check.seed(), check.groups())?;
+        if mode == "confirm" || (mode == "adaptive" && check.is_close()) {
+            let larger = config.groups.checked_mul(4).unwrap();
+            let refined = check.confirm(larger).unwrap();
+            publish(
+                "refined",
+                refined.ranking(),
+                refined.seed(),
+                refined.groups(),
+            )?;
+        }
+        Ok(())
+    } else {
+        publish(
+            "full",
+            &config.rank(&inputs(), 2.).unwrap(),
+            config.seed,
+            config.groups,
+        )
     }
-    out.flush()
 }
 
 #[cfg(test)]
