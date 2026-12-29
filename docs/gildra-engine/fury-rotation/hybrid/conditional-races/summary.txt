@@ -1,0 +1,17 @@
+decisions 6 control variants 147
+top5_purchase 6
+leader_match 6
+unresolved 0
+outside_contenders 0
+largest leader delta pct 0.397318
+512/1024 30 MAE 0.109446 max 0.286893 over_0.2 9 outside_95 5
+4096/4096 30 MAE 0.025928 max 0.126877 over_0.2 0 outside_95 4
+agreement with control on both seeds 6
+runs plate 8 wall 6.5447 CPU 6.8109 RSS 78.5156
+runs control 8 wall 25.6943 CPU 49.5352 RSS 88.8711
+runs plate 1 wall 9.1588 CPU 6.8172 RSS 68.6016
+conditional-races plate 8 wall 2.9865 CPU 6.6356 RSS 82.9805
+conditional-races control 8 wall 15.1423 CPU 48.7889 RSS 91.9414
+conditional-races plate 1 wall 7.5944 CPU 6.3081 RSS 68.4883
+67600111 plate 8 wall 15.7324 CPU 43.4695 RSS 74.2305
+67600112 plate 8 wall 15.9839 CPU 43.5266 RSS 83.4414
