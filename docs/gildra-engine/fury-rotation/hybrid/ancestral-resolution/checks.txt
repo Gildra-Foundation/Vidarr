@@ -1,0 +1,16 @@
+PASS original verifier
+KILLED prefer versatility
+KILLED omit last cart
+KILLED reuse verification seed
+KILLED mix previous profile
+PASS 256 rating projections
+REJECTED old_prior
+REJECTED old_digest
+REJECTED original_digest
+REJECTED profile
+REJECTED frozen
+REJECTED trace
+REJECTED price
+REJECTED dropped_tie
+REJECTED wall
+REJECTED rss

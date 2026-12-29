@@ -1,0 +1,26 @@
+MATCH 4 previous shortlists and plate/control rankings
+unique 30
+leader_match 1
+top5_purchase 1
+outside_contenders 0
+unresolved 0
+tie_rank 6
+tie_pair CM
+plate_control 5 MAE 0.095127 max 0.198995 outside_95 1
+deep_a_b 5 MAE 0.042222 max 0.073527 outside_95 1
+original four unique 98
+original four leader_match 4
+original four top5_purchase 4
+original four outside_contenders 0
+original four unresolved 1
+original four plate_control 20 MAE 0.063676 max 0.198995
+original four deep_a_b 20 MAE 0.034828 max 0.078637
+eu90 plate 8 wall 4.363580699 CPU 3.98394 RSS MiB 69.07
+eu90 control 8 wall 15.587329138 CPU 15.58733 RSS MiB 74.148
+eu90 plate 1 wall 8.231294613 CPU 4.02399 RSS MiB 67.988
+eu90 deep_a 8 wall 8.650249443 CPU 12.06221 RSS MiB 69.402
+eu90 deep_b 8 wall 9.588948973 CPU 12.06169 RSS MiB 69.445
+previous plate 8 wall 14.957612671 CPU 16.2241 RSS MiB 80.895
+previous control 8 wall 33.540158241 CPU 37.65051 RSS MiB 103.824
+original plate 8 wall 12.685705413 CPU 15.59431 RSS MiB 84.484
+original control 8 wall 30.661222575 CPU 39.08689 RSS MiB 98.703
