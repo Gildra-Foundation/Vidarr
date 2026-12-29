@@ -1,0 +1,7 @@
+
+running 3 tests
+test tests::both_cutoffs_require_strict_separation ... ok
+test tests::hardest_pair_controls_the_budget_in_any_order_or_units ... ok
+test tests::reject_invalid_inputs_even_after_a_tie ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s

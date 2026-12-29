@@ -1,0 +1,19 @@
+mutation,before,after,status,exit,tests,failures
+baseline,,,clean,0,3,
+one_group,groups < 2,groups < 1,killed,101,3,tests::reject_invalid_inputs_even_after_a_tie
+zero_width,width <= 0.,width < 0.,killed,101,3,tests::reject_invalid_inputs_even_after_a_tie
+negative_lead,lead < 0.,false,killed,101,3,tests::reject_invalid_inputs_even_after_a_tie
+negative_se,se < 0.,false,killed,101,3,tests::reject_invalid_inputs_even_after_a_tie
+bad_width,!width.is_finite(),false,killed,101,3,tests::reject_invalid_inputs_even_after_a_tie
+bad_bound,if !bound.is_finite(),if false,killed,101,3,tests::reject_invalid_inputs_even_after_a_tie
+use_full_width,width / std::f64::consts::SQRT_2,width,killed,101,3,tests::both_cutoffs_require_strict_separation tests::hardest_pair_controls_the_budget_in_any_order_or_units tests::reject_invalid_inputs_even_after_a_tie
+wrong_scaling,width / std::f64::consts::SQRT_2,width / 2.,killed,101,3,tests::both_cutoffs_require_strict_separation tests::hardest_pair_controls_the_budget_in_any_order_or_units tests::reject_invalid_inputs_even_after_a_tie
+tie,lead <= short,lead < short,killed,101,3,tests::both_cutoffs_require_strict_separation tests::hardest_pair_controls_the_budget_in_any_order_or_units
+threshold,lead <= bound,lead < bound,killed,101,3,tests::both_cutoffs_require_strict_separation tests::hardest_pair_controls_the_budget_in_any_order_or_units
+overwrite,factor.max(2),2,killed,101,3,tests::hardest_pair_controls_the_budget_in_any_order_or_units
+first_only,in margins {,in margins.into_iter().take(1) {,killed,101,3,tests::hardest_pair_controls_the_budget_in_any_order_or_units tests::reject_invalid_inputs_even_after_a_tie
+ignore_tail,factor = 4;,factor = 4; break;,killed,101,3,tests::reject_invalid_inputs_even_after_a_tie
+free_first,factor = 0;,factor = 2;,killed,101,3,tests::both_cutoffs_require_strict_separation tests::hardest_pair_controls_the_budget_in_any_order_or_units
+wrap,groups.checked_mul(factor),Some(groups.wrapping_mul(factor)),killed,101,3,tests::reject_invalid_inputs_even_after_a_tie
+wrong_units,width * se,width + se,killed,101,3,tests::both_cutoffs_require_strict_separation tests::hardest_pair_controls_the_budget_in_any_order_or_units tests::reject_invalid_inputs_even_after_a_tie
+restored,,,clean,0,3,

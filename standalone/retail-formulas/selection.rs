@@ -4,6 +4,7 @@
 //! There is no combat, sampling, or baseline convention at this layer.
 pub mod pairs;
 pub mod partition;
+pub mod precision;
 pub mod requests;
 pub mod stream;
 pub use partition::partition;
