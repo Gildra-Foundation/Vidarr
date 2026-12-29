@@ -1,0 +1,7 @@
+test_each_archived_summary_requires_an_exact_read_only_reproduction (test_verify_market.Evidence.test_each_archived_summary_requires_an_exact_read_only_reproduction) ... ok
+test_require_every_test_and_an_actual_failure (test_verify_market.Evidence.test_require_every_test_and_an_actual_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.534s
+
+OK

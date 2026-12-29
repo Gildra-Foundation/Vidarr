@@ -21,7 +21,19 @@ SUITES = {
     "levels": (8, 4),
     "market-intake": (10, 2),
     "market-cli": (9, 3),
+    "market-batch": (12, 5),
+    "reservations": (15, 4),
+    "prepared": (13, 2),
+    "byte-budget": (14, 4),
 }
+
+
+def campaigns():
+    for name, spec in SUITES.items():
+        yield name, REPORTS / name / "mutations.csv", spec
+    for part, spec in (("snapshot", (9, 2)), ("catalog", (3, 3))):
+        name = f"input-bounds/{part}"
+        yield name, REPORTS / f"{name}.csv", spec
 
 
 def require(condition, reason):
@@ -40,7 +52,12 @@ def campaign(rows, count, tests):
         changed = name not in {"baseline", "restored"}
         require(int(row["tests"]) == tests, "test set size")
         require(int(row["exit"]) == (101 if changed else 0), name)
-        require(bool(row["failed"]) == changed, name)
+        # Rust test names use either spaces or commas in these three harnesses.
+        if changed:
+            failed = row["failed"].replace(",", " ").split()
+            require(0 < len(failed) == len(set(failed)) <= tests, name)
+        else:
+            require(row["failed"] == "", name)
         if "status" in row:
             require(row["status"] == ("killed" if changed else "clean"), name)
     return count
@@ -50,22 +67,35 @@ def python(script, *args):
     return subprocess.check_output([sys.executable, "-B", script, *args], cwd=ROOT)
 
 
+def measurements():
+    level = REPORTS / "level-market"
+    builds = REPORTS / "market-builds"
+    # The benchmark's no-argument mode only reads existing results.
+    for expected, command in (
+        (COLD / "check.txt", (COLD / "check.py",)),
+        (level / "check.txt", (COLD / "check.py", level)),
+        (level / "changes.csv", (level / "compare.py",)),
+        (builds / "check.txt", (builds / "benchmark.py",)),
+    ):
+        require(python(*command) == expected.read_bytes(), f"changed {expected}")
+
+
 def archived():
     total = 0
-    for name, spec in SUITES.items():
-        path = REPORTS / name / "mutations.csv"
+    for name, path, spec in campaigns():
         with path.open() as f:
             rows = list(csv.DictReader(f))
         total += campaign(rows, *spec)
         print(name, *spec)
     print("detected", total)
-    require(
-        python(COLD / "check.py") == (COLD / "check.txt").read_bytes(),
-        "changed measurements",
-    )
+    measurements()
     print(
         "cold path, 14 requests, 5 exhaustive rankings and 1 close comparison verified"
     )
+    print(
+        "level-bound path, same 14 requests, 5 exhaustive rankings and 1 close comparison verified"
+    )
+    print("four builds, serial, parallel and separate process results verified")
 
 
 def replay(exe):
