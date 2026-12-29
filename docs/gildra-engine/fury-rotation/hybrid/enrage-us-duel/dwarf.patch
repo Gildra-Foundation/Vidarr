@@ -1,0 +1,27 @@
+--- check.rs
++++ dwarf.rs
+@@ -1,2 +1 @@
+-//! Diagnostic only. Use a held-out market winner as the paired reference,
+-//! then recheck it with all five original purchases on a fresh stream.
++//! Use the equipped dwarf as the reference for five US head/chest purchases.
+@@ -20,3 +19,3 @@
+-const CASES: [usize; 6] = [66, 103, 118, 2735, 34, 337];
+-const CAPTURE: &str = "eu-20261225-0622";
+-const REALM: u32 = 1403;
++const CASES: [usize; 6] = [0, 354, 355, 182, 187, 140];
++const CAPTURE: &str = "us-20261225-0018";
++const REALM: u32 = 127;
+@@ -25 +24 @@
+-const SEED: u64 = 66_473_299;
++const SEED: u64 = 66_473_367;
+@@ -55 +54 @@
+-    assert_eq!((market.unique, market.feasible), (2820, 7762));
++    assert_eq!((market.unique, market.feasible), (356, 672));
+@@ -74 +72,0 @@
+-    assert_eq!(order[5], CASES[0]);
+@@ -96 +94 @@
+-            "id":i, "price":cart.price, "lots":cart.lots,"priority":priorities.iter().find(|r|r.0==i).unwrap().1,
++            "id":i, "price":cart.price, "lots":cart.lots,"priority":priorities.iter().find(|r|r.0==i).map(|p|p.1),
+@@ -131 +129 @@
+-                "vs_66_pp":standing.gain_pct,"se_pp":standing.standard_error_pp,
++                "vs_0_pp":standing.gain_pct,"se_pp":standing.standard_error_pp,

@@ -1,0 +1,9 @@
+41c864ab0bb3475b0426bbc1148a0c9993ef984bd7c6686d064ce968a5d717bf  ../../docs/gildra-engine/fury-rotation/hybrid/enrage-us-duel/dwarf.patch
+c1b81c14b8a2d2d2e9564a184e7f830af03492b1a7edaca712bd7fec05834470  ../../docs/gildra-engine/fury-rotation/hybrid/enrage-us-duel/duel.py
+d97b340f623ae3458d7d433e15d4d8a123627325f65f7eac9a6327273a069ad5  ../../docs/gildra-engine/fury-rotation/hybrid/enrage-duel/check.rs
+34cd84b331d37f71f3a86630334a841d669c746044da941988ec7185e7270fb3  ../../docs/gildra-engine/fury-rotation/hybrid/enrage-duel/pair.py
+0283b3522dd0b14a9ba9b7c9fce8cf5a0d60b0aa7f49e7065687df955605caac  ../../docs/gildra-engine/fury-rotation/hybrid/enrage-holdout/runs/cases.tsv
+5585a6a3bdbedbed82a7a29b903aaa155d491468ba21db321d855823fe40e797  ../../docs/gildra-engine/fury-rotation/hybrid/enrage-holdout/runs/chain.jsonl
+3eab203a103169df02b7dcf44f0ed3399e952ce9f18f39558fd7beab8df06949  ../../docs/gildra-engine/fury-rotation/hybrid/enrage-holdout/runs/fixed.jsonl
+4d35c356bcda9d29edcb7c135e0fb271763e25d3fe255bfb5bb5add0ce27fa43  ../../docs/gildra-engine/fury-rotation/hybrid/enrage-holdout/runs/control-us.json
+e1803dfdabf74245a0c60691a53ab8983b70c9eca3199aef397fd702e444cef6  ../../docs/gildra-engine/fury-rotation/hybrid/independent-market/inputs/Independent-90-dwarf.simc
