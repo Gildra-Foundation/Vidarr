@@ -37,6 +37,15 @@ impl RacialAction {
         }
     }
 
+    // Berserking changes only the speed law, no damage operands.
+    pub(super) fn damage_tables(self) -> usize {
+        if self == Self::Berserking {
+            0
+        } else {
+            self.outcomes()
+        }
+    }
+
     pub(super) fn duration_ms(self) -> u64 {
         match self {
             Self::None => 0,
@@ -94,6 +103,7 @@ impl Fury {
         Ok(())
     }
 
+    #[cfg(test)]
     /// Internal projection for attack formulas only. At one AP per strength
     /// the pre-multiplier operand also carries flat AP. Never expose it as a
     /// character sheet or feed it back into a strength multiplier. The second

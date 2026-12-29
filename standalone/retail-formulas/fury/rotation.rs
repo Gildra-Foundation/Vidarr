@@ -14,10 +14,17 @@ pub mod hybrid;
 enum TableMode {
     Fixed,
     Live,
-    BloodFury,
+    Effect(usize),
 }
 
 impl TableMode {
+    fn slot(self) -> usize {
+        match self {
+            Self::Effect(slot) => slot,
+            _ => 0,
+        }
+    }
+
     fn normal(variable: bool) -> Self {
         if variable {
             Self::Live
@@ -1788,11 +1795,8 @@ impl Fury {
         // Temporary racials require a solver with a live buff clock.
         let racial = super::racial::RacialAction::for_race(race);
         let variable = mode != TableMode::Fixed;
-        let boosted = mode == TableMode::BloodFury;
-        if matches!(
-            racial,
-            super::racial::RacialAction::Fireblood | super::racial::RacialAction::AncestralCall
-        ) || (boosted && racial != super::racial::RacialAction::BloodFury)
+        if racial == super::racial::RacialAction::AncestralCall
+            || mode.slot() > racial.damage_tables()
             || (!variable && racial != super::racial::RacialAction::None)
         {
             return Err(Error::Entry.into());
@@ -1820,7 +1824,7 @@ impl Fury {
 
         let critical = self.racial_critical(race)?;
         Ok(move |recklessness, avatar, stacks| {
-            let (stats, _) = self.precombat_window(race, items, full_plate, stacks, boosted)?;
+            let (stats, _) = self.precombat_effect(race, items, full_plate, stacks, mode.slot())?;
             let bleed = if self.entry(119139).is_some() && self.entry(112281).is_some() {
                 Some(self.bloodbath_bleed(race, &stats, dps, recklessness, avatar)?)
             } else {

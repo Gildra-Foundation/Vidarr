@@ -180,13 +180,7 @@ impl Slayer {
         // Health affects the priority, never these two damage terms.
         let limit = phase.stacks.as_ref().map_or(0, |t| t.clock.levels());
         for k in 0..=limit {
-            let (stats, _) = b.precombat_window(
-                c.race,
-                c.items,
-                c.full_plate,
-                k,
-                mode == TableMode::BloodFury,
-            )?;
+            let (stats, _) = b.precombat_effect(c.race, c.items, c.full_plate, k, mode.slot())?;
             for recklessness in [false, true] {
                 if recklessness && phase.phases.cast().is_none() {
                     break;

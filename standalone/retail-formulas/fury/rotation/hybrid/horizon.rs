@@ -367,18 +367,19 @@ impl Horizon {
             .into_iter())
         };
         let mut tables = prepare(&plan, mode)?;
-        // Only Orcs need a second AP projection. Keep the two preparation
-        // batches separate so that neither can hit the other's reuse key.
-        let powered = |c: &Candidate<'_>| {
-            crate::fury::racial::RacialAction::for_race(c.race)
-                == crate::fury::racial::RacialAction::BloodFury
-        };
-        let boost_plan = plan.iter().copied().filter(powered).collect::<Vec<_>>();
-        let mut extra = if boost_plan.is_empty() {
-            Vec::new().into_iter()
-        } else {
-            prepare(&boost_plan, TableMode::BloodFury)?
-        };
+        // One batch per distinct outcome. A key never crosses batches.
+        // Each prepare call uses the original global worker budget.
+        let count =
+            |c: &Candidate<'_>| crate::fury::racial::RacialAction::for_race(c.race).damage_tables();
+        let mut extra = Vec::new();
+        for slot in 1..=plan.iter().map(count).max().unwrap_or(0) {
+            let selected = plan
+                .iter()
+                .filter(|c| count(c) >= slot)
+                .copied()
+                .collect::<Vec<_>>();
+            extra.push(prepare(&selected, TableMode::Effect(slot))?);
+        }
         layouts
             .into_iter()
             .zip(candidates)
@@ -444,11 +445,11 @@ impl Horizon {
                             map,
                             pull.ok_or(Error::Entry)?.off_hand_us,
                             charge,
-                            if powered(c) {
-                                extra.by_ref().take(n).collect()
-                            } else {
-                                Vec::new()
-                            },
+                            extra
+                                .iter_mut()
+                                .take(count(c))
+                                .map(|tables| tables.by_ref().take(n).collect())
+                                .collect(),
                             branch == Branch::Slayer,
                         )?))
                     } else {

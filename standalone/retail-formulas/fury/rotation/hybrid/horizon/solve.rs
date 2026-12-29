@@ -582,12 +582,12 @@ impl Horizon {
             return None;
         }
         let mut ratio: Option<f64> = None;
-        let left = self.variable.as_ref().map_or(&[][..], |v| v.power_phases());
-        let right = other
-            .variable
-            .as_ref()
-            .map_or(&[][..], |v| v.power_phases());
-        if left.len() != right.len() {
+        let left = self.variable.iter().flat_map(|v| v.power_phases());
+        let right = other.variable.iter().flat_map(|v| v.power_phases());
+        if self.phases.len() != other.phases.len()
+            || self.variable.as_ref().map(|v| v.projection_count())
+                != other.variable.as_ref().map(|v| v.projection_count())
+        {
             return None;
         }
         for (a, b) in self

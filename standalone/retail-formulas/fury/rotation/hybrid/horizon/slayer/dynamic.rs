@@ -46,11 +46,11 @@ pub(in crate::fury::rotation::hybrid::horizon) struct Law {
     rates: Vec<Speed>,
     periods: [f64; 2],
     damage: Damage,
-    boost: Option<Box<BloodFury>>,
+    boost: Vec<Projection>,
 }
 
-// Same feedback, clocks and draws. Only the damage operands change.
-struct BloodFury {
+// One active outcome for every consumer of this state's operands.
+struct Projection {
     phases: Vec<Arc<Storm>>,
     slayer: Option<Slayer>,
     damage: Damage,
@@ -195,7 +195,7 @@ impl Law {
         map: [usize; 4],
         off_us: u64,
         charge: Rage,
-        powered: Vec<Arc<Storm>>,
+        powered: Vec<Vec<Arc<Storm>>>,
         is_slayer: bool,
     ) -> Result<Self, Failure> {
         let phase = &phases[0];
@@ -210,7 +210,7 @@ impl Law {
         let troll = racial == crate::fury::racial::RacialAction::Berserking
             && phase.phases.cast().is_some();
         let fast = troll
-            .then(|| b.precombat_window(c.race, c.items, c.full_plate, 0, true))
+            .then(|| b.precombat_effect(c.race, c.items, c.full_plate, 0, 1))
             .transpose()?;
         let mut rates =
             Vec::with_capacity(16 * (1 + usize::from(speed.frenzy_max)) * (1 + usize::from(troll)));
@@ -242,15 +242,14 @@ impl Law {
         {
             return Err(Error::Entry.into());
         }
-        let compile = |phases: &[Arc<Storm>], boosted: bool| -> Result<Damage, Failure> {
+        let compile = |phases: &[Arc<Storm>], slot: usize| -> Result<Damage, Failure> {
             let mut snapshots = Vec::with_capacity(4 * (1 + usize::from(levels)));
             // The snapshot array aliases a missing buff. The white table
             // stores only reachable rows, so its physical stride can differ.
             let white_modes = 1 + usize::from(phase.phases.cast().is_some());
             let mut white = Vec::with_capacity(4 * white_modes * (1 + usize::from(levels)));
             for level in 0..=levels {
-                let (stats, _) =
-                    b.precombat_window(c.race, c.items, c.full_plate, level, boosted)?;
+                let (stats, _) = b.precombat_effect(c.race, c.items, c.full_plate, level, slot)?;
                 for recklessness in [false, true] {
                     for avatar in [false, true] {
                         snapshots.push(map.map(|slot| {
@@ -293,23 +292,30 @@ impl Law {
                 white_modes,
             })
         };
-        let damage = compile(phases, false)?;
-        let boost = if racial == crate::fury::racial::RacialAction::BloodFury {
-            if powered.len() != phases.len() {
+        let damage = compile(phases, 0)?;
+        if powered.len() != racial.damage_tables() {
+            return Err(Error::Entry.into());
+        }
+        let mut boost = Vec::with_capacity(powered.len());
+        for (index, tables) in powered.into_iter().enumerate() {
+            let slot = index + 1;
+            if tables.len() != phases.len() {
                 return Err(Error::Entry.into());
             }
-            Some(Box::new(BloodFury {
-                damage: compile(&powered, true)?,
+            boost.push(Projection {
+                damage: compile(&tables, slot)?,
                 slayer: is_slayer
                     .then(|| {
-                        Slayer::new(c, &powered[0], crate::fury::rotation::TableMode::BloodFury)
+                        Slayer::new(
+                            c,
+                            &tables[0],
+                            crate::fury::rotation::TableMode::Effect(slot),
+                        )
                     })
                     .transpose()?,
-                phases: powered,
-            }))
-        } else {
-            None
-        };
+                phases: tables,
+            });
+        }
         let m = &phase.phases.up;
         Ok(Self {
             timing: SlayerTiming::default(),
@@ -459,14 +465,18 @@ impl Law {
         Ok(())
     }
 
-    pub fn power_phases(&self) -> &[Arc<Storm>] {
-        self.boost.as_ref().map_or(&[], |b| &b.phases)
+    pub fn projection_count(&self) -> usize {
+        self.boost.len()
+    }
+
+    pub fn power_phases(&self) -> impl Iterator<Item = &Arc<Storm>> {
+        self.boost.iter().flat_map(|b| &b.phases)
     }
 
     #[inline]
-    fn active_power(&self, x: &Point) -> Option<&BloodFury> {
+    fn active_power(&self, x: &Point) -> Option<&Projection> {
         self.boost
-            .as_deref()
+            .first()
             .filter(|_| x.racial.live(self.racial) > 0)
     }
 
@@ -1132,6 +1142,8 @@ mod choices;
 
 #[cfg(test)]
 mod blood_fury;
+#[cfg(test)]
+mod projection;
 
 #[cfg(test)]
 mod rend_sharing;
