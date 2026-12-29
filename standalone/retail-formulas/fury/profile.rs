@@ -17,6 +17,9 @@ use crate::{
 };
 use std::collections::BTreeMap;
 
+mod input;
+pub use input::{Piece, ProfileInput};
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Control {
     Elkardia,
@@ -48,9 +51,10 @@ pub struct StaticProfile {
 
 struct Gear {
     rows: [&'static str; 16],
-    // Only contributions representable in a six-column market can be
-    // replaced there. Other slots remain in the full equipped totals.
-    allocations: [Option<[u32; 6]>; 16],
+    // Strength, armor, four ratings, bonus armor. Preserve the last
+    // column even though incoming ordinary pieces cannot grant it.
+    allocations: [Option<[u32; 7]>; 16],
+    new_weapons: [Option<Weapon>; 2],
     stats: [ItemStats; 1],
     full_plate: bool,
     weapons: [&'static Weapon; 2],
@@ -69,7 +73,8 @@ impl Gear {
                     .position(|&s| s == slot)
                     .ok_or(Error::Entry)?;
                 rows[i] = encoded;
-                allocations[i] = Some(stats.map(u32::from));
+                let [s, a, c, h, m, v] = stats.map(u32::from);
+                allocations[i] = Some([s, a, c, h, m, v, 0]);
             }
             if rows.contains(&"") {
                 return Err(Error::Entry);
@@ -77,6 +82,7 @@ impl Gear {
             return Ok(Self {
                 rows,
                 allocations,
+                new_weapons: [None, None],
                 stats: elkardia::GEAR,
                 full_plate: true,
                 weapons: [&elkardia::MAIN, &elkardia::OFF],
@@ -93,11 +99,13 @@ impl Gear {
             rows: std::array::from_fn(|i| stock.items[i].encoded),
             allocations: std::array::from_fn(|i| {
                 let v = &stock.items[i].stats;
-                let stats = [0, 36, 27, 28, 29, 30].map(|column| v[column]);
-                // A replaced item's bonus armor cannot be merged into base
-                // armor. Reject such a replacement until offers carry both.
-                (v[37] == 0 && stats.iter().all(|&x| x >= 0)).then(|| stats.map(|x| x as u32))
+                let stats = [0, 36, 27, 28, 29, 30, 37].map(|column| v[column]);
+                stats
+                    .iter()
+                    .all(|&x| x >= 0)
+                    .then(|| stats.map(|x| x as u32))
             }),
+            new_weapons: [None, None],
             stats: [ItemStats {
                 strength: totals[0].into(),
                 armor: totals[36].into(),
@@ -179,6 +187,17 @@ impl Control {
     /// M70 with Charge, behind a single raid target. Optional role and
     /// position fields may only confirm these conditions. No overrides.
     pub fn load_static(self, source: &str) -> Result<StaticProfile, Vec<Issue>> {
+        self.parse(source, false).map(|p| p.actor)
+    }
+
+    /// Keep mismatched gear rows unresolved until the caller can validate
+    /// the exact physical variants against the character and the slot.
+    pub fn prepare_profile(self, source: &str) -> Result<ProfileInput, Vec<Issue>> {
+        self.parse(source, true)
+    }
+
+    fn parse(self, source: &str, allow_changes: bool) -> Result<ProfileInput, Vec<Issue>> {
+        let mut pending = Vec::new();
         let mut issues = Vec::new();
         let mut fields = BTreeMap::new();
         for (i, line) in source.lines().enumerate() {
@@ -225,7 +244,12 @@ impl Control {
         let gear = Gear::resolve(self);
         if let Ok(gear) = &gear {
             for (key, value) in SLOT_NAMES.into_iter().zip(gear.rows) {
-                check(key, value, true);
+                match fields.remove(key) {
+                    None => issues.push(Issue::Missing(key)),
+                    Some(actual) if actual == value => (),
+                    Some(actual) if allow_changes => pending.push((key, actual.to_owned())),
+                    Some(_) => issues.push(Issue::Mismatch(key)),
+                }
             }
         }
         let gear = gear.map_err(|e| issues.push(Issue::StaticData(e))).ok();
@@ -256,13 +280,16 @@ impl Control {
                 issues.push(Issue::Mechanics(e));
             }
             if issues.is_empty() {
-                return Ok(StaticProfile {
-                    build,
-                    branch,
-                    spent,
-                    race,
-                    gear,
-                    omnium,
+                return Ok(ProfileInput {
+                    pending,
+                    actor: StaticProfile {
+                        build,
+                        branch,
+                        spent,
+                        race,
+                        gear,
+                        omnium,
+                    },
                 });
             }
         }
@@ -273,7 +300,9 @@ impl Control {
 impl StaticProfile {
     /// Resolve named slots in the same order used for profile validation.
     pub(super) fn plain_slot(&self, name: &str) -> Option<[u32; 6]> {
-        self.gear.allocations[SLOT_NAMES.iter().position(|&s| s == name)?]
+        let [s, a, c, h, m, v, b] =
+            self.gear.allocations[SLOT_NAMES.iter().position(|&s| s == name)?]?;
+        (b == 0).then_some([s, a, c, h, m, v])
     }
 
     pub fn spent(&self) -> tree::Points {
@@ -294,7 +323,11 @@ impl StaticProfile {
             race: self.race,
             items: &self.gear.stats,
             full_plate: self.gear.full_plate,
-            weapons: self.gear.weapons,
+            weapons: std::array::from_fn(|i| {
+                self.gear.new_weapons[i]
+                    .as_ref()
+                    .unwrap_or(self.gear.weapons[i])
+            }),
             target: if self.build.level() == 81 {
                 Armor::RAID_81
             } else {
