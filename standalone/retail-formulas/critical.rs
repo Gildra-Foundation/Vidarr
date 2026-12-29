@@ -18,6 +18,12 @@ impl CriticalDamage {
             self.0 * (1. + f64::from(colors) * crate::MID2.diamond),
         ))
     }
+    /// Lash Out 1238623#1. All-school player crit multiplier, before the
+    /// attack-specific modifier on the bonus portion of a critical hit.
+    pub(crate) fn lash_out() -> Self {
+        Self(1.01)
+    }
+
     pub fn mountain() -> Self {
         Self(crate::MOUNTAIN_CRIT)
     }

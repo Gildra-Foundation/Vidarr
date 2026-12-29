@@ -218,6 +218,101 @@ fn periodic_ticks_odyn_and_storm_bolt_obey_live_chance_in_each_window() {
 }
 
 #[test]
+fn haranir_crit_scales_both_hands_direct_damage_and_bleeds_only() {
+    // M70 1238623. School-independent multiplier, not a point of crit
+    // chance or a one-point bonus on the doubled portion of a hit.
+    for level in [81, 90] {
+        let f = Fury::at_level(
+            &[
+                (112281, 1),
+                (112285, 1),
+                (119139, 1),
+                (112271, 1),
+                (112198, 1),
+                (136451, 1),
+                (136735, 1),
+                (112270, 1),
+                (117400, 1),
+                (136069, 1),
+            ],
+            level,
+        )
+        .unwrap();
+        for race in ["haranir_horde", "haranir_alliance"] {
+            let mut s = f.precombat(race, &[], false).unwrap();
+            let k = f.racial_critical(race).unwrap();
+            for chance in [0., 0.05, 0.47, 0.8, 0.81, 0.98, 1.0, 1.1] {
+                s.crit = chance;
+                for reck in [false, true] {
+                    let hand = |race| {
+                        f.auto_attacks(
+                            race,
+                            &s,
+                            [&HAND; 2],
+                            Active {
+                                recklessness: reck,
+                                ..Default::default()
+                            },
+                        )
+                        .unwrap()
+                    };
+                    let a = hand("pandaren");
+                    let b = hand(race);
+                    for (normal, extra) in [(a.main, b.main), (a.off, b.off)] {
+                        assert_eq!(normal.outcomes[..2], extra.outcomes[..2]);
+                        let x = normal.outcomes[2];
+                        let y = extra.outcomes[2];
+                        assert_eq!((x.rage, x.probability), (y.rage, y.probability));
+                        close(y.damage / x.damage, 1.01);
+                    }
+                    let p = (chance + if reck { 0.2 } else { 0. }).min(1.);
+                    let expected = (1. + 1.02 * p) / (1. + p);
+                    for avatar in [false, true] {
+                        let dots = |r| {
+                            [
+                                f.odyn(r, &s, DPS, reck, avatar).unwrap().bleed,
+                                f.cold_steel(r, &s, DPS, reck, avatar).unwrap().bleed,
+                                f.bloodbath_bleed(r, &s, DPS, reck, avatar).unwrap(),
+                                f.deep_wounds_bleed(r, &s, DPS, reck, avatar).unwrap(),
+                                f.periodic_bleed((388539, 1024287), r, &s, DPS, reck, avatar)
+                                    .unwrap(),
+                            ]
+                        };
+                        for (a, b) in dots("pandaren").into_iter().zip(dots(race)) {
+                            assert_eq!((a.period_us, a.duration_us), (b.period_us, b.duration_us));
+                            for i in 0..2 {
+                                close(b.damage[i] / a.damage[i], expected);
+                            }
+                        }
+                        let bolt = |crit| {
+                            f.lightning_strikes(
+                                &s,
+                                DPS,
+                                crit,
+                                ThunderState {
+                                    recklessness: reck,
+                                    avatar,
+                                    ..Default::default()
+                                },
+                            )
+                            .unwrap()
+                        };
+                        let normal = bolt(Default::default());
+                        let mut amplified = bolt(k);
+                        close(
+                            amplified.damage / normal.damage,
+                            (1. + 1.02 * 1.10 * p) / (1. + 1.10 * p),
+                        );
+                        amplified.damage = normal.damage;
+                        assert_eq!(amplified, normal);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn lightning_chance_is_independent_of_racial_damage() {
     for extra in [false, true] {
         let mut entries = vec![(112281, 1), (117400, 1), (117402, 1), (117404, 1)];
@@ -397,6 +492,8 @@ fn generated_racial_properties_hold_on_both_scales() {
                 ("gnome", 7, -3.),
                 ("goblin", 9, -3.),
                 ("blood_elf", 10, -3.),
+                ("haranir_horde", 20, 0.),
+                ("haranir_alliance", 21, 0.),
                 ("worgen", 22, 2.),
                 ("pandaren", 24, 0.),
                 ("highmountain_tauren", 28, 1.),
@@ -412,7 +509,11 @@ fn generated_racial_properties_hold_on_both_scales() {
                     f.precombat(race, &[], false).unwrap().strength,
                     base + offset,
                 );
-                let crit = if matches!(id, 3 | 6) { 2.04 } else { 2. };
+                let crit = match id {
+                    3 | 6 => 2.04,
+                    20 | 21 => 2.02,
+                    _ => 2.,
+                };
                 close(f.racial_critical(race).unwrap().expected(1.), crit);
                 for i in 0..256 {
                     let totals = std::array::from_fn(|_| {
@@ -535,8 +636,8 @@ fn every_other_m70_identity_and_ambiguous_names_fail_closed() {
             "mechagnome",
             "earthen_horde",
             "earthen_alliance",
-            "haranir_horde",
-            "haranir_alliance",
+            "haranir_horde ",
+            "haranir",
             "nightborne ",
             "void_elf",
             "lightforged_draenei",

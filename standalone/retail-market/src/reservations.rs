@@ -873,6 +873,8 @@ mod tests {
                     ("dark_iron_dwarf", "human"),
                     ("maghar_orc", "orc"),
                     ("nightborne", "orc"),
+                    ("haranir_horde", "orc"),
+                    ("haranir_alliance", "human"),
                 ] {
                     let i = Wearer::for_identity(race, level).unwrap().index();
                     let j = Wearer::for_identity(peer, level).unwrap().index();

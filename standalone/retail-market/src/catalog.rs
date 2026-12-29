@@ -101,6 +101,8 @@ wearers! {
     ("dark_iron_dwarf", 2, DarkIronDwarf81: 81, DarkIronDwarf90: 90),
     ("maghar_orc", 1, MagharOrc81: 81, MagharOrc90: 90),
     ("nightborne", 1, Nightborne81: 81, Nightborne90: 90),
+    ("haranir_horde", 1, HaranirHorde81: 81, HaranirHorde90: 90),
+    ("haranir_alliance", 2, HaranirAlliance81: 81, HaranirAlliance90: 90),
 }
 
 impl Wearer {
@@ -630,6 +632,8 @@ mod tests {
                 assert_eq!(low & (1 << 11) != 0, side == 2);
                 assert_eq!(low & (1 << 13) != 0, side == 1);
                 assert_eq!(low & (1 << 26) != 0, side == 1);
+                assert_eq!(low & (1 << 19) != 0, side == 1);
+                assert_eq!(low & (1 << 20) != 0, side == 2);
                 let rules = &catalog.decisions[&id];
                 let wrong_slot = rules.decision(Wearer::Dwarf90) == Err("wrong_slot");
                 for (wearer, faction) in [
@@ -639,6 +643,10 @@ mod tests {
                     (Wearer::MagharOrc90, 1),
                     (Wearer::Nightborne81, 1),
                     (Wearer::Nightborne90, 1),
+                    (Wearer::HaranirHorde81, 1),
+                    (Wearer::HaranirHorde90, 1),
+                    (Wearer::HaranirAlliance81, 2),
+                    (Wearer::HaranirAlliance90, 2),
                 ] {
                     let expected = if wrong_slot {
                         Some("wrong_slot")
@@ -676,6 +684,8 @@ mod tests {
                     ("dark_iron_dwarf", 11),
                     ("maghar_orc", 13),
                     ("nightborne", 26),
+                    ("haranir_horde", 19),
+                    ("haranir_alliance", 20),
                 ] {
                     let w = Wearer::for_identity(name, level).unwrap();
                     assert_eq!(
@@ -874,6 +884,8 @@ mod identities {
             "dark_iron_dwarf",
             "maghar_orc",
             "nightborne",
+            "haranir_horde",
+            "haranir_alliance",
             "worgen",
             "dwarf",
             "pandaren",
@@ -893,6 +905,8 @@ mod identities {
         }
         for bad in [
             "nightborne ",
+            "haranir",
+            "haranir_alliance ",
             "night_elf_dawn",
             "",
             "Human",
@@ -923,6 +937,8 @@ mod identities {
                 5 => 1 << 11,
                 6 => 1 << 13,
                 7 => 1 << 26,
+                8 => 1 << 19,
+                9 => 1 << 20,
                 _ => draw(),
             };
             let high = if i % 3 == 0 { 0 } else { u32::MAX };
@@ -959,6 +975,8 @@ mod identities {
                     "dark_iron_dwarf" => (1 << 11, 1),
                     "maghar_orc" => (1 << 13, 2),
                     "nightborne" => (1 << 26, 2),
+                    "haranir_horde" => (1 << 19, 2),
+                    "haranir_alliance" => (1 << 20, 1),
                     name => panic!("{name}"),
                 };
                 let expected = if class == 2 {

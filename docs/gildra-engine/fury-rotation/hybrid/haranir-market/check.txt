@@ -1,0 +1,9 @@
+46 views per market, 644 views, 19689012 decisions
+HaranirAlliance81 masks 12 max lots 282 max pairs 4437
+HaranirAlliance90 masks 12 max lots 351 max pairs 5921
+HaranirHorde81 masks 31 max lots 280 max pairs 4433
+HaranirHorde90 masks 31 max lots 349 max pairs 5913
+Nightborne81 masks 31 max lots 280 max pairs 4433
+Nightborne90 masks 31 max lots 349 max pairs 5913
+10 compiled mutants detected
+wall s 33.596707 CPU s 17.647548 RSS MiB 75.523

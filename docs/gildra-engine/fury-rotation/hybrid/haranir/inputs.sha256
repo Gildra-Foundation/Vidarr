@@ -1,0 +1,9 @@
+ff78defcea69d56cd78258c12ee60e3402bab0b5d625de1239e91c040b0082b3  critical.rs
+6812ff98e6d77a0ec7567edef666332e62597a7ea055262e2007b4fc9c7f6c14  fury/equipped.rs
+8008d1e053a17cb847909d0a729c4ca21a74e5209b1e3441959dd6f2d248f26d  fury/equipped/racial.rs
+724729cdce8c54a5efc3fef4eab9503367b0816df26a78ebc51ade7aa9cace81  fury/profile.rs
+006d86bcb979cc9dfa067e1ebcd4c2bfb751d200be62379449034302fc55d22c  fury/profile/independent.rs
+5056587cbe9b7ef583e497ae14d3d429cb2ec36a7a2f8e56fb8e2eb0380fb1cf  ../../docs/gildra-engine/fury-rotation/hybrid/haranir/mutations.py
+d728303c1d992b5a47cde6b728667d1903b98177645ee1c763d1374a23f6f72c  ../../docs/gildra-engine/fury-rotation/hybrid/haranir-sources/effects.csv
+b11a0da7f9ec02bb385b928e0ff93916d3e87989fb62d77a6bb71cc35c56372d  Cargo.lock
+fab62006c5329b5b1a95f32826f9ba4e87b63a4988699d14477ac0694d30bbd4  mutate_fury.py

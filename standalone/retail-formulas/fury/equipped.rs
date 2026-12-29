@@ -59,6 +59,8 @@ enum Racial {
     MagharOrc = 14,
     DracthyrHorde = 16,
     DracthyrAlliance = 17,
+    HaranirHorde = 20,
+    HaranirAlliance = 21,
     Worgen = 22,
     Pandaren = 24,
     PandarenAlliance = 25,
@@ -88,6 +90,8 @@ impl Fury {
             "maghar_orc" => Racial::MagharOrc,
             "dracthyr_horde" => Racial::DracthyrHorde,
             "dracthyr_alliance" => Racial::DracthyrAlliance,
+            "haranir_horde" => Racial::HaranirHorde,
+            "haranir_alliance" => Racial::HaranirAlliance,
             "worgen" => Racial::Worgen,
             "pandaren" => Racial::Pandaren,
             "pandaren_alliance" => Racial::PandarenAlliance,
@@ -108,6 +112,9 @@ impl Fury {
     pub(super) fn racial_critical(&self, race: &str) -> Result<CriticalDamage, Error> {
         Ok(match self.racial(race)? {
             Racial::Dwarf | Racial::Tauren => CriticalDamage::mountain(),
+            // The one-target profile uses the default Humanoid target.
+            // Subterranean Predator 1238677#2 (mask 16393) excludes it.
+            Racial::HaranirHorde | Racial::HaranirAlliance => CriticalDamage::lash_out(),
             Racial::Human
             | Racial::Orc
             | Racial::Troll

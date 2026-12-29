@@ -148,6 +148,19 @@ fn independent_headers_slots_and_talent_exclusions_are_mandatory() {
 }
 
 #[test]
+fn haranir_requires_the_default_humanoid_target() {
+    for (race, id) in [("haranir_horde", 20), ("haranir_alliance", 21)] {
+        assert_eq!(race_id(race), Some(id));
+        let input = source(race, 90, 63);
+        for key in ["target_race", "target_type", "enemy", "creature_type"] {
+            let text = format!("{input}{key}=beast");
+            let errors = ProfileInput::parse_independent(&text).err().unwrap();
+            assert_eq!(errors, [Issue::Unsupported(key.into())]);
+        }
+    }
+}
+
+#[test]
 fn verify_every_equipped_piece_and_weapon_before_scoring() {
     let input = source("goblin", 90, 63);
     let parse = || ProfileInput::parse_independent(&input).unwrap();
@@ -191,7 +204,7 @@ fn verify_every_equipped_piece_and_weapon_before_scoring() {
 fn every_race_level_and_optional_slot_subset_reconstructs_exactly() {
     assert_eq!(
         RACES.map(|pair| pair.1),
-        [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 22, 24, 25, 26, 27, 28, 32]
+        [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 20, 21, 22, 24, 25, 26, 27, 28, 32]
     );
     assert_eq!(race_id("dark_iron_dwarf"), Some(12));
     assert_eq!(race_id("maghar_orc"), Some(14));

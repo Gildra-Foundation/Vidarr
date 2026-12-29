@@ -22,7 +22,7 @@ pub use input::{Piece, ProfileInput};
 
 /// Canonical M70 race names and mask IDs for the admitted Fury profiles.
 /// Generic Pandaren has no faction. Equipment must cover all three IDs.
-pub const RACES: [(&str, u8); 21] = [
+pub const RACES: [(&str, u8); 23] = [
     ("human", 1),
     ("orc", 2),
     ("dwarf", 3),
@@ -37,6 +37,8 @@ pub const RACES: [(&str, u8); 21] = [
     ("maghar_orc", 14),
     ("dracthyr_horde", 16),
     ("dracthyr_alliance", 17),
+    ("haranir_horde", 20),
+    ("haranir_alliance", 21),
     ("worgen", 22),
     ("pandaren", 24),
     ("pandaren_alliance", 25),
@@ -336,6 +338,7 @@ impl ProfileInput {
     /// Every other value must be verified by the importer through resolve.
     /// For race=night_elf require time_of_day=day or time_of_day=night.
     /// Only the resulting actor's combat identity carries this suffix.
+    /// Target type is fixed to Humanoid. Reject all target overrides.
     pub fn parse_independent(source: &str) -> Result<Self, Vec<Issue>> {
         Self::parse(source, None, true)
     }

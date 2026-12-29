@@ -1,0 +1,9 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,3,
+neutral,critical.rs,Self(1.01),Self(1.0),101,killed,3,"fury::equipped::racial::generated_racial_properties_hold_on_both_scales,fury::equipped::racial::haranir_crit_scales_both_hands_direct_damage_and_bleeds_only"
+mountain,fury/equipped.rs,CriticalDamage::lash_out(),CriticalDamage::mountain(),101,killed,3,"fury::equipped::racial::generated_racial_properties_hold_on_both_scales,fury::equipped::racial::haranir_crit_scales_both_hands_direct_damage_and_bleeds_only"
+wrong_faction,fury/equipped.rs,"""haranir_horde"" => Racial::HaranirHorde","""haranir_horde"" => Racial::HaranirAlliance",101,killed,3,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+crit_chance,fury/equipped.rs,Racial::BloodElf | Racial::Worgen,Racial::BloodElf | Racial::Worgen | Racial::HaranirAlliance,101,killed,3,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+target_override,fury/profile.rs,"check(""source"", ""default"", false);","check(""source"", ""default"", false); fields.remove(""target_race"");",101,killed,3,fury::profile::independent::haranir_requires_the_default_humanoid_target
+crit_bonus,critical.rs,2. * self.0 - 1.,self.0,101,killed,3,"fury::equipped::racial::generated_racial_properties_hold_on_both_scales,fury::equipped::racial::haranir_crit_scales_both_hands_direct_damage_and_bleeds_only"
+restored,,,,0,clean,3,
