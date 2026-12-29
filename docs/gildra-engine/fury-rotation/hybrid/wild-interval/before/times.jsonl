@@ -1,0 +1,3 @@
+{"main": 36, "off": 26, "groups": 8192, "workers": 2, "wall_s": "2.508497185", "user_s": "4.968164", "sys_s": "0.011961", "max_rss_kib": 17056}
+{"main": 26, "off": 36, "groups": 8192, "workers": 2, "wall_s": "2.875527514", "user_s": "5.424374", "sys_s": "0.051774", "max_rss_kib": 17232}
+{"main": 36, "off": 36, "groups": 65536, "workers": 2, "wall_s": "23.336885598", "user_s": "44.996119", "sys_s": "0.119469", "max_rss_kib": 17232}

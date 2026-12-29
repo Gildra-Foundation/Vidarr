@@ -1,0 +1,39 @@
+running 4 tests
+test fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::a_blow_reset_after_paired_crits_retains_both_swing_fractions_and_older_debt ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::both_hero_paths_retime_each_running_hand_once_per_transition ... FAILED
+test fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::replacing_a_frenzy_stack_can_change_the_cooldown_without_changing_net_haste ... FAILED
+test fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::wild_expiry_and_frenzy_keep_both_rounding_steps ... FAILED
+
+failures:
+
+---- fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::both_hero_paths_retime_each_running_hand_once_per_transition stdout ----
+
+thread 'fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::both_hero_paths_retime_each_running_hand_once_per_transition' panicked at fury/rotation/hybrid/horizon/slayer/dynamic/step/interval/overlap.rs:97:5:
+assertion `left == right` failed: WhiteCrit [222, 158]
+  left: [777000, 555000]
+ right: [777000, 549000]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::replacing_a_frenzy_stack_can_change_the_cooldown_without_changing_net_haste stdout ----
+
+thread 'fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::replacing_a_frenzy_stack_can_change_the_cooldown_without_changing_net_haste' panicked at fury/rotation/hybrid/horizon/slayer/dynamic/step/interval/overlap.rs:106:5:
+assertion `left == right` failed
+  left: 3000
+ right: 0
+
+---- fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::wild_expiry_and_frenzy_keep_both_rounding_steps stdout ----
+
+thread 'fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::wild_expiry_and_frenzy_keep_both_rounding_steps' panicked at fury/rotation/hybrid/horizon/slayer/dynamic/step/interval/overlap.rs:97:5:
+assertion `left == right` failed: WhiteCrit [0, 755]
+  left: [0, 2664000]
+ right: [0, 2655000]
+
+
+failures:
+    fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::both_hero_paths_retime_each_running_hand_once_per_transition
+    fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::replacing_a_frenzy_stack_can_change_the_cooldown_without_changing_net_haste
+    fury::rotation::hybrid::horizon::slayer::dynamic::step::interval::overlap::wild_expiry_and_frenzy_keep_both_rounding_steps
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 530 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--lib`

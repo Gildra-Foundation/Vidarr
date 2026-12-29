@@ -358,9 +358,17 @@ impl View<'_> {
         x.sd.advance(dt);
         x.auras.advance(&self.law.auras, dt)?;
         x.speed.advance(dt);
+        let mut speed = speed;
         if x.frenzy_pending > 0 {
             x.frenzy_pending -= dt;
             if x.frenzy_pending == 0 {
+                // Older expirations precede the delayed fourth-hit grant.
+                // M70 buff.cpp:2741,2982 adjusts running clocks on each
+                // change, even if the second restores the original rate.
+                if self.law.timing.whole_ms {
+                    self.law.rescale(x, speed)?;
+                    speed = self.law.speed(x);
+                }
                 self.law
                     .speed
                     .grant(&mut x.speed, Trigger::FourthRampageHit)?;
@@ -369,3 +377,6 @@ impl View<'_> {
         self.law.rescale(x, speed)
     }
 }
+
+#[cfg(test)]
+mod overlap;
