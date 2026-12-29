@@ -64,7 +64,13 @@ impl View<'_> {
         for t in [
             queue(x.cooldown),
             queue(x.racial.next(self.law.racial, x.reck)),
-            x.racial.live(self.law.racial),
+            // Blood Fury expiry only changes damage. The sweep prices
+            // contacts there without adding a decision or a new draw.
+            if self.law.racial == crate::fury::racial::RacialAction::Berserking {
+                x.racial.live(self.law.racial)
+            } else {
+                0
+            },
             queue(x.thunder.avatar_cd),
             if self.model(x).thunder_ready(x.s) {
                 queue(x.thunder.clap)
@@ -258,6 +264,44 @@ impl View<'_> {
 mod tests {
     use super::super::{tests::thane, Health, Rage, SlayerTiming};
     use super::*;
+
+    #[test]
+    fn attack_power_expiry_does_not_add_a_poll_or_spend_a_successor_draw() {
+        use super::super::{Candidate, Horizon};
+        use crate::fury::{equipped::ItemStats, profile::Control};
+        let actor = Control::Elkardia
+            .load_static(include_str!(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/../fury-poc/hero.simc"
+            )))
+            .unwrap();
+        let c = actor.candidate();
+        let mut items = c.items.to_vec();
+        items.push(ItemStats {
+            strength: 3.,
+            ..Default::default()
+        });
+        let inputs = [
+            Candidate {
+                race: "pandaren",
+                items: &items,
+                ..c
+            },
+            Candidate { race: "orc", ..c },
+        ];
+        let mut models = Horizon::prepare_thane_variable_charge(&inputs, 1).unwrap();
+        for m in &mut models {
+            m.set_variable_timing(SlayerTiming::M70).unwrap();
+        }
+        let out = Horizon::compare(&models, 119_749_000, 681289, 32, 1)
+            .unwrap()
+            .0;
+        let (a, b) = (out[0], out[1]);
+        assert_eq!(a.decisions, b.decisions);
+        assert_eq!(a.rampage_casts, b.rampage_casts);
+        assert_eq!(a.work, b.work);
+        assert!(a.dps < b.dps);
+    }
 
     fn idle() -> Point {
         let mut x = Point {
