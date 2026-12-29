@@ -165,6 +165,7 @@ impl StrikePlan {
 }
 
 pub mod equipped;
+mod racial;
 pub mod elkardia;
 pub mod profile;
 pub mod tree;

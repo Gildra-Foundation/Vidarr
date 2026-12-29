@@ -1,0 +1,10 @@
+c06b9319ff3f8a2db05bdd1cd101ab739ec57f7b3e0b4b9c83f586184183cbe4  fury.rs
+0abb337e0984bc3557f4a3edfe601d6812013ad68ca990b693e2f8921367158b  fury/equipped.rs
+976cee6e8e5413c52bacabffb5a5f772f63e7c224c2fbeb40e6840e7fd103af0  fury/equipped/racial.rs
+f464c4ddf7dcc3dff791fd305c2f08df09b02c7274622b50f3dff384a65b1e0f  fury/rotation.rs
+9bd0a75ad1920cc7966ed655445d8e1e0f53c10f2d5d057751da6c923580562c  fury/racial.rs
+524b57e2e1d83ab8a59b120e94ed3905be149eb66e635a2bec4ec8936ffcf4fa  market_set_data.rs
+8c564fe44fcd185954bd764705178d3f66265929a2185c735b86bb4356c944f3  ../../docs/gildra-engine/fury-rotation/hybrid/racial-gaps/effects.csv
+f421b52c24f51398fe53f32d923a97f6f911fc35e787bf8c7d7168d427c75d77  ../../docs/gildra-engine/fury-rotation/hybrid/racial-basis/tests.txt
+a0a4c533c0ec5149ae7f2953f0af9ce09281fabfd1923245f9f1510444f281d4  ../../docs/gildra-engine/fury-rotation/hybrid/racial-basis/mutations.py
+b5b1610cb274e184454a52e9804bc910c968ce6d79de8c0e010ec2e3a712922b  ../../docs/gildra-engine/fury-rotation/hybrid/racial-basis/mutations.csv

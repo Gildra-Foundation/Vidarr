@@ -60,13 +60,13 @@ fn stats_and_chance_follow_the_race_after_rating_conversion() {
 fn unsupported_pairs_cannot_use_an_ordinary_critical_hit() {
     for (level, wrong) in [
         (81, "gnome "),
-        (81, "troll"),
+        (81, "Troll"),
         (81, "night_elf"),
         (90, "vulpera"),
         (90, "lightforged_draenei"),
         (90, ""),
         (90, "Dwarf"),
-        (90, "orc"),
+        (90, "Orc"),
     ] {
         let f = Fury::at_level(&[], level).unwrap();
         let s = f
@@ -327,6 +327,8 @@ fn generated_racial_properties_hold_on_both_scales() {
             let f = Fury::at_level(talents, level).unwrap();
             for (race, id, offset) in [
                 ("human", 1, 0.),
+                ("orc", 2, 3.),
+                ("troll", 8, 1.),
                 ("dwarf", 3, 2.),
                 ("night_elf_day", 4, -2.),
                 ("night_elf_night", 4, -2.),
@@ -459,11 +461,11 @@ fn every_other_m70_identity_and_ambiguous_names_fail_closed() {
     for level in [81, 90] {
         let f = Fury::at_level(&[], level).unwrap();
         for race in [
-            "orc",
+            "orc ",
             "night_elf_dawn",
             "undead",
             "Gnome",
-            "troll",
+            "troll ",
             "dark_iron_dwarf",
             "vulpera",
             "maghar_orc",

@@ -44,10 +44,12 @@ pub(super) fn plate_factor(full: bool) -> f64 {
 #[repr(u8)]
 enum Racial {
     Human = 1,
+    Orc = 2,
     Dwarf = 3,
     NightElf = 4,
     Tauren = 6,
     Gnome = 7,
+    Troll = 8,
     Goblin = 9,
     BloodElf = 10,
     Draenei = 11,
@@ -68,6 +70,8 @@ impl Fury {
         }
         Ok(match race {
             "human" => Racial::Human,
+            "orc" => Racial::Orc,
+            "troll" => Racial::Troll,
             "dwarf" => Racial::Dwarf,
             ELUNE_DAY | ELUNE_NIGHT => Racial::NightElf,
             "tauren" => Racial::Tauren,
@@ -97,6 +101,8 @@ impl Fury {
         Ok(match self.racial(race)? {
             Racial::Dwarf | Racial::Tauren => CriticalDamage::mountain(),
             Racial::Human
+            | Racial::Orc
+            | Racial::Troll
             | Racial::Pandaren
             | Racial::NightElf
             | Racial::Gnome

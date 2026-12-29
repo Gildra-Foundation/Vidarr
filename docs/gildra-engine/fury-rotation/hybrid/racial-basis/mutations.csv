@@ -1,0 +1,15 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,3,
+wrong_ap,fury/racial.rs,1.286279 * scale,1.256279 * scale,101,killed,3,fury::racial::tests::flat_ap_and_haste_commute_with_neither_rounding_nor_rating_conversion
+nearest,fury/racial.rs,scale + 0.001).trunc(),scale + 0.001).round(),101,killed,3,fury::racial::tests::flat_ap_and_haste_commute_with_neither_rounding_nor_rating_conversion
+double,fury/racial.rs,1.286279 * scale,2.572558 * scale,101,killed,3,fury::racial::tests::flat_ap_and_haste_commute_with_neither_rounding_nor_rating_conversion
+lost_power,fury/racial.rs,stats.strength * self.power_factor(),stats.strength,101,killed,3,fury::racial::tests::flat_ap_and_haste_commute_with_neither_rounding_nor_rating_conversion
+drop_stacks,fury/racial.rs,"full_plate, stacks)?","full_plate, 0)?",101,killed,3,fury::racial::tests::flat_ap_and_haste_commute_with_neither_rounding_nor_rating_conversion
+permanent,fury/racial.rs,if active {,if true {,101,killed,3,fury::racial::tests::flat_ap_and_haste_commute_with_neither_rounding_nor_rating_conversion
+never,fury/racial.rs,if active {,if false {,101,killed,3,"fury::racial::tests::flat_ap_and_haste_commute_with_neither_rounding_nor_rating_conversion,fury::racial::tests::only_the_two_list_actions_have_windows"
+interval,fury/racial.rs,stats.attack_haste /= TROLL_HASTE,stats.attack_haste *= TROLL_HASTE,101,killed,3,fury::racial::tests::flat_ap_and_haste_commute_with_neither_rounding_nor_rating_conversion
+troll_cd,fury/racial.rs,Self::Berserking => 180_000,Self::Berserking => 120_000,101,killed,3,fury::racial::tests::only_the_two_list_actions_have_windows
+orc_duration,fury/racial.rs,Self::BloodFury => 15_000,Self::BloodFury => 12_000,101,killed,3,fury::racial::tests::only_the_two_list_actions_have_windows
+orc_id,fury/equipped.rs,"Orc = 2,","Orc = 5,",101,killed,3,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+troll_id,fury/equipped.rs,"Troll = 8,","Troll = 12,",101,killed,3,fury::equipped::racial::generated_racial_properties_hold_on_both_scales
+restored,,,,0,clean,3,

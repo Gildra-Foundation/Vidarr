@@ -1766,6 +1766,10 @@ impl Fury {
         with_conductivity: Option<&'a Fury>,
         variable: bool,
     ) -> Result<impl Fn(bool, bool, u8) -> Result<Model, Failure> + 'a, Failure> {
+        // Temporary racials require a solver with a live buff clock.
+        if super::racial::RacialAction::for_race(race) != super::racial::RacialAction::None {
+            return Err(Error::Entry.into());
+        }
         let Resolution {
             rage: grid,
             weapon_bins,
