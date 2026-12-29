@@ -1,0 +1,12 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,2,
+manifest,4 << 10,8 << 10,101,killed,2,reject_invalid_manifest_and_size_overrun
+packed,PACKED_LIMIT: u64 = 2,PACKED_LIMIT: u64 = 4,101,killed,2,reject_invalid_manifest_and_size_overrun
+packed_guard,packed.limit() == 0,false,101,killed,2,reject_invalid_manifest_and_size_overrun
+decoded,12 << 20,64 << 20,101,killed,2,reject_invalid_manifest_and_size_overrun
+overread,reader.take(limit + 1),reader.take(limit + 2),101,killed,2,reject_invalid_manifest_and_size_overrun
+truncate,reader.take(limit + 1),reader.take(limit),101,killed,2,reject_invalid_manifest_and_size_overrun
+exact,as u64 > limit,as u64 >= limit,101,killed,2,reject_invalid_manifest_and_size_overrun
+capacity,end.next_power_of_two(),2 * end.next_power_of_two(),101,killed,2,reject_invalid_manifest_and_size_overrun
+interrupt,"=> continue,","=> return Ok(bytes),",101,killed,2,reject_invalid_manifest_and_size_overrun
+restored,,,0,clean,2,

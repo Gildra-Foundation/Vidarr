@@ -1,0 +1,10 @@
+running 7 tests
+test catalog::tests::account_for_every_realm_before_modifier_and_level_checks ... ok
+test catalog::tests::binding_and_price_boundary ... ok
+test catalog::tests::eligibility_matches_generated_class_race_and_faction_masks ... ok
+test catalog::tests::wire_slots_and_dual_wield_proficiencies ... ok
+test snapshot::tests::generated_late_failures_publish_nothing_and_preserve_bonus_order ... ok
+test snapshot::tests::reject_invalid_manifest_and_size_overrun ... ok
+test snapshot::tests::replay_every_pinned_realm_without_filtering ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 49.75s

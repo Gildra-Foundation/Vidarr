@@ -4,7 +4,7 @@ use crate::snapshot::{self, Auction, Receipt};
 use flate2::read::MultiGzDecoder;
 use serde::{de::DeserializeOwned, Deserialize};
 use sha2::{Digest, Sha256};
-use std::{collections::HashMap, fs::File, io::Read, path::Path};
+use std::{collections::HashMap, fs::File, path::Path};
 
 const VERSIONS: [&str; 2] = ["12.1.0.69587", "12.1.5.70783"];
 const FIELDS: [&str; 14] = [
@@ -126,22 +126,14 @@ struct Records<T> {
 }
 
 fn read<T: DeserializeOwned>(path: &Path, pin: &str) -> Result<T, String> {
-    const MAX: u64 = 16 << 20;
-    let mut bytes = Vec::new();
-    File::open(path)
-        .and_then(|f| f.take(MAX + 1).read_to_end(&mut bytes))
-        .map_err(|e| e.to_string())?;
-    if bytes.len() as u64 > MAX || format!("{:x}", Sha256::digest(&bytes)) != pin {
+    // The pinned catalogs peak at 66,549 B compressed and 1,991,376 B
+    // decoded. Authenticate the smaller buffer before expanding anything.
+    let file = File::open(path).map_err(|e| e.to_string())?;
+    let bytes = snapshot::bounded(file, 128 << 10)?;
+    if format!("{:x}", Sha256::digest(&bytes)) != pin {
         return Err(format!("catalog hash mismatch at {}", path.display()));
     }
-    let mut raw = Vec::new();
-    MultiGzDecoder::new(bytes.as_slice())
-        .take(MAX + 1)
-        .read_to_end(&mut raw)
-        .map_err(|e| e.to_string())?;
-    if raw.len() as u64 > MAX {
-        return Err("oversized catalog".into());
-    }
+    let raw = snapshot::bounded(MultiGzDecoder::new(bytes.as_slice()), 2 << 20)?;
     serde_json::from_slice(&raw).map_err(|e| format!("{}: {e}", path.display()))
 }
 
@@ -298,8 +290,34 @@ mod tests {
     }
 
     const ROOT: &str = "../../apps/web/tests/auction/completion/fixtures";
+
+    fn check_catalog_limits() {
+        use flate2::{write::GzEncoder, Compression};
+        use std::{fs, io::Read};
+        let path = std::env::temp_dir().join(format!("vidarr-catalog-{}", std::process::id()));
+        File::create_new(&path).unwrap().set_len(131_073).unwrap();
+        assert_eq!(
+            read::<()>(&path, "").unwrap_err(),
+            "archive exceeds 131072 bytes"
+        );
+        let mut out = GzEncoder::new(Vec::new(), Compression::fast());
+        std::io::copy(&mut std::io::repeat(0).take(2_097_153), &mut out).unwrap();
+        let packed = out.finish().unwrap();
+        fs::write(&path, &packed).unwrap();
+        let pin = format!("{:x}", Sha256::digest(&packed));
+        assert!(read::<()>(&path, "")
+            .unwrap_err()
+            .contains("catalog hash mismatch"));
+        assert_eq!(
+            read::<()>(&path, &pin).unwrap_err(),
+            "archive exceeds 2097152 bytes"
+        );
+        fs::remove_file(path).unwrap();
+    }
+
     #[test]
     fn binding_and_price_boundary() {
+        check_catalog_limits();
         let root = Path::new(ROOT);
         assert!(Catalog::load(root, "../eu-20261224").is_err());
         let mut db = Catalog::load(root, "us-20261225").unwrap();

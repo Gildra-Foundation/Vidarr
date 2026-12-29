@@ -1,0 +1,6 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,3,
+packed,128 << 10,16 << 20,101,killed,3,binding_and_price_boundary
+digest,"format!(""{:x}"", Sha256::digest(&bytes)) != pin",false,101,killed,3,binding_and_price_boundary
+decoded,2 << 20,16 << 20,101,killed,3,binding_and_price_boundary
+restored,,,0,clean,3,

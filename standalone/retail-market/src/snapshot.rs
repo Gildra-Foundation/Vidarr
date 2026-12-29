@@ -5,8 +5,12 @@ use serde::{Deserialize, Deserializer, Serialize};
 use sha2::{Digest, Sha256};
 use std::{collections::HashSet, fs::File, io::Read, path::Path};
 
-const MANIFEST_LIMIT: u64 = 1024 * 1024;
-const DATA_LIMIT: u64 = 64 * 1024 * 1024;
+// Maximum observed sizes in the pinned captures are 1,468 B, 1,036,547 B
+// and 11,299,741 B. Both gzip input and output are untrusted until the
+// decoded digest matches the authenticated manifest.
+const MANIFEST_LIMIT: u64 = 4 << 10;
+const PACKED_LIMIT: u64 = 2 << 20;
+const DATA_LIMIT: u64 = 12 << 20;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -123,16 +127,29 @@ fn sha256(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 
-fn bounded(reader: impl Read, limit: u64) -> Result<Vec<u8>, String> {
+/// Probe one byte beyond the limit without growing the destination for it.
+/// Reserve in powers of two even on short reads. The largest request for
+/// an unverified realm is 16 MiB, and small realms keep their smaller caps.
+pub(crate) fn bounded(reader: impl Read, limit: u64) -> Result<Vec<u8>, String> {
+    let mut source = reader.take(limit + 1);
+    let mut chunk = [0; 8192];
     let mut bytes = Vec::new();
-    reader
-        .take(limit + 1)
-        .read_to_end(&mut bytes)
-        .map_err(|e| e.to_string())?;
-    if bytes.len() as u64 > limit {
-        return Err(format!("archive exceeds {limit} bytes"));
+    loop {
+        let n = match source.read(&mut chunk) {
+            Ok(0) => return Ok(bytes),
+            Ok(n) => n,
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(e) => return Err(e.to_string()),
+        };
+        let end = bytes.len() + n;
+        if end as u64 > limit {
+            return Err(format!("archive exceeds {limit} bytes"));
+        }
+        if end > bytes.capacity() {
+            bytes.reserve_exact(end.next_power_of_two() - bytes.len());
+        }
+        bytes.extend_from_slice(&chunk[..n]);
     }
-    Ok(bytes)
 }
 
 fn receipt(raw: &[u8], realm: u32, trusted: &str) -> Result<Receipt, String> {
@@ -189,8 +206,12 @@ pub fn read(
     let open = |name: &str| File::open(dir.join(name)).map_err(|e| format!("{name}: {e}"));
     let manifest = bounded(open("manifest.json")?, MANIFEST_LIMIT)?;
     let info = receipt(&manifest, realm, trusted_manifest)?;
-    let gz = MultiGzDecoder::new(open(&format!("{realm}.json.gz"))?);
-    let bytes = bounded(gz, DATA_LIMIT)?;
+    let mut packed = open(&format!("{realm}.json.gz"))?.take(PACKED_LIMIT + 1);
+    let decoded = bounded(MultiGzDecoder::new(&mut packed), DATA_LIMIT);
+    if packed.limit() == 0 {
+        return Err(format!("compressed archive exceeds {PACKED_LIMIT} bytes"));
+    }
+    let bytes = decoded?;
     if sha256(&bytes) != info.digest {
         return Err(format!("realm {realm}: digest mismatch"));
     }
@@ -313,6 +334,77 @@ mod tests {
         assert!(receipt(&data, 7, &sha256(&data)).is_err());
         assert_eq!(bounded(&bytes[..], 2).unwrap(), bytes);
         assert!(bounded(&bytes[..], 1).is_err());
+        check_short_reads();
+        check_archive_limits();
+    }
+
+    fn check_short_reads() {
+        struct Fragments {
+            left: usize,
+            interrupted: bool,
+        }
+        impl Read for Fragments {
+            fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+                if !self.interrupted {
+                    self.interrupted = true;
+                    return Err(std::io::ErrorKind::Interrupted.into());
+                }
+                let n = self.left.min(self.left % 211 + 1).min(buf.len());
+                self.left -= n;
+                buf[..n].fill(42);
+                Ok(n)
+            }
+        }
+        for i in 0..128 {
+            let limit = (i * 499) % 32_768;
+            for extra in [0, 1, 983] {
+                let mut src = Fragments {
+                    left: limit + extra,
+                    interrupted: false,
+                };
+                let result = bounded(&mut src, limit as u64);
+                if extra == 0 {
+                    let bytes = result.unwrap();
+                    assert_eq!(bytes, vec![42; limit]);
+                    assert!(bytes.capacity() <= limit.next_power_of_two());
+                } else {
+                    assert!(result.is_err());
+                    assert_eq!(src.left, extra - 1);
+                }
+            }
+        }
+    }
+
+    fn check_archive_limits() {
+        let tmp = std::env::temp_dir().join(format!("vidarr-limits-{}", std::process::id()));
+        fs::create_dir(&tmp).unwrap();
+        let body = br#"{"auctions":[]}"#;
+        let manifest = serde_json::to_vec(&envelope(body, 0)).unwrap();
+        let digest = sha256(&manifest);
+        let reject = || read(&tmp, 7, &digest, |_| panic!("unexpected lot")).unwrap_err();
+        fs::write(tmp.join("manifest.json"), [0; 4097]).unwrap();
+        assert_eq!(reject(), "archive exceeds 4096 bytes");
+        fs::write(tmp.join("manifest.json"), manifest).unwrap();
+
+        // A valid first member must not hide a second one past either cap.
+        for (size, compression, error) in [
+            (
+                2 << 20,
+                Compression::none(),
+                "compressed archive exceeds 2097152 bytes",
+            ),
+            (
+                12 << 20,
+                Compression::fast(),
+                "archive exceeds 12582912 bytes",
+            ),
+        ] {
+            let mut out = GzEncoder::new(gzip(body), compression);
+            std::io::copy(&mut std::io::repeat(b' ').take(size), &mut out).unwrap();
+            fs::write(tmp.join("7.json.gz"), out.finish().unwrap()).unwrap();
+            assert_eq!(reject(), error);
+        }
+        fs::remove_dir_all(&tmp).unwrap();
     }
 
     fn gzip(bytes: &[u8]) -> Vec<u8> {
