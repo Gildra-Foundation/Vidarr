@@ -40,7 +40,7 @@ set -euo pipefail
 d=docs/gildra-engine/fury-rotation/hybrid/racial-cli
 proof=$(git log -1 --diff-filter=A --format=%H -- "$d/record_cli.py")
 out=$(mktemp -d)
-git archive f1b68fe1 standalone docs/gildra-engine apps/web/tests/auction/completion/fixtures | tar -xf - -C "$out"
+git archive f1b68fe1 standalone docs/gildra-engine packages/gear-core apps/web/tests/auction/completion/fixtures | tar -xf - -C "$out"
 git archive bffc2849 standalone/retail-market/src/{catalog,intake,reservations}.rs | tar -xf - -C "$out"
 git archive "$proof" standalone/retail-market/tests/independent.rs "$d" | tar -xf - -C "$out"
 cd "$out/standalone/retail-market"
