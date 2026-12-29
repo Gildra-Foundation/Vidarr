@@ -1,0 +1,18 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,9,
+only_pairs,sums + offers + 1,sums,101,killed,9,equipment_flags_match_actors_and_fund_every_diagnostic_row generated_equipment_orders_preserve_shared_views_and_streaming_cost two_slot_bound_is_attainable_when_both_original_items_are_offered
+lose_baseline,sums + offers + 1,sums + offers,101,killed,9,equipment_flags_match_actors_and_fund_every_diagnostic_row generated_equipment_orders_preserve_shared_views_and_streaming_cost two_slot_bound_is_attainable_when_both_original_items_are_offered
+lose_singles,sums + offers + 1,sums + 1,101,killed,9,equipment_flags_match_actors_and_fund_every_diagnostic_row generated_equipment_orders_preserve_shared_views_and_streaming_cost two_slot_bound_is_attainable_when_both_original_items_are_offered
+inflate_fixed,if changed {,if true {,101,killed,9,equipment_flags_match_actors_and_fund_every_diagnostic_row generated_equipment_orders_preserve_shared_views_and_streaming_cost generated_plans_agree_with_distinct_keys_and_plain_accumulation mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows preflight_checks_every_reservation_and_all_input_limits variable_budgets_reserve_different_market_payloads_but_share_catalogs
+fixed_output,"sum_cap(offers, sums, changed)",sums,101,killed,9,generated_equipment_orders_preserve_shared_views_and_streaming_cost
+fixed_control,"sum_cap(offers, sums, modified)",sums,101,killed,9,equipment_flags_match_actors_and_fund_every_diagnostic_row generated_equipment_orders_preserve_shared_views_and_streaming_cost
+first_actor,flags[i % wearers.len()],flags[0],101,killed,9,equipment_flags_match_actors_and_fund_every_diagnostic_row generated_equipment_orders_preserve_shared_views_and_streaming_cost
+extra_flags,changed.len() != wearers.len(),changed.len() < wearers.len(),101,killed,9,equipment_flags_match_actors_and_fund_every_diagnostic_row
+missing_flags,changed.len() != wearers.len(),changed.len() > wearers.len(),101,killed,9,equipment_flags_match_actors_and_fund_every_diagnostic_row
+unknown_source,"shape(name, realm, Wearer::BloodElf81)","shape(name, realm, Wearer::BloodElf81).or(Some((1,1,1,1)))",101,killed,9,serial_sources_exclude_market_residency_and_fit_exactly
+drop_catalog,CATALOG + SCRATCH.max(,SCRATCH.max(,101,killed,9,serial_sources_exclude_market_residency_and_fit_exactly
+wrong_realm_space,"archive_bytes(rows, raw));","archive_bytes(1, raw));",101,killed,9,serial_sources_exclude_market_residency_and_fit_exactly
+strict_source,source_bytes > self.limit_bytes,source_bytes >= self.limit_bytes,101,killed,9,serial_sources_exclude_market_residency_and_fit_exactly
+load_concurrently,self.limit_bytes - self.source_shared_bytes,self.limit_bytes - self.shared_bytes,101,killed,9,serial_sources_exclude_market_residency_and_fit_exactly
+free_profiles,source_shared_bytes = shared_bytes,source_shared_bytes = TABLES + workers * WORKER,101,killed,9,serial_sources_exclude_market_residency_and_fit_exactly
+restored,,,0,clean,9,

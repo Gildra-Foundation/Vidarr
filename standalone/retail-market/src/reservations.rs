@@ -55,13 +55,39 @@ pub fn bounds(capture: &str, realm: u32) -> Result<(usize, usize), String> {
     bounds_for(capture, realm, Wearer::BloodElf81)
 }
 pub fn bounds_for(capture: &str, realm: u32, wearer: Wearer) -> Result<(usize, usize), String> {
+    bounds_with_equipment(capture, realm, wearer, false)
+}
+
+// All affordable two-purchase sums already occur in the pinned enumeration.
+// Replacing the baseline adds at most one sum per single purchase, plus the
+// new baseline itself. Neither a smaller budget nor removing owned lots can
+// enlarge the two-purchase set. Only valid for these two independent slots.
+fn sum_cap(offers: usize, sums: usize, changed: bool) -> usize {
+    if changed {
+        sums + offers + 1
+    } else {
+        sums
+    }
+}
+
+pub fn bounds_with_equipment(
+    capture: &str,
+    realm: u32,
+    wearer: Wearer,
+    changed: bool,
+) -> Result<(usize, usize), String> {
     shape(capture, realm, wearer)
-        .map(|(_, _, offers, sums)| (offers, sums))
+        .map(|(_, _, offers, sums)| (offers, sum_cap(offers, sums, changed)))
         .ok_or_else(|| format!("no reserved dimensions for {capture}/{realm}"))
+}
+
+fn archive_bytes(rows: usize, raw: usize) -> usize {
+    2 * MIB + raw.next_power_of_two() + rows.next_power_of_two() * 384
 }
 
 #[derive(Debug)]
 pub struct Plan {
+    source_shared_bytes: usize,
     limit_bytes: usize,
     shared_bytes: usize,
     request_bytes: Vec<usize>,
@@ -86,6 +112,7 @@ impl Plan {
             jobs,
             profiles,
             &[Wearer::BloodElf81],
+            None,
             exhaustive,
             workers,
             limit_bytes,
@@ -109,28 +136,61 @@ impl Plan {
         workers: usize,
         limit_bytes: usize,
     ) -> Result<Self, String> {
-        Self::check_profiles(wearers.len(), limit_bytes)?;
-        if !jobs.len().is_multiple_of(wearers.len())
-            || jobs
-                .chunks_exact(wearers.len())
-                .any(|block| block.iter().any(|key| key != &block[0]))
-        {
-            return Err("incomplete or misordered market jobs".into());
-        }
         Self::reserve(
             jobs,
             wearers.len(),
             wearers,
+            None,
             exhaustive,
             workers,
             limit_bytes,
         )
     }
 
+    /// One flag per profile in CLI order, including repeated wearers.
+    /// The caller sets it whenever the pinned gear has been replaced.
+    pub fn for_equipment(
+        jobs: &[(&str, u32, u64)],
+        wearers: &[Wearer],
+        changed: &[bool],
+        exhaustive: bool,
+        workers: usize,
+        limit_bytes: usize,
+    ) -> Result<Self, String> {
+        if changed.len() != wearers.len() {
+            return Err("equipment flags do not match profile count".into());
+        }
+        Self::reserve(
+            jobs,
+            wearers.len(),
+            wearers,
+            Some(changed),
+            exhaustive,
+            workers,
+            limit_bytes,
+        )
+    }
+
+    /// Preflight one serial source scan before loading any market catalogs
+    /// or prepared views. This covers one Catalog::collect_all pass without
+    /// per-variant caches. Drop the source before opening the next one.
+    pub fn check_source(&self, name: &str, realm: u32) -> Result<(), String> {
+        // Raw dimensions are common to every wearer. Unknown sources cannot
+        // use the conservative fallback for an ordinary failed job.
+        let (rows, raw, _, _) = shape(name, realm, Wearer::BloodElf81)
+            .ok_or_else(|| format!("unknown equipment source {name}/{realm}"))?;
+        let source_bytes = CATALOG + SCRATCH.max(archive_bytes(rows, raw));
+        if source_bytes > self.limit_bytes - self.source_shared_bytes {
+            return Err(format!("unfunded equipment source {name}/{realm}"));
+        }
+        Ok(())
+    }
+
     fn reserve(
         jobs: &[(&str, u32, u64)],
         profiles: usize,
         wearers: &[Wearer],
+        changed: Option<&[bool]>,
         exhaustive: bool,
         workers: usize,
         limit_bytes: usize,
@@ -140,6 +200,14 @@ impl Plan {
         }
         if jobs.is_empty() || profiles == 0 {
             return Err("empty market batch or profile list".into());
+        }
+        Self::check_profiles(profiles, limit_bytes)?;
+        if !jobs.len().is_multiple_of(wearers.len())
+            || jobs
+                .chunks_exact(wearers.len())
+                .any(|block| block.iter().any(|key| key != &block[0]))
+        {
+            return Err("incomplete or misordered market jobs".into());
         }
         let mut shared_bytes = TABLES + workers * WORKER;
         for (count, bytes) in [(profiles, PROFILE), (jobs.len(), OUTPUT)] {
@@ -154,6 +222,7 @@ impl Plan {
                 "shared reservation {shared_bytes} exceeds limit {limit_bytes}"
             ));
         }
+        let source_shared_bytes = shared_bytes;
         let mut captures = BTreeSet::new();
         let mut markets = BTreeSet::new();
         let mut prepared_bytes = 0usize;
@@ -186,7 +255,9 @@ impl Plan {
                     6144
                 },
             );
-            let (rows, raw, _, sums) = shape(name, realm, wearer).unwrap_or(fallback);
+            let (rows, raw, offers, sums) = shape(name, realm, wearer).unwrap_or(fallback);
+            let modified = changed.is_some_and(|flags| flags[i % wearers.len()]);
+            let sums = sum_cap(offers, sums, modified);
             if captures.insert(name) {
                 shared_bytes = shared_bytes
                     .checked_add(CATALOG)
@@ -204,7 +275,7 @@ impl Plan {
             // Transient catalog parsing, raw intake and solving run in
             // sequence. Cover old/new Vec capacities, bonuses and modifiers
             // during growth, with a scratch floor for catalogs and solving.
-            let intake = 2 * MIB + raw.next_power_of_two() + rows.next_power_of_two() * 384;
+            let intake = archive_bytes(rows, raw);
             let extra = if exhaustive { sums * CONTROL_ROW } else { 0 };
             // The thread that wins initialization can own all active level
             // caches. Reserve their growth even for the first job alone.
@@ -212,6 +283,7 @@ impl Plan {
             request_bytes.push(SCRATCH.max(intake + extra_cache) + extra);
         }
         let plan = Self {
+            source_shared_bytes,
             limit_bytes,
             shared_bytes: shared_bytes
                 .checked_add(prepared_bytes)
@@ -432,6 +504,187 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn serial_sources_exclude_market_residency_and_fit_exactly() {
+        let party = [Wearer::Dwarf90, Wearer::BloodElf81];
+        let plan =
+            |limit| Plan::for_equipment(&[US; 2], &party, &[true; 2], false, 8, limit).unwrap();
+        let base = 64 * MIB + 2 * (256 + 16) * KIB;
+        let exact = base + (2 + 42) * MIB;
+        let p = plan(exact);
+        let short = plan(exact - 1);
+        for _ in 0..2 {
+            p.check_source(EU.0, EU.1).unwrap();
+            assert!(short.check_source(EU.0, EU.1).is_err());
+            short.check_source(US.0, US.1).unwrap();
+        }
+        // A 7 MiB realm with 41,593 rows needs 34 MiB of scratch,
+        // independent of the number of levels in the downstream jobs.
+        let medium = ("us-20261225-0018", 11);
+        let exact = base + (2 + 34) * MIB;
+        plan(exact).check_source(medium.0, medium.1).unwrap();
+        assert!(plan(exact - 1).check_source(medium.0, medium.1).is_err());
+        for (capture, realm) in [("unknown", EU.1), (EU.0, US.1), (US.0, 0)] {
+            assert!(p.check_source(capture, realm).is_err());
+            assert!(bounds_with_equipment(capture, realm, party[0], true).is_err());
+        }
+    }
+
+    #[test]
+    fn equipment_flags_match_actors_and_fund_every_diagnostic_row() {
+        let party = [Wearer::Dwarf90; 2];
+        let plan = |jobs: &[(&str, u32, u64)], flags: &[bool], limit| {
+            Plan::for_equipment(jobs, &party, flags, true, 8, limit)
+        };
+        let jobs = [EU, EU, US, US];
+        for flags in [&[][..], &[true], &[true; 3], &[true; 4]] {
+            assert!(plan(&jobs, flags, 256 * MIB).is_err());
+        }
+        let flags = [false, true];
+        assert!(plan(&jobs[..3], &flags, 256 * MIB).is_err());
+        assert!(plan(&jobs[1..3], &flags, 256 * MIB).is_err());
+        let p = plan(&jobs, &flags, 256 * MIB).unwrap();
+        let exact = p.memory().shared_bytes + 42 * MIB + (5740 + 343 + 1) * 4096;
+        plan(&jobs, &flags, exact).unwrap();
+        assert!(plan(&jobs, &flags, exact - 1).is_err());
+        assert_eq!(p.memory().request_bytes[0], 42 * MIB + 5740 * 4096);
+        assert_eq!(p.memory().request_bytes[2], 32 * MIB + 30 * 4096);
+        assert_eq!(p.memory().request_bytes[3], 32 * MIB + (30 + 16 + 1) * 4096);
+        assert!(Plan::for_equipment(&[], &[], &[], true, 8, 256 * MIB).is_err());
+    }
+
+    #[test]
+    fn generated_equipment_orders_preserve_shared_views_and_streaming_cost() {
+        // Every sequence of one to four wearers, with both baseline flags.
+        let mut count = 0;
+        for n in 1..=4 {
+            let jobs = [EU, US]
+                .into_iter()
+                .flat_map(|job| std::iter::repeat_n(job, n))
+                .collect::<Vec<_>>();
+            for mut key in 0..6usize.pow(n as u32) {
+                let (party, flags): (Vec<_>, Vec<_>) = (0..n)
+                    .map(|_| {
+                        let choice = key % 6;
+                        key /= 6;
+                        (Wearer::ALL[choice / 2], choice % 2 == 1)
+                    })
+                    .unzip();
+                for full in [false, true] {
+                    let pinned = Plan::for_party(&jobs, &party, full, 8, 256 * MIB).unwrap();
+                    let p = Plan::for_equipment(&jobs, &party, &flags, full, 8, 256 * MIB).unwrap();
+                    assert_eq!(p.memory().shared_bytes, pinned.memory().shared_bytes);
+                    assert_eq!(p.prepared_bytes(), pinned.prepared_bytes());
+                    for (i, &(name, realm, _)) in jobs.iter().enumerate() {
+                        let w = party[i % n];
+                        let changed = flags[i % n];
+                        let (offers, sums) = bounds_for(name, realm, w).unwrap();
+                        let extra = if changed { offers + 1 } else { 0 };
+                        assert_eq!(
+                            bounds_with_equipment(name, realm, w, changed),
+                            Ok((offers, sums + extra))
+                        );
+                        let more = if full { extra * 4096 } else { 0 };
+                        assert_eq!(
+                            p.memory().request_bytes[i],
+                            pinned.memory().request_bytes[i] + more
+                        );
+                    }
+                }
+                count += 1;
+            }
+        }
+        assert_eq!(count, 1554);
+    }
+
+    #[test]
+    fn two_slot_bound_is_attainable_when_both_original_items_are_offered() {
+        // Each old single purchase is also a pair and so is the old baseline.
+        let sums = |base: [u32; 2]| {
+            let mut found = HashSet::new();
+            for head in [1, 2, base[0]] {
+                for chest in [10, 20, 30, base[1]] {
+                    found.insert(head + chest);
+                }
+            }
+            found.len()
+        };
+        assert_eq!(sums([1, 10]), 6);
+        assert_eq!(sums([100, 1000]), 12);
+        assert_eq!(sum_cap(5, sums([1, 10]), true), sums([100, 1000]));
+    }
+
+    #[test]
+    fn raw_caps_cover_independent_baselines_on_all_three_wearers() {
+        use crate::{catalog::Catalog, dbc, intake, levels};
+        let root = Path::new("../../apps/web/tests/auction/completion/fixtures");
+        let db = dbc::load(Path::new("data")).unwrap();
+        let checks = levels::load(Path::new("data")).unwrap();
+        let inputs = |name, realm| {
+            intake::collect_many(
+                &Catalog::load(root, name).unwrap(),
+                realm,
+                MAX_COPPER,
+                &db,
+                &checks,
+                &Wearer::ALL,
+                |_, _, _, _, _| {},
+            )
+            .unwrap()
+        };
+        let source = inputs(US.0, US.1);
+        let mut seen = 0;
+        for &(name, realm, _, _, _) in SHAPES {
+            let p = Plan::for_equipment(
+                &[(name, realm, MAX_COPPER); 3],
+                &Wearer::ALL,
+                &[true; 3],
+                true,
+                8,
+                256 * MIB,
+            )
+            .unwrap();
+            p.check_source(US.0, US.1).unwrap();
+            for ((w, input), (owner, equipped)) in inputs(name, realm).into_iter().zip(&source) {
+                assert_eq!(w, *owner);
+                let mut slots = input.slots;
+                let (offers, pinned) = bounds_for(name, realm, w).unwrap();
+                let (n, limit) = bounds_with_equipment(name, realm, w, true).unwrap();
+                assert_eq!(n, offers);
+                assert_eq!(n, slots[0].len() + slots[1].len());
+                let add = |slots: &[Vec<Offer<6>>; 2]| {
+                    let mut found = HashSet::new();
+                    for head in &slots[0] {
+                        for chest in &slots[1] {
+                            if head.price + chest.price <= MAX_COPPER {
+                                let key: [u64; 6] = std::array::from_fn(|i| {
+                                    u64::from(head.stats[i]) + u64::from(chest.stats[i])
+                                });
+                                found.insert(key);
+                            }
+                        }
+                    }
+                    found.len()
+                };
+                let pair_count = add(&slots);
+                assert!(pair_count <= pinned);
+                for (i, id) in [1859362742, 1860918173].into_iter().enumerate() {
+                    let item = equipped.slots[i].iter().find(|o| o.lot == id).unwrap();
+                    slots[i].push(Offer {
+                        lot: 0,
+                        price: 0,
+                        stats: item.stats,
+                    });
+                }
+                let actual = add(&slots);
+                assert!(actual <= limit);
+                println!("equipment,{name},{realm},{w:?},{offers},{pinned},{pair_count},{actual},{limit}");
+                seen += 1;
+            }
+        }
+        assert_eq!(seen, 42);
     }
 
     #[test]
