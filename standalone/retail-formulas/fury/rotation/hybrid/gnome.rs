@@ -59,7 +59,7 @@ fn same_speed_never_collapses_rage_limits() {
                                     weapon_bins: 24,
                                 },
                                 None,
-                                variable,
+                                crate::fury::rotation::TableMode::normal(variable),
                             )
                             .unwrap();
                         for recklessness in [false, true] {

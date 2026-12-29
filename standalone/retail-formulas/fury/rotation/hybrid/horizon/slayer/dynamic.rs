@@ -44,10 +44,22 @@ pub(in crate::fury::rotation::hybrid::horizon) struct Law {
     layout: impact::Layout,
     sd: Option<SuddenDeath>,
     rates: Vec<Speed>,
+    periods: [f64; 2],
+    damage: Damage,
+    boost: Option<Box<BloodFury>>,
+}
+
+// Same feedback, clocks and draws. Only the damage operands change.
+struct BloodFury {
+    phases: Vec<Arc<Storm>>,
+    slayer: Option<Slayer>,
+    damage: Damage,
+}
+
+struct Damage {
     // [Berserk × Recklessness × Avatar][health]. Immutable tables stay
     // shared, including the aliased columns of builds without Avatar.
     snapshots: Vec<[Arc<Model>; 4]>,
-    periods: [f64; 2],
     // Per strength, Recklessness, Enrage, ready/locked ICD and hand mask.
     white_modes: usize,
     white: Vec<[WhiteLaw; 3]>,
@@ -183,6 +195,8 @@ impl Law {
         map: [usize; 4],
         off_us: u64,
         charge: Rage,
+        powered: Vec<Arc<Storm>>,
+        is_slayer: bool,
     ) -> Result<Self, Failure> {
         let phase = &phases[0];
         let b = c.build;
@@ -228,49 +242,74 @@ impl Law {
         {
             return Err(Error::Entry.into());
         }
-        let mut snapshots = Vec::with_capacity(4 * (1 + usize::from(levels)));
-        // The snapshot array aliases a missing buff. The white table
-        // stores only reachable rows, so its physical stride can differ.
-        let white_modes = 1 + usize::from(phase.phases.cast().is_some());
-        let mut white = Vec::with_capacity(4 * white_modes * (1 + usize::from(levels)));
-        for level in 0..=levels {
-            let (stats, _) = b.precombat_with_berserk(c.race, c.items, c.full_plate, level)?;
-            for recklessness in [false, true] {
-                for avatar in [false, true] {
-                    snapshots.push(map.map(|slot| {
-                        let t = &phases[slot];
-                        let modes = t
-                            .stacks
-                            .as_ref()
-                            .map_or(&t.phases, |s| s.level(&t.phases, level));
-                        Arc::clone(modes.shared_snapshot(recklessness, avatar))
-                    }));
-                }
-                if recklessness && phase.phases.cast().is_none() {
-                    break;
-                }
-                for enraged in [false, true] {
-                    let pair = b.auto_attacks(
-                        c.race,
-                        &stats,
-                        c.weapons,
-                        Active {
-                            berserker_stance: stance,
-                            recklessness,
-                            enraged,
-                            ..Default::default()
-                        },
-                    )?;
-                    for ready in [false, true] {
-                        white.push([
-                            pair.wild(White::Main, ready)?,
-                            pair.wild(White::Off, ready)?,
-                            pair.wild(White::Both, ready)?,
-                        ]);
+        let compile = |phases: &[Arc<Storm>], boosted: bool| -> Result<Damage, Failure> {
+            let mut snapshots = Vec::with_capacity(4 * (1 + usize::from(levels)));
+            // The snapshot array aliases a missing buff. The white table
+            // stores only reachable rows, so its physical stride can differ.
+            let white_modes = 1 + usize::from(phase.phases.cast().is_some());
+            let mut white = Vec::with_capacity(4 * white_modes * (1 + usize::from(levels)));
+            for level in 0..=levels {
+                let (stats, _) =
+                    b.precombat_window(c.race, c.items, c.full_plate, level, boosted)?;
+                for recklessness in [false, true] {
+                    for avatar in [false, true] {
+                        snapshots.push(map.map(|slot| {
+                            let t = &phases[slot];
+                            let modes = t
+                                .stacks
+                                .as_ref()
+                                .map_or(&t.phases, |s| s.level(&t.phases, level));
+                            Arc::clone(modes.shared_snapshot(recklessness, avatar))
+                        }));
+                    }
+                    if recklessness && phase.phases.cast().is_none() {
+                        break;
+                    }
+                    for enraged in [false, true] {
+                        let pair = b.auto_attacks(
+                            c.race,
+                            &stats,
+                            c.weapons,
+                            Active {
+                                berserker_stance: stance,
+                                recklessness,
+                                enraged,
+                                ..Default::default()
+                            },
+                        )?;
+                        for ready in [false, true] {
+                            white.push([
+                                pair.wild(White::Main, ready)?,
+                                pair.wild(White::Off, ready)?,
+                                pair.wild(White::Both, ready)?,
+                            ]);
+                        }
                     }
                 }
             }
-        }
+            Ok(Damage {
+                snapshots,
+                white,
+                white_modes,
+            })
+        };
+        let damage = compile(phases, false)?;
+        let boost = if racial == crate::fury::racial::RacialAction::BloodFury {
+            if powered.len() != phases.len() {
+                return Err(Error::Entry.into());
+            }
+            Some(Box::new(BloodFury {
+                damage: compile(&powered, true)?,
+                slayer: is_slayer
+                    .then(|| {
+                        Slayer::new(c, &powered[0], crate::fury::rotation::TableMode::BloodFury)
+                    })
+                    .transpose()?,
+                phases: powered,
+            }))
+        } else {
+            None
+        };
         let m = &phase.phases.up;
         Ok(Self {
             timing: SlayerTiming::default(),
@@ -295,10 +334,9 @@ impl Law {
             .map_err(|_| Error::Overflow)?,
             rates,
             racial,
-            snapshots,
-            white_modes,
+            damage,
+            boost,
             auras,
-            white,
             layout: impact::Layout::new(m.rampage_delay, m.ww_delay)?,
             speed,
             periods: c.weapons.map(|w| (w.speed * 1000.).round()),
@@ -421,11 +459,28 @@ impl Law {
         Ok(())
     }
 
+    pub fn power_phases(&self) -> &[Arc<Storm>] {
+        self.boost.as_ref().map_or(&[], |b| &b.phases)
+    }
+
+    #[inline]
+    fn active_power(&self, x: &Point) -> Option<&BloodFury> {
+        self.boost
+            .as_deref()
+            .filter(|_| x.racial.live(self.racial) > 0)
+    }
+
+    #[inline]
+    fn damage(&self, x: &Point) -> &Damage {
+        self.active_power(x).map_or(&self.damage, |b| &b.damage)
+    }
+
     fn white(&self, x: &Point, idx: usize) -> &WhiteLaw {
-        let level = self.white_modes * usize::from(x.auras.berserk()) + usize::from(x.reck > 0);
+        let damage = self.damage(x);
+        let level = damage.white_modes * usize::from(x.auras.berserk()) + usize::from(x.reck > 0);
         let i = 2 * (2 * level + usize::from(x.s.enrage > 0))
             + usize::from(self.speed.wild_ready(&x.speed));
-        &self.white[i][idx]
+        &damage.white[i][idx]
     }
 
     // Only the two-hit, eligible pair merges outcomes with different
@@ -548,17 +603,29 @@ impl<'a> View<'a> {
         self.phases_for(self.h, x)
     }
     fn phases_for(&self, h: &'a Horizon, x: &Point) -> &'a Phases {
-        let t = &h.phases[h.map[self.hp.index(x.elapsed)]];
+        let phases = h
+            .variable
+            .as_ref()
+            .and_then(|v| v.active_power(x))
+            .map_or(&h.phases, |b| &b.phases);
+        let t = &phases[h.map[self.hp.index(x.elapsed)]];
         t.stacks
             .as_ref()
             .map_or(&t.phases, |s| s.level(&t.phases, x.auras.berserk()))
     }
     #[inline]
     fn model(&self, x: &Point) -> &'a Model {
-        &self.law.snapshots[2 * x.level() + usize::from(x.s.storm.0 > 0)][self.hp.index(x.elapsed)]
+        &self.law.damage(x).snapshots[2 * x.level() + usize::from(x.s.storm.0 > 0)]
+            [self.hp.index(x.elapsed)]
     }
+    fn slayer_at(&self, x: &Point) -> Option<&'a Slayer> {
+        self.law
+            .active_power(x)
+            .map_or(self.slayer, |b| b.slayer.as_ref())
+    }
+
     fn terms(&self, x: &Point) -> Result<&'a Terms, Failure> {
-        Ok(&self.slayer.ok_or(Error::Entry)?.levels[x.level()])
+        Ok(&self.slayer_at(x).ok_or(Error::Entry)?.levels[x.level()])
     }
     fn factor(&self, x: &Point) -> f64 {
         self.slayer
@@ -681,7 +748,7 @@ mod tests {
                                 + 2 * usize::from(reck)
                                 + usize::from(avatar);
                             let original = p.snapshot(reck, avatar);
-                            assert!(std::ptr::eq(original, &*law.snapshots[index][i]));
+                            assert!(std::ptr::eq(original, &*law.damage.snapshots[index][i]));
                             if level == 0 {
                                 let mut x = Point {
                                     elapsed,
@@ -714,7 +781,7 @@ mod tests {
                 .pop()
                 .unwrap();
             let law = h.variable.as_ref().unwrap();
-            assert_eq!(law.white_modes, 1);
+            assert_eq!(law.damage.white_modes, 1);
             assert_eq!(law.auras.levels(), 10);
             let mut x = Point::default();
             x.auras.manual(&law.auras).unwrap();
@@ -1062,3 +1129,6 @@ mod sync;
 
 #[cfg(test)]
 mod choices;
+
+#[cfg(test)]
+mod blood_fury;

@@ -131,7 +131,17 @@ mod tests {
     fn rejects_missing_weapon_invalid_stats_and_unsupported_race() {
         let fury = Fury::at_level(&[], 81).unwrap();
         let stats = fury.precombat("blood_elf", &[], false).unwrap();
-        assert_eq!(fury.opening_charge("orc", &stats, 10.), Err(Error::Entry));
+        for race in ["orc", "troll"] {
+            let base = fury.precombat(race, &[], false).unwrap();
+            assert_eq!(
+                fury.opening_charge(race, &base, 10.).unwrap(),
+                fury.opening_charge("pandaren", &base, 10.).unwrap()
+            );
+        }
+        assert_eq!(
+            fury.opening_charge("maghar_orc", &stats, 10.),
+            Err(Error::Entry)
+        );
         for dps in [0., -1., f64::NAN, f64::INFINITY] {
             assert_eq!(
                 fury.opening_charge("blood_elf", &stats, dps),

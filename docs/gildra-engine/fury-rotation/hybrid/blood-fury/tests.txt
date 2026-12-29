@@ -1,0 +1,7 @@
+test fury::charge::tests::elkardia_uses_main_hand_ap_and_the_charge_cast_mask ... ok
+test fury::charge::tests::main_hand_truncation_crit_cap_and_dwarf_bonus ... ok
+test fury::charge::tests::rejects_missing_weapon_invalid_stats_and_unsupported_race ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::blood_fury::both_hands_and_slayer_use_the_half_open_interval ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::blood_fury::charge_and_instant_contacts_precede_power_then_all_damage_reads_active_ap ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::blood_fury::one_hundred_twenty_second_reuse_is_independent_of_recklessness_and_worker_order ... ok
+test fury::rotation::hybrid::horizon::slayer::dynamic::blood_fury::rend_tick_exactly_at_expiry_uses_unbuffed_ap ... ok

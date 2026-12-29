@@ -582,7 +582,20 @@ impl Horizon {
             return None;
         }
         let mut ratio: Option<f64> = None;
-        for (a, b) in self.phases.iter().zip(&other.phases) {
+        let left = self.variable.as_ref().map_or(&[][..], |v| v.power_phases());
+        let right = other
+            .variable
+            .as_ref()
+            .map_or(&[][..], |v| v.power_phases());
+        if left.len() != right.len() {
+            return None;
+        }
+        for (a, b) in self
+            .phases
+            .iter()
+            .chain(left)
+            .zip(other.phases.iter().chain(right))
+        {
             if a.key != b.key {
                 return None;
             }

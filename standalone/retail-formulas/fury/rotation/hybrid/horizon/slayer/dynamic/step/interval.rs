@@ -282,7 +282,7 @@ impl View<'_> {
             self.factor(x)
         };
         x.dots.advance(
-            self.slayer,
+            self.slayer_at(x),
             self.model(x),
             x.auras.berserk(),
             x.reck > 0,

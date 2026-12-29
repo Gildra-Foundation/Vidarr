@@ -382,7 +382,7 @@ mod tests {
                     c.target,
                     c.resolution,
                     None,
-                    true,
+                    crate::fury::rotation::TableMode::Live,
                 )
                 .unwrap();
             let plain = prepare(false, false, 0).unwrap();

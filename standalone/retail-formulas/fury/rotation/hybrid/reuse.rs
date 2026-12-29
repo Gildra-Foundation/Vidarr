@@ -149,6 +149,7 @@ fn redundant_snap(build: &Fury, clap: bool) -> Result<bool, Error> {
 pub(super) fn variable_thane(
     plan: &[super::Candidate<'_>],
     workers: usize,
+    mode: super::super::TableMode,
 ) -> Result<Vec<Arc<Storm>>, super::Failure> {
     let mut keys = BTreeMap::new();
     let mut unique = Vec::new();
@@ -191,7 +192,7 @@ pub(super) fn variable_thane(
         });
         order.push(*index);
     }
-    let tables: Vec<_> = Storm::thane_tables(&unique, workers, true)?
+    let tables: Vec<_> = Storm::thane_tables(&unique, workers, mode)?
         .into_iter()
         .map(Arc::new)
         .collect();

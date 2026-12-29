@@ -7,6 +7,25 @@ mod blast;
 mod bleed;
 mod blood;
 pub mod hybrid;
+
+/// One preparation mode per immutable damage table. The live solver
+/// owns all timing decisions, including the AP window.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum TableMode {
+    Fixed,
+    Live,
+    BloodFury,
+}
+
+impl TableMode {
+    fn normal(variable: bool) -> Self {
+        if variable {
+            Self::Live
+        } else {
+            Self::Fixed
+        }
+    }
+}
 mod power;
 mod power_age;
 mod priority_fold;
@@ -1750,7 +1769,7 @@ impl Fury {
             target,
             resolution,
             with_conductivity,
-            false,
+            TableMode::Fixed,
         )
     }
 
@@ -1764,11 +1783,13 @@ impl Fury {
         target: Target,
         resolution: Resolution,
         with_conductivity: Option<&'a Fury>,
-        variable: bool,
+        mode: TableMode,
     ) -> Result<impl Fn(bool, bool, u8) -> Result<Model, Failure> + 'a, Failure> {
         // Temporary racials require a solver with a live buff clock.
         let racial = super::racial::RacialAction::for_race(race);
-        if racial == super::racial::RacialAction::BloodFury
+        let variable = mode != TableMode::Fixed;
+        let boosted = mode == TableMode::BloodFury;
+        if (boosted && racial != super::racial::RacialAction::BloodFury)
             || (!variable && racial != super::racial::RacialAction::None)
         {
             return Err(Error::Entry.into());
@@ -1796,7 +1817,7 @@ impl Fury {
 
         let critical = self.racial_critical(race)?;
         Ok(move |recklessness, avatar, stacks| {
-            let (stats, _) = self.precombat_with_berserk(race, items, full_plate, stacks)?;
+            let (stats, _) = self.precombat_window(race, items, full_plate, stacks, boosted)?;
             let bleed = if self.entry(119139).is_some() && self.entry(112281).is_some() {
                 Some(self.bloodbath_bleed(race, &stats, dps, recklessness, avatar)?)
             } else {

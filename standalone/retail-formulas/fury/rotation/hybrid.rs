@@ -573,13 +573,13 @@ impl Storm {
         candidates: &[Candidate<'_>],
         workers: usize,
     ) -> Result<Vec<Self>, Failure> {
-        Self::thane_tables(candidates, workers, false)
+        Self::thane_tables(candidates, workers, super::TableMode::Fixed)
     }
 
     fn thane_tables(
         candidates: &[Candidate<'_>],
         workers: usize,
-        variable: bool,
+        mode: super::TableMode,
     ) -> Result<Vec<Self>, Failure> {
         let limit = std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?;
         let mut models = Vec::with_capacity(candidates.len());
@@ -595,7 +595,7 @@ impl Storm {
                     c.weapons,
                     c.target,
                     c.resolution,
-                    variable,
+                    mode,
                 )
             },
             |_, model| models.push(model),
@@ -805,7 +805,7 @@ impl Fury {
             weapons,
             target,
             resolution.into(),
-            false,
+            super::TableMode::Fixed,
         )
     }
 
@@ -871,8 +871,9 @@ impl Fury {
         weapons: [&Weapon; 2],
         target: Target,
         resolution: Resolution,
-        variable: bool,
+        mode: super::TableMode,
     ) -> Result<Storm, Failure> {
+        let variable = mode != super::TableMode::Fixed;
         let modes = self.thane_talents(variable)?;
         let background = modes.background_storm;
         let prepare = self.model_factory_timed(
@@ -884,7 +885,7 @@ impl Fury {
             target,
             resolution,
             None,
-            variable,
+            mode,
         )?;
         let down = prepare(false, false, 0)?;
         let has_avatar = self.entry(117402).is_some() || self.entry(112285).is_some();

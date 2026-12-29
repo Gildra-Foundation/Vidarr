@@ -10,12 +10,10 @@ use super::{
     Action, Candidate, Error, Failure, Reward, Storm,
 };
 use crate::fury::bloodbath::Bleed;
-use crate::{
-    fury::{
-        dominance::{Dominance, DominanceOutcome, DominanceState},
-        executioner::StackTerms,
-        Fury,
-    },
+use crate::fury::{
+    dominance::{Dominance, DominanceOutcome, DominanceState},
+    executioner::StackTerms,
+    Fury,
 };
 
 /// Validate the priority list and return whether to prepare Recklessness.
@@ -46,7 +44,10 @@ pub(super) fn talents(b: &Fury, variable: bool) -> Result<bool, Failure> {
     Ok(reck)
 }
 
-pub(super) fn phase(c: Candidate<'_>, variable: bool) -> Result<Storm, Failure> {
+use crate::fury::rotation::TableMode;
+
+pub(super) fn phase(c: Candidate<'_>, mode: TableMode) -> Result<Storm, Failure> {
+    let variable = mode != TableMode::Fixed;
     let b = c.build;
     let reck = talents(b, variable)?;
     let prepare = b.model_factory_timed(
@@ -58,7 +59,7 @@ pub(super) fn phase(c: Candidate<'_>, variable: bool) -> Result<Storm, Failure> 
         c.target,
         c.resolution,
         None,
-        variable,
+        mode,
     )?;
     let plain = prepare(false, false, 0)?;
     let timed = if reck {
@@ -169,7 +170,8 @@ impl Slayer {
         self.levels[0].rend.is_some()
     }
 
-    pub fn new(c: &Candidate<'_>, phase: &Storm, variable: bool) -> Result<Self, Failure> {
+    pub fn new(c: &Candidate<'_>, phase: &Storm, mode: TableMode) -> Result<Self, Failure> {
+        let variable = mode != TableMode::Fixed;
         let b = c.build;
         let dps = c.weapons.map(|w| w.dps);
         let crit = b.racial_critical(c.race)?;
@@ -178,7 +180,13 @@ impl Slayer {
         // Health affects the priority, never these two damage terms.
         let limit = phase.stacks.as_ref().map_or(0, |t| t.clock.levels());
         for k in 0..=limit {
-            let (stats, _) = b.precombat_with_berserk(c.race, c.items, c.full_plate, k)?;
+            let (stats, _) = b.precombat_window(
+                c.race,
+                c.items,
+                c.full_plate,
+                k,
+                mode == TableMode::BloodFury,
+            )?;
             for recklessness in [false, true] {
                 if recklessness && phase.phases.cast().is_none() {
                     break;

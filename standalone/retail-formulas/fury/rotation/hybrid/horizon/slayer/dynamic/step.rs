@@ -506,7 +506,7 @@ impl View<'_> {
             .blood
             .advance_fixed(x.s.blood, Some(a), crit, 0, self.h.unit)?;
         x.dots.apply(
-            self.slayer,
+            self.slayer_at(x),
             self.model(x),
             a,
             crit,
@@ -545,7 +545,7 @@ impl View<'_> {
                     x.s.execute = self.law.timing.cooldown(e.base_cooldown_ms, speed);
                 }
                 if x.sd.consume() && self.slayer.is_some() {
-                    let slayer = self.slayer.ok_or(Error::Entry)?;
+                    let slayer = self.slayer_at(x).ok_or(Error::Entry)?;
                     let t = self.terms(x)?;
                     let k = x.auras.executioner();
                     let rules = slayer.rules;

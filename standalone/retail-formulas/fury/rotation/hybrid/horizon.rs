@@ -344,24 +344,41 @@ impl Horizon {
             }
             layouts.push((map, plan.len() - start));
         }
-        let mut tables = match branch {
-            Branch::Thane if variable => super::reuse::variable_thane(&plan, workers)?,
-            Branch::Thane => Storm::prepare_many(&plan, workers)?
-                .into_iter()
-                .map(std::sync::Arc::new)
-                .collect(),
-            Branch::Slayer => {
-                let mut phases = Vec::with_capacity(plan.len());
-                markov::parallel::ordered(
-                    plan.len(),
-                    std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?,
-                    |i| slayer::phase(plan[i], variable),
-                    |_, model| phases.push(std::sync::Arc::new(model)),
-                )?;
-                phases
+        use super::super::TableMode;
+        let mode = TableMode::normal(variable);
+        let prepare = |plan: &[Candidate<'_>], mode: TableMode| -> Result<_, Failure> {
+            Ok(match branch {
+                Branch::Thane if variable => super::reuse::variable_thane(plan, workers, mode)?,
+                Branch::Thane => Storm::prepare_many(plan, workers)?
+                    .into_iter()
+                    .map(std::sync::Arc::new)
+                    .collect(),
+                Branch::Slayer => {
+                    let mut phases = Vec::with_capacity(plan.len());
+                    markov::parallel::ordered(
+                        plan.len(),
+                        std::num::NonZeroUsize::new(workers).ok_or(Error::Stats)?,
+                        |i| slayer::phase(plan[i], mode),
+                        |_, model| phases.push(std::sync::Arc::new(model)),
+                    )?;
+                    phases
+                }
             }
-        }
-        .into_iter();
+            .into_iter())
+        };
+        let mut tables = prepare(&plan, mode)?;
+        // Only Orcs need a second AP projection. Keep the two preparation
+        // batches separate so that neither can hit the other's reuse key.
+        let powered = |c: &Candidate<'_>| {
+            crate::fury::racial::RacialAction::for_race(c.race)
+                == crate::fury::racial::RacialAction::BloodFury
+        };
+        let boost_plan = plan.iter().copied().filter(powered).collect::<Vec<_>>();
+        let mut extra = if boost_plan.is_empty() {
+            Vec::new().into_iter()
+        } else {
+            prepare(&boost_plan, TableMode::BloodFury)?
+        };
         layouts
             .into_iter()
             .zip(candidates)
@@ -427,13 +444,19 @@ impl Horizon {
                             map,
                             pull.ok_or(Error::Entry)?.off_hand_us,
                             charge,
+                            if powered(c) {
+                                extra.by_ref().take(n).collect()
+                            } else {
+                                Vec::new()
+                            },
+                            branch == Branch::Slayer,
                         )?))
                     } else {
                         None
                     },
                     slayer: match branch {
                         Branch::Thane => None,
-                        Branch::Slayer => Some(Slayer::new(c, m, variable)?),
+                        Branch::Slayer => Some(Slayer::new(c, m, mode)?),
                     },
                     phases,
                     map,
