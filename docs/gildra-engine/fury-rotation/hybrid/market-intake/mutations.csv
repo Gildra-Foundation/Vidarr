@@ -1,0 +1,13 @@
+case,before,after,exit,status,tests,failed
+baseline,,,0,clean,2,
+socket,socket != 0,false,101,killed,2,every_stat_channel_is_preserved_or_explicitly_checked
+limit,rule.limited ||,false ||,101,killed,2,every_stat_channel_is_preserved_or_explicitly_checked
+set,rule.set ||,false ||,101,killed,2,every_stat_channel_is_preserved_or_explicitly_checked
+effect,gear != Equipment::default(),false,101,killed,2,every_stat_channel_is_preserved_or_explicitly_checked
+stamina,i != 2,i != 3,101,killed,2,every_stat_channel_is_preserved_or_explicitly_checked
+crit,"[0, 36, 27, 28, 29, 30]","[0, 36, 28, 27, 29, 30]",101,killed,2,every_stat_channel_is_preserved_or_explicitly_checked
+weapon,w.combat_dps,w.tooltip_dps,101,killed,2,every_stat_channel_is_preserved_or_explicitly_checked
+stock,a.quantity != 1,a.quantity == 0,101,killed,2,never_split_stacks_or_merge_lots_with_the_same_stats
+price,price: a.buyout.expect,price: 1 + a.buyout.expect,101,killed,2,never_split_stacks_or_merge_lots_with_the_same_stats
+slot,1 << i,1 << (i % 15),101,killed,2,never_split_stacks_or_merge_lots_with_the_same_stats
+restored,,,0,clean,2,
