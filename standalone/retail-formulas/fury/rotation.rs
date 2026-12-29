@@ -164,8 +164,8 @@ impl From<markov::Error> for Failure {
     }
 }
 
-/// Linear probability projection onto a rage grid. All points here divide
-/// the base cost and both caps. No random rounding or lost expected rage.
+/// Linear probability projection onto a rage grid. The last interval can
+/// be shorter than the others when the resource cap is off the grid.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Grid {
     Exact,
@@ -193,7 +193,7 @@ impl From<Grid> for Resolution {
     }
 }
 impl Grid {
-    fn uniform(self, rage: Rage) -> Result<[(Rage, f64); 2], Error> {
+    fn uniform(self, rage: Rage, cap: Rage) -> Result<[(Rage, f64); 2], Error> {
         let step = match self {
             Self::Exact => return Ok([(rage, 1.), (rage, 0.)]),
             Self::One => 1.,
@@ -202,11 +202,16 @@ impl Grid {
             Self::Thresholds => return Err(Error::Entry),
         };
         let x = rage.points() / step;
-        let upper = x.fract();
-        Ok([
-            (Rage::from_points(x.floor() * step)?, 1. - upper),
-            (Rage::from_points(x.ceil() * step)?, upper),
-        ])
+        let lo = x.floor() * step;
+        let hi = x.ceil() * step;
+        // E.g. 135.5 at the Gnome cap 136 must split evenly between
+        // 135 and 136. Clipping a 135/140 mixture would lose rage.
+        let (end, upper) = if hi > cap.points() {
+            (cap, (rage.points() - lo) / (cap.points() - lo))
+        } else {
+            (Rage::from_points(hi)?, x.fract())
+        };
+        Ok([(Rage::from_points(lo)?, 1. - upper), (end, upper)])
     }
 }
 
@@ -2445,7 +2450,12 @@ fn rage_projection_preserves_the_mean_for_every_input() {
     for tick in 0..=2600 {
         let points = tick as f64 / 20.;
         for grid in [Grid::Exact, Grid::One, Grid::Two, Grid::Five] {
-            let terms = grid.uniform(Rage::from_points(points).unwrap()).unwrap();
+            let terms = grid
+                .uniform(
+                    Rage::from_points(points).unwrap(),
+                    Rage::from_points(130.).unwrap(),
+                )
+                .unwrap();
             let mean = terms.iter().map(|(r, p)| r.points() * p).sum::<f64>();
             assert!((mean - points).abs() < 1e-12);
             assert!(terms.iter().all(|(r, p)| r.points() <= 130. && *p >= 0.));

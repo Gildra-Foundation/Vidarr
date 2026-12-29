@@ -1,0 +1,9 @@
+running 6 tests
+test fury::rotation::projection::tests::cached_uniform_grid_matches_direct_projection_at_every_balance ... ok
+test fury::rotation::projection::tests::exact_rage_needs_no_table_at_either_cap ... ok
+test fury::rotation::projection::tests::expectations_affordability_and_strict_comparisons_survive_projection ... ok
+test fury::rotation::projection::tests::partial_intervals_preserve_mass_mean_and_the_actual_cap ... ok
+test fury::rotation::rage_projection_preserves_the_mean_for_every_input ... ok
+test markov::feedback::tests::grouped_projection_retains_the_exact_success_to_wrap_ratio ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 559 filtered out

@@ -43,8 +43,8 @@ MUTATIONS = [
     (
         "uniform",
         PROJECTION,
-        "grid.uniform(Rage::from_units(t))",
-        "Grid::One.uniform(Rage::from_units(t))",
+        "grid.uniform(Rage::from_units(t), cap)",
+        "Grid::One.uniform(Rage::from_units(t), cap)",
     ),
     ("table_end", PROJECTION, "table.push([(cap, 1.)", "table.push([(cap, 0.)"),
     ("interpolation", PROJECTION, "lo), 1. - w", "lo), 1. + w"),

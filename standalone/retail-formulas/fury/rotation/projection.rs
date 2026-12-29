@@ -28,7 +28,7 @@ impl Projection {
         if !matches!(grid, Grid::Thresholds) {
             return Ok(Self::Table(
                 (0..=max)
-                    .map(|t| grid.uniform(Rage::from_units(t)))
+                    .map(|t| grid.uniform(Rage::from_units(t), cap))
                     .collect::<Result<_, _>>()?,
             ));
         }
@@ -83,7 +83,7 @@ mod tests {
             assert!(matches!(grid, Projection::Exact));
             for t in 0..=cap.units() {
                 let r = Rage::from_units(t);
-                assert_eq!(grid.project(r), Grid::Exact.uniform(r).unwrap());
+                assert_eq!(grid.project(r), Grid::Exact.uniform(r, cap).unwrap());
             }
         }
     }
@@ -95,15 +95,38 @@ mod tests {
                 let table = Projection::new(grid, cap, rage(80.), None, None).unwrap();
                 for t in 0..=cap.units() {
                     let r = Rage::from_units(t);
-                    assert_eq!(table.project(r), grid.uniform(r).unwrap());
+                    assert_eq!(table.project(r), grid.uniform(r, cap).unwrap());
                 }
             }
         }
     }
 
     #[test]
+    fn partial_intervals_preserve_mass_mean_and_the_actual_cap() {
+        for points in [100., 105., 130., 136., 136.5] {
+            let cap = rage(points);
+            for (grid, step) in [(Grid::One, 20), (Grid::Two, 40), (Grid::Five, 100)] {
+                let table = Projection::new(grid, cap, rage(80.), None, None).unwrap();
+                for tick in 0..=cap.units() {
+                    let r = Rage::from_units(tick);
+                    let [(a, p), (b, q)] = table.project(r);
+                    assert_eq!(a.units(), tick / step * step);
+                    assert_eq!(b.units(), (tick.div_ceil(step) * step).min(cap.units()));
+                    assert!(p >= 0. && q >= 0. && (p + q - 1.).abs() < 1e-14);
+                    assert!((a.points() * p + b.points() * q - r.points()).abs() < 1e-12);
+                }
+            }
+        }
+        let table = Projection::new(Grid::Five, rage(136.), rage(80.), None, None).unwrap();
+        assert_eq!(
+            table.project(rage(135.5)),
+            [(rage(135.), 0.5), (rage(136.), 0.5)]
+        );
+    }
+
+    #[test]
     fn expectations_affordability_and_strict_comparisons_survive_projection() {
-        for cap in [100., 130.] {
+        for cap in [100., 105., 130., 136.] {
             for (minimum, maximum) in [(20., 40.), (0., 20.), (17.5, 35.), (12.5, 37.5)] {
                 let grid = Projection::new(
                     Grid::Thresholds,

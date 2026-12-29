@@ -1,0 +1,15 @@
+label,old,new,status,failures
+baseline,,,pass,
+old_unbounded,hi > cap.points(),false,caught,partial_intervals_preserve_mass_mean_and_the_actual_cap
+zero_span,hi > cap.points(),hi >= cap.points(),caught,cached_uniform_grid_matches_direct_projection_at_every_balance partial_intervals_preserve_mass_mean_and_the_actual_cap
+clip_unadjusted,(rage.points() - lo) / (cap.points() - lo),x.fract(),caught,partial_intervals_preserve_mass_mean_and_the_actual_cap
+ignore_fraction,(rage.points() - lo),(rage.points().floor() - lo),caught,partial_intervals_preserve_mass_mean_and_the_actual_cap
+reverse_weights,"(lo)?, 1. - upper","(lo)?, upper",caught,partial_intervals_preserve_mass_mean_and_the_actual_cap
+uncapped_weight,(cap.points() - lo),(hi - lo),caught,partial_intervals_preserve_mass_mean_and_the_actual_cap
+wrong_step,Self::Two => 2.,Self::Two => 1.,caught,partial_intervals_preserve_mass_mean_and_the_actual_cap
+cache_ignores_cap,"grid.uniform(Rage::from_units(t), cap)","grid.uniform(Rage::from_units(t), Rage::from_units(3000))",caught,partial_intervals_preserve_mass_mean_and_the_actual_cap
+missing_last,"table.push([(cap, 1.)","table.push([(Rage::default(), 1.)",caught,expectations_affordability_and_strict_comparisons_survive_projection
+cache_loses_last,"(0..=max)
+                    .map","(0..max)
+                    .map",caught,cached_uniform_grid_matches_direct_projection_at_every_balance partial_intervals_preserve_mass_mean_and_the_actual_cap
+restored,,,pass,
