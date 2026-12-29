@@ -6,6 +6,7 @@ pub mod pairs;
 pub mod partition;
 pub mod precision;
 pub mod requests;
+pub mod rounds;
 pub mod stream;
 pub use partition::partition;
 

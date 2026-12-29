@@ -1,0 +1,22 @@
+case,before,after,exit,tests,failed
+baseline,,,0,7,
+single,initial < 2,initial < 1,101,7,rounds::tests::exact_boundaries_and_preflight
+offset,initial.checked_mul(5),initial.checked_mul(4),101,7,rounds::tests::exact_boundaries_and_preflight
+short,n <= 4 * initial,n <= 2 * initial,101,7,rounds::tests::exact_boundaries_and_preflight
+equal,n <= 4 * initial,n < 4 * initial,101,7,rounds::tests::exact_boundaries_and_preflight
+lose_last,last.unwrap_or(0),0,101,7,rounds::tests::exact_boundaries_and_preflight
+capacity,u32::try_from(total),u32::try_from(0),101,7,rounds::tests::exact_boundaries_and_preflight
+wrong_width,3.3,3.2,101,7,rounds::tests::outcome_depends_on_the_declared_number_of_looks rounds::tests::squared_integer_margins_match_all_three_looks
+changed_legacy,3.2,3.3,101,7,rounds::tests::outcome_depends_on_the_declared_number_of_looks
+no_check,observed == n,true,101,7,rounds::tests::rejects_wrong_depth_and_invalid_challengers_at_every_look
+all_depths,observed == 2 * n || observed == 4 * n,true,101,7,rounds::tests::rejects_wrong_depth_and_invalid_challengers_at_every_look
+no_short,observed == 2 * n || ,,101,7,rounds::tests::outcome_depends_on_the_declared_number_of_looks rounds::tests::rejects_wrong_depth_and_invalid_challengers_at_every_look rounds::tests::squared_integer_margins_match_all_three_looks
+lost_final_check,self.last == Some(observed),true,101,7,rounds::tests::rejects_wrong_depth_and_invalid_challengers_at_every_look
+too_many,count > 5,count > 6,101,7,rounds::tests::rejects_wrong_depth_and_invalid_challengers_at_every_look
+ignored_rivals,margins.into_iter(),margins.into_iter().take(1),101,7,rounds::tests::rejects_wrong_depth_and_invalid_challengers_at_every_look rounds::tests::squared_integer_margins_match_all_three_looks
+always_refine,Round::Check => projected,Round::Check => Some(2 * n),101,7,rounds::tests::rejects_wrong_depth_and_invalid_challengers_at_every_look rounds::tests::squared_integer_margins_match_all_three_looks
+stop_early,if unresolved => self.last,if unresolved => None,101,7,rounds::tests::outcome_depends_on_the_declared_number_of_looks rounds::tests::squared_integer_margins_match_all_three_looks
+always_final,if unresolved => self.last,if true => self.last,101,7,rounds::tests::outcome_depends_on_the_declared_number_of_looks rounds::tests::rejects_wrong_depth_and_invalid_challengers_at_every_look rounds::tests::squared_integer_margins_match_all_three_looks
+loop,_ => None,_ => self.last,101,7,rounds::tests::outcome_depends_on_the_declared_number_of_looks rounds::tests::rejects_wrong_depth_and_invalid_challengers_at_every_look rounds::tests::squared_integer_margins_match_all_three_looks
+claim_clear,projected.is_some(),false,101,7,rounds::tests::outcome_depends_on_the_declared_number_of_looks rounds::tests::squared_integer_margins_match_all_three_looks
+restored,,,0,7,
