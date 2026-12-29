@@ -1,0 +1,9 @@
+running 4 tests
+test levels::tests::all_dbc_levels_before_slot_restrictions ... DBC {"OutOfRange(-1)": 3, "OutOfRange(-2)": 6, "OutOfRange(-3)": 5, "OutOfRange(-4)": 3, "OutOfRange(-5)": 139, "OutOfRange(0)": 17, "UnknownTuning": 6, "build_conflict": 4, "matched": 19921, "mismatch": 11677} first conflicts (id, DBC, LibBonusId) [(754, 28, Some(56)), (763, 30, Some(80)), (789, 25, Some(74)), (789, 25, Some(74)), (789, 1, Some(25))]
+DBC 81/90 comparisons 31781, agreed within level requirement [16458, 19921]
+ok
+test levels::tests::duplicate_or_unpinned_sources_are_rejected ... ok
+test levels::tests::exact_lookup_and_adjacent_rejection_for_all_pinned_variants ... ok
+test levels::tests::no_variant_fallback_or_reordering ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 27 filtered out; finished in 1.18s

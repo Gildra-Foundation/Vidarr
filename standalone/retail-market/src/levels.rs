@@ -39,9 +39,18 @@ fn decode(raw: &str) -> Result<Levels, String> {
 }
 
 impl Levels {
-    /// Preserve context, repeated bonuses and the full ordered modifier list.
-    /// No allocation and no fallback to another variant of the same item.
+    /// Compatibility entry point for the original level-81 control.
     pub fn check(&self, item: &Item, level: i32) -> Result<(), &'static str> {
+        self.check_for(item, level, 81)
+    }
+
+    /// The pinned capture keys have neither player curves nor player-level
+    /// bonuses. The same independent drop-level check applies to both tested
+    /// levels. Validate the required character level separately in intake.
+    pub fn check_for(&self, item: &Item, level: i32, player_level: u8) -> Result<(), &'static str> {
+        if !matches!(player_level, 81 | 90) {
+            return Err("unsupported_player_level");
+        }
         if item.is_pet() {
             return Err("level_unknown");
         }
@@ -94,6 +103,8 @@ mod tests {
         let db = dbc::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("data")).unwrap();
         let levels = table();
         let mut outcomes = BTreeMap::new();
+        let mut eligible = [0; 2];
+        let mut compared = 0;
         let mut examples = Vec::new();
         for row in &levels.0 {
             let item = variant(row);
@@ -102,12 +113,25 @@ mod tests {
                 Ok((mut input, stats)) => {
                     // Same craft flag as AllocationTables::resolve_with.
                     input.crafted_or_redirected = stats.crafted != [0, 0] || stats.redirect != 0;
-                    match db.levels.level(input) {
+                    input.player_level = 81;
+                    let first = db.levels.scale(input);
+                    input.player_level = 90;
+                    let second = db.levels.scale(input);
+                    compared += 1;
+                    assert_eq!(first, second, "{item:?}");
+                    match first {
                         Err(why) => format!("{why:?}"),
-                        Ok(value) => {
-                            let value = i32::from(value);
+                        Ok(scaling) => {
+                            let value = i32::from(scaling.level);
                             let agree = row.4 == Some(value);
-                            assert_eq!(levels.check(&item, value).is_ok(), agree);
+                            for (i, player_level) in [81, 90].into_iter().enumerate() {
+                                assert_eq!(
+                                    levels.check_for(&item, value, player_level).is_ok(),
+                                    agree
+                                );
+                                eligible[i] +=
+                                    usize::from(agree && scaling.required <= player_level);
+                            }
                             if !agree && examples.len() < 5 {
                                 examples.push((row.0, value, row.4));
                             }
@@ -126,7 +150,13 @@ mod tests {
             *outcomes.entry(result).or_insert(0usize) += 1;
         }
         println!("DBC {outcomes:?} first conflicts (id, DBC, LibBonusId) {examples:?}");
-        assert_eq!(outcomes.values().sum::<usize>(), 31_781);
+        println!("DBC 81/90 comparisons {compared}, agreed within level requirement {eligible:?}");
+        assert_eq!(compared, 31_781);
+        assert_eq!(eligible, [16_458, 19_921]);
+        assert_eq!(outcomes.values().sum::<usize>(), compared);
+        assert_eq!(outcomes["matched"], 19_921);
+        assert_eq!(outcomes["mismatch"], 11_677);
+        assert_eq!(outcomes["build_conflict"], 4);
     }
 
     #[test]
@@ -137,13 +167,24 @@ mod tests {
             let item = variant(row);
             if let Some(level) = *expected {
                 assert_eq!(levels.check(&item, level), Ok(()));
-                for other in [level - 1, level + 1] {
-                    assert_eq!(levels.check(&item, other), Err("level_disagreement"));
+                for player in [81, 90] {
+                    assert_eq!(levels.check_for(&item, level, player), Ok(()));
+                    for other in [level - 1, level + 1] {
+                        assert_eq!(
+                            levels.check_for(&item, other, player),
+                            Err("level_disagreement")
+                        );
+                    }
                 }
             } else {
                 disputed.push(*id);
                 for other in [0, 24, 48, 90, 220] {
-                    assert_eq!(levels.check(&item, other), Err("level_disagreement"));
+                    for player in [81, 90] {
+                        assert_eq!(
+                            levels.check_for(&item, other, player),
+                            Err("level_disagreement")
+                        );
+                    }
                 }
             }
         }
@@ -164,7 +205,19 @@ mod tests {
             ..Item::default()
         };
         assert_eq!(levels.check(&item, 17), Ok(()));
-        let unknown = |item: &Item| assert_eq!(levels.check(item, 17), Err("level_unknown"));
+        for player in u8::MIN..=u8::MAX {
+            let expected = if player == 81 || player == 90 {
+                Ok(())
+            } else {
+                Err("unsupported_player_level")
+            };
+            assert_eq!(levels.check_for(&item, 17, player), expected);
+        }
+        let unknown = |item: &Item| {
+            for player in [81, 90] {
+                assert_eq!(levels.check_for(item, 17, player), Err("level_unknown"));
+            }
+        };
         item.context = 9999;
         unknown(&item);
         item.context = 0;

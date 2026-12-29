@@ -1,0 +1,5 @@
+player level dependencies
+none 31781
+template 0
+bonus 0
+both 0
