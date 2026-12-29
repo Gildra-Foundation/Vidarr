@@ -14,28 +14,36 @@ use std::{
 const WINDOW: usize = 1024;
 
 thread_local! {
-    static BUSY: Cell<bool> = const { Cell::new(false) };
+    static LIMIT: Cell<usize> = const { Cell::new(usize::MAX) };
 }
 
-// Each top-level call owns its budget, including the calling thread.
-// Recursive work stays on the current thread, even in a reducer or
-// inside a serial outer call. Restore the flag on early returns and panic.
-struct Participation {
-    nested: bool,
-}
-
-impl Participation {
-    fn enter() -> Self {
-        Self {
-            nested: BUSY.replace(true),
-        }
+/// Only the current chain of calls inherits this cap. Individual requests
+/// get a share of the CPU budget. Each task within a request gets one.
+pub(crate) fn capacity(requested: usize) -> usize {
+    let n = requested.min(LIMIT.get());
+    if n <= 1 {
+        n
+    } else {
+        n.min(thread::available_parallelism().map_or(1, NonZeroUsize::get))
     }
 }
 
+// Save and restore the caller's allowance even on error or panic.
+struct Participation(usize);
+impl Participation {
+    fn enter(workers: usize) -> Self {
+        Self(LIMIT.replace(workers.min(LIMIT.get())))
+    }
+}
 impl Drop for Participation {
     fn drop(&mut self) {
-        BUSY.set(self.nested);
+        LIMIT.set(self.0);
     }
+}
+
+pub(crate) fn with_budget<T>(workers: usize, work: impl FnOnce() -> T) -> T {
+    let _guard = Participation::enter(workers);
+    work()
 }
 
 pub(crate) fn ordered<T: Send + Sync, E: Send + Sync>(
@@ -44,15 +52,8 @@ pub(crate) fn ordered<T: Send + Sync, E: Send + Sync>(
     evaluate: impl Fn(usize) -> Result<T, E> + Sync,
     mut reduce: impl FnMut(usize, T),
 ) -> Result<(), E> {
-    let participation = Participation::enter();
-    let mut limit = if participation.nested {
-        1
-    } else {
-        workers.get().min(count)
-    };
-    if limit > 1 {
-        limit = limit.min(thread::available_parallelism().map_or(1, NonZeroUsize::get));
-    }
+    let limit = capacity(workers.get().min(count));
+    let _guard = Participation::enter(1);
     if limit <= 1 {
         for i in 0..count {
             reduce(i, evaluate(i)?);
@@ -78,10 +79,7 @@ pub(crate) fn ordered<T: Send + Sync, E: Send + Sync>(
                 break;
             }
         };
-        let worker = || {
-            let _participation = Participation::enter();
-            work();
-        };
+        let worker = || with_budget(1, &work);
         thread::scope(|scope| {
             // The caller works too. If the OS cannot create another
             // thread, the remaining workers consume its share.

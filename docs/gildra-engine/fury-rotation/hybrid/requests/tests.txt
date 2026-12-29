@@ -1,0 +1,19 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+Python 3.11.2
+running 10 tests
+test markov::parallel::properties::all_errors_stop_dispatch_without_evaluating_a_whole_window ... ok
+test markov::parallel::properties::generated_lists_match_the_sequential_prefix_and_release_all_slots ... ok
+test markov::parallel::properties::nested_evaluation_and_reduction_stay_on_the_owning_thread ... ok
+test markov::parallel::properties::two_jobs_overlap_and_a_delayed_lower_error_wins ... ok
+test markov::parallel::tests::bounded_windows_reduce_once_in_order ... ok
+test markov::parallel::tests::first_failure_in_canonical_order_wins ... ok
+test selection::requests::tests::generated_waves_bound_live_results_and_match_the_sequential_prefix ... ok
+test selection::requests::tests::recursive_batches_stay_local_and_unwinding_restores_capacity ... ok
+test selection::requests::tests::requests_and_inner_workers_reach_the_same_total_cap ... ok
+test selection::requests::tests::zero_limits_fail_without_dispatch_even_for_empty_batches ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 470 filtered out; finished in 0.32s
+test selection::requests::tests::requests_and_inner_workers_reach_the_same_total_cap ... budget=1 shares=[1] inner_threads=1
+test selection::requests::tests::requests_and_inner_workers_reach_the_same_total_cap ... budget=2 shares=[1, 1] inner_threads=2
+test selection::requests::tests::requests_and_inner_workers_reach_the_same_total_cap ... budget=4 shares=[2, 2] inner_threads=4
+test selection::requests::tests::requests_and_inner_workers_reach_the_same_total_cap ... budget=5 shares=[3, 2] inner_threads=5
