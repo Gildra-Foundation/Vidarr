@@ -1,0 +1,14 @@
+running 4 tests
+test selection::requests::tests::zero_limits_fail_without_dispatch_even_for_empty_batches ... ok
+test selection::requests::tests::recursive_batches_stay_local_and_unwinding_restores_capacity ... ok
+test selection::requests::tests::requests_and_inner_workers_reach_the_same_total_cap ... ok
+test selection::requests::tests::generated_waves_bound_live_results_and_match_the_sequential_prefix ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 480 filtered out; finished in 0.12s
+running 4 tests
+test exact_fit_and_oversized_sums_use_consecutive_waves ... ok
+test generated_queues_match_wide_sums_and_canonical_errors ... ok
+test preflight_rejects_late_and_overflowing_costs_without_dispatch ... ok
+test worker_and_residency_limits_still_apply_to_single_job ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s

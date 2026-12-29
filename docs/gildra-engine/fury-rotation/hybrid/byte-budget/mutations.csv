@@ -1,0 +1,17 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,4,
+empty,selection/requests.rs,self.request_bytes.is_empty(),false,101,killed,4,weighted::preflight_rejects_late_and_overflowing_costs_without_dispatch
+zero_limit,selection/requests.rs,self.limit_bytes == 0,false,101,killed,4,weighted::preflight_rejects_late_and_overflowing_costs_without_dispatch
+shared,selection/requests.rs,.checked_sub(self.shared_bytes),.checked_sub(0),101,killed,4,weighted::preflight_rejects_late_and_overflowing_costs_without_dispatch
+zero_job,selection/requests.rs,required == 0,false,101,killed,4,weighted::preflight_rejects_late_and_overflowing_costs_without_dispatch
+exact_fit,selection/requests.rs,required > available,required >= available,101,killed,4,"weighted::exact_fit_and_oversized_sums_use_consecutive_waves,weighted::generated_queues_match_wide_sums_and_canonical_errors,weighted::worker_and_residency_limits_still_apply_to_single_job"
+oversize,selection/requests.rs,required > available,required > self.limit_bytes,101,killed,4,weighted::preflight_rejects_late_and_overflowing_costs_without_dispatch
+first_error,selection/requests.rs,self.request_bytes.iter().enumerate(),self.request_bytes.iter().enumerate().rev(),101,killed,4,weighted::preflight_rejects_late_and_overflowing_costs_without_dispatch
+preflight,selection/requests.rs,memory.validate().map_err(BoundedError::Memory)?;,,101,killed,4,weighted::preflight_rejects_late_and_overflowing_costs_without_dispatch
+shared_in_wave,selection/requests.rs,self.limit_bytes - self.shared_bytes,self.limit_bytes,101,killed,4,"weighted::exact_fit_and_oversized_sums_use_consecutive_waves,weighted::generated_queues_match_wide_sums_and_canonical_errors"
+overflow,selection/requests.rs,left.checked_sub(cost),Some(left.wrapping_sub(cost)),101,killed,4,"weighted::exact_fit_and_oversized_sums_use_consecutive_waves,weighted::generated_queues_match_wide_sums_and_canonical_errors"
+running_total,selection/requests.rs,left = rest;,let _ = rest;,101,killed,4,"weighted::exact_fit_and_oversized_sums_use_consecutive_waves,weighted::generated_queues_match_wide_sums_and_canonical_errors"
+wave_start,selection/requests.rs,[start..start + lanes],[..lanes],101,killed,4,"weighted::exact_fit_and_oversized_sums_use_consecutive_waves,weighted::generated_queues_match_wide_sums_and_canonical_errors"
+last_job,selection/requests.rs,"memory.request_bytes.len(),","memory.request_bytes.len() - 1,",101,killed,4,"weighted::exact_fit_and_oversized_sums_use_consecutive_waves,weighted::generated_queues_match_wide_sums_and_canonical_errors"
+execution_id,selection/requests.rs,"index: start,","index: start + 1,",101,killed,4,weighted::generated_queues_match_wide_sums_and_canonical_errors
+restored,,,,0,clean,4,
