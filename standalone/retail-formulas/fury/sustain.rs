@@ -70,7 +70,7 @@ impl Fury {
         }
         let crit = self.racial_critical(race)?;
         let rampage = self.rampage(&stats, weapons.map(|w| w.dps), crit, Default::default())?;
-        let rules = self.rage_rules(false)?;
+        let rules = self.rage_rules_for(race, false)?;
         let zero = Rage::default();
         let cost = Rage::from_points(rampage.cost)?;
         let refund = Rage::from_points(rampage.refund)?;

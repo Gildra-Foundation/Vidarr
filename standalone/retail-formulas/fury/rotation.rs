@@ -1873,7 +1873,7 @@ impl Fury {
                     },
                 )
             };
-            let rage = self.rage_rules(recklessness)?;
+            let rage = self.rage_rules_for(race, recklessness)?;
             let ww_terms = spell(190411).ok_or(Error::Entry)?.effects;
             let mut ww_delay = [0; 6];
             for (i, delay) in ww_delay.iter_mut().enumerate() {

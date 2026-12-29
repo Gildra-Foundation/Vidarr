@@ -44,6 +44,14 @@ pub struct RageRules {
 }
 
 impl Fury {
+    /// Complete balance rules for an actor on the static-gear path.
+    pub fn rage_rules_for(&self, race: &str, recklessness: bool) -> Result<RageRules, Error> {
+        self.rage_rules(recklessness)?
+            .with_race(self.race_id(race)?)
+    }
+
+    /// Base class rules before racial modifiers. For an actor's cap and
+    /// balance use rage_rules_for. Generator amounts are independent of race.
     /// Live 18428cd, power_type_data.inc (Rage), Overwhelming Rage 382767
     /// and warrior_t::resource_gain. Refunds do not get the generator factor.
     pub fn rage_rules(&self, recklessness: bool) -> Result<RageRules, Error> {
@@ -64,6 +72,16 @@ impl Fury {
 }
 
 impl RageRules {
+    fn with_race(mut self, id: u8) -> Result<Self, Error> {
+        // M70 race 7, Expansive Mind (154746#1, resource 1, +5%).
+        // compute_max_resource floors once AFTER flat Overwhelming Rage
+        // and the multiplier. No temporary max-rage effect is admitted.
+        if id == 7 {
+            self.cap = Rage::from_points((self.cap.points() * 1.05).floor())?;
+        }
+        Ok(self)
+    }
+
     pub fn cap(&self) -> Rage {
         self.cap
     }
@@ -121,6 +139,66 @@ mod tests {
     use super::*;
     fn rage(v: f64) -> Rage {
         Rage::from_points(v).unwrap()
+    }
+
+    #[test]
+    fn expansive_mind_modifies_only_the_final_resource_cap() {
+        for extra in [false, true] {
+            let mut talents = vec![(112281, 1)];
+            if extra {
+                talents.push((112245, 1));
+            }
+            let build = Fury::new(&talents).unwrap();
+            for active in [false, true] {
+                let plain = build.rage_rules(active).unwrap();
+                let gnome = plain.with_race(7).unwrap();
+                let cap = if extra { 136 } else { 105 };
+                assert_eq!(gnome.cap(), rage(cap as f64));
+                for id in (1..=32).filter(|&id| id != 7) {
+                    assert_eq!(plain.with_race(id).unwrap().cap(), plain.cap());
+                }
+                assert_eq!(
+                    gnome.strike(Strike::Bloodthirst),
+                    plain.strike(Strike::Bloodthirst)
+                );
+                assert_eq!(gnome.whirlwind(1), plain.whirlwind(1));
+                // Exhaust all admissible starting balances on the exact
+                // lattice, including costs, refunds and overflow.
+                let limit: u16 = cap * 20;
+                for current in 0..=limit {
+                    for (cost, gain) in [(0, 0), (0, 189), (1600, 400), (400, 900), (0, 3000)] {
+                        let after = gnome
+                            .balance(
+                                Rage::from_units(current),
+                                Rage::from_units(cost),
+                                Rage::from_units(gain),
+                            )
+                            .unwrap();
+                        let expected = current.checked_sub(cost).map(|paid| {
+                            let total = paid + gain;
+                            (total.min(limit), total.saturating_sub(limit))
+                        });
+                        assert_eq!(
+                            after.map(|v| (v.remaining.units(), v.wasted.units())),
+                            expected
+                        );
+                    }
+                }
+                assert_eq!(
+                    gnome.balance(
+                        Rage::from_units(limit + 1),
+                        Rage::default(),
+                        Rage::default()
+                    ),
+                    Err(Error::Stats)
+                );
+            }
+            assert!(build.rage_rules_for("unknown", false).is_err());
+            assert_eq!(
+                build.rage_rules_for("goblin", false).unwrap().cap(),
+                build.rage_rules(false).unwrap().cap()
+            );
+        }
     }
 
     #[test]

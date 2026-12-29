@@ -1,0 +1,12 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,4,
+wrong_id,fury/rage.rs,if id == 7,if id == 9,101,killed,4,fury::rage::tests::expansive_mind_modifies_only_the_final_resource_cap
+all_races,fury/rage.rs,if id == 7,if true,101,killed,4,fury::rage::tests::expansive_mind_modifies_only_the_final_resource_cap
+no_floor,fury/rage.rs,(self.cap.points() * 1.05).floor(),self.cap.points() * 1.05,101,killed,4,fury::rage::tests::expansive_mind_modifies_only_the_final_resource_cap
+round_instead,fury/rage.rs,(self.cap.points() * 1.05).floor(),(self.cap.points() * 1.05).round(),101,killed,4,fury::rage::tests::expansive_mind_modifies_only_the_final_resource_cap
+flat_five,fury/rage.rs,self.cap.points() * 1.05,self.cap.points() + 5.,101,killed,4,fury::rage::tests::expansive_mind_modifies_only_the_final_resource_cap
+amplify_gains,fury/rage.rs,if id == 7 {,if id == 7 { self.generator_factor *= 1.05;,101,killed,4,fury::rage::tests::expansive_mind_modifies_only_the_final_resource_cap
+reject_cap,fury/rage.rs,current > self.cap,current >= self.cap,101,killed,4,fury::rage::tests::expansive_mind_modifies_only_the_final_resource_cap
+refund_first,fury/rage.rs,self.cap.0 - after_cost,self.cap.0 - current.0,101,killed,4,fury::rage::tests::expansive_mind_modifies_only_the_final_resource_cap
+ignore_unknown,fury/rage.rs,self.race_id(race)?,self.race_id(race).unwrap_or(1),101,killed,4,fury::rage::tests::expansive_mind_modifies_only_the_final_resource_cap
+restored,,,,0,clean,4,

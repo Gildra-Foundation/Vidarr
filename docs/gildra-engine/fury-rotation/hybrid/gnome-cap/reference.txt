@@ -1,0 +1,3 @@
+Gnome M70 7 Expansive Mind 154746#1 aura 132 power 1 percent 5.0000
+initial caps with Overwhelming Rage off/on 105 136
+temporary max-rage paths 2 warrior direct recalculations 6 {'RESOURCE_HEALTH'}
