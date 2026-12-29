@@ -1,0 +1,7 @@
+Release 744 formula tests, 67 market tests, 1 separate census
+racial-coverage 11 caught
+wild-interval 6 caught
+verified-prefixes 18 caught
+confirmation-budget 16 caught
+adaptive-market 7 caught
+Rust mutants 58

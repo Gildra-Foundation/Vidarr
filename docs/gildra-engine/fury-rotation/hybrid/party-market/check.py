@@ -3,7 +3,7 @@
 import csv
 from hashlib import sha256
 import json
-from math import isclose, isfinite
+from math import isclose, isfinite, sqrt
 from pathlib import Path
 from statistics import mean, median
 import sys
@@ -159,6 +159,28 @@ def verify_row(
             and meta["no_purchase"] == (meta["leader"] == 0),
             key,
         )
+    # Older reports used a fixed fourfold confirmation. Newer pilots
+    # commit to a length before any fresh groups are drawn. Reconstruct
+    # both the decision to continue and the depth from every paired gap.
+    next_groups = 4 * groups
+    pilot = r.get("checked", {})
+    policy = pilot.get("contrasts", {})
+    if "next_groups" in policy:
+        factor = 0
+        for row in pilot["ranking"][1:]:
+            g = row["vs_leader"]
+            gap, se = -g["delta_dps"], g["se_dps"]
+            require(isfinite(gap) and gap >= 0 and isfinite(se) and se >= 0, key)
+            if gap <= 3.2 / sqrt(2) * se:
+                factor = 4
+            elif gap <= 3.2 * se:
+                factor = max(factor, 2)
+        next_groups = groups * factor if factor else None
+        require(
+            policy["next_groups"] == next_groups
+            and (stage == "refined") == bool(factor),
+            key,
+        )
     for step in (["checked", "refined"] if stage == "refined" else [stage]):
         result = r[step]
         if step == "refined":
@@ -166,7 +188,8 @@ def verify_row(
                 result["seed"]
                 == (seeds["plate"] + groups * (0x9E3779B97F4A7C15 << 32)) % 2**64
                 and result["seed"] not in seeds.values()
-                and result["groups"] == 4 * groups,
+                and result["groups"] == next_groups
+                and "next_groups" not in result.get("contrasts", {}),
                 key,
             )
         else:

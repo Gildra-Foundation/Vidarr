@@ -6,7 +6,7 @@ use retail_formulas::{
         profile::StaticProfile,
         rotation::hybrid::{Comparison, GearCheck, GearRow, GearScreen, SlayerTiming},
     },
-    selection::{partition, requests},
+    selection::{partition, precision::confirmation, requests},
 };
 use retail_market::{
     catalog::{Catalog, Wearer},
@@ -135,7 +135,7 @@ struct Shared<'a> {
 enum Outcome<'a> {
     Done(Value),
     Frozen(&'a Market<'a>, GearScreen<'a>, Comparison),
-    Pending(&'a Market<'a>, GearCheck<'a>),
+    Pending(&'a Market<'a>, GearCheck<'a>, usize),
 }
 
 // At most 15 unordered pairs from six finalists, at most two looks.
@@ -352,10 +352,22 @@ impl Shared<'_> {
 }
 
 fn checked<'a>(m: &'a Market<'a>, check: GearCheck<'a>, path: &Path) -> Result<Outcome<'a>> {
-    let (report, refined) = checked_details(m, &check)?;
+    let (mut report, close) = checked_details(m, &check)?;
+    // checked_details rejects missing contrasts. Use every challenger,
+    // including the baseline, before scheduling any fresh observations.
+    let margins = check
+        .ranking()
+        .iter()
+        .skip(1)
+        .filter_map(|row| row.against_leader.map(|g| (-g.delta_dps, g.standard_error)));
+    let next = confirmation(check.groups(), DIRECT_WIDTH, margins).map_err(debug)?;
+    if close != next.is_some() {
+        return Err(Error::other("inconsistent confirmation decision"));
+    }
+    report["contrasts"]["next_groups"] = json!(next);
     save(path, "checked.json", &report)?;
-    if refined {
-        Ok(Outcome::Pending(m, check))
+    if let Some(groups) = next {
+        Ok(Outcome::Pending(m, check, groups))
     } else {
         Ok(Outcome::Done(summary(m, &check, false, false)))
     }
@@ -367,14 +379,14 @@ const ALTERNATIVES: usize = 32;
 #[derive(Clone, Copy)]
 enum Round {
     Check,
-    Refine(usize),
+    Refine,
 }
 
 struct Batch<'a> {
     rows: Vec<(usize, &'a Market<'a>)>,
     screens: Vec<GearScreen<'a>>,
     config: Option<Comparison>,
-    pending: Vec<GearCheck<'a>>,
+    pending: Vec<(GearCheck<'a>, usize)>,
 }
 
 impl<'a> Batch<'a> {
@@ -394,9 +406,9 @@ impl<'a> Batch<'a> {
                 self.screens.push(screen);
                 self.config = Some(options);
             }
-            (Round::Refine(_), Outcome::Pending(m, check)) => {
+            (Round::Refine, Outcome::Pending(m, check, next)) => {
                 self.rows.push((i, m));
-                self.pending.push(check);
+                self.pending.push((check, next));
             }
             _ => return Err(Error::other("unexpected shortlist stage")),
         }
@@ -408,24 +420,26 @@ impl<'a> Batch<'a> {
         round: Round,
         share: usize,
         out: &Path,
-    ) -> Result<(Vec<(usize, Outcome<'a>)>, usize, usize)> {
-        let (before, (checks, unique)) = match round {
+    ) -> Result<(Vec<(usize, Outcome<'a>)>, usize, usize, usize)> {
+        let (before, (checks, unique, work)) = match round {
             Round::Check => {
                 let mut config = self
                     .config
                     .ok_or_else(|| Error::other("missing verification config"))?;
                 config.workers = share;
                 let before = self.screens.iter().map(|s| 1 + s.predictions().len()).sum();
-                (
-                    before,
-                    GearScreen::verify_many(self.screens, config, 2.).map_err(debug)?,
-                )
+                let (checks, unique) =
+                    GearScreen::verify_many(self.screens, config, 2.).map_err(debug)?;
+                let work = unique
+                    .checked_mul(config.groups)
+                    .ok_or_else(|| Error::other("work overflow"))?;
+                (before, (checks, unique, work))
             }
-            Round::Refine(next) => {
-                let before = self.pending.iter().map(|c| c.ranking().len()).sum();
+            Round::Refine => {
+                let before = self.pending.iter().map(|(c, _)| c.ranking().len()).sum();
                 (
                     before,
-                    GearCheck::confirm_many(self.pending, next, share).map_err(debug)?,
+                    GearCheck::confirm_prefixes(self.pending, share).map_err(debug)?,
                 )
             }
         };
@@ -437,7 +451,7 @@ impl<'a> Batch<'a> {
             let path = out.join(i.to_string());
             let result = match round {
                 Round::Check => checked(m, check, &path)?,
-                Round::Refine(_) => {
+                Round::Refine => {
                     let (report, unresolved) = checked_details(m, &check)?;
                     save(&path, "refined.json", &report)?;
                     Outcome::Done(summary(m, &check, true, unresolved))
@@ -445,7 +459,7 @@ impl<'a> Batch<'a> {
             };
             done.push((i, result));
         }
-        Ok((done, before, unique))
+        Ok((done, before, unique, work))
     }
 }
 
@@ -480,8 +494,8 @@ impl Queue<'_> {
             for i in (actor..outcomes.len()).step_by(profiles) {
                 let alternatives = match (round, &outcomes[i]) {
                     (Round::Check, Outcome::Frozen(_, screen, _)) => screen.plate_keys(),
-                    (Round::Refine(_), Outcome::Pending(_, check)) => check.plate_keys(),
-                    (Round::Refine(_), Outcome::Done(_)) => continue,
+                    (Round::Refine, Outcome::Pending(_, check, _)) => check.plate_keys(),
+                    (Round::Refine, Outcome::Done(_)) => continue,
                     _ => return Err(Error::other("unexpected shortlist stage")),
                 };
                 keys.push(alternatives.map_err(debug)?);
@@ -531,22 +545,22 @@ impl Queue<'_> {
                     .map_err(debug)?
                     .take()
                     .ok_or_else(|| Error::other("repeated batch"))?;
-                let (done, before, unique) = batch.evaluate(round, share, out)?;
+                let (done, before, unique, work) = batch.evaluate(round, share, out)?;
                 let report = json!({
                     "jobs":done.iter().map(|(i,_)|*i).collect::<Vec<_>>(),
                     "workers":share,"before":before,"candidates":unique,
-                    "reserved_bytes":charges[slot]
+                    "reserved_bytes":charges[slot], "vector_groups":work
                 });
                 let ms = start.elapsed().as_secs_f64() * 1000.;
                 match round {
                     Round::Check => {
                         eprintln!("batch {slot} checked workers {share} elapsed_ms {ms:.3}")
                     }
-                    Round::Refine(_) if done.len() == 1 => eprintln!(
+                    Round::Refine if done.len() == 1 => eprintln!(
                         "job {} refined workers {share} elapsed_ms {ms:.3}",
                         done[0].0
                     ),
-                    Round::Refine(_) => {
+                    Round::Refine => {
                         eprintln!("batch {slot} refined workers {share} elapsed_ms {ms:.3}")
                     }
                 }
@@ -555,7 +569,7 @@ impl Queue<'_> {
             |_, (done, share, report)| {
                 for (i, result) in done {
                     outcomes[i] = result;
-                    if matches!(round, Round::Refine(_)) {
+                    if matches!(round, Round::Refine) {
                         grants[i] = share;
                     }
                 }
@@ -764,10 +778,7 @@ fn main() -> Result<()> {
         Vec::new()
     };
     let refinement_batches = if outcomes.iter().any(|o| matches!(o, Outcome::Pending(..))) {
-        let next = groups
-            .checked_mul(4)
-            .ok_or_else(|| Error::other("too many groups"))?;
-        queue.check_batches(&mut outcomes, Round::Refine(next), &mut refinement_workers)?
+        queue.check_batches(&mut outcomes, Round::Refine, &mut refinement_workers)?
     } else {
         Vec::new()
     };

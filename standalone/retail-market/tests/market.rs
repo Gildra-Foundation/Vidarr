@@ -217,6 +217,7 @@ fn parallel_and_serial_rankings_match_including_the_independent_refinement() {
             resources["refinement_batches"],
             json!([{
                 "jobs":[0,2], "workers":cap, "before":12, "candidates":6,
+                "vector_groups":6 * 128,
                 "reserved_bytes":resources["request_bytes"][0]
             }])
         );

@@ -1,0 +1,10 @@
+case,exit,tests,failed
+baseline,0,1,
+prefix_only,101,1,full_short_and_no_confirmation_match_separate_jobs
+include_self,101,1,full_short_and_no_confirmation_match_separate_jobs
+ignored_depth,101,1,full_short_and_no_confirmation_match_separate_jobs
+unrecorded,101,1,full_short_and_no_confirmation_match_separate_jobs
+false_resolution,101,1,full_short_and_no_confirmation_match_separate_jobs
+all_long,101,1,full_short_and_no_confirmation_match_separate_jobs
+mislabel,101,1,full_short_and_no_confirmation_match_separate_jobs
+restored,0,1,
