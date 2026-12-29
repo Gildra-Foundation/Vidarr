@@ -1,0 +1,6 @@
+eu-20261224 1403 60178 rows 214272 retained bytes
+single wall 4.309 [4.252,5.122] CPU 4.300 peak_MiB 62.270
+shared wall 0.998 [0.946,1.019] CPU 0.978 peak_MiB 60.078
+us-20261225 127 24215 rows 68832 retained bytes
+single wall 2.466 [2.341,2.485] CPU 2.255 peak_MiB 58.098
+shared wall 0.600 [0.575,0.828] CPU 0.593 peak_MiB 58.082

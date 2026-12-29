@@ -43,9 +43,9 @@ fn shape(capture: &str, realm: u32, wearer: Wearer) -> Option<(usize, usize, usi
     SHAPES
         .iter()
         .find(|r| (r.0, r.1) == (capture, realm))
-        .map(|r| {
-            let (offers, sums) = r.4[wearer.index()];
-            (r.2, r.3, offers, sums)
+        .and_then(|r| {
+            let &(offers, sums) = r.4.get(wearer.index())?;
+            Some((r.2, r.3, offers, sums))
         })
 }
 
@@ -248,7 +248,7 @@ impl Plan {
         let mut markets = BTreeSet::new();
         let mut prepared_bytes = 0usize;
         let mut request_bytes = Vec::with_capacity(jobs.len());
-        let distinct = Wearer::ALL
+        let distinct = Wearer::SUPPORTED
             .into_iter()
             .filter(|w| wearers.contains(w))
             .collect::<Vec<_>>();
@@ -526,6 +526,7 @@ mod tests {
                         BloodElf81 => 4301,
                         Pandaren90 => 5730,
                         Dwarf90 => 5740,
+                        _ => unreachable!("three controls only"),
                     };
                     assert_eq!(p.memory().request_bytes[i], levels * MIB + sums * 4096);
                 }

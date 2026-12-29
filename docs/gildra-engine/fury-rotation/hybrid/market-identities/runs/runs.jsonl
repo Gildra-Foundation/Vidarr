@@ -1,0 +1,12 @@
+{"name": "eu-20261224", "method": "shared", "sha256": "e9ac4af407f21504e8e5a32c3fc0fd1ed3493cc365fb1b4d53c0d368e9bd3126", "wall_s": "0.945657049", "user_s": "0.853540", "sys_s": "0.064115", "max_rss_kib": 61520}
+{"name": "eu-20261224", "method": "single", "sha256": "e9ac4af407f21504e8e5a32c3fc0fd1ed3493cc365fb1b4d53c0d368e9bd3126", "wall_s": "4.251844674", "user_s": "4.160818", "sys_s": "0.032019", "max_rss_kib": 61548}
+{"name": "eu-20261224", "method": "single", "sha256": "e9ac4af407f21504e8e5a32c3fc0fd1ed3493cc365fb1b4d53c0d368e9bd3126", "wall_s": "4.309316770", "user_s": "4.244062", "sys_s": "0.056000", "max_rss_kib": 61444}
+{"name": "eu-20261224", "method": "shared", "sha256": "e9ac4af407f21504e8e5a32c3fc0fd1ed3493cc365fb1b4d53c0d368e9bd3126", "wall_s": "1.019370739", "user_s": "0.957315", "sys_s": "0.047274", "max_rss_kib": 61516}
+{"name": "eu-20261224", "method": "shared", "sha256": "e9ac4af407f21504e8e5a32c3fc0fd1ed3493cc365fb1b4d53c0d368e9bd3126", "wall_s": "0.997914386", "user_s": "0.922560", "sys_s": "0.055671", "max_rss_kib": 61428}
+{"name": "eu-20261224", "method": "single", "sha256": "e9ac4af407f21504e8e5a32c3fc0fd1ed3493cc365fb1b4d53c0d368e9bd3126", "wall_s": "5.122482638", "user_s": "4.662932", "sys_s": "0.067521", "max_rss_kib": 63764}
+{"name": "us-20261225", "method": "shared", "sha256": "ff7f7947fc95486c93969bfd860d8fbaef05ec64e4c20f654e9aa8dd1ebe6bc9", "wall_s": "0.599859492", "user_s": "0.540914", "sys_s": "0.052088", "max_rss_kib": 59476}
+{"name": "us-20261225", "method": "single", "sha256": "ff7f7947fc95486c93969bfd860d8fbaef05ec64e4c20f654e9aa8dd1ebe6bc9", "wall_s": "2.484662138", "user_s": "2.308627", "sys_s": "0.043188", "max_rss_kib": 59436}
+{"name": "us-20261225", "method": "single", "sha256": "ff7f7947fc95486c93969bfd860d8fbaef05ec64e4c20f654e9aa8dd1ebe6bc9", "wall_s": "2.465847092", "user_s": "2.176862", "sys_s": "0.077884", "max_rss_kib": 59368}
+{"name": "us-20261225", "method": "shared", "sha256": "ff7f7947fc95486c93969bfd860d8fbaef05ec64e4c20f654e9aa8dd1ebe6bc9", "wall_s": "0.828102246", "user_s": "0.693765", "sys_s": "0.043858", "max_rss_kib": 59420}
+{"name": "us-20261225", "method": "shared", "sha256": "ff7f7947fc95486c93969bfd860d8fbaef05ec64e4c20f654e9aa8dd1ebe6bc9", "wall_s": "0.575108013", "user_s": "0.518709", "sys_s": "0.055861", "max_rss_kib": 59176}
+{"name": "us-20261225", "method": "single", "sha256": "ff7f7947fc95486c93969bfd860d8fbaef05ec64e4c20f654e9aa8dd1ebe6bc9", "wall_s": "2.340866816", "user_s": "2.093882", "sys_s": "0.055624", "max_rss_kib": 59492}

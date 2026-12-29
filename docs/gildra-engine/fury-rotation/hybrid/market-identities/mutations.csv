@@ -1,0 +1,20 @@
+case,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,4,
+partials,catalog,"Self::SUPPORTED
+            .into_iter()","Self::ALL
+            .into_iter()",101,killed,4,catalog::identities::each_identity_is_unique_and_round_trips
+lose_level,catalog,w.level() == level,true,101,killed,4,catalog::identities::each_identity_is_unique_and_round_trips
+lower_only,catalog,self.index() % RACES.len(),self.index() % 3,101,killed,4,catalog::identities::each_identity_is_unique_and_round_trips
+wrong_side,catalog,"(""tauren"", 6, 1)","(""tauren"", 6, 2)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+wrong_id,catalog,"(""worgen"", 22, 2)","(""worgen"", 21, 2)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+highmountain,catalog,"(""highmountain_tauren"", 28, 1)","(""highmountain_tauren"", 6, 1)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+one_panda,catalog,"[24., 25., 26.]","[24., 24., 24.]",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+wrong_faction,catalog,"check(race.into(), side.into(), wearer)","check(race.into(), 0., wearer)",101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+race_bypass,catalog,if unrestricted {,if true {,101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+always_common,catalog,decisions.iter().all(|d| *d == first),true,101,killed,4,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+truncate,intake,let active = Wearer::SUPPORTED,let active = Wearer::ALL,101,killed,4,intake::identities::single_raw_capture_serves_every_requested_profile_once
+shared_counts,intake,1 << wearer.index(),1 << (wearer.index() % 4),101,killed,4,intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+wrong_allocation,intake,let level = wearer.level();,let level = 90;,101,killed,4,intake::identities::single_raw_capture_serves_every_requested_profile_once
+zero_inputs,intake,audit.distinct_inputs += 1;,audit.distinct_inputs += 0;,101,killed,4,intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+lost_mark,intake,c.seen |= bit;,c.seen |= 0;,101,killed,4,intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys
+restored,,,,0,clean,4,

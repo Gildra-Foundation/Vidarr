@@ -1,0 +1,7 @@
+running 4 tests
+test catalog::identities::both_levels_use_every_required_bit_and_the_right_faction ... ok
+test catalog::identities::each_identity_is_unique_and_round_trips ... ok
+test intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys ... ok
+test intake::identities::single_raw_capture_serves_every_requested_profile_once ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 52 filtered out; finished in 1.12s

@@ -33,26 +33,95 @@ pub struct Eligible {
     pub set: bool,
 }
 
-/// Only race and level affect this stage for the three pinned Fury profiles.
-/// Generic Pandaren must be eligible independently of faction.
+/// Race controls eligibility and level controls variant allocation. The first
+/// three indices remain the original controls in archived audit order.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+#[repr(u8)]
 pub enum Wearer {
     BloodElf81,
     Pandaren90,
     Dwarf90,
+    Human81,
+    Tauren81,
+    Goblin81,
+    Worgen81,
+    HighmountainTauren81,
+    BloodElf90,
+    Pandaren81,
+    Dwarf81,
+    Human90,
+    Tauren90,
+    Goblin90,
+    Worgen90,
+    HighmountainTauren90,
 }
 
+// The two halves of SUPPORTED differ only in level. The wire rule below
+// never uses a drop level in place of the exact variant's required level.
+// These are the M70 race ID and faction (1 Horde, 2 Alliance, 0 unknown).
+const RACES: [(&str, u8, u8); 8] = [
+    ("blood_elf", 10, 1),
+    ("pandaren", 24, 0),
+    ("dwarf", 3, 2),
+    ("human", 1, 2),
+    ("tauren", 6, 1),
+    ("goblin", 9, 1),
+    ("worgen", 22, 2),
+    ("highmountain_tauren", 28, 1),
+];
+
 impl Wearer {
+    /// Legacy control order for collect_all and its archived reports.
     pub const ALL: [Self; 3] = [Self::BloodElf81, Self::Pandaren90, Self::Dwarf90];
+    pub const SUPPORTED: [Self; 16] = [
+        Self::BloodElf81,
+        Self::Pandaren90,
+        Self::Dwarf90,
+        Self::Human81,
+        Self::Tauren81,
+        Self::Goblin81,
+        Self::Worgen81,
+        Self::HighmountainTauren81,
+        Self::BloodElf90,
+        Self::Pandaren81,
+        Self::Dwarf81,
+        Self::Human90,
+        Self::Tauren90,
+        Self::Goblin90,
+        Self::Worgen90,
+        Self::HighmountainTauren90,
+    ];
 
     pub const fn index(self) -> usize {
         self as usize
     }
 
+    const fn race_index(self) -> usize {
+        self.index() % RACES.len()
+    }
+
+    pub const fn race(self) -> &'static str {
+        RACES[self.race_index()].0
+    }
+
     pub const fn level(self) -> u8 {
         match self {
-            Self::BloodElf81 => 81,
-            Self::Pandaren90 | Self::Dwarf90 => 90,
+            Self::BloodElf81
+            | Self::Pandaren81
+            | Self::Dwarf81
+            | Self::Human81
+            | Self::Tauren81
+            | Self::Goblin81
+            | Self::Worgen81
+            | Self::HighmountainTauren81 => 81,
+            Self::BloodElf90
+            | Self::Pandaren90
+            | Self::Dwarf90
+            | Self::Human90
+            | Self::Tauren90
+            | Self::Goblin90
+            | Self::Worgen90
+            | Self::HighmountainTauren90 => 90,
         }
     }
 
@@ -63,13 +132,11 @@ impl Wearer {
         Self::for_identity(c.race, c.build.level())
     }
 
-    pub(crate) fn for_identity(race: &str, level: u8) -> Result<Self, String> {
-        match (race, level) {
-            ("blood_elf", 81) => Ok(Self::BloodElf81),
-            ("pandaren", 90) => Ok(Self::Pandaren90),
-            ("dwarf", 90) => Ok(Self::Dwarf90),
-            _ => Err("unsupported wearer".into()),
-        }
+    pub fn for_identity(race: &str, level: u8) -> Result<Self, String> {
+        Self::SUPPORTED
+            .into_iter()
+            .find(|w| w.race() == race && w.level() == level)
+            .ok_or_else(|| "unsupported wearer".into())
     }
 }
 
@@ -92,19 +159,23 @@ fn index(x: f64) -> Result<usize> {
     integer(x)?.try_into().map_err(|_| ())
 }
 
-// Even the largest capture fits in a single map. Store three decisions
-// only for items where restrictions actually give different outcomes.
-enum Rules {
+/// Store only one outcome for unrestricted items. Share the same decision
+/// across both levels until the exact physical variant is resolved.
+pub enum Rules {
     Common(Decision),
-    Different(Box<[Decision; 3]>),
+    Different(Box<[Decision; RACES.len()]>),
 }
 
 impl Rules {
-    fn all(&self) -> [Decision; 3] {
+    pub fn decision(&self, wearer: Wearer) -> Decision {
         match self {
-            Self::Common(value) => [*value; 3],
-            Self::Different(values) => **values,
+            Self::Common(value) => *value,
+            Self::Different(values) => values[wearer.race_index()],
         }
+    }
+
+    pub(crate) fn all(&self) -> [Decision; 3] {
+        Wearer::ALL.map(|w| self.decision(w))
     }
 }
 
@@ -179,25 +250,32 @@ fn classify(kind: [u32; 3], fields: &[String; 14]) -> Result<Rules, &'static str
         }
         Ok(item)
     };
-    let elf = check(10., 1., Wearer::BloodElf81);
+    let first = check(10., 1., Wearer::BloodElf81);
     if unrestricted {
-        return Ok(Rules::Common(elf));
+        return Ok(Rules::Common(first));
     }
-    // A generic Pandaren profile does not select the neutral, Alliance
-    // or Horde DB2 row. Require all three and no faction restriction.
-    let codes = [24., 25., 26.].map(|id| check(id, 0., Wearer::Pandaren90));
-    // The race mask precedes skill/faction in the wire rule. Only race can
-    // differ across the three calls, so preserve that order for the union.
-    let panda = if codes.contains(&Err("race")) {
-        Err("race")
+    let decisions = std::array::from_fn(|i| {
+        let wearer = Wearer::SUPPORTED[i];
+        let (_, race, side) = RACES[i];
+        match wearer {
+            Wearer::BloodElf81 => first,
+            Wearer::Pandaren90 => {
+                // A generic Pandaren must pass all three race bits and may
+                // not assume a faction. The race veto precedes skill/faction.
+                let codes = [24., 25., 26.].map(|id| check(id, 0., wearer));
+                if codes.contains(&Err("race")) {
+                    Err("race")
+                } else {
+                    codes[0]
+                }
+            }
+            _ => check(race.into(), side.into(), wearer),
+        }
+    });
+    Ok(if decisions.iter().all(|d| *d == first) {
+        Rules::Common(first)
     } else {
-        codes[0]
-    };
-    let dwarf = check(3., 2., Wearer::Dwarf90);
-    Ok(if elf == panda && elf == dwarf {
-        Rules::Common(elf)
-    } else {
-        Rules::Different(Box::new([elf, panda, dwarf]))
+        Rules::Different(Box::new(decisions))
     })
 }
 
@@ -290,8 +368,8 @@ impl Catalog {
         state: T,
         mut visit: impl FnMut(&mut T, Auction, Decision),
     ) -> Result<(Receipt, T), String> {
-        self.collect_all(realm, budget, state, |s, a, rules| {
-            visit(s, a, rules[wearer.index()])
+        self.collect_supported(realm, budget, state, |s, a, rules| {
+            visit(s, a, rules.decision(wearer))
         })
     }
 
@@ -302,7 +380,19 @@ impl Catalog {
         realm: u32,
         budget: u64,
         state: T,
-        visit: impl FnMut(&mut T, Auction, [Decision; 3]),
+        mut visit: impl FnMut(&mut T, Auction, [Decision; 3]),
+    ) -> Result<(Receipt, T), String> {
+        self.collect_supported(realm, budget, state, |s, a, rules| visit(s, a, rules.all()))
+    }
+
+    /// Check only the requested wearers while reading a single archive.
+    /// No per-lot array of repeated answers is needed.
+    pub fn collect_supported<T>(
+        &self,
+        realm: u32,
+        budget: u64,
+        state: T,
+        visit: impl FnMut(&mut T, Auction, &Rules),
     ) -> Result<(Receipt, T), String> {
         self.collect_with(realm, Some(budget), state, visit)
     }
@@ -313,21 +403,20 @@ impl Catalog {
         &self,
         realm: u32,
         state: T,
-        visit: impl FnMut(&mut T, Auction, [Decision; 3]),
+        visit: impl FnMut(&mut T, Auction, &Rules),
     ) -> Result<(Receipt, T), String> {
         self.collect_with(realm, None, state, visit)
     }
 
-    fn rules(&self, a: &Auction, budget: Option<u64>) -> [Decision; 3] {
+    fn rules(&self, a: &Auction, budget: Option<u64>) -> &Rules {
         match (budget, a.buyout) {
-            _ if a.item.is_pet() => [Err("pet"); 3],
-            (Some(_), None) => [Err("bid_only"); 3],
-            (Some(budget), Some(price)) if price > budget => [Err("over_budget"); 3],
+            _ if a.item.is_pet() => &Rules::Common(Err("pet")),
+            (Some(_), None) => &Rules::Common(Err("bid_only")),
+            (Some(budget), Some(price)) if price > budget => &Rules::Common(Err("over_budget")),
             _ => self
                 .decisions
                 .get(&a.item.id)
-                .map(Rules::all)
-                .unwrap_or([Err("catalog_missing"); 3]),
+                .unwrap_or(&Rules::Common(Err("catalog_missing"))),
         }
     }
 
@@ -336,7 +425,7 @@ impl Catalog {
         realm: u32,
         budget: Option<u64>,
         mut state: T,
-        mut visit: impl FnMut(&mut T, Auction, [Decision; 3]),
+        mut visit: impl FnMut(&mut T, Auction, &Rules),
     ) -> Result<(Receipt, T), String> {
         let info = snapshot::read(&self.path, realm, &self.manifest, |a| {
             let rule = self.rules(&a, budget);
@@ -561,7 +650,8 @@ mod tests {
             })
             .unwrap();
         assert_ne!(id, 0);
-        let decisions = [Err("blood_elf"), Err("pandaren"), Err("dwarf")];
+        let mut decisions = [Err("other"); RACES.len()];
+        decisions[..3].copy_from_slice(&[Err("blood_elf"), Err("pandaren"), Err("dwarf")]);
         db.decisions
             .insert(id, Rules::Different(Box::new(decisions)));
         for (i, wearer) in Wearer::ALL.into_iter().enumerate() {
@@ -643,7 +733,7 @@ mod owned_price {
         .unwrap();
         // Physical copy of lot 1859362742 from realm 1151. Vary only the terms.
         let mut a: Auction = serde_json::from_str(r#"{"id":1859362742,"item":{"id":159161,"bonus_lists":[6654,1712],"modifiers":[{"type":9,"value":81},{"type":28,"value":3595}]},"buyout":7019900,"quantity":1,"time_left":"VERY_LONG"}"#).unwrap();
-        let physical = catalog.rules(&a, Some(MAX_COPPER));
+        let physical = catalog.rules(&a, Some(MAX_COPPER)).all();
         assert!(physical.iter().all(|d| d.is_ok_and(|v| v.slots == 1)));
         for price in [
             None,
@@ -654,20 +744,112 @@ mod owned_price {
         ] {
             a.buyout = price;
             a.bid = Some(1);
-            assert_eq!(catalog.rules(&a, None), physical);
+            assert_eq!(catalog.rules(&a, None).all(), physical);
             for cap in [0, 1, MAX_COPPER, u64::MAX] {
                 let trade = match price {
                     None => [Err("bid_only"); 3],
                     Some(p) if p > cap => [Err("over_budget"); 3],
                     _ => physical,
                 };
-                assert_eq!(catalog.rules(&a, Some(cap)), trade);
+                assert_eq!(catalog.rules(&a, Some(cap)).all(), trade);
             }
         }
         a.item.pet_species_id = Some(1);
-        assert_eq!(catalog.rules(&a, None), [Err("pet"); 3]);
+        assert_eq!(catalog.rules(&a, None).all(), [Err("pet"); 3]);
         a.item.pet_species_id = None;
         a.item.id = i32::MAX;
-        assert_eq!(catalog.rules(&a, None), [Err("catalog_missing"); 3]);
+        assert_eq!(catalog.rules(&a, None).all(), [Err("catalog_missing"); 3]);
+    }
+}
+
+#[cfg(test)]
+mod identities {
+    use super::*;
+    use std::collections::BTreeSet;
+
+    #[test]
+    fn each_identity_is_unique_and_round_trips() {
+        let mut pairs = BTreeSet::new();
+        for (i, w) in Wearer::SUPPORTED.into_iter().enumerate() {
+            assert_eq!(i, w.index());
+            assert!(pairs.insert((w.race(), w.level())));
+            assert_eq!(Wearer::for_identity(w.race(), w.level()).unwrap(), w);
+        }
+        for name in [
+            "human",
+            "tauren",
+            "goblin",
+            "highmountain_tauren",
+            "worgen",
+            "dwarf",
+            "pandaren",
+            "blood_elf",
+        ] {
+            for level in [81, 90] {
+                assert!(pairs.contains(&(name, level)));
+            }
+            for level in [0, 80, 82, 89, 91, 255] {
+                assert!(Wearer::for_identity(name, level).is_err());
+            }
+        }
+        for bad in ["", "Human", "orc", "gnome", "human "] {
+            assert!(Wearer::for_identity(bad, 81).is_err());
+        }
+    }
+
+    #[test]
+    fn both_levels_use_every_required_bit_and_the_right_faction() {
+        let mut state = 0x5bad2265_u32;
+        let mut draw = || {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            state
+        };
+        for i in 0..4096 {
+            let class = if i % 7 == 3 { 2 } else { 1 };
+            let race = match i % 11 {
+                0 => 0,
+                1 => u32::MAX,
+                2 => 1 << 27,
+                3 => 1 << 21,
+                4 => 7 << 23,
+                _ => draw(),
+            };
+            let high = if i % 3 == 0 { 0 } else { u32::MAX };
+            let skill = i % 17 == 0;
+            let flags = draw() >> 10;
+            let mut fields = std::array::from_fn(|_| "0".to_owned());
+            fields[0] = class.to_string();
+            fields[1] = (race as i32).to_string();
+            fields[2] = (high as i32).to_string();
+            fields[3] = u8::from(skill).to_string();
+            fields[9] = flags.to_string();
+            fields[13] = "1".into();
+            let rules = classify([4, 4, 1], &fields).unwrap();
+            for w in Wearer::SUPPORTED {
+                let (bits, denied) = match w.race() {
+                    "human" => (1, 1),
+                    "dwarf" => (4, 1),
+                    "tauren" => (32, 2),
+                    "goblin" => (256, 2),
+                    "blood_elf" => (512, 2),
+                    "worgen" => (1 << 21, 1),
+                    "pandaren" => (7 << 23, 3),
+                    "highmountain_tauren" => (1 << 27, 2),
+                    name => panic!("{name}"),
+                };
+                let expected = if class == 2 {
+                    Some("class")
+                } else if (race != 0 || high != 0) && race & bits != bits {
+                    Some("race")
+                } else if skill {
+                    Some("unverified_requirement")
+                } else if flags & denied != 0 {
+                    Some("faction")
+                } else {
+                    None
+                };
+                assert_eq!(rules.decision(w).err(), expected, "case {i} {w:?}");
+            }
+        }
     }
 }

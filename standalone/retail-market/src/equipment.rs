@@ -182,7 +182,11 @@ pub fn resolve_all(
         let (receipt, matches) =
             catalog.collect_owned(realm, Vec::new(), |matched, auction, rules| {
                 if let Some(targets) = wanted.remove(&auction.id) {
-                    matched.push((auction, rules, targets));
+                    let decisions = targets
+                        .into_iter()
+                        .map(|(i, slot)| (i, slot, rules.decision(requests[i].wearer)))
+                        .collect::<Vec<_>>();
+                    matched.push((auction, decisions));
                 }
             })?;
         if let Some((id, _)) = wanted.first_key_value() {
@@ -195,12 +199,10 @@ pub fn resolve_all(
     let mut resolved: Vec<_> = (0..requests.len()).map(|_| BTreeMap::new()).collect();
     let mut extra = None;
     for (snapshot, realm, receipt, matches) in batches {
-        for (auction, rules, targets) in matches {
-            for (i, slot) in targets {
+        for (auction, targets) in matches {
+            for (i, slot, rule) in targets {
                 let wearer = requests[i].wearer;
-                let resolve = |table: &Levels| {
-                    check(&auction, rules[wearer.index()], wearer, slot, db, table)
-                };
+                let resolve = |table: &Levels| check(&auction, rule, wearer, slot, db, table);
                 let plain = match resolve(levels) {
                     // A veto or an unsupported variant must never be retried.
                     Err("level_unknown") => resolve(match &extra {
@@ -578,6 +580,7 @@ mod coverage {
                     std::array::from_fn(|_| BTreeMap::new());
                 let mut samples = BTreeSet::new();
                 let (owned, ()) = catalog.collect_owned(realm, (), |_, a, rules| {
+                    let rules = rules.all();
                     let (lot, offers) = purchases.next().unwrap();
                     assert_eq!(a.id, lot);
                     let expensive = a.buyout.is_some_and(|p| p > intake::MAX_COPPER);

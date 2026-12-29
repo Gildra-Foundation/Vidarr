@@ -189,7 +189,7 @@ pub fn collect_for(
 // as well as successes, but charge each wearer's distinct count only once.
 struct Cached {
     result: Resolution,
-    seen: u8,
+    seen: u16,
 }
 
 #[derive(Default)]
@@ -235,7 +235,7 @@ pub(crate) fn collect_many(
     }
     let conversion = NativeConversion::for_spec(72).ok_or("unknown spec")?;
     let mut caches = BTreeMap::new();
-    let active = Wearer::ALL
+    let active = Wearer::SUPPORTED
         .into_iter()
         .filter(|w| wearers.contains(w))
         .map(|wearer| {
@@ -248,33 +248,34 @@ pub(crate) fn collect_many(
     if active.is_empty() {
         return Err("missing wearer".into());
     }
-    let (receipt, states) = catalog.collect_all(realm, budget, active, |states, a, rules| {
-        for (wearer, state) in states.iter_mut() {
-            let rule = rules[wearer.index()];
-            let mask = rule.map_or(0, |r| r.slots);
-            let mut allocation = None;
-            let status = match rule {
-                Err(why) => why,
-                Ok(rule) => {
-                    count_slots(mask, &mut state.audit.eligible);
-                    let level = wearer.level();
-                    let variants = caches.get_mut(&level).unwrap();
-                    let result = variants.lookup(&a.item, *wearer, &mut state.audit, || {
-                        resolve(db, levels, &a.item, rule, conversion, level)
-                    });
-                    match result {
-                        Err(why) => why,
-                        Ok(item) => {
-                            allocation = Some(item);
-                            state.record(&a, rule, item)
+    let (receipt, states) =
+        catalog.collect_supported(realm, budget, active, |states, a, rules| {
+            for (wearer, state) in states.iter_mut() {
+                let rule = rules.decision(*wearer);
+                let mask = rule.map_or(0, |r| r.slots);
+                let mut allocation = None;
+                let status = match rule {
+                    Err(why) => why,
+                    Ok(rule) => {
+                        count_slots(mask, &mut state.audit.eligible);
+                        let level = wearer.level();
+                        let variants = caches.get_mut(&level).unwrap();
+                        let result = variants.lookup(&a.item, *wearer, &mut state.audit, || {
+                            resolve(db, levels, &a.item, rule, conversion, level)
+                        });
+                        match result {
+                            Err(why) => why,
+                            Ok(item) => {
+                                allocation = Some(item);
+                                state.record(&a, rule, item)
+                            }
                         }
                     }
-                }
-            };
-            *state.audit.reasons.entry(status).or_default() += 1;
-            trace(*wearer, &a, mask, status, allocation);
-        }
-    })?;
+                };
+                *state.audit.reasons.entry(status).or_default() += 1;
+                trace(*wearer, &a, mask, status, allocation);
+            }
+        })?;
     states
         .into_iter()
         .map(|(wearer, State { audit, slots })| {
@@ -655,6 +656,90 @@ mod tests {
             println!(
                 "{name} {realm} {}",
                 serde_json::to_string(&intake.audit).unwrap()
+            );
+        }
+    }
+}
+
+#[cfg(test)]
+mod identities {
+    use super::*;
+
+    #[test]
+    fn shared_resolution_preserves_late_wearer_counts_and_level_keys() {
+        let mut caches = BTreeMap::<u8, Variants>::new();
+        let mut counts: [Audit; 16] = std::array::from_fn(|_| Audit::default());
+        let mut calls = 0;
+        for iteration in 0..64 {
+            for w in Wearer::SUPPORTED.into_iter().rev() {
+                let item = Item {
+                    id: 121004,
+                    context: iteration % 8,
+                    ..Item::default()
+                };
+                let cache = caches.entry(w.level()).or_default();
+                let audit = &mut counts[w.index()];
+                let result = cache.lookup(&item, w, audit, || {
+                    calls += 1;
+                    if item.context == 0 {
+                        Err("unsupported")
+                    } else {
+                        Ok(Plain {
+                            level: w.level().into(),
+                            stats: [0; 6],
+                            weapon: None,
+                        })
+                    }
+                });
+                if item.context == 0 {
+                    assert_eq!(result.unwrap_err(), "unsupported");
+                } else {
+                    assert_eq!(result.unwrap().level, u16::from(w.level()));
+                }
+                assert_eq!(
+                    audit.distinct_inputs,
+                    usize::try_from(iteration + 1).unwrap().min(8)
+                );
+            }
+        }
+        assert_eq!(calls, 16);
+    }
+
+    #[test]
+    fn single_raw_capture_serves_every_requested_profile_once() {
+        let path = std::path::Path::new("data");
+        let db = crate::dbc::load(path).unwrap();
+        let levels = crate::levels::load(path).unwrap();
+        let catalog = Catalog::load(
+            std::path::Path::new("../../apps/web/tests/auction/completion/fixtures"),
+            "us-20261225-0018",
+        )
+        .unwrap();
+        let mut active = Wearer::SUPPORTED.to_vec();
+        active.reverse();
+        active.push(Wearer::Goblin90);
+        let mut visited = [0; 16];
+        let results = collect_many(
+            &catalog,
+            1151,
+            MAX_COPPER,
+            &db,
+            &levels,
+            &active,
+            |w, _, _, _, _| visited[w.index()] += 1,
+        )
+        .unwrap();
+        assert_eq!(visited, [10258; 16]);
+        assert_eq!(results.len(), 16);
+        for (i, (w, data)) in results.into_iter().enumerate() {
+            assert_eq!(w, Wearer::SUPPORTED[i]);
+            assert_eq!(data.audit.reasons.values().sum::<usize>(), 10258);
+            assert!(data.audit.distinct_inputs > 0);
+            let expected = if w.level() == 81 { 12 } else { 16 };
+            assert_eq!(
+                data.slots.iter().map(Vec::len).sum::<usize>(),
+                expected,
+                "{w:?}"
             );
         }
     }
