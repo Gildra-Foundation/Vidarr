@@ -1,0 +1,15 @@
+case,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,5,
+orc_side,catalog,"(""orc"", 2, 1)","(""orc"", 2, 2)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+troll_side,catalog,"(""troll"", 8, 1)","(""troll"", 8, 2)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction
+orc_id,catalog,"(""orc"", 2, 1)","(""orc"", 1, 1)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+troll_id,catalog,"(""troll"", 8, 1)","(""troll"", 7, 1)",101,killed,5,catalog::identities::both_levels_use_every_required_bit_and_the_right_faction catalog::identities::each_identity_is_unique_and_round_trips
+race_modulo_16,catalog,self.index() % RACES.len(),self.index() % 16,101,killed,5,catalog::identities::each_identity_is_unique_and_round_trips
+out_of_order,catalog,"        Self::Orc81,
+        Self::Troll81,","        Self::Troll81,
+        Self::Orc81,",101,killed,5,catalog::identities::each_identity_is_unique_and_round_trips
+wrap_cache,intake,1u64 << wearer.index(),1u64 << (wearer.index() % 16),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+wrap_cache_17,intake,1u64 << wearer.index(),1u64 << (wearer.index() % 17),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+wrap_cache_32,intake,1u64 << wearer.index(),1u64 << (wearer.index() % 32),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+clear_last_bit,intake,1u64 << wearer.index(),1u64 << wearer.index().min(34),101,killed,5,intake::identities::every_view_has_its_own_visit_even_after_the_sixteenth intake::identities::shared_resolution_preserves_late_wearer_counts_and_level_keys intake::identities::single_raw_capture_serves_every_requested_profile_once
+restored,,,,0,clean,5,

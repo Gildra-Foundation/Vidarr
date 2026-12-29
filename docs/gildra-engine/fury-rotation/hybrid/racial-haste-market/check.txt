@@ -1,0 +1,11 @@
+14 markets, 428022 rows per identity and level, 448 previous views unchanged, 56 added
+Orc 81 max lots 280 max pairs 4433
+Orc 90 max lots 349 max pairs 5913
+Troll 81 max lots 280 max pairs 4433
+Troll 90 max lots 349 max pairs 5913
+prepare_live MiB 2.58
+reserved MiB 6.001
+largest incremental preparation peak MiB 30.077
+32 views per market, wall min/median/max 5.8241 7.4189 11.7915 median CPU 4.9197 peak MiB 71.383
+36 views per market, wall min/median/max 6.3481 8.4883 9.2064 median CPU 5.0627 peak MiB 71.48
+10 compiled mutants detected, including modulo 16 on one level and one real market
