@@ -33,6 +33,19 @@ use crate::{
 };
 use std::ops::ControlFlow;
 
+impl super::Fury {
+    /// Apply the variable-clock single-target talent guard before ranking
+    /// gear. Missing hero roots return Error::Entry. The first unsupported
+    /// talent is reported in solver order. This does not check the tree
+    /// path, point budget, gear, target or numerical limits.
+    pub fn check_variable_talents(&self, branch: Branch) -> Result<(), Failure> {
+        match branch {
+            Branch::Thane => self.thane_talents(true).map(|_| ()),
+            Branch::Slayer => slayer::talents(self, true).map(|_| ()),
+        }
+    }
+}
+
 // Refine one uniform coordinate without drawing per effect. Exact mode
 // simply retains the original probabilities, including zero-mass edges.
 fn weights<const N: usize>(p: [f64; N], draw: &mut Option<Ticket>) -> [f64; N] {

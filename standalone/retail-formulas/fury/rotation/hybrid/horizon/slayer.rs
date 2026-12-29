@@ -15,11 +15,12 @@ use crate::{
     fury::{
         dominance::{Dominance, DominanceOutcome, DominanceState},
         executioner::StackTerms,
+        Fury,
     },
 };
 
-pub(super) fn phase(c: Candidate<'_>, variable: bool) -> Result<Storm, Failure> {
-    let b = c.build;
+/// Validate the priority list and return whether to prepare Recklessness.
+pub(super) fn talents(b: &Fury, variable: bool) -> Result<bool, Failure> {
     // The outer single-target APL selects this list only with Dominance.
     b.entry(117411).ok_or(Error::Entry)?;
     let reck = b.entry(112281).is_some();
@@ -43,6 +44,12 @@ pub(super) fn phase(c: Candidate<'_>, variable: bool) -> Result<Storm, Failure> 
     if let Some(id) = b.rotation_blockers(modes).find(|&id| !supported(id)) {
         return Err(Failure::UnsupportedTalent(id));
     }
+    Ok(reck)
+}
+
+pub(super) fn phase(c: Candidate<'_>, variable: bool) -> Result<Storm, Failure> {
+    let b = c.build;
+    let reck = talents(b, variable)?;
     let prepare = b.model_factory_timed(
         Branch::Slayer,
         c.race,

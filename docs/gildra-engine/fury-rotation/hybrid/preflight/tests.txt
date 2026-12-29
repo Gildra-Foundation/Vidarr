@@ -1,0 +1,9 @@
+test every_catalog_variant_is_admitted_only_for_its_hero_tree ... ok
+test the_guard_and_preparation_reject_the_same_incomplete_builds ... ok
+test variable_support_cannot_enable_temporary_haste_on_the_fixed_clock ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test tests::every_positive_rank_reaches_the_variable_solver ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.94s
+test tests::report_every_missing_rank_including_a_blocker_on_a_different_node ... ok
+test tests::variable_clock_accepts_every_individual_rank_in_the_inventory ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.47s

@@ -812,7 +812,7 @@ impl Fury {
     /// Cheap inventory check, before allocating stat tables. Passing
     /// does not validate item data, level, target or talent point budgets.
     pub fn check_variable_thane_talents(&self) -> Result<(), Failure> {
-        self.thane_talents(true).map(|_| ())
+        self.check_variable_talents(Branch::Thane)
     }
 
     fn thane_talents(&self, variable: bool) -> Result<super::RotationModes, Failure> {
