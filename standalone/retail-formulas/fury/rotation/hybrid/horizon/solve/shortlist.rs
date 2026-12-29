@@ -11,6 +11,7 @@ pub(super) struct Leader {
     edges: Vec<(usize, usize)>,
     pairs: Vec<paired::Pairs>,
     used: usize,
+    pub(super) differences: paired::Differences,
 }
 
 impl Leader {
@@ -26,6 +27,7 @@ impl Leader {
             pairs: edges.iter().map(|_| paired::Pairs::default()).collect(),
             edges,
             used: 0,
+            differences: paired::Differences::default(),
         }
     }
 
@@ -36,6 +38,7 @@ impl Leader {
             for (p, &(base, compared)) in self.pairs.iter_mut().zip(&self.edges) {
                 p.add((self.damage[base], time), (self.damage[compared], time));
             }
+            self.differences.observe(&self.damage);
             self.used = 0;
         }
     }

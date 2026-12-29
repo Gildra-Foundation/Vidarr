@@ -1,5 +1,6 @@
 //! Freeze the five best purchases before any sampled calculation. A single
 //! actor supplies the build, race, target and precision of every comparison.
+use super::paired::Errors;
 use super::{
     Candidate, Comparison, Error, Failure, Gain, Horizon, ItemStats, Score, Standing, Stream,
     Weapon,
@@ -22,6 +23,15 @@ pub struct GearScreen<'a> {
     best: Vec<Choice<Candidate<'a>>>,
 }
 
+/// Challenger minus point leader, both in damage per second. The error
+/// uses the same group IDs on both sides, including the equipped row.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct DpsGap {
+    pub leader: usize,
+    pub delta_dps: f64,
+    pub standard_error: f64,
+}
+
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub struct GearRow {
     pub standing: Standing,
@@ -29,6 +39,9 @@ pub struct GearRow {
     /// Original purchase index and paired gain relative to the preselected
     /// formula leader. Does not change the equipped-relative ranking.
     pub against_pick: Option<(usize, Gain)>,
+    /// Available for a paired shortlist. Every unordered pair was specified
+    /// before the common reduction. Only contrasts with the winner are kept.
+    pub against_leader: Option<DpsGap>,
 }
 
 pub struct GearCheck<'a> {
@@ -153,6 +166,9 @@ fn evaluate(
 fn reindex(mut ranked: Vec<GearRow>, finalists: &[(usize, Candidate<'_>)]) -> Vec<GearRow> {
     for row in &mut ranked {
         row.standing.index = finalists[row.standing.index].0;
+        if let Some(g) = &mut row.against_leader {
+            g.leader = finalists[g.leader].0;
+        }
         if let Some((id, _)) = &mut row.against_pick {
             *id = finalists[*id].0;
         }
@@ -175,12 +191,12 @@ impl Comparison {
         if !width.is_finite() || width < 0. {
             return Err(Error::Stats.into());
         }
-        let (scores, pairs) = if let Some(slot) = pick {
+        let (scores, pairs, errors) = if let Some(slot) = pick {
             self.compare_to_pick(inputs, slot)?
         } else {
-            (self.compare(inputs)?, Vec::new())
+            (self.compare(inputs)?, Vec::new(), Errors::new())
         };
-        Self::order_scores(&scores, &pairs, pick, width)
+        Self::order_scores(&scores, &pairs, pick, width, |i| i, &errors)
     }
 
     fn order_scores(
@@ -188,20 +204,40 @@ impl Comparison {
         pairs: &[Gain],
         pick: Option<usize>,
         width: f64,
+        global: impl Fn(usize) -> usize,
+        errors: &Errors,
     ) -> Result<Vec<GearRow>, Failure> {
         let gains = scores[1..].iter().map(|row| row.gain).collect::<Vec<_>>();
         let standings = Horizon::standings(scores[0].dps, &gains, 1, width)?;
-        Ok(standings
+        let leader = standings[0].index;
+        standings
             .into_iter()
             .map(|standing| {
                 let score = scores[standing.index];
-                GearRow {
+                let against_leader = if pick.is_some() {
+                    let a = global(leader);
+                    let b = global(standing.index);
+                    let standard_error = if a == b {
+                        0.
+                    } else {
+                        *errors.get(&(a.min(b), a.max(b))).ok_or(Error::Stats)?
+                    };
+                    Some(DpsGap {
+                        leader,
+                        delta_dps: score.dps - scores[leader].dps,
+                        standard_error,
+                    })
+                } else {
+                    None
+                };
+                Ok(GearRow {
                     standing,
                     score,
                     against_pick: pick.map(|i| (i, pairs[standing.index])),
-                }
+                    against_leader,
+                })
             })
-            .collect())
+            .collect()
     }
 }
 
@@ -236,16 +272,34 @@ impl GearCheck<'_> {
             })
     }
 
-    /// Compare directly with the frozen reference while it leads. After a
-    /// change of leader we have no direct pairs against the new winner.
-    /// Use the original equipped-relative bands for *all* challengers in
-    /// that case. No reference is selected from observed samples.
+    /// Original fixed-reference policy. When the leader changes it uses
+    /// equipped-relative bands. For a prespecified family of simultaneous
+    /// comparisons see directly_close.
     pub fn unresolved(&self) -> bool {
         if self.pick == Some(self.ranking[0].standing.index) {
             self.needs_refinement()
         } else {
             self.is_close()
         }
+    }
+
+    /// Compare to the observed leader using the full predeclared family.
+    /// The caller sets a simultaneous width for its number of comparisons
+    /// and looks. This is a noise diagnostic, not a screening guarantee.
+    pub fn directly_close(&self, simultaneous_width: f64) -> Result<bool, Failure> {
+        if !simultaneous_width.is_finite() || simultaneous_width.is_sign_negative() {
+            return Err(Error::Stats.into());
+        }
+        let mut close = false;
+        for row in self.ranking.iter().skip(1) {
+            let g = row.against_leader.ok_or(Error::Stats)?;
+            let upper = g.delta_dps + simultaneous_width * g.standard_error;
+            if !upper.is_finite() {
+                return Err(Error::Stats.into());
+            }
+            close |= upper >= 0.;
+        }
+        Ok(close)
     }
 
     /// Always keep every finalist and the baseline. Use a larger disjoint
@@ -283,6 +337,8 @@ impl GearCheck<'_> {
     }
 }
 
+#[cfg(test)]
+mod gaps;
 #[cfg(test)]
 mod tests {
     use super::*;

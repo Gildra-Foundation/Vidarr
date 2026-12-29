@@ -1,6 +1,9 @@
 //! One independent observation is a pair of batches with the same stream.
 //! Aggregate damage and duration separately on each side before taking ratios.
 
+mod differences;
+pub(super) use differences::{Differences, Errors};
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Gain {
     pub percent: f64,

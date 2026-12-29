@@ -1,0 +1,6 @@
+4096 retain wall_ms 10.639 [2.213,17.427] cpu_ms 1.984 peak_KiB 2168
+4096 reduce wall_ms 14.851 [4.505,52.412] cpu_ms 1.887 peak_KiB 1016
+max_abs_dps_se 6.821210263296962e-13
+262144 retain wall_ms 93.125 [60.663,161.521] cpu_ms 51.924 peak_KiB 14044
+262144 reduce wall_ms 53.094 [34.258,84.004] cpu_ms 26.007 peak_KiB 1024
+max_abs_dps_se 9.166001291305292e-13

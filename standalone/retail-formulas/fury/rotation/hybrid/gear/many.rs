@@ -1,5 +1,6 @@
 //! Multiple frozen shortlists for a single actor. Group samples never
 //! leave the reducer. Only unique stat vectors and requested contrasts do.
+use super::super::paired::Differences;
 use super::{reindex, Candidate, Comparison, Error, Failure, GearCheck, GearScreen, Weapon};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -130,6 +131,7 @@ impl Round {
         let mut inputs = vec![base];
         let mut keys = BTreeMap::from([(vector(base, base)?, 0)]);
         let mut edges = BTreeSet::new();
+        let mut contrasts = BTreeSet::new();
         let mut plans = Vec::with_capacity(lists.len());
         for (finalists, pick) in lists {
             if finalists.is_empty() || finalists.len() - 1 > config.batch_size {
@@ -155,11 +157,13 @@ impl Round {
             let slot = super::pick_slot(&finalists, pick)?;
             if let Some(i) = slot {
                 edges.extend(ids.iter().map(|&id| (ids[i], id)));
+                Differences::plan(&ids, &mut contrasts);
             }
             plans.push((finalists, ids, slot, pick));
         }
 
-        let (scores, gains) = config.compare_edges(&inputs, edges.iter().copied().collect())?;
+        let (scores, gains, errors) =
+            config.compare_edges(&inputs, edges.iter().copied().collect(), contrasts)?;
         let paired: BTreeMap<_, _> = edges.into_iter().zip(gains).collect();
         let mut checks = Vec::with_capacity(plans.len());
         for (finalists, ids, slot, pick) in plans {
@@ -175,7 +179,8 @@ impl Round {
                     pairs.push(paired[&(ids[i], id)]);
                 }
             }
-            let ranked = Comparison::order_scores(&local, &pairs, slot, width)?;
+            let ranked =
+                Comparison::order_scores(&local, &pairs, slot, width, |i| ids[i], &errors)?;
             checks.push(GearCheck {
                 ranking: reindex(ranked, &finalists),
                 finalists,
@@ -479,7 +484,7 @@ mod tests {
             assert!(GearScreen::verify_many(make(), wrong, 2.).is_err());
         }
         for edges in [vec![(0, 1)], vec![(1, 0)]] {
-            assert!(cfg.compare_edges(&[actor], edges).is_err());
+            assert!(cfg.compare_edges(&[actor], edges, BTreeSet::new()).is_err());
         }
     }
 

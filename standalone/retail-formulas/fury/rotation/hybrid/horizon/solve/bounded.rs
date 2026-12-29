@@ -1,7 +1,13 @@
 //! Compare large lists without retaining the prepared rotation for each row.
 //! Each batch uses the same baseline, seed and group indices, so a change
 //! in the memory limit does not change the paired estimator.
-use super::{shortlist::Leader, Error, Failure, Gain, Horizon};
+use super::{
+    paired::{Differences, Errors},
+    shortlist::Leader,
+    Error, Failure, Gain, Horizon,
+};
+use std::collections::BTreeSet;
+type Contrasts = (Vec<Score>, Vec<Gain>, Errors);
 use crate::fury::{
     priority::Branch,
     rotation::hybrid::{Candidate, SlayerTiming},
@@ -50,13 +56,18 @@ impl Comparison {
         &self,
         inputs: &[Candidate<'_>],
         slot: usize,
-    ) -> Result<(Vec<Score>, Vec<Gain>), Failure> {
+    ) -> Result<Contrasts, Failure> {
         if slot >= inputs.len() || inputs.len() - 1 > self.batch_size {
             return Err(Error::Stats.into());
         }
-        let mut pairs = Leader::new(slot, inputs.len());
-        let scores = self.batches(inputs, Some(&mut pairs))?;
-        Ok((scores, pairs.finish()?))
+        let ids = (0..inputs.len()).collect::<Vec<_>>();
+        let mut contrasts = BTreeSet::new();
+        Differences::plan(&ids, &mut contrasts);
+        self.compare_edges(
+            inputs,
+            (0..inputs.len()).map(|i| (slot, i)).collect(),
+            contrasts,
+        )
     }
 
     /// All paired observations must come from the same group of the same
@@ -65,14 +76,19 @@ impl Comparison {
         &self,
         inputs: &[Candidate<'_>],
         edges: Vec<(usize, usize)>,
-    ) -> Result<(Vec<Score>, Vec<Gain>), Failure> {
+        contrasts: BTreeSet<(usize, usize)>,
+    ) -> Result<Contrasts, Failure> {
         let n = inputs.len();
         if n == 0 || n - 1 > self.batch_size || edges.iter().any(|&(a, b)| a >= n || b >= n) {
             return Err(Error::Stats.into());
         }
         let mut pairs = Leader::for_edges(n, edges);
+        pairs.differences = Differences::new(n, contrasts).ok_or(Error::Stats)?;
         let scores = self.batches(inputs, Some(&mut pairs))?;
-        Ok((scores, pairs.finish()?))
+        let errors = std::mem::take(&mut pairs.differences)
+            .finish(self.groups, self.duration_us as f64 / 1e6)
+            .ok_or(Error::Stats)?;
+        Ok((scores, pairs.finish()?, errors))
     }
 
     fn batches(

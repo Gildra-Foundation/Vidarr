@@ -6,7 +6,7 @@ mod adaptive;
 mod berserk;
 mod health;
 mod gear;
-pub use gear::{Equipment, GearCheck, GearRow, GearScreen};
+pub use gear::{DpsGap, Equipment, GearCheck, GearRow, GearScreen};
 mod horizon;
 mod paired;
 mod reuse;

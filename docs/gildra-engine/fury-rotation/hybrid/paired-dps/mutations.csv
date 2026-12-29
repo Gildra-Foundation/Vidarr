@@ -1,0 +1,21 @@
+mutation,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,5,
+omit_last,fury/rotation/hybrid/paired/differences.rs,ids.iter().enumerate(),ids.iter().take(2).enumerate(),101,killed,5,"fury::rotation::hybrid::gear::gaps::displaced_pick_never_supplies_the_new_leaders_error,fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids,fury::rotation::hybrid::paired::differences::tests::edges_include_only_requested_pairs_once_and_reject_bad_endpoints,fury::rotation::hybrid::paired::differences::tests::fixed_horizon_matches_two_pass_contrasts_even_with_shared_noise"
+self_pairs,fury/rotation/hybrid/paired/differences.rs,if a != b {,if true {,101,killed,5,fury::rotation::hybrid::paired::differences::tests::edges_include_only_requested_pairs_once_and_reject_bad_endpoints
+bound,fury/rotation/hybrid/paired/differences.rs,b >= size,b > size,101,killed,5,fury::rotation::hybrid::paired::differences::tests::edges_include_only_requested_pairs_once_and_reject_bad_endpoints
+no_order,fury/rotation/hybrid/paired/differences.rs,a >= b,a > b,101,killed,5,fury::rotation::hybrid::paired::differences::tests::edges_include_only_requested_pairs_once_and_reject_bad_endpoints
+wrong_difference,fury/rotation/hybrid/paired/differences.rs,damage[a] - damage[b],damage[a] + damage[b],101,killed,5,"fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids,fury::rotation::hybrid::paired::differences::tests::fixed_horizon_matches_two_pass_contrasts_even_with_shared_noise"
+population,fury/rotation/hybrid/paired/differences.rs,n * (n - 1.),n * n,101,killed,5,fury::rotation::hybrid::paired::differences::tests::fixed_horizon_matches_two_pass_contrasts_even_with_shared_noise
+damage_units,fury/rotation/hybrid/paired/differences.rs,.sqrt() / seconds,.sqrt(),101,killed,5,fury::rotation::hybrid::paired::differences::tests::fixed_horizon_matches_two_pass_contrasts_even_with_shared_noise
+incomplete,fury/rotation/hybrid/paired/differences.rs,self.groups != groups,false,101,killed,5,fury::rotation::hybrid::paired::differences::tests::a_partial_or_nonfinite_sample_is_an_error
+mean,fury/rotation/hybrid/paired/differences.rs,diff / n,diff / (n+1.),101,killed,5,fury::rotation::hybrid::paired::differences::tests::fixed_horizon_matches_two_pass_contrasts_even_with_shared_noise
+nan,fury/rotation/hybrid/paired/differences.rs,error.is_finite().then_some,true.then_some,101,killed,5,fury::rotation::hybrid::paired::differences::tests::a_partial_or_nonfinite_sample_is_an_error
+unshared,fury/rotation/hybrid/gear/many.rs,"Differences::plan(&ids, &mut contrasts);",,101,killed,5,fury::rotation::hybrid::gear::gaps::displaced_pick_never_supplies_the_new_leaders_error
+skip_reduce,fury/rotation/hybrid/horizon/solve/shortlist.rs,self.differences.observe(&self.damage);,,101,killed,5,"fury::rotation::hybrid::gear::gaps::displaced_pick_never_supplies_the_new_leaders_error,fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids"
+wrong_leader,fury/rotation/hybrid/gear.rs,let leader = standings[0].index;,let leader = 0;,101,killed,5,fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids
+reindex,fury/rotation/hybrid/gear.rs,g.leader = finalists[g.leader].0;,g.leader += 0;,101,killed,5,fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids
+flipped,fury/rotation/hybrid/gear.rs,score.dps - scores[leader].dps,scores[leader].dps-score.dps,101,killed,5,"fury::rotation::hybrid::gear::gaps::displaced_pick_never_supplies_the_new_leaders_error,fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids"
+drop_uncertainty,fury/rotation/hybrid/gear.rs,g.delta_dps + simultaneous_width * g.standard_error,g.delta_dps,101,killed,5,fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids
+strict,fury/rotation/hybrid/gear.rs,close |= upper >= 0.;,close |= upper > 0.;,101,killed,5,fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids
+ignore_overflow,fury/rotation/hybrid/gear.rs,if !upper.is_finite() {,if false {,101,killed,5,fury::rotation::hybrid::gear::gaps::paired_rows_follow_actual_leader_and_keep_original_slot_ids
+restored,,,,0,clean,5,
