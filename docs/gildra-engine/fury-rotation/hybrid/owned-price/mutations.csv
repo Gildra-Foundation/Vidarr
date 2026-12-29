@@ -1,0 +1,11 @@
+case,source,before,after,exit,status,tests,failed
+baseline,,,,0,clean,2,
+owned_cap,catalog,"self.collect_with(realm, None","self.collect_with(realm, Some(12_500_000)",101,killed,2,equipment::owned_price::zero_budget_accepts_owned_armor_and_weapon_and_keeps_real_stock
+purchase_free,catalog,"self.collect_with(realm, Some(budget)","self.collect_with(realm, None",101,killed,2,equipment::owned_price::zero_budget_accepts_owned_armor_and_weapon_and_keeps_real_stock
+bid_required,catalog,"(Some(_), None) =>","(_, None) =>",101,killed,2,catalog::owned_price::only_a_purchase_requires_a_buyout_and_an_affordable_price
+budget_edge,catalog,price > budget,price >= budget,101,killed,2,catalog::owned_price::only_a_purchase_requires_a_buyout_and_an_affordable_price
+pet_allowed,catalog,_ if a.item.is_pet(),_ if false,101,killed,2,catalog::owned_price::only_a_purchase_requires_a_buyout_and_an_affordable_price
+lost_supplement,equipment,"Err(""level_unknown"") => resolve","Err(""never"") => resolve",101,killed,2,equipment::owned_price::zero_budget_accepts_owned_armor_and_weapon_and_keeps_real_stock
+wrong_asset,levels,"dir.join(""owned-levels.json.gz"")","dir.join(""levels.json.gz"")",101,killed,2,equipment::owned_price::zero_budget_accepts_owned_armor_and_weapon_and_keeps_real_stock
+lost_damage,equipment,"                dps,","                dps: f64::from(min + max) / (2. * speed),",101,killed,2,equipment::owned_price::zero_budget_accepts_owned_armor_and_weapon_and_keeps_real_stock
+restored,,,,0,clean,2,

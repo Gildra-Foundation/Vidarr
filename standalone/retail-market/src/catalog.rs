@@ -301,20 +301,45 @@ impl Catalog {
         &self,
         realm: u32,
         budget: u64,
+        state: T,
+        visit: impl FnMut(&mut T, Auction, [Decision; 3]),
+    ) -> Result<(Receipt, T), String> {
+        self.collect_with(realm, Some(budget), state, visit)
+    }
+
+    /// The original lot authenticates an independently owned copy. It can
+    /// be bid-only or above every supported purchase budget.
+    pub(crate) fn collect_owned<T>(
+        &self,
+        realm: u32,
+        state: T,
+        visit: impl FnMut(&mut T, Auction, [Decision; 3]),
+    ) -> Result<(Receipt, T), String> {
+        self.collect_with(realm, None, state, visit)
+    }
+
+    fn rules(&self, a: &Auction, budget: Option<u64>) -> [Decision; 3] {
+        match (budget, a.buyout) {
+            _ if a.item.is_pet() => [Err("pet"); 3],
+            (Some(_), None) => [Err("bid_only"); 3],
+            (Some(budget), Some(price)) if price > budget => [Err("over_budget"); 3],
+            _ => self
+                .decisions
+                .get(&a.item.id)
+                .map(Rules::all)
+                .unwrap_or([Err("catalog_missing"); 3]),
+        }
+    }
+
+    fn collect_with<T>(
+        &self,
+        realm: u32,
+        budget: Option<u64>,
         mut state: T,
         mut visit: impl FnMut(&mut T, Auction, [Decision; 3]),
     ) -> Result<(Receipt, T), String> {
         let info = snapshot::read(&self.path, realm, &self.manifest, |a| {
-            let rule = match a.buyout {
-                _ if a.item.is_pet() => [Err("pet"); 3],
-                None => [Err("bid_only"); 3],
-                Some(price) if price > budget => [Err("over_budget"); 3],
-                Some(_) => self
-                    .decisions
-                    .get(&a.item.id)
-                    .map(Rules::all)
-                    .unwrap_or([Err("catalog_missing"); 3]),
-            };
+            let rule = self.rules(&a, budget);
             visit(&mut state, a, rule);
         })?;
         if self.sources != info.sources {
@@ -601,5 +626,48 @@ mod tests {
         // Pinned input, before variant-specific checks. Only the elf and
         // dwarf have any qualifying offers outside the common pool.
         assert_eq!(admitted, [393_668, 205, 0, 0, 79, 0, 0, 34_070]);
+    }
+}
+
+#[cfg(test)]
+mod owned_price {
+    use super::*;
+    const MAX_COPPER: u64 = 12_500_000;
+
+    #[test]
+    fn only_a_purchase_requires_a_buyout_and_an_affordable_price() {
+        let catalog = Catalog::load(
+            Path::new("../../apps/web/tests/auction/completion/fixtures"),
+            "us-20261225",
+        )
+        .unwrap();
+        // Physical copy of lot 1859362742 from realm 1151. Vary only the terms.
+        let mut a: Auction = serde_json::from_str(r#"{"id":1859362742,"item":{"id":159161,"bonus_lists":[6654,1712],"modifiers":[{"type":9,"value":81},{"type":28,"value":3595}]},"buyout":7019900,"quantity":1,"time_left":"VERY_LONG"}"#).unwrap();
+        let physical = catalog.rules(&a, Some(MAX_COPPER));
+        assert!(physical.iter().all(|d| d.is_ok_and(|v| v.slots == 1)));
+        for price in [
+            None,
+            Some(1),
+            Some(MAX_COPPER),
+            Some(MAX_COPPER + 1),
+            Some(u64::MAX),
+        ] {
+            a.buyout = price;
+            a.bid = Some(1);
+            assert_eq!(catalog.rules(&a, None), physical);
+            for cap in [0, 1, MAX_COPPER, u64::MAX] {
+                let trade = match price {
+                    None => [Err("bid_only"); 3],
+                    Some(p) if p > cap => [Err("over_budget"); 3],
+                    _ => physical,
+                };
+                assert_eq!(catalog.rules(&a, Some(cap)), trade);
+            }
+        }
+        a.item.pet_species_id = Some(1);
+        assert_eq!(catalog.rules(&a, None), [Err("pet"); 3]);
+        a.item.pet_species_id = None;
+        a.item.id = i32::MAX;
+        assert_eq!(catalog.rules(&a, None), [Err("catalog_missing"); 3]);
     }
 }

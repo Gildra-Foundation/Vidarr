@@ -2,7 +2,10 @@
 //! The table contains one sorted key per physical variant, not per purchase.
 use crate::snapshot::Item;
 use serde::Deserialize;
-use std::{fs::File, path::Path};
+use std::{
+    fs::File,
+    path::{Path, PathBuf},
+};
 
 const SHA256: &str = "439f2d4ea90be88e4a512c8e381ee124c3cc180dba57e2d247c9bf92e559f687";
 const BYTES: usize = 1_604_234;
@@ -16,12 +19,17 @@ impl Entry {
     }
 }
 
-pub struct Levels(Vec<Entry>);
+pub struct Levels {
+    entries: Vec<Entry>,
+    owned_path: Option<PathBuf>,
+}
 
 pub fn load(dir: &Path) -> Result<Levels, String> {
     let file = File::open(dir.join("levels.json.gz")).map_err(|e| e.to_string())?;
     let raw = crate::dbc::verified(file, BYTES, SHA256)?;
-    decode(&raw)
+    let mut table = decode(&raw)?;
+    table.owned_path = Some(dir.join("owned-levels.json.gz"));
+    Ok(table)
 }
 
 fn decode(raw: &str) -> Result<Levels, String> {
@@ -35,10 +43,26 @@ fn decode(raw: &str) -> Result<Levels, String> {
     {
         return Err("unverified level sources or variant order".into());
     }
-    Ok(Levels(entries))
+    Ok(Levels {
+        entries,
+        owned_path: None,
+    })
 }
 
 impl Levels {
+    /// Disjoint keys for owned equipment only. The caller drops this
+    /// supplement before starting any purchase query.
+    pub(crate) fn owned(&self) -> Result<Self, String> {
+        let path = self.owned_path.as_ref().ok_or("missing owned table path")?;
+        let file = File::open(path).map_err(|why| format!("owned levels: {why}"))?;
+        let raw = crate::dbc::verified(
+            file,
+            2_654_743,
+            "f52b21c3237e14932e7e63a51615c2a8853a6584f87088ad380284b8bbdb6405",
+        )?;
+        decode(&raw)
+    }
+
     /// Compatibility entry point for the original level-81 control.
     pub fn check(&self, item: &Item, level: i32) -> Result<(), &'static str> {
         self.check_for(item, level, 81)
@@ -55,7 +79,7 @@ impl Levels {
             return Err("level_unknown");
         }
         let index = self
-            .0
+            .entries
             .binary_search_by(|row| {
                 let (id, context, bonuses, mods) = row.key();
                 (id, context, bonuses)
@@ -67,7 +91,7 @@ impl Levels {
                     })
             })
             .map_err(|_| "level_unknown")?;
-        match self.0[index].4 {
+        match self.entries[index].4 {
             Some(expected) if expected == level && level > 0 => Ok(()),
             _ => Err("level_disagreement"),
         }
@@ -106,7 +130,7 @@ mod tests {
         let mut eligible = [0; 2];
         let mut compared = 0;
         let mut examples = Vec::new();
-        for row in &levels.0 {
+        for row in &levels.entries {
             let item = variant(row);
             let result = match dbc::inputs(&item) {
                 Err(why) => why.to_owned(),
@@ -163,7 +187,7 @@ mod tests {
     fn exact_lookup_and_adjacent_rejection_for_all_pinned_variants() {
         let levels = table();
         let mut disputed = Vec::new();
-        for row @ Entry(id, _, _, _, expected) in &levels.0 {
+        for row @ Entry(id, _, _, _, expected) in &levels.entries {
             let item = variant(row);
             if let Some(level) = *expected {
                 assert_eq!(levels.check(&item, level), Ok(()));
@@ -188,7 +212,7 @@ mod tests {
                 }
             }
         }
-        assert_eq!(levels.0.len(), 31_781);
+        assert_eq!(levels.entries.len(), 31_781);
         assert_eq!(disputed, [245750, 245829, 245846, 245855]);
     }
 
@@ -239,5 +263,64 @@ mod tests {
         assert!(decode(&format!(r#"["other",[{row}]]"#)).is_err());
         assert!(decode(&format!(r#"["{pin}",[{row},{row}]]"#)).is_err());
         assert!(decode(&format!(r#"["{pin}",[{row}]]"#)).is_ok());
+    }
+}
+
+#[cfg(test)]
+mod owned_price {
+    use super::*;
+    use crate::{dbc, snapshot::Modifier};
+    use std::{collections::BTreeMap, mem::size_of};
+
+    #[test]
+    fn extra_keys_are_disjoint_and_cannot_override_a_level_mismatch() {
+        let base = load(Path::new("data")).unwrap();
+        let extra = base.owned().unwrap();
+        let db = dbc::load(Path::new("data")).unwrap();
+        assert_eq!(extra.entries.len(), 57200);
+        let mut valid = [0usize; 2];
+        let mut heap = extra.entries.capacity() * size_of::<Entry>();
+        let mut outcomes = BTreeMap::new();
+        for row in &extra.entries {
+            heap += row.2.capacity() * size_of::<i32>() + row.3.capacity() * size_of::<[i32; 2]>();
+            let item = Item {
+                id: row.0,
+                context: row.1,
+                bonus_lists: row.2.clone(),
+                modifiers: row
+                    .3
+                    .iter()
+                    .map(|&[kind, value]| Modifier { kind, value })
+                    .collect(),
+                ..Item::default()
+            };
+            let expected = row.4.unwrap();
+            assert_eq!(base.check(&item, expected), Err("level_unknown"));
+            for (i, player) in [81, 90].into_iter().enumerate() {
+                assert!(extra.check_for(&item, expected, player).is_ok());
+                assert_eq!(
+                    extra.check_for(&item, expected + 1, player),
+                    Err("level_disagreement")
+                );
+                let status = match db.resolve_for(&item, player) {
+                    Ok((item, _, _)) if i32::from(item.scaling.level) != expected => {
+                        "level_disagreement"
+                    }
+                    Ok((item, _, _)) if item.scaling.required > player => "required_level",
+                    Ok(_) => {
+                        valid[i] += 1;
+                        "matched"
+                    }
+                    Err(why) => why,
+                };
+                *outcomes.entry((player, status)).or_insert(0usize) += 1;
+            }
+        }
+        println!("SUPPLEMENT heap_capacity_bytes={heap} matching={valid:?} {outcomes:?}");
+        assert_eq!(valid, [33_130, 39_012]);
+        // Include temporary JSON, spare Vec capacity and the old outer
+        // buffer during its last growth. Source scratch has a 32 MiB floor.
+        assert!(heap + 2_654_744 + extra.entries.capacity() * size_of::<Entry>() / 2 < 24 << 20);
+        assert!(extra.owned().is_err());
     }
 }

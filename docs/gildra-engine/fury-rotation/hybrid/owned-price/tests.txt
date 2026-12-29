@@ -1,0 +1,35 @@
+
+running 26 tests
+test catalog::owned_price::only_a_purchase_requires_a_buyout_and_an_affordable_price ... ok
+test equipment::contract::every_funded_order_rejects_all_single_position_changes_and_wrong_lengths ... ok
+test equipment::contract::legacy_reservations_support_only_the_funded_unchanged_profiles ... ok
+test equipment::contract::mismatches_stop_before_source_checks_and_fixture_access ... ok
+test equipment::owned_price::zero_budget_accepts_owned_armor_and_weapon_and_keeps_real_stock ... ok
+test equipment::tests::all_sixteen_slots_and_both_hands_survive_two_source_scans ... ok
+test equipment::tests::canonical_references_only_and_no_implicit_effect_exclusion ... ok
+test equipment::tests::every_resolved_row_and_wearer_must_pass ... ok
+test intake::tests::every_stat_channel_is_preserved_or_explicitly_checked ... ok
+test intake::tests::level_requirement_is_checked_before_stat_effects ... ok
+test intake::tests::never_split_stacks_or_merge_lots_with_the_same_stats ... ok
+test intake::tests::one_lookup_per_physical_variant_but_counts_are_per_wearer ... ok
+test levels::owned_price::extra_keys_are_disjoint_and_cannot_override_a_level_mismatch ... SUPPLEMENT heap_capacity_bytes=7053552 matching=[33130, 39012] {(81, "level_disagreement"): 17983, (81, "matched"): 33130, (81, "out_of_range"): 114, (81, "required_level"): 5882, (81, "unknown_tuning"): 10, (81, "unsupported"): 81, (90, "level_disagreement"): 17983, (90, "matched"): 39012, (90, "out_of_range"): 114, (90, "unknown_tuning"): 10, (90, "unsupported"): 81}
+ok
+test levels::tests::all_dbc_levels_before_slot_restrictions ... DBC {"OutOfRange(-1)": 3, "OutOfRange(-2)": 6, "OutOfRange(-3)": 5, "OutOfRange(-4)": 3, "OutOfRange(-5)": 139, "OutOfRange(0)": 17, "UnknownTuning": 6, "build_conflict": 4, "matched": 19921, "mismatch": 11677} first conflicts (id, DBC, LibBonusId) [(754, 28, Some(56)), (763, 30, Some(80)), (789, 25, Some(74)), (789, 25, Some(74)), (789, 1, Some(25))]
+DBC 81/90 comparisons 31781, agreed within level requirement [16458, 19921]
+ok
+test levels::tests::duplicate_or_unpinned_sources_are_rejected ... ok
+test levels::tests::exact_lookup_and_adjacent_rejection_for_all_pinned_variants ... ok
+test levels::tests::no_variant_fallback_or_reordering ... ok
+test reservations::tests::concurrent_admission_respects_the_reserved_peak ... limit_MiB=128 shared_bytes=70339200 private_bytes=44040192 first_wave=1
+limit_MiB=256 shared_bytes=70339200 private_bytes=44040192 first_wave=4
+ok
+test reservations::tests::equipment_flags_match_actors_and_fund_every_diagnostic_row ... ok
+test reservations::tests::generated_equipment_orders_preserve_shared_views_and_streaming_cost ... ok
+test reservations::tests::generated_plans_agree_with_distinct_keys_and_plain_accumulation ... ok
+test reservations::tests::mixed_queues_cover_distinct_wearers_levels_and_ordered_control_rows ... ok
+test reservations::tests::preflight_checks_every_reservation_and_all_input_limits ... ok
+test reservations::tests::serial_sources_exclude_market_residency_and_fit_exactly ... ok
+test reservations::tests::two_slot_bound_is_attainable_when_both_original_items_are_offered ... ok
+test reservations::tests::variable_budgets_reserve_different_market_payloads_but_share_catalogs ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 87.16s

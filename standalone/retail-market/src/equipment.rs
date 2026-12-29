@@ -176,32 +176,45 @@ pub fn resolve_all(
                 .push((i, slot));
         }
     }
-    let mut resolved: Vec<_> = (0..requests.len()).map(|_| BTreeMap::new()).collect();
+    let mut batches = Vec::new();
     for ((snapshot, realm), mut wanted) in scans {
         let catalog = Catalog::load(fixtures, snapshot)?;
-        let (receipt, matches) = catalog.collect_all(
-            realm,
-            intake::MAX_COPPER,
-            Vec::new(),
-            |matched, auction, rules| {
+        let (receipt, matches) =
+            catalog.collect_owned(realm, Vec::new(), |matched, auction, rules| {
                 if let Some(targets) = wanted.remove(&auction.id) {
                     matched.push((auction, rules, targets));
                 }
-            },
-        )?;
+            })?;
         if let Some((id, _)) = wanted.first_key_value() {
             return Err(format!("missing equipped variant {snapshot}/{realm}/{id}"));
         }
+        batches.push((snapshot, realm, receipt, matches));
+    }
+    // Hold only requested lots (at most 16 per profile). The optional extra
+    // level table shares the serial source scratch space with archive decoding.
+    let mut resolved: Vec<_> = (0..requests.len()).map(|_| BTreeMap::new()).collect();
+    let mut extra = None;
+    for (snapshot, realm, receipt, matches) in batches {
         for (auction, rules, targets) in matches {
             for (i, slot) in targets {
                 let wearer = requests[i].wearer;
-                let plain = check(&auction, rules[wearer.index()], wearer, slot, db, levels)
-                    .map_err(|why| {
-                        format!(
-                            "profile {i} {slot} {snapshot}/{realm}/{}: {why}",
-                            auction.id
-                        )
-                    })?;
+                let resolve = |table: &Levels| {
+                    check(&auction, rules[wearer.index()], wearer, slot, db, table)
+                };
+                let plain = match resolve(levels) {
+                    // A veto or an unsupported variant must never be retried.
+                    Err("level_unknown") => resolve(match &extra {
+                        Some(table) => table,
+                        None => extra.insert(levels.owned()?),
+                    }),
+                    result => result,
+                }
+                .map_err(|why| {
+                    format!(
+                        "profile {i} {slot} {snapshot}/{realm}/{}: {why}",
+                        auction.id
+                    )
+                })?;
                 resolved[i].insert(
                     slot,
                     Source {
@@ -524,5 +537,166 @@ mod contract {
             run(&both, &[&alternate, HERO]),
             Err("unknown equipment source unknown/1151".into())
         );
+    }
+}
+
+#[cfg(test)]
+mod coverage {
+    use super::*;
+    use crate::{dbc, levels};
+
+    #[test]
+    #[ignore = "read all pinned captures twice"]
+    fn owned_and_purchase_decisions_for_every_row() {
+        let data = Path::new("data");
+        let db = dbc::load(data).unwrap();
+        let base = levels::load(data).unwrap();
+        let extra = base.owned().unwrap();
+        let root = Path::new("../../apps/web/tests/auction/completion/fixtures");
+        let pins: BTreeMap<String, serde_json::Value> =
+            serde_json::from_str(include_str!("../captures.json")).unwrap();
+        let mut total = 0;
+        for name in pins.keys() {
+            let catalog = Catalog::load(root, name).unwrap();
+            let manifest: serde_json::Value = serde_json::from_slice(
+                &std::fs::read(root.join(name).join("manifest.json")).unwrap(),
+            )
+            .unwrap();
+            for entry in manifest["files"].as_array().unwrap() {
+                let Some(id) = entry["id"].as_u64() else {
+                    continue;
+                };
+                let realm = u32::try_from(id).unwrap();
+                let (receipt, rows) = catalog
+                    .collect_all(realm, intake::MAX_COPPER, Vec::new(), |v, a, r| {
+                        v.push((a.id, r))
+                    })
+                    .unwrap();
+                let mut purchases = rows.into_iter();
+                let mut counts = [[0usize; 5]; 3];
+                let mut reasons: [BTreeMap<&str, usize>; 3] =
+                    std::array::from_fn(|_| BTreeMap::new());
+                let mut samples = BTreeSet::new();
+                let (owned, ()) = catalog.collect_owned(realm, (), |_, a, rules| {
+                    let (lot, offers) = purchases.next().unwrap();
+                    assert_eq!(a.id, lot);
+                    let expensive = a.buyout.is_some_and(|p| p > intake::MAX_COPPER);
+                    let expected = match a.buyout {
+                        _ if a.item.is_pet() => [Err("pet"); 3],
+                        None => [Err("bid_only"); 3],
+                        Some(_) if expensive => [Err("over_budget"); 3],
+                        _ => rules,
+                    };
+                    assert_eq!(offers, expected);
+                    for w in Wearer::ALL {
+                        let j = w.index();
+                        let r = rules[j];
+                        let slot = r.map(|rule| SLOT_NAMES[rule.slots.trailing_zeros() as usize]).unwrap_or("");
+                        let result = check(&a, r, w, slot, &db, &base);
+                        let supplemental = matches!(result, Err("level_unknown"));
+                        let resolved = if supplemental {
+                            check(&a, r, w, slot, &db, &extra)
+                        } else { result };
+                        counts[j][0]+=1;
+                        counts[j][1]+=usize::from(expensive);
+                        let key = match resolved {
+                            Ok(plain) => {
+                                counts[j][if !expensive {2} else if supplemental {4} else {3}]+=1;
+                                if expensive && j==0 && samples.insert((slot,supplemental)) {
+                                    println!("EXAMPLE {name} {realm} {} {} {} {slot} {supplemental} {plain:?}",a.id,a.item.id,a.buyout.unwrap());
+                                }
+                                "accepted"
+                            }
+                            Err(why) => why
+                        };
+                        if expensive {
+                            *reasons[j].entry(key).or_default()+=1;
+                        }
+                    }
+                }).unwrap();
+                assert_eq!(owned, receipt);
+                assert_eq!(purchases.len(), 0);
+                total += owned.rows;
+                for (j, [rows, high, regular, known, added]) in counts.into_iter().enumerate() {
+                    assert_eq!(rows, owned.rows);
+                    assert_eq!(reasons[j].values().sum::<usize>(), high);
+                    let wearer = Wearer::ALL[j];
+                    println!(
+                        "OWNED {name},{realm},{wearer:?},{rows},{high},{regular},{known},{added}"
+                    );
+                    for (why, n) in &reasons[j] {
+                        println!("REASON {name},{realm},{wearer:?},{why},{n}");
+                    }
+                }
+            }
+        }
+        assert_eq!(total, 428_022);
+    }
+}
+
+#[cfg(test)]
+mod owned_price {
+    use super::*;
+    use crate::{dbc, levels};
+
+    #[test]
+    fn zero_budget_accepts_owned_armor_and_weapon_and_keeps_real_stock() {
+        let data = Path::new("data");
+        let db = dbc::load(data).unwrap();
+        let levels = levels::load(data).unwrap();
+        let fixtures = Path::new("../../apps/web/tests/auction/completion/fixtures");
+        let job = ("us-20261225", 1151, 0);
+        let files = [
+            include_str!("../../fury-poc/hero.simc"),
+            include_str!("../../fury-poc/inputs/MID1.simc"),
+            include_str!("../../fury-poc/inputs/MID2.simc"),
+        ];
+        let requests = files.map(|text| {
+            let mut profile = text.to_owned();
+            for (slot, lot) in [
+                ("head", 1857941967),
+                ("chest", 1859348342),
+                ("main_hand", 1857938920),
+            ] {
+                let prior = text
+                    .lines()
+                    .find(|line| line.split_once('=').unwrap().0 == slot)
+                    .unwrap();
+                profile = profile.replace(prior, &format!("{slot}=variant/us-20261225/1151/{lot}"));
+            }
+            Request::parse(&profile, true).unwrap()
+        });
+        let plan =
+            Plan::for_equipment(&[job; 3], &Wearer::ALL, &[true; 3], false, 1, 160 << 20).unwrap();
+        let result = resolve_all(Vec::from(requests), fixtures, &db, &levels, &plan).unwrap();
+        assert_eq!(result.len(), 3);
+        for actor in result {
+            assert_eq!(actor.sources.len(), 3);
+            let source = |name| actor.sources.iter().find(|s| s.slot == name).unwrap();
+            let head = source("head");
+            let chest = source("chest");
+            assert_eq!(head.plain.stats, [5, 14, 5, 4, 0, 0]);
+            assert_eq!(chest.plain.stats, [3, 16, 5, 5, 0, 0]);
+            assert_eq!(levels.check(&head.item, 16), Err("level_unknown"));
+            assert!(levels.check(&chest.item, 13).is_ok());
+            let w = actor.actor.candidate().weapons[0];
+            assert_eq!(
+                [w.min, w.max, w.speed, w.dps],
+                [9., 20., 3.6, 4.17126989364624]
+            );
+        }
+        let catalog = Catalog::load(fixtures, job.0).unwrap();
+        for cap in [0, intake::MAX_COPPER] {
+            let (_, n) = catalog
+                .collect_all(job.1, cap, 0, |n, a, r| {
+                    if matches!(a.id, 1857941967 | 1859348342 | 1857938920) {
+                        assert!(a.buyout.unwrap() > intake::MAX_COPPER);
+                        assert_eq!(r, [Err("over_budget"); 3]);
+                        *n += 1;
+                    }
+                })
+                .unwrap();
+            assert_eq!(n, 3);
+        }
     }
 }

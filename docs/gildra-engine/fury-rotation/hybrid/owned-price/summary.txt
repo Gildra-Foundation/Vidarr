@@ -1,0 +1,3 @@
+BloodElf81 {'rows': 428022, 'high': 269707, 'regular': 11601, 'old': 2642, 'new': 18893, 'accepted': 21535}
+Pandaren90 {'rows': 428022, 'high': 269707, 'regular': 14094, 'old': 3622, 'new': 22336, 'accepted': 25958}
+Dwarf90 {'rows': 428022, 'high': 269707, 'regular': 14166, 'old': 3623, 'new': 22645, 'accepted': 26268}
